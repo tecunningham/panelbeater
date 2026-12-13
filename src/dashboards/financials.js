@@ -1,55 +1,726 @@
-import { el, renderFacetGrid, renderPlaceholderFacet, renderPlaceholderZoom } from "../components.js";
-import { navigate } from "../router.js";
+/**
+ * Financials Dashboard (#financials/overview).
+ * Frontier lab ARR, hyperscaler capex, AI topline investment vs revenue,
+ * post-money valuations, and benchmark inference cost frontier.
+ * Zero hardcoded observations: loads /datasets/ai-financials/ & /datasets/eci-frontier/.
+ */
 
-function renderOverview(container) {
-  container.appendChild(el("div", { class: "facet-section-title" }, "Key AI financial indicators (Stage 2 placeholders)"));
-  container.appendChild(
-    renderFacetGrid([
-      renderPlaceholderFacet({
-        title: "Frontier lab annualized revenue (ARR)",
-        subtitle: "Reported / estimated ARR by lab over time (USD billions)",
-        chartType: "multi-lab log time-series",
-        targetDatasetId: "financials-lab-arr",
-        sourceHint: "tom-dashboard / public disclosures",
-        onClick: () => navigate("financials", "revenue"),
-      }),
-      renderPlaceholderFacet({
-        title: "Hyperscaler AI capex",
-        subtitle: "Quarterly capital expenditure (MSFT, GOOGL, AMZN, META, ORCL)",
-        chartType: "stacked / multi-line time-series",
-        targetDatasetId: "financials-hyperscaler-capex",
-        sourceHint: "SEC 10-Q/10-K / tom-dashboard",
-        onClick: () => navigate("financials", "capex"),
-      }),
-      renderPlaceholderFacet({
-        title: "Lab valuations & funding rounds",
-        subtitle: "Post-money valuations and cumulative capital raised per lab",
-        chartType: "step / scatter log time-series",
-        targetDatasetId: "financials-valuations",
-        sourceHint: "tom-dashboard",
-        onClick: () => navigate("financials", "valuations"),
-      }),
-      renderPlaceholderFacet({
-        title: "API inference price frontier ($/M tokens)",
-        subtitle: "Price for fixed ECI-equivalent capability over time",
-        chartType: "log time-series",
-        targetDatasetId: "financials-inference-prices",
-        sourceHint: "eci-benchmark-logodds (cost_index) / Epoch",
-        onClick: () => navigate("financials", "inference-costs"),
-      }),
-    ])
-  );
+import * as Plot from "@observablehq/plot";
+import {
+  checkboxControl,
+  el,
+  renderFacetCard,
+  renderFacetGrid,
+  renderLineageDrawer,
+  renderZoomFrame,
+  segmentedControl,
+  selectControl,
+} from "../components.js";
+import { getMeta, loadCsv } from "../data.js";
+import { navigate, replaceParams } from "../router.js";
+import { getLabColor, getPlotTheme, normalizeLab, plotStyle } from "../theme.js";
+
+const DATASET_ID = "ai-financials";
+
+const SERIES_COLORS = Object.freeze({
+  OpenAI: "#10a37f",
+  Anthropic: "#d96b27",
+  xAI: "#111827",
+  "OpenAI + Anthropic": "#2563eb",
+  "OpenAI + Anthropic revenue run rate": "#2563eb",
+  "Anthropic booked revenue x4": "#f59e0b",
+  "Enterprise gen-AI spend (Menlo)": "#7c3aed",
+  Amazon: "#f59e0b",
+  Alphabet: "#2563eb",
+  Microsoft: "#0284c7",
+  Meta: "#0891b2",
+  Oracle: "#dc2626",
+  "Big-4 capex": "#1d4ed8",
+  "Nvidia data-center revenue": "#16a34a",
+  "US data-center construction": "#7c3aed",
+});
+
+function seriesColor(name) {
+  return SERIES_COLORS[name] || getLabColor(name);
 }
 
-function makeZoomPlaceholder(spec) {
-  return (container) => {
-    container.appendChild(
-      renderPlaceholderZoom({
-        ...spec,
-        backAction: { label: "Overview", onClick: () => navigate("financials", "overview") },
-      })
+const parseTs = (r) => ({
+  date: new Date(r.date + "T00:00:00Z"),
+  dateStr: r.date,
+  series: r.series,
+  val: Number(r.value_usd_b),
+  period: r.period,
+  est: r.is_estimate === "true",
+  note: r.note,
+});
+
+function canonModel(name) {
+  return String(name || "")
+    .toLowerCase()
+    .replace(/^claude\s+/, "")
+    .replace(/[^a-z0-9.]+/g, " ")
+    .trim();
+}
+
+let cachedFin = null;
+async function loadFinData() {
+  if (cachedFin) return cachedFin;
+  const [meta, revenue, capex, valuations, topline, rawCosts, eciModels] = await Promise.all([
+    getMeta(DATASET_ID),
+    loadCsv(DATASET_ID, "revenue.csv", parseTs),
+    loadCsv(DATASET_ID, "capex.csv", parseTs),
+    loadCsv(DATASET_ID, "valuations.csv", parseTs),
+    loadCsv(DATASET_ID, "topline.csv", parseTs),
+    loadCsv(DATASET_ID, "inference_costs.csv", (r) => ({
+      model: r.model,
+      lab: normalizeLab(r.lab),
+      date: new Date(r.date + "T00:00:00Z"),
+      dateStr: r.date,
+      cost: Number(r.cost_index),
+      nBench: Number(r.n_benchmarks || 1),
+    })),
+    loadCsv("eci-frontier", "models.csv", (r) => ({
+      model: r.model,
+      eci: Number(r.eci),
+    })),
+  ]);
+
+  const eciMap = new Map(eciModels.map((m) => [canonModel(m.model), m.eci]));
+  const costs = rawCosts.map((c) => {
+    const k = canonModel(c.model);
+    return { ...c, eci: eciMap.has(k) ? eciMap.get(k) : null };
+  });
+
+  cachedFin = { meta, revenue, capex, valuations, topline, costs };
+  return cachedFin;
+}
+
+function fmtUsdB(v) {
+  if (!Number.isFinite(v)) return "—";
+  if (v >= 1000) return `$${(v / 1000).toFixed(2)}T`;
+  if (v >= 100) return `$${Math.round(v)}B`;
+  if (v >= 10) return `$${Number(v.toFixed(1))}B`;
+  return `$${Number(v.toFixed(2))}B`;
+}
+
+/* ==========================================================================
+   TAB 1: OVERVIEW (FACET VIEW)
+   ========================================================================== */
+async function renderOverview(container) {
+  const { meta, revenue, capex, valuations, topline, costs } = await loadFinData();
+
+  const revMain = revenue.filter((r) => ["OpenAI", "Anthropic", "OpenAI + Anthropic"].includes(r.series));
+  const latestRev = [...revMain].filter((r) => r.series === "OpenAI + Anthropic").pop();
+
+  const latestCapexDate = capex.length ? capex[capex.length - 1].dateStr : "";
+  const latestQSum = capex
+    .filter((r) => r.dateStr === latestCapexDate)
+    .reduce((s, r) => s + r.val, 0);
+
+  const latestVal = [...valuations].sort((a, b) => b.val - a.val)[0];
+
+  const cards = [
+    renderFacetCard({
+      title: "Frontier lab annualized revenue (ARR)",
+      subtitle: "OpenAI, Anthropic & combined revenue run-rate ($B, log)",
+      badge: latestRev ? `combined ${fmtUsdB(latestRev.val)}` : "live",
+      badgeTone: "live",
+      footerLeft: "revenue.csv",
+      footerRight: "Zoom →",
+      onClick: () => navigate("financials", "revenue"),
+      renderPlot: (width) => {
+        const theme = getPlotTheme();
+        return Plot.plot({
+          width,
+          height: 165,
+          marginLeft: 44,
+          marginRight: 10,
+          marginTop: 10,
+          marginBottom: 26,
+          style: plotStyle(true),
+          x: { type: "utc", label: null, ticks: 4 },
+          y: { type: "log", label: null, tickFormat: (d) => `$${d}B`, ticks: [1, 10, 100], grid: true },
+          marks: [
+            Plot.line(revMain, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2 }),
+            Plot.dot(revMain, { x: "date", y: "val", fill: (d) => seriesColor(d.series), r: 2.6 }),
+          ],
+        });
+      },
+    }),
+
+    renderFacetCard({
+      title: "Hyperscaler quarterly capex",
+      subtitle: "Amazon, Alphabet, Microsoft, Meta, Oracle ($B/quarter)",
+      badge: latestQSum ? `${fmtUsdB(latestQSum)}/qtr` : "live",
+      badgeTone: "live",
+      footerLeft: "capex.csv",
+      footerRight: "Zoom →",
+      onClick: () => navigate("financials", "capex"),
+      renderPlot: (width) =>
+        Plot.plot({
+          width,
+          height: 165,
+          marginLeft: 44,
+          marginRight: 10,
+          marginTop: 10,
+          marginBottom: 26,
+          style: plotStyle(true),
+          x: { type: "utc", label: null, ticks: 4 },
+          y: { label: null, tickFormat: (d) => `$${d}B`, ticks: 4, grid: true },
+          marks: [
+            Plot.line(capex, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 1.8 }),
+          ],
+        }),
+    }),
+
+    renderFacetCard({
+      title: "AI investment vs AI revenue (topline)",
+      subtitle: "Big-4 capex, Nvidia DC revenue, US DC construction vs lab ARR",
+      badge: "4 macro series",
+      badgeTone: "live",
+      footerLeft: "topline.csv",
+      footerRight: "Zoom →",
+      onClick: () => navigate("financials", "capex", { view: "topline" }),
+      renderPlot: (width) =>
+        Plot.plot({
+          width,
+          height: 165,
+          marginLeft: 44,
+          marginRight: 10,
+          marginTop: 10,
+          marginBottom: 26,
+          style: plotStyle(true),
+          x: { type: "utc", label: null, ticks: 4 },
+          y: { type: "log", label: null, tickFormat: (d) => `$${d}B`, ticks: [1, 10, 100, 300], grid: true },
+          marks: [
+            Plot.line(topline, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 1.9 }),
+          ],
+        }),
+    }),
+
+    renderFacetCard({
+      title: "Frontier lab valuations",
+      subtitle: "Post-money valuations for OpenAI, Anthropic, xAI ($B, log)",
+      badge: latestVal ? `top ${fmtUsdB(latestVal.val)}` : "live",
+      badgeTone: "live",
+      footerLeft: "valuations.csv",
+      footerRight: "Zoom →",
+      onClick: () => navigate("financials", "valuations"),
+      renderPlot: (width) =>
+        Plot.plot({
+          width,
+          height: 165,
+          marginLeft: 44,
+          marginRight: 10,
+          marginTop: 10,
+          marginBottom: 26,
+          style: plotStyle(true),
+          x: { type: "utc", label: null, ticks: 4 },
+          y: { type: "log", label: null, tickFormat: (d) => `$${d}B`, ticks: [1, 10, 100, 1000], grid: true },
+          marks: [
+            Plot.line(valuations, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2 }),
+            Plot.dot(valuations, { x: "date", y: "val", fill: (d) => seriesColor(d.series), r: 2.8 }),
+          ],
+        }),
+    }),
+
+    renderFacetCard({
+      title: "Inference cost frontier (benchmark index)",
+      subtitle: `Relative benchmark-run cost across ${costs.length} models (log)`,
+      badge: "R²=0.95 (15 benches)",
+      badgeTone: "live",
+      footerLeft: "inference_costs.csv",
+      footerRight: "Zoom →",
+      onClick: () => navigate("financials", "inference-costs"),
+      renderPlot: (width) => {
+        const sub = costs.filter((c) => c.eci !== null && c.cost > 0);
+        return Plot.plot({
+          width,
+          height: 165,
+          marginLeft: 44,
+          marginRight: 10,
+          marginTop: 10,
+          marginBottom: 26,
+          style: plotStyle(true),
+          x: { label: null, ticks: 4 },
+          y: { type: "log", label: null, ticks: 4, grid: true },
+          marks: [
+            Plot.dot(sub, { x: "eci", y: "cost", fill: (d) => getLabColor(d.lab), r: 2.4, fillOpacity: 0.72 }),
+          ],
+        });
+      },
+    }),
+  ];
+
+  container.append(renderFacetGrid(cards), renderLineageDrawer(meta, DATASET_ID));
+}
+
+/* ==========================================================================
+   TAB 2: LAB REVENUE
+   ========================================================================== */
+async function renderRevenueTab(container, params) {
+  const { meta, revenue } = await loadFinData();
+  const state = {
+    scale: params.scale === "linear" ? "linear" : "log",
+    showCombined: params.comb !== "0",
+  };
+
+  let redraw = () => {};
+  const legend = el(
+    "div",
+    { class: "pers-legend" },
+    ...["OpenAI", "Anthropic", "OpenAI + Anthropic", "Enterprise gen-AI spend (Menlo)"].map((s) =>
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: seriesColor(s) } }), s)
+    )
+  );
+
+  const zoom = renderZoomFrame({
+    title: "Frontier Lab Annualized Revenue Run-Rate (ARR, USD Billions)",
+    subtitle: "Reported and disclosed annualized revenue trajectories for OpenAI, Anthropic, combined OpenAI+Anthropic, and Menlo enterprise generative AI spend.",
+    datasetId: DATASET_ID,
+    primaryFile: "revenue.csv",
+    meta,
+    legendNode: legend,
+    backAction: { label: "Overview", onClick: () => navigate("financials", "overview") },
+    controls: [
+      segmentedControl(
+        "Y-scale",
+        [
+          { value: "log", label: "Log ($B)" },
+          { value: "linear", label: "Linear ($B)" },
+        ],
+        state.scale,
+        (v) => {
+          state.scale = v;
+          replaceParams({ scale: v === "log" ? "" : v, comb: state.showCombined ? "" : "0" });
+          redraw();
+        }
+      ),
+      checkboxControl("Show combined & Menlo", state.showCombined, (c) => {
+        state.showCombined = c;
+        replaceParams({ scale: state.scale === "log" ? "" : state.scale, comb: c ? "" : "0" });
+        redraw();
+      }),
+    ],
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      const rows = revenue.filter(
+        (r) => state.showCombined || r.series === "OpenAI" || r.series === "Anthropic"
+      );
+      const isLog = state.scale === "log";
+      return Plot.plot({
+        width,
+        height: 440,
+        marginLeft: 56,
+        marginRight: 30,
+        marginTop: 18,
+        marginBottom: 40,
+        style: plotStyle(),
+        x: { type: "utc", label: "Date", grid: true },
+        y: isLog
+          ? { type: "log", domain: [0.5, Math.max(150, ...rows.map((r) => r.val)) * 1.4], ticks: [1, 3, 10, 30, 100, 300], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B, log)", grid: true }
+          : { domain: [0, Math.max(...rows.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B)", grid: true },
+        marks: [
+          Plot.line(rows, {
+            x: "date",
+            y: "val",
+            z: "series",
+            stroke: (d) => seriesColor(d.series),
+            strokeWidth: (d) => (d.series === "OpenAI + Anthropic" ? 2.6 : 2.1),
+            strokeDasharray: (d) => (d.series.includes("Menlo") || d.series.includes("booked") ? "4,3" : null),
+          }),
+          Plot.dot(rows, {
+            x: "date",
+            y: "val",
+            r: 4.5,
+            fill: (d) => (d.est ? theme.panel : seriesColor(d.series)),
+            stroke: (d) => (d.est ? seriesColor(d.series) : theme.panel),
+            strokeWidth: 1.6,
+            tip: true,
+            title: (d) => `${d.series} (${d.dateStr})\n${fmtUsdB(d.val)}${d.period ? ` · ${d.period}` : ""}${d.note ? `\n${d.note}` : ""}`,
+          }),
+        ],
+      });
+    },
+  });
+
+  redraw = zoom.redraw;
+  container.appendChild(zoom.element);
+}
+
+/* ==========================================================================
+   TAB 3: HYPERSCALER CAPEX & TOPLINE
+   ========================================================================== */
+async function renderCapexTab(container, params) {
+  const { meta, capex, topline } = await loadFinData();
+  const state = {
+    view: params.view === "topline" ? "topline" : "capex",
+    mode: params.mode === "ttm" ? "ttm" : "quarterly",
+    chart: params.chart === "stack" ? "stack" : "line",
+  };
+
+  let redraw = () => {};
+  const legendHost = el("div");
+  const rebuildLegend = () => {
+    legendHost.innerHTML = "";
+    const list =
+      state.view === "topline"
+        ? ["Big-4 capex", "Nvidia data-center revenue", "US data-center construction", "OpenAI + Anthropic revenue run rate"]
+        : ["Amazon", "Alphabet", "Microsoft", "Meta", "Oracle"];
+    legendHost.appendChild(
+      el(
+        "div",
+        { class: "pers-legend" },
+        list.map((s) => el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: seriesColor(s) } }), s))
+      )
     );
   };
+  rebuildLegend();
+
+  const zoom = renderZoomFrame({
+    title: "Hyperscaler Capital Expenditure & Macro AI Investment vs Revenue",
+    subtitle: "Quarterly (or trailing-4-quarter TTM) capital expenditure across Amazon, Alphabet, Microsoft, Meta, and Oracle, plus topline comparison against Nvidia data-center revenue, US data-center construction, and OpenAI+Anthropic ARR.",
+    datasetId: DATASET_ID,
+    primaryFile: "capex.csv",
+    meta,
+    legendNode: legendHost,
+    backAction: { label: "Overview", onClick: () => navigate("financials", "overview") },
+    controls: [
+      segmentedControl(
+        "Series",
+        [
+          { value: "capex", label: "By hyperscaler" },
+          { value: "topline", label: "Investment vs AI revenue" },
+        ],
+        state.view,
+        (v) => {
+          state.view = v;
+          rebuildLegend();
+          replaceParams({ view: v === "capex" ? "" : v });
+          redraw();
+        }
+      ),
+      segmentedControl(
+        "Window",
+        [
+          { value: "quarterly", label: "Quarterly" },
+          { value: "ttm", label: "TTM (4-qtr sum)" },
+        ],
+        state.mode,
+        (v) => {
+          state.mode = v;
+          redraw();
+        }
+      ),
+      segmentedControl(
+        "Style",
+        [
+          { value: "line", label: "Lines" },
+          { value: "stack", label: "Stacked area" },
+        ],
+        state.chart,
+        (v) => {
+          state.chart = v;
+          redraw();
+        }
+      ),
+    ],
+    renderPlot: (width) => {
+      if (state.view === "topline") {
+        return Plot.plot({
+          width,
+          height: 440,
+          marginLeft: 58,
+          marginRight: 30,
+          marginTop: 18,
+          marginBottom: 40,
+          style: plotStyle(),
+          x: { type: "utc", label: "Date", grid: true },
+          y: { type: "log", ticks: [1, 3, 10, 30, 100, 300, 600], tickFormat: (d) => `$${d}B`, label: "Annualized rate ($B, log)", grid: true },
+          marks: [
+            Plot.line(topline, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.2 }),
+            Plot.dot(topline, {
+              x: "date",
+              y: "val",
+              r: 3.2,
+              fill: (d) => seriesColor(d.series),
+              tip: true,
+              title: (d) => `${d.series} (${d.dateStr})\n${fmtUsdB(d.val)}${d.note ? `\n${d.note}` : ""}`,
+            }),
+          ],
+        });
+      }
+
+      // Compute quarterly or TTM per company
+      let rows = capex;
+      if (state.mode === "ttm") {
+        const byCo = new Map();
+        for (const r of capex) {
+          if (!byCo.has(r.series)) byCo.set(r.series, []);
+          byCo.get(r.series).push(r);
+        }
+        rows = [];
+        for (const seq of byCo.values()) {
+          const sorted = [...seq].sort((a, b) => a.date - b.date);
+          for (let i = 3; i < sorted.length; i++) {
+            const sum = sorted[i].val + sorted[i - 1].val + sorted[i - 2].val + sorted[i - 3].val;
+            rows.push({ ...sorted[i], val: sum });
+          }
+        }
+      }
+
+      const yLabel = state.mode === "ttm" ? "Trailing-4-quarter capex ($B)" : "Quarterly capex ($B)";
+      const marks =
+        state.chart === "stack"
+          ? [
+              Plot.areaY(
+                rows,
+                Plot.stackY({
+                  x: "date",
+                  y: "val",
+                  fill: (d) => seriesColor(d.series),
+                  fillOpacity: 0.78,
+                  stroke: "var(--panel)",
+                  strokeWidth: 0.6,
+                  title: (d) => `${d.series} (${d.dateStr}): ${fmtUsdB(d.val)}`,
+                  tip: true,
+                })
+              ),
+            ]
+          : [
+              Plot.line(rows, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.2 }),
+              Plot.dot(rows, {
+                x: "date",
+                y: "val",
+                r: 3.2,
+                fill: (d) => seriesColor(d.series),
+                tip: true,
+                title: (d) => `${d.series} (${d.dateStr}): ${fmtUsdB(d.val)}`,
+              }),
+            ];
+
+      return Plot.plot({
+        width,
+        height: 440,
+        marginLeft: 58,
+        marginRight: 28,
+        marginTop: 18,
+        marginBottom: 40,
+        style: plotStyle(),
+        x: { type: "utc", label: "Quarter end", grid: true },
+        y: { tickFormat: (d) => `$${d}B`, label: yLabel, grid: true },
+        marks,
+      });
+    },
+  });
+
+  redraw = zoom.redraw;
+  container.appendChild(zoom.element);
+}
+
+/* ==========================================================================
+   TAB 4: VALUATIONS
+   ========================================================================== */
+async function renderValuationsTab(container, params) {
+  const { meta, valuations } = await loadFinData();
+  const state = { scale: params.scale === "linear" ? "linear" : "log" };
+  let redraw = () => {};
+
+  const legend = el(
+    "div",
+    { class: "pers-legend" },
+    ...["OpenAI", "Anthropic", "xAI"].map((s) =>
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: seriesColor(s) } }), s)
+    )
+  );
+
+  const zoom = renderZoomFrame({
+    title: "Frontier AI Lab Post-Money Valuations (USD Billions)",
+    subtitle: "Disclosed primary and secondary post-money valuations for OpenAI, Anthropic, and xAI.",
+    datasetId: DATASET_ID,
+    primaryFile: "valuations.csv",
+    meta,
+    legendNode: legend,
+    backAction: { label: "Overview", onClick: () => navigate("financials", "overview") },
+    controls: [
+      segmentedControl(
+        "Y-scale",
+        [
+          { value: "log", label: "Log ($B)" },
+          { value: "linear", label: "Linear ($B)" },
+        ],
+        state.scale,
+        (v) => {
+          state.scale = v;
+          replaceParams({ scale: v === "log" ? "" : v });
+          redraw();
+        }
+      ),
+    ],
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      const isLog = state.scale === "log";
+      return Plot.plot({
+        width,
+        height: 440,
+        marginLeft: 58,
+        marginRight: 28,
+        marginTop: 18,
+        marginBottom: 40,
+        style: plotStyle(),
+        x: { type: "utc", label: "Round / disclosure date", grid: true },
+        y: isLog
+          ? { type: "log", domain: [0.5, Math.max(1000, ...valuations.map((r) => r.val)) * 1.5], ticks: [1, 3, 10, 30, 100, 300, 1000], tickFormat: (d) => `$${d}B`, label: "Post-money valuation ($B, log)", grid: true }
+          : { domain: [0, Math.max(...valuations.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Post-money valuation ($B)", grid: true },
+        marks: [
+          Plot.line(valuations, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.3 }),
+          Plot.dot(valuations, {
+            x: "date",
+            y: "val",
+            r: 5,
+            fill: (d) => (d.est ? theme.panel : seriesColor(d.series)),
+            stroke: (d) => (d.est ? seriesColor(d.series) : theme.panel),
+            strokeWidth: 1.7,
+            tip: true,
+            title: (d) => `${d.series} (${d.dateStr})\n${fmtUsdB(d.val)}${d.period ? ` · ${d.period}` : ""}${d.note ? `\n${d.note}` : ""}`,
+          }),
+          Plot.text(valuations, {
+            x: "date",
+            y: "val",
+            text: (d) => fmtUsdB(d.val),
+            dx: 7,
+            dy: -5,
+            textAnchor: "start",
+            fontSize: 10,
+            fill: (d) => seriesColor(d.series),
+            stroke: theme.panel,
+            strokeWidth: 3,
+            paintOrder: "stroke",
+          }),
+        ],
+      });
+    },
+  });
+
+  redraw = zoom.redraw;
+  container.appendChild(zoom.element);
+}
+
+/* ==========================================================================
+   TAB 5: INFERENCE COSTS
+   ========================================================================== */
+async function renderInferenceCostsTab(container, params) {
+  const { meta, costs } = await loadFinData();
+  const state = {
+    xMode: params.x === "time" ? "time" : "eci",
+    minEci: ["0", "125", "135", "145"].includes(params.eci) ? Number(params.eci) : 135,
+  };
+  let redraw = () => {};
+
+  const legend = el(
+    "div",
+    { class: "pers-legend" },
+    ...["Anthropic", "OpenAI", "Google DeepMind", "DeepSeek", "Alibaba", "xAI"].map((lab) =>
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor(lab) } }), lab)
+    )
+  );
+
+  const zoom = renderZoomFrame({
+    title: "Benchmark Inference Cost Index vs Capability (ECI) and Time",
+    subtitle:
+      "Log-linear benchmark-run cost index fitted across 659 model-benchmark pairs (15 benchmarks, R² = 0.952; includes reasoning token overhead). Switch to Release Date to track the declining cost floor for models above a fixed ECI capability threshold.",
+    datasetId: DATASET_ID,
+    primaryFile: "inference_costs.csv",
+    meta,
+    legendNode: legend,
+    backAction: { label: "Overview", onClick: () => navigate("financials", "overview") },
+    controls: [
+      segmentedControl(
+        "X-axis",
+        [
+          { value: "eci", label: "Capability (ECI)" },
+          { value: "time", label: "Release date (fixed ECI floor)" },
+        ],
+        state.xMode,
+        (v) => {
+          state.xMode = v;
+          replaceParams({ x: v === "eci" ? "" : v });
+          redraw();
+        }
+      ),
+      selectControl(
+        "Min ECI filter",
+        [
+          { value: "0", label: "All models" },
+          { value: "125", label: "ECI ≥ 125" },
+          { value: "135", label: "ECI ≥ 135" },
+          { value: "145", label: "ECI ≥ 145" },
+        ],
+        String(state.minEci),
+        (v) => {
+          state.minEci = Number(v);
+          redraw();
+        }
+      ),
+    ],
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      const rows = costs.filter((c) => c.cost > 0 && (state.minEci === 0 || (c.eci !== null && c.eci >= state.minEci)));
+      const plotted = state.xMode === "eci" ? rows.filter((c) => c.eci !== null) : rows;
+      if (!plotted.length) return el("div", { style: { padding: "32px", textAlign: "center" } }, "No models match this ECI filter.");
+
+      const marks = [
+        Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
+        Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 }),
+      ];
+
+      if (state.xMode === "time") {
+        // Running minimum (cheapest model meeting minEci threshold over time)
+        const floor = [];
+        let best = Infinity;
+        for (const r of [...plotted].sort((a, b) => a.date - b.date)) {
+          if (r.cost < best) {
+            best = r.cost;
+            floor.push(r);
+          }
+        }
+        marks.push(
+          Plot.line(floor, { x: "date", y: "cost", stroke: theme.ink, strokeWidth: 2, curve: "step-after" })
+        );
+      }
+
+      marks.push(
+        Plot.dot(plotted, {
+          x: state.xMode === "eci" ? "eci" : "date",
+          y: "cost",
+          r: 4.2,
+          fill: (d) => getLabColor(d.lab),
+          stroke: theme.panel,
+          strokeWidth: 0.9,
+          fillOpacity: 0.85,
+          tip: true,
+          title: (d) =>
+            `${d.model} (${d.lab})\nDate: ${d.dateStr}${d.eci !== null ? `\nECI: ${d.eci.toFixed(1)}` : ""}\nRelative benchmark cost: ${d.cost.toFixed(3)}× (${d.nBench} benches)`,
+        })
+      );
+
+      return Plot.plot({
+        width,
+        height: 440,
+        marginLeft: 58,
+        marginRight: 28,
+        marginTop: 18,
+        marginBottom: 40,
+        style: plotStyle(),
+        x: state.xMode === "eci" ? { label: "Epoch ECI score" } : { type: "utc", label: "Model release date" },
+        y: { type: "log", label: "Relative benchmark-run cost index (log scale)" },
+        marks,
+      });
+    },
+  });
+
+  redraw = zoom.redraw;
+  container.appendChild(zoom.element);
 }
 
 export const financialsDashboard = {
@@ -59,57 +730,9 @@ export const financialsDashboard = {
   defaultTab: "overview",
   tabs: [
     { id: "overview", label: "Overview", kind: "facet", render: renderOverview },
-    {
-      id: "revenue",
-      label: "Lab Revenue",
-      kind: "zoom",
-      render: makeZoomPlaceholder({
-        title: "Frontier Lab Annualized Revenue (ARR)",
-        subtitle: "Reported and attributed annualized revenue trajectories by lab (fixed lab hex colors).",
-        plannedChart: "Multi-lab log/linear time-series with source annotation per data point.",
-        targetDatasetId: "financials-lab-arr",
-        sourceHint: "tom-dashboard / Epoch / earnings & press reports",
-        plannedControls: ["Log / linear axis", "Lab filter pills", "Show reported vs estimated"],
-      }),
-    },
-    {
-      id: "capex",
-      label: "Capex",
-      kind: "zoom",
-      render: makeZoomPlaceholder({
-        title: "Hyperscaler Capital Expenditure",
-        subtitle: "Quarterly and trailing-12-month capital expenditure across major cloud / AI infrastructure providers.",
-        plannedChart: "Stacked area or multi-line quarterly series (nominal USD and % of revenue).",
-        targetDatasetId: "financials-hyperscaler-capex",
-        sourceHint: "SEC filings / tom-dashboard",
-        plannedControls: ["Quarterly / TTM", "USD vs % of revenue", "Company selector"],
-      }),
-    },
-    {
-      id: "valuations",
-      label: "Valuations",
-      kind: "zoom",
-      render: makeZoomPlaceholder({
-        title: "AI Lab Valuations & Funding Rounds",
-        subtitle: "Post-money valuations and revenue multiples across private frontier AI labs.",
-        plannedChart: "Log-scale valuation timeline with round-size encoding and valuation/ARR multiple toggle.",
-        targetDatasetId: "financials-valuations",
-        sourceHint: "tom-dashboard",
-        plannedControls: ["Valuation vs Val/ARR multiple", "Lab filter pills"],
-      }),
-    },
-    {
-      id: "inference-costs",
-      label: "Inference Costs",
-      kind: "zoom",
-      render: makeZoomPlaceholder({
-        title: "Inference Price Frontier at Fixed Capability",
-        subtitle: "API cost per million tokens and benchmark run cost holding ECI fixed.",
-        plannedChart: "Log-scale cost-per-run / $/M tokens decline curves by ECI tier.",
-        targetDatasetId: "financials-inference-prices",
-        sourceHint: "tecunningham/eci-benchmark-logodds/data/cost_index.json & cost_time.json",
-        plannedControls: ["Capability tier (ECI threshold)", "Input / output / blended price", "Lab filter pills"],
-      }),
-    },
+    { id: "revenue", label: "Lab Revenue", kind: "zoom", render: renderRevenueTab },
+    { id: "capex", label: "Capex", kind: "zoom", render: renderCapexTab },
+    { id: "valuations", label: "Valuations", kind: "zoom", render: renderValuationsTab },
+    { id: "inference-costs", label: "Inference Costs", kind: "zoom", render: renderInferenceCostsTab },
   ],
 };

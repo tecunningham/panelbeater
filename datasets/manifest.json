@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_count": 10,
+  "dataset_count": 12,
   "by_dashboard": {
     "benchmarks": [
       "capability-indices",
@@ -16,9 +16,14 @@
     "econ-forecasts": [
       "econ-forecasts"
     ],
+    "financials": [
+      "ai-financials"
+    ],
     "labs": [
+      "ai-financials",
       "capability-indices",
       "eci-frontier",
+      "lab-rd-metrics",
       "metr-time-horizon",
       "perplexity-metrics"
     ],
@@ -30,6 +35,153 @@
     ]
   },
   "datasets": [
+    {
+      "id": "ai-financials",
+      "title": "AI Lab Revenue, Hyperscaler Capex, Valuations & Inference Cost Index",
+      "short_title": "AI Financials & Inference Costs",
+      "metric": "Frontier lab ARR ($B), quarterly hyperscaler capex ($B), post-money valuations ($B), AI topline investment vs revenue, and model benchmark inference cost index",
+      "unit": "USD billions ($B) & relative cost index",
+      "cadence": "quarterly / event-driven",
+      "coverage": "2021-05 to 2026-12 (revenue, capex, valuations, topline, 217-model inference cost index)",
+      "as_of": "2026-12-13",
+      "source_name": "METR tom-dashboard (SEC filings & press disclosures) & tecunningham/eci-benchmark-logodds",
+      "source_url": "https://metr.github.io/tom-dashboard/#finances",
+      "citation": "Compiled from METR tom-dashboard (updated 3 Dec 2026: OpenAI, Anthropic, xAI disclosures; SEC 10-Q/10-K filings for Amazon, Alphabet, Microsoft, Meta, Oracle; Nvidia data center revenue; US Census data-center construction) and Cunningham (2026-12-04) eci-benchmark-logodds cost_time.json.",
+      "license": "Public research compilation",
+      "method": "Deterministic offline extraction from archived JSONs. Excludes fitted trend overlays so all trend/growth calculations are performed transparently from primary observations. Inference cost index fits a log-linear model across 659 model-benchmark cost pairs (15 benchmarks, R²=0.952).",
+      "limitations": [
+        "Private lab ARR and post-money valuations rely on press and investor disclosures (tagged is_estimate=true where uncertain or secondary).",
+        "Hyperscaler capex reflects total company capital expenditure (dominated by, but not exclusively, AI data centers).",
+        "Benchmark inference cost index measures full benchmark-run cost including reasoning tokens, not raw per-token list price alone."
+      ],
+      "dashboards": [
+        "financials",
+        "labs"
+      ],
+      "files": [
+        {
+          "path": "revenue.csv",
+          "role": "primary",
+          "description": "Frontier lab annualized revenue run-rates (OpenAI, Anthropic, combined, and Menlo enterprise spend) in USD billions.",
+          "columns": [
+            "date",
+            "series",
+            "value_usd_b",
+            "period",
+            "is_estimate",
+            "note"
+          ],
+          "rows": 35,
+          "bytes": 2048
+        },
+        {
+          "path": "capex.csv",
+          "role": "auxiliary",
+          "description": "Quarterly capital expenditure ($B) for Amazon, Alphabet, Microsoft, Meta, and Oracle.",
+          "columns": [
+            "date",
+            "series",
+            "value_usd_b",
+            "period",
+            "is_estimate",
+            "note"
+          ],
+          "rows": 95,
+          "bytes": 2991
+        },
+        {
+          "path": "valuations.csv",
+          "role": "auxiliary",
+          "description": "Post-money valuations ($B) for OpenAI, Anthropic, and xAI.",
+          "columns": [
+            "date",
+            "series",
+            "value_usd_b",
+            "period",
+            "is_estimate",
+            "note"
+          ],
+          "rows": 23,
+          "bytes": 1293
+        },
+        {
+          "path": "topline.csv",
+          "role": "auxiliary",
+          "description": "Macro AI investment vs revenue comparison (Big-4 capex, Nvidia DC revenue, US DC construction, OpenAI+Anthropic ARR).",
+          "columns": [
+            "date",
+            "series",
+            "value_usd_b",
+            "period",
+            "is_estimate",
+            "note"
+          ],
+          "rows": 104,
+          "bytes": 5175
+        },
+        {
+          "path": "inference_costs.csv",
+          "role": "auxiliary",
+          "description": "Model-level benchmark inference cost index across 217 models from eci-benchmark-logodds.",
+          "columns": [
+            "model",
+            "lab",
+            "date",
+            "cost_index",
+            "n_benchmarks"
+          ],
+          "rows": 217,
+          "bytes": 9437
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "ai-topline.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/ai-topline.json",
+            "retrieved_at": "",
+            "bytes": 14746,
+            "sha256_short": "d45805b8100a",
+            "content_type": ""
+          },
+          {
+            "filename": "capex.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/capex.json",
+            "retrieved_at": "",
+            "bytes": 10409,
+            "sha256_short": "33226950419a",
+            "content_type": ""
+          },
+          {
+            "filename": "cost_time.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/cost_time.json",
+            "retrieved_at": "",
+            "bytes": 106468,
+            "sha256_short": "3f78b94d09f6",
+            "content_type": ""
+          },
+          {
+            "filename": "revenue.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/revenue.json",
+            "retrieved_at": "",
+            "bytes": 10399,
+            "sha256_short": "20b733061a22",
+            "content_type": ""
+          },
+          {
+            "filename": "valuations.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/valuations.json",
+            "retrieved_at": "",
+            "bytes": 6207,
+            "sha256_short": "64a3004e1a11",
+            "content_type": ""
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
     {
       "id": "algorithms-nanogpt",
       "title": "modded-nanogpt Training Speedrun Records",
@@ -591,6 +743,132 @@
             "bytes": 50247,
             "sha256_short": "e0c71a576ba5",
             "content_type": "text/html"
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
+      "id": "lab-rd-metrics",
+      "title": "Frontier Lab AI R&D Spend, Compute Composition & Staff Productivity Uplift",
+      "short_title": "Lab AI R&D & Uplift Metrics",
+      "metric": "Annualized R&D spend ($B), compute vs non-compute breakdown, personnel cost, and self-reported / RCT coding productivity uplift multiplier (×)",
+      "unit": "USD billions ($B) & productivity multiplier (×)",
+      "cadence": "event / quarterly",
+      "coverage": "2022 to 2026-11 (Anthropic R&D & P&L disclosures; Anthropic & literature productivity uplift)",
+      "as_of": "2026-12-13",
+      "source_name": "METR tom-dashboard (Anthropic R&D disclosures, METR AI R&D assessment, productivity literature)",
+      "source_url": "https://metr.github.io/tom-dashboard/#anthropic",
+      "citation": "Compiled from METR tom-dashboard (updated 3 Dec 2026), METR (2026-11-05) Independent assessment of AI R&D acceleration at Anthropic, Imas & Garicano (Dec 2026), and empirical coding-uplift RCTs/surveys.",
+      "license": "Public research compilation",
+      "method": "Deterministic offline parse of archived tom-dashboard JSON charts covering Anthropic R&D run-rate, P&L operating lines, compute vs non-compute R&D split, cash vs stock-based personnel cost, and productivity uplift studies.",
+      "limitations": [
+        "Detailed R&D compute vs personnel breakdowns are publicly disclosed primarily for Anthropic; comparable OpenAI and Google DeepMind internal R&D splits are not publicly broken out at the same granularity.",
+        "Internal staff uplift polls are self-reported multipliers and differ in methodology from controlled RCTs (explicitly separated by series)."
+      ],
+      "dashboards": [
+        "labs"
+      ],
+      "files": [
+        {
+          "path": "rd_spend.csv",
+          "role": "primary",
+          "description": "Anthropic R&D run-rate, cost of revenue, and P&L operating cost lines ($B).",
+          "columns": [
+            "lab",
+            "table",
+            "date",
+            "metric",
+            "value_usd_b",
+            "period",
+            "note"
+          ],
+          "rows": 55,
+          "bytes": 4039
+        },
+        {
+          "path": "rd_breakdown.csv",
+          "role": "auxiliary",
+          "description": "Anthropic R&D compute vs non-compute and personnel cash vs stock-based compensation ($B).",
+          "columns": [
+            "lab",
+            "group",
+            "order",
+            "period",
+            "component",
+            "value_usd_b"
+          ],
+          "rows": 22,
+          "bytes": 1228
+        },
+        {
+          "path": "uplift.csv",
+          "role": "auxiliary",
+          "description": "Anthropic staff productivity uplift surveys alongside external field RCTs, quasi-experiments, and developer surveys (× multiplier).",
+          "columns": [
+            "date",
+            "lab",
+            "series",
+            "multiplier_x",
+            "label",
+            "is_estimate",
+            "note"
+          ],
+          "rows": 24,
+          "bytes": 3117
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "ant-pnl.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/ant-pnl.json",
+            "retrieved_at": "",
+            "bytes": 7387,
+            "sha256_short": "8eea06675f54",
+            "content_type": ""
+          },
+          {
+            "filename": "compute-multiplier.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/compute-multiplier.json",
+            "retrieved_at": "",
+            "bytes": 6047,
+            "sha256_short": "8cf22be98f4d",
+            "content_type": ""
+          },
+          {
+            "filename": "personnel.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/personnel.json",
+            "retrieved_at": "",
+            "bytes": 4358,
+            "sha256_short": "c6529087e9f8",
+            "content_type": ""
+          },
+          {
+            "filename": "rd-composition.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/rd-composition.json",
+            "retrieved_at": "",
+            "bytes": 4303,
+            "sha256_short": "388d261fffbb",
+            "content_type": ""
+          },
+          {
+            "filename": "rd-run-rate.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/rd-run-rate.json",
+            "retrieved_at": "",
+            "bytes": 8592,
+            "sha256_short": "c2227e842b93",
+            "content_type": ""
+          },
+          {
+            "filename": "uplift.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/uplift.json",
+            "retrieved_at": "",
+            "bytes": 12470,
+            "sha256_short": "d98ef55c6cd6",
+            "content_type": ""
           }
         ],
         "audit_artifacts": []

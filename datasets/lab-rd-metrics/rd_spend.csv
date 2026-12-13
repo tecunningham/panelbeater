@@ -1,0 +1,56 @@
+lab,table,date,metric,value_usd_b,period,note
+Anthropic,anthropic_pnl,2025-03-31,Compute and infrastructure,0.944,,
+Anthropic,anthropic_pnl,2025-06-30,Compute and infrastructure,1.39,,
+Anthropic,anthropic_pnl,2025-09-30,Compute and infrastructure,2.047,,
+Anthropic,anthropic_pnl,2025-12-31,Compute and infrastructure,2.945,,
+Anthropic,anthropic_pnl,2026-03-31,Compute and infrastructure,3.387,,
+Anthropic,anthropic_pnl,2026-06-30,Compute and infrastructure,5.558,,
+Anthropic,anthropic_pnl,2026-09-30,Compute and infrastructure,9.863,,
+Anthropic,anthropic_pnl,2025-03-31,Other operating and administrative,0.125,,
+Anthropic,anthropic_pnl,2025-06-30,Other operating and administrative,0.181,,
+Anthropic,anthropic_pnl,2025-09-30,Other operating and administrative,0.233,,
+Anthropic,anthropic_pnl,2025-12-31,Other operating and administrative,0.873,,
+Anthropic,anthropic_pnl,2026-03-31,Other operating and administrative,0.683,,
+Anthropic,anthropic_pnl,2026-06-30,Other operating and administrative,1.031,,
+Anthropic,anthropic_pnl,2026-09-30,Other operating and administrative,3.588,,
+Anthropic,anthropic_pnl,2025-03-31,Personnel,0.218,,
+Anthropic,anthropic_pnl,2025-06-30,Personnel,0.32,,
+Anthropic,anthropic_pnl,2025-09-30,Personnel,0.489,,
+Anthropic,anthropic_pnl,2025-12-31,Personnel,0.812,,
+Anthropic,anthropic_pnl,2026-03-31,Personnel,1.295,,
+Anthropic,anthropic_pnl,2026-06-30,Personnel,1.857,,
+Anthropic,anthropic_pnl,2026-09-30,Personnel,1.711,,
+Anthropic,anthropic_pnl,2025-03-31,Revenue,0.376,,
+Anthropic,anthropic_pnl,2025-06-30,Revenue,0.787,,
+Anthropic,anthropic_pnl,2025-09-30,Revenue,1.382,,
+Anthropic,anthropic_pnl,2025-12-31,Revenue,2.04,,
+Anthropic,anthropic_pnl,2026-03-31,Revenue,4.731,,
+Anthropic,anthropic_pnl,2026-06-30,Revenue,11.555,,
+Anthropic,anthropic_pnl,2026-09-30,Revenue,16.956,,
+Anthropic,anthropic_pnl,2025-03-31,"Sales, marketing and partnerships",0.024,,
+Anthropic,anthropic_pnl,2025-06-30,"Sales, marketing and partnerships",0.096,,
+Anthropic,anthropic_pnl,2025-09-30,"Sales, marketing and partnerships",0.202,,
+Anthropic,anthropic_pnl,2025-12-31,"Sales, marketing and partnerships",0.246,,
+Anthropic,anthropic_pnl,2026-03-31,"Sales, marketing and partnerships",1.033,,
+Anthropic,anthropic_pnl,2026-06-30,"Sales, marketing and partnerships",2.135,,
+Anthropic,anthropic_pnl,2026-09-30,"Sales, marketing and partnerships",2.361,,
+Anthropic,anthropic_pnl,2025-03-31,Total operating expenses,1.311,,
+Anthropic,anthropic_pnl,2025-06-30,Total operating expenses,1.987,,
+Anthropic,anthropic_pnl,2025-09-30,Total operating expenses,4.471,,"Includes the $1,500 million Bartz settlement"
+Anthropic,anthropic_pnl,2025-12-31,Total operating expenses,4.876,,
+Anthropic,anthropic_pnl,2026-03-31,Total operating expenses,6.398,,
+Anthropic,anthropic_pnl,2026-06-30,Total operating expenses,10.581,,
+Anthropic,anthropic_pnl,2026-09-30,Total operating expenses,17.523,,
+Anthropic,rd_run_rate,2024-07-01,Cost of revenue,0.752,2024,$752M for the year
+Anthropic,rd_run_rate,2025-04-01,Cost of revenue,2.04,"H1 2025, x2","$1,019M in the half"
+Anthropic,rd_run_rate,2025-08-15,Cost of revenue,3.11,"Q3 2025, x4","$1,796M for nine months less $1,019M"
+Anthropic,rd_run_rate,2025-11-15,Cost of revenue,3.91,"Q4 2025, x4","$2,773M for the year less $1,796M"
+Anthropic,rd_run_rate,2026-04-01,Cost of revenue,4.76,"H1 2026, x2","$2,380M in the half"
+Anthropic,rd_run_rate,2026-08-15,Cost of revenue,9.73,"Q3 2026, x4","$4,812M for nine months less $2,380M"
+Anthropic,rd_run_rate,2023-07-01,R&D,0.422,2023,$422M for the year
+Anthropic,rd_run_rate,2024-07-01,R&D,2.275,2024,"$2,275M for the year"
+Anthropic,rd_run_rate,2025-04-01,R&D,3.7,"H1 2025, x2","$1,850M in the half"
+Anthropic,rd_run_rate,2025-08-15,R&D,6.98,"Q3 2025, x4","$3,594M for nine months less $1,850M"
+Anthropic,rd_run_rate,2025-11-15,R&D,10.98,"Q4 2025, x4","$6,338M for the year less $3,594M"
+Anthropic,rd_run_rate,2026-04-01,R&D,19.48,"H1 2026, x2","$9,741M in the half"
+Anthropic,rd_run_rate,2026-08-15,R&D,38,"Q3 2026, x4","$19,240M for nine months less $9,741M"

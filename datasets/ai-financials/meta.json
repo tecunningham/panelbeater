@@ -1,0 +1,56 @@
+{
+  "id": "ai-financials",
+  "title": "AI Lab Revenue, Hyperscaler Capex, Valuations & Inference Cost Index",
+  "short_title": "AI Financials & Inference Costs",
+  "metric": "Frontier lab ARR ($B), quarterly hyperscaler capex ($B), post-money valuations ($B), AI topline investment vs revenue, and model benchmark inference cost index",
+  "unit": "USD billions ($B) & relative cost index",
+  "cadence": "quarterly / event-driven",
+  "coverage": "2021-05 to 2026-12 (revenue, capex, valuations, topline, 217-model inference cost index)",
+  "as_of": "2026-12-13",
+  "source_name": "METR tom-dashboard (SEC filings & press disclosures) & tecunningham/eci-benchmark-logodds",
+  "source_url": "https://metr.github.io/tom-dashboard/#finances",
+  "citation": "Compiled from METR tom-dashboard (updated 3 Dec 2026: OpenAI, Anthropic, xAI disclosures; SEC 10-Q/10-K filings for Amazon, Alphabet, Microsoft, Meta, Oracle; Nvidia data center revenue; US Census data-center construction) and Cunningham (2026-12-04) eci-benchmark-logodds cost_time.json.",
+  "license": "Public research compilation",
+  "method": "Deterministic offline extraction from archived JSONs. Excludes fitted trend overlays so all trend/growth calculations are performed transparently from primary observations. Inference cost index fits a log-linear model across 659 model-benchmark cost pairs (15 benchmarks, R²=0.952).",
+  "limitations": [
+    "Private lab ARR and post-money valuations rely on press and investor disclosures (tagged is_estimate=true where uncertain or secondary).",
+    "Hyperscaler capex reflects total company capital expenditure (dominated by, but not exclusively, AI data centers).",
+    "Benchmark inference cost index measures full benchmark-run cost including reasoning tokens, not raw per-token list price alone."
+  ],
+  "dashboards": [
+    "financials",
+    "labs"
+  ],
+  "files": [
+    {
+      "path": "revenue.csv",
+      "role": "primary",
+      "description": "Frontier lab annualized revenue run-rates (OpenAI, Anthropic, combined, and Menlo enterprise spend) in USD billions."
+    },
+    {
+      "path": "capex.csv",
+      "role": "auxiliary",
+      "description": "Quarterly capital expenditure ($B) for Amazon, Alphabet, Microsoft, Meta, and Oracle."
+    },
+    {
+      "path": "valuations.csv",
+      "role": "auxiliary",
+      "description": "Post-money valuations ($B) for OpenAI, Anthropic, and xAI."
+    },
+    {
+      "path": "topline.csv",
+      "role": "auxiliary",
+      "description": "Macro AI investment vs revenue comparison (Big-4 capex, Nvidia DC revenue, US DC construction, OpenAI+Anthropic ARR)."
+    },
+    {
+      "path": "inference_costs.csv",
+      "role": "auxiliary",
+      "description": "Model-level benchmark inference cost index across 217 models from eci-benchmark-logodds."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}

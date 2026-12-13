@@ -1,0 +1,24 @@
+date,series,value_usd_b,period,is_estimate,note
+2021-05-28,Anthropic,0.67,Series A,false,
+2022-04-29,Anthropic,3.7,Series B,false,
+2023-05-23,Anthropic,4.5,Series C,false,
+2024-01-11,Anthropic,18.4,"Series D, CNBC",false,
+2025-03-03,Anthropic,61.5,Series E,false,
+2025-09-02,Anthropic,183,Series F,false,
+2026-02-12,Anthropic,380,Series G,false,
+2026-05-28,Anthropic,965,Series H,false,
+2026-11-19,Anthropic,1500,,true,"Initial public offering at $83.00 a share; the $1.5 trillion valuation is Epoch's figure, which we did not check against a share count"
+2021-07-01,OpenAI,14,,true,Employee share sale reported by the Wall Street Journal; Epoch rates it uncertain
+2023-04-26,OpenAI,27,Reuters,false,
+2024-02-16,OpenAI,80,"Share sale, New York Times",false,
+2024-10-02,OpenAI,157,OpenAI announcement,false,
+2025-03-31,OpenAI,300,CNBC,false,
+2025-10-01,OpenAI,500,"Share sale, Wall Street Journal",false,
+2026-02-27,OpenAI,840,OpenAI announcement,false,
+2026-03-31,OpenAI,852,OpenAI announcement,false,
+2026-11-12,OpenAI,1250,,true,"CNBC report of a $15B raise; Epoch rates it likely, not confirmed by OpenAI"
+2024-05-27,xAI,24,Series B,false,
+2024-11-20,xAI,45,Series C,false,
+2025-03-28,xAI,113,"Combined with X, CNBC",false,
+2025-06-30,xAI,150,CNBC,false,
+2026-01-06,xAI,230,Series E,false,

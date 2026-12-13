@@ -1,0 +1,25 @@
+date,lab,series,multiplier_x,label,is_estimate,note
+2025-02-19,Anthropic,Targeted survey (hours saved),1.23,Claude 3.7 Sonnet,true,Read off METR's figure; METR's text says about 1.2x
+2025-05-19,Anthropic,Targeted survey (hours saved),1.33,Claude Opus 4,true,Read off METR's figure
+2025-11-19,Anthropic,Adjusted to broad-poll scale,2.42,Claude Opus 4.5,true,Read off METR's figure; METR's rescaling of the targeted-survey answer
+2025-11-19,Anthropic,Targeted survey (% increase),2.58,Claude Opus 4.5,true,Read off METR's figure
+2026-01-24,Anthropic,Broad Slack poll,2.85,Claude Opus 4.6,true,Read off METR's figure
+2026-01-24,Anthropic,Targeted survey (% increase),2.18,Claude Opus 4.6,true,Read off METR's figure
+2026-04-01,Anthropic,Broad Slack poll,3.95,Claude Mythos Preview,true,Read off METR's figure
+2026-06-01,Anthropic,Broad Slack poll,5.18,Claude Mythos 5,true,Read off METR's figure
+2026-09-25,Anthropic,Broad Slack poll,12.3,Internal Model 4,true,Read off METR's figure; METR's text says about 12x in October 2026
+2022-05-01,External literature,Other studies: quasi-experiment,1.46,Yeverechyahu et al. (2024),true,Read off METR's literature figure
+2023-04-14,External literature,Other studies: field experiment or RCT,1.26,Cui et al. (2024),true,Read off METR's literature figure
+2023-10-01,External literature,Other studies: field experiment or RCT,1.09,Gao et al. (2024),true,Read off METR's literature figure
+2023-10-14,External literature,Other studies: quasi-experiment,1.5,Gambacorta et al. (2026),true,Read off METR's literature figure
+2025-03-15,External literature,Other studies: survey or self-report,1.47,Becker (2026) retrodictions,true,Read off METR's literature figure
+2025-04-01,External literature,Other studies: field experiment or RCT,0.84,Becker et al. (2025) RCT,true,Read off METR's literature figure
+2025-04-01,External literature,Other studies: survey or self-report,1.25,Becker et al. (2025) retrodictions,true,Read off METR's literature figure
+2025-08-15,External literature,Other studies: survey or self-report,1.5,Huang et al. (2025),true,Read off METR's literature figure
+2025-11-15,External literature,Other studies: field experiment or RCT,1.04,"Becker et al. (2026) RCT, new developers",true,Read off METR's literature figure
+2025-11-15,External literature,Other studies: field experiment or RCT,1.22,"Becker et al. (2026) RCT, repeat developers",true,Read off METR's literature figure
+2025-11-17,External literature,Other studies: survey or self-report,2,Claude Opus 4.5 System Card,true,Read off METR's literature figure
+2026-01-29,External literature,Other studies: survey or self-report,2,Claude Opus 4.6 System Card,true,Read off METR's literature figure
+2026-03-15,External literature,Other studies: survey or self-report,2.01,Becker (2026) value measure,true,Read off METR's literature figure
+2026-03-15,External literature,Other studies: survey or self-report,2.86,Becker (2026) speed measure,true,Read off METR's literature figure
+2026-04-01,External literature,Other studies: survey or self-report,4,Claude Mythos System Card,true,Read off METR's literature figure

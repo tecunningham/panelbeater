@@ -1,0 +1,23 @@
+lab,group,order,period,component,value_usd_b
+Anthropic,rd_composition,0,2024,Compute,1.77
+Anthropic,rd_composition,1,H1 25,Compute,2.63
+Anthropic,rd_composition,2,Q3 25,Compute,5.08
+Anthropic,rd_composition,3,Q4 25,Compute,7.88
+Anthropic,rd_composition,4,H1 26,Compute,13.13
+Anthropic,rd_composition,5,Q3 26,Compute,29.72
+Anthropic,rd_composition,0,2024,Non-compute,0.51
+Anthropic,rd_composition,1,H1 25,Non-compute,1.07
+Anthropic,rd_composition,2,Q3 25,Non-compute,1.9
+Anthropic,rd_composition,3,Q4 25,Non-compute,3.1
+Anthropic,rd_composition,4,H1 26,Non-compute,6.35
+Anthropic,rd_composition,5,Q3 26,Non-compute,8.27
+Anthropic,personnel_cost,0,2024,Cash pay and benefits,0.26
+Anthropic,personnel_cost,1,H1 25,Cash pay and benefits,0.5
+Anthropic,personnel_cost,2,H2 25,Cash pay and benefits,0.77
+Anthropic,personnel_cost,3,H1 26,Cash pay and benefits,1.9
+Anthropic,personnel_cost,4,Q3 26,Cash pay and benefits,2.44
+Anthropic,personnel_cost,0,2024,Stock-based compensation,0.19
+Anthropic,personnel_cost,1,H1 25,Stock-based compensation,0.57
+Anthropic,personnel_cost,2,H2 25,Stock-based compensation,1.83
+Anthropic,personnel_cost,3,H1 26,Stock-based compensation,4.4
+Anthropic,personnel_cost,4,Q3 26,Stock-based compensation,4.4

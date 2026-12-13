@@ -1,0 +1,45 @@
+{
+  "dataset": "ai-financials",
+  "sources": [
+    {
+      "filename": "ai-topline.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/ai-topline.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 14746,
+      "sha256": "d45805b8100a0f7638103efc6cbb90078ccb133d673f2f0c4a659951198069b5",
+      "notes": "Archived primary source (ai-topline.json)"
+    },
+    {
+      "filename": "capex.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/capex.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 10409,
+      "sha256": "33226950419a7eba4ddaaa7c8e42a81aa8b129884ad35ceb2424cf2f3a5c78d9",
+      "notes": "Archived primary source (capex.json)"
+    },
+    {
+      "filename": "cost_time.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/cost_time.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 106468,
+      "sha256": "3f78b94d09f6743154bff45b2be6b0cc32397ce86b90e3ef1fff493eb28d1715",
+      "notes": "Archived primary source (cost_time.json)"
+    },
+    {
+      "filename": "revenue.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/revenue.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 10399,
+      "sha256": "20b733061a22c92f3a07583bafd92bc34970c2aebc5f499e8007a600b2da4bac",
+      "notes": "Archived primary source (revenue.json)"
+    },
+    {
+      "filename": "valuations.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/valuations.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 6207,
+      "sha256": "64a3004e1a1123f341d5315d38a3f13d4a186ac4602d7d8d8b8dd239cbae0b41",
+      "notes": "Archived primary source (valuations.json)"
+    }
+  ]
+}

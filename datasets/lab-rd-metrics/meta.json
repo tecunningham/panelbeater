@@ -1,0 +1,44 @@
+{
+  "id": "lab-rd-metrics",
+  "title": "Frontier Lab AI R&D Spend, Compute Composition & Staff Productivity Uplift",
+  "short_title": "Lab AI R&D & Uplift Metrics",
+  "metric": "Annualized R&D spend ($B), compute vs non-compute breakdown, personnel cost, and self-reported / RCT coding productivity uplift multiplier (×)",
+  "unit": "USD billions ($B) & productivity multiplier (×)",
+  "cadence": "event / quarterly",
+  "coverage": "2022 to 2026-11 (Anthropic R&D & P&L disclosures; Anthropic & literature productivity uplift)",
+  "as_of": "2026-12-13",
+  "source_name": "METR tom-dashboard (Anthropic R&D disclosures, METR AI R&D assessment, productivity literature)",
+  "source_url": "https://metr.github.io/tom-dashboard/#anthropic",
+  "citation": "Compiled from METR tom-dashboard (updated 3 Dec 2026), METR (2026-11-05) Independent assessment of AI R&D acceleration at Anthropic, Imas & Garicano (Dec 2026), and empirical coding-uplift RCTs/surveys.",
+  "license": "Public research compilation",
+  "method": "Deterministic offline parse of archived tom-dashboard JSON charts covering Anthropic R&D run-rate, P&L operating lines, compute vs non-compute R&D split, cash vs stock-based personnel cost, and productivity uplift studies.",
+  "limitations": [
+    "Detailed R&D compute vs personnel breakdowns are publicly disclosed primarily for Anthropic; comparable OpenAI and Google DeepMind internal R&D splits are not publicly broken out at the same granularity.",
+    "Internal staff uplift polls are self-reported multipliers and differ in methodology from controlled RCTs (explicitly separated by series)."
+  ],
+  "dashboards": [
+    "labs"
+  ],
+  "files": [
+    {
+      "path": "rd_spend.csv",
+      "role": "primary",
+      "description": "Anthropic R&D run-rate, cost of revenue, and P&L operating cost lines ($B)."
+    },
+    {
+      "path": "rd_breakdown.csv",
+      "role": "auxiliary",
+      "description": "Anthropic R&D compute vs non-compute and personnel cash vs stock-based compensation ($B)."
+    },
+    {
+      "path": "uplift.csv",
+      "role": "auxiliary",
+      "description": "Anthropic staff productivity uplift surveys alongside external field RCTs, quasi-experiments, and developer surveys (× multiplier)."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}

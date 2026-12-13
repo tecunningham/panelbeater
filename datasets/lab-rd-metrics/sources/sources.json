@@ -1,0 +1,53 @@
+{
+  "dataset": "lab-rd-metrics",
+  "sources": [
+    {
+      "filename": "ant-pnl.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/ant-pnl.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 7387,
+      "sha256": "8eea06675f542d911ba36ef8c72dcf559537bef9bbc88f245ba5e30a4d0e663d",
+      "notes": "Archived primary source (ant-pnl.json)"
+    },
+    {
+      "filename": "compute-multiplier.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/compute-multiplier.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 6047,
+      "sha256": "8cf22be98f4d3b931472aa6dba0b540f373afb728fc69654145aa54a166a687f",
+      "notes": "Archived primary source (compute-multiplier.json)"
+    },
+    {
+      "filename": "personnel.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/personnel.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 4358,
+      "sha256": "c6529087e9f858052f883d1da9a99419a4007be3ef672e36d36a62d8609b10e9",
+      "notes": "Archived primary source (personnel.json)"
+    },
+    {
+      "filename": "rd-composition.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/rd-composition.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 4303,
+      "sha256": "388d261fffbb01a66862bb2de04e797dde916cb907073d8dff4f20550a874b1e",
+      "notes": "Archived primary source (rd-composition.json)"
+    },
+    {
+      "filename": "rd-run-rate.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/rd-run-rate.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 8592,
+      "sha256": "c2227e842b939dd6098b93caefe9c00d6bbf26d441953b99e73c9b2da303871a",
+      "notes": "Archived primary source (rd-run-rate.json)"
+    },
+    {
+      "filename": "uplift.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/uplift.json",
+      "fetched_at": "2026-12-13T17:56:23Z",
+      "bytes": 12470,
+      "sha256": "d98ef55c6cd6f5b9f9bc63fc6b1a62de43c80bf741c758434b9a47b41994c225",
+      "notes": "Archived primary source (uplift.json)"
+    }
+  ]
+}

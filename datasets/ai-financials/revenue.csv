@@ -1,0 +1,36 @@
+date,series,value_usd_b,period,is_estimate,note
+2024-12-31,Anthropic,1,,false,
+2025-07-15,Anthropic,5,,false,
+2025-12-31,Anthropic,9,,false,
+2026-03-31,Anthropic,30,,true,Implied by Epoch's combined figure less OpenAI
+2026-05-15,Anthropic,47,,false,
+2026-07-31,Anthropic,65,,false,
+2026-09-30,Anthropic,71,,false,"Implied by the S-1/A: $81B at 31 October is ""up $10 billion from September 30, 2026"""
+2026-10-31,Anthropic,81,,false,"S-1/A, run-rate revenue at 31 October"
+2025-03-31,Anthropic booked revenue x4,1.5,Quarter revenue $376 million,false,
+2025-06-30,Anthropic booked revenue x4,3.1,Quarter revenue $787 million,false,
+2025-09-30,Anthropic booked revenue x4,5.5,"Quarter revenue $1,382 million",false,
+2025-12-31,Anthropic booked revenue x4,8.2,"Quarter revenue $2,040 million",false,
+2026-03-31,Anthropic booked revenue x4,18.9,"Quarter revenue $4,731 million",false,
+2026-06-30,Anthropic booked revenue x4,46.2,"Quarter revenue $11,555 million",false,
+2026-09-30,Anthropic booked revenue x4,67.8,"Quarter revenue $16,956 million",false,
+2023-07-01,Enterprise gen-AI spend (Menlo),1.7,2023 total,false,
+2024-07-01,Enterprise gen-AI spend (Menlo),8.5,2024 total,false,
+2025-07-01,Enterprise gen-AI spend (Menlo),33,2025 total,false,
+2026-09-15,Enterprise gen-AI spend (Menlo),176.8,Sep 2026 run rate,false,
+2023-12-31,OpenAI,2,,false,
+2024-12-31,OpenAI,5.5,,false,
+2025-06-15,OpenAI,10,,false,
+2025-08-01,OpenAI,13,,false,
+2025-12-31,OpenAI,21,,false,
+2026-06-15,OpenAI,25,,false,
+2026-08-13,OpenAI,40,,false,
+2026-09-30,OpenAI,50,,false,
+2024-01-01,OpenAI + Anthropic,2.1,,false,
+2025-01-01,OpenAI + Anthropic,6.5,,false,
+2025-08-01,OpenAI + Anthropic,18,,false,
+2026-01-01,OpenAI + Anthropic,30,,false,
+2026-03-31,OpenAI + Anthropic,55,,false,
+2026-08-15,OpenAI + Anthropic,105,,false,
+2026-09-30,OpenAI + Anthropic,121,,false,OpenAI $50B (press) plus Anthropic $71B (implied by its filing)
+2026-10-31,OpenAI + Anthropic,137,,true,Anthropic $81B reported; OpenAI interpolated between $50B (end September) and its $70B year-end target

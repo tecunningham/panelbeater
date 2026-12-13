@@ -368,7 +368,7 @@ function renderLabDomainsZoom(container, labName, meta, scores, params) {
 
 function makeLabTabRenderer(labName) {
   return async function renderLabTab(container, params) {
-    const [meta, models, scores, idxRows] = await Promise.all([
+    const [meta, models, scores, idxRows, thRows, pplRows, revRows, valRows, capexRows, costRows, rdSpendRows, upliftRows] = await Promise.all([
       getMeta("eci-frontier"),
       loadCsv("eci-frontier", "models.csv", parseModelRow),
       loadCsv("eci-frontier", "scores.csv", parseScoreRow),
@@ -380,6 +380,57 @@ function makeLabTabRenderer(labName) {
         dateStr: r.date,
         score: Number(r.score),
         is_internal: r.is_internal === "true",
+      })),
+      loadCsv("metr-time-horizon", "data.csv", (r) => ({
+        model: r.model,
+        lab: normalizeLab(r.lab),
+        date: new Date(r.date + "T00:00:00Z"),
+        dateStr: r.date,
+        p50: r.p50_min ? Number(r.p50_min) : NaN,
+        is_sota: r.is_sota === "true",
+      })),
+      loadCsv("perplexity-metrics", "data.csv", (r) => ({
+        model: r.model,
+        lab: normalizeLab(r.lab),
+        date: new Date(r.date + "T00:00:00Z"),
+        dateStr: r.date,
+        ppl: Number(r.log_perplexity),
+        is_est: r.is_estimate === "true",
+        is_internal: r.is_internal === "true",
+      })),
+      loadCsv("ai-financials", "revenue.csv", (r) => ({
+        series: r.series,
+        date: new Date(r.date + "T00:00:00Z"),
+        val: Number(r.value_usd_b),
+      })),
+      loadCsv("ai-financials", "valuations.csv", (r) => ({
+        series: r.series,
+        date: new Date(r.date + "T00:00:00Z"),
+        val: Number(r.value_usd_b),
+      })),
+      loadCsv("ai-financials", "capex.csv", (r) => ({
+        series: r.series,
+        date: new Date(r.date + "T00:00:00Z"),
+        val: Number(r.value_usd_b),
+      })),
+      loadCsv("ai-financials", "inference_costs.csv", (r) => ({
+        model: r.model,
+        lab: normalizeLab(r.lab),
+        date: new Date(r.date + "T00:00:00Z"),
+        cost: Number(r.cost_index),
+      })),
+      loadCsv("lab-rd-metrics", "rd_spend.csv", (r) => ({
+        lab: r.lab,
+        table: r.table,
+        metric: r.metric,
+        date: new Date(r.date + "T00:00:00Z"),
+        val: Number(r.value_usd_b),
+      })),
+      loadCsv("lab-rd-metrics", "uplift.csv", (r) => ({
+        lab: r.lab,
+        series: r.series,
+        date: new Date(r.date + "T00:00:00Z"),
+        val: Number(r.multiplier_x),
       })),
     ]);
 
@@ -611,44 +662,252 @@ function makeLabTabRenderer(labName) {
       // Panel 4: Live internal capability index (AECI / OCI / GCI)
       internalIndexCard,
 
-      // Panels 5–9: Lab-specific AI R&D & resource placeholders
-      renderPlaceholderFacet({
-        title: `${labName} — METR time horizon`,
-        subtitle: "50% & 80% autonomous task duration over time (log)",
-        chartType: "log time-series",
-        targetDatasetId: "metr-time-horizon",
-        sourceHint: "METR evals / tom-dashboard",
-        onClick: () => navigate("benchmarks", "time-horizon"),
-      }),
-      renderPlaceholderFacet({
-        title: `${labName} — AI R&D speedup & uplift`,
-        subtitle: "System-card AI R&D benchmarks, staff uplift surveys, autonomous task share",
-        chartType: "time-series",
-        targetDatasetId: `labs-${slug}-rnd`,
-        sourceHint: "tecunningham/ai-rnd-benchmarks",
-      }),
-      renderPlaceholderFacet({
-        title: `${labName} — pretraining loss / perplexity`,
-        subtitle: "Base-model pretraining loss curve over time",
-        chartType: "log time-series",
-        targetDatasetId: `labs-${slug}-loss`,
-        sourceHint: "tecunningham/open-labs / pacing reports",
-      }),
-      renderPlaceholderFacet({
-        title: `${labName} — compute & researchers`,
-        subtitle: "Training FLOPs, cluster capacity, headcount & compute/researcher",
-        chartType: "log time-series",
-        targetDatasetId: `labs-${slug}-resources`,
-        sourceHint: "Epoch Notable Models / open-labs",
-      }),
-      renderPlaceholderFacet({
-        title: `${labName} — ARR & valuation`,
-        subtitle: "Annualized revenue & private valuation rounds",
-        chartType: "log time-series",
-        targetDatasetId: "financials-lab-arr",
-        sourceHint: "tom-dashboard / disclosures",
-        onClick: () => navigate("financials", "revenue"),
-      }),
+      // Panel 5: METR Time Horizon (live)
+      (() => {
+        const labTh = thRows.filter((r) => r.lab === labName && Number.isFinite(r.p50) && r.p50 > 0).sort((a, b) => a.date - b.date);
+        const sotaTh = thRows.filter((r) => r.is_sota && Number.isFinite(r.p50) && r.p50 > 0 && r.date >= new Date("2023-01-01T00:00:00Z")).sort((a, b) => a.date - b.date);
+        if (!labTh.length) {
+          return renderFacetCard({
+            title: `${labName} — METR time horizon`,
+            subtitle: "No models in METR-Horizon-v1.1 yet (global SOTA shown)",
+            badge: "global ref",
+            badgeTone: "",
+            footerLeft: "metr-time-horizon",
+            footerRight: "All labs →",
+            onClick: () => navigate("benchmarks", "time-horizon"),
+            renderPlot: (width) => {
+              const theme = getPlotTheme();
+              return Plot.plot({
+                width,
+                height: 165,
+                marginLeft: 42,
+                marginRight: 10,
+                marginTop: 10,
+                marginBottom: 26,
+                style: plotStyle(true),
+                x: { type: "utc", label: null, ticks: 4 },
+                y: { type: "log", label: null, ticks: [1, 15, 60, 240, 960], tickFormat: (m) => (m >= 60 ? `${m / 60}h` : `${m}m`), grid: true },
+                marks: [Plot.line(sotaTh, { x: "date", y: "p50", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.5 })],
+              });
+            },
+          });
+        }
+        const best = [...labTh].sort((a, b) => b.p50 - a.p50)[0];
+        const bestTxt = best.p50 >= 60 ? `${(best.p50 / 60).toFixed(1)}h` : `${Math.round(best.p50)}m`;
+        return renderFacetCard({
+          title: `${labName} — METR time horizon (p50)`,
+          subtitle: `${labTh.length} evaluated models · peak ${best.model} (${bestTxt})`,
+          badge: `peak ${bestTxt}`,
+          badgeTone: "live",
+          footerLeft: "metr-time-horizon",
+          footerRight: "Zoom →",
+          onClick: () => navigate("benchmarks", "time-horizon", { lab: labName }),
+          renderPlot: (width) => {
+            const theme = getPlotTheme();
+            return Plot.plot({
+              width,
+              height: 165,
+              marginLeft: 42,
+              marginRight: 10,
+              marginTop: 10,
+              marginBottom: 26,
+              style: plotStyle(true),
+              x: { type: "utc", label: null, ticks: 4 },
+              y: { type: "log", label: null, ticks: [1, 15, 60, 240, 960], tickFormat: (m) => (m >= 60 ? `${m / 60}h` : `${m}m`), grid: true },
+              marks: [
+                Plot.line(sotaTh, { x: "date", y: "p50", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.2 }),
+                Plot.line(labTh, { x: "date", y: "p50", stroke: color, strokeWidth: 2 }),
+                Plot.dot(labTh, { x: "date", y: "p50", fill: color, r: 3 }),
+              ],
+            });
+          },
+        });
+      })(),
+
+      // Panel 6: Pretraining Log-Perplexity (live)
+      (() => {
+        const labPpl = pplRows.filter((r) => r.lab === labName).sort((a, b) => a.date - b.date);
+        const oaiRef = pplRows.filter((r) => r.lab === "OpenAI" && !r.is_internal).sort((a, b) => a.date - b.date);
+        const latestP = labPpl[labPpl.length - 1];
+        return renderFacetCard({
+          title: `${labName} — pretraining log-perplexity`,
+          subtitle: labPpl.length
+            ? `${labPpl.length} models (${labPpl[0].is_est ? "ANPI/Tu proxy" : "direct OpenAI code eval"}) · latest ${latestP.ppl.toFixed(3)}`
+            : "OpenAI direct code-eval reference shown (no lab models yet)",
+          badge: latestP ? latestP.ppl.toFixed(3) : "ref",
+          badgeTone: labPpl.length ? "live" : "",
+          footerLeft: "perplexity-metrics",
+          footerRight: "Perplexity →",
+          onClick: () => navigate("benchmarks", "perplexity", { anpi: labPpl.some((d) => d.is_est) ? "1" : "" }),
+          renderPlot: (width) => {
+            const theme = getPlotTheme();
+            return Plot.plot({
+              width,
+              height: 165,
+              marginLeft: 44,
+              marginRight: 10,
+              marginTop: 10,
+              marginBottom: 26,
+              style: plotStyle(true),
+              x: { type: "utc", label: null, ticks: 4 },
+              y: { domain: [0.7, 1.0], label: null, ticks: 4, grid: true },
+              marks: [
+                Plot.line(oaiRef, { x: "date", y: "ppl", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.2 }),
+                labPpl.length ? Plot.line(labPpl, { x: "date", y: "ppl", stroke: color, strokeWidth: 2 }) : null,
+                labPpl.length ? Plot.dot(labPpl, { x: "date", y: "ppl", fill: (d) => (d.is_est ? theme.panel : color), stroke: color, strokeWidth: 1.5, r: 3 }) : null,
+              ].filter(Boolean),
+            });
+          },
+        });
+      })(),
+
+      // Panel 7: AI R&D Spend / Uplift / Capex (live per lab)
+      (() => {
+        if (labName === "Anthropic") {
+          const upAnt = upliftRows.filter((r) => r.lab === "Anthropic").sort((a, b) => a.date - b.date);
+          const peakU = upAnt.length ? Math.max(...upAnt.map((d) => d.val)) : null;
+          return renderFacetCard({
+            title: "Anthropic — staff AI productivity uplift",
+            subtitle: "Self-reported coding/R&D uplift multiplier (×, log)",
+            badge: peakU ? `up to ${peakU.toFixed(1)}×` : "live",
+            badgeTone: "live",
+            footerLeft: "lab-rd-metrics/uplift.csv",
+            footerRight: "Datasets →",
+            onClick: () => navigate("datasets"),
+            renderPlot: (width) =>
+              Plot.plot({
+                width,
+                height: 165,
+                marginLeft: 40,
+                marginRight: 10,
+                marginTop: 10,
+                marginBottom: 26,
+                style: plotStyle(true),
+                x: { type: "utc", label: null, ticks: 4 },
+                y: { type: "log", domain: [1, 10], label: null, ticks: [1, 2, 5, 10], tickFormat: (d) => `${d}×`, grid: true },
+                marks: [
+                  Plot.dot(upAnt, { x: "date", y: "val", fill: color, r: 3.2, fillOpacity: 0.85 }),
+                ],
+              }),
+          });
+        }
+        const capCo = labName === "Google DeepMind" ? "Alphabet" : labName === "Meta AI" ? "Meta" : null;
+        if (capCo) {
+          const cSeq = capexRows.filter((r) => r.series === capCo).sort((a, b) => a.date - b.date);
+          const lastC = cSeq[cSeq.length - 1];
+          return renderFacetCard({
+            title: `${capCo} — quarterly capex ($B)`,
+            subtitle: `Parent hyperscaler quarterly capital expenditure`,
+            badge: lastC ? `$${lastC.val.toFixed(1)}B/qtr` : "live",
+            badgeTone: "live",
+            footerLeft: "ai-financials/capex.csv",
+            footerRight: "Capex →",
+            onClick: () => navigate("financials", "capex"),
+            renderPlot: (width) =>
+              Plot.plot({
+                width,
+                height: 165,
+                marginLeft: 44,
+                marginRight: 10,
+                marginTop: 10,
+                marginBottom: 26,
+                style: plotStyle(true),
+                x: { type: "utc", label: null, ticks: 4 },
+                y: { label: null, tickFormat: (d) => `$${d}B`, ticks: 4, grid: true },
+                marks: [Plot.line(cSeq, { x: "date", y: "val", stroke: color, strokeWidth: 2 }), Plot.dot(cSeq, { x: "date", y: "val", fill: color, r: 2.5 })],
+              }),
+          });
+        }
+        const labCosts = costRows.filter((r) => r.lab === labName && r.cost > 0).sort((a, b) => a.date - b.date);
+        return renderFacetCard({
+          title: `${labName} — benchmark inference cost`,
+          subtitle: `${labCosts.length} models in relative benchmark-run cost index (log)`,
+          badge: `${labCosts.length} models`,
+          badgeTone: labCosts.length ? "live" : "",
+          footerLeft: "ai-financials",
+          footerRight: "Cost frontier →",
+          onClick: () => navigate("financials", "inference-costs"),
+          renderPlot: (width) =>
+            Plot.plot({
+              width,
+              height: 165,
+              marginLeft: 44,
+              marginRight: 10,
+              marginTop: 10,
+              marginBottom: 26,
+              style: plotStyle(true),
+              x: { type: "utc", label: null, ticks: 4 },
+              y: { type: "log", label: null, ticks: 4, grid: true },
+              marks: [Plot.dot(labCosts, { x: "date", y: "cost", fill: color, r: 3, fillOpacity: 0.8 })],
+            }),
+        });
+      })(),
+
+      // Panel 8: Lab ARR / R&D Run-Rate & Valuations (live)
+      (() => {
+        const revKey = labName === "OpenAI" ? "OpenAI" : labName === "Anthropic" ? "Anthropic" : null;
+        const valKey = labName === "OpenAI" ? "OpenAI" : labName === "Anthropic" ? "Anthropic" : labName === "xAI" ? "xAI" : null;
+        const lRev = revKey ? revRows.filter((r) => r.series === revKey).sort((a, b) => a.date - b.date) : [];
+        const lVal = valKey ? valRows.filter((r) => r.series === valKey).sort((a, b) => a.date - b.date) : [];
+        const lRd = labName === "Anthropic" ? rdSpendRows.filter((r) => r.table === "rd_run_rate" && r.metric === "R&D").sort((a, b) => a.date - b.date) : [];
+
+        if (lRev.length || lVal.length) {
+          const lastR = lRev[lRev.length - 1];
+          const lastV = lVal[lVal.length - 1];
+          return renderFacetCard({
+            title: `${labName} — ARR${lRd.length ? ", R&D spend" : ""} & valuation ($B)`,
+            subtitle: `${lastR ? `ARR $${lastR.val}B` : ""}${lastR && lastV ? " · " : ""}${lastV ? `Valuation $${lastV.val}B` : ""}`,
+            badge: lastV ? `$${lastV.val}B val` : `$${lastR.val}B ARR`,
+            badgeTone: "live",
+            footerLeft: "ai-financials",
+            footerRight: "Financials →",
+            onClick: () => navigate("financials", lRev.length ? "revenue" : "valuations"),
+            renderPlot: (width) => {
+              const theme = getPlotTheme();
+              return Plot.plot({
+                width,
+                height: 165,
+                marginLeft: 44,
+                marginRight: 10,
+                marginTop: 10,
+                marginBottom: 26,
+                style: plotStyle(true),
+                x: { type: "utc", label: null, ticks: 4 },
+                y: { type: "log", label: null, ticks: [1, 10, 100, 1000], tickFormat: (d) => `$${d}B`, grid: true },
+                marks: [
+                  lVal.length ? Plot.line(lVal, { x: "date", y: "val", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.6 }) : null,
+                  lRd.length ? Plot.line(lRd, { x: "date", y: "val", stroke: "#7c3aed", strokeWidth: 1.7 }) : null,
+                  lRev.length ? Plot.line(lRev, { x: "date", y: "val", stroke: color, strokeWidth: 2.2 }) : null,
+                  lRev.length ? Plot.dot(lRev, { x: "date", y: "val", fill: color, r: 2.8 }) : null,
+                ].filter(Boolean),
+              });
+            },
+          });
+        }
+        const labCosts = costRows.filter((r) => r.lab === labName && r.cost > 0).sort((a, b) => a.date - b.date);
+        return renderFacetCard({
+          title: `${labName} — inference cost index`,
+          subtitle: `${labCosts.length} models · relative benchmark-run cost (log)`,
+          badge: labCosts.length ? `${labCosts.length} models` : "no public ARR",
+          badgeTone: labCosts.length ? "live" : "",
+          footerLeft: "ai-financials",
+          footerRight: "Costs →",
+          onClick: () => navigate("financials", "inference-costs"),
+          renderPlot: (width) =>
+            Plot.plot({
+              width,
+              height: 165,
+              marginLeft: 44,
+              marginRight: 10,
+              marginTop: 10,
+              marginBottom: 26,
+              style: plotStyle(true),
+              x: { type: "utc", label: null, ticks: 4 },
+              y: { type: "log", label: null, ticks: 4, grid: true },
+              marks: [Plot.dot(labCosts, { x: "date", y: "cost", fill: color, r: 3, fillOpacity: 0.8 })],
+            }),
+        });
+      })(),
     ];
 
     container.appendChild(renderFacetGrid(cards));
