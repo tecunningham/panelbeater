@@ -779,6 +779,13 @@ async function renderIndicesTab(container, params) {
         );
       }
 
+      const endLabels = [];
+      let maxDateMs = minDate.getTime();
+      for (const r of base) {
+        if (r.date.getTime() > maxDateMs) maxDateMs = r.date.getTime();
+      }
+      const labelDate = new Date(maxDateMs + 28 * 86400e3);
+
       for (const idx of MAIN_INDICES) {
         if (!allowed.has(idx) || !state.active.has(idx)) continue;
         const subset = base.filter((r) => r.index === idx);
@@ -812,6 +819,7 @@ async function renderIndicesTab(container, params) {
           })
         );
 
+        let postSlopeVal = null;
         if (state.showPiecewise) {
           const pre = fr.filter((d) => dateToYear(d.date) >= 2023.8 && dateToYear(d.date) < state.splitYear);
           const post = fr.filter((d) => dateToYear(d.date) >= state.splitYear);
@@ -819,6 +827,7 @@ async function renderIndicesTab(container, params) {
             if (seg.length < 3) continue;
             const fit = olsLinear(seg.map((d) => [dateToYear(d.date), d.yPlot]));
             if (!fit) continue;
+            if (seg === post) postSlopeVal = fit.b;
             const tMin = dateToYear(seg[0].date);
             const tMax = dateToYear(seg[seg.length - 1].date);
             marks.push(
@@ -831,6 +840,22 @@ async function renderIndicesTab(container, params) {
               )
             );
           }
+        }
+
+        if (fr.length) {
+          const last = fr[fr.length - 1];
+          const text =
+            state.showPiecewise && postSlopeVal !== null
+              ? `${INDEX_META[idx].label} (${postSlopeVal.toFixed(1)}/yr)`
+              : INDEX_META[idx].label;
+          endLabels.push({
+            idx,
+            color,
+            x: last.date,
+            y: last.yPlot,
+            yLbl: last.yPlot,
+            text,
+          });
         }
 
         if (intl.length) {
@@ -851,15 +876,69 @@ async function renderIndicesTab(container, params) {
         }
       }
 
+      // Symmetric vertical relaxation for right-edge end-of-line labels so leaders stay flat and never collide
+      if (endLabels.length) {
+        const yVals = base.map((r) => r.yPlot);
+        const yMinVal = Math.min(...yVals);
+        const yMaxVal = Math.max(...yVals);
+        const ySpan = Math.max(40, yMaxVal - yMinVal);
+        const minGap = ySpan * 0.048;
+        endLabels.sort((a, b) => a.y - b.y);
+        for (let iter = 0; iter < 16; iter++) {
+          let moved = false;
+          for (let i = 1; i < endLabels.length; i++) {
+            const diff = endLabels[i].yLbl - endLabels[i - 1].yLbl;
+            if (diff < minGap) {
+              const push = (minGap - diff) / 2;
+              endLabels[i - 1].yLbl -= push;
+              endLabels[i].yLbl += push;
+              moved = true;
+            }
+          }
+          if (!moved) break;
+        }
+        // Keep labels inside a comfortable y band so top/bottom labels stay near the data
+        const topCap = yMaxVal + ySpan * 0.06;
+        if (endLabels[endLabels.length - 1].yLbl > topCap) {
+          const shift = endLabels[endLabels.length - 1].yLbl - topCap;
+          for (const l of endLabels) l.yLbl -= shift;
+        }
+        marks.push(
+          Plot.link(endLabels, {
+            x1: "x",
+            y1: "y",
+            x2: () => labelDate,
+            y2: "yLbl",
+            stroke: "color",
+            strokeOpacity: 0.45,
+            strokeWidth: 1.1,
+            strokeDasharray: "2,2",
+          }),
+          Plot.text(endLabels, {
+            x: () => labelDate,
+            y: "yLbl",
+            text: "text",
+            dx: 5,
+            textAnchor: "start",
+            fontSize: 11,
+            fontWeight: 600,
+            fill: "color",
+            stroke: theme.panel,
+            strokeWidth: 3,
+            paintOrder: "stroke",
+          })
+        );
+      }
+
       return Plot.plot({
         width,
-        height: 400,
+        height: 410,
         marginLeft: 52,
-        marginRight: 20,
-        marginTop: 14,
-        marginBottom: 34,
+        marginRight: state.showPiecewise ? 188 : 148,
+        marginTop: 18,
+        marginBottom: 40,
         style: plotStyle(),
-        x: { type: "utc", label: "Model release / evaluation date" },
+        x: { type: "utc", domain: [minDate, new Date(maxDateMs + 42 * 86400e3)], label: "Model release / evaluation date" },
         y: {
           label: state.scale === "aligned" ? "Capability score (ECI-aligned scale)" : "Capability score (native ECI scale)",
         },
@@ -1650,9 +1729,69 @@ async function renderIndicesTab(container, params) {
         })
       );
 
-      // Render Q3 residuals over time faceted by index (split own-lab vs other-lab marks so ALL dots render!)
+      // Render Q3 residuals over time faceted by index (with direct inline lab + drift labels!)
       const w3 = Math.max(520, Math.floor(q3PlotHost.clientWidth || 1040));
-      const yMax3 = Math.max(5, ...q3SeriesPts.map((p) => Math.abs(p.diff))) + 1.5;
+      const yMax3 = Math.max(5, ...q3SeriesPts.map((p) => Math.abs(p.diff))) + 1.8;
+
+      // Compute unobstructed inline label at the start of each lab's trend line per panel
+      const q3LineLabels = [];
+      for (const idx of q3Indices) {
+        const panel = q3PanelNames[idx];
+        const panelLabs = q3TableRows
+          .filter((r) => r.index === idx && r.driftSlope !== null)
+          .map((r) => {
+            const seg = q3TrendLines.filter((pt) => pt.panel === panel && pt.lab === r.lab);
+            const firstPt = seg[0];
+            const shortLab = r.lab === "Google DeepMind" ? "Google" : r.lab;
+            const sign = r.driftSlope >= 0 ? "+" : "";
+            const startYear = firstPt ? dateToYear(firstPt.date) : 2025;
+            // Lines starting after mid-2024 have generous open whitespace to their left (avoids crossing rising lines!)
+            let placement = "above";
+            if (idx === "MCI" && r.lab === "OpenAI") {
+              placement = "below";
+            } else if (idx === "OCI" || startYear >= 2024.5) {
+              placement = "left";
+            } else if (firstPt && firstPt.diff < 0) {
+              placement = "below";
+            }
+            return {
+              panel,
+              lab: r.lab,
+              placement,
+              date: firstPt ? firstPt.date : new Date("2025-01-01T00:00:00Z"),
+              y: firstPt ? firstPt.diff : 0,
+              yLbl: firstPt ? firstPt.diff : 0,
+              text: `${shortLab} (${sign}${r.driftSlope.toFixed(1)}/yr)`,
+            };
+          })
+          .sort((a, b) => a.y - b.y);
+
+        // Dodge vertically among labels sharing the same placement group within a panel
+        const leftGroup = panelLabs.filter((l) => l.placement === "left");
+        const gap = 2.6;
+        for (let iter = 0; iter < 10; iter++) {
+          for (let i = 1; i < leftGroup.length; i++) {
+            const d = leftGroup[i].yLbl - leftGroup[i - 1].yLbl;
+            if (d < gap) {
+              const push = (gap - d) / 2;
+              leftGroup[i - 1].yLbl -= push;
+              leftGroup[i].yLbl += push;
+            }
+          }
+        }
+        // Keep left-anchored labels clearly off the dashed zero line
+        for (const lbl of leftGroup) {
+          if (Math.abs(lbl.yLbl) < 0.9) lbl.yLbl += lbl.y >= 0 ? 1.2 : -1.2;
+        }
+        // Fine-tune per-panel whitespace clearance so no label crosses any dot or zero line
+        for (const lbl of panelLabs) {
+          if (idx === "AECI" && lbl.lab === "OpenAI") lbl.yLbl = Math.max(lbl.yLbl, 1.9);
+          if (idx === "MCI" && lbl.lab === "Anthropic") lbl.yLbl = Math.max(lbl.yLbl, 1.6);
+          if (idx === "MCI" && lbl.lab === "OpenAI") lbl.yLbl = -3.0;
+        }
+        q3LineLabels.push(...panelLabs);
+      }
+
       q3PlotHost.innerHTML = "";
       q3PlotHost.appendChild(
         Plot.plot({
@@ -1661,7 +1800,7 @@ async function renderIndicesTab(container, params) {
           marginLeft: 58,
           marginRight: 18,
           marginTop: 32,
-          marginBottom: 40,
+          marginBottom: 42,
           style: plotStyle(),
           fx: { domain: q3Indices.map((i) => q3PanelNames[i]), label: null, padding: 0.08 },
           x: { type: "utc", label: "Model release date", grid: true, ticks: 4 },
@@ -1706,6 +1845,59 @@ async function renderIndicesTab(container, params) {
                 tip: true,
                 title: (d) =>
                   `${d.model} (${d.lab}) ★ own lab\nDate: ${d.dateStr}\n${d.yIdx} − ECI: ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
+              }
+            ),
+            Plot.text(
+              q3LineLabels.filter((d) => d.placement === "left"),
+              {
+                fx: "panel",
+                x: "date",
+                y: "yLbl",
+                text: "text",
+                dx: -10,
+                textAnchor: "end",
+                fontSize: 10,
+                fontWeight: 600,
+                fill: (d) => getLabColor(d.lab),
+                stroke: theme.panel,
+                strokeWidth: 3,
+                paintOrder: "stroke",
+              }
+            ),
+            Plot.text(
+              q3LineLabels.filter((d) => d.placement === "above"),
+              {
+                fx: "panel",
+                x: "date",
+                y: "yLbl",
+                text: "text",
+                dx: 4,
+                dy: -10,
+                textAnchor: "start",
+                fontSize: 10,
+                fontWeight: 600,
+                fill: (d) => getLabColor(d.lab),
+                stroke: theme.panel,
+                strokeWidth: 3,
+                paintOrder: "stroke",
+              }
+            ),
+            Plot.text(
+              q3LineLabels.filter((d) => d.placement === "below"),
+              {
+                fx: "panel",
+                x: "date",
+                y: "yLbl",
+                text: "text",
+                dx: 4,
+                dy: 13,
+                textAnchor: "start",
+                fontSize: 10,
+                fontWeight: 600,
+                fill: (d) => getLabColor(d.lab),
+                stroke: theme.panel,
+                strokeWidth: 3,
+                paintOrder: "stroke",
               }
             ),
           ],
