@@ -1,0 +1,60 @@
+{
+  "id": "persuasion-rcts",
+  "title": "Empirical AI Persuasion Randomized Controlled Trials",
+  "short_title": "AI Persuasion RCTs",
+  "metric": "Treatment effect on attitude, behavioral intention, or real-world behavior (standardized SD and native units)",
+  "unit": "SD (Hedges' g / d) & native scale points / percentage points",
+  "cadence": "event-driven",
+  "coverage": "2021-2026 (19 papers, 42 experiments, 168 contrasts across 72 models)",
+  "as_of": "2026-12-13",
+  "source_name": "Primary RCT papers, PMC full-text XML, arXiv v2 HTML/PDFs, and official replication repositories",
+  "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/persuasion-rcts/sources",
+  "citation": "Compiled from Hölbling et al. (2025), Salvi et al. (2025), Bai et al. (2025), Durmus et al. (2024), Costello et al. (2024/2026), Hackenburg et al. (2025 PNAS, 2025 Science, 2026 Expert, 2026 PNAS Actions), Lin et al. (2025), Velez et al. (2026), and Caffier et al. (2026).",
+  "license": "CC-BY-4.0 / Fair-use research compilation (see per-paper replication licenses)",
+  "method": "Deterministic offline extraction from 27 archived primary files (raw CSVs, LaTeX regression tables, Excel meta-analysis sheets, PMC XML, arXiv HTML/PDFs) joined with ECI model metadata. Positive effects always indicate greater persuasion in the AI condition. Keeps AI-vs-human, AI-vs-expert-human, AI-vs-neutral, and AI-vs-AI estimands strictly separated; flags SD standardization basis (marginal vs residual vs latent logistic vs pre-treatment) and Costello2024 Oct 2026 erratum.",
+  "limitations": [
+    "Standardized effects use heterogeneous SD denominators across papers (marginal SD, LMM residual SD, pre-treatment SD, latent logistic OR conversion); these are explicitly tagged in sd_basis and not automatically commensurable.",
+    "Several papers (HackenburgActions2026 main text, Costello2024 S1, CostelloEmerging2026 control contrasts) do not report numeric 95% CIs inline; these are plotted as hollow circles and excluded from inverse-variance pools rather than imputed.",
+    "Preprints (HackenburgExpert2026, Velez2026, Caffier2026, Costello2026, CostelloEmerging2026) and audited errata/corrections (Costello2024 Oct 2026 Science Erratum; Holbling2025 S001 SD unit error) are explicitly tagged in peer_review_status and verification_status."
+  ],
+  "dashboards": [
+    "persuasion"
+  ],
+  "files": [
+    {
+      "path": "estimates.csv",
+      "role": "primary",
+      "description": "One row per experimental contrast with native and standardized effects, CIs, SD basis, binary conversion metrics, persistence links, and audit provenance."
+    },
+    {
+      "path": "papers.csv",
+      "role": "auxiliary",
+      "description": "Paper-level metadata, peer-review status, DOIs/URLs, replication links, and erratum status."
+    },
+    {
+      "path": "experiments.csv",
+      "role": "auxiliary",
+      "description": "Experiment-level exposure dates (never substituted with publication dates), interaction modality, duration, and sample sizes."
+    },
+    {
+      "path": "arms.csv",
+      "role": "auxiliary",
+      "description": "Arm-level sample sizes, means, SDs, and binary probabilities for primary experiments and human benchmarks."
+    },
+    {
+      "path": "models.csv",
+      "role": "auxiliary",
+      "description": "Model metadata, release dates, generations, parameter counts, and ECI scores joined from datasets/eci-frontier/models.csv."
+    },
+    {
+      "path": "extraction_log.csv",
+      "role": "auxiliary",
+      "description": "Row-level audit log recording exact archived source file, table/figure/page location, original reported statistics, and transformations."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}

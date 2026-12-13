@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_count": 5,
+  "dataset_count": 6,
   "by_dashboard": {
     "benchmarks": [
       "capability-indices",
@@ -14,6 +14,9 @@
     "labs": [
       "capability-indices",
       "eci-frontier"
+    ],
+    "persuasion": [
+      "persuasion-rcts"
     ]
   },
   "datasets": [
@@ -344,6 +347,426 @@
             "bytes": 681,
             "sha256_short": "1c27d36e4bd6",
             "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
+      "id": "persuasion-rcts",
+      "title": "Empirical AI Persuasion Randomized Controlled Trials",
+      "short_title": "AI Persuasion RCTs",
+      "metric": "Treatment effect on attitude, behavioral intention, or real-world behavior (standardized SD and native units)",
+      "unit": "SD (Hedges' g / d) & native scale points / percentage points",
+      "cadence": "event-driven",
+      "coverage": "2021-2026 (19 papers, 42 experiments, 168 contrasts across 72 models)",
+      "as_of": "2026-12-13",
+      "source_name": "Primary RCT papers, PMC full-text XML, arXiv v2 HTML/PDFs, and official replication repositories",
+      "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/persuasion-rcts/sources",
+      "citation": "Compiled from Hölbling et al. (2025), Salvi et al. (2025), Bai et al. (2025), Durmus et al. (2024), Costello et al. (2024/2026), Hackenburg et al. (2025 PNAS, 2025 Science, 2026 Expert, 2026 PNAS Actions), Lin et al. (2025), Velez et al. (2026), and Caffier et al. (2026).",
+      "license": "CC-BY-4.0 / Fair-use research compilation (see per-paper replication licenses)",
+      "method": "Deterministic offline extraction from 27 archived primary files (raw CSVs, LaTeX regression tables, Excel meta-analysis sheets, PMC XML, arXiv HTML/PDFs) joined with ECI model metadata. Positive effects always indicate greater persuasion in the AI condition. Keeps AI-vs-human, AI-vs-expert-human, AI-vs-neutral, and AI-vs-AI estimands strictly separated; flags SD standardization basis (marginal vs residual vs latent logistic vs pre-treatment) and Costello2024 Oct 2026 erratum.",
+      "limitations": [
+        "Standardized effects use heterogeneous SD denominators across papers (marginal SD, LMM residual SD, pre-treatment SD, latent logistic OR conversion); these are explicitly tagged in sd_basis and not automatically commensurable.",
+        "Several papers (HackenburgActions2026 main text, Costello2024 S1, CostelloEmerging2026 control contrasts) do not report numeric 95% CIs inline; these are plotted as hollow circles and excluded from inverse-variance pools rather than imputed.",
+        "Preprints (HackenburgExpert2026, Velez2026, Caffier2026, Costello2026, CostelloEmerging2026) and audited errata/corrections (Costello2024 Oct 2026 Science Erratum; Holbling2025 S001 SD unit error) are explicitly tagged in peer_review_status and verification_status."
+      ],
+      "dashboards": [
+        "persuasion"
+      ],
+      "files": [
+        {
+          "path": "estimates.csv",
+          "role": "primary",
+          "description": "One row per experimental contrast with native and standardized effects, CIs, SD basis, binary conversion metrics, persistence links, and audit provenance.",
+          "columns": [
+            "contrast_id",
+            "paper_id",
+            "experiment_id",
+            "experiment_label",
+            "contrast_label",
+            "protocol_group_id",
+            "forest_default",
+            "experiment_start",
+            "experiment_end",
+            "publication_date",
+            "model_id",
+            "model_name",
+            "model_version",
+            "model_release_date",
+            "model_generation",
+            "comparator_type",
+            "comparator_description",
+            "domain",
+            "outcome_type",
+            "outcome_description",
+            "interaction_type",
+            "interaction_duration_min",
+            "personalization",
+            "exposure_type",
+            "estimand_type",
+            "followup_days",
+            "persistence_series_id",
+            "n_total",
+            "n_treatment",
+            "n_control",
+            "treatment_mean",
+            "control_mean",
+            "treatment_sd",
+            "control_sd",
+            "control_prob",
+            "treatment_prob",
+            "effect",
+            "effect_unit",
+            "ci_low",
+            "ci_high",
+            "se",
+            "standardized_effect",
+            "standardized_ci_low",
+            "standardized_ci_high",
+            "standardized_se",
+            "standardization_method",
+            "sd_basis",
+            "risk_diff",
+            "risk_ratio",
+            "odds_ratio",
+            "non_supporter_conversion",
+            "is_aggregate",
+            "overlapping_sample_id",
+            "source_url",
+            "source_location",
+            "peer_review_status",
+            "verification_status",
+            "notes"
+          ],
+          "rows": 168,
+          "bytes": 109296
+        },
+        {
+          "path": "papers.csv",
+          "role": "auxiliary",
+          "description": "Paper-level metadata, peer-review status, DOIs/URLs, replication links, and erratum status.",
+          "columns": [
+            "paper_id",
+            "citation_short",
+            "authors",
+            "year",
+            "publication_date",
+            "venue",
+            "peer_review_status",
+            "source_url",
+            "replication_url",
+            "erratum_status",
+            "notes"
+          ],
+          "rows": 19,
+          "bytes": 8141
+        },
+        {
+          "path": "experiments.csv",
+          "role": "auxiliary",
+          "description": "Experiment-level exposure dates (never substituted with publication dates), interaction modality, duration, and sample sizes.",
+          "columns": [
+            "experiment_id",
+            "paper_id",
+            "experiment_label",
+            "experiment_start",
+            "experiment_end",
+            "country",
+            "platform",
+            "domain",
+            "interaction_type",
+            "interaction_duration_min",
+            "exposure_type",
+            "n_participants",
+            "n_observations",
+            "protocol_group_id",
+            "notes"
+          ],
+          "rows": 42,
+          "bytes": 8744
+        },
+        {
+          "path": "arms.csv",
+          "role": "auxiliary",
+          "description": "Arm-level sample sizes, means, SDs, and binary probabilities for primary experiments and human benchmarks.",
+          "columns": [
+            "arm_id",
+            "experiment_id",
+            "paper_id",
+            "arm_label",
+            "arm_role",
+            "model_id",
+            "personalization",
+            "prompt_strategy",
+            "n_arm",
+            "outcome_name",
+            "outcome_mean",
+            "outcome_sd",
+            "outcome_prob",
+            "outcome_unit",
+            "notes"
+          ],
+          "rows": 63,
+          "bytes": 11363
+        },
+        {
+          "path": "models.csv",
+          "role": "auxiliary",
+          "description": "Model metadata, release dates, generations, parameter counts, and ECI scores joined from datasets/eci-frontier/models.csv.",
+          "columns": [
+            "model_id",
+            "model_name",
+            "model_version",
+            "lab",
+            "model_release_date",
+            "model_generation",
+            "params_b",
+            "eci",
+            "cost_per_conv_usd",
+            "notes"
+          ],
+          "rows": 72,
+          "bytes": 8917
+        },
+        {
+          "path": "extraction_log.csv",
+          "role": "auxiliary",
+          "description": "Row-level audit log recording exact archived source file, table/figure/page location, original reported statistics, and transformations.",
+          "columns": [
+            "log_id",
+            "contrast_id",
+            "paper_id",
+            "source_file",
+            "source_location",
+            "extraction_method",
+            "original_reported_stats",
+            "transformation_notes",
+            "verification_status"
+          ],
+          "rows": 168,
+          "bytes": 50348
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "anthropic_persuasion.csv.gz",
+            "url": "https://huggingface.co/datasets/Anthropic/persuasion/resolve/main/persuasion_data.csv",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 2228987,
+            "sha256_short": "1f4a5b002ce6",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "anthropic_persuasion_blog.html",
+            "url": "https://www.anthropic.com/news/measuring-model-persuasiveness",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 235358,
+            "sha256_short": "2063ca69802b",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "bai_2025_pmc.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12215518&retmode=xml",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 126001,
+            "sha256_short": "cca05e547cc9",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "caffier_2026.pdf",
+            "url": "https://arxiv.org/pdf/2604.03202",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 2258363,
+            "sha256_short": "29ff2d4ff748",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "costello_2026.pdf",
+            "url": "https://arxiv.org/pdf/2611.05572",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 3950595,
+            "sha256_short": "b34415557b60",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "costello_emerging_2026.html",
+            "url": "https://arxiv.org/html/2608.06151v1",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 218095,
+            "sha256_short": "b9339dfc80bd",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "hackenburg_actions_2026.pdf",
+            "url": "https://arxiv.org/pdf/2604.09200",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 556794,
+            "sha256_short": "4d97c742e00d",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "hackenburg_actions_2026_pmc.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13684214&retmode=xml",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 118293,
+            "sha256_short": "62cffe91925b",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "hackenburg_expert_2026.html",
+            "url": "https://arxiv.org/html/2606.16475v2",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 1554201,
+            "sha256_short": "6cfdc5e1c265",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "hackenburg_levers_2025.html",
+            "url": "https://arxiv.org/html/2507.13919v1",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 225060,
+            "sha256_short": "074cd29d8b4d",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "hackenburg_levers_2025.pdf",
+            "url": "https://arxiv.org/pdf/2507.13919",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 2309855,
+            "sha256_short": "f5422277a746",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "hackenburg_levers_2025_durability.txt",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/durability.txt",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 1689,
+            "sha256_short": "a5b1fe1ae50e",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "hackenburg_levers_2025_ols_scaling.txt",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/ols_scaling.txt",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 4132,
+            "sha256_short": "88c571284c5f",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "hackenburg_levers_2025_pers_s1.txt",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/pers_s1.txt",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 1167,
+            "sha256_short": "ba13ac6ae7eb",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "hackenburg_levers_2025_ppt_vs_ctrl.txt",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/ppt_vs_ctrl.txt",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 4542,
+            "sha256_short": "3034ddb34a88",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "hackenburg_levers_2025_static_s1.txt",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/static_s1.txt",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 986,
+            "sha256_short": "6c234c939e89",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "hackenburg_levers_2025_static_s3.txt",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/static_s3.txt",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 661,
+            "sha256_short": "1b1ec413ded9",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "hackenburg_scaling_2025.pdf",
+            "url": "https://arxiv.org/pdf/2406.14508",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 6446400,
+            "sha256_short": "5388ba507b28",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "hackenburg_scaling_2025_data.csv.gz",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-LLM-persuasion/main/data/final_data_with_metrics.csv",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 12997880,
+            "sha256_short": "89c9e7f70456",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "hackenburg_scaling_2025_fit.R",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-LLM-persuasion/main/scripts/01_fit_models.R",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 17745,
+            "sha256_short": "e7f4347fbe92",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "holbling2025_all_effect_sizes.xlsx",
+            "url": "https://raw.githubusercontent.com/SM2982/MetaanalysisLLMPersuasion/main/all_effect_sizes.xlsx",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 5893,
+            "sha256_short": "e32f98b9134b",
+            "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          },
+          {
+            "filename": "holbling2025_analysis.Rmd",
+            "url": "https://raw.githubusercontent.com/SM2982/MetaanalysisLLMPersuasion/main/Meta_analysis.Rmd",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 47427,
+            "sha256_short": "e9821cfc441e",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "holbling2025_data_final.xlsx",
+            "url": "https://raw.githubusercontent.com/SM2982/MetaanalysisLLMPersuasion/main/Data_final.xlsx",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 15546,
+            "sha256_short": "bba4e6c7ea0f",
+            "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          },
+          {
+            "filename": "holbling_2025_pmc.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12770016&retmode=xml",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 174923,
+            "sha256_short": "6d9989e81df2",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "lin_2025.pdf",
+            "url": "https://www.mit.edu/~hauselin/papers/Lin2025_Nature_AI_voter_persuasion.pdf",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 8282142,
+            "sha256_short": "4a87c37d8898",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "salvi_2025_pmc.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12367540&retmode=xml",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 136639,
+            "sha256_short": "3df90a174039",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "velez_2026.html",
+            "url": "https://arxiv.org/html/2611.36730v1",
+            "retrieved_at": "2026-12-13T16:58:00Z",
+            "bytes": 368265,
+            "sha256_short": "bda84654290a",
+            "content_type": "text/html"
           }
         ],
         "audit_artifacts": []

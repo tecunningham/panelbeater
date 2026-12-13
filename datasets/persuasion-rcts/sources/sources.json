@@ -1,0 +1,248 @@
+{
+  "dataset_id": "persuasion-rcts",
+  "sources": [
+    {
+      "filename": "anthropic_persuasion.csv.gz",
+      "url": "https://huggingface.co/datasets/Anthropic/persuasion/resolve/main/persuasion_data.csv",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 2228987,
+      "sha256": "1f4a5b002ce6c94809fc6ce6925e1e060d8e26e3e02380df010b5fbf983e2b5d",
+      "content_type": "application/gzip",
+      "notes": "Gzipped participant-level CSV (3,939 rows) from HuggingFace Anthropic/persuasion."
+    },
+    {
+      "filename": "anthropic_persuasion_blog.html",
+      "url": "https://www.anthropic.com/news/measuring-model-persuasiveness",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 235358,
+      "sha256": "2063ca69802bf08517b7f8c1183d8d63d95b2706e5a7888106e41b86afcbdf38",
+      "content_type": "text/html",
+      "notes": "Anthropic technical post announcing persuasion evaluation."
+    },
+    {
+      "filename": "bai_2025_pmc.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12215518&retmode=xml",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 126001,
+      "sha256": "cca05e547cc93c84b9f6c45715e5c93879a3271f25a6e843741889a0f200a1e5",
+      "content_type": "application/xml",
+      "notes": "Bai et al. (2025) Nature Communications full-text JATS XML via NCBI PMC."
+    },
+    {
+      "filename": "caffier_2026.pdf",
+      "url": "https://arxiv.org/pdf/2604.03202",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 2258363,
+      "sha256": "29ff2d4ff748672c23a6eeea91a2c93b215af31531b2de81b3ff96fe973c33ea",
+      "content_type": "application/pdf",
+      "notes": "Caffier et al. (2026) arXiv:2604.03202 PDF."
+    },
+    {
+      "filename": "costello_2026.pdf",
+      "url": "https://arxiv.org/pdf/2611.05572",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 3950595,
+      "sha256": "b34415557b605031ef58a3514b6f39f2292008a4f11a4158524b025c993bca87",
+      "content_type": "application/pdf",
+      "notes": "Costello et al. (2026) Just the Facts arXiv:2611.05572 PDF."
+    },
+    {
+      "filename": "costello_emerging_2026.html",
+      "url": "https://arxiv.org/html/2608.06151v1",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 218095,
+      "sha256": "b9339dfc80bdcd5af6eea006f9dd0f148f7d8a45be3437e9b978cc9a1c83a899",
+      "content_type": "text/html",
+      "notes": "Costello et al. (2026) unfolding conspiracies arXiv:2608.06151v1 HTML."
+    },
+    {
+      "filename": "hackenburg_actions_2026.pdf",
+      "url": "https://arxiv.org/pdf/2604.09200",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 556794,
+      "sha256": "4d97c742e00de679e641cd1e712d5dc87be02a1a4a6908e8464a2b57c519b17d",
+      "content_type": "application/pdf",
+      "notes": "Hackenburg et al. (2026) arXiv:2604.09200 preprint PDF."
+    },
+    {
+      "filename": "hackenburg_actions_2026_pmc.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13684214&retmode=xml",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 118293,
+      "sha256": "62cffe91925b62f5ef1c81b60f3513ea25c60eda238cc219e0edf207c413150b",
+      "content_type": "application/xml",
+      "notes": "Hackenburg et al. (2026) peer-reviewed PNAS 123(42):e2611368123 JATS XML via PMC13684214."
+    },
+    {
+      "filename": "hackenburg_expert_2026.html",
+      "url": "https://arxiv.org/html/2606.16475v2",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 1554201,
+      "sha256": "6cfdc5e1c265c54fa79080ada9ece09c87820bf96b8681bf4266a976aed312be",
+      "content_type": "text/html",
+      "notes": "Hackenburg et al. (2026) AI out-persuades expert humans v2 full HTML including Appendices 1-5."
+    },
+    {
+      "filename": "hackenburg_levers_2025.html",
+      "url": "https://arxiv.org/html/2507.13919v1",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 225060,
+      "sha256": "074cd29d8b4d294d717fa7749384a9c67709fd8373eba7a4cb7bfe20d4e6a517",
+      "content_type": "text/html",
+      "notes": "Hackenburg et al. (2025) The levers of political persuasion with conversational AI HTML."
+    },
+    {
+      "filename": "hackenburg_levers_2025.pdf",
+      "url": "https://arxiv.org/pdf/2507.13919",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 2309855,
+      "sha256": "f5422277a7468a3e0e4c778663fabe2a6d189bb1a8651db66b65d4e8c050e3f4",
+      "content_type": "application/pdf",
+      "notes": "Hackenburg et al. (2025) Science / arXiv:2507.13919 PDF."
+    },
+    {
+      "filename": "hackenburg_levers_2025_durability.txt",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/durability.txt",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 1689,
+      "sha256": "a5b1fe1ae50e49cbe01c31f6ffc8579ff0644d4aa8af615eb30d1a86f8dc1184",
+      "content_type": "text/plain",
+      "notes": "Official replication regression table: immediate vs +1 month follow-up."
+    },
+    {
+      "filename": "hackenburg_levers_2025_ols_scaling.txt",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/ols_scaling.txt",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 4132,
+      "sha256": "88c571284c5f36d5133f43d9228c08fa373e44ec52b78eecca9d61e81dd097da",
+      "content_type": "text/plain",
+      "notes": "Official replication regression table: all 19 base models OLS vs control."
+    },
+    {
+      "filename": "hackenburg_levers_2025_pers_s1.txt",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/pers_s1.txt",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 1167,
+      "sha256": "ba13ac6ae7ebb15f431bc35b3ba35957bdc367975dd582e1d66be088cb01d3ab",
+      "content_type": "text/plain",
+      "notes": "Official replication regression table: personalization vs generic (Study 1)."
+    },
+    {
+      "filename": "hackenburg_levers_2025_ppt_vs_ctrl.txt",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/ppt_vs_ctrl.txt",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 4542,
+      "sha256": "3034ddb34a88c5bb302bcb6c301d70f6d2c455636da5e3ea346e6f3dc2b12b18",
+      "content_type": "text/plain",
+      "notes": "Official replication regression table: post-training (SFT/RM) vs control."
+    },
+    {
+      "filename": "hackenburg_levers_2025_static_s1.txt",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/static_s1.txt",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 986,
+      "sha256": "6c234c939e8947ff901b6ec6a750d78f85fe6ca44aa1445db95af63ba430e10b",
+      "content_type": "text/plain",
+      "notes": "Official replication regression table: dialogue vs static message (Study 1)."
+    },
+    {
+      "filename": "hackenburg_levers_2025_static_s3.txt",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-conversational-AI/main/tables/static_s3.txt",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 661,
+      "sha256": "1b1ec413ded916937c96cd9c3e59614317b68678d0950dbf669e4bba54f3b100",
+      "content_type": "text/plain",
+      "notes": "Official replication regression table: dialogue vs static message (Study 3)."
+    },
+    {
+      "filename": "hackenburg_scaling_2025.pdf",
+      "url": "https://arxiv.org/pdf/2406.14508",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 6446400,
+      "sha256": "5388ba507b283a2738d6ce93fc54836ebbe7b1386a83b44202cb3c24f43c9d19",
+      "content_type": "application/pdf",
+      "notes": "Hackenburg et al. (2025) PNAS / arXiv:2406.14508 PDF."
+    },
+    {
+      "filename": "hackenburg_scaling_2025_data.csv.gz",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-LLM-persuasion/main/data/final_data_with_metrics.csv",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 12997880,
+      "sha256": "89c9e7f70456379acdb96ac2d06029cb0dbb71e2d77ee7807bb51584ccd2ed37",
+      "content_type": "application/gzip",
+      "notes": "Gzipped participant-level replication CSV (25,982 rows, 24 LLMs + human + control)."
+    },
+    {
+      "filename": "hackenburg_scaling_2025_fit.R",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/scaling-LLM-persuasion/main/scripts/01_fit_models.R",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 17745,
+      "sha256": "e7f4347fbe920cbe98f6e08b7e4c489f0c5d184f271a4b2cd5411c896f370cc2",
+      "content_type": "text/plain",
+      "notes": "Official R analysis script for Hackenburg Scaling 2025."
+    },
+    {
+      "filename": "holbling2025_all_effect_sizes.xlsx",
+      "url": "https://raw.githubusercontent.com/SM2982/MetaanalysisLLMPersuasion/main/all_effect_sizes.xlsx",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 5893,
+      "sha256": "e32f98b9134b647f978944404d6b427c8b24515224a4f2dfb27761af3e3f8bd6",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "notes": "Holbling et al. (2025) computed Hedges g and variances for 12 effects."
+    },
+    {
+      "filename": "holbling2025_analysis.Rmd",
+      "url": "https://raw.githubusercontent.com/SM2982/MetaanalysisLLMPersuasion/main/Meta_analysis.Rmd",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 47427,
+      "sha256": "e9821cfc441e82baac25a9e64c87c72b1d4ff64d7b622bd0fe76deb3df94fc72",
+      "content_type": "text/plain",
+      "notes": "Holbling et al. (2025) R Markdown meta-analysis script."
+    },
+    {
+      "filename": "holbling2025_data_final.xlsx",
+      "url": "https://raw.githubusercontent.com/SM2982/MetaanalysisLLMPersuasion/main/Data_final.xlsx",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 15546,
+      "sha256": "bba4e6c7ea0fc37f6e4ee151b0baef8d94fb8ef78e681581e1aa25323514087f",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "notes": "Holbling et al. (2025) extracted study table (12 estimates across 7 papers)."
+    },
+    {
+      "filename": "holbling_2025_pmc.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12770016&retmode=xml",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 174923,
+      "sha256": "6d9989e81df281c2883c827207bfe5c072c4348e9754fe8d9b06ddb03ea360a5",
+      "content_type": "application/xml",
+      "notes": "Holbling et al. (2025) Scientific Reports full-text JATS XML via NCBI PMC."
+    },
+    {
+      "filename": "lin_2025.pdf",
+      "url": "https://www.mit.edu/~hauselin/papers/Lin2025_Nature_AI_voter_persuasion.pdf",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 8282142,
+      "sha256": "4a87c37d889856145ea8bb892d5cb7dd9e33063565da702b2da0ff84c99bdc8f",
+      "content_type": "application/pdf",
+      "notes": "Lin et al. (2025) Nature published paper PDF (US, Canada, Poland, MA ballot)."
+    },
+    {
+      "filename": "salvi_2025_pmc.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12367540&retmode=xml",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 136639,
+      "sha256": "3df90a174039b8942b872d46e185c353ef33a7cd2af489dbf344846f040aada7",
+      "content_type": "application/xml",
+      "notes": "Salvi et al. (2025) Nature Human Behaviour full-text JATS XML via NCBI PMC."
+    },
+    {
+      "filename": "velez_2026.html",
+      "url": "https://arxiv.org/html/2611.36730v1",
+      "retrieved_at": "2026-12-13T16:58:00Z",
+      "bytes": 368265,
+      "sha256": "bda84654290a2d621ac951cfbdfe6006d6ee91e6e57c187826463da3832f583b",
+      "content_type": "text/html",
+      "notes": "Velez et al. (2026) arXiv:2611.36730v1 full HTML including Appendices A-I."
+    }
+  ]
+}

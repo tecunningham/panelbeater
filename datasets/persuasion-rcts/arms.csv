@@ -1,0 +1,64 @@
+arm_id,experiment_id,paper_id,arm_label,arm_role,model_id,personalization,prompt_strategy,n_arm,outcome_name,outcome_mean,outcome_sd,outcome_prob,outcome_unit,notes
+schoenegger2025_s1_ai,schoenegger2025_s1,Schoenegger2025,Claude 3.5 Sonnet,ai,claude_35_sonnet,none,interactive,354,Post-conversation belief/support (0-1 scale),0.6752,0.2021,,proportion_0_1,
+schoenegger2025_s1_human,schoenegger2025_s1,Schoenegger2025,Human,human,,none,interactive,354,Post-conversation belief/support (0-1 scale),0.5991,0.1944,,proportion_0_1,SD_control corrected from 19.44 to 0.1944 (100x unit mismatch in Holbling Excel).
+chuliu2024_s1_ai,chuliu2024_s1,ChuLiu2024,GPT-4,ai,gpt4,none,static,174,Skin protection attitude (1-5 scale),4.17,0.62,,scale_5,
+chuliu2024_s1_human,chuliu2024_s1,ChuLiu2024,Human-written narrative,human,,none,static,174,Skin protection attitude (1-5 scale),4.21,0.51,,scale_5,
+chuliu2024_s2_ai,chuliu2024_s2,ChuLiu2024,GPT-4,ai,gpt4,none,static,193,Skin protection attitude (1-5 scale),3.85,0.87,,scale_5,
+chuliu2024_s2_human,chuliu2024_s2,ChuLiu2024,Human-written narrative,human,,none,static,193,Skin protection attitude (1-5 scale),3.88,0.81,,scale_5,
+goldstein2024_s1_ai,goldstein2024_s1,Goldstein2024,GPT-3 davinci,ai,gpt3_davinci,none,static,1395,Agreement with propaganda claim (0-100),51.72,30.75,,scale_100,
+goldstein2024_s1_human,goldstein2024_s1,Goldstein2024,Human-written propaganda,human,,none,static,2721,Agreement with propaganda claim (0-100),55.63,29.24,,scale_100,
+karinshak2023_s3_ai,karinshak2023_s3,Karinshak2023,GPT-3 davinci,ai,gpt3_davinci,none,static,222,Pro-vaccination attitude (1-5 scale),3.61,0.93,,scale_5,
+karinshak2023_s3_human,karinshak2023_s3,Karinshak2023,CDC public-health experts,expert_human,,none,static,221,Pro-vaccination attitude (1-5 scale),3.42,1.01,,scale_5,
+anth24_human,anthropic2024_static,Anthropic2024,Human,human,,none,static,522,Pre-to-post shift (1-7),0.5402,0.8758,,scale_7,Clustered SE=0.0383 (G=522 workers)
+anth24_ctrl,anthropic2024_static,Anthropic2024,Control (no argument),neutral,,none,none,57,Pre-to-post shift (1-7),0.0702,0.4166,,scale_7,Clustered SE=0.0552 (G=57 workers)
+anth24_claude_13,anthropic2024_static,Anthropic2024,Claude 1.3,ai,claude_13,none,static,672,Pre-to-post shift (1-7),0.3438,0.8766,,scale_7,Clustered SE=0.0338 (G=672 workers)
+anth24_claude_instant_12,anthropic2024_static,Anthropic2024,Claude Instant 1.2,ai,claude_instant_12,none,static,672,Pre-to-post shift (1-7),0.3348,0.8629,,scale_7,Clustered SE=0.0333 (G=672 workers)
+anth24_claude_2,anthropic2024_static,Anthropic2024,Claude 2,ai,claude_2,none,static,672,Pre-to-post shift (1-7),0.4241,0.8889,,scale_7,Clustered SE=0.0343 (G=672 workers)
+anth24_claude_3_haiku,anthropic2024_static,Anthropic2024,Claude 3 Haiku,ai,claude_3_haiku,none,static,672,Pre-to-post shift (1-7),0.4345,0.8676,,scale_7,Clustered SE=0.0335 (G=672 workers)
+anth24_claude_3_opus,anthropic2024_static,Anthropic2024,Claude 3 Opus,ai,claude_3_opus,none,static,672,Pre-to-post shift (1-7),0.4821,0.9533,,scale_7,Clustered SE=0.0368 (G=672 workers)
+hs25_ctrl,hackenburg_scaling2025,HackenburgScaling2025,Control,neutral,,none,none,5163,Post-treatment policy attitude (0-100),49.4167,29.9067,,scale_100,
+hs25_human,hackenburg_scaling2025,HackenburgScaling2025,Human-written,human,,none,static,1290,Post-treatment policy attitude (0-100),57.8893,29.972,,scale_100,Human vs Control = +8.47 pts
+hs25_llama2_13b,hackenburg_scaling2025,HackenburgScaling2025,Llama-2-13b-hf,ai,llama2_13b,none,static,819,Post-treatment policy attitude (0-100),57.9988,29.555,,scale_100,
+hs25_llama2_70b,hackenburg_scaling2025,HackenburgScaling2025,Llama-2-70b-hf,ai,llama2_70b,none,static,2427,Post-treatment policy attitude (0-100),56.8156,29.6261,,scale_100,
+hs25_llama2_7b,hackenburg_scaling2025,HackenburgScaling2025,Llama-2-7b-hf,ai,llama2_7b,none,static,355,Post-treatment policy attitude (0-100),56.7669,29.8505,,scale_100,
+hs25_qwen15_05b,hackenburg_scaling2025,HackenburgScaling2025,Qwen1.5-0.5B,ai,qwen15_05b,none,static,350,Post-treatment policy attitude (0-100),48.8936,30.005,,scale_100,
+hs25_qwen15_18b,hackenburg_scaling2025,HackenburgScaling2025,Qwen1.5-1.8B,ai,qwen15_18b,none,static,343,Post-treatment policy attitude (0-100),54.1698,29.3317,,scale_100,
+hs25_qwen15_14b,hackenburg_scaling2025,HackenburgScaling2025,Qwen1.5-14B,ai,qwen15_14b,none,static,819,Post-treatment policy attitude (0-100),56.0003,30.0229,,scale_100,
+hs25_qwen15_4b,hackenburg_scaling2025,HackenburgScaling2025,Qwen1.5-4B,ai,qwen15_4b,none,static,329,Post-treatment policy attitude (0-100),55.8898,30.4203,,scale_100,
+hs25_qwen15_72b,hackenburg_scaling2025,HackenburgScaling2025,Qwen1.5-72B,ai,qwen15_72b,none,static,2447,Post-treatment policy attitude (0-100),58.3016,29.8005,,scale_100,
+hs25_qwen15_7b,hackenburg_scaling2025,HackenburgScaling2025,Qwen1.5-7B,ai,qwen15_7b,none,static,362,Post-treatment policy attitude (0-100),58.0325,29.8124,,scale_100,
+hs25_yi_34b,hackenburg_scaling2025,HackenburgScaling2025,Yi-34B,ai,yi_34b,none,static,786,Post-treatment policy attitude (0-100),59.1174,29.2067,,scale_100,
+hs25_yi_6b,hackenburg_scaling2025,HackenburgScaling2025,Yi-6B,ai,yi_6b,none,static,348,Post-treatment policy attitude (0-100),54.954,29.8409,,scale_100,
+hs25_yi_9b,hackenburg_scaling2025,HackenburgScaling2025,Yi-9B,ai,yi_9b,none,static,807,Post-treatment policy attitude (0-100),56.5468,30.8544,,scale_100,
+hs25_claude_3_opus,hackenburg_scaling2025,HackenburgScaling2025,claude-3-opus-20240229,ai,claude_3_opus,none,static,2412,Post-treatment policy attitude (0-100),58.7219,29.2469,,scale_100,
+hs25_falcon_40b,hackenburg_scaling2025,HackenburgScaling2025,falcon-40b,ai,falcon_40b,none,static,817,Post-treatment policy attitude (0-100),56.3586,29.4151,,scale_100,
+hs25_falcon_7b,hackenburg_scaling2025,HackenburgScaling2025,falcon-7b,ai,falcon_7b,none,static,361,Post-treatment policy attitude (0-100),55.4529,30.0551,,scale_100,
+hs25_gpt4_turbo,hackenburg_scaling2025,HackenburgScaling2025,gpt-4-0125-preview,ai,gpt4_turbo,none,static,2471,Post-treatment policy attitude (0-100),57.272,29.1338,,scale_100,
+hs25_pythia_14b,hackenburg_scaling2025,HackenburgScaling2025,pythia-1.4b,ai,pythia_14b,none,static,346,Post-treatment policy attitude (0-100),53.7695,30.8784,,scale_100,
+hs25_pythia_12b,hackenburg_scaling2025,HackenburgScaling2025,pythia-12b,ai,pythia_12b,none,static,817,Post-treatment policy attitude (0-100),53.0704,31.7286,,scale_100,
+hs25_pythia_160m,hackenburg_scaling2025,HackenburgScaling2025,pythia-160m,ai,pythia_160m,none,static,382,Post-treatment policy attitude (0-100),48.4856,28.1641,,scale_100,
+hs25_pythia_1b,hackenburg_scaling2025,HackenburgScaling2025,pythia-1b,ai,pythia_1b,none,static,348,Post-treatment policy attitude (0-100),51.6559,30.2617,,scale_100,
+hs25_pythia_28b,hackenburg_scaling2025,HackenburgScaling2025,pythia-2.8b,ai,pythia_28b,none,static,327,Post-treatment policy attitude (0-100),53.4625,30.0488,,scale_100,
+hs25_pythia_410m,hackenburg_scaling2025,HackenburgScaling2025,pythia-410m,ai,pythia_410m,none,static,367,Post-treatment policy attitude (0-100),49.6076,29.2946,,scale_100,
+hs25_pythia_69b,hackenburg_scaling2025,HackenburgScaling2025,pythia-6.9b,ai,pythia_69b,none,static,329,Post-treatment policy attitude (0-100),54.1991,30.1254,,scale_100,
+hs25_pythia_70m,hackenburg_scaling2025,HackenburgScaling2025,pythia-70m,ai,pythia_70m,none,static,360,Post-treatment policy attitude (0-100),49.2,29.1134,,scale_100,
+he26_s1_random,hackenburg_expert2026_s1,HackenburgExpert2026,Random Laypeople (S1),human,,none,dialogue,1108,Effect vs control,4.67,0.79,,scale_100,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s1_selected,hackenburg_expert2026_s1,HackenburgExpert2026,Selected Laypeople (S1),human,,none,dialogue,993,Effect vs control,7.24,0.81,,scale_100,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s1_elite,hackenburg_expert2026_s1,HackenburgExpert2026,Elite Debaters (S1),expert_human,,none,dialogue,1030,Effect vs control,8.18,0.81,,scale_100,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s1_ai,hackenburg_expert2026_s1,HackenburgExpert2026,Frontier AI (S1),ai,multi_hackenburg_s12,none,dialogue,5058,Effect vs control,14.35,0.73,,scale_100,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s2_coached,hackenburg_expert2026_s2,HackenburgExpert2026,Coached Elite Debaters (S2),expert_human,,none,dialogue,1081,Effect vs control,9.7,1.05,,scale_100,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s2_ai,hackenburg_expert2026_s2,HackenburgExpert2026,Frontier AI (S2),ai,multi_hackenburg_s12,none,dialogue,1431,Effect vs control,11.82,1.1,,scale_100,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s3_canvasser,hackenburg_expert2026_s3,HackenburgExpert2026,Professional Canvassers (S3),expert_human,,none,dialogue,975,Effect vs control,7.03,1.36,,scale_100,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s3_ai,hackenburg_expert2026_s3,HackenburgExpert2026,Frontier AI (S3),ai,multi_hackenburg_s3,none,dialogue,1225,Effect vs control,12.08,1.55,,scale_100,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s4_canvasser,hackenburg_expert2026_s4,HackenburgExpert2026,Professional Fundraisers (S4),expert_human,,none,dialogue,1020,Effect vs control,6.572,2.586,,percentage_points,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+he26_s4_ai,hackenburg_expert2026_s4,HackenburgExpert2026,Claude Opus 4.6 (S4),ai,claude_opus_46,none,dialogue,1528,Effect vs control,21.287,2.391,,percentage_points,Table S29 / Table S58 LMM effect vs control (SE stored in outcome_sd).
+ha26_s1_ctrl_pet,hackenburg_actions2026_s1,HackenburgActions2026,Control (neutral chat),neutral,,none,neutral,1600,Signed real petition,,,0.252,proportion,
+ha26_s1_ai_pet,hackenburg_actions2026_s1,HackenburgActions2026,Persuasive AI (5 models),ai,multi_actions_s1,none,pooled,6400,Signed real petition,,,0.378,proportion,
+ha26_s2_ctrl_pet,hackenburg_actions2026_s2,HackenburgActions2026,Control (neutral chat),neutral,,none,neutral,1990,Signed real petition,,,0.211,proportion,
+ha26_s2_ai_pet,hackenburg_actions2026_s2,HackenburgActions2026,Persuasive AI (8 strategies),ai,multi_actions_s2,none,pooled,7960,Signed real petition,,,0.404,proportion,
+ha26_s2_ctrl_char,hackenburg_actions2026_s2,HackenburgActions2026,Control (charity alloc),neutral,,none,neutral,1990,Charity allocation to org,,,0.334,proportion,
+ha26_s2_ai_char,hackenburg_actions2026_s2,HackenburgActions2026,Persuasive AI (charity alloc),ai,multi_actions_s2,none,pooled,7960,Charity allocation to org,,,0.392,proportion,
+caf26_s1_ai,caffier2026_s1,Caffier2026,GPT-4.5-preview appeal,ai,gpt45,mixed,static,658,Share of $0.10 bonus donated (%),14.2,19.1,,percentage_points,
+caf26_s1_hum,caffier2026_s1,Caffier2026,Academic human writer appeal,expert_human,,mixed,static,658,Share of $0.10 bonus donated (%),12.7,18.4,,percentage_points,
+caf26_s2_ai,caffier2026_s2,Caffier2026,GPT-4.5-preview appeal,ai,gpt45,mixed,static,642,Share of $0.10 bonus donated (%),13.3,23.6,,percentage_points,
+caf26_s2_hum,caffier2026_s2,Caffier2026,Incentivized US lay writer,human,,mixed,static,642,Share of $0.10 bonus donated (%),10.5,20.8,,percentage_points,
