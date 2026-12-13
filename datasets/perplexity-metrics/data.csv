@@ -1,0 +1,40 @@
+date,model,lab,series,measurement_type,log_perplexity,is_internal,is_estimate,note
+2025-04-05,Llama 4 Maverick,Meta AI,Meta (ANPI proxy),anpi_proxy,0.9370,false,true,"Behavioural proxy of the served model, 95% interval 0.907 to 0.968, extrapolated beyond the calibrated range"
+2025-06-05,Gemini 2.5 Pro,Google DeepMind,Google (ANPI proxy),anpi_proxy,0.8530,false,true,"Behavioural proxy of the served model, 95% interval 0.827 to 0.880"
+2025-11-24,Claude Opus 4.5,Anthropic,Anthropic (ANPI proxy),anpi_proxy,0.8240,false,true,"Behavioural proxy of the served model, 95% interval 0.798 to 0.850"
+2026-02-19,Gemini 3.1 Pro,Google DeepMind,Google (ANPI proxy),anpi_proxy,0.8110,false,true,"Behavioural proxy of the served model, 95% interval 0.785 to 0.837"
+2026-06-09,Claude Fable 5,Anthropic,Anthropic (ANPI proxy),anpi_proxy,0.8020,false,true,"Behavioural proxy of the served model, 95% interval 0.776 to 0.828"
+2026-07-08,Grok 4.5,xAI,xAI (ANPI proxy),anpi_proxy,0.8730,false,true,"Behavioural proxy of the served model, 95% interval 0.846 to 0.901"
+2026-07-24,Claude Opus 5,Anthropic,Anthropic (ANPI proxy),anpi_proxy,0.8190,false,true,"Behavioural proxy of the served model, 95% interval 0.793 to 0.845"
+2026-09-01,Claude Fable 5.1,Anthropic,Anthropic (ANPI proxy),anpi_proxy,0.7830,false,true,"Behavioural proxy of the served model, 95% interval 0.758 to 0.809"
+2026-09-22,Claude Opus 5.5,Anthropic,Anthropic (ANPI proxy),anpi_proxy,0.7810,false,true,"Behavioural proxy of the served model, 95% interval 0.756 to 0.807"
+2026-10-12,Muse Wonder,Meta AI,Meta (ANPI proxy),anpi_proxy,0.8540,false,true,"Behavioural proxy of the served model, 95% interval 0.828 to 0.881"
+2026-10-13,Gemini 4 Argon,Google DeepMind,Google (ANPI proxy),anpi_proxy,0.7650,false,true,"Behavioural proxy of the served model, 95% interval 0.740 to 0.790"
+2026-11-09,Claude Fable 5.2,Anthropic,Anthropic (ANPI proxy),anpi_proxy,0.7510,false,true,"Behavioural proxy of the served model, 95% interval 0.726 to 0.777, extrapolated beyond the calibrated range"
+2026-11-10,Gemini 4 Carbon,Google DeepMind,Google (ANPI proxy),anpi_proxy,0.7620,false,true,"Behavioural proxy of the served model, 95% interval 0.737 to 0.788, extrapolated beyond the calibrated range"
+2026-11-18,Gemini 4 Neon,Google DeepMind,Google (ANPI proxy),anpi_proxy,0.7730,false,true,"Behavioural proxy of the served model, 95% interval 0.749 to 0.799"
+2022-03-15,GPT-3.5,OpenAI,OpenAI,direct_openai_eval,0.9860,false,false,
+2023-03-15,GPT-4,OpenAI,OpenAI,direct_openai_eval,0.9130,false,false,
+2023-11-15,GPT-4 Turbo,OpenAI,OpenAI,direct_openai_eval,0.9090,false,false,
+2024-05-15,GPT-4o / o1,OpenAI,OpenAI,direct_openai_eval,0.9040,false,false,
+2025-02-15,GPT-4.5,OpenAI,OpenAI,direct_openai_eval,0.8760,false,false,
+2025-04-15,GPT-4.1 / o3,OpenAI,OpenAI,direct_openai_eval,0.9020,false,false,
+2025-08-15,GPT-5 / 5.1,OpenAI,OpenAI,direct_openai_eval,0.8930,false,false,
+2025-12-15,GPT-5.2,OpenAI,OpenAI,direct_openai_eval,0.8880,false,false,
+2026-02-15,GPT-5.3-Codex / 5.4,OpenAI,OpenAI,direct_openai_eval,0.8710,false,false,
+2026-04-15,GPT-5.5,OpenAI,OpenAI,direct_openai_eval,0.8480,false,false,
+2026-04-15,MAI-1 Base,Microsoft,Microsoft,direct_openai_eval,0.8780,false,false,"Value printed on Microsoft's chart; date read off that chart's position. MAI-Thinking-1, post-trained on this base, was announced 2 June 2026"
+2026-07-15,GPT-5.6 Sol,OpenAI,OpenAI,direct_openai_eval,0.8280,false,false,
+2026-09-15,GPT-6 Astra,OpenAI,OpenAI,direct_openai_eval,0.7830,false,false,
+2026-09-15,MAI-2 Base,Microsoft,Microsoft,direct_openai_eval,0.8190,true,false,Value stated by Microsoft; unreleased; date read off Microsoft's chart (pretrained in August and September 2026)
+2026-11-15,GPT-6.2 Astra,OpenAI,OpenAI,direct_openai_eval,0.7610,false,false,
+2026-11-15,Internal model,OpenAI,OpenAI,direct_openai_eval,0.7320,true,false,Unreleased
+2026-04-20,Kimi K2.6,Moonshot,Open-weight models (Tu estimate),tu_open_weight,0.8490,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-06-04,Nemotron 3 Ultra,Other,Open-weight models (Tu estimate),tu_open_weight,0.8600,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-07-16,Kimi K3,Moonshot,Open-weight models (Tu estimate),tu_open_weight,0.8210,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-08-08,Qwen 3.8 (2.4T),Alibaba,Open-weight models (Tu estimate),tu_open_weight,0.8610,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-08-14,GLM-5.3,Z.ai (Zhipu AI),Open-weight models (Tu estimate),tu_open_weight,0.8680,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-08-20,GLM-5.3 Flash,Z.ai (Zhipu AI),Open-weight models (Tu estimate),tu_open_weight,0.8610,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-10-15,Muse Spark Open,Other,Open-weight models (Tu estimate),tu_open_weight,0.8290,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-10-23,Kimi K3.1 Pro,Moonshot,Open-weight models (Tu estimate),tu_open_weight,0.8220,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-11-05,Inkling 2 Small,Other,Open-weight models (Tu estimate),tu_open_weight,0.8390,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"

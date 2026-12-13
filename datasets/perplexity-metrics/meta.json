@@ -1,0 +1,36 @@
+{
+  "id": "perplexity-metrics",
+  "title": "Pretraining Log-Perplexity on OpenAI Code Eval (Direct & Proxy Overlays)",
+  "short_title": "Pretraining Log-Perplexity",
+  "metric": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase (lower is better)",
+  "unit": "nats/token (log-perplexity)",
+  "cadence": "event (model release / report)",
+  "coverage": "2022-03 to 2026-11 (OpenAI direct, Microsoft MAI on same eval, plus Tu & ANPI third-party proxy overlays)",
+  "as_of": "2026-12-13",
+  "source_name": "OpenAI Perplexity & Intelligence (Nov 2026), Microsoft AI, METR tom-dashboard, Tu & ANPI overlays",
+  "source_url": "https://metr.github.io/tom-dashboard/data/charts/perplexity.json",
+  "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Mustafa Suleyman / Microsoft AI (2026-11-23); METR (2026-11-24) Interpreting a recent acceleration in pretraining loss; Xinming Tu perplexity-bridge; Anpaure Pretraining Index v2 (ANPI).",
+  "license": "Public research compilation",
+  "method": "Direct offline parse of archived tom-dashboard perplexity.json separating direct measurements on OpenAI's internal code evaluation (OpenAI + Microsoft MAI using the same tokenizer) from optional third-party cross-lab estimates (Tu open-weight conversions and ANPI behavioural proxies). Joined client-side with /datasets/eci-frontier/models.csv for perplexity-vs-ECI cross-sections.",
+  "limitations": [
+    "Log-perplexity is per token and strictly comparable only between models sharing OpenAI's tokenizer on the identical codebase evaluation set.",
+    "Third-party overlays (Tu open-weight and ANPI closed-model proxies) are off by default; on open models ANPI runs 0.02–0.05 higher than Tu.",
+    "Base-model pretraining loss has an unknown irreducible entropy floor and does not reflect post-training or test-time reasoning gains."
+  ],
+  "dashboards": [
+    "benchmarks",
+    "labs"
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "primary",
+      "description": "Base-model log-perplexity series across OpenAI, Microsoft, and optional third-party proxy overlays."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}

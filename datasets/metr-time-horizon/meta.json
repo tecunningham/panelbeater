@@ -1,0 +1,35 @@
+{
+  "id": "metr-time-horizon",
+  "title": "METR Task-Completion Time Horizon (v1.1)",
+  "short_title": "METR Time Horizon",
+  "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability",
+  "unit": "minutes (log scale)",
+  "cadence": "event (model evaluation)",
+  "coverage": "2019-02 to 2026-04 (METR-Horizon-v1.1 benchmark suite)",
+  "as_of": "2026-12-13",
+  "source_name": "METR Measuring AI Ability to Complete Long Tasks (v1.1)",
+  "source_url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+  "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks — METR-Horizon-v1.1 official benchmark_results_1_1.yaml.",
+  "license": "CC-BY-4.0 / METR public research data",
+  "method": "Direct offline parse of METR's official benchmark_results_1_1.yaml preserving exact p50 and p80 horizon point estimates (minutes), 95% confidence intervals, SOTA indicators, and release dates.",
+  "limitations": [
+    "Horizon estimates above ~16 hours carry wider bootstrap uncertainty because fewer human-baselined tasks exist in the upper tail (METR excludes central estimates >16h from its headline doubling-time fit).",
+    "Scaffolds and elicitation harnesses evolve slightly across model generations."
+  ],
+  "dashboards": [
+    "benchmarks",
+    "labs"
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "primary",
+      "description": "One row per evaluated model with p50 and p80 task-completion horizons (minutes), 95% CIs, SOTA flags, and average scores."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}

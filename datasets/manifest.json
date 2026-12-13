@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
-  "dataset_count": 8,
+  "dataset_count": 10,
   "by_dashboard": {
     "benchmarks": [
       "capability-indices",
-      "eci-frontier"
+      "eci-frontier",
+      "metr-time-horizon",
+      "perplexity-metrics"
     ],
     "curve-bending": [
       "algorithms-nanogpt",
@@ -16,7 +18,9 @@
     ],
     "labs": [
       "capability-indices",
-      "eci-frontier"
+      "eci-frontier",
+      "metr-time-horizon",
+      "perplexity-metrics"
     ],
     "persuasion": [
       "persuasion-rcts"
@@ -642,6 +646,127 @@
             "bytes": 681,
             "sha256_short": "1c27d36e4bd6",
             "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
+      "id": "metr-time-horizon",
+      "title": "METR Task-Completion Time Horizon (v1.1)",
+      "short_title": "METR Time Horizon",
+      "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability",
+      "unit": "minutes (log scale)",
+      "cadence": "event (model evaluation)",
+      "coverage": "2019-02 to 2026-04 (METR-Horizon-v1.1 benchmark suite)",
+      "as_of": "2026-12-13",
+      "source_name": "METR Measuring AI Ability to Complete Long Tasks (v1.1)",
+      "source_url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+      "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks — METR-Horizon-v1.1 official benchmark_results_1_1.yaml.",
+      "license": "CC-BY-4.0 / METR public research data",
+      "method": "Direct offline parse of METR's official benchmark_results_1_1.yaml preserving exact p50 and p80 horizon point estimates (minutes), 95% confidence intervals, SOTA indicators, and release dates.",
+      "limitations": [
+        "Horizon estimates above ~16 hours carry wider bootstrap uncertainty because fewer human-baselined tasks exist in the upper tail (METR excludes central estimates >16h from its headline doubling-time fit).",
+        "Scaffolds and elicitation harnesses evolve slightly across model generations."
+      ],
+      "dashboards": [
+        "benchmarks",
+        "labs"
+      ],
+      "files": [
+        {
+          "path": "data.csv",
+          "role": "primary",
+          "description": "One row per evaluated model with p50 and p80 task-completion horizons (minutes), 95% CIs, SOTA flags, and average scores.",
+          "columns": [
+            "model_id",
+            "model",
+            "lab",
+            "date",
+            "is_sota",
+            "p50_min",
+            "p50_lo",
+            "p50_hi",
+            "p80_min",
+            "p80_lo",
+            "p80_hi",
+            "average_score",
+            "benchmark"
+          ],
+          "rows": 26,
+          "bytes": 3467
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "benchmark_results_1_1.yaml",
+            "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+            "retrieved_at": "",
+            "bytes": 16255,
+            "sha256_short": "aae31902b051",
+            "content_type": ""
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
+      "id": "perplexity-metrics",
+      "title": "Pretraining Log-Perplexity on OpenAI Code Eval (Direct & Proxy Overlays)",
+      "short_title": "Pretraining Log-Perplexity",
+      "metric": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase (lower is better)",
+      "unit": "nats/token (log-perplexity)",
+      "cadence": "event (model release / report)",
+      "coverage": "2022-03 to 2026-11 (OpenAI direct, Microsoft MAI on same eval, plus Tu & ANPI third-party proxy overlays)",
+      "as_of": "2026-12-13",
+      "source_name": "OpenAI Perplexity & Intelligence (Nov 2026), Microsoft AI, METR tom-dashboard, Tu & ANPI overlays",
+      "source_url": "https://metr.github.io/tom-dashboard/data/charts/perplexity.json",
+      "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Mustafa Suleyman / Microsoft AI (2026-11-23); METR (2026-11-24) Interpreting a recent acceleration in pretraining loss; Xinming Tu perplexity-bridge; Anpaure Pretraining Index v2 (ANPI).",
+      "license": "Public research compilation",
+      "method": "Direct offline parse of archived tom-dashboard perplexity.json separating direct measurements on OpenAI's internal code evaluation (OpenAI + Microsoft MAI using the same tokenizer) from optional third-party cross-lab estimates (Tu open-weight conversions and ANPI behavioural proxies). Joined client-side with /datasets/eci-frontier/models.csv for perplexity-vs-ECI cross-sections.",
+      "limitations": [
+        "Log-perplexity is per token and strictly comparable only between models sharing OpenAI's tokenizer on the identical codebase evaluation set.",
+        "Third-party overlays (Tu open-weight and ANPI closed-model proxies) are off by default; on open models ANPI runs 0.02–0.05 higher than Tu.",
+        "Base-model pretraining loss has an unknown irreducible entropy floor and does not reflect post-training or test-time reasoning gains."
+      ],
+      "dashboards": [
+        "benchmarks",
+        "labs"
+      ],
+      "files": [
+        {
+          "path": "data.csv",
+          "role": "primary",
+          "description": "Base-model log-perplexity series across OpenAI, Microsoft, and optional third-party proxy overlays.",
+          "columns": [
+            "date",
+            "model",
+            "lab",
+            "series",
+            "measurement_type",
+            "log_perplexity",
+            "is_internal",
+            "is_estimate",
+            "note"
+          ],
+          "rows": 39,
+          "bytes": 5447
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "perplexity.json",
+            "url": "https://metr.github.io/tom-dashboard/data/charts/perplexity.json",
+            "retrieved_at": "",
+            "bytes": 17178,
+            "sha256_short": "bfdfe8666b90",
+            "content_type": ""
           }
         ],
         "audit_artifacts": []

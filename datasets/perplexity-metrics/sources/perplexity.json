@@ -1,0 +1,453 @@
+{
+  "title": "Pretraining loss, OpenAI code eval",
+  "rate": "−0.16/yr",
+  "subtitle": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase. Lower is better. Microsoft's models were evaluated on the same set, with the same tokenizer, with OpenAI's permission.",
+  "kind": "time",
+  "alt": "Base-model log-perplexity falling from 0.986 for GPT-3.5 in 2022 to 0.761 for GPT-6.2 Astra in November 2026 and 0.732 for an unreleased OpenAI model, with most of the decline in 2026. Microsoft's MAI-1 Base scores 0.878 and its unreleased MAI-2 Base 0.819.",
+  "hollowMeans": "Unreleased model",
+  "x": {
+    "min": 2022,
+    "max": 2027.1
+  },
+  "y": {
+    "min": 0.7,
+    "max": 1.0,
+    "step": 0.05,
+    "decimals": 3
+  },
+  "series": [
+    {
+      "name": "OpenAI",
+      "role": "primary",
+      "color": "blue",
+      "labels": [
+        {
+          "i": 0,
+          "text": "GPT-3.5",
+          "align": "left",
+          "dx": 7,
+          "dy": 0
+        },
+        {
+          "i": 1,
+          "text": "GPT-4",
+          "align": "left",
+          "dx": 6,
+          "dy": -9
+        },
+        {
+          "i": 9,
+          "text": "GPT-5.5",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "i": 12,
+          "text": "GPT-6.2 Astra",
+          "dx": -8,
+          "dy": 0
+        }
+      ],
+      "points": [
+        {
+          "t": "2022-03-15",
+          "y": 0.986,
+          "label": "GPT-3.5"
+        },
+        {
+          "t": "2023-03-15",
+          "y": 0.913,
+          "label": "GPT-4"
+        },
+        {
+          "t": "2023-11-15",
+          "y": 0.909,
+          "label": "GPT-4 Turbo"
+        },
+        {
+          "t": "2024-05-15",
+          "y": 0.904,
+          "label": "GPT-4o / o1"
+        },
+        {
+          "t": "2025-02-15",
+          "y": 0.876,
+          "label": "GPT-4.5"
+        },
+        {
+          "t": "2025-04-15",
+          "y": 0.902,
+          "label": "GPT-4.1 / o3"
+        },
+        {
+          "t": "2025-08-15",
+          "y": 0.893,
+          "label": "GPT-5 / 5.1"
+        },
+        {
+          "t": "2025-12-15",
+          "y": 0.888,
+          "label": "GPT-5.2"
+        },
+        {
+          "t": "2026-02-15",
+          "y": 0.871,
+          "label": "GPT-5.3-Codex / 5.4"
+        },
+        {
+          "t": "2026-04-15",
+          "y": 0.848,
+          "label": "GPT-5.5"
+        },
+        {
+          "t": "2026-07-15",
+          "y": 0.828,
+          "label": "GPT-5.6 Sol"
+        },
+        {
+          "t": "2026-09-15",
+          "y": 0.783,
+          "label": "GPT-6 Astra"
+        },
+        {
+          "t": "2026-11-15",
+          "y": 0.761,
+          "label": "GPT-6.2 Astra"
+        },
+        {
+          "t": "2026-11-15",
+          "y": 0.732,
+          "label": "Internal model",
+          "hollow": true,
+          "note": "Unreleased"
+        }
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "color": "green",
+      "line": "dashed",
+      "marker": "rect",
+      "size": 4.5,
+      "points": [
+        {
+          "t": "2026-04-15",
+          "y": 0.878,
+          "label": "MAI-1 Base",
+          "note": "Value printed on Microsoft's chart; date read off that chart's position. MAI-Thinking-1, post-trained on this base, was announced 2 June 2026"
+        },
+        {
+          "t": "2026-09-15",
+          "y": 0.819,
+          "label": "MAI-2 Base",
+          "hollow": true,
+          "note": "Value stated by Microsoft; unreleased; date read off Microsoft's chart (pretrained in August and September 2026)"
+        }
+      ]
+    },
+    {
+      "name": "Open-weight models (Tu estimate)",
+      "group": "tu",
+      "color": "yellow",
+      "line": "none",
+      "marker": "diamond",
+      "size": 4,
+      "points": [
+        {
+          "t": "2026-04-20",
+          "y": 0.849,
+          "label": "Kimi K2.6",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        },
+        {
+          "t": "2026-06-04",
+          "y": 0.86,
+          "label": "Nemotron 3 Ultra",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        },
+        {
+          "t": "2026-07-16",
+          "y": 0.821,
+          "label": "Kimi K3",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        },
+        {
+          "t": "2026-08-08",
+          "y": 0.861,
+          "label": "Qwen 3.8 (2.4T)",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        },
+        {
+          "t": "2026-08-14",
+          "y": 0.868,
+          "label": "GLM-5.3",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        },
+        {
+          "t": "2026-08-20",
+          "y": 0.861,
+          "label": "GLM-5.3 Flash",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        },
+        {
+          "t": "2026-10-15",
+          "y": 0.829,
+          "label": "Muse Spark Open",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        },
+        {
+          "t": "2026-10-23",
+          "y": 0.822,
+          "label": "Kimi K3.1 Pro",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        },
+        {
+          "t": "2026-11-05",
+          "y": 0.839,
+          "label": "Inkling 2 Small",
+          "est": true,
+          "note": "Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+        }
+      ]
+    },
+    {
+      "name": "Anthropic (ANPI proxy)",
+      "group": "anpi",
+      "color": "orange",
+      "line": "none",
+      "marker": "triangle",
+      "size": 4,
+      "points": [
+        {
+          "t": "2025-11-24",
+          "y": 0.824,
+          "label": "Claude Opus 4.5",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.798 to 0.850"
+        },
+        {
+          "t": "2026-06-09",
+          "y": 0.802,
+          "label": "Claude Fable 5",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.776 to 0.828"
+        },
+        {
+          "t": "2026-07-24",
+          "y": 0.819,
+          "label": "Claude Opus 5",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.793 to 0.845"
+        },
+        {
+          "t": "2026-09-01",
+          "y": 0.783,
+          "label": "Claude Fable 5.1",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.758 to 0.809"
+        },
+        {
+          "t": "2026-09-22",
+          "y": 0.781,
+          "label": "Claude Opus 5.5",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.756 to 0.807"
+        },
+        {
+          "t": "2026-11-09",
+          "y": 0.751,
+          "label": "Claude Fable 5.2",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.726 to 0.777, extrapolated beyond the calibrated range"
+        }
+      ]
+    },
+    {
+      "name": "Google (ANPI proxy)",
+      "group": "anpi",
+      "color": "aqua",
+      "line": "none",
+      "marker": "triangle",
+      "size": 4,
+      "points": [
+        {
+          "t": "2025-06-05",
+          "y": 0.853,
+          "label": "Gemini 2.5 Pro",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.827 to 0.880"
+        },
+        {
+          "t": "2026-02-19",
+          "y": 0.811,
+          "label": "Gemini 3.1 Pro",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.785 to 0.837"
+        },
+        {
+          "t": "2026-10-13",
+          "y": 0.765,
+          "label": "Gemini 4 Argon",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.740 to 0.790"
+        },
+        {
+          "t": "2026-11-10",
+          "y": 0.762,
+          "label": "Gemini 4 Carbon",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.737 to 0.788, extrapolated beyond the calibrated range"
+        },
+        {
+          "t": "2026-11-18",
+          "y": 0.773,
+          "label": "Gemini 4 Neon",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.749 to 0.799"
+        }
+      ]
+    },
+    {
+      "name": "xAI (ANPI proxy)",
+      "group": "anpi",
+      "color": "magenta",
+      "line": "none",
+      "marker": "triangle",
+      "size": 4,
+      "points": [
+        {
+          "t": "2026-07-08",
+          "y": 0.873,
+          "label": "Grok 4.5",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.846 to 0.901"
+        }
+      ]
+    },
+    {
+      "name": "Meta (ANPI proxy)",
+      "group": "anpi",
+      "color": "violet",
+      "line": "none",
+      "marker": "triangle",
+      "size": 4,
+      "points": [
+        {
+          "t": "2025-04-05",
+          "y": 0.937,
+          "label": "Llama 4 Maverick",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.907 to 0.968, extrapolated beyond the calibrated range"
+        },
+        {
+          "t": "2026-10-12",
+          "y": 0.854,
+          "label": "Muse Wonder",
+          "est": true,
+          "note": "Behavioural proxy of the served model, 95% interval 0.828 to 0.881"
+        }
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "point": "OpenAI ties loss levels to capabilities: about 0.99 for fluent conversation, 0.91 for useful reasoning, below 0.8 for expert-level cyber and maths.",
+      "text": "GPT‑3.5, at a log-perplexity of ~0.99 on our current main evaluation dataset, was capable of fluent conversation and formed the basis for the original ChatGPT. GPT‑4, at ~0.91, was proficient at utilizing chain-of-thought reasoning productively, which motivated the subsequent targeted elicitation of this capability and the creation of modern reasoning models. Now, as we have reached losses below 0.8, we have seen the emergence of transformative capabilities in fields like cybersecurity and mathematics.",
+      "source": "OpenAI, Perplexity and Intelligence (22 November 2026)",
+      "url": "https://openai.com/index/perplexity-and-intelligence/"
+    },
+    {
+      "point": "The evaluation set is a fixed snapshot of OpenAI's internal code.",
+      "text": "The primary held-out datasets we’ve been using since GPT-3.5 are sourced from our internal codebase, and those are the numbers reported here (for a fixed snapshot).",
+      "source": "OpenAI, Perplexity and Intelligence",
+      "url": "https://openai.com/index/perplexity-and-intelligence/",
+      "where": "footnote 3"
+    },
+    {
+      "point": "OpenAI expects further transformative capabilities at about 0.68–0.70.",
+      "text": "Extrapolating from recent progress, we should expect further transformative capabilities as we enter the ~0.68-0.7 log-perplexity window.",
+      "source": "OpenAI, Perplexity and Intelligence",
+      "url": "https://openai.com/index/perplexity-and-intelligence/"
+    },
+    {
+      "point": "Microsoft's MAI-2 Base scores 0.819 on the same set, with the same tokenizer, so the numbers are directly comparable.",
+      "text": "With OpenAI's permission, we report MAI-2 Base on their evaluation set. Its log-perplexity is 0.819, putting it in the same ballpark as the GPT-5.6 Sol base model. Our model uses the same tokenizer as OpenAI, so the numbers are directly comparable.",
+      "source": "Mustafa Suleyman (Microsoft AI), post on X (23 November 2026)",
+      "url": "https://x.com/mustafasuleyman/status/2124663594449318173"
+    },
+    {
+      "point": "METR finds loss falling roughly 4 to 10 times faster since early 2026 than in 2022–25.",
+      "text": "OpenAI recently published the base-model log-perplexity of 13 models it has trained since GPT-3.5, measured on a fixed held-out dataset sourced from its own codebase. It shows an acceleration in pretraining loss: since early 2026, loss on this dataset has been falling several times faster than from 2022 through 2025 (roughly 4 to 10 times, depending on how the trend is fit).",
+      "source": "METR, Interpreting a recent acceleration in pretraining loss (24 November 2026)",
+      "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/"
+    },
+    {
+      "point": "Optional overlay: an outside researcher scored open-weight models on fresh parliamentary text and mapped them onto OpenAI's scale through the two Microsoft models, with a stated error of about ±0.025.",
+      "text": "The parliament bridge rests on two models (Kimi K3 and Qwen 3.8), so placements are rough: about ±0.025 on OpenAI's chart near those models.",
+      "source": "Xinming Tu, perplexity-bridge (23 November 2026)",
+      "url": "https://github.com/XinmingTu/perplexity-bridge"
+    },
+    {
+      "point": "Optional overlay: closed models from other labs publish no token probabilities, so the only estimates are a behavioural proxy fitted to OpenAI's published values, by a pseudonymous author, with no ground truth outside OpenAI.",
+      "text": "No ground truth for closed models outside OpenAI. The cross-lab interval is borrowed from open-weight models that are weaker than the frontier.",
+      "source": "Anpaure Pretraining Index v2, technical report (2 December 2026)",
+      "url": "https://anpaure.github.io/pretraining-index/writeup.html"
+    }
+  ],
+  "notes": [
+    "Growth rate in the title: -0.16/yr over Feb 2026 to Nov 2026. Log-perplexity. About -0.02/yr from 2022 to 2025.",
+    "OpenAI values are from the data behind OpenAI's chart, which places each model by month of release or evaluation; points are plotted mid-month. Where OpenAI's chart groups models (\"GPT-4o / o1\"), they share a base model.",
+    "MAI-2 Base's value is stated in Suleyman's post; MAI-1 Base's value is printed on the chart attached to it. Both dates are read off that chart's horizontal position, so they are accurate to about a month. Microsoft has not published these numbers elsewhere, and no one outside OpenAI and Microsoft can rerun the evaluation.",
+    "Log-perplexity is per token, so it is comparable only between models with the same tokenizer on the same text. Microsoft says MAI uses OpenAI's tokenizer; its own October 2026 report used bits per byte on different datasets, which are not comparable with this chart.",
+    "These are base-model losses: post-training and reasoning do not lower them. The evaluation set is code only, so it may not represent other kinds of text, and models are plotted by release or evaluation date although pretraining ended earlier.",
+    "Loss has an unknown irreducible floor, so equal drops lower down may represent larger gains in capability.",
+    "Third-party estimates (off by default) are not measurements on OpenAI's evaluation. Tu's open-weight estimates chain two conversions, each resting on two models, and divide post-trained scores by 1.025 to approximate a base model; dates are release dates from Epoch AI's model database.",
+    "Third-party proxy estimates for closed models (ANPI) come from fill-in-the-blank and pick-the-continuation tests on the served, post-trained model with reasoning off, fitted to ten OpenAI values. The author is pseudonymous, reports 95% intervals of about ±3% for other labs, and flags the best scores as extrapolated. On open models ANPI runs 0.02 to 0.05 higher than Tu, so the two overlays disagree by more than their stated errors."
+  ],
+  "sources": [
+    {
+      "label": "OpenAI, Perplexity and Intelligence (22 November 2026)",
+      "url": "https://openai.com/index/perplexity-and-intelligence/"
+    },
+    {
+      "label": "Mustafa Suleyman, post on X with Microsoft's chart (23 November 2026)",
+      "url": "https://x.com/mustafasuleyman/status/2124663594449318173"
+    },
+    {
+      "label": "METR, Interpreting a recent acceleration in pretraining loss",
+      "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/"
+    },
+    {
+      "label": "Microsoft AI, Frontier pre-training at Microsoft AI (15 October 2026)",
+      "url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/"
+    },
+    {
+      "label": "Xinming Tu, perplexity-bridge (code, data and method; optional overlay)",
+      "url": "https://github.com/XinmingTu/perplexity-bridge"
+    },
+    {
+      "label": "Anpaure Pretraining Index v2, leaderboard and report (optional overlay)",
+      "url": "https://anpaure.github.io/pretraining-index/"
+    }
+  ],
+  "toggles": [
+    {
+      "id": "tu",
+      "label": "Show open-weight estimates (Tu)",
+      "hideLabels": true
+    },
+    {
+      "id": "anpi",
+      "label": "Show closed-model proxy estimates (ANPI)",
+      "hideLabels": true
+    }
+  ]
+}

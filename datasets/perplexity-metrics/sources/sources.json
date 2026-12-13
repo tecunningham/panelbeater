@@ -1,0 +1,13 @@
+{
+  "dataset": "perplexity-metrics",
+  "sources": [
+    {
+      "filename": "perplexity.json",
+      "url": "https://metr.github.io/tom-dashboard/data/charts/perplexity.json",
+      "fetched_at": "2026-12-13T17:54:04Z",
+      "bytes": 17178,
+      "sha256": "bfdfe8666b90a9ac39f96cc9511e65f30a3092dff1e5df061cdb44bce9037b3e",
+      "notes": "tom-dashboard pretraining log-perplexity dataset (OpenAI, Microsoft, Tu, ANPI)"
+    }
+  ]
+}

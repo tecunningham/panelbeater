@@ -1850,32 +1850,575 @@ async function renderBenchmarkFacets(container, params) {
   renderGrid();
 }
 
-function renderTimeHorizonTab(container) {
-  container.appendChild(
-    renderPlaceholderZoom({
-      title: "METR Task-Completion Time Horizon",
-      subtitle: "Length of software / reasoning tasks frontier models complete at 50% (or 80%) reliability over release date, on a log time axis with exponential doubling-time fit.",
-      plannedChart: "Log-scale time-series of 50% / 80% human-equivalent task duration (minutes to hours) with 95% confidence intervals, fixed lab hex colors, and fitted doubling-time trend line.",
-      targetDatasetId: "metr-time-horizon",
-      sourceHint: "METR task-length evaluations / metr.github.io/tom-dashboard",
-      plannedControls: ["Threshold (50% / 80%)", "Log / linear Y-axis", "Show 95% CI bars", "Lab filter pills", "Fit doubling-time window"],
-      notes: "Will also be reusable inside the Labs dashboard per-lab subtabs once /datasets/metr-time-horizon/ is vendored.",
-    })
-  );
+function fmtMinutes(m) {
+  if (!Number.isFinite(m) || m <= 0) return "—";
+  if (m < 1) return `${Math.round(m * 60)}s`;
+  if (m < 60) return `${m >= 10 ? Math.round(m) : Number(m.toFixed(1))}m`;
+  const h = m / 60;
+  return `${h >= 10 ? Math.round(h) : Number(h.toFixed(1))}h`;
 }
 
-function renderPerplexityTab(container) {
-  container.appendChild(
-    renderPlaceholderZoom({
-      title: "Perplexity vs Downstream Metrics",
-      subtitle: "Cross-sectional and longitudinal comparison of language-model perplexity (bits/byte or log-loss) against ECI, benchmark accuracy, and training compute.",
-      plannedChart: "Interactive scatter / dual-axis comparison with selectable X/Y metrics (perplexity, ECI, compute FLOPs, release date) and lab color encoding.",
-      targetDatasetId: "perplexity-metrics",
-      sourceHint: "Epoch AI / Anthropic Dec 2026 pacing blog / OpenAI pretraining loss",
-      plannedControls: ["X metric selector", "Y metric selector", "Log / linear axes", "Lab filter pills", "Fit regression line"],
-      notes: "Stage 2 migration target. Will join with /datasets/eci-frontier/models.csv on canonical model IDs.",
-    })
+async function renderTimeHorizonTab(container, params) {
+  const [meta, rawRows] = await Promise.all([
+    getMeta("metr-time-horizon"),
+    loadCsv("metr-time-horizon", "data.csv", (r) => ({
+      model_id: r.model_id,
+      model: r.model,
+      lab: normalizeLab(r.lab),
+      date: new Date(r.date + "T00:00:00Z"),
+      dateStr: r.date,
+      is_sota: r.is_sota === "true",
+      p50: r.p50_min ? Number(r.p50_min) : NaN,
+      p50_lo: r.p50_lo ? Number(r.p50_lo) : NaN,
+      p50_hi: r.p50_hi ? Number(r.p50_hi) : NaN,
+      p80: r.p80_min ? Number(r.p80_min) : NaN,
+      p80_lo: r.p80_lo ? Number(r.p80_lo) : NaN,
+      p80_hi: r.p80_hi ? Number(r.p80_hi) : NaN,
+      avg: r.average_score ? Number(r.average_score) : NaN,
+    })),
+  ]);
+
+  const state = {
+    thresh: params.thresh === "p80" ? "p80" : "p50",
+    scale: params.scale === "linear" ? "linear" : "log",
+    fitFrom: ["2019", "2023", "2024"].includes(params.from) ? params.from : "2023",
+    lab: ["All", "Anthropic", "OpenAI", "Google DeepMind"].includes(params.lab) ? params.lab : "All",
+    showCi: params.ci !== "0",
+    sotaOnly: params.sota === "1",
+  };
+
+  let redrawFn = () => {};
+  const syncUrl = () => {
+    replaceParams({
+      thresh: state.thresh === "p50" ? "" : state.thresh,
+      scale: state.scale === "log" ? "" : state.scale,
+      from: state.fitFrom === "2023" ? "" : state.fitFrom,
+      lab: state.lab === "All" ? "" : state.lab,
+      ci: state.showCi ? "" : "0",
+      sota: state.sotaOnly ? "1" : "",
+    });
+  };
+
+  const legendNode = el(
+    "div",
+    { class: "pers-legend" },
+    ...["Anthropic", "OpenAI", "Google DeepMind"].map((lab) =>
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor(lab) } }), lab)
+    ),
+    el("span", { class: "pers-legend-item", style: { borderLeft: "1px solid var(--line)", paddingLeft: "12px" } }, "Filled = SOTA frontier · Hollow = non-SOTA · Dashed = exponential doubling-time OLS fit")
   );
+
+  const zoom = renderZoomFrame({
+    title: "METR Task-Completion Time Horizon (METR-Horizon-v1.1)",
+    subtitle:
+      "Length of software/reasoning tasks frontier models complete at 50% (p50) or 80% (p80) reliability, plotted against release date with 95% bootstrap confidence intervals. Doubling-time OLS fit follows METR's convention (SOTA points in selected window, excluding central p50 > 16h).",
+    datasetId: "metr-time-horizon",
+    primaryFile: "data.csv",
+    meta,
+    legendNode,
+    controls: [
+      segmentedControl(
+        "Threshold",
+        [
+          { value: "p50", label: "50% (p50)" },
+          { value: "p80", label: "80% (p80)" },
+        ],
+        state.thresh,
+        (v) => {
+          state.thresh = v;
+          syncUrl();
+          redrawFn();
+        }
+      ),
+      segmentedControl(
+        "Y-axis",
+        [
+          { value: "log", label: "Log time" },
+          { value: "linear", label: "Linear" },
+        ],
+        state.scale,
+        (v) => {
+          state.scale = v;
+          syncUrl();
+          redrawFn();
+        }
+      ),
+      segmentedControl(
+        "Window / Fit",
+        [
+          { value: "2023", label: "2023+" },
+          { value: "2024", label: "2024+" },
+          { value: "2019", label: "All (2019+)" },
+        ],
+        state.fitFrom,
+        (v) => {
+          state.fitFrom = v;
+          syncUrl();
+          redrawFn();
+        }
+      ),
+      selectControl("Lab", ["All", "Anthropic", "OpenAI", "Google DeepMind"], state.lab, (v) => {
+        state.lab = v;
+        syncUrl();
+        redrawFn();
+      }),
+      checkboxControl("95% CI bars", state.showCi, (c) => {
+        state.showCi = c;
+        syncUrl();
+        redrawFn();
+      }),
+      checkboxControl("SOTA only", state.sotaOnly, (c) => {
+        state.sotaOnly = c;
+        syncUrl();
+        redrawFn();
+      }),
+    ],
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      const isP50 = state.thresh === "p50";
+      const isLog = state.scale === "log";
+      const minDate = new Date(`${state.fitFrom}-01-01T00:00:00Z`);
+
+      const rows = rawRows
+        .map((r) => ({
+          ...r,
+          y: isP50 ? r.p50 : r.p80,
+          lo: isP50 ? r.p50_lo : r.p80_lo,
+          hi: isP50 ? r.p50_hi : r.p80_hi,
+        }))
+        .filter(
+          (r) =>
+            Number.isFinite(r.y) &&
+            r.y > 0 &&
+            r.date >= minDate &&
+            (state.lab === "All" || r.lab === state.lab) &&
+            (!state.sotaOnly || r.is_sota)
+        );
+
+      const sotaRows = rows.filter((r) => r.is_sota);
+      const nonSotaRows = rows.filter((r) => !r.is_sota);
+
+      // Exponential fit: log2(y) = a + b * year => doubling time in days = 365.25 / b
+      const fitSource = sotaRows.filter((r) => (!isP50 || r.y <= 960));
+      const fit = olsLinear(fitSource.map((r) => [dateToYear(r.date), Math.log2(r.y)]));
+      const dblDays = fit && fit.b > 0 ? 365.25 / fit.b : null;
+      const dblMonths = dblDays ? dblDays / 30.4375 : null;
+
+      const fitCurve = [];
+      if (fit && fitSource.length >= 3) {
+        const t0 = dateToYear(fitSource[0].date);
+        const t1 = dateToYear(rows[rows.length - 1].date) + 0.08;
+        for (let i = 0; i <= 40; i++) {
+          const t = t0 + ((t1 - t0) * i) / 40;
+          const d = new Date(Date.UTC(Math.floor(t), 0, 1) + (t - Math.floor(t)) * 365.25 * 86400e3);
+          fitCurve.push({ date: d, y: 2 ** (fit.a + fit.b * t) });
+        }
+      }
+
+      const maxHi = Math.max(...rows.map((r) => (state.showCi && Number.isFinite(r.hi) ? r.hi : r.y)), 60);
+      const minLo = Math.min(...rows.map((r) => (state.showCi && Number.isFinite(r.lo) && r.lo > 0 ? r.lo : r.y)), 0.5);
+      const logTicks = [0.05, 0.25, 1, 5, 15, 60, 240, 960, 2880].filter((t) => t >= minLo * 0.5 && t <= maxHi * 1.6);
+
+      const marks = [
+        Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
+        Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 }),
+      ];
+
+      if (fitCurve.length) {
+        marks.push(
+          Plot.line(fitCurve, {
+            x: "date",
+            y: "y",
+            stroke: theme.ink,
+            strokeDasharray: "5,4",
+            strokeWidth: 1.6,
+            strokeOpacity: 0.65,
+          })
+        );
+        const lastFit = fitCurve[fitCurve.length - 1];
+        if (dblDays) {
+          marks.push(
+            Plot.text([lastFit], {
+              x: "date",
+              y: "y",
+              text: () => `Doubling time ≈ ${Math.round(dblDays)}d (${dblMonths.toFixed(1)} mo)`,
+              dx: -8,
+              dy: -10,
+              textAnchor: "end",
+              fontSize: 11,
+              fontWeight: 600,
+              fill: theme.ink,
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
+            })
+          );
+        }
+      }
+
+      if (state.showCi) {
+        const ciRows = rows.filter((r) => Number.isFinite(r.lo) && Number.isFinite(r.hi) && r.lo > 0);
+        marks.push(
+          Plot.link(ciRows, {
+            x1: "date",
+            x2: "date",
+            y1: "lo",
+            y2: "hi",
+            stroke: (d) => getLabColor(d.lab),
+            strokeOpacity: (d) => (d.is_sota ? 0.55 : 0.3),
+            strokeWidth: (d) => (d.is_sota ? 1.8 : 1.2),
+          })
+        );
+      }
+
+      if (nonSotaRows.length) {
+        marks.push(
+          Plot.dot(nonSotaRows, {
+            x: "date",
+            y: "y",
+            r: 4.2,
+            fill: theme.panel,
+            stroke: (d) => getLabColor(d.lab),
+            strokeWidth: 1.7,
+            tip: true,
+            title: (d) =>
+              `${d.model} (${d.lab})\nDate: ${d.dateStr}\n${state.thresh} horizon: ${fmtMinutes(d.y)}${
+                Number.isFinite(d.lo) ? ` (95% CI: ${fmtMinutes(d.lo)}–${fmtMinutes(d.hi)})` : ""
+              }\nAvg score: ${Number.isFinite(d.avg) ? (d.avg * 100).toFixed(1) + "%" : "—"}`,
+          })
+        );
+      }
+
+      if (sotaRows.length) {
+        marks.push(
+          Plot.dot(sotaRows, {
+            x: "date",
+            y: "y",
+            r: 5.2,
+            fill: (d) => getLabColor(d.lab),
+            stroke: theme.panel,
+            strokeWidth: 1.3,
+            tip: true,
+            title: (d) =>
+              `${d.model} (${d.lab}) · SOTA\nDate: ${d.dateStr}\n${state.thresh} horizon: ${fmtMinutes(d.y)}${
+                Number.isFinite(d.lo) ? ` (95% CI: ${fmtMinutes(d.lo)}–${fmtMinutes(d.hi)})` : ""
+              }\nAvg score: ${Number.isFinite(d.avg) ? (d.avg * 100).toFixed(1) + "%" : "—"}`,
+          }),
+          Plot.text(sotaRows, {
+            x: "date",
+            y: "y",
+            text: "model",
+            dx: 8,
+            dy: 2,
+            textAnchor: "start",
+            fontSize: 10,
+            fontWeight: 500,
+            fill: (d) => getLabColor(d.lab),
+            stroke: theme.panel,
+            strokeWidth: 3,
+            paintOrder: "stroke",
+            filter: (_, i) => sotaRows.length <= 14 || i % 2 === 0 || i === sotaRows.length - 1,
+          })
+        );
+      }
+
+      return Plot.plot({
+        width,
+        height: 450,
+        marginLeft: 56,
+        marginRight: 110,
+        marginTop: 18,
+        marginBottom: 40,
+        style: plotStyle(),
+        x: { type: "utc", label: "Model release date" },
+        y: isLog
+          ? {
+              type: "log",
+              domain: [Math.max(0.02, minLo * 0.7), maxHi * 1.4],
+              ticks: logTicks,
+              tickFormat: fmtMinutes,
+              label: `${state.thresh.toUpperCase()} task-completion horizon (log scale)`,
+            }
+          : {
+              domain: [0, maxHi * 1.08],
+              tickFormat: fmtMinutes,
+              label: `${state.thresh.toUpperCase()} task-completion horizon`,
+            },
+        marks,
+      });
+    },
+  });
+
+  redrawFn = zoom.redraw;
+  container.appendChild(zoom.element);
+}
+
+async function renderPerplexityTab(container, params) {
+  const [meta, rawPpl, eciModels, thRows] = await Promise.all([
+    getMeta("perplexity-metrics"),
+    loadCsv("perplexity-metrics", "data.csv", (r) => ({
+      date: new Date(r.date + "T00:00:00Z"),
+      dateStr: r.date,
+      model: r.model,
+      lab: normalizeLab(r.lab),
+      series: r.series,
+      method: r.measurement_type,
+      ppl: Number(r.log_perplexity),
+      is_internal: r.is_internal === "true",
+      is_estimate: r.is_estimate === "true",
+      note: r.note,
+    })),
+    loadCsv("eci-frontier", "models.csv", parseModelRow),
+    loadCsv("metr-time-horizon", "data.csv", (r) => ({
+      model: r.model,
+      p50: r.p50_min ? Number(r.p50_min) : NaN,
+    })),
+  ]);
+
+  // Build canonical lookup maps to join Perplexity against ECI and METR p50 Time Horizon
+  const eciByKey = new Map(eciModels.map((m) => [canonicalModelKey(m.model), m.eci]));
+  const thByKey = new Map(thRows.filter((r) => Number.isFinite(r.p50)).map((r) => [canonicalModelKey(r.model), r.p50]));
+
+  const rowsAll = rawPpl.map((r) => {
+    const k = canonicalModelKey(r.model.split("/")[0].trim());
+    return {
+      ...r,
+      eci: eciByKey.has(k) ? eciByKey.get(k) : null,
+      p50: thByKey.has(k) ? thByKey.get(k) : null,
+    };
+  });
+
+  const state = {
+    xAxis: ["date", "eci", "p50"].includes(params.x) ? params.x : "date",
+    invertY: params.inv === "1",
+    showAnpi: params.anpi === "1",
+    showTu: params.tu === "1",
+    showInternal: params.internal !== "0",
+  };
+
+  let redrawFn = () => {};
+  const syncUrl = () => {
+    replaceParams({
+      x: state.xAxis === "date" ? "" : state.xAxis,
+      inv: state.invertY ? "1" : "",
+      anpi: state.showAnpi ? "1" : "",
+      tu: state.showTu ? "1" : "",
+      internal: state.showInternal ? "" : "0",
+    });
+  };
+
+  const legendNode = el(
+    "div",
+    { class: "pers-legend" },
+    ...["OpenAI", "Microsoft", "Anthropic", "Google DeepMind", "Meta AI", "xAI"].map((lab) =>
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor(lab) } }), lab)
+    ),
+    el("span", { class: "pers-legend-item", style: { borderLeft: "1px solid var(--line)", paddingLeft: "12px" } }, "Filled ● = direct OpenAI code eval · Hollow ◇ = unreleased internal · Small ○ = optional third-party proxy")
+  );
+
+  const zoom = renderZoomFrame({
+    title: "Pretraining Log-Perplexity vs Release Date, ECI, and METR Time Horizon",
+    subtitle:
+      "Base-model log-perplexity on OpenAI's fixed internal code evaluation (lower is better; Microsoft MAI-1/MAI-2 evaluated on the same set & tokenizer). Notice the ~8× faster drop in 2026 (−0.16/yr vs −0.02/yr in 2022–2025). Switch X-axis to ECI or METR p50 to examine cross-sectional scaling against downstream capability.",
+    datasetId: "perplexity-metrics",
+    primaryFile: "data.csv",
+    meta,
+    legendNode,
+    controls: [
+      segmentedControl(
+        "X-axis",
+        [
+          { value: "date", label: "Release date" },
+          { value: "eci", label: "Epoch ECI" },
+          { value: "p50", label: "METR p50 (log min)" },
+        ],
+        state.xAxis,
+        (v) => {
+          state.xAxis = v;
+          if (v !== "date") state.showAnpi = true; // expose cross-lab matched points automatically
+          syncUrl();
+          redrawFn();
+        }
+      ),
+      checkboxControl("Invert Y (up = lower loss)", state.invertY, (c) => {
+        state.invertY = c;
+        syncUrl();
+        redrawFn();
+      }),
+      checkboxControl("ANPI proxy overlay", state.showAnpi, (c) => {
+        state.showAnpi = c;
+        syncUrl();
+        redrawFn();
+      }),
+      checkboxControl("Tu open-weight overlay", state.showTu, (c) => {
+        state.showTu = c;
+        syncUrl();
+        redrawFn();
+      }),
+      checkboxControl("Unreleased internal", state.showInternal, (c) => {
+        state.showInternal = c;
+        syncUrl();
+        redrawFn();
+      }),
+    ],
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      const vis = rowsAll.filter((r) => {
+        if (!state.showInternal && r.is_internal) return false;
+        if (r.method === "anpi_proxy" && !state.showAnpi) return false;
+        if (r.method === "tu_open_weight" && !state.showTu) return false;
+        if (state.xAxis === "eci" && r.eci === null) return false;
+        if (state.xAxis === "p50" && r.p50 === null) return false;
+        return true;
+      });
+
+      if (!vis.length) {
+        return el("div", { style: { padding: "36px", textAlign: "center", color: "var(--muted)" } }, "Enable ANPI/Tu overlays or switch X-axis to display matched models.");
+      }
+
+      const xAcc = state.xAxis === "date" ? "date" : state.xAxis === "eci" ? "eci" : "p50";
+      const directPub = vis.filter((r) => !r.is_estimate && !r.is_internal);
+      const directIntl = vis.filter((r) => !r.is_estimate && r.is_internal);
+      const estPts = vis.filter((r) => r.is_estimate);
+
+      const marks = [
+        Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
+        Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 }),
+      ];
+
+      if (state.xAxis === "date") {
+        // Connect OpenAI direct series
+        const oai = vis.filter((r) => r.series === "OpenAI" && !r.is_internal).sort((a, b) => a.date - b.date);
+        if (oai.length >= 2) {
+          marks.push(
+            Plot.line(oai, { x: "date", y: "ppl", stroke: getLabColor("OpenAI"), strokeWidth: 2.2 })
+          );
+        }
+        // Connect Microsoft direct series
+        const ms = vis.filter((r) => r.series === "Microsoft").sort((a, b) => a.date - b.date);
+        if (ms.length >= 2) {
+          marks.push(
+            Plot.line(ms, { x: "date", y: "ppl", stroke: getLabColor("Microsoft"), strokeWidth: 1.8, strokeDasharray: "4,3" })
+          );
+        }
+      } else {
+        // OLS trend line in cross-sectional ECI / log(p50) mode
+        const fitPts = vis.map((r) => [state.xAxis === "p50" ? Math.log10(r.p50) : r.eci, r.ppl]);
+        const fit = olsLinear(fitPts);
+        if (fit && fitPts.length >= 3) {
+          const xs = fitPts.map((p) => p[0]);
+          const x0 = Math.min(...xs);
+          const x1 = Math.max(...xs);
+          const linePts = [
+            { x: state.xAxis === "p50" ? 10 ** x0 : x0, y: fit.a + fit.b * x0 },
+            { x: state.xAxis === "p50" ? 10 ** x1 : x1, y: fit.a + fit.b * x1 },
+          ];
+          marks.push(
+            Plot.line(linePts, { x: "x", y: "y", stroke: theme.ink, strokeDasharray: "4,3", strokeWidth: 1.5, strokeOpacity: 0.65 })
+          );
+        }
+      }
+
+      if (estPts.length) {
+        marks.push(
+          Plot.dot(estPts, {
+            x: xAcc,
+            y: "ppl",
+            r: 4,
+            fill: theme.panel,
+            stroke: (d) => getLabColor(d.lab),
+            strokeWidth: 1.7,
+            tip: true,
+            title: (d) =>
+              `${d.model} (${d.lab} · ${d.series})\nDate: ${d.dateStr}\nLog-perplexity: ${d.ppl.toFixed(3)} (proxy estimate)${
+                d.eci !== null ? `\nECI: ${d.eci.toFixed(1)}` : ""
+              }${d.p50 !== null ? `\nMETR p50: ${fmtMinutes(d.p50)}` : ""}${d.note ? `\nNote: ${d.note}` : ""}`,
+          })
+        );
+      }
+
+      if (directPub.length) {
+        marks.push(
+          Plot.dot(directPub, {
+            x: xAcc,
+            y: "ppl",
+            r: 5.2,
+            fill: (d) => getLabColor(d.lab),
+            stroke: theme.panel,
+            strokeWidth: 1.3,
+            tip: true,
+            title: (d) =>
+              `${d.model} (${d.lab})\nDate: ${d.dateStr}\nLog-perplexity: ${d.ppl.toFixed(3)} (direct OpenAI code eval)${
+                d.eci !== null ? `\nECI: ${d.eci.toFixed(1)}` : ""
+              }${d.p50 !== null ? `\nMETR p50: ${fmtMinutes(d.p50)}` : ""}${d.note ? `\nNote: ${d.note}` : ""}`,
+          })
+        );
+      }
+
+      if (directIntl.length) {
+        marks.push(
+          Plot.dot(directIntl, {
+            x: xAcc,
+            y: "ppl",
+            symbol: "diamond",
+            r: 5.8,
+            fill: theme.panel,
+            stroke: (d) => getLabColor(d.lab),
+            strokeWidth: 2,
+            tip: true,
+            title: (d) => `${d.model} (${d.lab} · UNRELEASED)\nDate: ${d.dateStr}\nLog-perplexity: ${d.ppl.toFixed(3)}\n${d.note}`,
+          })
+        );
+      }
+
+      // Label key points cleanly
+      const labelPts = [...directPub, ...directIntl, ...(state.xAxis !== "date" ? estPts : [])];
+      marks.push(
+        Plot.text(labelPts, {
+          x: xAcc,
+          y: "ppl",
+          text: "model",
+          dx: 8,
+          dy: -2,
+          textAnchor: "start",
+          fontSize: 10,
+          fontWeight: 500,
+          fill: (d) => getLabColor(d.lab),
+          stroke: theme.panel,
+          strokeWidth: 3,
+          paintOrder: "stroke",
+          filter: (_, i) => labelPts.length <= 18 || i % 2 === 0 || i === labelPts.length - 1,
+        })
+      );
+
+      const xCfg =
+        state.xAxis === "date"
+          ? { type: "utc", label: "Release / evaluation date" }
+          : state.xAxis === "eci"
+          ? { label: "Epoch ECI score" }
+          : { type: "log", label: "METR p50 task horizon (log scale)", tickFormat: fmtMinutes };
+
+      return Plot.plot({
+        width,
+        height: 440,
+        marginLeft: 56,
+        marginRight: 95,
+        marginTop: 18,
+        marginBottom: 40,
+        style: plotStyle(),
+        x: xCfg,
+        y: {
+          domain: [0.7, 1.01],
+          reverse: state.invertY,
+          label: state.invertY ? "Base-model log-perplexity (inverted: up = better)" : "Base-model log-perplexity (lower = better)",
+        },
+        marks,
+      });
+    },
+  });
+
+  redrawFn = zoom.redraw;
+  container.appendChild(zoom.element);
 }
 
 export const benchmarksDashboard = {

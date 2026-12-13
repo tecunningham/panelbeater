@@ -1,0 +1,27 @@
+model_id,model,lab,date,is_sota,p50_min,p50_lo,p50_hi,p80_min,p80_lo,p80_hi,average_score,benchmark
+gpt2,GPT-2,OpenAI,2019-02-14,true,0.0538,0.01,0.1418,0.0128,0.0016,0.0686,0.101,METR-Horizon-v1.0
+davinci_002,davinci-002,OpenAI,2020-05-28,true,0.1441,0.0933,0.2212,0.0562,0.0348,0.1058,0.1619,METR-Horizon-v1.0
+gpt_3_5_turbo_instruct,GPT-3.5 Turbo Instruct,OpenAI,2022-03-15,true,0.5992,0.2551,1.1159,0.2554,0.1416,0.4929,0.2146,METR-Horizon-v1.0
+gpt_4,GPT-4,OpenAI,2023-03-14,true,3.9874,1.9329,7.9953,0.8896,0.343,2.5237,0.293,METR-Horizon-v1.1
+gpt_4_1106_inspect,GPT-4 (Nov 2023),OpenAI,2023-11-06,true,4.045,1.8669,8.4432,0.783,0.2766,2.3584,0.289,METR-Horizon-v1.1
+claude_3_opus_inspect,Claude 3 Opus,Anthropic,2024-03-04,false,3.9523,1.7063,8.7648,0.639,0.1905,2.1183,0.2948,METR-Horizon-v1.1
+gpt_4_turbo_inspect,GPT-4 Turbo,OpenAI,2024-04-09,false,3.7328,1.98,6.7366,0.9279,0.4283,2.1968,0.2718,METR-Horizon-v1.1
+gpt_4o_inspect,GPT-4o,OpenAI,2024-05-13,true,6.9912,4.0015,12.9057,1.267,0.563,3.0152,0.3384,METR-Horizon-v1.1
+claude_3_5_sonnet_20240620_inspect,Claude 3.5 Sonnet (Jun 2024),Anthropic,2024-06-20,true,11.3954,5.4897,22.3842,1.6718,0.5793,4.5735,0.4015,METR-Horizon-v1.1
+o1_preview,o1-preview,OpenAI,2024-09-12,true,20.3266,11.7162,33.3799,4.4205,2.0126,8.9124,0.4514,METR-Horizon-v1.1
+claude_3_5_sonnet_20241022_inspect,Claude 3.5 Sonnet (Oct 2024),Anthropic,2024-10-22,true,20.5229,10.144,40.8203,2.5957,0.8938,7.3639,0.4524,METR-Horizon-v1.1
+o1_inspect,o1,OpenAI,2024-12-05,true,38.8316,21.1645,64.9525,7.0901,3.036,16.6406,0.5105,METR-Horizon-v1.1
+claude_3_7_sonnet_inspect,Claude 3.7 Sonnet,Anthropic,2025-02-24,true,60.3889,33.0062,104.226,12.0918,4.5756,28.8899,0.5582,METR-Horizon-v1.1
+o3_inspect,o3,OpenAI,2025-04-16,true,119.7326,74.6154,190.9438,29.9816,15.1273,57.8235,0.6362,METR-Horizon-v1.1
+claude_4_opus_inspect,Claude Opus 4,Anthropic,2025-05-22,false,100.3661,59.9941,163.4541,20.4298,8.4831,41.9373,0.6155,METR-Horizon-v1.1
+claude_4_1_opus_inspect,Claude Opus 4.1,Anthropic,2025-08-05,false,100.472,59.2724,159.4519,23.4558,10.5385,47.786,0.6157,METR-Horizon-v1.1
+gpt_5_2025_08_07_inspect,GPT-5,OpenAI,2025-08-07,true,203.0126,112.6414,405.5516,38.3124,19.1849,70.0931,0.6937,METR-Horizon-v1.1
+gemini_3_pro,Gemini 3 Pro,Google DeepMind,2025-11-18,true,224.3259,139.5652,379.2354,54.1428,25.6505,103.2955,0.7098,METR-Horizon-v1.1
+gpt_5_1_codex_max_inspect,GPT-5.1 Codex Max,OpenAI,2025-11-19,false,223.7147,134.3108,396.2067,50.6325,27.302,88.3654,0.7083,METR-Horizon-v1.1
+claude_opus_4_5_inspect,Claude Opus 4.5,Anthropic,2025-11-24,true,292.9946,161.7177,623.7047,49.4306,20.6605,104.6413,0.7301,METR-Horizon-v1.1
+gpt_5_2,GPT-5.2,OpenAI,2025-12-11,true,352.2493,198.0675,815.1774,66.0026,31.6651,131.7307,0.7529,METR-Horizon-v1.1
+claude_opus_4_6_inspect,Claude Opus 4.6,Anthropic,2026-02-05,true,718.8068,316.6857,3633.7862,69.8746,27.0265,170.4379,0.7886,METR-Horizon-v1.1
+gpt_5_3_codex,GPT-5.3 Codex,OpenAI,2026-02-05,false,349.5307,194.9131,816.352,54.7394,22.3615,122.059,0.7454,METR-Horizon-v1.1
+gemini_3_1_pro,Gemini 3.1 Pro,Google DeepMind,2026-02-19,false,384.1474,233.5007,694.7509,89.8015,52.0259,158.618,0.7703,METR-Horizon-v1.1
+gpt_5_4,GPT-5.4,OpenAI,2026-03-05,false,341.7353,186.5816,768.7795,53.8779,23.957,108.6792,0.7434,METR-Horizon-v1.1
+claude_mythos_preview_early_inspect,Claude Mythos Preview (early),Anthropic,2026-04-07,true,1044.7801,508.8768,3304.2612,185.9118,97.3029,398.5146,0.852,METR-Horizon-v1.1
