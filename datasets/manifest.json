@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_count": 7,
+  "dataset_count": 8,
   "by_dashboard": {
     "benchmarks": [
       "capability-indices",
@@ -20,6 +20,9 @@
     ],
     "persuasion": [
       "persuasion-rcts"
+    ],
+    "r-and-d": [
+      "rnd-goldmine"
     ]
   },
   "datasets": [
@@ -1059,6 +1062,239 @@
             "bytes": 368265,
             "sha256_short": "bda84654290a",
             "content_type": "text/html"
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
+      "id": "rnd-goldmine",
+      "title": "Cumulative R&D Effort vs Technological Progress (Bloom et al. 2020 & Wright's Law)",
+      "short_title": "R&D vs Progress (Bloom & Wright)",
+      "metric": "Cumulative research effort (researcher-years / publications / cumulative production) vs cumulative technological progress (density, yields, mortality, NMEs, TFP, unit cost)",
+      "unit": "domain-specific (log-log elasticity 1/β)",
+      "cadence": "historical panel",
+      "coverage": "1909-2015 (9 Bloom et al. R&D domains + 9 Santa Fe PCDB Wright's law technologies)",
+      "as_of": "2026-12-13",
+      "source_name": "Bloom, Jones, Van Reenen & Webb (2020) Replication Package & Santa Fe Performance Curve Database",
+      "source_url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "citation": "Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), 'Are Ideas Getting Harder to Find?', American Economic Review; Nagy, Farmer, Bui & Trancik (2013), Santa Fe Performance Curve Database (via github.com/noanabeshima/performance-curve-database); methodology following Cunningham (2026-11-08-goldmine-discovery).",
+      "license": "Academic replication package / Public research compilation",
+      "method": "Rebuilt offline from archived primary Bloom et al. (2020) MATLAB replication data scripts (WageEducation.m, IntelGraph.m, SeedYields.m, HeartDisease.m, Cancer.m, NMEGraph.m, AggregateBLSIPP.m) and 9 Santa Fe Performance Curve Database JSONs. Computes perpetual-inventory pre-sample R&D stock R_0/g (first-decade growth rate floored at 2%), HP-smoothed crop yields (λ=100), BLS MFP with R&D/IPP added back, and domain-level fishing-out parameter β = d ln(Rbar) / d ln(A) and Wright learning rates 1 - 2^-b.",
+      "limitations": [
+        "In Bloom et al. (2020), Moore's law transistor density is assumed to double smoothly every 2 years rather than directly measured; its low β (~0.2) reflects constant ~6%/yr R&D growth against 35%/yr assumed density growth.",
+        "Early curvature in cumulative R&D series depends on the assumed perpetual-inventory starting stock R_0/g; later decades are insensitive to this choice.",
+        "Cancer mortality (ages 50+) rose until ~1990 due to falling competing-cause mortality (e.g. heart disease), so its full-sample β is not a clean measure of ideas production."
+      ],
+      "dashboards": [
+        "r-and-d"
+      ],
+      "files": [
+        {
+          "path": "bloom_panel.csv",
+          "role": "primary",
+          "description": "Annual panel of research input flow, perpetual-inventory cumulative R&D stock, and output/progress across 9 Bloom et al. (2020) domains.",
+          "columns": [
+            "domain",
+            "category",
+            "year",
+            "input_flow",
+            "cum_input",
+            "init_stock",
+            "g0",
+            "output",
+            "progress",
+            "invert_output",
+            "input_unit",
+            "output_unit"
+          ],
+          "rows": 407,
+          "bytes": 61417
+        },
+        {
+          "path": "wright_panel.csv",
+          "role": "auxiliary",
+          "description": "Cumulative production vs unit cost (and inverted cost) across 9 technologies from the Santa Fe Performance Curve Database.",
+          "columns": [
+            "technology",
+            "year",
+            "cum_production",
+            "unit_cost",
+            "inv_cost",
+            "input_unit",
+            "output_unit",
+            "source_file"
+          ],
+          "rows": 216,
+          "bytes": 26052
+        },
+        {
+          "path": "summary.csv",
+          "role": "auxiliary",
+          "description": "Fitted OLS diminishing-returns parameter β, elasticity 1/β, learning rate (Wright's law), and log-log R² for all 18 series.",
+          "columns": [
+            "panel",
+            "series",
+            "category",
+            "year_start",
+            "year_end",
+            "n_obs",
+            "beta",
+            "elasticity_inv_beta",
+            "learning_rate_pct",
+            "r2"
+          ],
+          "rows": 18,
+          "bytes": 1350
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "bloom/AggregateBLSIPP.m",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 16024,
+            "sha256_short": "d366d0a4652a",
+            "content_type": ""
+          },
+          {
+            "filename": "bloom/Cancer.m",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 5587,
+            "sha256_short": "5a701e3d161c",
+            "content_type": ""
+          },
+          {
+            "filename": "bloom/HeartDisease.m",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 3372,
+            "sha256_short": "260d8a94ca25",
+            "content_type": ""
+          },
+          {
+            "filename": "bloom/IntelGraph.m",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 8299,
+            "sha256_short": "d91d5c8d022e",
+            "content_type": ""
+          },
+          {
+            "filename": "bloom/NMEGraph.m",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 3456,
+            "sha256_short": "b50dacd7642b",
+            "content_type": ""
+          },
+          {
+            "filename": "bloom/SeedYields.m",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 16880,
+            "sha256_short": "f1e6bde110e6",
+            "content_type": ""
+          },
+          {
+            "filename": "bloom/WageEducation.m",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 2096,
+            "sha256_short": "dfa7cf3d2c4d",
+            "content_type": ""
+          },
+          {
+            "filename": "bloom/cancer_pubs.csv",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 686,
+            "sha256_short": "1c360c7a9a41",
+            "content_type": ""
+          },
+          {
+            "filename": "bloom/heart_pubs.csv",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+            "retrieved_at": "",
+            "bytes": 667,
+            "sha256_short": "378c636e1a41",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/DRAM.json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/DRAM.json",
+            "retrieved_at": "",
+            "bytes": 1985,
+            "sha256_short": "193334a8a3ce",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/Ford_Model-T.json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Ford_Model-T.json",
+            "retrieved_at": "",
+            "bytes": 444,
+            "sha256_short": "cd0c8f89647e",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/Hard_Disk_Drive.json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Hard_Disk_Drive.json",
+            "retrieved_at": "",
+            "bytes": 1063,
+            "sha256_short": "ccddae8571f4",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/Laser_Diode.json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Laser_Diode.json",
+            "retrieved_at": "",
+            "bytes": 514,
+            "sha256_short": "f20f268f89dd",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/Low_Density_Polyethylene.json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Low_Density_Polyethylene.json",
+            "retrieved_at": "",
+            "bytes": 705,
+            "sha256_short": "34696f3683e4",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/Photovoltaics.json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Photovoltaics.json",
+            "retrieved_at": "",
+            "bytes": 959,
+            "sha256_short": "adf65170f592",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/Primary_Aluminum.json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Primary_Aluminum.json",
+            "retrieved_at": "",
+            "bytes": 1592,
+            "sha256_short": "a5ad60cbdb04",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/Transistor.json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Transistor.json",
+            "retrieved_at": "",
+            "bytes": 1829,
+            "sha256_short": "326a7b190fd6",
+            "content_type": ""
+          },
+          {
+            "filename": "pcdb/Wind_Turbine_(Denmark).json",
+            "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Wind_Turbine_%28Denmark%29.json",
+            "retrieved_at": "",
+            "bytes": 737,
+            "sha256_short": "e442dddcebd4",
+            "content_type": ""
           }
         ],
         "audit_artifacts": []

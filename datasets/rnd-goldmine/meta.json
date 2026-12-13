@@ -1,0 +1,45 @@
+{
+  "id": "rnd-goldmine",
+  "title": "Cumulative R&D Effort vs Technological Progress (Bloom et al. 2020 & Wright's Law)",
+  "short_title": "R&D vs Progress (Bloom & Wright)",
+  "metric": "Cumulative research effort (researcher-years / publications / cumulative production) vs cumulative technological progress (density, yields, mortality, NMEs, TFP, unit cost)",
+  "unit": "domain-specific (log-log elasticity 1/β)",
+  "cadence": "historical panel",
+  "coverage": "1909-2015 (9 Bloom et al. R&D domains + 9 Santa Fe PCDB Wright's law technologies)",
+  "as_of": "2026-12-13",
+  "source_name": "Bloom, Jones, Van Reenen & Webb (2020) Replication Package & Santa Fe Performance Curve Database",
+  "source_url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+  "citation": "Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), 'Are Ideas Getting Harder to Find?', American Economic Review; Nagy, Farmer, Bui & Trancik (2013), Santa Fe Performance Curve Database (via github.com/noanabeshima/performance-curve-database); methodology following Cunningham (2026-11-08-goldmine-discovery).",
+  "license": "Academic replication package / Public research compilation",
+  "method": "Rebuilt offline from archived primary Bloom et al. (2020) MATLAB replication data scripts (WageEducation.m, IntelGraph.m, SeedYields.m, HeartDisease.m, Cancer.m, NMEGraph.m, AggregateBLSIPP.m) and 9 Santa Fe Performance Curve Database JSONs. Computes perpetual-inventory pre-sample R&D stock R_0/g (first-decade growth rate floored at 2%), HP-smoothed crop yields (λ=100), BLS MFP with R&D/IPP added back, and domain-level fishing-out parameter β = d ln(Rbar) / d ln(A) and Wright learning rates 1 - 2^-b.",
+  "limitations": [
+    "In Bloom et al. (2020), Moore's law transistor density is assumed to double smoothly every 2 years rather than directly measured; its low β (~0.2) reflects constant ~6%/yr R&D growth against 35%/yr assumed density growth.",
+    "Early curvature in cumulative R&D series depends on the assumed perpetual-inventory starting stock R_0/g; later decades are insensitive to this choice.",
+    "Cancer mortality (ages 50+) rose until ~1990 due to falling competing-cause mortality (e.g. heart disease), so its full-sample β is not a clean measure of ideas production."
+  ],
+  "dashboards": [
+    "r-and-d"
+  ],
+  "files": [
+    {
+      "path": "bloom_panel.csv",
+      "role": "primary",
+      "description": "Annual panel of research input flow, perpetual-inventory cumulative R&D stock, and output/progress across 9 Bloom et al. (2020) domains."
+    },
+    {
+      "path": "wright_panel.csv",
+      "role": "auxiliary",
+      "description": "Cumulative production vs unit cost (and inverted cost) across 9 technologies from the Santa Fe Performance Curve Database."
+    },
+    {
+      "path": "summary.csv",
+      "role": "auxiliary",
+      "description": "Fitted OLS diminishing-returns parameter β, elasticity 1/β, learning rate (Wright's law), and log-log R² for all 18 series."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}

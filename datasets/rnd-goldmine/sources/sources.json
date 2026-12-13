@@ -1,0 +1,149 @@
+{
+  "dataset": "rnd-goldmine",
+  "sources": [
+    {
+      "filename": "bloom/AggregateBLSIPP.m",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 16024,
+      "sha256": "d366d0a4652a386008cb77b94c0bf1820d58d1e457fbbff2d6697879dd673567",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (AggregateBLSIPP.m)"
+    },
+    {
+      "filename": "bloom/Cancer.m",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 5587,
+      "sha256": "5a701e3d161c0348cbc6d49dd850cdd05dc80de0fb6d178e89975976d111d626",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (Cancer.m)"
+    },
+    {
+      "filename": "bloom/HeartDisease.m",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 3372,
+      "sha256": "260d8a94ca2587e110dfd08c17009e518ffc3c8b2770e634073adecfae7e25bb",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (HeartDisease.m)"
+    },
+    {
+      "filename": "bloom/IntelGraph.m",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 8299,
+      "sha256": "d91d5c8d022e5bb85df9b8d74ce9e1a40776573beb8ad4b46cf2758f015eff82",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (IntelGraph.m)"
+    },
+    {
+      "filename": "bloom/NMEGraph.m",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 3456,
+      "sha256": "b50dacd7642bdea4696527c1aa0bedb9c33cbde4138ce80706d4c84950dd9d18",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (NMEGraph.m)"
+    },
+    {
+      "filename": "bloom/SeedYields.m",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 16880,
+      "sha256": "f1e6bde110e615cec4a758650b14947c6fc4a50e5133ccfe1da516a04e629970",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (SeedYields.m)"
+    },
+    {
+      "filename": "bloom/WageEducation.m",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 2096,
+      "sha256": "dfa7cf3d2c4d7a23a73cadbfdb7d87c0fc1d01b48c0a439570d1a79569d565f9",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (WageEducation.m)"
+    },
+    {
+      "filename": "bloom/cancer_pubs.csv",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 686,
+      "sha256": "1c360c7a9a416c82249e882642ccc0012eb753e7d3347e41dc205e45da45b3de",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (cancer_pubs.csv)"
+    },
+    {
+      "filename": "bloom/heart_pubs.csv",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 667,
+      "sha256": "378c636e1a411d0c6682a719a60edb80d6cde05fd3855e2b419b93fec2a0964f",
+      "notes": "Extracted primary Bloom et al. (2020) replication file (heart_pubs.csv)"
+    },
+    {
+      "filename": "pcdb/DRAM.json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/DRAM.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 1985,
+      "sha256": "193334a8a3cea990db6fa08248f8647c957fa9d4368b406f40197650c1e94638",
+      "notes": "Santa Fe Performance Curve Database JSON (DRAM.json)"
+    },
+    {
+      "filename": "pcdb/Ford_Model-T.json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Ford_Model-T.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 444,
+      "sha256": "cd0c8f89647e82e7be8097fa6986c89fb902dd5c90089c48c8ad048a33432677",
+      "notes": "Santa Fe Performance Curve Database JSON (Ford_Model-T.json)"
+    },
+    {
+      "filename": "pcdb/Hard_Disk_Drive.json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Hard_Disk_Drive.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 1063,
+      "sha256": "ccddae8571f4b41b6965baa9621b2d5c6fdff906322b6393c1cf40858c92fc20",
+      "notes": "Santa Fe Performance Curve Database JSON (Hard_Disk_Drive.json)"
+    },
+    {
+      "filename": "pcdb/Laser_Diode.json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Laser_Diode.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 514,
+      "sha256": "f20f268f89dd3d7c934bbb073506eccaadebbe9abd3af4b5c98ac34a9f40682c",
+      "notes": "Santa Fe Performance Curve Database JSON (Laser_Diode.json)"
+    },
+    {
+      "filename": "pcdb/Low_Density_Polyethylene.json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Low_Density_Polyethylene.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 705,
+      "sha256": "34696f3683e4d54e1b28b64cd2589fb29ca84fee3aceadaba3aa9cac91ff27e6",
+      "notes": "Santa Fe Performance Curve Database JSON (Low_Density_Polyethylene.json)"
+    },
+    {
+      "filename": "pcdb/Photovoltaics.json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Photovoltaics.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 959,
+      "sha256": "adf65170f59260cc3a782a8c9a5b45a7bba4bb144068b6ad269933d76b4974a1",
+      "notes": "Santa Fe Performance Curve Database JSON (Photovoltaics.json)"
+    },
+    {
+      "filename": "pcdb/Primary_Aluminum.json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Primary_Aluminum.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 1592,
+      "sha256": "a5ad60cbdb04ce77aea4861c5be6522a6fc0c2631b15ca97765cfdf577d6b246",
+      "notes": "Santa Fe Performance Curve Database JSON (Primary_Aluminum.json)"
+    },
+    {
+      "filename": "pcdb/Transistor.json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Transistor.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 1829,
+      "sha256": "326a7b190fd65d847a5fea8cc8a6a808cc804659ef11069573d5fa291eb37bac",
+      "notes": "Santa Fe Performance Curve Database JSON (Transistor.json)"
+    },
+    {
+      "filename": "pcdb/Wind_Turbine_(Denmark).json",
+      "url": "https://raw.githubusercontent.com/noanabeshima/performance-curve-database/master/all-technologies/Wind_Turbine_%28Denmark%29.json",
+      "fetched_at": "2026-12-13T17:50:50Z",
+      "bytes": 737,
+      "sha256": "e442dddcebd4e3087ac27125b7c9c51c2d2399ab81bc92816433c74cb110c981",
+      "notes": "Santa Fe Performance Curve Database JSON (Wind_Turbine_(Denmark).json)"
+    }
+  ]
+}
