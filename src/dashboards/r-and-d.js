@@ -495,18 +495,32 @@ async function renderExplorer(container, params) {
 
       const xMax = Math.max(...allPts.map((p) => p.x)) * 2.2;
       const yMax = Math.max(...allPts.map((p) => p.y)) * 1.4;
+      const yMin = Math.min(0.88, Math.min(...allPts.map((p) => p.y)) * 0.9);
       const { segs, labels } = buildBetaRays(1, 1, xMax, yMax, [0.25, 0.5, 1, 2, 4, 8]);
+
+      // Dodge right-edge endpoint labels vertically in log10-y space so labels never overlap
+      const logSpan = Math.max(0.5, Math.log10(yMax) - Math.log10(yMin));
+      const minGapLog = logSpan * 0.045;
+      const dodgedLabels = [...endLabels]
+        .sort((a, b) => a.y - b.y)
+        .map((d) => ({ ...d, ly: Math.log10(d.y) }));
+      for (let i = 1; i < dodgedLabels.length; i++) {
+        if (dodgedLabels[i].ly - dodgedLabels[i - 1].ly < minGapLog) {
+          dodgedLabels[i].ly = dodgedLabels[i - 1].ly + minGapLog;
+        }
+      }
+      const labelDraw = dodgedLabels.map((d) => ({ ...d, yLbl: 10 ** d.ly }));
 
       return Plot.plot({
         width,
         height: 470,
         marginLeft: 54,
-        marginRight: 160,
+        marginRight: 185,
         marginTop: 18,
         marginBottom: 42,
         style: plotStyle(),
         x: { type: "log", domain: [0.95, xMax], label: isBloom ? "Cumulative R&D effort (start year = 1, log)" : "Cumulative production (start year = 1, log)", tickFormat: fmtShort, grid: true },
-        y: { type: "log", domain: [Math.min(0.88, Math.min(...allPts.map((p) => p.y)) * 0.9), yMax], label: isBloom ? "Cumulative progress A (start year = 1, log)" : "Inverse unit cost 1/c (start year = 1, log)", tickFormat: fmtShort, grid: true },
+        y: { type: "log", domain: [yMin, yMax], label: isBloom ? "Cumulative progress A (start year = 1, log)" : "Inverse unit cost 1/c (start year = 1, log)", tickFormat: fmtShort, grid: true },
         marks: [
           state.showRays
             ? Plot.link(segs, {
@@ -531,11 +545,21 @@ async function renderExplorer(container, params) {
             tip: true,
             title: (d) => `${d.name} (${Math.round(d.year)})\nCum. input: ${d.x.toFixed(2)}× start\nProgress: ${d.y.toFixed(2)}× start`,
           }),
-          Plot.text(endLabels, {
-            x: "x",
-            y: "y",
+          Plot.link(labelDraw, {
+            x1: "x",
+            y1: "y",
+            x2: () => xMax * 0.96,
+            y2: "yLbl",
+            stroke: "color",
+            strokeOpacity: 0.35,
+            strokeWidth: 1,
+            strokeDasharray: "2,2",
+          }),
+          Plot.text(labelDraw, {
+            x: () => xMax * 0.98,
+            y: "yLbl",
             text: "label",
-            dx: 7,
+            dx: 4,
             textAnchor: "start",
             fontSize: 10.5,
             fontWeight: 500,

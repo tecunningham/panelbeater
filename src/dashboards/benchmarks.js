@@ -1017,15 +1017,15 @@ async function renderIndicesTab(container, params) {
 
         return Plot.plot({
           width,
-          height: 310,
-          marginLeft: 46,
+          height: 320,
+          marginLeft: 56,
           marginRight: 16,
-          marginTop: 26,
-          marginBottom: 38,
+          marginTop: 32,
+          marginBottom: 40,
           style: plotStyle(),
           fx: { domain: targets.map((t) => panelLabels[t]), label: null, padding: 0.08 },
           x: { domain: [lo, hi], label: "Epoch ECI score", grid: true, ticks: 5 },
-          y: { domain: [lo, hi], label: "Comparison index (ECI-aligned)", grid: true, ticks: 5 },
+          y: { domain: [lo, hi], label: "Comparison index (ECI-aligned)", labelAnchor: "center", grid: true, ticks: 5 },
           marks: [
             Plot.frame({ stroke: theme.lineSoft }),
             Plot.line(diag, { fx: "panel", x: "x", y: "y", stroke: theme.muted, strokeDasharray: "4,3", strokeOpacity: 0.65 }),
@@ -1038,18 +1038,36 @@ async function renderIndicesTab(container, params) {
               strokeWidth: 1.6,
               strokeOpacity: 0.75,
             }),
-            Plot.dot(allPts, {
-              fx: "panel",
-              x: "xVal",
-              y: "yVal",
-              fill: (d) => getLabColor(d.lab),
-              stroke: (d) => (d.isOwnLab ? theme.ink : theme.panel),
-              strokeWidth: (d) => (d.isOwnLab ? 1.5 : 0.9),
-              r: (d) => (d.isOwnLab ? 4.4 : 3.8),
-              tip: true,
-              title: (d) =>
-                `${d.model} (${d.lab})${d.isOwnLab ? " ★ own lab" : ""}\nDate: ${d.dateStr}\nECI: ${d.xVal.toFixed(1)} | ${d.yIdx}: ${d.yVal.toFixed(1)} (native ${d.yNative.toFixed(1)})\nDiff (${d.yIdx} − ECI): ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
-            }),
+            Plot.dot(
+              allPts.filter((d) => !d.isOwnLab),
+              {
+                fx: "panel",
+                x: "xVal",
+                y: "yVal",
+                fill: (d) => getLabColor(d.lab),
+                stroke: theme.panel,
+                strokeWidth: 0.9,
+                r: 3.8,
+                tip: true,
+                title: (d) =>
+                  `${d.model} (${d.lab})\nDate: ${d.dateStr}\nECI: ${d.xVal.toFixed(1)} | ${d.yIdx}: ${d.yVal.toFixed(1)} (native ${d.yNative.toFixed(1)})\nDiff (${d.yIdx} − ECI): ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
+              }
+            ),
+            Plot.dot(
+              allPts.filter((d) => d.isOwnLab),
+              {
+                fx: "panel",
+                x: "xVal",
+                y: "yVal",
+                fill: (d) => getLabColor(d.lab),
+                stroke: theme.ink,
+                strokeWidth: 1.5,
+                r: 4.5,
+                tip: true,
+                title: (d) =>
+                  `${d.model} (${d.lab}) ★ own lab\nDate: ${d.dateStr}\nECI: ${d.xVal.toFixed(1)} | ${d.yIdx}: ${d.yVal.toFixed(1)} (native ${d.yNative.toFixed(1)})\nDiff (${d.yIdx} − ECI): ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
+              }
+            ),
           ],
         });
       }
@@ -1079,6 +1097,11 @@ async function renderIndicesTab(container, params) {
         );
       }
 
+      // Show labels only for top/bottom outliers by residual so dense clusters stay readable
+      const labeledPts = [...pts]
+        .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff))
+        .slice(0, 12);
+
       return Plot.plot({
         width,
         height: 410,
@@ -1105,30 +1128,46 @@ async function renderIndicesTab(container, params) {
             strokeWidth: 2,
             strokeOpacity: 0.8,
           }),
-          Plot.dot(pts, {
-            x: "xVal",
-            y: "yVal",
-            fill: (d) => getLabColor(d.lab),
-            stroke: (d) => (d.isOwnLab ? theme.ink : theme.panel),
-            strokeWidth: (d) => (d.isOwnLab ? 1.8 : 1),
-            r: 5.2,
-            tip: true,
-            title: (d) =>
-              `${d.model} (${d.lab})${d.isOwnLab ? " ★ own lab" : ""}\nDate: ${d.dateStr}\n${state.scatterX}: ${d.xVal.toFixed(1)} | ${state.scatterY}: ${d.yVal.toFixed(1)}\nDiff (${state.scatterY} − ${state.scatterX}): ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
-          }),
-          Plot.text(pts, {
+          Plot.dot(
+            pts.filter((d) => !d.isOwnLab),
+            {
+              x: "xVal",
+              y: "yVal",
+              fill: (d) => getLabColor(d.lab),
+              stroke: theme.panel,
+              strokeWidth: 1,
+              r: 4.8,
+              tip: true,
+              title: (d) =>
+                `${d.model} (${d.lab})\nDate: ${d.dateStr}\n${state.scatterX}: ${d.xVal.toFixed(1)} | ${state.scatterY}: ${d.yVal.toFixed(1)}\nDiff (${state.scatterY} − ${state.scatterX}): ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
+            }
+          ),
+          Plot.dot(
+            pts.filter((d) => d.isOwnLab),
+            {
+              x: "xVal",
+              y: "yVal",
+              fill: (d) => getLabColor(d.lab),
+              stroke: theme.ink,
+              strokeWidth: 1.8,
+              r: 5.5,
+              tip: true,
+              title: (d) =>
+                `${d.model} (${d.lab}) ★ own lab\nDate: ${d.dateStr}\n${state.scatterX}: ${d.xVal.toFixed(1)} | ${state.scatterY}: ${d.yVal.toFixed(1)}\nDiff (${state.scatterY} − ${state.scatterX}): ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
+            }
+          ),
+          Plot.text(labeledPts, {
             x: "xVal",
             y: "yVal",
             text: "model",
             dx: 7,
-            dy: -4,
+            dy: -5,
             textAnchor: "start",
             fontSize: 9.5,
             fill: (d) => getLabColor(d.lab),
             stroke: theme.panel,
             strokeWidth: 2.5,
             paintOrder: "stroke",
-            filter: (_, i) => pts.length <= 28 || i % 2 === 0,
           }),
         ],
       });
@@ -1318,12 +1357,12 @@ async function renderIndicesTab(container, params) {
             "tr",
             {},
             el("th", {}, "Index"),
-            el("th", {}, "Frontier span"),
-            el("th", { class: "num" }, `Pre-${splitLabel}`),
-            el("th", { class: "num" }, `Post-${splitLabel}`),
-            el("th", { class: "num" }, "Δ slope"),
-            el("th", { class: "num" }, "Post/Pre"),
-            el("th", { class: "num" }, "Quad accel (pts/yr²)")
+            el("th", {}, "Span"),
+            el("th", { class: "num" }, "Pre"),
+            el("th", { class: "num" }, "Post"),
+            el("th", { class: "num" }, "Δ"),
+            el("th", { class: "num" }, "Ratio"),
+            el("th", { class: "num" }, "Accel")
           )
         ),
         el(
@@ -1335,16 +1374,16 @@ async function renderIndicesTab(container, params) {
               {},
               el(
                 "td",
-                {},
+                { style: { whiteSpace: "nowrap" } },
                 el("span", { class: "pers-swatch", style: { background: r.color, marginRight: "6px", verticalAlign: "middle" } }),
-                el("strong", {}, r.label)
+                el("strong", {}, r.index)
               ),
-              el("td", { class: "mono", style: { fontSize: "11px" } }, r.span),
-              el("td", { class: "num" }, r.preSlope !== null ? `${r.preSlope.toFixed(1)} (n=${r.preN})` : "—"),
-              el("td", { class: "num" }, r.postSlope !== null ? `${r.postSlope.toFixed(1)} (n=${r.postN})` : "—"),
+              el("td", { class: "mono", style: { fontSize: "11px", whiteSpace: "nowrap" } }, r.span),
+              el("td", { class: "num", title: `n=${r.preN}` }, r.preSlope !== null ? r.preSlope.toFixed(1) : "—"),
+              el("td", { class: "num", title: `n=${r.postN}` }, r.postSlope !== null ? r.postSlope.toFixed(1) : "—"),
               el("td", { class: "num" }, r.delta !== null ? `${r.delta >= 0 ? "+" : ""}${r.delta.toFixed(1)}` : "—"),
               el("td", { class: "num" }, r.ratio !== null ? `${r.ratio.toFixed(2)}×` : "—"),
-              el("td", { class: "num" }, r.quadAcc !== null ? `${r.quadAcc >= 0 ? "+" : ""}${r.quadAcc.toFixed(1)}` : "—")
+              el("td", { class: "num", title: "Quadratic 2nd derivative (pts/yr²)" }, r.quadAcc !== null ? `${r.quadAcc >= 0 ? "+" : ""}${r.quadAcc.toFixed(1)}` : "—")
             )
           )
         )
@@ -1487,7 +1526,7 @@ async function renderIndicesTab(container, params) {
           width: w1,
           height: 220,
           marginLeft: 138,
-          marginRight: 28,
+          marginRight: 86,
           marginTop: 14,
           marginBottom: 38,
           style: plotStyle(),
@@ -1525,29 +1564,32 @@ async function renderIndicesTab(container, params) {
               title: (d) => `${d.label} post-${splitLabel}: ${d.postSlope.toFixed(1)} pts/yr (n=${d.postN})`,
             }),
             Plot.text(q1Post, {
-              x: "postSlope",
+              x: (d) => Math.max(d.preSlope || 0, d.postSlope || 0),
               y: "label",
               text: (d) => (d.ratio ? `${d.postSlope.toFixed(1)} (${d.ratio.toFixed(2)}×)` : `${d.postSlope.toFixed(1)}`),
               dx: 9,
               textAnchor: "start",
               fontSize: 10,
               fill: "color",
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
             }),
           ],
         })
       );
 
-      // Render Q2 level favoritism plot
+      // Render Q2 level favoritism plot (split own-lab vs other-lab marks so constant r renders all dots!)
       const w2 = Math.max(400, Math.floor(q2PlotHost.clientWidth || 560));
       const yOrder2 = q2Bars.map((b) => b.rowLabel);
-      const q2Abs = Math.max(4, ...q2Bars.flatMap((b) => [Math.abs(b.lo), Math.abs(b.hi)])) + 1.2;
+      const q2Abs = Math.max(4, ...q2Bars.flatMap((b) => [Math.abs(b.lo), Math.abs(b.hi)])) + 1.8;
       q2PlotHost.innerHTML = "";
       q2PlotHost.appendChild(
         Plot.plot({
           width: w2,
-          height: Math.max(260, q2Bars.length * 28 + 64),
+          height: Math.max(300, q2Bars.length * 34 + 64),
           marginLeft: 175,
-          marginRight: 42,
+          marginRight: 28,
           marginTop: 14,
           marginBottom: 38,
           style: plotStyle(),
@@ -1556,66 +1598,74 @@ async function renderIndicesTab(container, params) {
           marks: [
             Plot.ruleX([0], { stroke: theme.ink, strokeWidth: 1.2, strokeOpacity: 0.7 }),
             Plot.ruleY(yOrder2, { stroke: theme.lineSoft }),
-            Plot.link(q2Bars, {
-              x1: "lo",
-              x2: "hi",
-              y1: "rowLabel",
-              y2: "rowLabel",
-              stroke: "color",
-              strokeWidth: (d) => (d.isHome ? 3 : 2),
-              strokeOpacity: 0.85,
-            }),
-            Plot.dot(q2Bars, {
+            Plot.link(
+              q2Bars.filter((b) => !b.isHome),
+              { x1: "lo", x2: "hi", y1: "rowLabel", y2: "rowLabel", stroke: "color", strokeWidth: 2, strokeOpacity: 0.8 }
+            ),
+            Plot.link(
+              q2Bars.filter((b) => b.isHome),
+              { x1: "lo", x2: "hi", y1: "rowLabel", y2: "rowLabel", stroke: "color", strokeWidth: 3.2, strokeOpacity: 0.95 }
+            ),
+            Plot.dot(
+              q2Bars.filter((b) => !b.isHome),
+              {
+                x: "mean",
+                y: "rowLabel",
+                r: 4.5,
+                fill: "color",
+                stroke: theme.panel,
+                strokeWidth: 1.1,
+                tip: true,
+                title: (d) =>
+                  `${d.rowLabel}\nMean (${d.index} − ECI): ${d.mean >= 0 ? "+" : ""}${d.mean.toFixed(2)} pts (±${(d.hi - d.mean).toFixed(2)} SE, n=${d.n})`,
+              }
+            ),
+            Plot.dot(
+              q2Bars.filter((b) => b.isHome),
+              {
+                x: "mean",
+                y: "rowLabel",
+                r: 6,
+                fill: "color",
+                stroke: theme.ink,
+                strokeWidth: 2,
+                tip: true,
+                title: (d) =>
+                  `${d.rowLabel}\nMean (${d.index} − ECI): ${d.mean >= 0 ? "+" : ""}${d.mean.toFixed(2)} pts (±${(d.hi - d.mean).toFixed(2)} SE, n=${d.n})`,
+              }
+            ),
+            Plot.text(q2Bars, {
               x: "mean",
               y: "rowLabel",
-              r: (d) => (d.isHome ? 6 : 4.6),
-              fill: "color",
-              stroke: (d) => (d.isHome ? theme.ink : theme.panel),
-              strokeWidth: (d) => (d.isHome ? 2 : 1.1),
-              tip: true,
-              title: (d) =>
-                `${d.rowLabel}\nMean (${d.index} − ECI): ${d.mean >= 0 ? "+" : ""}${d.mean.toFixed(2)} pts (±${(d.hi - d.mean).toFixed(2)} SE, n=${d.n})`,
-            }),
-            Plot.text(q2Bars, {
-              x: (d) => (d.mean >= 0 ? d.hi : d.lo),
-              y: "rowLabel",
               text: (d) => `${d.mean >= 0 ? "+" : ""}${d.mean.toFixed(1)} (n=${d.n})`,
-              dx: 8,
-              textAnchor: "start",
-              fontSize: 10,
+              dy: -10,
+              textAnchor: "middle",
+              fontSize: 9.5,
               fill: "color",
-              filter: (d) => d.mean >= 0,
-            }),
-            Plot.text(q2Bars, {
-              x: (d) => d.lo,
-              y: "rowLabel",
-              text: (d) => `${d.mean.toFixed(1)} (n=${d.n})`,
-              dx: -8,
-              textAnchor: "end",
-              fontSize: 10,
-              fill: "color",
-              filter: (d) => d.mean < 0,
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
             }),
           ],
         })
       );
 
-      // Render Q3 residuals over time faceted by index
+      // Render Q3 residuals over time faceted by index (split own-lab vs other-lab marks so ALL dots render!)
       const w3 = Math.max(520, Math.floor(q3PlotHost.clientWidth || 1040));
       const yMax3 = Math.max(5, ...q3SeriesPts.map((p) => Math.abs(p.diff))) + 1.5;
       q3PlotHost.innerHTML = "";
       q3PlotHost.appendChild(
         Plot.plot({
           width: w3,
-          height: 290,
-          marginLeft: 48,
+          height: 300,
+          marginLeft: 58,
           marginRight: 18,
-          marginTop: 26,
-          marginBottom: 38,
+          marginTop: 32,
+          marginBottom: 40,
           style: plotStyle(),
           fx: { domain: q3Indices.map((i) => q3PanelNames[i]), label: null, padding: 0.08 },
           x: { type: "utc", label: "Model release date", grid: true, ticks: 4 },
-          y: { domain: [-yMax3, yMax3], label: "Score difference: Index − ECI (pts)", grid: true },
+          y: { domain: [-yMax3, yMax3], label: "Score diff: Index − ECI (pts)", labelAnchor: "center", grid: true },
           marks: [
             Plot.frame({ stroke: theme.lineSoft }),
             Plot.ruleY([0], { stroke: theme.ink, strokeDasharray: "3,3", strokeOpacity: 0.55 }),
@@ -1628,18 +1678,36 @@ async function renderIndicesTab(container, params) {
               strokeWidth: 2.3,
               strokeOpacity: 0.9,
             }),
-            Plot.dot(q3SeriesPts, {
-              fx: "panel",
-              x: "date",
-              y: "diff",
-              fill: (d) => getLabColor(d.lab),
-              stroke: (d) => (d.isOwnLab ? theme.ink : theme.panel),
-              strokeWidth: (d) => (d.isOwnLab ? 1.5 : 0.9),
-              r: (d) => (d.isOwnLab ? 4.4 : 3.6),
-              tip: true,
-              title: (d) =>
-                `${d.model} (${d.lab})${d.isOwnLab ? " ★ own lab" : ""}\nDate: ${d.dateStr}\n${d.yIdx} − ECI: ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
-            }),
+            Plot.dot(
+              q3SeriesPts.filter((d) => !d.isOwnLab),
+              {
+                fx: "panel",
+                x: "date",
+                y: "diff",
+                fill: (d) => getLabColor(d.lab),
+                stroke: theme.panel,
+                strokeWidth: 0.9,
+                r: 3.8,
+                tip: true,
+                title: (d) =>
+                  `${d.model} (${d.lab})\nDate: ${d.dateStr}\n${d.yIdx} − ECI: ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
+              }
+            ),
+            Plot.dot(
+              q3SeriesPts.filter((d) => d.isOwnLab),
+              {
+                fx: "panel",
+                x: "date",
+                y: "diff",
+                fill: (d) => getLabColor(d.lab),
+                stroke: theme.ink,
+                strokeWidth: 1.5,
+                r: 4.5,
+                tip: true,
+                title: (d) =>
+                  `${d.model} (${d.lab}) ★ own lab\nDate: ${d.dateStr}\n${d.yIdx} − ECI: ${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)} pts`,
+              }
+            ),
           ],
         })
       );
@@ -2035,16 +2103,13 @@ async function renderTimeHorizonTab(container, params) {
             strokeOpacity: 0.65,
           })
         );
-        const lastFit = fitCurve[fitCurve.length - 1];
         if (dblDays) {
           marks.push(
-            Plot.text([lastFit], {
-              x: "date",
-              y: "y",
-              text: () => `Doubling time ≈ ${Math.round(dblDays)}d (${dblMonths.toFixed(1)} mo)`,
-              dx: -8,
-              dy: -10,
-              textAnchor: "end",
+            Plot.text([`Doubling time ≈ ${Math.round(dblDays)}d (${dblMonths.toFixed(1)} mo)`], {
+              frameAnchor: "top-left",
+              dx: 12,
+              dy: 14,
+              textAnchor: "start",
               fontSize: 11,
               fontWeight: 600,
               fill: theme.ink,
@@ -2066,7 +2131,7 @@ async function renderTimeHorizonTab(container, params) {
             y2: "hi",
             stroke: (d) => getLabColor(d.lab),
             strokeOpacity: (d) => (d.is_sota ? 0.55 : 0.3),
-            strokeWidth: (d) => (d.is_sota ? 1.8 : 1.2),
+            strokeWidth: 1.6,
           })
         );
       }
@@ -2126,7 +2191,7 @@ async function renderTimeHorizonTab(container, params) {
         width,
         height: 450,
         marginLeft: 56,
-        marginRight: 110,
+        marginRight: 175,
         marginTop: 18,
         marginBottom: 40,
         style: plotStyle(),
