@@ -1,0 +1,39 @@
+{
+  "id": "curve-bending-series",
+  "title": "Real-World Discovery & Curve-Bending Series (26 Monotonic Frontiers)",
+  "short_title": "Curve-Bending Series (26 Frontiers)",
+  "metric": "Cumulative real-world discovery, security, mathematical, algorithmic optimization, and scientific output frontiers",
+  "unit": "series-specific (plotted monotonically increasing by default)",
+  "cadence": "weekly / event-driven",
+  "coverage": "1969-2026 (26 real-world frontiers across cyber, math problems, math bounds, optimization, and scientific output)",
+  "as_of": "2026-12-13",
+  "source_name": "tecunningham/ai-discovery-data (26 cumulative real-world discovery ledgers)",
+  "source_url": "https://tecunningham.github.io/ai-discovery-data/",
+  "citation": "Compiled from Cunningham (2026) ai-discovery-data: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
+  "license": "CC-BY-4.0 / Public research compilation",
+  "method": "Deterministic offline ingestion of 26 archived cumulative-*.json files from tecunningham/ai-discovery-data. Preserves native units and better='up'/'down' directionality so every facet renders monotonically upward by default (inverting Y-axis when lower values represent progress, such as ω or enwik9 compressed size).",
+  "limitations": [
+    "Each series has distinct reporting cadences and denominator dynamics; output denominators (arXiv, Crossref, GitHub) are included in the Other tab for baseline framing.",
+    "Very high-frequency step series (Stockfish Elo) are deterministically thinned to preserve all step jumps >0.4% and exact endpoints while keeping CSV size compact."
+  ],
+  "dashboards": [
+    "curve-bending"
+  ],
+  "files": [
+    {
+      "path": "series_meta.csv",
+      "role": "auxiliary",
+      "description": "Metadata for all 26 real-world discovery series including directionality (better=up/down), units, and primary source attribution."
+    },
+    {
+      "path": "points.csv",
+      "role": "primary",
+      "description": "Long-format cumulative/frontier time-series observations across all 26 series."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}

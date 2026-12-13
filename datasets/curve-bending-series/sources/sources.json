@@ -1,0 +1,213 @@
+{
+  "dataset": "curve-bending-series",
+  "sources": [
+    {
+      "filename": "algorithms-cifar10.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cifar10/cumulative-algorithms-cifar10.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 797,
+      "sha256": "3b011f23d17b20f31ac30929ec8ae83f231032fe6e00689527ea8fe43bbac2d7",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-cifar10)"
+    },
+    {
+      "filename": "algorithms-cvrplib.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cvrplib/cumulative-algorithms-cvrplib.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 1031,
+      "sha256": "b300e1c9f0f1d33fa37f75d7ff6797f93e42496045039e5474c1b69718679aa1",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-cvrplib)"
+    },
+    {
+      "filename": "algorithms-enwik9.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-enwik9/cumulative-algorithms-enwik9.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 1084,
+      "sha256": "a0d32426d64c616aa8c68e521eba93bce1df24ea5c2964771dd4176c457a2af5",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-enwik9)"
+    },
+    {
+      "filename": "algorithms-gurobi.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-gurobi/cumulative-algorithms-gurobi.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 655,
+      "sha256": "ad2e6e0f202d1e42d02ca2dae082af06c1d7b0c1faa54669aaf87c4f81b8cf55",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-gurobi)"
+    },
+    {
+      "filename": "algorithms-miplib.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-miplib/cumulative-algorithms-miplib.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 1172,
+      "sha256": "aa6e984a81f9734ec84f4c65e39785f18cad7e1ce266024f0d61b8221f749eab",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-miplib)"
+    },
+    {
+      "filename": "algorithms-stockfish.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-stockfish/cumulative-algorithms-stockfish.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 75681,
+      "sha256": "7e6ee2484a4c7ce6638fd9fd530dd76a50f0f490d7d69657e6f3df3b9ab29d52",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-stockfish)"
+    },
+    {
+      "filename": "cyber-firefox.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-firefox/cumulative-cyber-firefox.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 1484,
+      "sha256": "c99e918166b793f02aec602828dcccd34048f48417f116da16d1df28eef005df",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-firefox)"
+    },
+    {
+      "filename": "cyber-kev-exploited.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-kev-exploited/cumulative-cyber-kev-exploited.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 979,
+      "sha256": "703249136fff8f20103c8e9b5920eb7f610fb33f6515110bc6ee4fcca8026988",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-kev-exploited)"
+    },
+    {
+      "filename": "cyber-microsoft.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-microsoft/cumulative-cyber-microsoft.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 3672,
+      "sha256": "8429e08d8642e001bde4014405084b9908ead0bcef5c5f42f7b549d9ad83c548",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-microsoft)"
+    },
+    {
+      "filename": "cyber-nvd-disclosed.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-nvd-disclosed/cumulative-cyber-nvd-disclosed.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 1565,
+      "sha256": "bacfaab2c4b3ecdc561f32ead00c71385ec1c0a6baea7072ff80dedf38ca0f3f",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-nvd-disclosed)"
+    },
+    {
+      "filename": "cyber-openssl.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-openssl/cumulative-cyber-openssl.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 1985,
+      "sha256": "2dab67edcfdc7f1e10dbaa3f2bb7478271cf54096321df75ca3e3994ad8577e5",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-openssl)"
+    },
+    {
+      "filename": "cyber-oss-fuzz.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-oss-fuzz/cumulative-cyber-oss-fuzz.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 1111,
+      "sha256": "b3bec1436716cc3f392ac22dc9262068d1241d17e10d02fe9a55dcf331d42c64",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-oss-fuzz)"
+    },
+    {
+      "filename": "integer-factorization.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/integer-factorization/cumulative-integer-factorization.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 843,
+      "sha256": "cd89e08433f0a579c562546a33dc558df28c51b59d0da6f210cab6c7e355a5f5",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (integer-factorization)"
+    },
+    {
+      "filename": "math-alphaevolve-records.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-alphaevolve-records/cumulative-math-alphaevolve-records.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 931,
+      "sha256": "b09f1a4cb8bcb66dcb127b03a7f8aa224e65e696644bc8fc548dc37cfc79bc93",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-alphaevolve-records)"
+    },
+    {
+      "filename": "math-frontiermath-open.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-frontiermath-open/cumulative-math-frontiermath-open.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 663,
+      "sha256": "7310301ba1b49abb659199f187f0da4fe51a639c15b4474d7ec1f05c4ca13f0b",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-frontiermath-open)"
+    },
+    {
+      "filename": "math-hilbert.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-hilbert/cumulative-math-hilbert.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 723,
+      "sha256": "6de797b0f236743c67a8aa1bb5a34d68fea93a64fa885a70b89af06f68ef8cbc",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-hilbert)"
+    },
+    {
+      "filename": "math-landau.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-landau/cumulative-math-landau.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 443,
+      "sha256": "bc98c0ae5543d5640c5e1fe77c53965999846bf2c5db6223ae6e30d281560613",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-landau)"
+    },
+    {
+      "filename": "math-millennium.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-millennium/cumulative-math-millennium.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 627,
+      "sha256": "3251a25362520d185ce0b434326d4a019f7ad99be5e785c9ea3e6653034446c0",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-millennium)"
+    },
+    {
+      "filename": "math-optimization-constants.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-optimization-constants/cumulative-math-optimization-constants.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 22541,
+      "sha256": "110bc8c7391c53003c06fdd9fe7acc2af9b3ec85d009e3509ea0ff889d5edd04",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-optimization-constants)"
+    },
+    {
+      "filename": "math-smale.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-smale/cumulative-math-smale.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 802,
+      "sha256": "d0b9d407ee0172ba48b2ae31d67440693f36be97a1e5ae0d949f5b2ec5d5d4a4",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-smale)"
+    },
+    {
+      "filename": "math-sphere-packing.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sphere-packing/cumulative-math-sphere-packing.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 714,
+      "sha256": "b5dc073965821f606289357ad014807e832d06260a77129d2390281c56e3c709",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-sphere-packing)"
+    },
+    {
+      "filename": "math-sums-autoconvolution.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sums-autoconvolution/cumulative-math-sums-autoconvolution.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 862,
+      "sha256": "d4cc03549d635d859e793937d7892e6749ce1ae2210ebc1355047545656e2a37",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (math-sums-autoconvolution)"
+    },
+    {
+      "filename": "matrix-omega.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/matrix-omega/cumulative-matrix-omega.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 893,
+      "sha256": "7b64ee9b6fc115e92972aa551eefce115c9dee4ab8f552060e80e90db9e4ad54",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (matrix-omega)"
+    },
+    {
+      "filename": "output-arxiv.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-arxiv/cumulative-output-arxiv.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 15040,
+      "sha256": "bb85c5758023c3ff4ba0d2708c05ade43088a5d4c9a03f7d861abf2a1f1b2e6c",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (output-arxiv)"
+    },
+    {
+      "filename": "output-crossref.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-crossref/cumulative-output-crossref.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 938,
+      "sha256": "73e938fd67b4b1fc30992ac9e2696d82770c9e3a975741413ca98c8ec617b7c6",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (output-crossref)"
+    },
+    {
+      "filename": "output-github-pushes.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-github-pushes/cumulative-output-github-pushes.json",
+      "fetched_at": "2026-12-13T17:59:16Z",
+      "bytes": 1372,
+      "sha256": "441cb49a3bf98551256b55608b318b0f1d6b6987f17abd764c2d3c3d6e6fcee8",
+      "notes": "Primary cumulative series JSON from ai-discovery-data (output-github-pushes)"
+    }
+  ]
+}

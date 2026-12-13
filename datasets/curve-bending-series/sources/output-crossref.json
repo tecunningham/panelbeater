@@ -1,0 +1,56 @@
+{
+ "better": "up",
+ "kind": "counts",
+ "now": 2026.9309,
+ "series": [
+  {
+   "label": "",
+   "x": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2026.9309
+   ],
+   "y": [
+    0.0,
+    5.273745,
+    11.886986,
+    17.936103,
+    24.916175,
+    31.449739,
+    37.958864,
+    45.307010999999996,
+    53.610049999999994,
+    61.748228999999995,
+    70.47121,
+    80.629575,
+    90.906836,
+    101.09566699999999,
+    113.74643699999999,
+    125.03743999999999,
+    137.82063399999998,
+    150.425977
+   ]
+  }
+ ],
+ "source_label": "Crossref REST API by created date, vendored as crossref-dois-by-year.csv",
+ "source_url": "https://api.crossref.org/works",
+ "subtitle": "Cumulative count of events to date",
+ "title": "Crossref DOI records: cumulative",
+ "ylabel": "DOI records to date, millions",
+ "ylog": false
+}

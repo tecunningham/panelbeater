@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_count": 12,
+  "dataset_count": 14,
   "by_dashboard": {
     "benchmarks": [
       "capability-indices",
@@ -10,7 +10,9 @@
     ],
     "curve-bending": [
       "algorithms-nanogpt",
+      "curve-bending-series",
       "cyber-curl",
+      "forecastbench-error",
       "math-erdos"
     ],
     "econ-forecasts": [
@@ -330,6 +332,280 @@
           "sources/audit_gci_v2.png",
           "sources/audit_gci_v1.png"
         ]
+      }
+    },
+    {
+      "id": "curve-bending-series",
+      "title": "Real-World Discovery & Curve-Bending Series (26 Monotonic Frontiers)",
+      "short_title": "Curve-Bending Series (26 Frontiers)",
+      "metric": "Cumulative real-world discovery, security, mathematical, algorithmic optimization, and scientific output frontiers",
+      "unit": "series-specific (plotted monotonically increasing by default)",
+      "cadence": "weekly / event-driven",
+      "coverage": "1969-2026 (26 real-world frontiers across cyber, math problems, math bounds, optimization, and scientific output)",
+      "as_of": "2026-12-13",
+      "source_name": "tecunningham/ai-discovery-data (26 cumulative real-world discovery ledgers)",
+      "source_url": "https://tecunningham.github.io/ai-discovery-data/",
+      "citation": "Compiled from Cunningham (2026) ai-discovery-data: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
+      "license": "CC-BY-4.0 / Public research compilation",
+      "method": "Deterministic offline ingestion of 26 archived cumulative-*.json files from tecunningham/ai-discovery-data. Preserves native units and better='up'/'down' directionality so every facet renders monotonically upward by default (inverting Y-axis when lower values represent progress, such as ω or enwik9 compressed size).",
+      "limitations": [
+        "Each series has distinct reporting cadences and denominator dynamics; output denominators (arXiv, Crossref, GitHub) are included in the Other tab for baseline framing.",
+        "Very high-frequency step series (Stockfish Elo) are deterministically thinned to preserve all step jumps >0.4% and exact endpoints while keeping CSV size compact."
+      ],
+      "dashboards": [
+        "curve-bending"
+      ],
+      "files": [
+        {
+          "path": "series_meta.csv",
+          "role": "auxiliary",
+          "description": "Metadata for all 26 real-world discovery series including directionality (better=up/down), units, and primary source attribution.",
+          "columns": [
+            "slug",
+            "category",
+            "title",
+            "subtitle",
+            "better",
+            "kind",
+            "ylabel",
+            "source_label",
+            "source_url",
+            "n_points",
+            "latest_year",
+            "latest_value"
+          ],
+          "rows": 26,
+          "bytes": 7348
+        },
+        {
+          "path": "points.csv",
+          "role": "primary",
+          "description": "Long-format cumulative/frontier time-series observations across all 26 series.",
+          "columns": [
+            "slug",
+            "category",
+            "subseries",
+            "year_dec",
+            "value"
+          ],
+          "rows": 3941,
+          "bytes": 210948
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "algorithms-cifar10.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cifar10/cumulative-algorithms-cifar10.json",
+            "retrieved_at": "",
+            "bytes": 797,
+            "sha256_short": "3b011f23d17b",
+            "content_type": ""
+          },
+          {
+            "filename": "algorithms-cvrplib.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cvrplib/cumulative-algorithms-cvrplib.json",
+            "retrieved_at": "",
+            "bytes": 1031,
+            "sha256_short": "b300e1c9f0f1",
+            "content_type": ""
+          },
+          {
+            "filename": "algorithms-enwik9.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-enwik9/cumulative-algorithms-enwik9.json",
+            "retrieved_at": "",
+            "bytes": 1084,
+            "sha256_short": "a0d32426d64c",
+            "content_type": ""
+          },
+          {
+            "filename": "algorithms-gurobi.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-gurobi/cumulative-algorithms-gurobi.json",
+            "retrieved_at": "",
+            "bytes": 655,
+            "sha256_short": "ad2e6e0f202d",
+            "content_type": ""
+          },
+          {
+            "filename": "algorithms-miplib.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-miplib/cumulative-algorithms-miplib.json",
+            "retrieved_at": "",
+            "bytes": 1172,
+            "sha256_short": "aa6e984a81f9",
+            "content_type": ""
+          },
+          {
+            "filename": "algorithms-stockfish.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-stockfish/cumulative-algorithms-stockfish.json",
+            "retrieved_at": "",
+            "bytes": 75681,
+            "sha256_short": "7e6ee2484a4c",
+            "content_type": ""
+          },
+          {
+            "filename": "cyber-firefox.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-firefox/cumulative-cyber-firefox.json",
+            "retrieved_at": "",
+            "bytes": 1484,
+            "sha256_short": "c99e918166b7",
+            "content_type": ""
+          },
+          {
+            "filename": "cyber-kev-exploited.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-kev-exploited/cumulative-cyber-kev-exploited.json",
+            "retrieved_at": "",
+            "bytes": 979,
+            "sha256_short": "703249136fff",
+            "content_type": ""
+          },
+          {
+            "filename": "cyber-microsoft.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-microsoft/cumulative-cyber-microsoft.json",
+            "retrieved_at": "",
+            "bytes": 3672,
+            "sha256_short": "8429e08d8642",
+            "content_type": ""
+          },
+          {
+            "filename": "cyber-nvd-disclosed.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-nvd-disclosed/cumulative-cyber-nvd-disclosed.json",
+            "retrieved_at": "",
+            "bytes": 1565,
+            "sha256_short": "bacfaab2c4b3",
+            "content_type": ""
+          },
+          {
+            "filename": "cyber-openssl.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-openssl/cumulative-cyber-openssl.json",
+            "retrieved_at": "",
+            "bytes": 1985,
+            "sha256_short": "2dab67edcfdc",
+            "content_type": ""
+          },
+          {
+            "filename": "cyber-oss-fuzz.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-oss-fuzz/cumulative-cyber-oss-fuzz.json",
+            "retrieved_at": "",
+            "bytes": 1111,
+            "sha256_short": "b3bec1436716",
+            "content_type": ""
+          },
+          {
+            "filename": "integer-factorization.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/integer-factorization/cumulative-integer-factorization.json",
+            "retrieved_at": "",
+            "bytes": 843,
+            "sha256_short": "cd89e08433f0",
+            "content_type": ""
+          },
+          {
+            "filename": "math-alphaevolve-records.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-alphaevolve-records/cumulative-math-alphaevolve-records.json",
+            "retrieved_at": "",
+            "bytes": 931,
+            "sha256_short": "b09f1a4cb8bc",
+            "content_type": ""
+          },
+          {
+            "filename": "math-frontiermath-open.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-frontiermath-open/cumulative-math-frontiermath-open.json",
+            "retrieved_at": "",
+            "bytes": 663,
+            "sha256_short": "7310301ba1b4",
+            "content_type": ""
+          },
+          {
+            "filename": "math-hilbert.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-hilbert/cumulative-math-hilbert.json",
+            "retrieved_at": "",
+            "bytes": 723,
+            "sha256_short": "6de797b0f236",
+            "content_type": ""
+          },
+          {
+            "filename": "math-landau.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-landau/cumulative-math-landau.json",
+            "retrieved_at": "",
+            "bytes": 443,
+            "sha256_short": "bc98c0ae5543",
+            "content_type": ""
+          },
+          {
+            "filename": "math-millennium.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-millennium/cumulative-math-millennium.json",
+            "retrieved_at": "",
+            "bytes": 627,
+            "sha256_short": "3251a2536252",
+            "content_type": ""
+          },
+          {
+            "filename": "math-optimization-constants.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-optimization-constants/cumulative-math-optimization-constants.json",
+            "retrieved_at": "",
+            "bytes": 22541,
+            "sha256_short": "110bc8c7391c",
+            "content_type": ""
+          },
+          {
+            "filename": "math-smale.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-smale/cumulative-math-smale.json",
+            "retrieved_at": "",
+            "bytes": 802,
+            "sha256_short": "d0b9d407ee01",
+            "content_type": ""
+          },
+          {
+            "filename": "math-sphere-packing.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sphere-packing/cumulative-math-sphere-packing.json",
+            "retrieved_at": "",
+            "bytes": 714,
+            "sha256_short": "b5dc07396582",
+            "content_type": ""
+          },
+          {
+            "filename": "math-sums-autoconvolution.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sums-autoconvolution/cumulative-math-sums-autoconvolution.json",
+            "retrieved_at": "",
+            "bytes": 862,
+            "sha256_short": "d4cc03549d63",
+            "content_type": ""
+          },
+          {
+            "filename": "matrix-omega.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/matrix-omega/cumulative-matrix-omega.json",
+            "retrieved_at": "",
+            "bytes": 893,
+            "sha256_short": "7b64ee9b6fc1",
+            "content_type": ""
+          },
+          {
+            "filename": "output-arxiv.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-arxiv/cumulative-output-arxiv.json",
+            "retrieved_at": "",
+            "bytes": 15040,
+            "sha256_short": "bb85c5758023",
+            "content_type": ""
+          },
+          {
+            "filename": "output-crossref.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-crossref/cumulative-output-crossref.json",
+            "retrieved_at": "",
+            "bytes": 938,
+            "sha256_short": "73e938fd67b4",
+            "content_type": ""
+          },
+          {
+            "filename": "output-github-pushes.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-github-pushes/cumulative-output-github-pushes.json",
+            "retrieved_at": "",
+            "bytes": 1372,
+            "sha256_short": "441cb49a3bf9",
+            "content_type": ""
+          }
+        ],
+        "audit_artifacts": []
       }
     },
     {
@@ -743,6 +1019,85 @@
             "bytes": 50247,
             "sha256_short": "e0c71a576ba5",
             "content_type": "text/html"
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
+      "id": "forecastbench-error",
+      "title": "ForecastBench LLM vs Human Superforecaster Accuracy & Brier Scores",
+      "short_title": "ForecastBench Accuracy",
+      "metric": "Difficulty-adjusted forecasting accuracy (%, higher = better) and overall Brier score (lower = better) across Dataset and Market questions",
+      "unit": "difficulty-adjusted score (%) & Brier score",
+      "cadence": "biweekly tournament",
+      "coverage": "2024-2026 (130 baseline LLMs + top 40 tournament systems vs Superforecaster & Public medians)",
+      "as_of": "2026-12-13",
+      "source_name": "Forecasting Research Institute — ForecastBench Leaderboards",
+      "source_url": "https://github.com/forecastingresearch/forecastbench-datasets/tree/main/leaderboards/csv",
+      "citation": "Karger, E., Bastani, H., Yueh-Han, C., Jacobs, Z., Halawi, D., Zhang, F., & Tetlock, P. E. (2024/2026), ForecastBench: A Dynamic Benchmark of AI Forecasting Capabilities.",
+      "license": "MIT / Public research benchmark",
+      "method": "Deterministic offline parse of ForecastBench leaderboard_baseline.csv and top-40 leaderboard_tournament.csv, extracting difficulty-adjusted overall/dataset/market accuracy, 95% CIs, Brier scores, and release dates inferred from model version strings and /datasets/eci-frontier/models.csv.",
+      "limitations": [
+        "Baseline leaderboard scores evaluate unassisted LLMs (or simple scratchpad prompts); tournament leaderboard includes bespoke retrieval/ensemble pipelines that now match or exceed the Superforecaster median.",
+        "Not every model name carries an explicit release date; undated models appear in the ranked leaderboard view and are excluded from the release-date frontier."
+      ],
+      "dashboards": [
+        "curve-bending"
+      ],
+      "files": [
+        {
+          "path": "data.csv",
+          "role": "primary",
+          "description": "Difficulty-adjusted forecasting accuracy, 95% CIs, and Brier scores for ForecastBench baseline and top tournament models alongside Superforecaster and Public medians.",
+          "columns": [
+            "board",
+            "rank",
+            "org",
+            "model",
+            "date",
+            "is_human",
+            "overall_acc",
+            "overall_lo",
+            "overall_hi",
+            "dataset_acc",
+            "market_acc",
+            "brier_overall",
+            "brier_dataset",
+            "brier_market",
+            "n_questions"
+          ],
+          "rows": 170,
+          "bytes": 17824
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "leaderboard_baseline.csv",
+            "url": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/main/leaderboards/csv/leaderboard_baseline.csv",
+            "retrieved_at": "",
+            "bytes": 24359,
+            "sha256_short": "3b811c2ab680",
+            "content_type": ""
+          },
+          {
+            "filename": "leaderboard_tournament.csv",
+            "url": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/main/leaderboards/csv/leaderboard_tournament.csv",
+            "retrieved_at": "",
+            "bytes": 92431,
+            "sha256_short": "9f546da25c5c",
+            "content_type": ""
+          },
+          {
+            "filename": "parity_dates_baseline.json",
+            "url": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/main/datasets/parity_dates/parity_dates.baseline_leaderboard.json",
+            "retrieved_at": "",
+            "bytes": 425,
+            "sha256_short": "81e6f28c89d8",
+            "content_type": ""
           }
         ],
         "audit_artifacts": []

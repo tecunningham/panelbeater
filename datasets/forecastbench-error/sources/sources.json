@@ -1,0 +1,29 @@
+{
+  "dataset": "forecastbench-error",
+  "sources": [
+    {
+      "filename": "leaderboard_baseline.csv",
+      "url": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/main/leaderboards/csv/leaderboard_baseline.csv",
+      "fetched_at": "2026-12-13T18:00:12Z",
+      "bytes": 24359,
+      "sha256": "3b811c2ab6801c91c8d8e65b2997fc3abe208b5438895db17b3cd20d9b7a9130",
+      "notes": "ForecastBench official leaderboard_baseline.csv"
+    },
+    {
+      "filename": "leaderboard_tournament.csv",
+      "url": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/main/leaderboards/csv/leaderboard_tournament.csv",
+      "fetched_at": "2026-12-13T18:00:12Z",
+      "bytes": 92431,
+      "sha256": "9f546da25c5c878af587bc78c10f60754e5a8752b5ffad8f66e3921aa2959ef4",
+      "notes": "ForecastBench official leaderboard_tournament.csv"
+    },
+    {
+      "filename": "parity_dates_baseline.json",
+      "url": "https://raw.githubusercontent.com/forecastingresearch/forecastbench-datasets/main/datasets/parity_dates/parity_dates.baseline_leaderboard.json",
+      "fetched_at": "2026-12-13T18:00:12Z",
+      "bytes": 425,
+      "sha256": "81e6f28c89d88ff947d2f66ed5570e2dfed2a91090f18211d89b87d0b464dc37",
+      "notes": "ForecastBench official parity_dates_baseline.json"
+    }
+  ]
+}

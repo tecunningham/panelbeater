@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Deterministic offline builder for datasets/curve-bending-series/.
+
+Reads all 26 archived cumulative-*.json files from tecunningham/ai-discovery-data
+and writes:
+  - series_meta.csv (26 series metadata rows: slug, category, title, subtitle, better, kind, ylabel, source_label, source_url, n_points, latest_year, latest_value)
+  - points.csv (long-format monotonic time-series rows: slug, category, subseries, year_dec, value)
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE / "sources"
+
+SERIES_CATALOG = [
+    # Cyber
+    ("cyber", "cyber-nvd-disclosed", "NVD disclosed CVEs"),
+    ("cyber", "cyber-kev-exploited", "CISA KEV exploited CVEs"),
+    ("cyber", "cyber-oss-fuzz", "OSS-Fuzz vulnerabilities"),
+    ("cyber", "cyber-openssl", "OpenSSL vulnerabilities"),
+    ("cyber", "cyber-firefox", "Firefox security advisories"),
+    ("cyber", "cyber-microsoft", "Microsoft MSRC CVEs"),
+    # Math problems
+    ("math-problems", "math-frontiermath-open", "FrontierMath Open Problems"),
+    ("math-problems", "math-millennium", "Millennium Prize Problems"),
+    ("math-problems", "math-hilbert", "Hilbert's 23 Problems"),
+    ("math-problems", "math-smale", "Smale's 18 Problems"),
+    ("math-problems", "math-landau", "Landau's Problems"),
+    # Math bounds
+    ("math-bounds", "math-sphere-packing", "Sphere packing bounds"),
+    ("math-bounds", "math-sums-autoconvolution", "Autoconvolution & Sidon bounds"),
+    ("math-bounds", "matrix-omega", "Matrix multiplication exponent ω"),
+    ("math-bounds", "math-alphaevolve-records", "AlphaEvolve math records"),
+    ("math-bounds", "math-optimization-constants", "Optimization constant records"),
+    # Optimization
+    ("optimization", "algorithms-miplib", "MIPLIB solved instances"),
+    ("optimization", "algorithms-gurobi", "Gurobi MILP solver speedup"),
+    ("optimization", "algorithms-enwik9", "Hutter Prize (enwik9 compression)"),
+    ("optimization", "algorithms-cifar10", "CIFAR-10 airbench speedrun"),
+    ("optimization", "algorithms-stockfish", "Stockfish chess Elo"),
+    ("optimization", "algorithms-cvrplib", "CVRPLIB best-known routing bounds"),
+    # Other / Output denominators
+    ("other", "output-arxiv", "arXiv cumulative submissions"),
+    ("other", "output-crossref", "Crossref cumulative DOIs"),
+    ("other", "output-github-pushes", "GitHub cumulative push events"),
+    ("other", "integer-factorization", "Integer factorization bit-length"),
+]
+
+
+def fmt(v: float) -> str:
+    return f"{float(v):.6g}"
+
+
+def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def build(out_dir: Path) -> None:
+    meta_rows: list[dict[str, str]] = []
+    pt_rows: list[dict[str, str]] = []
+
+    for cat, slug, fallback_title in SERIES_CATALOG:
+        fpath = SRC / f"{slug}.json"
+        if not fpath.is_file():
+            continue
+        d = json.loads(fpath.read_text(encoding="utf-8"))
+        title = str(d.get("title") or fallback_title)
+        subtitle = str(d.get("subtitle") or "")
+        better = str(d.get("better") or "up")
+        kind = str(d.get("kind") or "counts")
+        ylabel = str(d.get("ylabel") or "")
+        source_label = str(d.get("source_label") or "")
+        source_url = str(d.get("source_url") or "")
+
+        total_pts = 0
+        latest_x = None
+        latest_y = None
+        for idx, s in enumerate(d.get("series", [])):
+            sub_lbl = str(s.get("label") or ("primary" if idx == 0 else f"series_{idx+1}"))
+            xs = s.get("x", [])
+            ys = s.get("y", [])
+            # Downsample very dense series (>400 pts like stockfish) deterministically while preserving endpoints & step jumps
+            pairs = [(float(x), float(y)) for x, y in zip(xs, ys) if x is not None and y is not None]
+            if len(pairs) > 400:
+                kept = [pairs[0]]
+                step = max(1, len(pairs) // 250)
+                for i in range(1, len(pairs) - 1):
+                    if i % step == 0 or abs(pairs[i][1] - kept[-1][1]) / max(1e-9, abs(kept[-1][1])) > 0.004:
+                        kept.append(pairs[i])
+                kept.append(pairs[-1])
+                pairs = kept
+
+            for xv, yv in pairs:
+                pt_rows.append(
+                    {
+                        "slug": slug,
+                        "category": cat,
+                        "subseries": sub_lbl,
+                        "year_dec": fmt(xv),
+                        "value": fmt(yv),
+                    }
+                )
+                total_pts += 1
+                if idx == 0:
+                    latest_x = xv
+                    latest_y = yv
+
+        meta_rows.append(
+            {
+                "slug": slug,
+                "category": cat,
+                "title": title,
+                "subtitle": subtitle,
+                "better": better,
+                "kind": kind,
+                "ylabel": ylabel,
+                "source_label": source_label,
+                "source_url": source_url,
+                "n_points": str(total_pts),
+                "latest_year": fmt(latest_x) if latest_x is not None else "",
+                "latest_value": fmt(latest_y) if latest_y is not None else "",
+            }
+        )
+
+    write_csv(
+        out_dir / "series_meta.csv",
+        [
+            "slug",
+            "category",
+            "title",
+            "subtitle",
+            "better",
+            "kind",
+            "ylabel",
+            "source_label",
+            "source_url",
+            "n_points",
+            "latest_year",
+            "latest_value",
+        ],
+        meta_rows,
+    )
+    write_csv(
+        out_dir / "points.csv",
+        ["slug", "category", "subseries", "year_dec", "value"],
+        pt_rows,
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out-dir", type=Path, default=HERE)
+    args = parser.parse_args()
+    build(args.out_dir)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
