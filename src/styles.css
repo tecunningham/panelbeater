@@ -16,6 +16,15 @@
   --warn-ink: #b45309;
   --placeholder-bg: #f8f9fb;
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --nav-top-bg: #171b24;
+  --nav-top-ink: #f3f5f8;
+  --nav-top-muted: #9aa3b5;
+  --nav-top-hover: #e2e7f0;
+  --nav-top-hover-bg: rgba(255, 255, 255, 0.08);
+  --nav-sub-bg: #e5e8ef;
+  --nav-sub-border: #ccd1dc;
+  --nav-sub-muted: #4a5264;
+  --nav-sub-hover-bg: rgba(23, 27, 36, 0.06);
   --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Newsreader", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -40,6 +49,15 @@
     --warn-ink: #fcd34d;
     --placeholder-bg: #151922;
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --nav-top-bg: #080a0e;
+    --nav-top-ink: #f0f3f8;
+    --nav-top-muted: #848ea3;
+    --nav-top-hover: #dce2ee;
+    --nav-top-hover-bg: rgba(255, 255, 255, 0.07);
+    --nav-sub-bg: #1f2533;
+    --nav-sub-border: #333c50;
+    --nav-sub-muted: #a3adc2;
+    --nav-sub-hover-bg: rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -61,6 +79,15 @@
   --warn-ink: #fcd34d;
   --placeholder-bg: #151922;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --nav-top-bg: #080a0e;
+  --nav-top-ink: #f0f3f8;
+  --nav-top-muted: #848ea3;
+  --nav-top-hover: #dce2ee;
+  --nav-top-hover-bg: rgba(255, 255, 255, 0.07);
+  --nav-sub-bg: #1f2533;
+  --nav-sub-border: #333c50;
+  --nav-sub-muted: #a3adc2;
+  --nav-sub-hover-bg: rgba(255, 255, 255, 0.06);
 }
 
 *, *::before, *::after {
@@ -94,43 +121,54 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Top header & dashboard nav */
-.topbar {
+/* Two-tier nested folder-tab navigation:
+   dark topbar -> grey active dashboard tab fused into grey subbar -> page-bg active subtab fused into body */
+.nav-shell {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--bg);
+}
+
+.topbar {
+  background: var(--nav-top-bg);
+}
+
+.topbar.no-subbar {
   border-bottom: 1px solid var(--line);
 }
 
 .topbar-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 6px 20px 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 16px;
-  min-height: 42px;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+.topbar-inner::-webkit-scrollbar {
+  display: none;
 }
 
 .brand {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  color: var(--ink);
-  font: 500 1.1rem/1 var(--font-serif);
+  color: var(--nav-top-ink);
+  font: 500 1.08rem/1 var(--font-serif);
   letter-spacing: -0.01em;
   white-space: nowrap;
-  padding: 4px 0;
+  padding: 6px 4px 10px 0;
 }
 .brand:hover {
+  color: #ffffff;
   text-decoration: none;
 }
 
 .dash-nav {
   display: flex;
-  align-items: stretch;
+  align-items: flex-end;
   gap: 2px;
   flex: 1;
   min-width: max-content;
@@ -139,37 +177,38 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 .dash-nav a {
   display: inline-flex;
   align-items: center;
-  padding: 10px 11px 8px;
-  color: var(--muted);
-  font-size: 13.5px;
+  padding: 7px 13px 8px;
+  border-radius: 6px 6px 0 0;
+  color: var(--nav-top-muted);
+  font-size: 13px;
   font-weight: 500;
-  border-bottom: 2px solid transparent;
   white-space: nowrap;
-  transition: color 120ms ease, border-color 120ms ease;
+  transition: color 120ms ease, background-color 120ms ease;
 }
 .dash-nav a:hover {
-  color: var(--ink);
+  color: var(--nav-top-hover);
+  background: var(--nav-top-hover-bg);
   text-decoration: none;
 }
 .dash-nav a[aria-current="page"] {
+  background: var(--nav-sub-bg);
   color: var(--ink);
-  border-bottom-color: var(--accent);
+  font-weight: 600;
 }
 
-/* Subtab bar */
+/* Subtab bar (continues directly from active dashboard tab) */
 .subbar {
-  background: var(--panel);
-  border-bottom: 1px solid var(--line-soft);
+  background: var(--nav-sub-bg);
+  box-shadow: inset 0 -1px 0 var(--nav-sub-border);
 }
 
 .subbar-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 6px 20px 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 12px;
-  min-height: 36px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -179,7 +218,7 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 
 .subtabs {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 2px;
   flex-shrink: 0;
 }
@@ -187,28 +226,33 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 .subtabs a {
   display: inline-flex;
   align-items: center;
-  padding: 4px 9px;
-  border-radius: 6px;
+  padding: 5px 12px 6px;
+  border-radius: 5px 5px 0 0;
+  border: 1px solid transparent;
   font-size: 12.5px;
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--nav-sub-muted);
   white-space: nowrap;
+  transition: color 120ms ease, background-color 120ms ease;
 }
 .subtabs a:hover {
-  background: var(--panel-subtle);
+  background: var(--nav-sub-hover-bg);
   color: var(--ink);
   text-decoration: none;
 }
 .subtabs a[aria-current="page"] {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--bg);
+  color: var(--ink);
   font-weight: 600;
+  border-color: var(--nav-sub-border);
+  border-bottom-color: var(--bg);
 }
 
 /* Main page container */
 .page {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 12px 20px 40px;
+  padding: 14px 20px 40px;
   min-height: calc(100vh - 130px);
 }
 

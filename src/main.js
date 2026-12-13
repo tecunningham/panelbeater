@@ -29,10 +29,10 @@ function toggleTheme() {
   renderApp(parseHash());
 }
 
-function renderTopBar(activeDashId) {
+function renderTopBar(activeDashId, hasSubbar = true) {
   return el(
     "header",
-    { class: "topbar" },
+    { class: hasSubbar ? "topbar" : "topbar no-subbar" },
     el(
       "div",
       { class: "topbar-inner" },
@@ -78,6 +78,15 @@ function renderSubBar(dashboard, activeTabId) {
         )
       )
     )
+  );
+}
+
+function renderNavShell(activeDashId, dashboard = null, activeTabId = null) {
+  return el(
+    "div",
+    { class: "nav-shell" },
+    renderTopBar(activeDashId, Boolean(dashboard)),
+    renderSubBar(dashboard, activeTabId)
   );
 }
 
@@ -140,7 +149,7 @@ async function renderApp(route) {
   if (route.dashboard === "datasets") {
     document.title = "Datasets · panelbeater";
     appEl.innerHTML = "";
-    appEl.append(renderTopBar(""), pageEl, renderFooter(datasetCount));
+    appEl.append(renderNavShell(""), pageEl, renderFooter(datasetCount));
     try {
       await renderDatasetsCatalog(pageEl);
     } catch (err) {
@@ -154,7 +163,7 @@ async function renderApp(route) {
   if (route.dashboard === "scratch") {
     document.title = route.tab ? `${route.tab} · Scratch · panelbeater` : "Scratch · panelbeater";
     appEl.innerHTML = "";
-    appEl.append(renderTopBar(""), pageEl, renderFooter(datasetCount));
+    appEl.append(renderNavShell(""), pageEl, renderFooter(datasetCount));
     try {
       await renderScratchView(pageEl, route.tab, route.params);
     } catch (err) {
@@ -170,7 +179,7 @@ async function renderApp(route) {
 
   document.title = `${tab.label} · ${dashboard.label} · panelbeater`;
   appEl.innerHTML = "";
-  appEl.append(renderTopBar(dashboard.id), renderSubBar(dashboard, tab.id), pageEl, renderFooter(datasetCount));
+  appEl.append(renderNavShell(dashboard.id, dashboard, tab.id), pageEl, renderFooter(datasetCount));
 
   try {
     await tab.render(pageEl, route.params);
