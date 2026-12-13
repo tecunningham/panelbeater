@@ -22,14 +22,38 @@
       "path": "models.csv",
       "role": "primary",
       "description": "Per-model ECI scores with lower and upper uncertainty bounds and lab attribution.",
-      "columns": ["model", "lab", "date", "eci", "eci_lo", "eci_hi"]
+      "columns": [
+        "model",
+        "lab",
+        "date",
+        "eci",
+        "eci_lo",
+        "eci_hi"
+      ]
     },
     {
       "path": "scores.csv",
       "role": "secondary",
       "description": "Long-format model-by-benchmark accuracy scores across 57 benchmarks and 7 domains.",
-      "columns": ["benchmark", "area", "release_date", "model", "lab", "date", "eci", "score"]
+      "columns": [
+        "benchmark",
+        "area",
+        "release_date",
+        "model",
+        "lab",
+        "date",
+        "eci",
+        "score"
+      ]
     }
   ],
-  "dashboards": ["benchmarks", "labs"]
+  "dashboards": [
+    "benchmarks",
+    "labs"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
 }

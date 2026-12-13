@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "eci_data.json",
+      "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/eci_data.json",
+      "retrieved_at": "2026-12-13T16:46:00Z",
+      "sha256": "bad1956417cc545bb40274cf9186366b60b6c5c3d85a84fc40fd2febe4ea4a5d",
+      "bytes": 61424,
+      "content_type": "application/json",
+      "notes": "Epoch AI ECI snapshot (2026-11-18) vendored via tecunningham/eci-benchmark-logodds."
+    }
+  ]
+}

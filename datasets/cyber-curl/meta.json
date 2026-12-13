@@ -23,8 +23,20 @@
       "path": "data.csv",
       "role": "primary",
       "description": "Quarterly curl vulnerability disclosures split by AI-attributed vs other-attributed credits.",
-      "columns": ["quarter", "total", "ai_attributed", "other_attributed"]
+      "columns": [
+        "quarter",
+        "total",
+        "ai_attributed",
+        "other_attributed"
+      ]
     }
   ],
-  "dashboards": ["curve-bending"]
+  "dashboards": [
+    "curve-bending"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
 }

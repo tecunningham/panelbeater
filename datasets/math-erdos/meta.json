@@ -22,8 +22,22 @@
       "path": "data.csv",
       "role": "primary",
       "description": "Monthly stocks of total catalogued problems, solved problems, and Lean-formalized statements.",
-      "columns": ["month", "date", "total_problems", "total_solved", "lean_formalized", "catalogue_count_unchanged"]
+      "columns": [
+        "month",
+        "date",
+        "total_problems",
+        "total_solved",
+        "lean_formalized",
+        "catalogue_count_unchanged"
+      ]
     }
   ],
-  "dashboards": ["curve-bending"]
+  "dashboards": [
+    "curve-bending"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
 }

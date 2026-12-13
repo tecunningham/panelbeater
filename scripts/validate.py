@@ -144,11 +144,61 @@ def validate_dataset(ds_dir: Path) -> tuple[dict | None, list[str]]:
                 }
             )
 
+    # Optional auditable pipeline & archived sources verification (fast: no SHA hashing here; audit.py checks hashes)
+    pipeline = meta.get("pipeline")
+    pipeline_summary = None
+    if pipeline is not None:
+        if not isinstance(pipeline, dict):
+            errors.append(f"{ds_id}: 'pipeline' must be an object")
+        else:
+            bscript = pipeline.get("build_script")
+            if bscript and not (ds_dir / bscript).is_file():
+                errors.append(f"{ds_id}: declared build_script '{bscript}' does not exist")
+            smanifest = pipeline.get("sources_manifest")
+            archived_sources = []
+            if smanifest:
+                sm_path = ds_dir / smanifest
+                if not sm_path.is_file():
+                    errors.append(f"{ds_id}: declared sources_manifest '{smanifest}' does not exist")
+                else:
+                    try:
+                        sm_obj = json.loads(sm_path.read_text(encoding="utf-8"))
+                        for src in sm_obj.get("sources", []):
+                            sf = ds_dir / "sources" / src["filename"]
+                            if not sf.is_file():
+                                errors.append(f"{ds_id}: archived source 'sources/{src['filename']}' missing")
+                            elif sf.stat().st_size != src.get("bytes"):
+                                errors.append(f"{ds_id}: archived source 'sources/{src['filename']}' size mismatch")
+                            archived_sources.append(
+                                {
+                                    "filename": src["filename"],
+                                    "url": src.get("url", ""),
+                                    "retrieved_at": src.get("retrieved_at", ""),
+                                    "bytes": src.get("bytes", 0),
+                                    "sha256_short": str(src.get("sha256", ""))[:12],
+                                    "content_type": src.get("content_type", ""),
+                                }
+                            )
+                    except Exception as exc:
+                        errors.append(f"{ds_id}: invalid sources_manifest ({exc})")
+            audit_artifacts = pipeline.get("audit_artifacts") or []
+            for art in audit_artifacts:
+                if not (ds_dir / art).is_file():
+                    errors.append(f"{ds_id}: declared audit artifact '{art}' does not exist")
+            pipeline_summary = {
+                "build_script": bscript or "",
+                "sources_manifest": smanifest or "",
+                "archived_sources": archived_sources,
+                "audit_artifacts": audit_artifacts,
+            }
+
     if errors:
         return None, errors
 
     entry = dict(meta)
     entry["files"] = file_summaries
+    if pipeline_summary is not None:
+        entry["pipeline"] = pipeline_summary
     return entry, []
 
 

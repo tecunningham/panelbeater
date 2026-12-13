@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "anthropic_pacing.html",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "retrieved_at": "2026-12-13T16:46:00Z",
+      "sha256": "12656559b2a4034715f44c2a4e2455ade56acd792c6ea8c5ccae9fb0f0f31617",
+      "bytes": 339034,
+      "content_type": "text/html",
+      "notes": "Anthropic Dec 4, 2026 blog containing embedded Figure 2 AECI CSV (34 Anthropic/OpenAI/internal models)."
+    },
+    {
+      "filename": "openai_jagged.html",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "retrieved_at": "2026-12-13T16:46:00Z",
+      "sha256": "6951903ff453740ca11e5ca46b76dea812627ec626395a2faadb76468ef63051",
+      "bytes": 1785948,
+      "content_type": "text/html",
+      "notes": "OpenAI Nov 18, 2026 blog containing embedded Vega-Lite spec for OECI (48 models + 90% bootstrap intervals)."
+    },
+    {
+      "filename": "metr_mci.json",
+      "url": "https://metr.org/assets/images/q4-2026-capability-update/e401db69f8d499a7.json",
+      "retrieved_at": "2026-12-13T16:46:00Z",
+      "sha256": "30c652df6fa37a0209fb8a8dc18ad87dea8fa64c55588eb2d82c7d85357f979a",
+      "bytes": 7426,
+      "content_type": "application/json",
+      "notes": "METR Nov 20, 2026 official Figure 12 MCI dataset (30 models + 80%/95% bootstrap CIs)."
+    },
+    {
+      "filename": "gemini_4_carbon.pdf",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "retrieved_at": "2026-12-13T16:46:00Z",
+      "sha256": "78179c76c34e3f6f57cbc36fc672c8fb5d15afb0209bd98a46adacebb43774eb",
+      "bytes": 7351721,
+      "content_type": "application/pdf",
+      "notes": "Google DeepMind Gemini 4 Carbon Safety Report; page 14 Fig. 3.1 (GCI v2, 8 models) digitized via build.py."
+    },
+    {
+      "filename": "gemini_4_argon.pdf",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+      "retrieved_at": "2026-12-13T16:46:00Z",
+      "sha256": "8124f1900313b733df6329433a1376ca28285c4bd8f9a276a87328ceca956adb",
+      "bytes": 17378918,
+      "content_type": "application/pdf",
+      "notes": "Google DeepMind Gemini 4 Argon Safety Report; page 76 Fig. 3.13 (GCI v1, 11 models) digitized via build.py."
+    }
+  ]
+}

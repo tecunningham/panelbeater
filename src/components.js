@@ -264,6 +264,28 @@ export function renderLineageDrawer(meta, datasetId) {
           )
         )
       ),
+      meta.pipeline
+        ? [
+            el("dt", {}, "Audit & archive"),
+            el(
+              "dd",
+              {},
+              meta.pipeline.build_script
+                ? el("a", { href: datasetGithubUrl(datasetId, meta.pipeline.build_script), target: "_blank", rel: "noopener" }, meta.pipeline.build_script)
+                : null,
+              meta.pipeline.sources_manifest
+                ? [
+                    " · ",
+                    el("a", { href: datasetGithubUrl(datasetId, meta.pipeline.sources_manifest), target: "_blank", rel: "noopener" }, "sources/sources.json"),
+                  ]
+                : null,
+              (meta.pipeline.audit_artifacts || []).map((art) => [
+                " · ",
+                el("a", { href: datasetFileUrl(datasetId, art), target: "_blank", rel: "noopener" }, art.split("/").pop()),
+              ])
+            ),
+          ]
+        : null,
       el("dt", {}, "Used in"),
       el(
         "dd",

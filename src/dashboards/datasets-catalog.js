@@ -95,7 +95,29 @@ export async function renderDatasetsCatalog(container) {
                   "Upstream: ",
                   el("a", { href: ds.source_url, target: "_blank", rel: "noopener" }, ds.source_name),
                   " · ",
-                  el("a", { href: datasetGithubUrl(ds.id, "meta.json"), target: "_blank", rel: "noopener" }, "meta.json")
+                  el("a", { href: datasetGithubUrl(ds.id, "meta.json"), target: "_blank", rel: "noopener" }, "meta.json"),
+                  ds.pipeline && ds.pipeline.build_script
+                    ? [
+                        " · ",
+                        el("a", { href: datasetGithubUrl(ds.id, ds.pipeline.build_script), target: "_blank", rel: "noopener" }, ds.pipeline.build_script),
+                      ]
+                    : null,
+                  ds.pipeline && ds.pipeline.archived_sources && ds.pipeline.archived_sources.length
+                    ? [
+                        " · ",
+                        el(
+                          "a",
+                          { href: datasetGithubUrl(ds.id, ds.pipeline.sources_manifest), target: "_blank", rel: "noopener" },
+                          `${ds.pipeline.archived_sources.length} archived`
+                        ),
+                      ]
+                    : null,
+                  ds.pipeline && ds.pipeline.audit_artifacts && ds.pipeline.audit_artifacts.length
+                    ? ds.pipeline.audit_artifacts.map((art) => [
+                        " · ",
+                        el("a", { href: datasetFileUrl(ds.id, art), target: "_blank", rel: "noopener" }, art.split("/").pop()),
+                      ])
+                    : null
                 )
               )
             )

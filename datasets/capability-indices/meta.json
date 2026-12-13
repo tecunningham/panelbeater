@@ -22,8 +22,29 @@
       "path": "data.csv",
       "role": "primary",
       "description": "Long-format table of model capability scores across ECI, AECI, OCI (OECI), GCI (v2 & v1), and MCI with confidence intervals and per-row source attribution.",
-      "columns": ["index", "model", "lab", "date", "score", "ci_low", "ci_high", "is_internal", "source"]
+      "columns": [
+        "index",
+        "model",
+        "lab",
+        "date",
+        "score",
+        "ci_low",
+        "ci_high",
+        "is_internal",
+        "source"
+      ]
     }
   ],
-  "dashboards": ["benchmarks", "labs"]
+  "dashboards": [
+    "benchmarks",
+    "labs"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": [
+      "sources/audit_gci_v2.png",
+      "sources/audit_gci_v1.png"
+    ]
+  }
 }

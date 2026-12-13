@@ -22,8 +22,23 @@
       "path": "data.csv",
       "role": "primary",
       "description": "Accepted records and flagged entries with training duration in minutes and AI attribution.",
-      "columns": ["record", "kind", "date", "minutes", "agent", "ai_system", "note"]
+      "columns": [
+        "record",
+        "kind",
+        "date",
+        "minutes",
+        "agent",
+        "ai_system",
+        "note"
+      ]
     }
   ],
-  "dashboards": ["curve-bending"]
+  "dashboards": [
+    "curve-bending"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
 }

@@ -30,13 +30,25 @@ Open `http://localhost:8000` and refresh after editing any file in `src/` or `da
 - **Canonical visual language** (`src/theme.js`): fixed hex color per AI lab shared across all dashboards.
 - **Deep-linking** (`src/router.js`): hash routing (`#<dashboard>/<tab>?k=v`) preserves tab, filters, scale, and selected series in the URL.
 
-## Dataset provenance (`/datasets/<id>/`)
+## Dataset provenance & auditing (`/datasets/<id>/`)
 
-See [`datasets/SCHEMA.md`](datasets/SCHEMA.md). Every dataset folder contains `meta.json` and raw CSV file(s) served directly from the repo root.
+See [`datasets/SCHEMA.md`](datasets/SCHEMA.md). Every dataset folder stores:
+- `meta.json` — clinical metadata, citations, limitations, and dashboard usage
+- `data.csv` (or named CSVs) — processed data served directly from repo root
+- `sources/` + `sources/sources.json` — unmodified archived local copies of online originals (PDFs, HTML snapshots, JSON, CSV) with SHA-256 hashes & retrieval timestamps
+- `build.py` — 100% offline deterministic pipeline regenerating processed CSVs from `sources/` (plus `sources/audit_*.png` verification overlays for PDF/image digitization)
 
-Validate all datasets and regenerate `datasets/manifest.json` (stdlib-only, <1s):
+Fast validation (<1s):
 
 ```bash
 python3 scripts/validate.py
 python3 scripts/validate.py --check
 ```
+
+Two-stage async audits (archive SHA-256 verification + offline deterministic `build.py` byte-diff, plus optional live upstream URL check):
+
+```bash
+python3 scripts/audit.py              # offline: archive hashes + full build.py reproduction
+python3 scripts/audit.py --online     # offline + check live upstream URLs for drift/availability
+```
+

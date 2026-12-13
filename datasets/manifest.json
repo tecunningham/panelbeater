@@ -56,7 +56,22 @@
       ],
       "dashboards": [
         "curve-bending"
-      ]
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "nanogpt-records.csv",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-nanogpt/nanogpt-records.csv",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 6386,
+            "sha256_short": "bb76dbec8682",
+            "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      }
     },
     {
       "id": "capability-indices",
@@ -94,13 +109,63 @@
             "source"
           ],
           "rows": 388,
-          "bytes": 45361
+          "bytes": 44994
         }
       ],
       "dashboards": [
         "benchmarks",
         "labs"
-      ]
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "anthropic_pacing.html",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 339034,
+            "sha256_short": "12656559b2a4",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "openai_jagged.html",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 1785948,
+            "sha256_short": "6951903ff453",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "metr_mci.json",
+            "url": "https://metr.org/assets/images/q4-2026-capability-update/e401db69f8d499a7.json",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 7426,
+            "sha256_short": "30c652df6fa3",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "gemini_4_carbon.pdf",
+            "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 7351721,
+            "sha256_short": "78179c76c34e",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "gemini_4_argon.pdf",
+            "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 17378918,
+            "sha256_short": "8124f1900313",
+            "content_type": "application/pdf"
+          }
+        ],
+        "audit_artifacts": [
+          "sources/audit_gci_v2.png",
+          "sources/audit_gci_v1.png"
+        ]
+      }
     },
     {
       "id": "cyber-curl",
@@ -139,7 +204,22 @@
       ],
       "dashboards": [
         "curve-bending"
-      ]
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "curl-by-quarter.csv",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-curl/curl-by-quarter.csv",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 941,
+            "sha256_short": "e91e52727b2c",
+            "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      }
     },
     {
       "id": "eci-frontier",
@@ -174,7 +254,7 @@
             "eci_hi"
           ],
           "rows": 257,
-          "bytes": 14777
+          "bytes": 14519
         },
         {
           "path": "scores.csv",
@@ -191,13 +271,28 @@
             "score"
           ],
           "rows": 2895,
-          "bytes": 260250
+          "bytes": 257354
         }
       ],
       "dashboards": [
         "benchmarks",
         "labs"
-      ]
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "eci_data.json",
+            "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/eci_data.json",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 61424,
+            "sha256_short": "bad1956417cc",
+            "content_type": "application/json"
+          }
+        ],
+        "audit_artifacts": []
+      }
     },
     {
       "id": "math-erdos",
@@ -237,7 +332,22 @@
       ],
       "dashboards": [
         "curve-bending"
-      ]
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "erdos-database-history.csv",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-erdos/erdos-database-history.csv",
+            "retrieved_at": "2026-12-13T16:46:00Z",
+            "bytes": 681,
+            "sha256_short": "1c27d36e4bd6",
+            "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      }
     }
   ]
 }

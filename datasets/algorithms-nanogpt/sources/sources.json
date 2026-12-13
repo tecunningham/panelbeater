@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "nanogpt-records.csv",
+      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-nanogpt/nanogpt-records.csv",
+      "retrieved_at": "2026-12-13T16:46:00Z",
+      "sha256": "bb76dbec86825fc6069e513465bee34db0300161713cb0949f3f95485ac1ae96",
+      "bytes": 6386,
+      "content_type": "text/csv",
+      "notes": "modded-nanogpt record table vendored via tecunningham/ai-discovery-data (upstream: KellerJordan/modded-nanogpt)."
+    }
+  ]
+}
