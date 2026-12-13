@@ -1,0 +1,35 @@
+{
+  "id": "eci-frontier",
+  "title": "Epoch Capabilities Index (ECI) & Benchmark Scores",
+  "short_title": "ECI frontier & scores",
+  "metric": "Latent model capability score on the Epoch Capabilities Index (log-odds scale) and underlying benchmark accuracy scores.",
+  "unit": "ECI points / accuracy",
+  "cadence": "event (model release)",
+  "coverage": "2023-02-24 to 2026-11-17 (257 models, 57 benchmarks, 2,895 scores)",
+  "as_of": "2026-11-18",
+  "source_name": "Epoch AI",
+  "source_url": "https://epoch.ai/benchmarks/eci",
+  "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
+  "citation": "Epoch AI (2026). Epoch Capabilities Index (benchmark_data.zip snapshot 2026-11-18). Vendored via tecunningham/eci-benchmark-logodds.",
+  "license": "CC BY 4.0 (Epoch AI benchmark data)",
+  "method": "Extracted directly from data/eci_data.json in tecunningham/eci-benchmark-logodds into normalized models.csv (257 models with 90% credible intervals) and scores.csv (2,895 model-benchmark pairs).",
+  "limitations": [
+    "Epoch's November 2026 snapshot uses a Bayesian Beta-likelihood fit; models with fewer than four scores in (10%, 90%) are excluded.",
+    "Release dates reflect public announcement or API availability rather than training completion."
+  ],
+  "files": [
+    {
+      "path": "models.csv",
+      "role": "primary",
+      "description": "Per-model ECI scores with lower and upper uncertainty bounds and lab attribution.",
+      "columns": ["model", "lab", "date", "eci", "eci_lo", "eci_hi"]
+    },
+    {
+      "path": "scores.csv",
+      "role": "secondary",
+      "description": "Long-format model-by-benchmark accuracy scores across 57 benchmarks and 7 domains.",
+      "columns": ["benchmark", "area", "release_date", "model", "lab", "date", "eci", "score"]
+    }
+  ],
+  "dashboards": ["benchmarks", "labs"]
+}

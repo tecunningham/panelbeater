@@ -1,0 +1,29 @@
+{
+  "id": "algorithms-nanogpt",
+  "title": "modded-nanogpt Training Speedrun Records",
+  "short_title": "modded-nanogpt speedrun",
+  "metric": "Minutes of training on 8xH100 to reach fixed validation loss target (<=3.28) per accepted record.",
+  "unit": "minutes (lower is faster)",
+  "cadence": "event (accepted record)",
+  "coverage": "2024-05-28 to 2026-08-30 (92 records + open PRs as of 2026-12-05)",
+  "as_of": "2026-12-05",
+  "source_name": "KellerJordan/modded-nanogpt",
+  "source_url": "https://github.com/KellerJordan/modded-nanogpt",
+  "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/algorithms-nanogpt",
+  "citation": "Jordan, K. et al. (2026). modded-nanogpt record log. Vendored via tecunningham/ai-discovery-data.",
+  "license": "MIT",
+  "method": "Vendored verbatim from problems/algorithms-nanogpt/nanogpt-records.csv in tecunningham/ai-discovery-data, recording date, wall-clock minutes, and human vs AI attribution.",
+  "limitations": [
+    "Includes benchmark re-timings and open PR claims flagged in the kind column; filter to kind=record for accepted records.",
+    "Measures algorithmic + systems optimization on one fixed GPT-2-scale target rather than frontier-scale pretraining."
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "primary",
+      "description": "Accepted records and flagged entries with training duration in minutes and AI attribution.",
+      "columns": ["record", "kind", "date", "minutes", "agent", "ai_system", "note"]
+    }
+  ],
+  "dashboards": ["curve-bending"]
+}

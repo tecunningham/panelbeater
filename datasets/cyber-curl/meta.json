@@ -1,0 +1,30 @@
+{
+  "id": "cyber-curl",
+  "title": "curl Vulnerability Disclosures",
+  "short_title": "curl vulnerabilities",
+  "metric": "Vulnerabilities disclosed per quarter in curl, split by whether the finder credit carries an explicit AI marker.",
+  "unit": "disclosures / quarter",
+  "cadence": "quarterly",
+  "coverage": "2000-Q4 to 2026-Q4 (partial through 2026-10-14)",
+  "as_of": "2026-10-14",
+  "source_name": "curl project",
+  "source_url": "https://curl.se/docs/vuln.json",
+  "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/cyber-curl",
+  "citation": "curl project (2026). Security vulnerability database (vuln.json). Vendored via tecunningham/ai-discovery-data.",
+  "license": "curl / MIT-like (public security advisories)",
+  "method": "Vendored verbatim from problems/cyber-curl/curl-by-quarter.csv in tecunningham/ai-discovery-data. Counts published advisories by disclosure quarter and explicit AI finder credit.",
+  "limitations": [
+    "Measures disclosed vulnerabilities rather than bugs introduced or remaining.",
+    "AI attribution relies on self-reported finder credits and likely undercounts uncredited AI-assisted reports.",
+    "2026-Q4 is a partial quarter through 2026-10-14."
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "primary",
+      "description": "Quarterly curl vulnerability disclosures split by AI-attributed vs other-attributed credits.",
+      "columns": ["quarter", "total", "ai_attributed", "other_attributed"]
+    }
+  ],
+  "dashboards": ["curve-bending"]
+}

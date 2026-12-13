@@ -1,0 +1,29 @@
+{
+  "id": "math-erdos",
+  "title": "Erdős Problems Catalogue History",
+  "short_title": "Erdős problems",
+  "metric": "Monthly catalogue counts of Erdős problems listed, statuses marked solved, and statements formalized in Lean.",
+  "unit": "problems (cumulative stock)",
+  "cadence": "monthly",
+  "coverage": "2025-08-31 to 2026-12-05 (17 monthly snapshots)",
+  "as_of": "2026-12-05",
+  "source_name": "erdosproblems.com / teorth/erdosproblems",
+  "source_url": "https://www.erdosproblems.com/",
+  "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/math-erdos",
+  "citation": "Bloom, T. & Tao, T. et al. (2026). Erdős Problems Catalogue git snapshot history. Vendored via tecunningham/ai-discovery-data.",
+  "license": "Public repository data (teorth/erdosproblems)",
+  "method": "Vendored verbatim from problems/math-erdos/erdos-database-history.csv in tecunningham/ai-discovery-data. Derived from monthly commit snapshots of the catalogue metadata.",
+  "limitations": [
+    "Increases in solved counts reflect both newly solved problems and previously published solutions newly linked in the catalogue.",
+    "Catalogue size expanded during the observation window as additional problems were transcribed."
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "primary",
+      "description": "Monthly stocks of total catalogued problems, solved problems, and Lean-formalized statements.",
+      "columns": ["month", "date", "total_problems", "total_solved", "lean_formalized", "catalogue_count_unchanged"]
+    }
+  ],
+  "dashboards": ["curve-bending"]
+}

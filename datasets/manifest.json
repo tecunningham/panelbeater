@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "dataset_count": 4,
+  "by_dashboard": {
+    "benchmarks": [
+      "eci-frontier"
+    ],
+    "curve-bending": [
+      "algorithms-nanogpt",
+      "cyber-curl",
+      "math-erdos"
+    ],
+    "labs": [
+      "eci-frontier"
+    ]
+  },
+  "datasets": [
+    {
+      "id": "algorithms-nanogpt",
+      "title": "modded-nanogpt Training Speedrun Records",
+      "short_title": "modded-nanogpt speedrun",
+      "metric": "Minutes of training on 8xH100 to reach fixed validation loss target (<=3.28) per accepted record.",
+      "unit": "minutes (lower is faster)",
+      "cadence": "event (accepted record)",
+      "coverage": "2024-05-28 to 2026-08-30 (92 records + open PRs as of 2026-12-05)",
+      "as_of": "2026-12-05",
+      "source_name": "KellerJordan/modded-nanogpt",
+      "source_url": "https://github.com/KellerJordan/modded-nanogpt",
+      "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/algorithms-nanogpt",
+      "citation": "Jordan, K. et al. (2026). modded-nanogpt record log. Vendored via tecunningham/ai-discovery-data.",
+      "license": "MIT",
+      "method": "Vendored verbatim from problems/algorithms-nanogpt/nanogpt-records.csv in tecunningham/ai-discovery-data, recording date, wall-clock minutes, and human vs AI attribution.",
+      "limitations": [
+        "Includes benchmark re-timings and open PR claims flagged in the kind column; filter to kind=record for accepted records.",
+        "Measures algorithmic + systems optimization on one fixed GPT-2-scale target rather than frontier-scale pretraining."
+      ],
+      "files": [
+        {
+          "path": "data.csv",
+          "role": "primary",
+          "description": "Accepted records and flagged entries with training duration in minutes and AI attribution.",
+          "columns": [
+            "record",
+            "kind",
+            "date",
+            "minutes",
+            "agent",
+            "ai_system",
+            "note"
+          ],
+          "rows": 103,
+          "bytes": 6386
+        }
+      ],
+      "dashboards": [
+        "curve-bending"
+      ]
+    },
+    {
+      "id": "cyber-curl",
+      "title": "curl Vulnerability Disclosures",
+      "short_title": "curl vulnerabilities",
+      "metric": "Vulnerabilities disclosed per quarter in curl, split by whether the finder credit carries an explicit AI marker.",
+      "unit": "disclosures / quarter",
+      "cadence": "quarterly",
+      "coverage": "2000-Q4 to 2026-Q4 (partial through 2026-10-14)",
+      "as_of": "2026-10-14",
+      "source_name": "curl project",
+      "source_url": "https://curl.se/docs/vuln.json",
+      "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/cyber-curl",
+      "citation": "curl project (2026). Security vulnerability database (vuln.json). Vendored via tecunningham/ai-discovery-data.",
+      "license": "curl / MIT-like (public security advisories)",
+      "method": "Vendored verbatim from problems/cyber-curl/curl-by-quarter.csv in tecunningham/ai-discovery-data. Counts published advisories by disclosure quarter and explicit AI finder credit.",
+      "limitations": [
+        "Measures disclosed vulnerabilities rather than bugs introduced or remaining.",
+        "AI attribution relies on self-reported finder credits and likely undercounts uncredited AI-assisted reports.",
+        "2026-Q4 is a partial quarter through 2026-10-14."
+      ],
+      "files": [
+        {
+          "path": "data.csv",
+          "role": "primary",
+          "description": "Quarterly curl vulnerability disclosures split by AI-attributed vs other-attributed credits.",
+          "columns": [
+            "quarter",
+            "total",
+            "ai_attributed",
+            "other_attributed"
+          ],
+          "rows": 59,
+          "bytes": 881
+        }
+      ],
+      "dashboards": [
+        "curve-bending"
+      ]
+    },
+    {
+      "id": "eci-frontier",
+      "title": "Epoch Capabilities Index (ECI) & Benchmark Scores",
+      "short_title": "ECI frontier & scores",
+      "metric": "Latent model capability score on the Epoch Capabilities Index (log-odds scale) and underlying benchmark accuracy scores.",
+      "unit": "ECI points / accuracy",
+      "cadence": "event (model release)",
+      "coverage": "2023-02-24 to 2026-11-17 (257 models, 57 benchmarks, 2,895 scores)",
+      "as_of": "2026-11-18",
+      "source_name": "Epoch AI",
+      "source_url": "https://epoch.ai/benchmarks/eci",
+      "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
+      "citation": "Epoch AI (2026). Epoch Capabilities Index (benchmark_data.zip snapshot 2026-11-18). Vendored via tecunningham/eci-benchmark-logodds.",
+      "license": "CC BY 4.0 (Epoch AI benchmark data)",
+      "method": "Extracted directly from data/eci_data.json in tecunningham/eci-benchmark-logodds into normalized models.csv (257 models with 90% credible intervals) and scores.csv (2,895 model-benchmark pairs).",
+      "limitations": [
+        "Epoch's November 2026 snapshot uses a Bayesian Beta-likelihood fit; models with fewer than four scores in (10%, 90%) are excluded.",
+        "Release dates reflect public announcement or API availability rather than training completion."
+      ],
+      "files": [
+        {
+          "path": "models.csv",
+          "role": "primary",
+          "description": "Per-model ECI scores with lower and upper uncertainty bounds and lab attribution.",
+          "columns": [
+            "model",
+            "lab",
+            "date",
+            "eci",
+            "eci_lo",
+            "eci_hi"
+          ],
+          "rows": 257,
+          "bytes": 14777
+        },
+        {
+          "path": "scores.csv",
+          "role": "secondary",
+          "description": "Long-format model-by-benchmark accuracy scores across 57 benchmarks and 7 domains.",
+          "columns": [
+            "benchmark",
+            "area",
+            "release_date",
+            "model",
+            "lab",
+            "date",
+            "eci",
+            "score"
+          ],
+          "rows": 2895,
+          "bytes": 260250
+        }
+      ],
+      "dashboards": [
+        "benchmarks",
+        "labs"
+      ]
+    },
+    {
+      "id": "math-erdos",
+      "title": "Erdős Problems Catalogue History",
+      "short_title": "Erdős problems",
+      "metric": "Monthly catalogue counts of Erdős problems listed, statuses marked solved, and statements formalized in Lean.",
+      "unit": "problems (cumulative stock)",
+      "cadence": "monthly",
+      "coverage": "2025-08-31 to 2026-12-05 (17 monthly snapshots)",
+      "as_of": "2026-12-05",
+      "source_name": "erdosproblems.com / teorth/erdosproblems",
+      "source_url": "https://www.erdosproblems.com/",
+      "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/math-erdos",
+      "citation": "Bloom, T. & Tao, T. et al. (2026). Erdős Problems Catalogue git snapshot history. Vendored via tecunningham/ai-discovery-data.",
+      "license": "Public repository data (teorth/erdosproblems)",
+      "method": "Vendored verbatim from problems/math-erdos/erdos-database-history.csv in tecunningham/ai-discovery-data. Derived from monthly commit snapshots of the catalogue metadata.",
+      "limitations": [
+        "Increases in solved counts reflect both newly solved problems and previously published solutions newly linked in the catalogue.",
+        "Catalogue size expanded during the observation window as additional problems were transcribed."
+      ],
+      "files": [
+        {
+          "path": "data.csv",
+          "role": "primary",
+          "description": "Monthly stocks of total catalogued problems, solved problems, and Lean-formalized statements.",
+          "columns": [
+            "month",
+            "date",
+            "total_problems",
+            "total_solved",
+            "lean_formalized",
+            "catalogue_count_unchanged"
+          ],
+          "rows": 17,
+          "bytes": 681
+        }
+      ],
+      "dashboards": [
+        "curve-bending"
+      ]
+    }
+  ]
+}

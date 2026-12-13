@@ -1,0 +1,48 @@
+/**
+ * Cached dataset & provenance metadata loader.
+ * All data lives directly under ./datasets/<id>/ for zero-copy GitHub Pages serving.
+ */
+
+import * as d3 from "d3";
+import { REPO_BRANCH, REPO_GITHUB_URL } from "./theme.js";
+
+const cache = new Map();
+
+async function fetchCached(url, parser) {
+  if (!cache.has(url)) {
+    const p = fetch(url).then(async (res) => {
+      if (!res.ok) {
+        throw new Error(`Failed to load ${url} (HTTP ${res.status})`);
+      }
+      const text = await res.text();
+      return parser(text);
+    });
+    cache.set(url, p);
+  }
+  return cache.get(url);
+}
+
+export function datasetFileUrl(id, filename = "data.csv") {
+  return `datasets/${encodeURIComponent(id)}/${filename}`;
+}
+
+export function datasetGithubUrl(id, filename = "") {
+  const base = `${REPO_GITHUB_URL}/tree/${REPO_BRANCH}/datasets/${encodeURIComponent(id)}`;
+  return filename
+    ? `${REPO_GITHUB_URL}/blob/${REPO_BRANCH}/datasets/${encodeURIComponent(id)}/${filename}`
+    : base;
+}
+
+export async function getManifest() {
+  return fetchCached("datasets/manifest.json", (t) => JSON.parse(t));
+}
+
+export async function getMeta(id) {
+  return fetchCached(`datasets/${encodeURIComponent(id)}/meta.json`, (t) => JSON.parse(t));
+}
+
+export async function loadCsv(id, filename = "data.csv", rowMapper = null) {
+  const url = datasetFileUrl(id, filename);
+  const raw = await fetchCached(url, (t) => d3.csvParse(t));
+  return rowMapper ? raw.map(rowMapper) : raw;
+}

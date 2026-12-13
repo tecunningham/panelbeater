@@ -1,0 +1,564 @@
+/**
+ * Shared UI & chart-frame primitives for panelbeater:
+ * - FacetGrid & FacetCard (small multiples, click-to-zoom)
+ * - ZoomFrame (screenshot-ready figure card, PNG export, CSV download, GitHub provenance, lineage drawer)
+ * - Structured clinical placeholders
+ * - Interactive controls & fixed-color lab legend
+ */
+
+import { datasetFileUrl, datasetGithubUrl } from "./data.js";
+import { getLabColor, getPlotTheme } from "./theme.js";
+
+export function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "style" && typeof v === "object") Object.assign(node.style, v);
+    else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (v === true) node.setAttribute(k, "");
+    else node.setAttribute(k, String(v));
+  }
+  for (const child of children.flat(Infinity)) {
+    if (child === undefined || child === null || child === false) continue;
+    if (typeof child === "string" || typeof child === "number") {
+      node.appendChild(document.createTextNode(String(child)));
+    } else {
+      node.appendChild(child);
+    }
+  }
+  return node;
+}
+
+export function renderFacetGrid(cards) {
+  return el("div", { class: "facet-grid" }, cards);
+}
+
+/**
+ * Clickable small-multiple card for facet views.
+ * renderPlot(width) should return an Observable Plot SVG/figure element.
+ */
+export function renderFacetCard({
+  title,
+  subtitle = "",
+  badge = "",
+  badgeTone = "live",
+  footerLeft = "",
+  footerRight = "Zoom →",
+  onClick,
+  renderPlot,
+}) {
+  const plotHost = el("div", { class: "facet-plot" });
+
+  const card = el(
+    "button",
+    {
+      type: "button",
+      class: "facet-card",
+      onclick: onClick,
+    },
+    el(
+      "div",
+      { class: "facet-head" },
+      el("div", { class: "facet-title" }, title),
+      badge ? el("span", { class: `badge ${badgeTone}` }, badge) : null
+    ),
+    subtitle ? el("div", { class: "facet-sub" }, subtitle) : null,
+    plotHost,
+    el(
+      "div",
+      { class: "facet-foot" },
+      el("span", { class: "mono" }, footerLeft),
+      el("span", { class: "facet-zoom-cue" }, footerRight)
+    )
+  );
+
+  // Render once laid out (fallback to 320px if detached)
+  requestAnimationFrame(() => {
+    const w = Math.max(260, Math.floor(plotHost.clientWidth || 320));
+    try {
+      const svg = renderPlot(w);
+      plotHost.innerHTML = "";
+      if (svg) plotHost.appendChild(svg);
+    } catch (err) {
+      plotHost.innerHTML = "";
+      plotHost.appendChild(el("span", { class: "badge warn" }, `Plot error: ${err.message}`));
+    }
+  });
+
+  return card;
+}
+
+export function renderPlaceholderFacet({
+  title,
+  subtitle = "",
+  sourceHint = "",
+  targetDatasetId = "",
+  chartType = "time-series",
+  onClick,
+}) {
+  return el(
+    "button",
+    {
+      type: "button",
+      class: "facet-card is-placeholder",
+      onclick: onClick,
+    },
+    el(
+      "div",
+      { class: "facet-head" },
+      el("div", { class: "facet-title" }, title),
+      el("span", { class: "badge placeholder" }, "placeholder")
+    ),
+    subtitle ? el("div", { class: "facet-sub" }, subtitle) : null,
+    el(
+      "div",
+      { class: "placeholder-box" },
+      el("div", { class: "ph-row" }, `chart: ${chartType}`),
+      targetDatasetId ? el("div", { class: "ph-row" }, `dataset: /datasets/${targetDatasetId}/`) : null,
+      sourceHint ? el("div", { class: "ph-row" }, `source: ${sourceHint}`) : null
+    ),
+    el(
+      "div",
+      { class: "facet-foot" },
+      el("span", { class: "mono" }, targetDatasetId || "pending"),
+      el("span", { class: "facet-zoom-cue" }, "Spec →")
+    )
+  );
+}
+
+/** Export an Observable Plot SVG wrapped with clinical title, subtitle, and provenance footer as a 2x PNG. */
+async function exportFigurePng(frameEl, filenameBase, title, subtitle, provenanceLine) {
+  const svg = frameEl.querySelector("svg");
+  if (!svg) return;
+  const theme = getPlotTheme();
+  const rect = svg.getBoundingClientRect();
+  const svgW = Math.max(600, Math.round(rect.width || Number(svg.getAttribute("width")) || 900));
+  const svgH = Math.max(260, Math.round(rect.height || Number(svg.getAttribute("height")) || 420));
+
+  const padX = 28;
+  const headerH = subtitle ? 64 : 44;
+  const footerH = 34;
+  const totalW = svgW + padX * 2;
+  const totalH = headerH + svgH + footerH + 12;
+
+  const clone = svg.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", String(svgW));
+  clone.setAttribute("height", String(svgH));
+  // Ensure computed color carries into standalone SVG image
+  clone.style.color = theme.ink;
+  clone.style.fontFamily = theme.fontSans;
+
+  const xml = new XMLSerializer().serializeToString(clone);
+  const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = reject;
+      i.src = url;
+    });
+
+    const scale = 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = totalW * scale;
+    canvas.height = totalH * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, totalW, totalH);
+
+    ctx.fillStyle = theme.ink;
+    ctx.font = `600 18px ${theme.fontSans}`;
+    ctx.fillText(title, padX, 28);
+
+    if (subtitle) {
+      ctx.fillStyle = theme.muted;
+      ctx.font = `400 12.5px ${theme.fontSans}`;
+      ctx.fillText(subtitle.slice(0, 125), padX, 48);
+    }
+
+    ctx.drawImage(img, padX, headerH, svgW, svgH);
+
+    ctx.strokeStyle = theme.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, headerH + svgH + 8);
+    ctx.lineTo(totalW - padX, headerH + svgH + 8);
+    ctx.stroke();
+
+    ctx.fillStyle = theme.muted;
+    ctx.font = `400 11px ${theme.fontSans}`;
+    ctx.fillText(provenanceLine, padX, headerH + svgH + 26);
+
+    const a = document.createElement("a");
+    a.download = `${filenameBase}.png`;
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export function renderLineageDrawer(meta, datasetId) {
+  if (!meta) return null;
+  const ghUrl = datasetGithubUrl(datasetId);
+  return el(
+    "details",
+    { class: "lineage-drawer" },
+    el(
+      "summary",
+      {},
+      el("span", {}, `Data lineage · /datasets/${datasetId}/`),
+      el("span", { class: "summary-hint" }, `as of ${meta.as_of} · expand`)
+    ),
+    el(
+      "dl",
+      { class: "lineage-grid" },
+      el("dt", {}, "Metric"),
+      el("dd", {}, meta.metric),
+      el("dt", {}, "Coverage"),
+      el("dd", {}, `${meta.coverage} (${meta.cadence})`),
+      el("dt", {}, "Upstream"),
+      el(
+        "dd",
+        {},
+        el("a", { href: meta.source_url, target: "_blank", rel: "noopener" }, meta.source_name),
+        meta.upstream_repo
+          ? [" · vendored via ", el("a", { href: meta.upstream_repo, target: "_blank", rel: "noopener" }, meta.upstream_repo.replace(/^https?:\/\//, ""))]
+          : null
+      ),
+      el("dt", {}, "GitHub folder"),
+      el("dd", {}, el("a", { href: ghUrl, target: "_blank", rel: "noopener" }, ghUrl.replace(/^https?:\/\//, ""))),
+      el("dt", {}, "Citation"),
+      el("dd", {}, meta.citation),
+      el("dt", {}, "License"),
+      el("dd", {}, meta.license),
+      el("dt", {}, "Method"),
+      el("dd", {}, meta.method),
+      el("dt", {}, "Limitations"),
+      el(
+        "dd",
+        {},
+        el(
+          "ul",
+          {},
+          (meta.limitations || []).map((l) => el("li", {}, l))
+        )
+      ),
+      el("dt", {}, "Files"),
+      el(
+        "dd",
+        {},
+        (meta.files || []).map((f, idx) =>
+          el(
+            "span",
+            {},
+            idx > 0 ? " · " : "",
+            el("a", { href: datasetFileUrl(datasetId, f.path), download: `${datasetId}-${f.path}` }, f.path),
+            f.rows != null ? ` (${f.rows} rows)` : ""
+          )
+        )
+      ),
+      el("dt", {}, "Used in"),
+      el(
+        "dd",
+        {},
+        (meta.dashboards || []).map((d) =>
+          el("a", { href: `#${d}`, class: "badge", style: { marginRight: "6px" } }, d)
+        )
+      )
+    )
+  );
+}
+
+/**
+ * Screenshot-ready zoomed figure view with controls, PNG/CSV export, deep-link copy, and provenance drawer.
+ * Returns { element, redraw() } so interactive controls can trigger fast re-renders.
+ */
+export function renderZoomFrame({
+  title,
+  subtitle = "",
+  datasetId = "",
+  primaryFile = "data.csv",
+  meta = null,
+  controls = [],
+  legendNode = null,
+  renderPlot,
+  backAction = null,
+  footnote = "",
+}) {
+  const plotHost = el("div", { class: "figure-canvas" });
+
+  const copyBtn = el(
+    "button",
+    {
+      type: "button",
+      class: "action-btn",
+      onclick: async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = "Copied link";
+          setTimeout(() => (copyBtn.textContent = "Copy link"), 1500);
+        } catch {
+          copyBtn.textContent = "Copy failed";
+        }
+      },
+    },
+    "Copy link"
+  );
+
+  const provenanceText = meta
+    ? `Source: ${meta.source_name} · /datasets/${datasetId}/ · As of ${meta.as_of} · panelbeater`
+    : `panelbeater`;
+
+  const frameEl = el(
+    "section",
+    { class: "figure-frame" },
+    el(
+      "div",
+      { class: "figure-head" },
+      el("h2", {}, title),
+      subtitle ? el("p", { class: "figure-subtitle" }, subtitle) : null
+    ),
+    legendNode,
+    plotHost,
+    el(
+      "div",
+      { class: "figure-provenance" },
+      el(
+        "span",
+        {},
+        meta
+          ? [
+              "Source: ",
+              el("a", { href: meta.source_url, target: "_blank", rel: "noopener" }, meta.source_name),
+              " · ",
+              el("code", {}, `/datasets/${datasetId}/`),
+              ` · As of ${meta.as_of}`,
+              footnote ? ` · ${footnote}` : "",
+            ]
+          : footnote || "panelbeater"
+      ),
+      el("span", { style: { fontFamily: "var(--font-mono)", fontSize: "11px" } }, "panelbeater")
+    )
+  );
+
+  const pngBtn = el(
+    "button",
+    {
+      type: "button",
+      class: "action-btn",
+      onclick: () => exportFigurePng(frameEl, datasetId || "panelbeater-chart", title, subtitle, provenanceText),
+    },
+    "PNG"
+  );
+
+  const actions = [copyBtn, pngBtn];
+  if (datasetId) {
+    actions.push(
+      el(
+        "a",
+        {
+          class: "action-btn",
+          href: datasetFileUrl(datasetId, primaryFile),
+          download: `${datasetId}-${primaryFile}`,
+        },
+        "CSV"
+      ),
+      el(
+        "a",
+        {
+          class: "action-btn",
+          href: datasetGithubUrl(datasetId),
+          target: "_blank",
+          rel: "noopener",
+        },
+        "GitHub ↗"
+      )
+    );
+  }
+
+  const chrome = el(
+    "div",
+    { class: "zoom-chrome" },
+    el(
+      "div",
+      { class: "zoom-chrome-left" },
+      backAction
+        ? el("button", { type: "button", class: "action-btn", onclick: backAction.onClick }, `← ${backAction.label}`)
+        : null
+    ),
+    el("div", { class: "zoom-actions" }, actions)
+  );
+
+  const controlsBar = controls && controls.length ? el("div", { class: "controls-bar" }, controls) : null;
+
+  const shell = el(
+    "div",
+    { class: "zoom-shell" },
+    chrome,
+    controlsBar,
+    frameEl,
+    renderLineageDrawer(meta, datasetId)
+  );
+
+  const redraw = () => {
+    const w = Math.max(520, Math.floor(plotHost.clientWidth || 1040));
+    try {
+      const svg = renderPlot(w);
+      plotHost.innerHTML = "";
+      if (svg) plotHost.appendChild(svg);
+    } catch (err) {
+      plotHost.innerHTML = "";
+      plotHost.appendChild(el("div", { class: "badge warn" }, `Plot error: ${err.message}`));
+    }
+  };
+
+  requestAnimationFrame(redraw);
+
+  // Re-render smoothly on container resize
+  let resizeTimer = null;
+  const ro = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (document.body.contains(plotHost)) redraw();
+      else ro.disconnect();
+    }, 120);
+  });
+  ro.observe(plotHost);
+
+  return { element: shell, redraw };
+}
+
+export function renderPlaceholderZoom({
+  title,
+  subtitle = "",
+  plannedChart = "",
+  sourceHint = "",
+  targetDatasetId = "",
+  plannedControls = [],
+  notes = "",
+  backAction = null,
+}) {
+  return el(
+    "div",
+    { class: "zoom-shell" },
+    backAction
+      ? el(
+          "div",
+          { class: "zoom-chrome" },
+          el("button", { type: "button", class: "action-btn", onclick: backAction.onClick }, `← ${backAction.label}`)
+        )
+      : null,
+    el(
+      "section",
+      { class: "figure-frame" },
+      el(
+        "div",
+        { class: "figure-head", style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" } },
+        el("div", {}, el("h2", {}, title), subtitle ? el("p", { class: "figure-subtitle" }, subtitle) : null),
+        el("span", { class: "badge placeholder" }, "placeholder")
+      ),
+      el(
+        "div",
+        { class: "placeholder-zoom-body" },
+        el(
+          "table",
+          { class: "spec-table" },
+          el(
+            "tbody",
+            {},
+            el("tr", {}, el("th", {}, "Planned chart"), el("td", {}, plannedChart)),
+            el(
+              "tr",
+              {},
+              el("th", {}, "Target dataset"),
+              el("td", {}, targetDatasetId ? el("code", {}, `/datasets/${targetDatasetId}/`) : "TBD")
+            ),
+            el("tr", {}, el("th", {}, "Upstream / cannibalize"), el("td", {}, sourceHint || "TBD")),
+            plannedControls.length
+              ? el("tr", {}, el("th", {}, "Planned controls"), el("td", {}, plannedControls.join(" · ")))
+              : null,
+            notes ? el("tr", {}, el("th", {}, "Notes"), el("td", {}, notes)) : null
+          )
+        )
+      )
+    )
+  );
+}
+
+/** Interactive or static lab legend using fixed canonical hex colors. */
+export function renderLabLegend(labs, { activeSet = null, onToggle = null } = {}) {
+  return el(
+    "div",
+    { class: "legend-row" },
+    labs.map((lab) => {
+      const active = activeSet ? activeSet.has(lab) : true;
+      const attrs = {
+        type: "button",
+        class: `legend-pill${onToggle ? "" : " is-static"}`,
+        "aria-pressed": String(active),
+      };
+      if (onToggle) attrs.onclick = () => onToggle(lab);
+      return el(
+        "button",
+        attrs,
+        el("span", { class: "swatch", style: { background: getLabColor(lab) } }),
+        lab
+      );
+    })
+  );
+}
+
+export function segmentedControl(label, options, value, onChange) {
+  const buttons = options.map((opt) => {
+    const val = typeof opt === "string" ? opt : opt.value;
+    const text = typeof opt === "string" ? opt : opt.label;
+    return el(
+      "button",
+      {
+        type: "button",
+        "aria-pressed": String(val === value),
+        onclick: () => {
+          buttons.forEach((b, i) => {
+            const ov = typeof options[i] === "string" ? options[i] : options[i].value;
+            b.setAttribute("aria-pressed", String(ov === val));
+          });
+          onChange(val);
+        },
+      },
+      text
+    );
+  });
+  return el("div", { class: "control-group" }, label ? el("span", {}, label) : null, el("div", { class: "seg" }, buttons));
+}
+
+export function selectControl(label, options, value, onChange) {
+  const sel = el(
+    "select",
+    {
+      class: "ctrl-select",
+      onchange: (e) => onChange(e.target.value),
+    },
+    options.map((opt) => {
+      const val = typeof opt === "string" ? opt : opt.value;
+      const text = typeof opt === "string" ? opt : opt.label;
+      return el("option", { value: val, selected: val === value }, text);
+    })
+  );
+  return el("label", { class: "control-group" }, label ? el("span", {}, label) : null, sel);
+}
+
+export function checkboxControl(label, checked, onChange) {
+  const inp = el("input", {
+    type: "checkbox",
+    checked,
+    onchange: (e) => onChange(e.target.checked),
+  });
+  return el("label", { class: "ctrl-check" }, inp, el("span", {}, label));
+}

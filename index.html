@@ -2,48 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>panelbeater</title>
-  <style>
-    :root {
-      --bg: #fbfbf8;
-      --ink: #1d2433;
-      --muted: #5d6577;
-      --line: #d4d7de;
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2433'/%3E%3Crect x='6' y='16' width='5' height='10' rx='1' fill='%2310a37f'/%3E%3Crect x='13.5' y='11' width='5' height='15' rx='1' fill='%232563eb'/%3E%3Crect x='21' y='6' width='5' height='20' rx='1' fill='%23d96b27'/%3E%3C/svg%3E">
+  <meta name="description" content="Clinical multi-dashboard hub for AI benchmarks, real-world curve-bending metrics, lab parameters, financials, persuasion RCTs, and R&D progress.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "d3": "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm",
+      "@observablehq/plot": "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/+esm"
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #12151c;
-        --ink: #e6e8ee;
-        --muted: #9aa2b3;
-        --line: #323846;
-      }
-    }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    main {
-      max-width: 720px;
-      margin: 48px auto;
-      padding: 0 20px;
-    }
-    h1 {
-      font-size: 1.6rem;
-      margin: 0 0 8px;
-    }
-    p {
-      color: var(--muted);
-      margin: 0;
-    }
-  </style>
+  }
+  </script>
+  <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
-  <main>
-    <h1>panelbeater</h1>
-    <p>Initial placeholder for GitHub Pages setup. Dashboards coming shortly.</p>
-  </main>
+  <div id="app"></div>
+  <noscript>
+    <p style="padding:24px;font-family:system-ui,sans-serif">panelbeater requires JavaScript enabled to render interactive Observable Plot charts.</p>
+  </noscript>
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
