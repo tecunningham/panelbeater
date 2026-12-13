@@ -53,34 +53,85 @@ function agentColor(agent) {
   return SERIES_COLORS.primary;
 }
 
+function computeCurlCumulative(rows) {
+  let cumTotal = 0;
+  let cumAi = 0;
+  let cumOther = 0;
+  return rows
+    .filter((d) => d.date)
+    .sort((a, b) => a.date - b.date)
+    .map((d) => {
+      cumTotal += d.total;
+      cumAi += d.ai_attributed;
+      cumOther += d.other_attributed;
+      return {
+        ...d,
+        cum_total: cumTotal,
+        cum_ai: cumAi,
+        cum_other: cumOther,
+      };
+    });
+}
+
+function addNanogptSpeedup(rows) {
+  const accepted = rows.filter((d) => d.kind === "record" && d.minutes > 0).sort((a, b) => a.date - b.date);
+  const baseline = accepted.length ? accepted[0].minutes : 45.0;
+  return rows.map((d) => ({
+    ...d,
+    baseline,
+    speedup: d.minutes > 0 ? baseline / d.minutes : NaN,
+  }));
+}
+
+function computeMonotonicFrontier(rows, yKey) {
+  const sorted = [...rows].sort((a, b) => a.date - b.date);
+  const out = [];
+  let best = -Infinity;
+  for (const r of sorted) {
+    if (r[yKey] >= best) {
+      best = r[yKey];
+      out.push(r);
+    }
+  }
+  return out;
+}
+
 async function renderOverviewTab(container) {
-  const [curlRows, erdosRows, nanoRows] = await Promise.all([
+  const [curlRaw, erdosRows, nanoRaw] = await Promise.all([
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
     loadCsv("math-erdos", "data.csv", parseErdosRow),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
   ]);
 
-  const curlRecent = curlRows.filter((d) => d.date && d.date.getUTCFullYear() >= 2015);
-  const nanoAccepted = nanoRows.filter((d) => d.kind === "record");
+  const curlCum = computeCurlCumulative(curlRaw);
+  const curlRecent = curlCum.filter((d) => d.date.getUTCFullYear() >= 2014);
+  const nanoAll = addNanogptSpeedup(nanoRaw);
+  const nanoAccepted = computeMonotonicFrontier(
+    nanoAll.filter((d) => d.kind === "record"),
+    "speedup"
+  );
+  const latestCurl = curlCum[curlCum.length - 1];
+  const latestNano = nanoAccepted[nanoAccepted.length - 1];
+  const latestErdos = erdosRows[erdosRows.length - 1];
 
   const liveCards = [
     renderFacetCard({
-      title: "curl vulnerability disclosures",
-      subtitle: "Cyber · quarterly advisories split by AI credit",
-      badge: "live · accelerating",
+      title: "curl vulnerabilities (cumulative)",
+      subtitle: "Cyber · cumulative disclosed advisories (monotonic ↑)",
+      badge: `${latestCurl.cum_total} total`,
       badgeTone: "live",
       footerLeft: "cyber-curl · 2026-10-14",
       onClick: () => navigate("curve-bending", "cyber"),
       renderPlot: (width) => {
         const theme = getPlotTheme();
         const stacked = curlRecent.flatMap((d) => [
-          { date: d.date, quarter: d.quarter, count: d.other_attributed, kind: "Other" },
-          { date: d.date, quarter: d.quarter, count: d.ai_attributed, kind: "AI-attributed" },
+          { date: d.date, count: d.cum_other, kind: "Other" },
+          { date: d.date, count: d.cum_ai, kind: "AI-attributed" },
         ]);
         return Plot.plot({
           width,
           height: 160,
-          marginLeft: 38,
+          marginLeft: 42,
           marginRight: 10,
           marginTop: 10,
           marginBottom: 26,
@@ -90,11 +141,19 @@ async function renderOverviewTab(container) {
           color: { domain: ["Other", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
           marks: [
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
-            Plot.rectY(stacked, {
+            Plot.areaY(stacked, {
               x: "date",
               y: "count",
               fill: "kind",
-              interval: "3 months",
+              fillOpacity: 0.72,
+              curve: "step-after",
+            }),
+            Plot.line(curlRecent, {
+              x: "date",
+              y: "cum_total",
+              stroke: theme.ink,
+              strokeWidth: 1.4,
+              curve: "step-after",
             }),
           ],
         });
@@ -102,9 +161,9 @@ async function renderOverviewTab(container) {
     }),
 
     renderFacetCard({
-      title: "Erdős problems catalogue",
-      subtitle: "Math problems · solved & Lean-formalized stocks",
-      badge: "live · inconclusive",
+      title: "Erdős problems solved (cumulative)",
+      subtitle: "Math problems · solved & Lean-formalized stocks (↑)",
+      badge: `${latestErdos.total_solved} solved`,
       badgeTone: "live",
       footerLeft: "math-erdos · 2026-12-05",
       onClick: () => navigate("curve-bending", "math-problems"),
@@ -135,9 +194,9 @@ async function renderOverviewTab(container) {
     }),
 
     renderFacetCard({
-      title: "modded-nanogpt speedrun",
-      subtitle: "Optimization · minutes to val loss <= 3.28 (log)",
-      badge: "live · accelerating",
+      title: "modded-nanogpt speedup (×)",
+      subtitle: "Optimization · training speedup vs May 2024 baseline (log, ↑)",
+      badge: `${latestNano.speedup.toFixed(1)}×`,
       badgeTone: "live",
       footerLeft: "algorithms-nanogpt · 2026-12-05",
       onClick: () => navigate("curve-bending", "optimization"),
@@ -146,25 +205,25 @@ async function renderOverviewTab(container) {
         return Plot.plot({
           width,
           height: 160,
-          marginLeft: 40,
+          marginLeft: 42,
           marginRight: 10,
           marginTop: 10,
           marginBottom: 26,
           style: plotStyle(true),
           x: { type: "utc", label: null, ticks: 4 },
-          y: { type: "log", label: null, ticks: 4 },
+          y: { type: "log", label: null, ticks: 4, tickFormat: (v) => `${v}×` },
           marks: [
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
             Plot.line(nanoAccepted, {
               x: "date",
-              y: "minutes",
+              y: "speedup",
               stroke: theme.muted,
-              strokeWidth: 1.4,
+              strokeWidth: 1.5,
               curve: "step-after",
             }),
             Plot.dot(nanoAccepted, {
               x: "date",
-              y: "minutes",
+              y: "speedup",
               fill: (d) => agentColor(d.agent),
               r: 2.6,
             }),
@@ -177,51 +236,50 @@ async function renderOverviewTab(container) {
   const placeholderCards = [
     renderPlaceholderFacet({
       title: "Math bounds & records",
-      subtitle: "Sphere packing, autoconvolution, matrix omega, AlphaEvolve records",
-      chartType: "step / record frontier",
+      subtitle: "Cumulative record improvements (sphere packing, autoconvolution, ω)",
+      chartType: "monotonic step frontier (↑)",
       targetDatasetId: "math-bounds-*",
       sourceHint: "ai-discovery-data",
       onClick: () => navigate("curve-bending", "math-bounds"),
     }),
     renderPlaceholderFacet({
-      title: "Forecast error & economic growth forecasts",
-      subtitle: "Forecasting skill over time + economist vs AI insider growth forecasts",
-      chartType: "time-series + range scatter",
+      title: "Forecasting skill & growth forecasts",
+      subtitle: "Cumulative / inverted forecast error (↑) + economic growth forecasts",
+      chartType: "monotonic skill + range scatter",
       targetDatasetId: "forecasts-*",
       sourceHint: "ai-discovery-data + 2025-10-19-forecasts-of-AI-growth",
       onClick: () => navigate("curve-bending", "forecasts"),
     }),
     renderPlaceholderFacet({
       title: "Cyber: NVD, KEV, OpenSSL, OSS-Fuzz",
-      subtitle: "Additional vulnerability discovery & exploitation series",
-      chartType: "quarterly / monthly time-series",
+      subtitle: "Cumulative vulnerabilities disclosed & exploited (↑)",
+      chartType: "cumulative time-series (↑)",
       targetDatasetId: "cyber-*",
       sourceHint: "ai-discovery-data",
       onClick: () => navigate("curve-bending", "cyber"),
     }),
     renderPlaceholderFacet({
       title: "Other output baselines",
-      subtitle: "arXiv submissions, Crossref DOIs, GitHub pushes, integer factorization",
-      chartType: "denominator & volume series",
+      subtitle: "Cumulative arXiv, Crossref, GitHub pushes, factorization bit-length (↑)",
+      chartType: "cumulative baselines (↑)",
       targetDatasetId: "output-*",
       sourceHint: "ai-discovery-data",
       onClick: () => navigate("curve-bending", "other"),
     }),
   ];
 
-  container.appendChild(el("div", { class: "facet-section-title" }, "Live sample series (click any facet to zoom)"));
-  container.appendChild(renderFacetGrid(liveCards));
-  container.appendChild(el("div", { class: "facet-section-title" }, "Queued Stage 2 domain series (ai-discovery-data)"));
-  container.appendChild(renderFacetGrid(placeholderCards));
+  container.appendChild(renderFacetGrid([...liveCards, ...placeholderCards]));
 }
 
 async function renderCyberTab(container, params) {
-  const [meta, rows] = await Promise.all([
+  const [meta, rawRows] = await Promise.all([
     getMeta("cyber-curl"),
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
   ]);
+  const rows = computeCurlCumulative(rawRows);
 
   const state = {
+    view: params.view === "flow" ? "flow" : "cumulative",
     from: ["2000", "2014", "2022"].includes(params.from) ? params.from : "2014",
     split: params.split !== "0",
   };
@@ -229,6 +287,7 @@ async function renderCyberTab(container, params) {
   let redrawFn = () => {};
   const sync = () => {
     replaceParams({
+      view: state.view === "cumulative" ? "" : state.view,
       from: state.from === "2014" ? "" : state.from,
       split: state.split ? "" : "0",
     });
@@ -243,8 +302,8 @@ async function renderCyberTab(container, params) {
   );
 
   const zoom = renderZoomFrame({
-    title: "curl Vulnerability Disclosures per Quarter",
-    subtitle: "Published curl security advisories by disclosure quarter, split by explicit AI finder credit.",
+    title: "curl Vulnerability Disclosures",
+    subtitle: "Published curl security advisories, defaulting to cumulative monotonic count (toggle to quarterly flow below), split by explicit AI finder credit.",
     datasetId: "cyber-curl",
     primaryFile: "data.csv",
     meta,
@@ -252,9 +311,21 @@ async function renderCyberTab(container, params) {
     backAction: { label: "Overview", onClick: () => navigate("curve-bending", "overview") },
     controls: [
       segmentedControl(
+        "Series",
+        [
+          { value: "cumulative", label: "Cumulative (↑)" },
+          { value: "flow", label: "Quarterly flow" },
+        ],
+        state.view,
+        (v) => {
+          state.view = v;
+          sync();
+        }
+      ),
+      segmentedControl(
         "Window",
         [
-          { value: "2000", label: "All (2000+)" },
+          { value: "2000", label: "2000+" },
           { value: "2014", label: "2014+" },
           { value: "2022", label: "2022+" },
         ],
@@ -272,7 +343,93 @@ async function renderCyberTab(container, params) {
     renderPlot: (width) => {
       const theme = getPlotTheme();
       const minYear = Number(state.from);
-      const filtered = rows.filter((d) => d.date && d.date.getUTCFullYear() >= minYear);
+      const filtered = rows.filter((d) => d.date.getUTCFullYear() >= minYear);
+
+      if (state.view === "cumulative") {
+        if (!state.split) {
+          return Plot.plot({
+            width,
+            height: 390,
+            marginLeft: 50,
+            marginRight: 18,
+            marginTop: 14,
+            marginBottom: 34,
+            style: plotStyle(),
+            x: { type: "utc", label: "Quarter" },
+            y: { label: "Cumulative vulnerabilities disclosed" },
+            marks: [
+              Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
+              Plot.areaY(filtered, {
+                x: "date",
+                y: "cum_total",
+                fill: SERIES_COLORS.primary,
+                fillOpacity: 0.14,
+                curve: "step-after",
+              }),
+              Plot.line(filtered, {
+                x: "date",
+                y: "cum_total",
+                stroke: SERIES_COLORS.primary,
+                strokeWidth: 2,
+                curve: "step-after",
+              }),
+              Plot.dot(filtered, {
+                x: "date",
+                y: "cum_total",
+                fill: SERIES_COLORS.primary,
+                r: 2.8,
+                tip: true,
+                title: (d) =>
+                  `${d.quarter}\nCumulative total: ${d.cum_total} (+${d.total} in qtr)\nCumulative AI: ${d.cum_ai} (+${d.ai_attributed})`,
+              }),
+            ],
+          });
+        }
+
+        const stackedCum = filtered.flatMap((d) => [
+          { date: d.date, quarter: d.quarter, count: d.cum_other, kind: "Other-attributed", cumTotal: d.cum_total, cumAi: d.cum_ai, qTotal: d.total, qAi: d.ai_attributed },
+          { date: d.date, quarter: d.quarter, count: d.cum_ai, kind: "AI-attributed", cumTotal: d.cum_total, cumAi: d.cum_ai, qTotal: d.total, qAi: d.ai_attributed },
+        ]);
+
+        return Plot.plot({
+          width,
+          height: 390,
+          marginLeft: 50,
+          marginRight: 18,
+          marginTop: 14,
+          marginBottom: 34,
+          style: plotStyle(),
+          x: { type: "utc", label: "Quarter" },
+          y: { label: "Cumulative vulnerabilities disclosed" },
+          color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
+          marks: [
+            Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
+            Plot.areaY(stackedCum, {
+              x: "date",
+              y: "count",
+              fill: "kind",
+              fillOpacity: 0.72,
+              curve: "step-after",
+            }),
+            Plot.line(filtered, {
+              x: "date",
+              y: "cum_total",
+              stroke: theme.ink,
+              strokeWidth: 1.5,
+              curve: "step-after",
+            }),
+            Plot.dot(filtered, {
+              x: "date",
+              y: "cum_total",
+              fill: theme.ink,
+              r: 2.5,
+              tip: true,
+              title: (d) =>
+                `${d.quarter}\nCumulative total: ${d.cum_total} (+${d.total})\nCumulative AI-attributed: ${d.cum_ai} (+${d.ai_attributed})\nCumulative other: ${d.cum_other}`,
+            }),
+          ],
+        });
+      }
 
       if (!state.split) {
         return Plot.plot({
@@ -280,11 +437,11 @@ async function renderCyberTab(container, params) {
           height: 390,
           marginLeft: 46,
           marginRight: 18,
-          marginTop: 16,
-          marginBottom: 36,
+          marginTop: 14,
+          marginBottom: 34,
           style: plotStyle(),
           x: { type: "utc", label: "Quarter" },
-          y: { label: "Vulnerabilities disclosed" },
+          y: { label: "Vulnerabilities disclosed / quarter" },
           marks: [
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
             Plot.rectY(filtered, {
@@ -309,11 +466,11 @@ async function renderCyberTab(container, params) {
         height: 390,
         marginLeft: 46,
         marginRight: 18,
-        marginTop: 16,
-        marginBottom: 36,
+        marginTop: 14,
+        marginBottom: 34,
         style: plotStyle(),
         x: { type: "utc", label: "Quarter" },
-        y: { label: "Vulnerabilities disclosed" },
+        y: { label: "Vulnerabilities disclosed / quarter" },
         color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
         marks: [
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
@@ -335,9 +492,9 @@ async function renderCyberTab(container, params) {
   container.appendChild(el("div", { class: "facet-section-title" }, "Additional cyber series queued from ai-discovery-data"));
   container.appendChild(
     renderFacetGrid([
-      renderPlaceholderFacet({ title: "NVD disclosed CVEs", subtitle: "Annual/monthly CVE volume", targetDatasetId: "cyber-nvd-disclosed", sourceHint: "ai-discovery-data" }),
-      renderPlaceholderFacet({ title: "CISA KEV exploited", subtitle: "Known exploited vulnerabilities", targetDatasetId: "cyber-kev-exploited", sourceHint: "ai-discovery-data" }),
-      renderPlaceholderFacet({ title: "OSS-Fuzz & OpenSSL & Firefox", subtitle: "Fuzzing & major C/C++ project disclosures", targetDatasetId: "cyber-oss-fuzz", sourceHint: "ai-discovery-data" }),
+      renderPlaceholderFacet({ title: "NVD disclosed CVEs", subtitle: "Cumulative CVE volume", targetDatasetId: "cyber-nvd-disclosed", sourceHint: "ai-discovery-data" }),
+      renderPlaceholderFacet({ title: "CISA KEV exploited", subtitle: "Cumulative known exploited vulnerabilities", targetDatasetId: "cyber-kev-exploited", sourceHint: "ai-discovery-data" }),
+      renderPlaceholderFacet({ title: "OSS-Fuzz & OpenSSL & Firefox", subtitle: "Cumulative fuzzing & C/C++ disclosures", targetDatasetId: "cyber-oss-fuzz", sourceHint: "ai-discovery-data" }),
     ])
   );
 }
@@ -455,18 +612,21 @@ function renderMathBoundsTab(container) {
 }
 
 async function renderOptimizationTab(container, params) {
-  const [meta, rows] = await Promise.all([
+  const [meta, rawRows] = await Promise.all([
     getMeta("algorithms-nanogpt"),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
   ]);
+  const rows = addNanogptSpeedup(rawRows);
 
   const state = {
+    metric: params.metric === "minutes" ? "minutes" : "speedup",
     scale: params.scale === "linear" ? "linear" : "log",
     acceptedOnly: params.all !== "1",
   };
   let redrawFn = () => {};
   const sync = () => {
     replaceParams({
+      metric: state.metric === "speedup" ? "" : state.metric,
       scale: state.scale === "log" ? "" : state.scale,
       all: state.acceptedOnly ? "" : "1",
     });
@@ -482,14 +642,26 @@ async function renderOptimizationTab(container, params) {
   );
 
   const zoom = renderZoomFrame({
-    title: "modded-nanogpt Training Speedrun Records",
-    subtitle: "Wall-clock training minutes on 8×H100 to reach fixed validation loss target (<=3.28). Lower is faster.",
+    title: "modded-nanogpt Training Speedrun",
+    subtitle: "Training efficiency to fixed validation loss target (<=3.28) on 8×H100, oriented monotonically increasing as speedup (×) vs the May 2024 baseline (45.0 min).",
     datasetId: "algorithms-nanogpt",
     primaryFile: "data.csv",
     meta,
     legendNode,
     backAction: { label: "Overview", onClick: () => navigate("curve-bending", "overview") },
     controls: [
+      segmentedControl(
+        "Metric",
+        [
+          { value: "speedup", label: "Speedup (×, ↑)" },
+          { value: "minutes", label: "Minutes (↓)" },
+        ],
+        state.metric,
+        (v) => {
+          state.metric = v;
+          sync();
+        }
+      ),
       segmentedControl(
         "Y-axis",
         [
@@ -511,29 +683,38 @@ async function renderOptimizationTab(container, params) {
       const theme = getPlotTheme();
       const filtered = state.acceptedOnly ? rows.filter((d) => d.kind === "record") : rows;
       const accepted = rows.filter((d) => d.kind === "record").sort((a, b) => a.date - b.date);
+      const yKey = state.metric;
+      const frontier = state.metric === "speedup" ? computeMonotonicFrontier(accepted, "speedup") : accepted;
 
       return Plot.plot({
         width,
         height: 400,
-        marginLeft: 52,
+        marginLeft: 54,
         marginRight: 20,
-        marginTop: 16,
-        marginBottom: 36,
+        marginTop: 14,
+        marginBottom: 34,
         style: plotStyle(),
         x: { type: "utc", label: "Record date" },
-        y: { type: state.scale, label: "Training time (minutes, lower = faster)" },
+        y: {
+          type: state.scale,
+          label:
+            state.metric === "speedup"
+              ? "Training speedup vs baseline (×, higher = faster)"
+              : "Training time (minutes, lower = faster)",
+          tickFormat: state.metric === "speedup" ? (v) => `${v}×` : undefined,
+        },
         marks: [
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
-          Plot.line(accepted, {
+          Plot.line(frontier, {
             x: "date",
-            y: "minutes",
+            y: yKey,
             stroke: theme.muted,
             strokeWidth: 1.5,
             curve: "step-after",
           }),
           Plot.dot(filtered, {
             x: "date",
-            y: "minutes",
+            y: yKey,
             fill: (d) => agentColor(d.agent),
             stroke: theme.bg,
             strokeWidth: 0.8,
@@ -541,7 +722,7 @@ async function renderOptimizationTab(container, params) {
             fillOpacity: (d) => (d.kind === "record" ? 0.92 : 0.45),
             tip: true,
             title: (d) =>
-              `Record #${d.record || "PR"} (${d.kind})\nDate: ${d.dateStr}\nTime: ${d.minutes} min\nAttribution: ${d.agent}${d.ai_system ? ` (${d.ai_system})` : ""}${d.note ? `\nNote: ${d.note}` : ""}`,
+              `Record #${d.record || "PR"} (${d.kind})\nDate: ${d.dateStr}\nSpeedup: ${d.speedup.toFixed(2)}× (${d.minutes} min)\nAttribution: ${d.agent}${d.ai_system ? ` (${d.ai_system})` : ""}${d.note ? `\nNote: ${d.note}` : ""}`,
           }),
         ],
       });
@@ -553,9 +734,9 @@ async function renderOptimizationTab(container, params) {
   container.appendChild(el("div", { class: "facet-section-title" }, "Additional algorithmic / optimization series queued"));
   container.appendChild(
     renderFacetGrid([
-      renderPlaceholderFacet({ title: "MIPLIB & Gurobi solver speedups", subtitle: "MILP solver benchmark frontier", targetDatasetId: "algorithms-miplib", sourceHint: "ai-discovery-data" }),
-      renderPlaceholderFacet({ title: "enwik9 compression & CIFAR-10 speedrun", subtitle: "Fixed-target compression & vision training records", targetDatasetId: "algorithms-enwik9", sourceHint: "ai-discovery-data" }),
-      renderPlaceholderFacet({ title: "Stockfish Elo & CVRPLIB", subtitle: "Engine strength & routing bounds", targetDatasetId: "algorithms-stockfish", sourceHint: "ai-discovery-data" }),
+      renderPlaceholderFacet({ title: "MIPLIB & Gurobi solver speedups", subtitle: "MILP solver speedup frontier (↑)", targetDatasetId: "algorithms-miplib", sourceHint: "ai-discovery-data" }),
+      renderPlaceholderFacet({ title: "enwik9 compression & CIFAR-10 speedrun", subtitle: "Inverted bits/byte & training speedup (↑)", targetDatasetId: "algorithms-enwik9", sourceHint: "ai-discovery-data" }),
+      renderPlaceholderFacet({ title: "Stockfish Elo & CVRPLIB", subtitle: "Engine strength & inverted routing gap (↑)", targetDatasetId: "algorithms-stockfish", sourceHint: "ai-discovery-data" }),
     ])
   );
 }

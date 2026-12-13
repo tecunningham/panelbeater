@@ -15,11 +15,12 @@ import { navigate, replaceParams } from "../router.js";
 import {
   AREA_COLORS,
   PRIMARY_LABS,
-  fmtDateISO,
+  fmtLogitPct,
   fmtPct,
   getLabColor,
   getPlotTheme,
   logit,
+  logitTicks,
   normalizeLab,
   plotStyle,
 } from "../theme.js";
@@ -280,7 +281,7 @@ async function renderEciTab(container, params) {
         });
       }
 
-      // Single benchmark mode (log-odds or accuracy %)
+      // Single benchmark mode (log-odds with % labels, or linear accuracy %)
       const bRows = scores
         .filter((s) => s.benchmark === state.bench && s.date >= minDate && state.activeLabs.has(s.lab))
         .map((s) => ({ ...s, yVal: state.yScale === "logodds" ? logit(s.score) : s.score * 100 }));
@@ -293,25 +294,36 @@ async function renderEciTab(container, params) {
         }
       }
       const pts = state.frontierOnly ? bFrontier : bRows;
+      const yMin = bRows.length ? Math.min(...bRows.map((d) => d.yVal)) : logit(0.01);
+      const yMax = bRows.length ? Math.max(...bRows.map((d) => d.yVal)) : logit(0.99);
+      const yAxis =
+        state.yScale === "logodds"
+          ? {
+              label: `${state.bench} — accuracy (log-odds scale)`,
+              ticks: logitTicks(false, yMin, yMax),
+              tickFormat: fmtLogitPct,
+            }
+          : {
+              label: `${state.bench} — accuracy (%)`,
+              domain: [0, 100],
+              tickFormat: (v) => `${v}%`,
+            };
 
       return Plot.plot({
         width,
         height: 430,
-        marginLeft: 58,
+        marginLeft: 56,
         marginRight: 20,
         marginTop: 18,
         marginBottom: 38,
         style: plotStyle(),
         x: { type: "utc", label: "Model release date" },
-        y: {
-          label: state.yScale === "logodds" ? `${state.bench} — log-odds ln(p/(1-p))` : `${state.bench} — accuracy (%)`,
-          domain: state.yScale === "pct" ? [0, 100] : undefined,
-        },
+        y: yAxis,
         marks: [
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
           Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 }),
           state.yScale === "logodds"
-            ? Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "3,3", strokeOpacity: 0.6 })
+            ? Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "3,3", strokeOpacity: 0.55 })
             : null,
           Plot.line(bFrontier, {
             x: "date",
@@ -346,6 +358,7 @@ async function renderBenchmarkFacets(container, params) {
   const scores = await loadCsv("eci-frontier", "scores.csv", parseScoreRow);
   const areas = ["All", ...Array.from(new Set(scores.map((s) => s.area))).sort()];
   let selectedArea = areas.includes(params.area) ? params.area : "All";
+  let useLogOdds = params.scale === "logodds";
 
   const byBench = new Map();
   for (const s of scores) {
@@ -358,6 +371,13 @@ async function renderBenchmarkFacets(container, params) {
 
   const gridHost = el("div", {});
 
+  const syncFacetParams = () => {
+    replaceParams({
+      area: selectedArea === "All" ? "" : selectedArea,
+      scale: useLogOdds ? "logodds" : "",
+    });
+  };
+
   const renderGrid = () => {
     gridHost.innerHTML = "";
     const filtered = allBenchEntries
@@ -369,22 +389,45 @@ async function renderBenchmarkFacets(container, params) {
       const latest = [...rows].sort((a, b) => b.score - a.score)[0];
       return renderFacetCard({
         title: bname,
-        subtitle: `${area} · ${rows.length} model scores`,
+        subtitle: `${area} · ${rows.length} scores`,
         badge: `max ${fmtPct(latest.score, 0)}`,
         badgeTone: "live",
-        footerLeft: `eci-frontier`,
-        footerRight: "Log-odds zoom →",
-        onClick: () => navigate("benchmarks", "eci", { mode: "benchmark", bench: bname }),
+        footerLeft: useLogOdds ? "log-odds" : "linear %",
+        footerRight: "Zoom →",
+        onClick: () =>
+          navigate("benchmarks", "eci", {
+            mode: "benchmark",
+            bench: bname,
+            scale: useLogOdds ? "logodds" : "pct",
+          }),
         renderPlot: (width) => {
           const theme = getPlotTheme();
+          const mapped = rows.map((r) => ({
+            ...r,
+            yVal: useLogOdds ? logit(r.score) : r.score,
+          }));
           const frontier = [];
           let best = -Infinity;
-          for (const r of [...rows].sort((a, b) => a.date - b.date)) {
-            if (r.score > best) {
-              best = r.score;
+          for (const r of [...mapped].sort((a, b) => a.date - b.date)) {
+            if (r.yVal > best) {
+              best = r.yVal;
               frontier.push(r);
             }
           }
+          const yConfig = useLogOdds
+            ? {
+                domain: [logit(0.008), logit(0.992)],
+                label: null,
+                ticks: logitTicks(true),
+                tickFormat: fmtLogitPct,
+              }
+            : {
+                domain: [0, 1],
+                label: null,
+                tickFormat: (v) => `${Math.round(v * 100)}%`,
+                ticks: 3,
+              };
+
           return Plot.plot({
             width,
             height: 155,
@@ -394,24 +437,27 @@ async function renderBenchmarkFacets(container, params) {
             marginBottom: 26,
             style: plotStyle(true),
             x: { type: "utc", label: null, ticks: 4 },
-            y: { domain: [0, 1], label: null, tickFormat: (v) => `${Math.round(v * 100)}%`, ticks: 3 },
+            y: yConfig,
             marks: [
               Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
+              useLogOdds
+                ? Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "2,3", strokeOpacity: 0.45 })
+                : null,
               Plot.line(frontier, {
                 x: "date",
-                y: "score",
+                y: "yVal",
                 stroke: AREA_COLORS[area] || theme.accent,
                 strokeWidth: 1.6,
                 curve: "step-after",
               }),
-              Plot.dot(rows, {
+              Plot.dot(mapped, {
                 x: "date",
-                y: "score",
+                y: "yVal",
                 fill: (d) => getLabColor(d.lab),
                 r: 2.3,
                 fillOpacity: 0.65,
               }),
-            ],
+            ].filter(Boolean),
           });
         },
       });
@@ -422,21 +468,32 @@ async function renderBenchmarkFacets(container, params) {
 
   const controlsBar = el(
     "div",
-    { class: "controls-bar", style: { marginBottom: "14px" } },
-    selectControl("Domain", areas, selectedArea, (val) => {
-      selectedArea = val;
-      replaceParams({ area: val === "All" ? "" : val });
-      renderGrid();
-    }),
+    { class: "zoom-chrome", style: { marginBottom: "10px" } },
     el(
-      "span",
-      { style: { fontSize: "12.5px", color: "var(--muted)" } },
-      `Showing top 18 of ${allBenchEntries.length} benchmarks from /datasets/eci-frontier/scores.csv. Click any card for log-odds zoom.`
+      "div",
+      { class: "zoom-chrome-left" },
+      selectControl("Domain", areas, selectedArea, (val) => {
+        selectedArea = val;
+        syncFacetParams();
+        renderGrid();
+      }),
+      checkboxControl("Log-odds scale", useLogOdds, (checked) => {
+        useLogOdds = checked;
+        syncFacetParams();
+        renderGrid();
+      })
     )
   );
 
   container.appendChild(controlsBar);
   container.appendChild(gridHost);
+  container.appendChild(
+    el(
+      "p",
+      { class: "figure-caption", style: { marginTop: "10px" } },
+      `Showing top 18 of ${allBenchEntries.length} benchmarks from /datasets/eci-frontier/scores.csv. Click any card to zoom.`
+    )
+  );
   renderGrid();
 }
 

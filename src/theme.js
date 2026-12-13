@@ -126,13 +126,31 @@ export function parseQuarterToDate(qstr) {
   return new Date(Date.UTC(year, month, 15));
 }
 
-export function clampProb(p, eps = 1e-3) {
+export function clampProb(p, eps = 0.005) {
   return Math.min(1 - eps, Math.max(eps, p));
 }
 
-export function logit(p) {
-  const c = clampProb(p);
+export function logit(p, eps = 0.005) {
+  const c = clampProb(p, eps);
   return Math.log(c / (1 - c));
+}
+
+export function invLogit(x) {
+  return 1 / (1 + Math.exp(-x));
+}
+
+export const LOGIT_PCT_STOPS = Object.freeze([0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99]);
+export const LOGIT_PCT_STOPS_COMPACT = Object.freeze([0.01, 0.1, 0.5, 0.9, 0.99]);
+
+export function logitTicks(compact = false, minY = -Infinity, maxY = Infinity) {
+  const stops = compact ? LOGIT_PCT_STOPS_COMPACT : LOGIT_PCT_STOPS;
+  return stops.map((p) => logit(p)).filter((v) => v >= minY - 0.15 && v <= maxY + 0.15);
+}
+
+export function fmtLogitPct(x) {
+  const pct = invLogit(x) * 100;
+  if (pct < 1 || pct > 99) return `${pct.toFixed(1)}%`;
+  return `${Math.round(pct)}%`;
 }
 
 export function fmtPct(v, digits = 0) {
