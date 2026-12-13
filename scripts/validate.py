@@ -44,6 +44,7 @@ KNOWN_DASHBOARDS = {
     "curve-bending",
     "labs",
     "financials",
+    "econ-forecasts",
     "persuasion",
     "r-and-d",
     "scratch",

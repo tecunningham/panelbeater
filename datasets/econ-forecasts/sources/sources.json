@@ -1,0 +1,185 @@
+{
+  "dataset_id": "econ-forecasts",
+  "sources": [
+    {
+      "filename": "acemoglu_2024.pdf",
+      "url": "https://economics.mit.edu/sites/default/files/2024-04/The%20Simple%20Macroeconomics%20of%20AI.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 1040504,
+      "sha256": "ebe1e79ace306b02cf64753d09fb684c1311dd3391132a901ab944d10872c514",
+      "content_type": "application/pdf",
+      "notes": "Acemoglu (2024) The Simple Macroeconomics of AI."
+    },
+    {
+      "filename": "aghion_bunel_2024.pdf",
+      "url": "https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 1873871,
+      "sha256": "06aff67f329d06cc74c2059201dacb62d3d6086385a40a3f1ae5440b435b0030",
+      "content_type": "application/pdf",
+      "notes": "Aghion & Bunel (2024) AI and Growth: Where Do We Stand."
+    },
+    {
+      "filename": "aldasoro_2024_bis.pdf",
+      "url": "https://www.bis.org/publ/work1179.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 132624,
+      "sha256": "8102b6bfe16845f00a8bf1dc171017c73e7532f75078db046bbe3b4bcbec09a7",
+      "content_type": "application/pdf",
+      "notes": "Aldasoro et al. (2024) BIS Working Paper 1179 / Bulletin 85."
+    },
+    {
+      "filename": "amodei_2024_mlg.html",
+      "url": "https://www.darioamodei.com/essay/machines-of-loving-grace",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 329871,
+      "sha256": "b32b807856bfcbf9de81b6edf2fa0c7d562fb808ae13de2fdbfe1cc7c0617463",
+      "content_type": "text/html",
+      "notes": "Amodei (2024) Machines of Loving Grace essay."
+    },
+    {
+      "filename": "anthropic_2026_scenarios.html",
+      "url": "https://anthropic.com/institute/econ-scenarios",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 359644,
+      "sha256": "9d7206046ce74b008506b012632a7096527634096f8e3785a31e0547cf64ca28",
+      "content_type": "text/html",
+      "notes": "Anthropic Institute (Sept 2026) Economic Scenarios."
+    },
+    {
+      "filename": "arnon_2025_pwbm.html",
+      "url": "https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 82693,
+      "sha256": "c3652d4b97d4f03013614753f372f7cc860a3c6df24437526800b3323abbda88",
+      "content_type": "text/html",
+      "notes": "Arnon / Penn Wharton Budget Model (Sept 2025)."
+    },
+    {
+      "filename": "cunningham_2025_seed_post.html",
+      "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 139451,
+      "sha256": "94849f8d010b65300425563d3e4038b32fe991a546bc433417e5de1328967d79",
+      "content_type": "text/html",
+      "notes": "Cunningham (Nov 2025, rev Dec 2026) seed compilation & parsing taxonomy."
+    },
+    {
+      "filename": "econvitals_2026_fiscal_authorities.pdf",
+      "url": "https://econvitals.org/briefings/ai-briefings/posts/2026-11-30-what-fiscal-authorities-and-official/2026-11-30-what-fiscal-authorities-and-official.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 431494,
+      "sha256": "b3587bf87dc05c3a2ae49ba806fa621edb2673a3a8d7f68ae80174a442cc86d3",
+      "content_type": "application/pdf",
+      "notes": "EconVitals (Nov 30, 2026) What Fiscal Authorities and Official Forecasters Say About AI."
+    },
+    {
+      "filename": "erdil_2025_gate.pdf",
+      "url": "https://arxiv.org/pdf/2503.04941.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 1779625,
+      "sha256": "79dbbba5e49e1ea37edbf5bfc6698594bace798761a841b642fbb6ea6fe01dc1",
+      "content_type": "application/pdf",
+      "notes": "Erdil et al. / Epoch AI (2025) GATE integrated assessment model."
+    },
+    {
+      "filename": "jones_tonetti_2026.pdf",
+      "url": "https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 839222,
+      "sha256": "dc884252875ed5703c3997cae190e600b51a041aaadcdc5c9721e419e9de39e6",
+      "content_type": "application/pdf",
+      "notes": "Jones & Tonetti (2026 v1.0) Past Automation and Future AI."
+    },
+    {
+      "filename": "karger_2026_fri_fed.pdf",
+      "url": "https://forecastingresearch.org/pdf/economic-effects-of-ai.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 9571270,
+      "sha256": "fdbfd223838b354d8bd191faeee10b2c8f014076bd243fe5a5b1ef91cfd35d20",
+      "content_type": "application/pdf",
+      "notes": "Karger et al. (2026) FRI / Chicago Fed NBER w35046."
+    },
+    {
+      "filename": "korinek_suh_2024.pdf",
+      "url": "https://arxiv.org/pdf/2403.12107.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 2561335,
+      "sha256": "41d53c083bd4eeb18eeb395b13032bf3f8aa69afdb2ccad7f354942f8a8759b7",
+      "content_type": "application/pdf",
+      "notes": "Korinek & Suh (2024) Scenarios for the Transition to AGI."
+    },
+    {
+      "filename": "leap_2026_wave10.html",
+      "url": "https://leap.forecastingresearch.org/reports/wave10",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 1182331,
+      "sha256": "04f5f9b20baf1f42f953d3c211d4ae58e237e96b07cf36b1db9e38926d3dade0",
+      "content_type": "text/html",
+      "notes": "FRI LEAP Wave 10 (July 2026) Benefits report."
+    },
+    {
+      "filename": "leap_2026_wave6.html",
+      "url": "https://leap.forecastingresearch.org/reports/wave6",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 1605040,
+      "sha256": "69079858a2c9ebe0aa174c3636df77b78869788970e5bb90a924bb7b854aebc6",
+      "content_type": "text/html",
+      "notes": "FRI LEAP Wave 6 (April 2026) Economic Effects of AI report."
+    },
+    {
+      "filename": "moll_imas_2026.html",
+      "url": "https://aleximas.substack.com/p/will-ai-soon-lead-to-double-digit",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 305030,
+      "sha256": "c541a1348b5809406879db9809bb62795f26f18156c6fe2ceb90d3893e9b78a2",
+      "content_type": "text/html",
+      "notes": "Moll & Imas (Sept 2026) Will AI Soon Lead to Double-Digit Growth?"
+    },
+    {
+      "filename": "obr_2025_bp9.html",
+      "url": "https://obr.uk/briefing-paper-no-9-forecasting-productivity/",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 100112,
+      "sha256": "d89773801a1bf1edf92ebb3ce7263315f115f96e135dd09356e340f4123d48d6",
+      "content_type": "text/html",
+      "notes": "UK OBR (Nov 2025) Briefing Paper No. 9: Forecasting Productivity."
+    },
+    {
+      "filename": "oecd_2025_ipm_filippucci.pdf",
+      "url": "https://www.productivity.ac.uk/wp-content/uploads/2025/07/IPM_48_OECD_Final.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 3163306,
+      "sha256": "e354ed14bf3b958689413c4cdbb66f1d5067685f1e5f9d0800c23aa7450d4b3d",
+      "content_type": "application/pdf",
+      "notes": "Filippucci et al. / OECD (2025) IPM 48 Opportunities and Risks of AI for Productivity."
+    },
+    {
+      "filename": "suerf_2026_filippucci.pdf",
+      "url": "https://www.suerf.org/wp-content/uploads/2026/05/SUERF-Policy-Brief-1463_Filippucci-Gal-Laengle-Schief-Yildirim.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 872395,
+      "sha256": "ba47871fb31f71b968fda08e622d1aaff61a05882dd988ecbe21914ce1e30e90",
+      "content_type": "application/pdf",
+      "notes": "Filippucci et al. / OECD (May 2026) SUERF Policy Brief 1463."
+    },
+    {
+      "filename": "world_bank_2026_gep_box11.pdf",
+      "url": "https://thedocs.worldbank.org/en/doc/2b672b3b0415d6b66c45b66579db4ef5-0050012026/related/GEP-Jun-2026-Box-1-1.pdf",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 275826,
+      "sha256": "3c68fb13993ef9f72ed561505256f9d93fdfb6e358df0bfbb5a083f17956cab5",
+      "content_type": "application/pdf",
+      "notes": "World Bank (June 2026) Global Economic Prospects Box 1.1."
+    },
+    {
+      "filename": "wynne_derr_2025_dallasfed.html",
+      "url": "https://www.dallasfed.org/research/economics/2025/0624",
+      "retrieved_at": "2026-12-13T17:26:00Z",
+      "bytes": 50247,
+      "sha256": "e0c71a576ba5684c243708d5da8c641c7ba0a758356ad959aa24be0063cf8191",
+      "content_type": "text/html",
+      "notes": "Wynne & Derr / Dallas Fed (June 2025)."
+    }
+  ]
+}

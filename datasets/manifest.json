@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_count": 6,
+  "dataset_count": 7,
   "by_dashboard": {
     "benchmarks": [
       "capability-indices",
@@ -10,6 +10,9 @@
       "algorithms-nanogpt",
       "cyber-curl",
       "math-erdos"
+    ],
+    "econ-forecasts": [
+      "econ-forecasts"
     ],
     "labs": [
       "capability-indices",
@@ -292,6 +295,295 @@
             "bytes": 61424,
             "sha256_short": "bad1956417cc",
             "content_type": "application/json"
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
+      "id": "econ-forecasts",
+      "title": "Forecasts of AI's Effect on Economic Growth",
+      "short_title": "AI Economic Growth Forecasts",
+      "metric": "Medium-term excess annual growth from AI (GDP, GWP, TFP/MFP, or labor productivity over baseline)",
+      "unit": "percentage points/year (+pp/yr excess)",
+      "cadence": "event-driven",
+      "coverage": "2017-2026 (47 quantitative forecasts/scenarios, 6 qualitative stances, 9 empirical benchmarks)",
+      "as_of": "2026-12-13",
+      "source_name": "Primary papers, central banks & fiscal authorities, expert surveys, AI lab essays, and Tom Cunningham's compilation",
+      "source_url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+      "citation": "Compiled and expanded from Cunningham (2025/2026), EconVitals (Nov 2026), Karger et al. (2026 NBER w35046), OECD/Filippucci et al. (2025/2026), World Bank GEP (2026), Acemoglu (2024), Aghion & Bunel (2024), Korinek & Suh (2024), Jones & Tonetti (2026), Anthropic (2026), and official fiscal/central-bank baselines.",
+      "license": "CC-BY-4.0 / Fair-use research compilation (see individual archived primary sources)",
+      "method": "Structured version-controlled catalog (catalog.json) paired with 20 locally archived primary PDFs/HTMLs (SHA-256 tracked in sources/sources.json) and a deterministic offline builder (build.py) that computes geometric midpoints for uncentered ranges, links repeat forecasts by author/institution, and verifies verbatim quotes against extracted archive text. Strictly separates central forecasts/survey medians (filled circles) from scenarios, simulations, upper bounds, aspirational goals, and end-of-period rates (open circles).",
+      "limitations": [
+        "Estimates span different macro measures (GDP, GWP, TFP/MFP, labor productivity) and geographies (US, UK, Euro Area, World, India, South Korea, Canada, Australia, Japan, New Zealand); measures are explicitly tagged rather than rescaled via ad-hoc capital-deepening multipliers.",
+        "Several sources report 10-year cumulative level effects rather than annual growth rates; these are annualized linearly over the stated horizon and tagged is_implied=true.",
+        "Where a source reports only a range [low, high] without a central point (e.g., McKinsey 0.1-0.6%), excess_mid uses the geometric midpoint sqrt(low * high) for log-scale plotting; stated central points are preserved verbatim whenever given.",
+        "Pure 1-year AI capex GDP contributions (e.g., 2026 US investment buildout of 0.47-1.3 pp) are excluded from the main forecast timeline and reported separately in benchmarks.csv."
+      ],
+      "dashboards": [
+        "econ-forecasts"
+      ],
+      "files": [
+        {
+          "path": "forecasts.csv",
+          "role": "primary",
+          "description": "47 quantitative forecasts and scenarios of AI's medium-term excess annual growth effect with ranges, methodology tags, repeat-series IDs, verbatim quotes, and archive verification status.",
+          "columns": [
+            "forecast_id",
+            "series_id",
+            "series_count",
+            "date_published",
+            "year_published",
+            "author_short",
+            "authors_full",
+            "institution",
+            "forecaster_group",
+            "broad_group",
+            "claim_type",
+            "claim_subtype",
+            "measure",
+            "region",
+            "horizon_start",
+            "horizon_end",
+            "horizon_label",
+            "excess_mid",
+            "excess_stated",
+            "excess_low",
+            "excess_high",
+            "has_range",
+            "is_implied",
+            "point_method",
+            "baseline_pct",
+            "methodology",
+            "source_title",
+            "source_url",
+            "archived_source_file",
+            "archive_tier",
+            "quote_status",
+            "quote",
+            "notes"
+          ],
+          "rows": 47,
+          "bytes": 32810
+        },
+        {
+          "path": "qualitative.csv",
+          "role": "auxiliary",
+          "description": "6 notable qualitative or explicitly excluded official stances (Krugman 2023, Gans 2024, Karpathy 2025, FOMC/Powell 2026, European Commission 2026, Australian Treasury 2026).",
+          "columns": [
+            "qual_id",
+            "date_published",
+            "author",
+            "institution",
+            "broad_group",
+            "summary_stance",
+            "quote",
+            "source_url"
+          ],
+          "rows": 6,
+          "bytes": 2795
+        },
+        {
+          "path": "benchmarks.csv",
+          "role": "auxiliary",
+          "description": "9 historical growth benchmarks, realized 2024-2026 AI productivity estimates, capex GDP contributions, and market-implied benchmarks.",
+          "columns": [
+            "bench_id",
+            "category",
+            "label",
+            "value_pp",
+            "low_pp",
+            "high_pp",
+            "period",
+            "unit",
+            "source",
+            "notes"
+          ],
+          "rows": 9,
+          "bytes": 2216
+        },
+        {
+          "path": "audit_report.csv",
+          "role": "auxiliary",
+          "description": "Automated offline quote-in-archive verification results for every quantitative forecast.",
+          "columns": [
+            "forecast_id",
+            "date_published",
+            "author_short",
+            "archived_source_file",
+            "archive_tier",
+            "quote_status",
+            "chunks_matched",
+            "chunks_total",
+            "source_url"
+          ],
+          "rows": 47,
+          "bytes": 10008
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "acemoglu_2024.pdf",
+            "url": "https://economics.mit.edu/sites/default/files/2024-04/The%20Simple%20Macroeconomics%20of%20AI.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 1040504,
+            "sha256_short": "ebe1e79ace30",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "aghion_bunel_2024.pdf",
+            "url": "https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 1873871,
+            "sha256_short": "06aff67f329d",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "aldasoro_2024_bis.pdf",
+            "url": "https://www.bis.org/publ/work1179.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 132624,
+            "sha256_short": "8102b6bfe168",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "amodei_2024_mlg.html",
+            "url": "https://www.darioamodei.com/essay/machines-of-loving-grace",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 329871,
+            "sha256_short": "b32b807856bf",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "anthropic_2026_scenarios.html",
+            "url": "https://anthropic.com/institute/econ-scenarios",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 359644,
+            "sha256_short": "9d7206046ce7",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "arnon_2025_pwbm.html",
+            "url": "https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 82693,
+            "sha256_short": "c3652d4b97d4",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "cunningham_2025_seed_post.html",
+            "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 139451,
+            "sha256_short": "94849f8d010b",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "econvitals_2026_fiscal_authorities.pdf",
+            "url": "https://econvitals.org/briefings/ai-briefings/posts/2026-11-30-what-fiscal-authorities-and-official/2026-11-30-what-fiscal-authorities-and-official.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 431494,
+            "sha256_short": "b3587bf87dc0",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "erdil_2025_gate.pdf",
+            "url": "https://arxiv.org/pdf/2503.04941.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 1779625,
+            "sha256_short": "79dbbba5e49e",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "jones_tonetti_2026.pdf",
+            "url": "https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 839222,
+            "sha256_short": "dc884252875e",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "karger_2026_fri_fed.pdf",
+            "url": "https://forecastingresearch.org/pdf/economic-effects-of-ai.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 9571270,
+            "sha256_short": "fdbfd223838b",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "korinek_suh_2024.pdf",
+            "url": "https://arxiv.org/pdf/2403.12107.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 2561335,
+            "sha256_short": "41d53c083bd4",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "leap_2026_wave10.html",
+            "url": "https://leap.forecastingresearch.org/reports/wave10",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 1182331,
+            "sha256_short": "04f5f9b20baf",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "leap_2026_wave6.html",
+            "url": "https://leap.forecastingresearch.org/reports/wave6",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 1605040,
+            "sha256_short": "69079858a2c9",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "moll_imas_2026.html",
+            "url": "https://aleximas.substack.com/p/will-ai-soon-lead-to-double-digit",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 305030,
+            "sha256_short": "c541a1348b58",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "obr_2025_bp9.html",
+            "url": "https://obr.uk/briefing-paper-no-9-forecasting-productivity/",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 100112,
+            "sha256_short": "d89773801a1b",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "oecd_2025_ipm_filippucci.pdf",
+            "url": "https://www.productivity.ac.uk/wp-content/uploads/2025/07/IPM_48_OECD_Final.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 3163306,
+            "sha256_short": "e354ed14bf3b",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "suerf_2026_filippucci.pdf",
+            "url": "https://www.suerf.org/wp-content/uploads/2026/05/SUERF-Policy-Brief-1463_Filippucci-Gal-Laengle-Schief-Yildirim.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 872395,
+            "sha256_short": "ba47871fb31f",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "world_bank_2026_gep_box11.pdf",
+            "url": "https://thedocs.worldbank.org/en/doc/2b672b3b0415d6b66c45b66579db4ef5-0050012026/related/GEP-Jun-2026-Box-1-1.pdf",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 275826,
+            "sha256_short": "3c68fb13993e",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "wynne_derr_2025_dallasfed.html",
+            "url": "https://www.dallasfed.org/research/economics/2025/0624",
+            "retrieved_at": "2026-12-13T17:26:00Z",
+            "bytes": 50247,
+            "sha256_short": "e0c71a576ba5",
+            "content_type": "text/html"
           }
         ],
         "audit_artifacts": []

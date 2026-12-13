@@ -1,0 +1,902 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><!-- Penn production fragment: upenn/upenn-onetrust, revision 1ae8ea1855a20a99b4be1dbe1cf52433186c36ff.
+     Keep this component first in each document head so auto-blocking runs before other tags. --><!-- OneTrust Cookies Consent Notice start for upenn.edu --><script type="text/javascript" src="https://cdn.cookielaw.org/consent/019efefd-a67f-723b-a8f3-c265c8af6b83/OtAutoBlock.js"></script> <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="019efefd-a67f-723b-a8f3-c265c8af6b83"></script> <script type="text/javascript">
+function OptanonWrapper() {
+  const preferences = document.getElementById('onetrust-pc-sdk');
+  if (!preferences) return;
+
+  // Use the SDK's localized filter name when its fieldset has an empty legend.
+  const filter = preferences.querySelector('#ot-fltr-cnt > fieldset');
+  const filterName = preferences.querySelector('#filter-btn-handler')?.getAttribute('aria-label')?.trim();
+  if (filter && filterName && !filter.querySelector(':scope > legend')?.textContent.trim() &&
+      !filter.getAttribute('aria-label')?.trim() && !filter.getAttribute('aria-labelledby')?.trim()) {
+    filter.setAttribute('aria-label', filterName);
+  }
+
+  // HTML CodeSniffer flags "presentation" wrappers around tabs. "none" is
+  // the equivalent ARIA role and leaves the tabs and their behavior intact.
+  for (const wrapper of preferences.querySelectorAll('ul.ot-cat-grp[role="tablist"] > li[role="presentation"]')) {
+    if (wrapper.querySelector(':scope > [role="tab"]')) wrapper.setAttribute('role', 'none');
+  }
+}
+</script><!-- OneTrust Cookies Consent Notice end for upenn.edu --><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/png" href="/favicon.png"><meta name="generator" content="Astro v7.4.13"><meta name="theme-color" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a"><!-- Primary Meta Tags --><title>The Projected Impact of Generative AI on Future Productivity Growth | Penn Wharton Budget Model</title> <meta name="description" content="We estimate that AI will increase productivity and GDP by 1.5% by 2035, nearly 3% by 2055, and 3.7% by 2075. AI’s boost to annual productivity growth is strongest in the early 2030s but eventually fades, with a permanent effect of less than 0.04 percentage points due to sectoral shifts."> <link rel="canonical" href="https://budgetmodel.wharton.upenn.edu/p/2025-09-08-the-projected-impact-of-generative-ai-on-future-productivity-growth/"> <!-- Open Graph / Facebook --> <meta property="og:type" content="article"> <meta property="og:url" content="https://budgetmodel.wharton.upenn.edu/p/2025-09-08-the-projected-impact-of-generative-ai-on-future-productivity-growth/"> <meta property="og:site_name" content="Penn Wharton Budget Model"> <meta property="og:title" content="The Projected Impact of Generative AI on Future Productivity Growth | Penn Wharton Budget Model"> <meta property="og:description" content="We estimate that AI will increase productivity and GDP by 1.5% by 2035, nearly 3% by 2055, and 3.7% by 2075. AI’s boost to annual productivity growth is strongest in the early 2030s but eventually fades, with a permanent effect of less than 0.04 percentage points due to sectoral shifts."> <meta property="og:image" content="https://budgetmodel.wharton.upenn.edu/_astro/hero.DphJpVWL.jpg"> <!-- Twitter --> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:site" content="@BudgetModel"> <meta name="twitter:url" content="https://budgetmodel.wharton.upenn.edu/p/2025-09-08-the-projected-impact-of-generative-ai-on-future-productivity-growth/"> <meta name="twitter:title" content="The Projected Impact of Generative AI on Future Productivity Growth | Penn Wharton Budget Model"> <meta name="twitter:description" content="We estimate that AI will increase productivity and GDP by 1.5% by 2035, nearly 3% by 2055, and 3.7% by 2075. AI’s boost to annual productivity growth is strongest in the early 2030s but eventually fades, with a permanent effect of less than 0.04 percentage points due to sectoral shifts."> <meta name="twitter:image" content="https://budgetmodel.wharton.upenn.edu/_astro/hero.DphJpVWL.jpg"> <!-- JSON-LD Structured Data --> <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Projected Impact of Generative AI on Future Productivity Growth","description":"We estimate that AI will increase productivity and GDP by 1.5% by 2035, nearly 3% by 2055, and 3.7% by 2075. AI’s boost to annual productivity growth is strongest in the early 2030s but eventually fades, with a permanent effect of less than 0.04 percentage points due to sectoral shifts.","image":"https://budgetmodel.wharton.upenn.edu/_astro/hero.DphJpVWL.jpg","datePublished":"2025-09-08T00:00:00.000Z","dateModified":"2025-09-08T00:00:00.000Z","author":[{"@type":"Person","name":"Alexander Arnon"}],"publisher":{"@type":"Organization","name":"Penn Wharton Budget Model","logo":{"@type":"ImageObject","url":"https://budgetmodel.wharton.upenn.edu/og-default.png"}},"keywords":"AI, Growth"}</script><meta name="robots" content="index, follow"><meta name="pwbm-webmcp-item" content="posts:2025-09-08-the-projected-impact-of-generative-ai-on-future-productivity-growth"><!--
+      WebMCP origin trials. Two trials, two registrations, two tokens: Chrome's
+      and Microsoft Edge's expire independently, and neither token is valid in
+      the other browser. Each browser ignores the token it cannot validate.
+      See docs/webmcp-token-renewal.md for current expiration dates and renewal
+      or trial-transition guidance.
+
+      The tokens are origin-bound to budgetmodel.wharton.upenn.edu, so both tags
+      are inert on localhost and in Playwright — no environment guard is needed
+      here, unlike the PostHog snippet below. Each tag is omitted entirely when
+      its variable is unset, so the build works before the registrations exist.
+    --><meta http-equiv="origin-trial" content="AlNxYxe7iaxx3nhbWizJ9CXmJlWe/VF3YdOcTxRiLhlASmwKk9B5CQdy57N4TKspGH/jPvTp+YUvcEh3e1tx1w0AAABdeyJvcmlnaW4iOiJodHRwczovL2J1ZGdldG1vZGVsLndoYXJ0b24udXBlbm4uZWR1OjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE3OTQ4NzM2MDB9"><meta http-equiv="origin-trial" content="A8M61Kam/vv67O5CvxafuSrYoYVGcI5tNpwyOxqwR5etgdTA1n6ua2wzGuk1Cx+2TEmjljiLhymrIcKW/Qv8mNEAAABdeyJvcmlnaW4iOiJodHRwczovL2J1ZGdldG1vZGVsLndoYXJ0b24udXBlbm4uZWR1OjQ0MyIsImZlYXR1cmUiOiJXZWJNQ1AiLCJleHBpcnkiOjE3OTUxMDQ1Mzh9"><link rel="alternate" type="application/rss+xml" title="Penn Wharton Budget Model" href="/rss.xml"><link rel="sitemap" type="application/xml" href="/sitemap-index.xml"><script src="/theme-init.js"></script><!--
+      PostHog analytics. Loaded only on the canonical production host after Penn
+      performance-cookie consent (C0002), including persisted consent on reload.
+      The `phc_` project key is a public, write-only key and is safe to expose here.
+      NOTE: `us-assets.i.posthog.com` (script-src) and `us.i.posthog.com` (connect-src)
+      must stay in the CSP in `customHttp.yml`, or this silently collects nothing —
+      the dev/preview servers do not enforce those headers, so breakage is invisible locally.
+    --><script>
+      if (location.hostname === 'budgetmodel.wharton.upenn.edu') {
+        let requested = false;
+        let loaded = false;
+        let initialized = false;
+        let capturing = false;
+        let subscribed = false;
+
+        function syncAnalyticsConsent() {
+          const consentSdk = window.OneTrust;
+          const sdkReady = typeof consentSdk?.OnConsentChanged === 'function';
+          if (sdkReady && !subscribed) {
+            subscribed = true;
+            consentSdk.OnConsentChanged(syncAnalyticsConsent);
+          }
+          const allowed = sdkReady && typeof window.OnetrustActiveGroups === 'string'
+            && window.OnetrustActiveGroups.split(',').includes('C0002');
+          if (!allowed) {
+            if (initialized) window.posthog.opt_out_capturing();
+            capturing = false;
+            return;
+          }
+          if (!requested) {
+            requested = true;
+            const script = document.createElement('script');
+            script.src = 'https://us-assets.i.posthog.com/static/array.js';
+            script.crossOrigin = 'anonymous';
+            script.async = true;
+            script.onload = () => {
+              loaded = true;
+              // Consent can be withdrawn while the download is in flight.
+              syncAnalyticsConsent();
+            };
+            document.head.appendChild(script);
+          }
+          if (!loaded) return;
+          if (!initialized) {
+            initialized = true;
+            window.posthog.init('phc_pXvgW1qMTcVd1LtM6tBoIWeCM8U42qeBGHs9Z508qrC', {
+              api_host: 'https://us.i.posthog.com',
+              person_profiles: 'identified_only',
+              opt_out_capturing_by_default: true,
+              opt_out_persistence_by_default: true,
+            });
+          }
+          if (!capturing) {
+            // Persisted grants already let init capture its pageview.
+            if (window.posthog.has_opted_out_capturing()) window.posthog.opt_in_capturing();
+            capturing = true;
+          }
+        }
+
+        window.addEventListener('OneTrustGroupsUpdated', syncAnalyticsConsent);
+        // Covers an SDK that finished before this script attached its listener.
+        syncAnalyticsConsent();
+      }
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.DEgPkwNM.css"></head> <body> <a href="#main-content" class="skip-link">Skip to main content</a> <header class="sticky top-0 z-40 border-b border-border bg-bg"> <div class="mx-auto px-4 sm:px-6 lg:px-8 ">  <nav class="flex min-h-[3rem] sm:min-h-[5.25rem] items-center justify-between" role="navigation" aria-label="Main navigation"> <!-- Logo and Desktop Search --><div class="flex items-center shrink-0"> <a href="/" class="inline-block leading-none " aria-label="Penn Wharton Budget Model Home" data-astro-cid-f7espo7c> <img src="/_astro/pwbm-logo.DiYRjJmY.png" alt="Penn Wharton Budget Model" class="hidden sm:block h-[5.0625rem] w-auto shrink-0 logo-light" style="max-height: 5.0625rem;" data-astro-cid-f7espo7c> <img src="/_astro/pwbm-dark-mode.Blf_WC5M.png" alt="Penn Wharton Budget Model" class="hidden h-[5.0625rem] w-auto shrink-0 logo-dark" style="max-height: 5.0625rem;" data-astro-cid-f7espo7c> <span class="sm:hidden flex items-center gap-1.5 mobile-logo-text" data-astro-cid-f7espo7c> <img src="/_astro/penn_shield_only.DfP_wxf4.png" alt="" class="h-8 w-auto" aria-hidden="true" data-astro-cid-f7espo7c> <span class="mobile-logo-full font-bold leading-tight" data-astro-cid-f7espo7c>Penn Wharton<br data-astro-cid-f7espo7c>Budget Model</span> <span class="mobile-logo-abbr text-2xl font-bold tracking-tight" data-astro-cid-f7espo7c>PWBM</span> </span> </a> <!-- Full search input (xl+) --> <form id="header-search-form" action="/search" method="get" class="hidden xl:block ml-4"> <input type="search" id="header-search-input" name="q" placeholder="Search..." class="w-56 rounded-lg border-2 bg-bg px-4 py-2 text-sm text-fg shadow-sm placeholder:text-muted transition-all focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 focus:shadow-md" style="border-color: color-mix(in srgb, var(--accent) 50%, transparent);" aria-label="Search posts"> <button type="submit" class="sr-only">Search</button> </form> <!-- Search icon with popover (lg to xl) --> <div class="hidden lg:block xl:hidden ml-4 relative"> <button id="search-icon-toggle" type="button" aria-label="Open search" aria-expanded="false" class="rounded-md p-2 hover-muted text-fg"> <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path> </svg> </button> <div id="search-popover" class="nav-dropdown-menu absolute right-0 top-full mt-2 w-64 rounded-lg border border-border bg-bg shadow-lg z-50 p-2"> <form action="/search" method="get"> <input type="search" id="search-popover-input" name="q" placeholder="Search..." class="w-full rounded-lg border-2 bg-bg px-4 py-2 text-sm text-fg shadow-sm placeholder:text-muted transition-all focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 focus:shadow-md" style="border-color: color-mix(in srgb, var(--accent) 50%, transparent);" aria-label="Search posts"> <button type="submit" class="sr-only">Search</button> </form> </div> </div> </div> <!-- Desktop Navigation --> <div class="hidden lg:flex items-center gap-2 xl:gap-[1.875rem] self-center"> <!-- Topics - hidden for now --><!-- <a href="/topics" class="text-sm font-medium hover:text-accent">Topics</a> --><a href="/" class="text-[0.9375rem] xl:text-[1.09375rem] font-medium hover:text-accent">Home</a> <a href="/estimates" class="text-[0.9375rem] xl:text-[1.09375rem] font-medium hover:text-accent">Estimates</a> <!-- Data Dropdown --> <div class="nav-dropdown relative"> <button type="button" class="nav-dropdown-trigger text-[0.9375rem] xl:text-[1.09375rem] font-medium hover:text-accent flex items-center gap-1" aria-expanded="false" aria-haspopup="true" aria-controls="data-menu">
+Data
+<svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div id="data-menu" class="nav-dropdown-menu absolute right-0 top-full mt-2 w-64 rounded-lg border border-border bg-bg shadow-lg transition-all z-50"> <div class="py-2"> <a href="/data-interactives/real-time-federal-budget-tracker/" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Real-time Federal Budget Tracker </a><a href="/data-interactives/tariff-simulator/" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Tariff Simulator </a><div role="group" aria-label="Corporate Tax Data" class="py-2"> <div class="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted"> Corporate Tax Data </div> <a href="/data-interactives/corporate-tax-line-items/" class="block pl-6 pr-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> IRS Corporate Tax Return Line Items </a><a href="/data-interactives/corporate-effective-tax-rates/" class="block pl-6 pr-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Company Effective Tax Rate Reconciliations </a> </div><div role="group" aria-label="Social Security" class="py-2"> <div class="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted"> Social Security </div> <a href="/data-interactives/social-security-individual-provisions/#/" class="block pl-6 pr-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Individual Provisions </a><a href="/data-interactives/social-security-individual-provisions/#/packages" class="block pl-6 pr-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Policy Packages </a> </div><a href="/data-interactives/dataview/" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> DataView </a> </div> </div> </div> <!-- Learning Dropdown --> <div class="nav-dropdown relative"> <button type="button" class="nav-dropdown-trigger text-[0.9375rem] xl:text-[1.09375rem] font-medium hover:text-accent flex items-center gap-1" aria-expanded="false" aria-haspopup="true" aria-controls="learning-menu">
+Learning
+<svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div id="learning-menu" class="nav-dropdown-menu absolute right-0 top-full mt-2 w-56 rounded-lg border border-border bg-bg shadow-lg transition-all z-50"> <div class="py-2"> <a href="/learning/certificate-program" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Certificate Program
+</a> <a href="/learning/policy-primers" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent text-muted">
+Policy Primers <span class="text-xs">(content coming soon)</span> </a> <a href="/learning/model-primers/" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Model
+</a> <a href="/working-papers" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Working Papers
+</a> </div> </div> </div> <!-- Policy Options - hidden until populated --> <!-- <a href="/solutions" class="text-[1.09375rem] font-medium hover:text-accent">Policy Options</a> --> <a href="/blog" class="text-[0.9375rem] xl:text-[1.09375rem] font-medium hover:text-accent">Blog</a> <!-- About Dropdown --> <div class="nav-dropdown relative"> <button type="button" class="nav-dropdown-trigger text-[0.9375rem] xl:text-[1.09375rem] font-medium hover:text-accent flex items-center gap-1" aria-expanded="false" aria-haspopup="true" aria-controls="about-menu">
+About
+<svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div id="about-menu" class="nav-dropdown-menu absolute right-0 top-full mt-2 w-56 rounded-lg border border-border bg-bg shadow-lg transition-all z-50"> <div class="py-2"> <a href="/about/mission" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Mission
+</a> <a href="/a/kent-smetters" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Faculty Director
+</a> <a href="/team/experts" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Experts
+</a> <a href="/team/advisors-internal" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Advisors (internal)
+</a> <a href="/team/advisors-external" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Advisors (external)
+</a> <a href="/team/funders" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Funders
+</a> </div> </div> </div> <!-- Contact Dropdown --> <div class="nav-dropdown relative"> <button type="button" class="nav-dropdown-trigger text-[0.9375rem] xl:text-[1.09375rem] font-medium hover:text-accent flex items-center gap-1" aria-expanded="false" aria-haspopup="true" aria-controls="contact-menu">
+Contact
+<svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div id="contact-menu" class="nav-dropdown-menu absolute right-0 top-full mt-2 w-48 rounded-lg border border-border bg-bg shadow-lg transition-all z-50"> <div class="py-2"> <a href="/contact/media" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Media
+</a> <a href="/contact/analysis-request" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Request Analysis
+</a> <a href="/contact/other" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent">
+Other
+</a> </div> </div> </div> <!-- Desktop Theme Toggle --> <button id="theme-toggle-desktop" type="button" aria-label="Toggle theme" class="rounded-md p-2 hover-muted"> <span class="theme-icon-light hidden">🌙</span> <span class="theme-icon-dark hidden">☀️</span> </button> </div> <!-- Mobile Controls --> <div class="flex items-center gap-4 lg:hidden"> <!-- Mobile Theme Toggle --><button id="theme-toggle-mobile" type="button" aria-label="Toggle theme" class="rounded-md p-2 hover-muted"> <span class="theme-icon-light hidden">🌙</span> <span class="theme-icon-dark hidden">☀️</span> </button> <!-- Hamburger Button --> <button id="mobile-menu-toggle" type="button" aria-label="Toggle mobile menu" class="rounded-md p-2 hover-muted text-fg" aria-expanded="false"> <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path> </svg> </button> </div> </nav>  </div> </header> <!-- Mobile Menu Overlay --> <div id="mobile-menu" class="fixed inset-0 z-50 bg-bg transform translate-x-full transition-transform duration-300 lg:hidden overflow-y-auto" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile navigation menu" tabindex="-1"> <div class="flex flex-col h-full"> <div class="flex items-center justify-between p-4 border-b border-border"> <a href="/" class="inline-block leading-none " aria-label="Penn Wharton Budget Model Home" data-astro-cid-f7espo7c> <img src="/_astro/pwbm-logo.DiYRjJmY.png" alt="Penn Wharton Budget Model" class="hidden sm:block h-[5.0625rem] w-auto shrink-0 logo-light" style="max-height: 5.0625rem;" data-astro-cid-f7espo7c> <img src="/_astro/pwbm-dark-mode.Blf_WC5M.png" alt="Penn Wharton Budget Model" class="hidden h-[5.0625rem] w-auto shrink-0 logo-dark" style="max-height: 5.0625rem;" data-astro-cid-f7espo7c> <span class="sm:hidden flex items-center gap-1.5 mobile-logo-text" data-astro-cid-f7espo7c> <img src="/_astro/penn_shield_only.DfP_wxf4.png" alt="" class="h-8 w-auto" aria-hidden="true" data-astro-cid-f7espo7c> <span class="mobile-logo-full font-bold leading-tight" data-astro-cid-f7espo7c>Penn Wharton<br data-astro-cid-f7espo7c>Budget Model</span> <span class="mobile-logo-abbr text-2xl font-bold tracking-tight" data-astro-cid-f7espo7c>PWBM</span> </span> </a> <button id="mobile-menu-close" type="button" aria-label="Close mobile menu" class="rounded-md p-2 hover-muted text-fg"> <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <div class="p-4 space-y-6"> <!-- Mobile Search --><form action="/search" method="get" class="block"> <label for="mobile-search-input" class="sr-only">Search posts</label> <input type="search" id="mobile-search-input" name="q" placeholder="Search..." aria-label="Search posts" class="w-full rounded-lg border-2 bg-bg px-4 py-2 text-sm text-fg shadow-sm placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20" style="border-color: color-mix(in srgb, var(--accent) 50%, transparent);"> <button type="submit" class="sr-only">Search</button> </form> <!-- Mobile Navigation Links --> <nav class="flex flex-col gap-4"> <!-- Mobile: Topics with tag list --><div class="space-y-2"> <a href="/t/tax-policy" class="text-lg font-medium hover:text-accent">Topics</a> <div class="flex flex-wrap gap-2 pl-4"> <a href="/t/AI" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> AI </a><a href="/t/Debt" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Debt </a><a href="/t/Demographics" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Demographics </a><a href="/t/Education" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Education </a><a href="/t/Entitlements" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Entitlements </a><a href="/t/Growth" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Growth </a><a href="/t/Healthcare" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Healthcare </a><a href="/t/Immigration" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Immigration </a><a href="/t/Public Investment" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Public Investment </a><a href="/t/Social Security" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Social Security </a><a href="/t/Tariffs" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Tariffs </a><a href="/t/Tax Policy" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Tax Policy </a><a href="/t/Trade" class="inline-block px-3 py-1 text-xs font-medium rounded-full border border-accent/30 text-accent hover:bg-accent/10 transition-colors"> Trade </a> </div> </div> <a href="/estimates" class="text-lg font-medium hover:text-accent">Estimates</a> <section aria-label="Data" class="space-y-2"> <h2 class="text-xs font-medium text-muted uppercase tracking-wider">Data</h2> <a href="/data-interactives/real-time-federal-budget-tracker/" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Real-time Federal Budget Tracker </a><a href="/data-interactives/tariff-simulator/" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Tariff Simulator </a><div role="group" aria-label="Corporate Tax Data" class="py-2"> <div class="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted"> Corporate Tax Data </div> <a href="/data-interactives/corporate-tax-line-items/" class="block pl-6 pr-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> IRS Corporate Tax Return Line Items </a><a href="/data-interactives/corporate-effective-tax-rates/" class="block pl-6 pr-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Company Effective Tax Rate Reconciliations </a> </div><div role="group" aria-label="Social Security" class="py-2"> <div class="px-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted"> Social Security </div> <a href="/data-interactives/social-security-individual-provisions/#/" class="block pl-6 pr-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Individual Provisions </a><a href="/data-interactives/social-security-individual-provisions/#/packages" class="block pl-6 pr-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> Policy Packages </a> </div><a href="/data-interactives/dataview/" class="block px-4 py-2 text-sm text-fg hover:bg-accent/10 hover:text-accent"> DataView </a> </section> <!-- Mobile Dropdown: Learning --> <div class="space-y-2"> <div class="font-medium text-lg text-muted uppercase tracking-wider text-xs">Learning</div> <a href="/learning/certificate-program" class="block pl-4 py-1 text-fg hover:text-accent">Certificate Program</a> <a href="/learning/policy-primers" class="block pl-4 py-1 text-fg hover:text-accent text-muted">Policy Primers <span class="text-xs">(content coming soon)</span></a> <a href="/learning/model-primers/" class="block pl-4 py-1 text-fg hover:text-accent">Model</a> <a href="/working-papers" class="block pl-4 py-1 text-fg hover:text-accent">Working Papers</a> </div> <a href="/blog" class="text-lg font-medium hover:text-accent">Blog</a> <!-- Policy Options - hidden until populated --> <!-- <a href="/solutions" class="text-lg font-medium hover:text-accent">Policy Options</a> --> <!-- Mobile Dropdown: About --> <div class="space-y-2"> <div class="font-medium text-lg text-muted uppercase tracking-wider text-xs">About</div> <a href="/about/mission" class="block pl-4 py-1 text-fg hover:text-accent">Mission</a> <a href="/a/kent-smetters" class="block pl-4 py-1 text-fg hover:text-accent">Faculty Director</a> <a href="/team/experts" class="block pl-4 py-1 text-fg hover:text-accent">Experts</a> <a href="/team/advisors-internal" class="block pl-4 py-1 text-fg hover:text-accent">Advisors (Internal)</a> <a href="/team/advisors-external" class="block pl-4 py-1 text-fg hover:text-accent">Advisors (External)</a> <a href="/team/funders" class="block pl-4 py-1 text-fg hover:text-accent">Funders</a> </div> <!-- Mobile Dropdown: Contact --> <div class="space-y-2"> <div class="font-medium text-lg text-muted uppercase tracking-wider text-xs">Contact</div> <a href="/contact/media" class="block pl-4 py-1 text-fg hover:text-accent">Media</a> <a href="/contact/analysis-request" class="block pl-4 py-1 text-fg hover:text-accent">Request Analysis</a> <a href="/contact/other" class="block pl-4 py-1 text-fg hover:text-accent">Other</a> </div> <!-- Subscribe --> <div class="flex justify-center pt-4"> <a href="https://upenn.us12.list-manage.com/subscribe?u=c6764e92135b87bd9c4c895b7&id=a6aea914c8" target="_blank" rel="noopener noreferrer" class="inline-block px-8 py-3 bg-[#8B0000] text-white font-bold uppercase tracking-wide rounded hover:bg-[#A00000] transition-colors focus:outline-none focus:ring-2 focus:ring-[#8B0000] focus:ring-offset-2" style="text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
+Subscribe
+</a> </div> </nav> </div> </div> </div><script type="module" src="/_astro/Header.astro_astro_type_script_index_0_lang.DN7hdgmc.js"></script> <main id="main-content" role="main"> <article data-legacy> <div class="relative w-full overflow-hidden" style="background-color: color-mix(in srgb, var(--muted) 10%, transparent);"> <div class="relative mx-auto w-full max-w-[120rem]"> <div class="relative aspect-video">  <img src="/_astro/hero.DphJpVWL_Z20rgtJ.webp" alt="The Projected Impact of Generative AI on Future Productivity Growth" style="object-position: center;" fetchpriority="high" loading="eager" decoding="async" width="1200" height="675" class="h-full w-full object-cover"> <!-- Overlay with title and date (default hero style) --> <div class="absolute inset-0 flex items-center justify-center"> <div class="mx-auto max-w-4xl px-6 py-8 text-center"> <div class="inline-block rounded-lg bg-black/60 px-8 py-6 backdrop-blur-sm"> <time datetime="2025-09-08T00:00:00.000Z" class="mb-2 block text-sm font-medium uppercase tracking-wide text-white/90 sm:text-base"> September 8, 2025 </time> <h1 class="whitespace-pre-line font-serif text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl lg:text-5xl"> The Projected Impact of Generative AI on Future Productivity Growth </h1> </div> </div> </div> </div> </div> </div> <div class="mx-auto px-4 sm:px-6 lg:px-8 py-12">    <span class="hidden" data-pagefind-meta="title">The Projected Impact of Generative AI on Future Productivity Growth</span> <span class="hidden" data-pagefind-meta="dek">We estimate that AI will increase productivity and GDP by 1.5% by 2035, nearly 3% by 2055, and 3.7% by 2075. AI’s boost to annual productivity growth is strongest in the early 2030s but eventually fades, with a permanent effect of less than 0.04 percentage points due to sectoral shifts.</span> <span class="hidden" data-pagefind-meta="excerpt">We estimate that AI will increase productivity and GDP by 1.5% by 2035, nearly 3% by 2055, and 3.7% by 2075. AI’s boost to annual productivity growth is strongest in the early 2030s but eventually fades, with a permanent effect of less than 0.04 percentage points due to sectoral shifts.</span> <span class="hidden" data-pagefind-meta="date">2025-09-08T00:00:00.000Z</span> <div class="mx-auto w-full max-w-prose-lg space-y-8 px-4 sm:px-0"> <header class="mb-8"> <div class="mb-4 flex items-center justify-between gap-4 flex-wrap"> <div class="flex flex-wrap gap-2"> <a href="/t/AI" class="text-sm font-medium text-accent hover:underline"> AI </a><a href="/t/Growth" class="text-sm font-medium text-accent hover:underline"> Growth </a> </div> <a href="https://upenn.us12.list-manage.com/subscribe?u=c6764e92135b87bd9c4c895b7&id=a6aea914c8" target="_blank" rel="noopener noreferrer" class="subscribe-button-post inline-block px-6 py-3 bg-[#8B0000] text-white font-bold uppercase tracking-wide rounded border-2 border-[#1E3A8A] hover:bg-[#A00000] transition-colors focus:outline-none focus:ring-2 focus:ring-[#8B0000] focus:ring-offset-2 whitespace-nowrap flex-shrink-0" style="text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
+SUBSCRIBE
+</a> </div> <div class="flex flex-col gap-2"> <h1 class="sr-only">The Projected Impact of Generative AI on Future Productivity Growth</h1> </div> <div class="flex flex-wrap items-center gap-4 text-sm text-muted"> <span><a href="/a/alexander-arnon" class="hover:text-fg">Alexander Arnon</a></span> <span>·</span> <time datetime="2025-09-08T00:00:00.000Z">September 8, 2025</time>  <span>·</span> <span>26 min read</span> <a href="/p/2025-09-08-the-projected-impact-of-generative-ai-on-future-productivity-growth/publication.pdf" download class="font-medium text-accent hover:underline print:hidden">Download PDF</a> </div> </header> <!-- Only index the dek, title (hidden), and content for search.
+             Draft pages set data-pagefind-ignore instead so they are never
+             added to the on-site search index. --> <div class="space-y-6" data-pagefind-body> <span class="sr-only">The Projected Impact of Generative AI on Future Productivity Growth</span> <div class="summary-callout"> <p class="mb-0 text-base text-muted leading-relaxed">We estimate that AI will increase productivity and GDP by 1.5% by 2035, nearly 3% by 2055, and 3.7% by 2075. AI’s boost to annual productivity growth is strongest in the early 2030s but eventually fades, with a permanent effect of less than 0.04 percentage points due to sectoral shifts.</p> </div> <div class="prose prose-lg mx-auto legacy-content"> <div class> <br>
+<p><strong>Key Points</strong></p>
+<ul>
+<li>
+<p>We estimate that 40 percent of current GDP could be substantially affected by generative AI. Occupations around the 80th percentile of earnings are the most exposed, with around half of their work susceptible to automation by AI, on average. The highest-earning occupations are less exposed, and the lowest-earning occupations are the least exposed.</p>
+</li>
+<li>
+<p>AI’s boost to productivity <em>growth</em> is strongest in the early 2030s, with a peak annual contribution of 0.2 percentage points in 2032. After adoption saturates, growth reverts to trend. Because sectors that are more exposed to AI have faster trend TFP growth, sectoral shifts during the AI transition add a lasting 0.04 percentage point boost to aggregate growth.</p>
+</li>
+<li>
+<p>Compounded, TFP and GDP <em>levels</em> are 1.5% higher by 2035, nearly 3% by 2055, and 3.7% by 2075, meaning that AI leads to a permanent increase in the level of economic activity.</p>
+</li>
+<li>
+<p>Caution is required in interpreting these projections of AI’s impact, which are based on limited data on AI’s initial effects. Future data and developments in AI technology could lead to a significant change in these estimates.</p>
+</li>
+<li>
+<p>In ongoing work, PWBM is estimating the impact of AI on the federal budget. In very preliminary analysis, we estimate that AI could reduce deficits by $400 billion over the ten-year budget window between 2026 and 2035.</p>
+</li>
+</ul>
+<hr class="brief title-online">
+<div class="section">Introduction</div>
+<p>Generative artificial intelligence (AI) technologies such as large language models (LLMs) are increasingly being used to perform tasks that rely on digital tools and information processing. To gauge the implications for productivity growth, we combine the task-based framework developed by <a class="link" href="https://academic.oup.com/economicpolicy/article/40/121/13/7728473" rel="noopener" target="_blank">Acemoglu (2024)</a> with a projected adoption timeline informed by the historical diffusion of comparable technologies like the commercial web and cloud computing services. We also consider an expanded range and intensity of occupations impacted by generative AI.</p>
+<div class="section">Modeling AI’s Impact</div>
+<p>Acemoglu’s (2024) framework considers how AI will affect the different tasks performed by workers.<span class="fn"><a href="#fn:1" id="fnref:1">1</a></span> Generative AI tools may increase worker efficiency for some tasks, replace workers altogether by automating others, or cause the introduction of new tasks. Acemoglu shows that ultimately the impact of AI on total factor productivity (TFP) growth depends on two factors:</p>
+<ol>
+<li>
+<p>The share of economic activity impacted by AI tools.<span class="fn"><a href="#fn:2" id="fnref:2">2</a></span></p>
+</li>
+<li>
+<p>The cost savings from adopting AI tools.</p>
+</li>
+</ol>
+<p>We estimate these values based on recent studies of AI’s applicability to different tasks and outcomes for businesses that adopted generative AI tools.</p>
+<div class="section">Economic Activity Exposed to AI</div>
+<p>We define a job as exposed if at least 50 percent of the activities performed in that job could be automated by generative AI.<span class="fn"><a href="#fn:3" id="fnref:3">3</a></span> Drawing on <a class="link" href="https://www.science.org/doi/10.1126/science.adj0998" rel="noopener" target="_blank">Eloundou et al.’s (2024)</a> detailed classification of which tasks can be partly or fully automated with AI tools, we estimate that around 42 percent of current jobs are potentially exposed to AI. Table 1 shows our estimates of exposure to AI automation by type of occupation, based on SOC <em>major</em> groups. To support additional research on this topic, a <a class="link" href="/legacy/csv/supp_exposure_by_occupation.csv" rel="noopener" target="_blank">supplementary data file available for download</a> provides exposure estimates for 784 detailed occupational categories that are aggregated in Table 1.</p>
+<div class="estimate-container">
+<div class="button-container">
+<div class="table-title-container">
+<p class="table-title">
+        Table 1. Exposure to AI Automation by Aggregated Occupation Group
+      </p>
+</div>
+</div>
+<div class="table-container">
+<table class="table table-bordered table-striped budget-table break-container" id="table-1">
+<thead>
+<tr>
+<th>Occupation Group </th>
+<th>Exposure to AI Automation <br>(% of tasks) </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Office and Administrative Support Occupations </td>
+<td>75.5 </td>
+</tr>
+<tr>
+<td>Business and Financial Operations Occupations </td>
+<td>68.4 </td>
+</tr>
+<tr>
+<td>Computer and Mathematical Occupations </td>
+<td>62.6 </td>
+</tr>
+<tr>
+<td>Sales and Related Occupations </td>
+<td>60.1 </td>
+</tr>
+<tr>
+<td>Management Occupations </td>
+<td>49.9 </td>
+</tr>
+<tr>
+<td>Legal Occupations </td>
+<td>47.5 </td>
+</tr>
+<tr>
+<td>Arts, Design, Entertainment, Sports, and Media Occupations </td>
+<td>45.8 </td>
+</tr>
+<tr>
+<td>Architecture and Engineering Occupations </td>
+<td>40.7 </td>
+</tr>
+<tr>
+<td>Life, Physical, and Social Science Occupations </td>
+<td>31.0 </td>
+</tr>
+<tr>
+<td>Educational Instruction and Library Occupations </td>
+<td>29.5 </td>
+</tr>
+<tr>
+<td>Community and Social Service Occupations </td>
+<td>27.5 </td>
+</tr>
+<tr>
+<td>Healthcare Practitioners and Technical Occupations </td>
+<td>23.1 </td>
+</tr>
+<tr>
+<td>Protective Service Occupations </td>
+<td>20.7 </td>
+</tr>
+<tr>
+<td>Transportation and Material Moving Occupations </td>
+<td>20.0 </td>
+</tr>
+<tr>
+<td>Food Preparation and Serving Related Occupations </td>
+<td>18.1 </td>
+</tr>
+<tr>
+<td>Personal Care and Service Occupations </td>
+<td>17.5 </td>
+</tr>
+<tr>
+<td>Healthcare Support Occupations </td>
+<td>15.5 </td>
+</tr>
+<tr>
+<td>Production Occupations </td>
+<td>14.4 </td>
+</tr>
+<tr>
+<td>Installation, Maintenance, and Repair Occupations </td>
+<td>13.1 </td>
+</tr>
+<tr>
+<td>Farming, Fishing, and Forestry Occupations </td>
+<td>9.7 </td>
+</tr>
+<tr>
+<td>Construction and Extraction Occupations </td>
+<td>8.9 </td>
+</tr>
+<tr>
+<td>Building and Grounds Cleaning and Maintenance Occupations </td>
+<td>2.6 </td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="brief-chart-source">
+    Source: PWBM based on estimates from <a class="link" href="https://www.science.org/doi/10.1126/science.adj0998" rel="noopener" target="_blank">Eloundou et al.’s (2024)</a> and data from the <a class="link" href="https://www.bls.gov/oes/" rel="noopener" target="_blank">Bureau of Labor Statistics</a>.
+  </p>
+</div>
+<p>Figure 1 shows the distribution of employment by automation potential based on the categorization of tasks provided by Eloundou et al. (2024). For 29 percent of jobs, there is no potential to substitute AI for workers. For another 29 percent, AI could automate less than half of the activities required. Only around 1 percent of jobs are completely exposed to automation, meaning they could be performed entirely by AI without significant oversight from a human. However, for more than a quarter of U.S. employment, AI could perform between 90 and 99 percent of the work required with minimal oversight.</p>
+<div class="estimate-container">
+<div class="button-container">
+<div class="table-title-container">
+<p class="table-title">
+        Figure 1. Distribution of Employment by AI Automation Potential
+      </p>
+</div>
+</div>
+<div id="figure-1" style="width:100%; max-width:600px;">
+<pre aria-hidden="true" class="brief-data" id="data-fig1" style="display: none">category_label	fill_color	sort_order	emp_pct
+0%	not_exposed	0	29.35434322
+0-50%	not_exposed	1	28.60504372
+50-90%	ai_exposed	2	15.44754568
+90-99%	ai_exposed	3	25.48053792
+100%	ai_exposed	4	1.112529457
+</pre></div>
+<p class="brief-chart-source">
+    Source: PWBM based on estimates from <a class="link" href="https://www.science.org/doi/10.1126/science.adj0998" rel="noopener" target="_blank">Eloundou et al.’s (2024)</a> and data from the <a class="link" href="https://www.bls.gov/oes/" rel="noopener" target="_blank">Bureau of Labor Statistics</a>.<br>
+    Note: Estimates are based on employment data for 2024.
+  </p>
+</div>
+<p>To estimate the corresponding share of economic activity, each exposed job must be weighted by its earnings and by the percentage of the job that could be done by AI. Figure 2 plots the relationship between wages and exposure to automation at the occupation level. The points show the average share of tasks that can be performed by AI in each percentile of occupational wage distribution. The solid line shows the underlying relationship between AI exposure and occupational earnings at the detailed occupation level.</p>
+<p>Occupations at the bottom of the wage distribution are the least exposed to AI, since many of these jobs are predominantly manual labor or personal services. Exposure generally rises with earnings until the 80th-90th percentiles, which include programmers, engineers, and other professionals. In these relatively high-wage occupations, around half of the work could be performed by generative AI on average. This proportion falls sharply in the highest-earning occupations, which include business executives, athletes, and medical specialists.<span class="fn"><a href="#fn:4" id="fnref:4">4</a></span></p>
+<div class="estimate-container">
+<div class="button-container">
+<div class="table-title-container">
+<p class="table-title">
+        Figure 2. Exposure to Generative AI by Annual Wage Percentile
+      </p>
+</div>
+</div>
+<div id="figure-2" style="width:100%; max-width:600px;">
+<pre aria-hidden="true" class="brief-data" id="data-fig2" style="display: none">wage_bin	auto_score_pct	kde_auto_score_pct
+0	21.75732377	7.705803571
+1	19.27801724	8.626883079
+2	15.94551215	9.553711893
+3	9.182159326	10.48138234
+4	33.49041525	11.40500558
+5	17.50723623	12.31978509
+6	20.95517677	13.22108566
+7	22.6985834	14.10449643
+8	13.93983957	14.96588659
+9	29.29715049	15.80145267
+10	17.34012213	16.60775704
+11	24.09131196	17.38175716
+12	23.57677045	18.12082603
+13	10.71693396	18.82276414
+14	18.02753913	19.48580375
+15	15.79551489	20.10860652
+16	16.42430124	20.69025553
+17	47.28753092	21.23024294
+18	37.66347854	21.72845444
+19	27.99986306	22.18515155
+20	20.79443093	22.60095284
+21	14.14218588	22.9768147
+22	27.40364583	23.31401251
+23	35.87155388	23.61412237
+24	11.8006993	23.87900364
+25	28.55185905	24.1107823
+26	27.28824544	24.31183487
+27	14.49174922	24.48477255
+28	27.00491033	24.63242499
+29	42.10082498	24.75782337
+30	26.46078585	24.86418202
+31	33.12289026	24.95487809
+32	25.05364305	25.03342887
+33	20.899462	25.10346623
+34	28.34234078	25.16870807
+35	10.32008468	25.23292655
+36	18.89354402	25.2999132
+37	26.23605517	25.37344117
+38	27.63499949	25.45722493
+39	16.72500201	25.55487803
+40	22.95483984	25.66986959
+41	31.27267574	25.80548026
+42	31.86216375	25.9647586
+43	23.67865896	26.15047879
+44	16.54446248	26.36510053
+45	24.60694206	26.61073217
+46	7.705803571	26.88909783
+47	21.14912497	27.20150924
+48	12.07924583	27.54884314
+49	25.57778055	27.93152434
+50	22.86858974	28.34951524
+51	38.76365976	28.80231145
+52	13.96519544	29.28894383
+53	20.28468407	29.8079865
+54	31.04761905	30.35757046
+55	23.01333042	30.93540218
+56	34.07353992	31.53878655
+57	24.86696269	32.16465321
+58	22.84255113	32.80958541
+59	43.06876796	33.46985052
+60	30.55822709	34.14143105
+61	25.44352291	34.8200555
+62	36.84048972	35.50122806
+63	33.54115085	36.18025655
+64	31.97923753	36.85227809
+65	26.22559524	37.51228217
+66	40.75172956	38.15513112
+67	31.29199967	38.77557813
+68	57.49979589	39.3682833
+69	34.20954385	39.92782846
+70	19.87207927	40.44873172
+71	41.39281426	40.92546308
+72	52.16596832	41.35246218
+73	44.05546449	41.72415998
+74	51.80119959	42.03500566
+75	38.84152035	42.27950019
+76	47.37934121	42.45223784
+77	34.82921807	42.54795662
+78	32.47405438	42.5615982
+79	41.26059843	42.48837744
+80	45.67643309	42.32386122
+81	40.21001077	42.06405533
+82	38.21145812	41.70549807
+83	39.63584807	41.24535806
+84	48.96516331	40.68153349
+85	47.20828564	40.01274954
+86	46.78777604	39.23865018
+87	36.94833563	38.35988037
+88	47.36327569	37.37815475
+89	48.09683698	36.29630881
+90	39.42307407	35.11832917
+91	41.7208476	33.84935986
+92	48.0744354	32.49568232
+93	51.96757285	31.06466788
+94	43.26077084	29.56470213
+95	46.19388191	28.00508207
+96	36.44584295	26.39588765
+97	27.03157117	24.74783065
+98	22.07924212	23.07208468
+99	19.91839492	21.38010096
+</pre></div>
+<p class="brief-chart-source">
+    Source: PWBM based on estimates from <a class="link" href="https://www.science.org/doi/10.1126/science.adj0998" rel="noopener" target="_blank">Eloundou et al.’s (2024)</a> and data from the <a class="link" href="https://www.bls.gov/oes/" rel="noopener" target="_blank">Bureau of Labor Statistics</a>.<br>
+    Notes: The points show the average exposure to AI by percentile of the occupational annual wage distribution. The solid line is the kernel density of exposure to AI by annual wage percentile for 784 detailed occupations, scaled to the binned percentiles. Within occupations, tasks are considered as having zero exposure if less than 50 percent of the task components could be performed by AI. Estimates are based on data for 2021 to 2024 to account for volatility in annual wages. 
+  </p>
+</div>
+<p>Combining occupation-level employment, wages, and exposure, we estimate that 40 percent of current labor income is potentially exposed to automation by generative AI. This value is almost twice the value estimated by Acemoglu (2024); the differences are explained in the Appendix.<span class="fn"><a href="#fn:5" id="fnref:5">5</a></span> Following Acemoglu, we make two further assumptions: First, we assume the share of GDP exposed to AI is the same as the share of labor income. Second, we project that it will not be feasible and profitable to actually adopt AI tools for all exposed tasks. Based on the findings of <a class="link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4700751" rel="noopener" target="_blank">Svanberg et al. (2024)</a>, we assume that 23 percent of exposed tasks will eventually be automated.</p>
+<p>Putting it all together, we estimate that just under 10 percent of <em>current</em> GDP is likely to be impacted over time. We project this share will grow to around 15 percent over the next two decades as sectors that are more exposed grow faster than the rest of the economy and the proportion of tasks that can be profitably automated increases.</p>
+<div class="section">Task-Level Cost Savings from AI</div>
+<p>Based on studies of real-world generative AI applications, we assume labor cost savings of roughly 25 percent on average from adopting current AI tools. Table 2 lists several studies of AI adoption and summarizes their results. These studies find gains ranging from around 10 to 55 percent, with an average of around 25 percent. We project the average labor cost savings will grow from 25 to 40 percent over the coming decades.</p>
+<div class="estimate-container">
+<div class="button-container">
+<div class="table-title-container">
+<p class="table-title">
+        Table 2. Cost Savings from Adopting Generative AI Tools
+      </p>
+</div>
+</div>
+<div class="table-container">
+<table class="table table-bordered table-striped budget-table break-container" id="table-2">
+<thead>
+<tr>
+<th>Study </th>
+<th>Domain </th>
+<th>Outcome </th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a class="link" href="https://www.nber.org/papers/w31161" rel="noopener" target="_blank">Brynjolfsson et al. (2023)</a> </td>
+<td>Customer service with a generative AI assistant. </td>
+<td>14% increase in task completion rate. </td>
+</tr>
+<tr>
+<td><a class="link" href="https://papers.ssrn.com/abstract=5395709" rel="noopener" target="_blank">Jabarian and Henkel (2025)</a> </td>
+<td>Job interviews with a generative AI voice agent. </td>
+<td>17% increase in job starts; 18% increase in retention rate. </td>
+</tr>
+<tr>
+<td><a class="link" href="https://www.science.org/doi/10.1126/science.adh2586" rel="noopener" target="_blank">Noy and Zhang (2023)</a> </td>
+<td>Basic professional writing with ChatGPT-3.5. </td>
+<td>40% increase in speed; 18% increase in output quality. </td>
+</tr>
+<tr>
+<td><a class="link" href="https://arxiv.org/abs/2302.06590" rel="noopener" target="_blank">Peng et al. (2023)</a> </td>
+<td>JavaScript programming with GitHub Copilot. </td>
+<td>56% increase in speed. </td>
+</tr>
+<tr>
+<td><a class="link" href="https://papers.ssrn.com/abstract=4945566" rel="noopener" target="_blank">Cui et al. (2025)</a> </td>
+<td>Software development with GitHub Copilot. </td>
+<td>26% increase in task completion rate. </td>
+</tr>
+<tr>
+<td><a class="link" href="https://www.nber.org/papers/w30886" rel="noopener" target="_blank">Wiles et al.(2023)</a> </td>
+<td>Job applications with algorithmic resume writing assistance. </td>
+<td>8% increase in likelihood of hire. </td>
+</tr>
+<tr>
+<td><a class="link" href="https://www.ssrn.com/abstract=4573321" rel="noopener" target="_blank">Dell'Acqua et al. (2023)</a> </td>
+<td>Management consulting with GPT-4 (experimental setting) </td>
+<td>12% increase in task completion rate; 25% increase in speed. </td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="brief-chart-source">
+    Sources: See links in the first column.
+  </p>
+</div>
+<div class="section">The Timeline for AI Adoption</div>
+<p>AI’s impact on TFP depends on how quickly productivity-enhancing tools are actually adopted. Data on the diffusion of generative AI tools remains limited, but <a class="link" href="https://www.nber.org/papers/w32966" rel="noopener" target="_blank">Bick et al. (2025)</a> find that 26.4 percent of workers used generative AI at work in the second half of 2024, while 33.7 percent of adults used it outside of work. Using data from the <a class="link" href="https://sites.google.com/view/covid-rps" rel="noopener" target="_blank">Real-Time Population Survey</a> (RPS), they show that early adoption patterns of AI for work are broadly similar to the adoption of personal computers (PCs) in the early 1980s.<span class="fn"><a href="#fn:6" id="fnref:6">6</a></span></p>
+<p>Figure 3 compares these early AI adoption rates against historical diffusion measures for previous mass-market technologies: the PC, the internet, smartphones, and cloud computing. The first panel shows adoption at work and the second panel shows adoption outside of work. The horizontal axis shows the numbers of years since the launch of each technology’s first mass-market product – in generative AI’s case, the launch of OpenAI’s ChatGPT in 2022.</p>
+<div class="estimate-container">
+<div class="button-container">
+<div class="table-title-container">
+<p class="table-title">
+        Figure 3. Adoption of Generative AI and Previous Technologies
+      </p>
+</div>
+</div>
+<p class="panel-title">(a) At Work</p>
+<div id="figure-3a" style="width:100%; max-width:600px;">
+<img alt="Figure 3" src="/legacy/images/Figure-3a-emzz.svg">
+</div>
+<p class="panel-title">(b) Outside of Work</p>
+<div id="figure-3b" style="width:100%; max-width:600px;">
+<img alt="Figure 3" src="/legacy/images/Figure-3b-ca9x.svg">
+</div>
+<p class="brief-chart-source">
+    Sources: Real-Time Population Survey, Current Population Survey, Annual Business Survey, Pew Research Center, and PWBM based on Kalyani et al. (2024).<br>
+    Note: See the Appendix for the definitions of mass-market introduction and descriptions of each series. 
+  </p>
+</div>
+<p>Adoption of major new technologies in the workplace follows a remarkably consistent pattern. By the end of the first decade after technology’s introduction, between 40 and 50 percent of workers are using it. Adoption slows sharply but continues in the following decade. Historical experience of technology adoption outside of work is more varied but shows similar patterns. In both cases, the figures for generative AI use in 2024 from the RPS suggest somewhat faster adoption than previous technologies.</p>
+<div class="estimate-container">
+<div class="button-container">
+<div class="table-title-container">
+<p class="table-title">
+        Figure 4. Change in Employment Since 2021 by AI Automation Potential
+      </p>
+</div>
+</div>
+<div id="figure-4" style="vertical-align: middle; width:100%; max-width:600px;">
+<pre aria-hidden="true" class="brief-data" id="data-fig4" style="display: none">YEAR	category_label	sort_order	pct_change
+2021	0%	0	0
+2022	0%	0	5.468385107
+2023	0%	0	8.325515968
+2024	0%	0	9.898975767
+2021	0-50%	1	0
+2022	0-50%	1	5.290119879
+2023	0-50%	1	8.864128848
+2024	0-50%	1	11.53608508
+2021	50-90%	2	0
+2022	50-90%	2	5.830227695
+2023	50-90%	2	9.537026893
+2024	50-90%	2	11.88876313
+2021	90-99%	3	0
+2022	90-99%	3	4.190694715
+2023	90-99%	3	6.088199643
+2024	90-99%	3	6.532440466
+2021	100%	4	0
+2022	100%	4	1.932929508
+2023	100%	4	2.44898515
+2024	100%	4	-0.734282219
+</pre></div>
+<p class="brief-chart-source">
+    Source: PWBM based on estimates from <a class="link" href="https://www.science.org/doi/10.1126/science.adj0998" rel="noopener" target="_blank">Eloundou et al.’s (2024)</a> and data from the <a class="link" href="https://www.bls.gov/oes/" rel="noopener" target="_blank">Bureau of Labor Statistics</a>.
+  </p>
+</div>
+<p>Figure 4 presents suggestive evidence that AI adoption is already affecting the labor market. Calculating the change in employment since 2021 by level of exposure to AI (based on the Eloundou et al. classification), we find that job growth has stagnated in occupations with most AI automation potential. For jobs that can be performed entirely by generative AI, employment fell sharply in 2024 and was 0.75 percent lower than in 2021 (however, recall from Figure 1 that these jobs make up only around 1 percent of total employment). In occupations with high AI exposure (90 to 99 percent of tasks can be automated) the shift has been less dramatic, but employment growth has slowed significantly since 2022.<span class="fn"><a href="#fn:7" id="fnref:7">7</a></span></p>
+<div class="section">Generative AI’s Projected Impact on TFP</div>
+<p>Combining estimates of exposure, cost savings, and adoption, we project generative AI’s contribution to TFP growth over the next several decades. Figure 5 plots our projections. Despite examples of successful AI adoption such as those described in Table 2, we estimate that AI’s impact on TFP growth remains small today - 0.01 percentage points (pp) in 2025 - as most businesses have yet to deploy and gain experience with AI tools. Over the next decade, AI’s contribution will grow for three reasons:</p>
+<ul>
+<li>
+<p>Generative AI tools will increasingly be applied to tasks exposed to AI productivity gains.</p>
+</li>
+<li>
+<p>AI technologies will improve, increasing the potential cost savings from applying AI to a given task.</p>
+</li>
+<li>
+<p>The share of economic activity exposed to AI will rise due to long-running sectoral trends, with sectors relatively more exposed to AI (such as software development and professional services) growing faster than the rest of the economy.</p>
+</li>
+</ul>
+<p>We project that AI will boost TFP growth by 0.09pp in 2027, 0.18pp in 2030, and peak in the early 2030s at around 0.2pp. As new adoption slows in the 2030s due to declining remaining opportunities to employ additional AI tools productively, the impact on TFP growth diminishes to around 0.1pp by end of the decade and continues to shrink thereafter. We project that TFP growth will be persistently higher by a little less than 0.04pp even after adoption saturates and TFP growth returns to trend. This occurs because sectors that were more exposed to AI also have faster trend TFP growth, and those sectors will make up a larger share of the economy as a result of AI-driven productivity gains.</p>
+<div class="estimate-container">
+<div class="button-container">
+<div class="table-title-container">
+<p class="table-title">
+        Figure 5. Contribution of Generative AI to TFP Growth
+      </p>
+<p class="table-subtitle">
+        Percentage points
+      </p>
+</div>
+</div>
+<div id="figure-5" style="vertical-align: middle; width:100%; max-width:600px;">
+<pre aria-hidden="true" class="brief-data" id="data-fig5" style="display: none">year	value
+2025	0.010802786
+2026	0.047540123
+2027	0.090757899
+2028	0.118744222
+2029	0.15371562
+2030	0.179360364
+2031	0.193256977
+2032	0.196060982
+2033	0.192257829
+2034	0.184990589
+2035	0.174517689
+2036	0.161059678
+2037	0.144697917
+2038	0.128171601
+2039	0.110082595
+2040	0.091724666
+2041	0.075640517
+2042	0.062992858
+2043	0.054890094
+2044	0.050377588
+2045	0.048035456
+2046	0.046539723
+2047	0.045455927
+2048	0.045260591
+2049	0.04512266
+2050	0.044412418
+2051	0.043268051
+2052	0.042093501
+2053	0.041928716
+2054	0.041810551
+2055	0.040957377
+2056	0.039671456
+2057	0.038339403
+2058	0.038149917
+2059	0.038347493
+2060	0.038526317
+</pre></div>
+<p class="brief-chart-source">
+    Source: PWBM 
+  </p>
+</div>
+<p>Because these are growth effects, their cumulative impact – the impact on TFP levels – is what matters for living standards. Cumulating projected growth contributions implies that the level of TFP will be around 1.5% higher by 2035, 3% higher by 2055, and 3.7% higher by 2075 relative to a noAI path. Put differently, AI makes the economy permanently larger, but once adoption saturates, the ongoing <em>growth rate</em> itself returns to trend—aside from the small, persistent lift from sectors that benefit more from AI.</p>
+<p>The hump-shaped pattern in Figure 2 mirrors past digital technology diffusion waves: an initial acceleration as diffusion proceeds, then normalization as the new technology becomes ubiquitous. The ultimate scale of the economic gain is anchored by (i) how much activity is truly exposed and (ii) how large the tasklevel cost savings become. Our parameterization implies a material but not transformative macroeconomic effect under current evidence.</p>
+<div class="section">Limitations</div>
+<p>Given the early nature of generative AI, considerable caution is required when interpreting these projections. Currently, our analysis does not account for:</p>
+<ul>
+<li>
+<p>AI-driven changes in product quality, including potential decreases in product quality.</p>
+</li>
+<li>
+<p>The emergence of new products and labor tasks as a result of AI adoption.</p>
+</li>
+<li>
+<p>The potential impact of AI tools on innovation, which could feed back into TFP growth in either a positive or negative direction.</p>
+</li>
+</ul>
+<p>Our projections will be updated as more data and more information about these issues becomes available.</p>
+<hr class="brief">
+<div class="section" id="appendix-a">Appendix: Methodology</div>
+<div class="subsection">Generative AI’s Impact on TFP growth</div>
+<p>Following Acemoglu’s (2024) derivation, we project AI’s long run impact on TFP using the following relationship:</p>
+<p style="text-align: center; font-style: italic">Long run percentage change in TFP = GDP share of tasks impacted by AI × Percentage cost savings from AI</p>
+<p>Each of the two terms on the right hand side can be further broken down:</p>
+<p style="text-align: center; font-style: italic">GDP share of tasks impacted by AI = GDP share of tasks exposed to AI × Share of exposed tasks worth automating </p>
+<p style="text-align: center; font-style: italic">Percentage cost savings from AI = Percentage labor cost savings from AI × Labor’s share of income from exposed tasks </p>
+<p>We add a third term to Acemoglu’s expression to account for the adoption timeline:</p>
+<p style="text-align: center; font-style: italic">Percentage change in TFP = Long run percentage change in TFP × Generative AI adoption rate </p>
+<p>The adoption rate is defined relative to the universe of tasks that can be profitably automated using generative AI.</p>
+<div class="subsection">Exposure to Generative AI (Table 1)</div>
+<p>We estimate exposure to generative AI at the SOC 6-digit occupation level based on the automation exposure metric developed by <a class="link" href="https://www.science.org/doi/10.1126/science.adj0998" rel="noopener" target="_blank">Eloundou et al.’s (2024)</a>. This metric classifies tasks into one of five “T” categories based on what percentage of the task an AI could complete at high quality:<span class="fn"><a href="#fn:8" id="fnref:8">8</a></span></p>
+<ul>
+<li>
+<p>T0: 0 percent</p>
+</li>
+<li>
+<p>T1: 0-50 percent</p>
+</li>
+<li>
+<p>T2: 50-90 percent</p>
+</li>
+<li>
+<p>T3: 90-99 percent</p>
+</li>
+<li>
+<p>T4: 100 percent</p>
+</li>
+</ul>
+<p>To estimate the average exposure within each occupation, we take the following steps:</p>
+<ol>
+<li>
+<p>Define tasks in T0 and T1 (0 percent and 0-50 percent automation potential, respectively) as not exposed to generative AI.</p>
+</li>
+<li>
+<p>Assign a single numeric exposure value to each of the other three categories, equal to the midpoint of that category’s range: 70 percent for T2 (50-90 percent exposed), 95 percent for T3 (90-99 percent exposed), and 100 percent for T4.</p>
+</li>
+<li>
+<p>Aggregate from tasks to occupations by taking the average exposure value across all tasks performed in each occupation.</p>
+</li>
+</ol>
+<p>We obtain data on employment and annual wages from the Bureau of Labor Statistics’ <a class="link" href="https://www.bls.gov/oes/" rel="noopener" target="_blank">Occupational Employment and Wage Statistics</a> (OEWS). For a small number of occupations with irregular work schedules, OEWS does report an annual wage, only an hourly wage. In these cases, we use the American Community Survey to estimate the average number of hours worked per year.</p>
+<p>To obtain exposure estimates for the U.S. economy, we aggregate occupations based on total wage income in 2021 to 2024. We use multiple years of data to account for volatility in annual wages.</p>
+<div class="subsection">Differences from Acemoglu’s (2024) Exposure Estimate </div>
+<p>Though we follow the same general approach as Acemoglu (2024), our estimate of the share of GDP exposed to AI is 40 percent relative to his 20 percent. The difference comes from how we interpret Eloundou at al.’s automation exposure metric.</p>
+<p>As described above, we translate Eloundou at al.’s five categories into a numeric exposure value based on their original definitions in terms of the percentage of work that can be performed by AI. However, Eloundou at al. present another version of the metric in which they assign a numeric score to each category to facilitate comparisons with other quantities. As shown in Table A1, they assign values of 0, 0.25, 0.5, 0.75, and 1 to categories T0 through T4, respectively. This assignment treats each category as an equal increment of 0.25, rather than using the percentages from the original category definitions to quantify them.</p>
+<div class="estimate-container">
+<div class="button-container">
+<div class="table-title-container">
+<p class="table-title">
+        Table A1. Alternative Weights for Automation Categories
+      </p>
+</div>
+</div>
+<div class="table-container">
+<table class="table table-bordered table-striped budget-table break-container" id="table-a1">
+<thead>
+<tr>
+<th>Automation Category (Task  Exposure %) </th>
+<th>Eloundou et al. (2024) </th>
+<th>Acemoglu (2024) </th>
+<th>PWBM Baseline </th>
+<th>PWBM Expanded </th>
+</tr></thead>
+<tbody>
+<tr>
+<td>T0 (0%) </td>
+<td>0 </td>
+<td>0 </td>
+<td>0 </td>
+<td>0 </td>
+</tr>
+<tr>
+<td>T1 (0-50%) </td>
+<td>0.25 </td>
+<td>0 </td>
+<td>0 </td>
+<td>0.25 </td>
+</tr>
+<tr>
+<td>T2 (50-90%) </td>
+<td>0.5 </td>
+<td>0 </td>
+<td>0.7 </td>
+<td>0.7 </td>
+</tr>
+<tr>
+<td>T3 (90-99%) </td>
+<td>0.75 </td>
+<td>0.75 </td>
+<td>0.95 </td>
+<td>0.95 </td>
+</tr>
+<tr>
+<td>T4 (100%) </td>
+<td>1 </td>
+<td>1 </td>
+<td>1 </td>
+<td>1 </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Acemoglu interprets these scores as reflecting the percentage of work in each category that can be automated by AI and replaces them with values of 0 percent, 25 percent, 50 percent, 75 percent, and 100 percent. As in our approach, he considers a task to be exposed to AI if more than 50 percent of its components could be performed by generative AI. However, he interprets a score of 0.5 on the Eloundou at al. metric (category T2) as a task for which AI could do 50 percent of the work – rather than 50 to 90 percent as in Eloundou at al.’s original definition – and so excludes the T2 category from his definition of exposed tasks. Acemoglu’s measure of exposed tasks is therefore limited to categories T3 and T4, which contain tasks that could be at least 90 percent performed by AI, according to Eloundou at al.</p>
+<p>To combine tasks into occupations, Acemoglu weights tasks in each “T” category by its score value. Since he only includes categories T3 and T4, this amounts to giving tasks in T3 a weight of 75 percent relative to tasks in T4. Similarly, we aggregate tasks according their percentage automation potential, but assign a weight of 70 percent to tasks in T2 and 95 percent to tasks in T3, corresponding to the midpoints of the range of automation potential contained within each category.</p>
+<p>Hence, Acemoglu’s lower estimate of the GDP share exposed to AI reflects two major differences: 1) We consider a task to be exposed if AI could perform 50-90 percent of the task components, while Acemoglu treats these tasks as not exposed to AI; 2) We assign greater weight to exposed tasks in category T3, where AI could perform 90-99 percent of task components (we assign a weight of 95 percent vs. Acemoglu’s 75 percent).</p>
+<p>Finally, note that if we instead use Eloundou at al.’s original scores directly as weights, we obtain a GDP-weighted share of exposed tasks of about 38 percent – essentially the same as our 40 percent. Alternatively, if we expand our baseline approach and include tasks in category T1 with a weight of 0.25 as shown in the “PWBM Expanded” column of Table A1, our estimate rises to 48 percent (category T1 means AI can perform some of the task but less than 50 percent). This broader definition of exposure to AI implies a somewhat larger estimate of AI’s impact on TFP: an increase of 4.4 percent by 2075, compared with 3.7 percent in our baseline case.</p>
+<div class="subsection">Technology adoption </div>
+<p>The sources for the technology adoption series plotted in Figure 3 are as follows:</p>
+<ul>
+<li>
+<p><strong>PCs and Internet:</strong> <a class="link" href="https://www.census.gov/topics/population/computer-internet/library/publications.html" rel="noopener" target="_blank">Current Population Survey, Computer and Internet Use Supplement</a> (CPS CIU) – The CPS is a household survey that has periodically included questions about computer and internet use. Households are asked whether they have a computer at home or have the internet at home. Workers are asked whether they use a computer at work or use the internet at work. We report these shares directly in Figure 3.</p>
+</li>
+<li>
+<p><strong>Cloud computing, at work:</strong> <a class="link" href="https://www.census.gov/programs-surveys/abs/data/tables.html" rel="noopener" target="_blank">Annual Business Survey</a> (ABS) – The ABS is a survey of businesses that periodically includes questions about the use of certain technologies. Businesses are asked whether they use cloud computing as part of their production process or method. We report the share of total employment that is in firms indicating they use cloud computing in Figure 3.</p>
+</li>
+<li>
+<p><strong>Smartphone, at work:</strong> PWBM estimates based on <a class="link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4973549" rel="noopener" target="_blank">Kalyani et al.’s (2024)</a> <a class="link" href="https://www.techdiffusion.net/" rel="noopener" target="_blank">dataset</a> – We define “adoption” at the 4-digit NAICS industry level: an industry is considered to have adopted a technology if at least 2 percent of job postings in that industry include a reference to the technology.<span class="fn"><a href="#fn:9" id="fnref:9">9</a></span> The adoption rate we report in Figure 3 is the number of industries that have crossed this threshold, weighted by total job postings in that industry.</p>
+</li>
+<li>
+<p><strong>Smartphone, outside of work:</strong> <a class="link" href="https://www.pewresearch.org/internet/fact-sheet/mobile/" rel="noopener" target="_blank">Pew Research Center</a> – Pew surveys U.S. adults about whether they own their own smartphone. We report the share who do own a smartphone directly in Figure 3.</p>
+</li>
+<li>
+<p><strong>Generative AI:</strong> <a class="link" href="https://sites.google.com/view/covid-rps" rel="noopener" target="_blank">Real-Time Population Survey</a> (RPS) – The RPS is an online survey of households designed to be consistent with the CPS. Beginning in 2024, it included questions about use of generative AI modeled after the CPS CIU questions on PCs and the internet. We report the results directly in Figure 3.</p>
+</li>
+</ul>
+<p>For each technology, we define “mass-market introduction” as the launch of the first major mass-market product based on the technology. The products and corresponding years we identify for each technology are as follows:</p>
+<ul>
+<li>
+<p><strong>PCs:</strong> The IBM PC, released in 1981.</p>
+</li>
+<li>
+<p><strong>Internet:</strong> Netscape, which became the first widespread web browser and made an initial public offering in 1995.</p>
+</li>
+<li>
+<p><strong>Cloud computing:</strong> Amazon S3, launched in 2006.</p>
+</li>
+<li>
+<p><strong>Smartphone:</strong> The iPhone, released in 2007.</p>
+</li>
+<li>
+<p><strong>Generative AI:</strong> ChatGPT, released in 2022.</p>
+</li>
+</ul>
+<p>To project adoption of generative AI at work, we combine the adoption curves for the other four technologies, extract a common time component, and extrapolate the curve out to 35 years from mass-market introduction. Following the historical adoption pattern, we assume that generative AI will be almost fully incorporated into production within the next decade and a half, but that some new adoption continues at a gradual and diminishing pace over the following decades.</p>
+<p><br><br><i>
+This analysis was produced by <a class="link" href="http://budgetmodel.wharton.upenn.edu/experts/alexander-arnon">Alex Arnon</a> under the direction of <a class="link" href="http://budgetmodel.wharton.upenn.edu/faculty-director">Kent Smetters</a>. <a class="link" href="http://budgetmodel.wharton.upenn.edu/experts/vidisha-chowdhury">Vidisha Chowdhury</a> provided research assistance. <a class="link" href="http://budgetmodel.wharton.upenn.edu/experts/mariko-paulson">Mariko Paulson</a> prepared the brief for the website. We thank <a class="link" href="https://faculty-directory.dartmouth.edu/heidi-l-williams" rel="noopener" target="_blank">Heidi Williams</a> for feedback on an earlier version of this brief.
+</i>
+<br><br>
+<span class="media-contact">
+<b>Media (only):</b> For the fastest response, email us at <a class="link" href="mailto:inquiries-pwbm@wharton.upenn.edu"></a><a href="mailto:inquiries-pwbm@wharton.upenn.edu">inquiries-pwbm@wharton.upenn.edu</a>.<br>
+<b>All other responses:</b> Please use our <a class="link" href="https://budgetmodel.wharton.upenn.edu/contact">Contact Us</a>.<br>
+<b>Sign up for <a class="link" href="https://upenn.us12.list-manage.com/subscribe?u=c6764e92135b87bd9c4c895b7&#x26;id=a6aea914c8" rel="noopener" target="_blank">PWBM Breaking News, Alerts and Newsletter</a>.</b> Unsubscribe anytime.
+</span>
+<br><br></p>
+<div class="footnotes">
+<hr>
+<ol>
+<li class="footnote" id="fn:1">
+<p class="fnText">
+        Throughout this brief, we use the general term “AI” for convenience. However, our analysis is limited to generative AI tools such as LLMs.
+        <a class="reversefootnote" href="#fnref:1" title="return to article"> ↩</a>
+</p>
+</li>
+<li class="footnote" id="fn:2">
+<p class="fnText">
+        Specifically, the GDP share of tasks impacted by AI.
+        <a class="reversefootnote" href="#fnref:2" title="return to article"> ↩</a>
+</p>
+</li>
+<li class="footnote" id="fn:3">
+<p class="fnText">
+        Automation in this context includes processes that replace workers with generative AI tools and those that augment workers by enabling them to work more efficiently.
+        <a class="reversefootnote" href="#fnref:3" title="return to article"> ↩</a>
+</p>
+</li>
+<li class="footnote" id="fn:4">
+<p class="fnText">
+        This profile is strikingly similar to the pattern of actual AI adoption by earnings identified by <a class="link" href="https://www.nber.org/papers/w32966" rel="noopener" target="_blank">Bick et al. (2025)</a>.
+        <a class="reversefootnote" href="#fnref:4" title="return to article"> ↩</a>
+</p>
+</li>
+<li class="footnote" id="fn:5">
+<p class="fnText">
+        Acemoglu estimates that the exposed share of labor income is 20 percent. See the appendix for a discussion of the differences between the two estimates.
+        <a class="reversefootnote" href="#fnref:5" title="return to article"> ↩</a>
+</p>
+</li>
+<li class="footnote" id="fn:6">
+<p class="fnText">
+        The RPS is a proprietary online survey designed to be consistent with the official federal survey that provides data on unemployment and other aspects of the labor market.
+        <a class="reversefootnote" href="#fnref:6" title="return to article"> ↩</a>
+</p>
+</li>
+<li class="footnote" id="fn:7">
+<p class="fnText">
+        See also <a class="link" href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/" rel="noopener" target="_blank">Brynjolfsson et al. (2025)</a>, who find that employment is falling for the most exposed workers.
+        <a class="reversefootnote" href="#fnref:7" title="return to article"> ↩</a>
+</p>
+</li>
+<li class="footnote" id="fn:8">
+<p class="fnText">
+        See Eloundou et al.’s <a class="link" href="https://www.science.org/action/downloadSupplement?doi=10.1126%2Fscience.adj0998&#x26;file=science.adj0998_sm.pdf" rel="noopener" target="_blank">supplementary materials</a>. The exact bounds of each category are not clearly identified.
+        <a class="reversefootnote" href="#fnref:8" title="return to article"> ↩</a>
+</p>
+</li>
+<li class="footnote" id="fn:9">
+<p class="fnText">
+        We select a threshold of 2 percent in order to match adoption estimates based on the Kalyani et al. job postings data with adoption reported in the 2019 Annual Business Survey (ABS) for technologies included in both datasets. The ABS does not report adoption of smartphones generally, so our estimate for smartphones is not directly calibrated to any external source.
+        <a class="reversefootnote" href="#fnref:9" title="return to article"> ↩</a>
+</p>
+</li>
+</ol>
+</div><pre aria-hidden="true" class="brief-data" id="data-fig3" style="display: none">panel	years_since_start	label	value
+at work	3	PC (1984-2003)	24.6
+at work	8	PC (1984-2003)	36.8
+at work	12	PC (1984-2003)	45.8
+at work	16	PC (1984-2003)	49.8
+at work	20	PC (1984-2003)	54
+at work	22	PC (1984-2003)	56.1
+at work	2	Internet (1997-2003)	16.6
+at work	6	Internet (1997-2003)	38.9
+at work	8	Internet (1997-2003)	42.3
+at work	0	Smartphone (2007-2019)	8.9614877
+at work	3	Smartphone (2007-2019)	20.01965261
+at work	4	Smartphone (2007-2019)	23.55322086
+at work	5	Smartphone (2007-2019)	26.72824969
+at work	6	Smartphone (2007-2019)	29.2552313
+at work	7	Smartphone (2007-2019)	31.34105866
+at work	8	Smartphone (2007-2019)	33.08338801
+at work	9	Smartphone (2007-2019)	35.30182979
+at work	10	Smartphone (2007-2019)	37.58953234
+at work	11	Smartphone (2007-2019)	40.01818889
+at work	12	Smartphone (2007-2019)	42.58417606
+at work	12	Cloud computing (2018-2022)	52.8
+at work	16	Cloud computing (2018-2022)	54.2
+at work	2	Generative AI (2024)	26.4
+outside of work	3	PC (1984-2012)	8.2
+outside of work	8	PC (1984-2012)	15
+outside of work	12	PC (1984-2012)	22.9
+outside of work	16	PC (1984-2012)	36.6
+outside of work	19	PC (1984-2012)	51
+outside of work	20	PC (1984-2012)	56.3
+outside of work	22	PC (1984-2012)	61.8
+outside of work	26	PC (1984-2012)	69.7
+outside of work	28	PC (1984-2012)	74.1
+outside of work	29	PC (1984-2012)	76.7
+outside of work	30	PC (1984-2012)	75.6
+outside of work	31	PC (1984-2012)	78.9
+outside of work	2	Internet (1997-2012)	18
+outside of work	5	Internet (1997-2012)	41.5
+outside of work	6	Internet (1997-2012)	50.4
+outside of work	8	Internet (1997-2012)	54.7
+outside of work	12	Internet (1997-2012)	61.7
+outside of work	14	Internet (1997-2012)	68.7
+outside of work	15	Internet (1997-2012)	71.1
+outside of work	16	Internet (1997-2012)	71.7
+outside of work	17	Internet (1997-2012)	74.8
+outside of work	4	Smartphone (2011-2024)	35
+outside of work	5	Smartphone (2011-2024)	44.125
+outside of work	6	Smartphone (2011-2024)	54.28571429
+outside of work	7	Smartphone (2011-2024)	56.75
+outside of work	8	Smartphone (2011-2024)	68
+outside of work	9	Smartphone (2011-2024)	73
+outside of work	11	Smartphone (2011-2024)	77
+outside of work	12	Smartphone (2011-2024)	81
+outside of work	14	Smartphone (2011-2024)	85
+outside of work	16	Smartphone (2011-2024)	90
+outside of work	17	Smartphone (2011-2024)	91
+outside of work	2	Generative AI (2024)	33.7
+</pre> </div> </div> </div> </div>  <div class="mt-12 flex justify-center"> <a href="https://upenn.us12.list-manage.com/subscribe?u=c6764e92135b87bd9c4c895b7&id=a6aea914c8" target="_blank" rel="noopener noreferrer" class="subscribe-newsletter-button inline-block px-8 py-4 bg-[#8B0000] text-white font-bold uppercase tracking-wide rounded hover:bg-[#A00000] transition-colors focus:outline-none focus:ring-2 focus:ring-[#8B0000] focus:ring-offset-2" style="text-shadow: 0 1px 2px rgba(0,0,0,0.2);">
+SUBSCRIBE TO NEWSLETTER
+</a> </div><script type="module" src="/_astro/_slug_.astro_astro_type_script_index_0_lang.pwl_SNvS.js"></script>  </div> </article>   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <script src="/vendor/highcharts/highcharts.js"></script> <script src="/vendor/highcharts/highcharts-more.js"></script> <script src="/vendor/highcharts/dumbbell.js"></script> <script src="/vendor/highcharts/data.js"></script> <script src="/vendor/highcharts/annotations.js"></script> <script src="/vendor/highcharts/accessibility.js"></script> <script src="/vendor/highcharts/heatmap.js"></script> <script src="/vendor/highcharts/map.js"></script> <script src="/vendor/highcharts/us-all.js"></script> <script src="/_astro/charts.yz0tagXi.js"></script>  </main> <!-- Full-viewport overlays (e.g. certificate modals) belong here so `position: fixed` is not clipped by main. -->  <footer class="mt-16 border-t border-border bg-bg py-12"> <div class="mx-auto px-4 sm:px-6 lg:px-8 ">  <div class="flex flex-col items-center gap-4 text-center text-sm text-muted"> <p>&copy; 2026 PWBM. All rights reserved.</p> <nav aria-label="Footer navigation"> <div class="flex flex-wrap justify-center gap-6"> <a href="/" class="hover:text-fg">Home</a> <a href="/estimates" class="hover:text-fg">Estimates</a> <a href="/solutions" class="hover:text-fg">Policy Options</a> <a href="/privacy-policy" class="hover:text-fg">Privacy Policy</a> <button class="ot-sdk-show-settings hover:text-fg" type="button">Manage Cookies</button> <div class="hidden sm:flex flex-col items-start gap-0 text-sm"> <span>Learn</span> <a href="/working-papers" class="hover:text-fg pl-4">Working Papers</a> <a href="/model" class="hover:text-fg pl-4">Our Model</a> </div> <div class="hidden sm:flex flex-col items-start gap-0 text-sm"> <span>About</span> <a href="/team" class="hover:text-fg pl-4">Team</a> <a href="/a/kent-smetters" class="hover:text-fg pl-4">Faculty Director</a> </div> <div class="hidden sm:flex flex-col items-start gap-0 text-sm"> <span>Contact</span> <a href="/contact" class="hover:text-fg pl-4">General</a> <a href="/contact/analysis-request" class="hover:text-fg pl-4">Analysis Request</a> </div> <div class="hidden sm:flex flex-col items-start gap-0 text-sm"> <span>Penn</span> <a href="https://www.upenn.edu/" class="hover:text-fg pl-4">University</a> <a href="https://www.upenn.edu/about/privacy-policy" class="hover:text-fg pl-4">Privacy Policy</a> <a href="https://accessibility.web-resources.upenn.edu/get-help" class="hover:text-fg pl-4">Report Access</a> <a href="https://www.upenn.edu/about/disclaimer" class="hover:text-fg pl-4">Disclaimer</a> <a href="https://www.publicsafety.upenn.edu/contact/" class="hover:text-fg pl-4">Emergency Services</a> <a href="https://www.upenn.edu/about/report-copyright-infringement" class="hover:text-fg pl-4">Copyright Infringement</a> </div> </div> </nav> </div>  </div> </footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.ChkCRGv5.js"></script> </body> </html>

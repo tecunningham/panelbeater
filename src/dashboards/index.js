@@ -2,6 +2,7 @@ import { benchmarksDashboard } from "./benchmarks.js";
 import { curveBendingDashboard } from "./curve-bending.js";
 import { labsDashboard } from "./labs.js";
 import { financialsDashboard } from "./financials.js";
+import { econForecastsDashboard } from "./econ-forecasts.js";
 import { persuasionDashboard } from "./persuasion.js";
 import { rndDashboard } from "./r-and-d.js";
 
@@ -10,6 +11,7 @@ export const DASHBOARDS = [
   curveBendingDashboard,
   labsDashboard,
   financialsDashboard,
+  econForecastsDashboard,
   persuasionDashboard,
   rndDashboard,
 ];

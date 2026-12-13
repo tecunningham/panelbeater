@@ -1,0 +1,51 @@
+{
+  "id": "econ-forecasts",
+  "title": "Forecasts of AI's Effect on Economic Growth",
+  "short_title": "AI Economic Growth Forecasts",
+  "metric": "Medium-term excess annual growth from AI (GDP, GWP, TFP/MFP, or labor productivity over baseline)",
+  "unit": "percentage points/year (+pp/yr excess)",
+  "cadence": "event-driven",
+  "coverage": "2017-2026 (47 quantitative forecasts/scenarios, 6 qualitative stances, 9 empirical benchmarks)",
+  "as_of": "2026-12-13",
+  "source_name": "Primary papers, central banks & fiscal authorities, expert surveys, AI lab essays, and Tom Cunningham's compilation",
+  "source_url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+  "citation": "Compiled and expanded from Cunningham (2025/2026), EconVitals (Nov 2026), Karger et al. (2026 NBER w35046), OECD/Filippucci et al. (2025/2026), World Bank GEP (2026), Acemoglu (2024), Aghion & Bunel (2024), Korinek & Suh (2024), Jones & Tonetti (2026), Anthropic (2026), and official fiscal/central-bank baselines.",
+  "license": "CC-BY-4.0 / Fair-use research compilation (see individual archived primary sources)",
+  "method": "Structured version-controlled catalog (catalog.json) paired with 20 locally archived primary PDFs/HTMLs (SHA-256 tracked in sources/sources.json) and a deterministic offline builder (build.py) that computes geometric midpoints for uncentered ranges, links repeat forecasts by author/institution, and verifies verbatim quotes against extracted archive text. Strictly separates central forecasts/survey medians (filled circles) from scenarios, simulations, upper bounds, aspirational goals, and end-of-period rates (open circles).",
+  "limitations": [
+    "Estimates span different macro measures (GDP, GWP, TFP/MFP, labor productivity) and geographies (US, UK, Euro Area, World, India, South Korea, Canada, Australia, Japan, New Zealand); measures are explicitly tagged rather than rescaled via ad-hoc capital-deepening multipliers.",
+    "Several sources report 10-year cumulative level effects rather than annual growth rates; these are annualized linearly over the stated horizon and tagged is_implied=true.",
+    "Where a source reports only a range [low, high] without a central point (e.g., McKinsey 0.1-0.6%), excess_mid uses the geometric midpoint sqrt(low * high) for log-scale plotting; stated central points are preserved verbatim whenever given.",
+    "Pure 1-year AI capex GDP contributions (e.g., 2026 US investment buildout of 0.47-1.3 pp) are excluded from the main forecast timeline and reported separately in benchmarks.csv."
+  ],
+  "dashboards": [
+    "econ-forecasts"
+  ],
+  "files": [
+    {
+      "path": "forecasts.csv",
+      "role": "primary",
+      "description": "47 quantitative forecasts and scenarios of AI's medium-term excess annual growth effect with ranges, methodology tags, repeat-series IDs, verbatim quotes, and archive verification status."
+    },
+    {
+      "path": "qualitative.csv",
+      "role": "auxiliary",
+      "description": "6 notable qualitative or explicitly excluded official stances (Krugman 2023, Gans 2024, Karpathy 2025, FOMC/Powell 2026, European Commission 2026, Australian Treasury 2026)."
+    },
+    {
+      "path": "benchmarks.csv",
+      "role": "auxiliary",
+      "description": "9 historical growth benchmarks, realized 2024-2026 AI productivity estimates, capex GDP contributions, and market-implied benchmarks."
+    },
+    {
+      "path": "audit_report.csv",
+      "role": "auxiliary",
+      "description": "Automated offline quote-in-archive verification results for every quantitative forecast."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}
