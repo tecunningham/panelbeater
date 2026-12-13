@@ -323,7 +323,7 @@ export function renderZoomFrame({
       "div",
       { class: "figure-head" },
       el("h2", {}, title),
-      subtitle ? el("p", { class: "figure-subtitle" }, subtitle) : null
+      meta ? el("span", { class: "figure-subtitle" }, meta.unit) : null
     ),
     legendNode,
     plotHost,
@@ -383,7 +383,7 @@ export function renderZoomFrame({
     );
   }
 
-  const chrome = el(
+  const belowBar = el(
     "div",
     { class: "zoom-chrome" },
     el(
@@ -391,19 +391,20 @@ export function renderZoomFrame({
       { class: "zoom-chrome-left" },
       backAction
         ? el("button", { type: "button", class: "action-btn", onclick: backAction.onClick }, `← ${backAction.label}`)
-        : null
+        : null,
+      ...(controls || [])
     ),
     el("div", { class: "zoom-actions" }, actions)
   );
 
-  const controlsBar = controls && controls.length ? el("div", { class: "controls-bar" }, controls) : null;
+  const captionNode = subtitle ? el("p", { class: "figure-caption" }, subtitle) : null;
 
   const shell = el(
     "div",
     { class: "zoom-shell" },
-    chrome,
-    controlsBar,
     frameEl,
+    belowBar,
+    captionNode,
     renderLineageDrawer(meta, datasetId)
   );
 
@@ -448,20 +449,13 @@ export function renderPlaceholderZoom({
   return el(
     "div",
     { class: "zoom-shell" },
-    backAction
-      ? el(
-          "div",
-          { class: "zoom-chrome" },
-          el("button", { type: "button", class: "action-btn", onclick: backAction.onClick }, `← ${backAction.label}`)
-        )
-      : null,
     el(
       "section",
       { class: "figure-frame" },
       el(
         "div",
-        { class: "figure-head", style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" } },
-        el("div", {}, el("h2", {}, title), subtitle ? el("p", { class: "figure-subtitle" }, subtitle) : null),
+        { class: "figure-head" },
+        el("h2", {}, title),
         el("span", { class: "badge placeholder" }, "placeholder")
       ),
       el(
@@ -488,7 +482,15 @@ export function renderPlaceholderZoom({
           )
         )
       )
-    )
+    ),
+    backAction
+      ? el(
+          "div",
+          { class: "zoom-chrome" },
+          el("button", { type: "button", class: "action-btn", onclick: backAction.onClick }, `← ${backAction.label}`)
+        )
+      : null,
+    subtitle ? el("p", { class: "figure-caption" }, subtitle) : null
   );
 }
 

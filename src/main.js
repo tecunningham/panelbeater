@@ -30,7 +30,6 @@ function toggleTheme() {
 }
 
 function renderTopBar(activeDashId) {
-  const themeLabel = getEffectiveTheme() === "dark" ? "Light" : "Dark";
   return el(
     "header",
     { class: "topbar" },
@@ -51,11 +50,6 @@ function renderTopBar(activeDashId) {
             d.label
           )
         )
-      ),
-      el(
-        "div",
-        { class: "topbar-actions" },
-        el("button", { type: "button", class: "icon-btn", onclick: toggleTheme, title: "Toggle color theme" }, themeLabel)
       )
     )
   );
@@ -79,30 +73,45 @@ function renderSubBar(dashboard, activeTabId) {
               href: buildHash(dashboard.id, t.id),
               "aria-current": t.id === activeTabId ? "page" : null,
             },
-            t.label,
-            el("span", { class: "tab-kind" }, t.kind)
+            t.label
           )
         )
-      ),
-      el("span", { class: "subbar-meta" }, dashboard.description)
+      )
     )
   );
 }
 
 function renderFooter(datasetCount) {
+  const themeLabel = getEffectiveTheme() === "dark" ? "Light mode" : "Dark mode";
   return el(
     "footer",
     { class: "site-footer" },
     el(
       "div",
       { class: "site-footer-inner" },
-      el("span", {}, "panelbeater · static Observable Plot dashboards with versioned /datasets/<id>/ provenance"),
+      el("span", {}, "panelbeater"),
       el(
         "div",
         { class: "footer-links" },
         el("a", { href: buildHash("datasets") }, `Datasets (${datasetCount})`),
         el("a", { href: buildHash("scratch") }, `Scratch (${SCRATCH_COUNT})`),
-        el("a", { href: REPO_GITHUB_URL, target: "_blank", rel: "noopener" }, "GitHub ↗")
+        el("a", { href: REPO_GITHUB_URL, target: "_blank", rel: "noopener" }, "GitHub ↗"),
+        el(
+          "button",
+          {
+            type: "button",
+            onclick: toggleTheme,
+            style: {
+              border: 0,
+              background: "none",
+              padding: 0,
+              color: "inherit",
+              cursor: "pointer",
+              fontSize: "inherit",
+            },
+          },
+          themeLabel
+        )
       )
     )
   );

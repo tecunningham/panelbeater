@@ -440,6 +440,20 @@ async function renderBenchmarkFacets(container, params) {
   renderGrid();
 }
 
+function renderTimeHorizonTab(container) {
+  container.appendChild(
+    renderPlaceholderZoom({
+      title: "METR Task-Completion Time Horizon",
+      subtitle: "Length of software / reasoning tasks frontier models complete at 50% (or 80%) reliability over release date, on a log time axis with exponential doubling-time fit.",
+      plannedChart: "Log-scale time-series of 50% / 80% human-equivalent task duration (minutes to hours) with 95% confidence intervals, fixed lab hex colors, and fitted doubling-time trend line.",
+      targetDatasetId: "metr-time-horizon",
+      sourceHint: "METR task-length evaluations / metr.github.io/tom-dashboard",
+      plannedControls: ["Threshold (50% / 80%)", "Log / linear Y-axis", "Show 95% CI bars", "Lab filter pills", "Fit doubling-time window"],
+      notes: "Will also be reusable inside the Labs dashboard per-lab subtabs once /datasets/metr-time-horizon/ is vendored.",
+    })
+  );
+}
+
 function renderPerplexityTab(container) {
   container.appendChild(
     renderPlaceholderZoom({
@@ -457,10 +471,11 @@ function renderPerplexityTab(container) {
 export const benchmarksDashboard = {
   id: "benchmarks",
   label: "Benchmarks",
-  description: "Aggregate and benchmark-level model capability series (ECI log-odds, domain facets, perplexity).",
+  description: "Aggregate and benchmark-level model capability series (ECI log-odds, time horizon, domain facets, perplexity).",
   defaultTab: "eci",
   tabs: [
     { id: "eci", label: "ECI Log-Odds", kind: "zoom", render: renderEciTab },
+    { id: "time-horizon", label: "Time Horizon", kind: "zoom", render: renderTimeHorizonTab },
     { id: "facets", label: "All Benchmarks", kind: "facet", render: renderBenchmarkFacets },
     { id: "perplexity", label: "Perplexity", kind: "zoom", render: renderPerplexityTab },
   ],
