@@ -633,7 +633,7 @@ async function renderIndicesTab(container, params) {
   }
 
   const state = {
-    scale: ["aligned", "eci-native"].includes(params.scale) ? params.scale : "aligned",
+    scale: ["aligned", "all-ols", "eci-native"].includes(params.scale) ? params.scale : "aligned",
     lab: ["All", "Anthropic", "OpenAI", "Google DeepMind"].includes(params.lab) ? params.lab : "All",
     includeInternal: params.internal !== "0",
     frontierOnly: params.frontier !== "0",
@@ -650,6 +650,20 @@ async function renderIndicesTab(container, params) {
     ),
   };
   if (state.active.size === 0) MAIN_INDICES.forEach((k) => state.active.add(k));
+
+  const isOlsMapped = (idx) => {
+    if (state.scale === "all-ols") return idx !== "ECI";
+    if (state.scale === "aligned") return idx === "GCI" || idx === "MCI";
+    return false;
+  };
+  const fmtOlsEq = (idx) => {
+    const f = olsFits[idx];
+    if (!f || !Number.isFinite(f.a) || !Number.isFinite(f.b)) return `${idx}→ECI`;
+    const sign = f.b >= 0 ? "+" : "−";
+    const bStr = Math.abs(f.b) < 0.1 ? Math.abs(f.b).toFixed(3) : Math.abs(f.b).toFixed(2);
+    const r2Str = Number.isFinite(f.r2) ? `, R²=${f.r2.toFixed(2)}` : "";
+    return `${idx}: ${f.a.toFixed(1)}${sign}${bStr}·x (n=${f.n}${r2Str})`;
+  };
 
   let redrawMain = () => {};
   let redrawScatter = () => {};
@@ -675,52 +689,75 @@ async function renderIndicesTab(container, params) {
      SECTION 1: TIMELINE OVERLAY (ECI · AECI · OCI · GCI · MCI)
      ------------------------------------------------------------------------ */
   const legendWrap = el("div", {});
+  const makeIndexPill = (idx, dashed) => {
+    const on = state.active.has(idx);
+    const col = getIndexColor(idx);
+    const swatch = dashed
+      ? el("span", {
+          style: {
+            display: "inline-block",
+            width: "14px",
+            height: "0px",
+            borderTop: `2.2px dashed ${col}`,
+            verticalAlign: "middle",
+          },
+        })
+      : el("span", { class: "swatch", style: { background: col } });
+    return el(
+      "button",
+      {
+        type: "button",
+        class: "legend-pill",
+        "aria-pressed": String(on),
+        onclick: () => {
+          if (state.active.has(idx) && state.active.size > 1) state.active.delete(idx);
+          else state.active.add(idx);
+          rebuildLegend();
+          syncUrl();
+          redrawMain();
+        },
+      },
+      swatch,
+      INDEX_META[idx].label
+    );
+  };
+  const groupTag = (txt) =>
+    el("span", { style: { fontSize: "11px", color: "var(--muted)", fontWeight: 600, marginRight: "2px", whiteSpace: "nowrap" } }, txt);
+
   const rebuildLegend = () => {
     legendWrap.innerHTML = "";
     const visibleList = state.scale === "eci-native" ? ["ECI", "AECI", "OCI"] : MAIN_INDICES;
-    legendWrap.appendChild(
-      el(
-        "div",
-        { class: "legend-row" },
-        visibleList.map((idx) => {
-          const on = state.active.has(idx);
-          return el(
-            "button",
-            {
-              type: "button",
-              class: "legend-pill",
-              "aria-pressed": String(on),
-              onclick: () => {
-                if (state.active.has(idx) && state.active.size > 1) state.active.delete(idx);
-                else state.active.add(idx);
-                rebuildLegend();
-                syncUrl();
-                redrawMain();
-              },
-            },
-            el("span", { class: "swatch", style: { background: getIndexColor(idx) } }),
-            INDEX_META[idx].label
-          );
-        })
-      )
-    );
+    const nativeList = visibleList.filter((idx) => !isOlsMapped(idx));
+    const olsList = visibleList.filter((idx) => isOlsMapped(idx));
+    const items = [];
+    if (nativeList.length) {
+      items.push(groupTag(state.scale === "all-ols" ? "Reference (solid):" : "Native ECI scale (solid):"));
+      nativeList.forEach((idx) => items.push(makeIndexPill(idx, false)));
+    }
+    if (olsList.length) {
+      items.push(el("span", { style: { color: "var(--line)", margin: "0 4px" } }, "|"));
+      items.push(groupTag("OLS-mapped to ECI (dashed):"));
+      olsList.forEach((idx) => items.push(makeIndexPill(idx, true)));
+    }
+    legendWrap.appendChild(el("div", { class: "legend-row", style: { alignItems: "center" } }, items));
   };
   rebuildLegend();
 
   const zoom = renderZoomFrame({
     title: "Composite Capability Indices: ECI · AECI · OCI · GCI · MCI",
-    subtitle: `Epoch ECI, Anthropic AECI, OpenAI OCI (OECI), Google DeepMind GCI v2 (OLS-aligned via ${olsFits.GCI.n} shared Gemini models), and METR MCI (OLS-aligned via ${olsFits.MCI.n} shared models). Scroll below for pairwise index scatters, acceleration comparison (Q1), own-lab level bias (Q2), and own-lab acceleration drift (Q3).`,
+    subtitle: `How the Y-axis is aligned: ECI (Epoch), AECI (Anthropic), and OCI (OpenAI) are published natively on Epoch's shared ECI scale (anchored at 130/150 on shared reference models) and plotted untransformed (solid lines). GCI v2 (Google, native ~78–135) and MCI (METR, native ~−84–859) use different native units and are linearly mapped onto ECI via OLS on overlapping models (dashed lines): ${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}. Use "All OLS→ECI" to also OLS-realign AECI/OCI, or "Native ECI only" to hide rescaled indices. Scroll below for pairwise scatters and Q1–Q3 diagnostics.`,
     datasetId: "capability-indices",
     primaryFile: "data.csv",
     meta,
     legendNode: legendWrap,
-    footnote: "Unfilled circles = unreleased internal models",
+    footnote: `Solid = native ECI scale (untransformed) · Dashed = OLS-mapped to ECI (${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}) · Unfilled circles = unreleased internal models`,
     controls: [
       segmentedControl(
         "Scale",
         [
-          { value: "aligned", label: "ECI-aligned (all 5)" },
-          { value: "eci-native", label: "Native ECI-scale (ECI/AECI/OCI)" },
+          { value: "aligned", label: "Native ECI + OLS (all 5)" },
+          { value: "all-ols", label: "All OLS→ECI (5)" },
+          { value: "eci-native", label: "Native ECI only (3)" },
         ],
         state.scale,
         (v) => {
@@ -768,7 +805,8 @@ async function renderIndicesTab(container, params) {
         )
         .map((r) => ({
           ...r,
-          yPlot: state.scale === "aligned" ? alignScore(r) : r.score,
+          olsMapped: isOlsMapped(r.index),
+          yPlot: state.scale === "all-ols" ? alignScore(r, r.index !== "ECI") : state.scale === "aligned" ? alignScore(r, false) : r.score,
         }));
 
       const marks = [
@@ -795,6 +833,7 @@ async function renderIndicesTab(container, params) {
         const subset = base.filter((r) => r.index === idx);
         if (!subset.length) continue;
         const color = getIndexColor(idx);
+        const mapped = isOlsMapped(idx);
         const pub = subset.filter((r) => !r.is_internal);
         const intl = subset.filter((r) => r.is_internal);
         const fr = computeFrontier(state.includeInternal ? subset : pub, "yPlot");
@@ -806,6 +845,7 @@ async function renderIndicesTab(container, params) {
             y: "yPlot",
             stroke: color,
             strokeWidth: idx === "ECI" ? 2.8 : 2.1,
+            strokeDasharray: mapped ? "6,3" : null,
             strokeOpacity: state.showPiecewise ? 0.35 : 0.9,
           }),
           Plot.dot(pts, {
@@ -817,8 +857,10 @@ async function renderIndicesTab(container, params) {
             r: idx === "ECI" ? 4.0 : 3.6,
             tip: true,
             title: (d) =>
-              `${INDEX_META[d.index].label} — ${d.model} (${d.lab})\nDate: ${d.dateStr}\nNative score: ${d.score.toFixed(2)}${
-                d.index === "GCI" || d.index === "MCI" ? `\nECI-aligned: ${d.yPlot.toFixed(1)}` : ""
+              `${INDEX_META[d.index].label} — ${d.model} (${d.lab})\nDate: ${d.dateStr}\n${
+                d.olsMapped
+                  ? `Native ${d.index}: ${d.score.toFixed(2)} → ECI-aligned: ${d.yPlot.toFixed(1)} (OLS: ${fmtOlsEq(d.index)})`
+                  : `Native ECI score: ${d.score.toFixed(2)} (untransformed)`
               }\nSource: ${d.source}`,
           })
         );
@@ -848,10 +890,11 @@ async function renderIndicesTab(container, params) {
 
         if (fr.length) {
           const last = fr[fr.length - 1];
+          const baseLbl = mapped ? `${INDEX_META[idx].label} (OLS)` : INDEX_META[idx].label;
           const text =
             state.showPiecewise && postSlopeVal !== null
-              ? `${INDEX_META[idx].label} (${postSlopeVal.toFixed(1)}/yr)`
-              : INDEX_META[idx].label;
+              ? `${baseLbl} (${postSlopeVal.toFixed(1)}/yr)`
+              : baseLbl;
           endLabels.push({
             idx,
             color,
@@ -873,7 +916,11 @@ async function renderIndicesTab(container, params) {
               r: 4.5,
               tip: true,
               title: (d) =>
-                `${INDEX_META[d.index].label} (INTERNAL) — ${d.model}\nDate: ${d.dateStr}\nScore: ${d.score.toFixed(1)}\nSource: ${d.source}`,
+                `${INDEX_META[d.index].label} (INTERNAL) — ${d.model}\nDate: ${d.dateStr}\n${
+                  d.olsMapped
+                    ? `Native ${d.index}: ${d.score.toFixed(1)} → ECI-aligned: ${d.yPlot.toFixed(1)} (OLS)`
+                    : `Native ECI score: ${d.score.toFixed(1)} (untransformed)`
+                }\nSource: ${d.source}`,
             })
           );
         }
@@ -933,17 +980,24 @@ async function renderIndicesTab(container, params) {
         );
       }
 
+      const yAxisLabel =
+        state.scale === "eci-native"
+          ? "Native ECI points (130/150 anchor; untransformed)"
+          : state.scale === "all-ols"
+          ? "ECI points (all non-ECI indices OLS-mapped to ECI)"
+          : "ECI points (solid: native ECI · dashed: OLS-mapped)";
+
       return Plot.plot({
         width,
         height: 410,
         marginLeft: 60,
-        marginRight: state.showPiecewise ? 188 : 148,
+        marginRight: state.showPiecewise ? 216 : 178,
         marginTop: 18,
         marginBottom: 52,
         style: plotStyle(),
         x: { type: "utc", domain: [minDate, new Date(maxDateMs + 42 * 86400e3)], label: "Model release / evaluation date", labelAnchor: "center" },
         y: {
-          label: state.scale === "aligned" ? "Capability score (ECI-aligned scale)" : "Capability score (native ECI scale)",
+          label: yAxisLabel,
           labelAnchor: "center",
         },
         marks,
