@@ -27,7 +27,7 @@ Open `http://localhost:8000` and refresh after editing any file in `src/` or `da
 - **Two tab archetypes**:
   - **Facet view**: responsive grid of compact Observable Plot small multiples; clicking any card deep-links to its zoomed view.
   - **Zoomed view**: screenshot-ready figure frame with interactive controls (URL-synced), hover tooltips (`Plot.tip`), one-click **Copy link**, **PNG** export, **CSV** download, **GitHub** provenance link, and collapsible **Data lineage** drawer.
-- **Canonical visual language** (`src/theme.js`): fixed hex color per AI lab shared across all dashboards.
+- **Canonical visual language & style guide** ([`STYLE.md`](STYLE.md), [`src/theme.js`](src/theme.js)): fixed hex color per AI lab, clinical zero-fluff chrome, and upward-reading rotated y-axis labels (`labelAnchor: "center"`) by default across dashboards.
 - **Deep-linking** (`src/router.js`): hash routing (`#<dashboard>/<tab>?k=v`) preserves tab, filters, scale, and selected series in the URL.
 
 ## Dataset provenance & auditing (`/datasets/<id>/`)

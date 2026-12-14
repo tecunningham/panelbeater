@@ -1,0 +1,56 @@
+# Panelbeater Style Guide
+
+Visual, editorial, and Observable Plot conventions for all dashboards in `panelbeater`.
+
+> **General principle:** Every guideline below is a default, not a rigid rule. Deviate whenever a specific chart, data structure, or layout clearly reads better with an exception.
+
+---
+
+## 1. Axes & Labels
+
+- **Y-axis labels read upwards by default.** On standard vertical-y charts (time series, scatters, log-log plots, vertical bars), rotate the y-axis title `-90°` along the left axis using Observable Plot's centered anchor:
+  ```js
+  marginLeft: 62, // leave clearance between tick labels and rotated title (typically 56–68px)
+  y: {
+    label: "Metric name (units)",
+    labelAnchor: "center",
+    grid: true,
+  }
+  ```
+  - Choose `marginLeft` to fit both the widest y-axis tick label and the rotated axis title without collision (roughly `56–60px` for 2–3 character ticks like `0..100` or `1%..99%`; `62–68px` for wider ticks like `$600B`, `16 hr`, or `100K×`).
+  - **Sensible exceptions:**
+    - Horizontal bar charts, dumbbell charts, and forest plots with categorical y-axes (`y: { label: null }`).
+    - Compact small-multiple facet sparklines that omit y-axis titles (`y: { label: null }`) because the card header already states the metric and units.
+    - Dual-axis or custom-annotated panels where a horizontal top-left label or direct callout is clearer.
+- **Explicit measure names and units.** Both axes should state the concrete underlying quantity (e.g., `"Effective researchers (1971 = 1)"` rather than `"R&D"`, `"Human-equivalent task horizon (p50, log scale)"` rather than `"Score"`).
+- **Log-odds y-axes show percentages.** Never label log-odds ticks with raw logit values (`-2, 0, +2`); use `logitTicks()` and `fmtLogitPct()` from [`src/theme.js`](src/theme.js) so ticks read `1%, 10%, 50%, 90%, 99%`.
+- **Separate panels for non-commensurable y-axes.** When two series use different evaluation corpora, scales, or estimands (e.g., OpenAI vs. Anthropic perplexity, or AI-vs-human vs. AI-vs-neutral persuasion effects), place them in separate aligned panels rather than forcing a shared y-axis.
+
+---
+
+## 2. Plot Layout & Visual Hierarchy
+
+- **Clinical, zero-fluff chrome above plots.** Keep headers, titles, and controls compact so the chart appears immediately near the top of the viewport. Put methodology notes, caveats, downloads, and collapsible data-lineage drawers **below** the plot.
+- **Screenshot-ready zoomed views.** Every zoomed view should be self-explanatory in isolation (title, units, key reference lines, direct labels or compact legend, and bottom provenance bar with Copy link / PNG / CSV / GitHub links).
+- **Direct labels over legends where clean.** Prefer unobstructed end-of-line or inline labels (with light halo strokes and vertical collision relaxation) so readers can read implications directly off the chart without eye-tracking back and forth to a legend.
+- **Two tab archetypes:**
+  1. **Facet view** (default for most dashboards): responsive small-multiple grid surfacing the key series at a glance; clicking any card deep-links into its zoomed view.
+  2. **Zoomed view**: full-width interactive plot with URL-synced controls (`replaceParams`) and hover tooltips (`Plot.tip`).
+- **Equal-magnitude geometry when comparing elasticities/ratios.** For log-log scaling plots (such as R&D vs. progress), enforce equal pixel-per-decade geometry (`1:1` square plot area so `45°` corresponds to elasticity `β = 1`), using a zoomed inset panel when outliers (e.g., Moore's Law) compress other series.
+- **Monotonic defaults for curve-bending.** Default real-world progress series to cumulative/monotonic quantities oriented so upward movement means more capability or improvement (inverting error/loss metrics when helpful, with clear axis wording).
+
+---
+
+## 3. Color & Typography
+
+- **Canonical lab palette (`src/theme.js`).** Always resolve AI lab colors via `getLabColor(lab)` (`LAB_COLORS`) so every lab keeps the exact same hex color across every dashboard.
+- **Shared theme helper.** Always pass `style: plotStyle()` (or `plotStyle(true)` for compact facet cards) from [`src/theme.js`](src/theme.js) and read theme tokens via `getPlotTheme()`.
+- **Editorial tone.** Clinical, concise, academic-economist prose. No promotional language, decorative KPI cards, or speculative narrative fluff.
+
+---
+
+## 4. Observable Plot Implementation Notes
+
+- **Never pass accessor functions to `r`, `strokeWidth`, `dx`, or `dy`** in Observable Plot marks (Observable Plot treats functions on those channels unexpectedly or throws); split marks by group with constant scalar values instead.
+- **Never use `Plot.tickY` on continuous `utc` x-scales**; use `Plot.ruleY` or `Plot.dot` as appropriate.
+- **Preserve deep-linkability.** Sync non-default view state (filters, scale, selected series) to URL hash query parameters via `replaceParams()`.

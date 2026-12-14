@@ -254,13 +254,13 @@ function renderLabEciZoom(container, labName, meta, models, params) {
       return Plot.plot({
         width,
         height: 400,
-        marginLeft: 50,
+        marginLeft: 58,
         marginRight: 20,
         marginTop: 14,
         marginBottom: 34,
         style: plotStyle(),
         x: { type: "utc", label: "Release date" },
-        y: { label: "ECI score" },
+        y: { label: "ECI score", labelAnchor: "center" },
         marks,
       });
     },
@@ -333,13 +333,13 @@ function renderLabDomainsZoom(container, labName, meta, scores, params) {
         .map((s) => ({ ...s, yVal: state.scale === "logodds" ? logit(s.score) : s.score * 100 }));
       const yConfig =
         state.scale === "logodds"
-          ? { label: "Benchmark accuracy (log-odds scale)", domain: [logit(0.008), logit(0.992)], ticks: logitTicks(false), tickFormat: fmtLogitPct }
-          : { label: "Benchmark accuracy (%)", domain: [0, 100], tickFormat: (v) => `${v}%` };
+          ? { label: "Benchmark accuracy (log-odds scale)", labelAnchor: "center", domain: [logit(0.008), logit(0.992)], ticks: logitTicks(false), tickFormat: fmtLogitPct }
+          : { label: "Benchmark accuracy (%)", labelAnchor: "center", domain: [0, 100], tickFormat: (v) => `${v}%` };
 
       return Plot.plot({
         width,
         height: 400,
-        marginLeft: 54,
+        marginLeft: 62,
         marginRight: 20,
         marginTop: 14,
         marginBottom: 34,

@@ -173,7 +173,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
       return Plot.plot({
         width,
         height: 410,
-        marginLeft: 60,
+        marginLeft: 64,
         marginRight: 24,
         marginTop: 18,
         marginBottom: 40,
@@ -184,6 +184,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           reverse: invertDown,
           tickFormat: fmtCompactVal,
           label: `${smeta.ylabel || smeta.title}${invertDown ? " (inverted: up = better)" : ""}`,
+          labelAnchor: "center",
           grid: true,
         },
         marks: [
@@ -586,13 +587,13 @@ async function renderCyberTab(container, params) {
           return Plot.plot({
             width,
             height: 390,
-            marginLeft: 50,
+            marginLeft: 60,
             marginRight: 18,
             marginTop: 14,
             marginBottom: 34,
             style: plotStyle(),
             x: { type: "utc", label: "Quarter" },
-            y: { label: "Cumulative vulnerabilities disclosed" },
+            y: { label: "Cumulative vulnerabilities disclosed", labelAnchor: "center" },
             marks: [
               Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
               Plot.areaY(filtered, {
@@ -630,13 +631,13 @@ async function renderCyberTab(container, params) {
         return Plot.plot({
           width,
           height: 390,
-          marginLeft: 50,
+          marginLeft: 60,
           marginRight: 18,
           marginTop: 14,
           marginBottom: 34,
           style: plotStyle(),
           x: { type: "utc", label: "Quarter" },
-          y: { label: "Cumulative vulnerabilities disclosed" },
+          y: { label: "Cumulative vulnerabilities disclosed", labelAnchor: "center" },
           color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
           marks: [
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
@@ -671,13 +672,13 @@ async function renderCyberTab(container, params) {
         return Plot.plot({
           width,
           height: 390,
-          marginLeft: 46,
+          marginLeft: 58,
           marginRight: 18,
           marginTop: 14,
           marginBottom: 34,
           style: plotStyle(),
           x: { type: "utc", label: "Quarter" },
-          y: { label: "Vulnerabilities disclosed / quarter" },
+          y: { label: "Vulnerabilities disclosed / quarter", labelAnchor: "center" },
           marks: [
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
             Plot.rectY(filtered, {
@@ -700,13 +701,13 @@ async function renderCyberTab(container, params) {
       return Plot.plot({
         width,
         height: 390,
-        marginLeft: 46,
+        marginLeft: 58,
         marginRight: 18,
         marginTop: 14,
         marginBottom: 34,
         style: plotStyle(),
         x: { type: "utc", label: "Quarter" },
-        y: { label: "Vulnerabilities disclosed / quarter" },
+        y: { label: "Vulnerabilities disclosed / quarter", labelAnchor: "center" },
         color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
         marks: [
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
@@ -798,7 +799,7 @@ async function renderMathProblemsTab(container, params) {
       return Plot.plot({
         width,
         height: 390,
-        marginLeft: 52,
+        marginLeft: 62,
         marginRight: 20,
         marginTop: 16,
         marginBottom: 36,
@@ -806,6 +807,7 @@ async function renderMathProblemsTab(container, params) {
         x: { type: "utc", label: "Snapshot date" },
         y: {
           label: state.mode === "counts" ? "Problems (cumulative stock)" : "Share of catalogued problems (%)",
+          labelAnchor: "center",
           domain: state.mode === "pct" ? [0, 100] : [0, Math.max(...rows.map((r) => r.total_problems)) * 1.06],
         },
         color: {
@@ -935,7 +937,7 @@ async function renderOptimizationTab(container, params) {
       return Plot.plot({
         width,
         height: 400,
-        marginLeft: 54,
+        marginLeft: 64,
         marginRight: 20,
         marginTop: 14,
         marginBottom: 34,
@@ -947,6 +949,7 @@ async function renderOptimizationTab(container, params) {
             state.metric === "speedup"
               ? "Training speedup vs baseline (×, higher = faster)"
               : "Training time (minutes, lower = faster)",
+          labelAnchor: "center",
           tickFormat: state.metric === "speedup" ? (v) => `${v}×` : undefined,
         },
         marks: [
@@ -1130,7 +1133,7 @@ async function renderForecastsTab(container, params) {
       return Plot.plot({
         width,
         height: 410,
-        marginLeft: 56,
+        marginLeft: 62,
         marginRight: 24,
         marginTop: 18,
         marginBottom: 40,
@@ -1141,6 +1144,7 @@ async function renderForecastsTab(container, params) {
           label: isBrier
             ? `Brier score — ${state.split} (inverted: up = lower error)`
             : `Difficulty-adjusted accuracy — ${state.split} (higher = better)`,
+          labelAnchor: "center",
         },
         marks,
       });

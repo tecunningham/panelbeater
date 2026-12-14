@@ -886,7 +886,7 @@ async function renderTimeSeriesView(container, params) {
       width,
       height: 440,
       marginTop: 22,
-      marginLeft: 58,
+      marginLeft: 62,
       marginRight: 20,
       marginBottom: 42,
       style: plotStyle(false),
@@ -898,7 +898,7 @@ async function renderTimeSeriesView(container, params) {
             ? "Experiment exposure date (never publication date; horizontal bars = fieldwork range)"
             : "Model release date",
       },
-      y: { label: yLabel, domain: [yMin - yPad, yMax + yPad], nice: true },
+      y: { label: yLabel, labelAnchor: "center", domain: [yMin - yPad, yMax + yPad], nice: true },
       marks,
     });
 
@@ -1181,7 +1181,7 @@ async function renderModelComparisonView(container, params) {
     return Plot.plot({
       width,
       height: 440,
-      marginLeft: 56,
+      marginLeft: 62,
       marginRight: 28,
       marginBottom: 42,
       style: plotStyle(false),
@@ -1198,6 +1198,7 @@ async function renderModelComparisonView(container, params) {
           state.ymode === "scale_100"
             ? "Persuasion effect vs neutral control (0–100 policy attitude points)"
             : "Standardized effect vs neutral control (SD; see protocol notes for SD basis)",
+        labelAnchor: "center",
       },
       marks,
     });
@@ -1951,7 +1952,7 @@ async function renderPersistenceView(container, params) {
       width,
       height: 440,
       marginTop: 20,
-      marginLeft: 58,
+      marginLeft: 62,
       marginRight: 185,
       marginBottom: 42,
       style: plotStyle(false),
@@ -1966,6 +1967,7 @@ async function renderPersistenceView(container, params) {
           state.mode === "retained"
             ? "Fraction of initial effect retained (%)"
             : "Absolute treatment effect (0–100 scale pts / pp)",
+        labelAnchor: "center",
         domain: yDom,
         nice: true,
       },

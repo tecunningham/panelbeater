@@ -40,13 +40,13 @@ const SCRATCH_PAGES = [
           return Plot.plot({
             width,
             height: 360,
-            marginLeft: 46,
+            marginLeft: 56,
             marginRight: 18,
             marginTop: 18,
             marginBottom: 36,
             style: plotStyle(),
             x: { label: "Release year", tickFormat: "d" },
-            y: { label: "Models in ECI dataset" },
+            y: { label: "Models in ECI dataset", labelAnchor: "center" },
             marks: [
               Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
               Plot.barY(

@@ -1,8 +1,8 @@
 /**
- * Canonical visual language for panelbeater:
+ * Canonical visual language for panelbeater (see STYLE.md):
  * - Fixed hex colors per AI lab across all dashboards
  * - Fixed domain/area palette
- * - Observable Plot shared theme helper
+ * - Observable Plot shared theme helper & upward-reading y-axis defaults
  */
 
 export const REPO_SLUG = "tecunningham/panelbeater";
@@ -117,6 +117,11 @@ export function plotStyle(compact = false) {
     overflow: "visible",
   };
 }
+
+/** Default y-axis orientation: rotated upward-reading label along the left axis (see STYLE.md). */
+export const Y_AXIS_DEFAULTS = Object.freeze({
+  labelAnchor: "center",
+});
 
 export function parseQuarterToDate(qstr) {
   const m = /^(\d{4})-Q([1-4])$/.exec(String(qstr || "").trim());

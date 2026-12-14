@@ -293,13 +293,13 @@ async function renderEciTab(container, params) {
         const yMax = bRows.length ? Math.max(...bRows.map((d) => d.yVal)) : logit(0.99);
         const yAxis =
           state.scale === "logodds"
-            ? { label: `${state.bench} — accuracy (log-odds)`, ticks: logitTicks(false, yMin, yMax), tickFormat: fmtLogitPct }
-            : { label: `${state.bench} — accuracy (%)`, domain: [0, 100], tickFormat: (v) => `${v}%` };
+            ? { label: `${state.bench} — accuracy (log-odds)`, labelAnchor: "center", ticks: logitTicks(false, yMin, yMax), tickFormat: fmtLogitPct }
+            : { label: `${state.bench} — accuracy (%)`, labelAnchor: "center", domain: [0, 100], tickFormat: (v) => `${v}%` };
 
         return Plot.plot({
           width,
           height: 440,
-          marginLeft: 54,
+          marginLeft: 60,
           marginRight: 20,
           marginTop: 14,
           marginBottom: 34,
@@ -356,12 +356,14 @@ async function renderEciTab(container, params) {
           ticks: logitTicks(false, -4.7, 4.7),
           tickFormat: fmtLogitPct,
           label: "Benchmark score (log-odds scale)",
+          labelAnchor: "center",
         }),
         Plot.axisY({
           anchor: "right",
           ticks: eciTicks.map(eciToLogit),
           tickFormat: (z) => String(Math.round(logitToEci(z))),
           label: "Aggregate ECI",
+          labelAnchor: "center",
         }),
       ];
 
@@ -458,8 +460,8 @@ async function renderEciTab(container, params) {
       return Plot.plot({
         width,
         height: 460,
-        marginLeft: 56,
-        marginRight: 52,
+        marginLeft: 62,
+        marginRight: 62,
         marginTop: 14,
         marginBottom: 34,
         style: plotStyle(),
@@ -934,7 +936,7 @@ async function renderIndicesTab(container, params) {
       return Plot.plot({
         width,
         height: 410,
-        marginLeft: 52,
+        marginLeft: 60,
         marginRight: state.showPiecewise ? 188 : 148,
         marginTop: 18,
         marginBottom: 40,
@@ -942,6 +944,7 @@ async function renderIndicesTab(container, params) {
         x: { type: "utc", domain: [minDate, new Date(maxDateMs + 42 * 86400e3)], label: "Model release / evaluation date" },
         y: {
           label: state.scale === "aligned" ? "Capability score (ECI-aligned scale)" : "Capability score (native ECI scale)",
+          labelAnchor: "center",
         },
         marks,
       });
@@ -1185,13 +1188,13 @@ async function renderIndicesTab(container, params) {
       return Plot.plot({
         width,
         height: 410,
-        marginLeft: 56,
+        marginLeft: 60,
         marginRight: 28,
         marginTop: 18,
         marginBottom: 42,
         style: plotStyle(),
         x: { domain: [lo, hi], label: `${INDEX_META[state.scatterX].label} (ECI-aligned)`, grid: true },
-        y: { domain: [lo, hi], label: `${INDEX_META[state.scatterY].label} (ECI-aligned)`, grid: true },
+        y: { domain: [lo, hi], label: `${INDEX_META[state.scatterY].label} (ECI-aligned)`, labelAnchor: "center", grid: true },
         marks: [
           Plot.line(
             [
@@ -2448,7 +2451,7 @@ async function renderTimeHorizonTab(container, params) {
         return Plot.plot({
           width,
           height: 440,
-          marginLeft: 58,
+          marginLeft: 66,
           marginRight: 165,
           marginTop: 18,
           marginBottom: 44,
@@ -2461,11 +2464,13 @@ async function renderTimeHorizonTab(container, params) {
                 ticks,
                 tickFormat: fmtMinutes,
                 label: `Human-equivalent task horizon (${rowsAll[0].reliability}, log scale)`,
+                labelAnchor: "center",
               }
             : {
                 domain: [0, maxHi * 1.1],
                 tickFormat: fmtMinutes,
                 label: `Human-equivalent task horizon (${rowsAll[0].reliability})`,
+                labelAnchor: "center",
               },
           marks,
         });

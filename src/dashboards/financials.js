@@ -311,15 +311,15 @@ async function renderRevenueTab(container, params) {
       return Plot.plot({
         width,
         height: 440,
-        marginLeft: 56,
+        marginLeft: 72,
         marginRight: 30,
         marginTop: 18,
         marginBottom: 40,
         style: plotStyle(),
         x: { type: "utc", label: "Date", grid: true },
         y: isLog
-          ? { type: "log", domain: [0.5, Math.max(150, ...rows.map((r) => r.val)) * 1.4], ticks: [1, 3, 10, 30, 100, 300], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B, log)", grid: true }
-          : { domain: [0, Math.max(...rows.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B)", grid: true },
+          ? { type: "log", domain: [0.5, Math.max(150, ...rows.map((r) => r.val)) * 1.4], ticks: [1, 3, 10, 30, 100, 300], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B, log)", labelAnchor: "center", grid: true }
+          : { domain: [0, Math.max(...rows.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B)", labelAnchor: "center", grid: true },
         marks: [
           Plot.line(rows, {
             x: "date",
@@ -430,13 +430,13 @@ async function renderCapexTab(container, params) {
         return Plot.plot({
           width,
           height: 440,
-          marginLeft: 58,
+          marginLeft: 66,
           marginRight: 30,
           marginTop: 18,
           marginBottom: 40,
           style: plotStyle(),
           x: { type: "utc", label: "Date", grid: true },
-          y: { type: "log", ticks: [1, 3, 10, 30, 100, 300, 600], tickFormat: (d) => `$${d}B`, label: "Annualized rate ($B, log)", grid: true },
+          y: { type: "log", ticks: [1, 3, 10, 30, 100, 300, 600], tickFormat: (d) => `$${d}B`, label: "Annualized rate ($B, log)", labelAnchor: "center", grid: true },
           marks: [
             Plot.line(topline, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.2 }),
             Plot.dot(topline, {
@@ -502,13 +502,13 @@ async function renderCapexTab(container, params) {
       return Plot.plot({
         width,
         height: 440,
-        marginLeft: 58,
+        marginLeft: 66,
         marginRight: 28,
         marginTop: 18,
         marginBottom: 40,
         style: plotStyle(),
         x: { type: "utc", label: "Quarter end", grid: true },
-        y: { tickFormat: (d) => `$${d}B`, label: yLabel, grid: true },
+        y: { tickFormat: (d) => `$${d}B`, label: yLabel, labelAnchor: "center", grid: true },
         marks,
       });
     },
@@ -563,15 +563,15 @@ async function renderValuationsTab(container, params) {
       return Plot.plot({
         width,
         height: 440,
-        marginLeft: 58,
+        marginLeft: 80,
         marginRight: 28,
         marginTop: 18,
         marginBottom: 40,
         style: plotStyle(),
         x: { type: "utc", label: "Round / disclosure date", grid: true },
         y: isLog
-          ? { type: "log", domain: [0.5, Math.max(1000, ...valuations.map((r) => r.val)) * 1.5], ticks: [1, 3, 10, 30, 100, 300, 1000], tickFormat: (d) => `$${d}B`, label: "Post-money valuation ($B, log)", grid: true }
-          : { domain: [0, Math.max(...valuations.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Post-money valuation ($B)", grid: true },
+          ? { type: "log", domain: [0.5, Math.max(1000, ...valuations.map((r) => r.val)) * 1.5], ticks: [1, 3, 10, 30, 100, 300, 1000], tickFormat: (d) => `$${d}B`, label: "Post-money valuation ($B, log)", labelAnchor: "center", grid: true }
+          : { domain: [0, Math.max(...valuations.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Post-money valuation ($B)", labelAnchor: "center", grid: true },
         marks: [
           Plot.line(valuations, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.3 }),
           Plot.dot(valuations, {
@@ -707,13 +707,13 @@ async function renderInferenceCostsTab(container, params) {
       return Plot.plot({
         width,
         height: 440,
-        marginLeft: 58,
+        marginLeft: 64,
         marginRight: 28,
         marginTop: 18,
         marginBottom: 40,
         style: plotStyle(),
         x: state.xMode === "eci" ? { label: "Epoch ECI score" } : { type: "utc", label: "Model release date" },
-        y: { type: "log", label: "Relative benchmark-run cost index (log scale)" },
+        y: { type: "log", label: "Relative benchmark-run cost index (log scale)", labelAnchor: "center" },
         marks,
       });
     },

@@ -424,7 +424,7 @@ function renderTimelineTab(bundle, params) {
     }));
 
     const height = Math.max(460, Math.min(580, Math.round(width * 0.48)));
-    const marginLeft = 58;
+    const marginLeft = 64;
     const marginRight = 24;
     const marginTop = 20;
     const marginBottom = 42;
@@ -664,6 +664,7 @@ function renderTimelineTab(bundle, params) {
             ticks: [0.1, 0.3, 1, 3, 10, 30],
             tickFormat: (d) => `${d >= 1 ? d : d}%`,
             label: "Excess annual growth from AI (+pp/yr, log scale)",
+            labelAnchor: "center",
             grid: true,
           }
         : {
@@ -671,6 +672,7 @@ function renderTimelineTab(bundle, params) {
             domain: yDomain,
             tickFormat: (d) => `+${d}%`,
             label: "Excess annual growth from AI (+pp/yr)",
+            labelAnchor: "center",
             grid: true,
           },
       marks,
