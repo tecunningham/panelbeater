@@ -144,6 +144,123 @@
       "bytes": 737,
       "sha256": "e442dddcebd4e3087ac27125b7c9c51c2d2399ab81bc92816433c74cb110c981",
       "notes": "Santa Fe Performance Curve Database JSON (Wind_Turbine_(Denmark).json)"
+    },
+    {
+      "filename": "modern/owid_solar_pv_wright.csv",
+      "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "6efdef913762771ab604677e8b1833fd7987863c937367317ca9c9436e036d49",
+      "bytes": 1984,
+      "content_type": "text/csv",
+      "notes": "OWID Solar PV module prices (2025 US$/W) vs cumulative installed capacity (MW), 1975-2025 (Nemet 2009, Farmer & Lafond 2016, IRENA 2025)."
+    },
+    {
+      "filename": "modern/owid_solar_pv_wright.metadata.json",
+      "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.metadata.json",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "a9708709330b8a4c7f3850f730cbba33c340d61b98e49265ebc82b3fdccf66fc",
+      "bytes": 4847,
+      "content_type": "application/json",
+      "notes": "OWID metadata and verbatim methodology notes for Solar PV experience curve."
+    },
+    {
+      "filename": "modern/owid_liion_battery_wright.csv",
+      "url": "https://ourworldindata.org/grapher/battery-price-vs-cumulative-production.csv",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "7c74eac940ca78e8a05bce6c5c2e613f942c1bd0021fca28d8cf9a1dce3e9797",
+      "bytes": 1377,
+      "content_type": "text/csv",
+      "notes": "OWID Lithium-ion battery cell prices (2024 US$/kWh) vs cumulative production (GWh), 1991-2024 (Rupert Way 2026 based on Ziegler & Trancik 2021, BNEF, Avicenne Energy)."
+    },
+    {
+      "filename": "modern/owid_liion_battery_wright.metadata.json",
+      "url": "https://ourworldindata.org/grapher/battery-price-vs-cumulative-production.metadata.json",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "5cdebcc23c177c5111cf92f6714cefec35415e4917ff1fbafe70830818c03d75",
+      "bytes": 2701,
+      "content_type": "application/json",
+      "notes": "OWID metadata and verbatim methodology notes for Lithium-ion battery experience curve."
+    },
+    {
+      "filename": "modern/owid_lcoe.csv",
+      "url": "https://ourworldindata.org/grapher/levelized-cost-of-energy.csv",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "817fc89fb277806c15dd26b88e54ef93d61a6367e20a70888c25b2e7d82d3302",
+      "bytes": 36059,
+      "content_type": "text/csv",
+      "notes": "OWID / IRENA (2026) levelized cost of electricity ($/kWh) for renewables including global onshore wind (1983-2025)."
+    },
+    {
+      "filename": "modern/owid_wind_capacity.csv",
+      "url": "https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts.csv",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "63899819a07fd41c8255361029ad451228dad3439be65033924fe36db868c977",
+      "bytes": 93065,
+      "content_type": "text/csv",
+      "notes": "OWID / IRENA (2026) cumulative installed global wind capacity (GW), 1995-2025."
+    },
+    {
+      "filename": "modern/owid_nhgri_genome_cost.csv",
+      "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome.csv",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "c3fd538157f243edbec0f44b8a4ede7b8cb8d1ce29b64a208bdd02979158c87e",
+      "bytes": 679,
+      "content_type": "text/csv",
+      "notes": "OWID / NHGRI Genome Sequencing Program cost of sequencing a full human genome (USD), 2001-2022."
+    },
+    {
+      "filename": "modern/owid_nhgri_genome_cost.metadata.json",
+      "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome.metadata.json",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "cee0bd9c4760f0d1072f2ad35261b1b413120fe11eb3143a0e3af6d0aa9c96cf",
+      "bytes": 1345,
+      "content_type": "application/json",
+      "notes": "OWID / NHGRI metadata and verbatim methodology notes for DNA sequencing cost."
+    },
+    {
+      "filename": "modern/pubmed_dna_sequencing_counts.json",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "7b7591808ca98aafa3407549aa9ba4adb6010c2eb0a9f2a12abf030dcdc64c8d",
+      "bytes": 530,
+      "content_type": "application/json",
+      "notes": "Annual PubMed publication counts for DNA/genome sequencing (2001-2022) via NCBI E-utilities esearch API (same publication-effort proxy as Bloom et al. 2020 Heart/Cancer series)."
+    },
+    {
+      "filename": "modern/epoch_ml_hardware.csv",
+      "url": "https://epoch.ai/data/ml_hardware.csv",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "23a541aa1aa93bcb85110024b34b74e4d489d1ffcf342d9385730a410c1c3a93",
+      "bytes": 104256,
+      "content_type": "text/csv",
+      "notes": "Epoch AI ML Hardware database (2006-2026): peak ML OP/s, TDP, and energy efficiency (ML OP/s per Watt) across GPUs and AI accelerators through NVIDIA VR200."
+    },
+    {
+      "filename": "modern/sec_gpu_firms_rd.json",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "b298b10746002b38b9b3a5d2bb40f6c9843379d9010316a4dfd1860aacc93ef0",
+      "bytes": 1928,
+      "content_type": "application/json",
+      "notes": "Official SEC EDGAR XBRL 10-K ResearchAndDevelopmentExpense ($M nominal by calendar year) for NVIDIA (CIK 0001045810), AMD (CIK 0000002488), and Intel (CIK 0000050863)."
+    },
+    {
+      "filename": "modern/stockfish_commits_by_year.json",
+      "url": "https://github.com/official-stockfish/Stockfish",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "a9d9deeca4a2ac4fe677e2076c0eb6996ec0a6f84335c83a9bc44c8cdadb3f16",
+      "bytes": 495,
+      "content_type": "application/json",
+      "notes": "Annual commit counts in official-stockfish/Stockfish git history (2008-2026) at HEAD 84eda06414."
+    },
+    {
+      "filename": "modern/stockfish_ncm_elo.json",
+      "url": "https://nextchessmove.com/dev-builds",
+      "retrieved_at": "2026-12-14T06:41:23Z",
+      "sha256": "7e6ee2484a4c7ce6638fd9fd530dd76a50f0f490d7d69657e6f3df3b9ab29d52",
+      "bytes": 75681,
+      "content_type": "application/json",
+      "notes": "Fixed-hardware Stockfish development-build Elo ratings vs Stockfish 15 (2008-2026), archived from tecunningham/ai-discovery-data."
     }
   ]
 }

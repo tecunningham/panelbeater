@@ -2381,22 +2381,24 @@
     },
     {
       "id": "rnd-goldmine",
-      "title": "Cumulative R&D Effort vs Technological Progress (Bloom et al. 2020 & Wright's Law)",
-      "short_title": "R&D vs Progress (Bloom & Wright)",
-      "metric": "Cumulative research effort (researcher-years / publications / cumulative production) vs cumulative technological progress (density, yields, mortality, NMEs, TFP, unit cost)",
+      "title": "Cumulative R&D Effort vs Technological Progress (Jones Law & Wright's Law, 24 Series)",
+      "short_title": "R&D vs Progress (Jones & Wright)",
+      "metric": "Cumulative research effort (researcher-years / publications / git commits / cumulative production) vs cumulative technological progress (density, OP/s per W, genome cost, Elo win-odds, yields, mortality, NMEs, TFP, unit cost)",
       "unit": "domain-specific (log-log elasticity 1/β)",
-      "cadence": "historical panel",
-      "coverage": "1909-2015 (9 Bloom et al. R&D domains + 9 Santa Fe PCDB Wright's law technologies)",
-      "as_of": "2026-12-13",
-      "source_name": "Bloom, Jones, Van Reenen & Webb (2020) Replication Package & Santa Fe Performance Curve Database",
+      "cadence": "historical + modern panel",
+      "coverage": "1910-2026 (12 Jones-law R&D domains: 9 Bloom et al. + 3 modern extensions; 12 Wright's-law technologies: 9 Santa Fe PCDB + 3 modern clean-energy curves)",
+      "as_of": "2026-12-14",
+      "source_name": "Bloom et al. (2020) AER Replication, Santa Fe PCDB, SEC EDGAR, Epoch AI, NCBI PubMed, NHGRI, official-stockfish, and Our World in Data / IRENA / Way (2026)",
       "source_url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
-      "citation": "Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), 'Are Ideas Getting Harder to Find?', American Economic Review; Nagy, Farmer, Bui & Trancik (2013), Santa Fe Performance Curve Database (via github.com/noanabeshima/performance-curve-database); methodology following Cunningham (2026-11-08-goldmine-discovery).",
-      "license": "Academic replication package / Public research compilation",
-      "method": "Rebuilt offline from archived primary Bloom et al. (2020) MATLAB replication data scripts (WageEducation.m, IntelGraph.m, SeedYields.m, HeartDisease.m, Cancer.m, NMEGraph.m, AggregateBLSIPP.m) and 9 Santa Fe Performance Curve Database JSONs. Computes perpetual-inventory pre-sample R&D stock R_0/g (first-decade growth rate floored at 2%), HP-smoothed crop yields (λ=100), BLS MFP with R&D/IPP added back, and domain-level fishing-out parameter β = d ln(Rbar) / d ln(A) and Wright learning rates 1 - 2^-b.",
+      "citation": "Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), 'Are Ideas Getting Harder to Find?', AER; Nagy, Farmer, Bui & Trancik (2013), Santa Fe Performance Curve Database; SEC EDGAR 10-K XBRL (NVIDIA, AMD, Intel); Epoch AI ML Hardware (2026); NCBI PubMed & NHGRI (2022); official-stockfish/Stockfish & NCM Elo; OWID / IRENA (2025, 2026) / Nemet (2009) / Farmer & Lafond (2016) / Way (2026, based on Ziegler & Trancik 2021, BNEF, Avicenne Energy).",
+      "license": "Academic replication package / CC BY 4.0 (OWID, Epoch AI) / Public domain (SEC EDGAR, NCBI, NHGRI)",
+      "method": "Rebuilt deterministically offline from 31 archived primary sources: 9 Bloom et al. (2020) MATLAB scripts, 9 Santa Fe PCDB JSONs, and 13 modern primary files under sources/modern/. Perpetual-inventory pre-sample R&D stock R_0/g (first-decade growth floored at 2%) is used for all ongoing industries, while Stockfish uses exact zero pre-sample stock from repository inception (2008). AI / GPU hardware combines wage-deflated NVIDIA+AMD+Intel SEC 10-K R&D against Epoch AI frontier ML OP/s per Watt; DNA sequencing pairs PubMed sequencing publications against inverted NHGRI cost per human genome; Stockfish pairs cumulative git commits against fixed-hardware win-odds multiplier 10^(ΔElo/400). Modern Wright curves pair OWID/IRENA/Way global cumulative capacity or production against inverse real unit price or LCOE.",
       "limitations": [
         "In Bloom et al. (2020), Moore's law transistor density is assumed to double smoothly every 2 years rather than directly measured; its low β (~0.2) reflects constant ~6%/yr R&D growth against 35%/yr assumed density growth.",
-        "Early curvature in cumulative R&D series depends on the assumed perpetual-inventory starting stock R_0/g; later decades are insensitive to this choice.",
-        "Cancer mortality (ages 50+) rose until ~1990 due to falling competing-cause mortality (e.g. heart disease), so its full-sample β is not a clean measure of ideas production."
+        "Early curvature in cumulative R&D series depends on the assumed perpetual-inventory starting stock R_0/g; later decades are insensitive to this choice (Stockfish starts at zero pre-sample stock since the git repository began in 2008).",
+        "Cancer mortality (ages 50+) rose until ~1990 due to falling competing-cause mortality (e.g. heart disease), so its full-sample β is not a clean measure of ideas production.",
+        "AI / GPU hardware R&D uses total firm-wide 10-K R&D across NVIDIA, AMD, and Intel deflated by extrapolated Bloom scientist wages (post-2015 grown at 2005-2015 CAGR) and omits private/cloud ASIC R&D (Google TPU, AWS, etc.).",
+        "NHGRI human genome sequencing cost is reported in nominal USD (not inflation-adjusted); inflation over 2001-2022 is negligible relative to the ~181,500× nominal cost decline."
       ],
       "dashboards": [
         "r-and-d"
@@ -2405,7 +2407,7 @@
         {
           "path": "bloom_panel.csv",
           "role": "primary",
-          "description": "Annual panel of research input flow, perpetual-inventory cumulative R&D stock, and output/progress across 9 Bloom et al. (2020) domains.",
+          "description": "Annual panel of research input flow, cumulative R&D stock, and technological progress across 12 Jones-law domains (9 Bloom et al. 2020 + 3 modern extensions: AI / GPU hardware, DNA sequencing, Stockfish chess engine).",
           "columns": [
             "domain",
             "category",
@@ -2420,13 +2422,13 @@
             "input_unit",
             "output_unit"
           ],
-          "rows": 407,
-          "bytes": 61417
+          "rows": 466,
+          "bytes": 70916
         },
         {
           "path": "wright_panel.csv",
           "role": "auxiliary",
-          "description": "Cumulative production vs unit cost (and inverted cost) across 9 technologies from the Santa Fe Performance Curve Database.",
+          "description": "Cumulative production/capacity vs unit cost (and inverted cost) across 12 Wright's-law technologies (9 Santa Fe PCDB + 3 modern energy/storage curves: Solar PV 1975-2025, Lithium-ion battery cells 1991-2023, Global onshore wind 2000-2025).",
           "columns": [
             "technology",
             "year",
@@ -2437,13 +2439,13 @@
             "output_unit",
             "source_file"
           ],
-          "rows": 216,
-          "bytes": 26052
+          "rows": 326,
+          "bytes": 43227
         },
         {
           "path": "summary.csv",
           "role": "auxiliary",
-          "description": "Fitted OLS diminishing-returns parameter β, elasticity 1/β, learning rate (Wright's law), and log-log R² for all 18 series.",
+          "description": "Fitted OLS diminishing-returns parameter β, elasticity 1/β, learning rate (Wright's law), and log-log R² for all 24 series.",
           "columns": [
             "panel",
             "series",
@@ -2456,8 +2458,8 @@
             "learning_rate_pct",
             "r2"
           ],
-          "rows": 18,
-          "bytes": 1350
+          "rows": 24,
+          "bytes": 1828
         }
       ],
       "pipeline": {
@@ -2607,14 +2609,118 @@
             "bytes": 737,
             "sha256_short": "e442dddcebd4",
             "content_type": ""
+          },
+          {
+            "filename": "modern/owid_solar_pv_wright.csv",
+            "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.csv",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 1984,
+            "sha256_short": "6efdef913762",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "modern/owid_solar_pv_wright.metadata.json",
+            "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity.metadata.json",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 4847,
+            "sha256_short": "a9708709330b",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "modern/owid_liion_battery_wright.csv",
+            "url": "https://ourworldindata.org/grapher/battery-price-vs-cumulative-production.csv",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 1377,
+            "sha256_short": "7c74eac940ca",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "modern/owid_liion_battery_wright.metadata.json",
+            "url": "https://ourworldindata.org/grapher/battery-price-vs-cumulative-production.metadata.json",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 2701,
+            "sha256_short": "5cdebcc23c17",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "modern/owid_lcoe.csv",
+            "url": "https://ourworldindata.org/grapher/levelized-cost-of-energy.csv",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 36059,
+            "sha256_short": "817fc89fb277",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "modern/owid_wind_capacity.csv",
+            "url": "https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts.csv",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 93065,
+            "sha256_short": "63899819a07f",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "modern/owid_nhgri_genome_cost.csv",
+            "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome.csv",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 679,
+            "sha256_short": "c3fd538157f2",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "modern/owid_nhgri_genome_cost.metadata.json",
+            "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome.metadata.json",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 1345,
+            "sha256_short": "cee0bd9c4760",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "modern/pubmed_dna_sequencing_counts.json",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 530,
+            "sha256_short": "7b7591808ca9",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "modern/epoch_ml_hardware.csv",
+            "url": "https://epoch.ai/data/ml_hardware.csv",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 104256,
+            "sha256_short": "23a541aa1aa9",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "modern/sec_gpu_firms_rd.json",
+            "url": "https://data.sec.gov/api/xbrl/companyfacts/",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 1928,
+            "sha256_short": "b298b1074600",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "modern/stockfish_commits_by_year.json",
+            "url": "https://github.com/official-stockfish/Stockfish",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 495,
+            "sha256_short": "a9d9deeca4a2",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "modern/stockfish_ncm_elo.json",
+            "url": "https://nextchessmove.com/dev-builds",
+            "retrieved_at": "2026-12-14T06:41:23Z",
+            "bytes": 75681,
+            "sha256_short": "7e6ee2484a4c",
+            "content_type": "application/json"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
-        "Brings together 18 canonical empirical scaling curves relating cumulative research or production effort to cumulative technological progress across two classic economic frameworks: 9 Jones-law / Bloom et al. (2020) research-investment domains (Moore's law, Corn, Soybeans, Cotton, Wheat, Cancer, Heart Disease, Pharmaceutical NMEs, and U.S. Aggregate TFP) and 9 Wright's-law experience-curve technologies from the Santa Fe Institute Performance Curve Database (Photovoltaics, Transistors, DRAM, Hard Disk Drives, Laser Diodes, Ford Model-T, Primary Aluminum, LDPE, and Offshore Wind/Ethanol-class industrial technologies).",
-        "All 9 Bloom et al. series are rebuilt deterministically offline from the archived Stanford AER MATLAB replication scripts (WageEducation.m, IntelGraph.m, SeedYields.m, HeartDisease.m, Cancer.m, NMEGraph.m, AggregateBLSIPP.m), measuring effective researchers (nominal R&D deflated by college-educated scientist wages) or scientific publications against physical or economic progress. All 9 Wright's-law series come from archived Santa Fe PCDB JSON records measuring cumulative output against inverse inflation-adjusted unit cost.",
-        "In Panelbeater's R&D dashboard, log-log plots enforce exact 1:1 equal-decade geometry so a 45° slope corresponds to unit elasticity (β = 1 in the Jones goldmine model Ȧ = R·A^(1−β)), with each series also inspectable as indexed time series and paired with outlier-aware zoomed panels."
+        "Brings together 24 empirical scaling curves relating cumulative research or production effort to cumulative technological progress across two economic frameworks: 12 Jones-law research-investment domains (9 Bloom et al. 2020 historical domains plus 3 modern digital/biotech extensions: AI / GPU hardware, DNA sequencing, and the Stockfish chess engine) and 12 Wright's-law experience-curve technologies (9 Santa Fe Institute Performance Curve Database historical technologies plus 3 modern global energy-transition curves: Solar PV modules 1975–2025, Lithium-ion battery cells 1991–2023, and Global onshore wind 2000–2025).",
+        "All 24 series are rebuilt deterministically offline from 31 locally archived primary files with SHA-256 checksums: the Stanford AER Bloom et al. MATLAB replication scripts, Santa Fe PCDB JSON records, official SEC EDGAR 10-K XBRL R&D filings (NVIDIA, AMD, Intel), Epoch AI ML Hardware efficiency records, NCBI PubMed annual publication counts, NHGRI genome sequencing costs, official-stockfish/Stockfish git commit history and fixed-hardware Elo ratings, and Our World in Data / IRENA / Way (2026) global experience-curve tables.",
+        "In Panelbeater's R&D dashboard, log-log plots enforce exact 1:1 equal-decade geometry so a 45° slope corresponds to unit elasticity (β = 1 in the Jones goldmine model Ȧ = R·A^(1−β)). All three modern Jones extensions exhibit β < 0.5 (super-linear returns to cumulative research effort, extending Moore's law into GPUs, genomics, and algorithmic search), while modern clean-energy Wright curves sustain 19%–24% unit cost reductions per doubling of cumulative deployment through 2023–2025."
       ],
       "source_quotes": [
         {
@@ -2630,6 +2736,27 @@
           "location": "HeartDisease.m header notes",
           "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
           "archived_file": "sources/bloom/HeartDisease.m"
+        },
+        {
+          "quote": "Average price of solar modules versus cumulative installed capacity. Prices are expressed in US dollars per watt, adjusted for inflation. Cumulative solar capacity is measured in megawatts.",
+          "source": "Our World in Data / IRENA (2025, 2026), Nemet (2009), Farmer & Lafond (2016)",
+          "location": "chart.subtitle metadata",
+          "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity",
+          "archived_file": "sources/modern/owid_solar_pv_wright.metadata.json"
+        },
+        {
+          "quote": "Average price of battery cells for lithium-ion batteries. Prices are in US dollars per kilowatt-hour, adjusted for inflation. Cumulative production is in gigawatt-hours.",
+          "source": "Our World in Data / Rupert Way (2026) based on Ziegler & Trancik (2021), BloombergNEF, and Avicenne Energy",
+          "location": "chart.subtitle metadata",
+          "url": "https://ourworldindata.org/grapher/battery-price-vs-cumulative-production",
+          "archived_file": "sources/modern/owid_liion_battery_wright.metadata.json"
+        },
+        {
+          "quote": "Cost of sequencing the full genetic information of a human, measured in US$. This data is not adjusted for inflation.",
+          "source": "National Human Genome Research Institute (2022) via Our World in Data",
+          "location": "chart.subtitle metadata",
+          "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome",
+          "archived_file": "sources/modern/owid_nhgri_genome_cost.metadata.json"
         }
       ]
     }

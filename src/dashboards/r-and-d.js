@@ -1,13 +1,15 @@
 /**
- * R&D Dashboard (#r-and-d/overview, #r-and-d/explorer).
- * Cumulative R&D effort vs cumulative technological progress across 9 Bloom, Jones,
- * Van Reenen & Webb (2020) domains and 9 Santa Fe Performance Curve Database
- * (Wright's law) technologies. Zero hardcoded observations: loads /datasets/rnd-goldmine/.
+ * R&D Dashboard (#r-and-d/investment, #r-and-d/experience).
+ * Cumulative R&D effort vs cumulative technological progress across 12 Jones-law
+ * domains (9 Bloom, Jones, Van Reenen & Webb 2020 + 3 modern hardware/biotech/software
+ * extensions) and 12 Wright's-law technologies (9 Santa Fe PCDB + 3 modern clean-energy
+ * curves). Zero hardcoded observations: loads /datasets/rnd-goldmine/.
  *
  * Log-log plots use exact 1:1 equal-decade square geometry (innerW === innerH and
  * equal log10 spans on X and Y) so equal multiplicative changes produce equal pixel
  * displacements and β = 1 is visually 45°. Outlier-aware zoomed 1:1 panels handle
- * multi-order-of-magnitude outliers such as Moore's law, Transistors, and DRAM.
+ * multi-order-of-magnitude outliers such as Moore's law, DNA sequencing, Solar PV,
+ * Transistors, and DRAM.
  */
 
 import * as Plot from "@observablehq/plot";
@@ -39,6 +41,9 @@ const OVERLAY_PALETTE = [
   "#0284c7",
   "#ca8a04",
   "#db2777",
+  "#059669",
+  "#4f46e5",
+  "#b45309",
   "#4b5563",
 ];
 
@@ -120,7 +125,9 @@ function getMeasureLabels(row, isBloom) {
       .replace("semiconductor", "semi.")
       .replace("heart-disease publications", "heart papers")
       .replace("cancer publications", "cancer papers")
-      .replace("NIPA IP-investment", "NIPA IP R&D");
+      .replace("NIPA IP-investment", "NIPA IP R&D")
+      .replace("NVIDIA+AMD+Intel SEC R&D", "NVDA+AMD+INTC R&D")
+      .replace("PubMed DNA-sequencing publications", "PubMed seq. papers");
     let yShort = ou;
 
     if (row.invert_output) {
@@ -131,6 +138,9 @@ function getMeasureLabels(row, isBloom) {
       } else if (dom.toLowerCase().includes("heart")) {
         outputMeasure = `1 / Heart-disease ${cleanOut}`;
         yShort = "1 / Heart deaths per 100K (65–74)";
+      } else if (dom === "DNA sequencing") {
+        outputMeasure = "1 / Cost per human genome (USD)";
+        yShort = "1 / Genome cost ($)";
       } else {
         outputMeasure = `1 / (${cleanOut})`;
         yShort = outputMeasure;
@@ -144,6 +154,12 @@ function getMeasureLabels(row, isBloom) {
     } else if (dom === "Moore's law") {
       outputMeasure = "Transistor density (1971 = 1)";
       yShort = "Transistor density (1971 = 1)";
+    } else if (dom === "AI / GPU hardware") {
+      outputMeasure = "Frontier ML OP/s per Watt (Epoch AI)";
+      yShort = "Frontier ML OP/s per W";
+    } else if (dom === "Stockfish chess engine") {
+      outputMeasure = "Win-odds multiplier vs 2008 (10^(ΔElo/400))";
+      yShort = "Win-odds vs 2008 (10^(ΔElo/400))";
     } else if (dom === "New molecular entities") {
       outputMeasure = "Cum. FDA NME drug approvals (since 1940)";
       yShort = "Cum. FDA NME approvals";
@@ -162,16 +178,22 @@ function getMeasureLabels(row, isBloom) {
     };
   }
 
-  // Wright's law (Santa Fe PCDB)
+  // Wright's law (Santa Fe PCDB & Modern Energy/Storage)
   const iu = row.input_unit || "Cumulative production";
   const ou = row.output_unit || "Unit price";
   const inputMeasure = iu;
   const outputMeasure = `1 / ${ou}`;
   const xShort = iu
     .replace(/^Cumulative\s+/i, "Cum. ")
-    .replace("thousand short tons", "k short tons");
+    .replace("thousand short tons", "k short tons")
+    .replace("installed capacity", "capacity")
+    .replace("global wind capacity", "wind capacity")
+    .replace("global production", "production");
   const yShort = `1 / ${ou}`
     .replace("Price per ", "Price/")
+    .replace("Module price per W (2025 USD)", "Module $/W ($25)")
+    .replace("Cell price per kWh (2024 USD)", "Cell $/kWh ($24)")
+    .replace("Onshore wind LCOE (USD/kWh)", "Wind LCOE ($/kWh)")
     .replace(" (2005 USD)", " ($05)")
     .replace(" (1958 USD)", " ($58)")
     .replace(" (USD)", " ($)")
@@ -190,8 +212,8 @@ function getMeasureLabels(row, isBloom) {
   };
 }
 
-function olsBeta(xs, ys) {
-  // Fit ln(X) ~ beta * ln(Y) so slope on log(Y) vs log(X) is 1/beta
+function olsBeta(xs, ys, isBloom = true) {
+  // Jones (Bloom): fit ln(X) ~ beta * ln(Y); Wright: fit ln(Y) ~ b * ln(X), beta = 1/b
   if (xs.length < 2) return { beta: NaN, r2: NaN };
   const lxs = xs.map((v) => Math.log(v));
   const lys = ys.map((v) => Math.log(v));
@@ -206,8 +228,13 @@ function olsBeta(xs, ys) {
     denX += (lxs[i] - mx) ** 2;
     denY += (lys[i] - my) ** 2;
   }
-  const beta = denY > 1e-12 ? num / denY : NaN;
   const r2 = denX > 1e-12 && denY > 1e-12 ? (num * num) / (denX * denY) : NaN;
+  if (isBloom) {
+    const beta = denY > 1e-12 ? num / denY : NaN;
+    return { beta, r2 };
+  }
+  const b = denX > 1e-12 ? num / denX : NaN;
+  const beta = Number.isFinite(b) && Math.abs(b) > 1e-9 ? 1 / b : NaN;
   return { beta, r2 };
 }
 
@@ -324,7 +351,7 @@ function niceLogTicks(domain, maxTicks = 5) {
  * the log-log plot domain [xDomain, yDomain]. Only labels rays that traverse at
  * least 18% of the box span so labels never pile up near the origin.
  */
-function buildBetaRays(x0, y0, xDomain, yDomain, betas = [0.25, 0.5, 1, 2, 4, 8]) {
+function buildBetaRays(x0, y0, xDomain, yDomain, betas = [0.25, 0.5, 1, 2, 4, 8], { topLabelFrac = null } = {}) {
   const segs = [];
   const labels = [];
   const lx0 = Math.log10(x0);
@@ -345,7 +372,7 @@ function buildBetaRays(x0, y0, xDomain, yDomain, betas = [0.25, 0.5, 1, 2, 4, 8]
     const ye = 10 ** (ly0 + dy);
     segs.push({ beta: b, x1: x0, y1: y0, x2: xe, y2: ye, isUnit: b === 1 });
     if (len >= boxSpan * 0.28 || b === 1) {
-      const frac = b === 1 ? 0.84 : 0.9;
+      const frac = topLabelFrac !== null && b <= 1 ? topLabelFrac : b === 1 ? 0.84 : 0.9;
       const lblText = b === 0.25 ? "β=¼" : b === 0.5 ? "β=½" : b === 1 ? "β=1 (45°)" : `β=${b}`;
       labels.push({
         beta: b,
@@ -628,8 +655,11 @@ async function renderLawTab(panelKey, container, params = {}) {
   const renderFacets = () => {
     host.innerHTML = "";
     const isSharedZoom = scaleMode === "shared";
+    const modernCategory = isBloom ? "Modern R&D" : "Modern Wright";
+    const modernNames = order.filter((name) => sumByKey.get(`${panelKey}|${name}`)?.category === modernCategory);
+    const histNames = order.filter((name) => sumByKey.get(`${panelKey}|${name}`)?.category !== modernCategory);
 
-    const cards = order.map((name) => {
+    const buildCard = (name) => {
       const seq = seriesMap.get(name) || [];
       const sm = sumByKey.get(`${panelKey}|${name}`);
       const x0 = isBloom ? seq[0]?.cum_input || 1 : seq[0]?.cum_production || 1;
@@ -639,6 +669,7 @@ async function renderLawTab(panelKey, container, params = {}) {
       const labels = getMeasureLabels(seq[0], isBloom);
       const idxSeq = seq.map((r) => ({
         ...r,
+        series: name,
         xIdx: (isBloom ? r.cum_input : r.cum_production) / x0,
         yIdx: (isBloom ? r.progress : r.inv_cost) / y0,
       }));
@@ -679,26 +710,40 @@ async function renderLawTab(panelKey, container, params = {}) {
             width,
           }),
       });
-    });
+    };
 
-    const headingPrefix = isBloom
-      ? "Jones Law (Bloom, Jones, Van Reenen & Webb 2020) — Cum. Effective R&D vs Progress"
-      : "Wright's Law (Santa Fe PCDB) — Cum. Production vs Inverse Unit Cost";
     const scaleExplain =
       mode === "loglog"
         ? isSharedZoom
           ? isBloom
-            ? " — shared 1:1 square (1×–85× non-outlier box; 45° = β=1)"
-            : " — shared 1:1 square (1×–90K× box; 45° = β=1)"
-          : " — 1:1 equal-magnitude square (1 decade X = 1 decade Y; 45° = β=1)"
-        : " — time series indexed to start year = 1 (Outcome solid · Input dashed)";
+            ? "shared 1:1 square (1×–85× non-outlier box; 45° = β=1)"
+            : "shared 1:1 square (1×–90K× box; 45° = β=1)"
+          : "1:1 equal-magnitude square (1 decade X = 1 decade Y; 45° = β=1)"
+        : "time series indexed to start year = 1 (Outcome solid · Input dashed)";
+
+    if (modernNames.length) {
+      host.append(
+        renderFacetGroup({
+          title: isBloom
+            ? "Modern Hardware, Biotech & Software Extensions (2001–2026)"
+            : "Modern Energy & Storage Experience Curves (1975–2025)",
+          subtitle: isBloom
+            ? `SEC 10-K R&D, PubMed & Git commits vs Epoch AI, NHGRI & Stockfish Elo · ${scaleExplain}`
+            : `OWID / IRENA (2025–2026) & Way (2026) global cumulative deployment vs real unit cost · ${scaleExplain}`,
+          gridClass: "facet-grid-3",
+          items: modernNames.map(buildCard),
+        })
+      );
+    }
 
     host.append(
       renderFacetGroup({
-        title: headingPrefix,
-        subtitle: scaleExplain.replace(/^\s*—\s*/, ""),
+        title: isBloom
+          ? "Bloom, Jones, Van Reenen & Webb (2020) Historical Baseline (1967–2015)"
+          : "Santa Fe Performance Curve Database Historical Baseline (1910–2007)",
+        subtitle: scaleExplain,
         gridClass: "facet-grid-3",
-        items: cards,
+        items: histNames.map(buildCard),
       })
     );
   };
@@ -747,7 +792,7 @@ async function renderLawTab(panelKey, container, params = {}) {
           class: "action-btn",
           onclick: () => navigate("r-and-d", tabId, { view: "overlay" }),
         },
-        `All-9 Overlay (${tabLabel}) →`
+        `All-${order.length} Overlay (${tabLabel}) →`
       )
     )
   );
@@ -818,11 +863,11 @@ async function renderExplorer(container, params) {
     const zOpts =
       state.panel === "bloom"
         ? [
-            { value: "non-outlier", label: "Excl. Moore's law (1×–80×)" },
+            { value: "non-outlier", label: "Excl. super-linear outliers (1×–80×)" },
             { value: "tight", label: "Core zoom (1×–12×)" },
           ]
         : [
-            { value: "non-outlier", label: "Excl. Transistors & DRAM (1×–100K×)" },
+            { value: "non-outlier", label: "Excl. extreme outliers (1×–100K×)" },
             { value: "tight", label: "Industrial zoom (1×–1,000×)" },
           ];
     if (!zOpts.some((o) => o.value === state.zoomPreset)) state.zoomPreset = "non-outlier";
@@ -884,7 +929,7 @@ async function renderExplorer(container, params) {
         }));
         allPts.push(...pts);
         const last = pts[pts.length - 1];
-        const { beta } = olsBeta(pts.map((p) => p.x), pts.map((p) => p.y));
+        const { beta } = olsBeta(pts.map((p) => p.x), pts.map((p) => p.y), isBloom);
         seriesStats.push({
           name,
           color,
@@ -922,15 +967,27 @@ async function renderExplorer(container, params) {
         : Math.min(420, Math.max(260, width - mL - mRRight));
 
       const xAxisTitle = isBloom
-        ? "Cum. R&D effort (researcher-yrs / PubMed papers, start = 1)"
-        : "Cum. production / shipments (domain units, start = 1)";
+        ? "Cum. R&D effort (researcher-yrs / papers / commits, start = 1)"
+        : "Cum. production / capacity (domain units, start = 1)";
       const yAxisTitle = isBloom
-        ? "Outcome progress (density / yields / 1/mortality / NMEs / TFP, start = 1)"
+        ? "Outcome progress (OP/s·W / 1/cost / Elo / density / yields / TFP, start = 1)"
         : "Inverse unit cost 1 / price (start = 1)";
 
       // --- Left Panel: Full 1:1 square with dashed zoom box ---
       const fullRays = buildBetaRays(1, 1, fullSq.xDomain, fullSq.yDomain, [0.25, 0.5, 1, 2, 4, 8]);
-      const fullOutliers = seriesStats.filter((s) => s.last.x > zoomHi || s.last.y > zoomHi);
+      const fullOutliers = dodgeLogLabels(
+        seriesStats
+          .filter((s) => s.last.x > zoomHi || s.last.y > zoomHi)
+          .map((s) => ({
+            x: s.last.x,
+            y: s.last.y,
+            color: s.color,
+            text: s.label,
+            isRightEdge: Math.log10(s.last.x) > Math.log10(fullSq.xDomain[0]) + fullSq.decades * 0.52,
+          })),
+        fullSq.yDomain,
+        0.058
+      );
 
       const leftSvg = Plot.plot({
         width: boxSize + mL + mRLeft,
@@ -1020,59 +1077,40 @@ async function renderExplorer(container, params) {
             tip: true,
             title: (d) => `${d.name} (${Math.round(d.year)})\n${d.xDesc}: ${fmtMult(d.x)}\n${d.yDesc}: ${fmtMult(d.y)}`,
           }),
-          Plot.text(
-            fullOutliers.map((s) => ({
-              x: s.last.x,
-              y: s.last.y,
-              color: s.color,
-              text: s.label,
-              isRightEdge: Math.log10(s.last.x) > Math.log10(fullSq.xDomain[0]) + fullSq.decades * 0.65,
-            })),
-            {
-              x: "x",
-              y: "y",
-              text: "text",
-              dx: 6,
-              dy: -4,
-              textAnchor: "start",
-              filter: (d) => !d.isRightEdge,
-              fontSize: 10,
-              fontWeight: 600,
-              fill: "color",
-              stroke: theme.panel,
-              strokeWidth: 3,
-              paintOrder: "stroke",
-            }
-          ),
-          Plot.text(
-            fullOutliers.map((s) => ({
-              x: s.last.x,
-              y: s.last.y,
-              color: s.color,
-              text: s.label,
-              isRightEdge: Math.log10(s.last.x) > Math.log10(fullSq.xDomain[0]) + fullSq.decades * 0.65,
-            })),
-            {
-              x: "x",
-              y: "y",
-              text: "text",
-              dx: -7,
-              dy: -6,
-              textAnchor: "end",
-              filter: (d) => d.isRightEdge,
-              fontSize: 10,
-              fontWeight: 600,
-              fill: "color",
-              stroke: theme.panel,
-              strokeWidth: 3,
-              paintOrder: "stroke",
-            }
-          ),
+          Plot.text(fullOutliers, {
+            x: "x",
+            y: "yLbl",
+            text: "text",
+            dx: 6,
+            dy: -2,
+            textAnchor: "start",
+            filter: (d) => !d.isRightEdge,
+            fontSize: 9.5,
+            fontWeight: 600,
+            fill: "color",
+            stroke: theme.panel,
+            strokeWidth: 3,
+            paintOrder: "stroke",
+          }),
+          Plot.text(fullOutliers, {
+            x: "x",
+            y: "yLbl",
+            text: "text",
+            dx: -7,
+            dy: -2,
+            textAnchor: "end",
+            filter: (d) => d.isRightEdge,
+            fontSize: 9.5,
+            fontWeight: 600,
+            fill: "color",
+            stroke: theme.panel,
+            strokeWidth: 3,
+            paintOrder: "stroke",
+          }),
         ].filter(Boolean),
       });
 
       // --- Right Panel: Zoomed 1:1 square excluding outliers + direct right-edge labels ---
-      const zoomRays = buildBetaRays(1, 1, zoomSq.xDomain, zoomSq.yDomain, [0.25, 0.5, 1, 2, 4, 8]);
       const inBoxEndpoints = [];
       const exitCallouts = [];
 
@@ -1101,6 +1139,11 @@ async function renderExplorer(container, params) {
 
       const dodgedInBox = dodgeLogLabels(inBoxEndpoints, zoomSq.yDomain, 0.055);
       const labelAnchorX = zoomSq.xDomain[1];
+      const topExits = exitCallouts.filter((c) => c.hitTop).sort((a, b) => a.x - b.x);
+      const rightExits = exitCallouts.filter((c) => !c.hitTop).sort((a, b) => b.y - a.y);
+      const zoomRays = buildBetaRays(1, 1, zoomSq.xDomain, zoomSq.yDomain, [0.25, 0.5, 1, 2, 4, 8], {
+        topLabelFrac: topExits.length ? 0.52 : null,
+      });
 
       const rightSvg = Plot.plot({
         width: boxSize + mL + mRRight,
@@ -1192,14 +1235,31 @@ async function renderExplorer(container, params) {
             paintOrder: "stroke",
           }),
           // Top-edge / right-edge callouts for clipped outlier series exiting the zoomed box
-          ...exitCallouts.map((c, idx) =>
+          ...topExits.map((c, idx) => {
+            const onRightHalf = Math.log10(c.x) > Math.log10(zoomSq.xDomain[0]) + zoomSq.decades * 0.55;
+            return Plot.text([c], {
+              x: "x",
+              y: "y",
+              text: "label",
+              dx: onRightHalf ? -6 : 6,
+              dy: 11 + idx * 13,
+              textAnchor: onRightHalf ? "end" : "start",
+              fontSize: 9.5,
+              fontWeight: 600,
+              fill: "color",
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
+            });
+          }),
+          ...rightExits.map((c, idx) =>
             Plot.text([c], {
               x: "x",
               y: "y",
               text: "label",
-              dx: c.hitTop ? 6 : -6,
-              dy: c.hitTop ? 11 + idx * 13 : -9,
-              textAnchor: c.hitTop ? "start" : "end",
+              dx: -6,
+              dy: -9 - idx * 13,
+              textAnchor: "end",
               fontSize: 9.5,
               fontWeight: 600,
               fill: "color",
@@ -1220,7 +1280,7 @@ async function renderExplorer(container, params) {
           el(
             "div",
             { class: "rnd-pane-title" },
-            `Full 1:1 square — all 9 ${isBloom ? "Bloom et al." : "Wright's Law"} series (${fullSq.decades.toFixed(1)}×${fullSq.decades.toFixed(1)} decades)`
+            `Full 1:1 square — all ${names.length} ${isBloom ? "Jones-law" : "Wright's Law"} series (${fullSq.decades.toFixed(1)}×${fullSq.decades.toFixed(1)} decades)`
           ),
           leftSvg
         ),
@@ -1251,7 +1311,7 @@ async function renderExplorer(container, params) {
     const yRaw = (r) => (isBloom ? r.progress : r.inv_cost);
     const xs = seq.map(xRaw);
     const ys = seq.map(yRaw);
-    const { beta, r2 } = olsBeta(xs, ys);
+    const { beta, r2 } = olsBeta(xs, ys, isBloom);
     const x0 = xs[0];
     const y0 = ys[0];
     const startYear = Math.round(seq[0].year);
@@ -1513,7 +1573,7 @@ async function renderExplorer(container, params) {
         el("dd", {}, labels.outputMeasure),
         el("dt", {}, "Log span (X → Y)"),
         el("dd", { class: "mono" }, `${fmtMult(inMult)} (${dxDec.toFixed(2)} dec) → ${fmtMult(outMult)} (${dyDec.toFixed(2)} dec)`),
-        el("dt", {}, "OLS fit (ln X ~ β ln Y)"),
+        el("dt", {}, isBloom ? "OLS fit (ln X ~ β ln Y)" : "OLS fit (ln Y ~ b ln X)"),
         el(
           "dd",
           { class: "mono" },
@@ -1616,13 +1676,16 @@ async function renderExplorer(container, params) {
     );
   };
 
+  const isBloomTab = state.panel === "bloom";
+  const panelCount = isBloomTab ? bloomDomains.length : wrightTechs.length;
+
   const controls = [
     segmentedControl(
       "View",
       [
         { value: "loglog", label: "Inputs vs Outputs (1:1)" },
         { value: "time", label: "Time series" },
-        { value: "overlay", label: "All-9 overlay" },
+        { value: "overlay", label: `All-${panelCount} overlay` },
       ],
       state.view,
       (v) => {
@@ -1642,14 +1705,13 @@ async function renderExplorer(container, params) {
     }),
   ];
 
-  const isBloomTab = state.panel === "bloom";
   zoomHandle = renderZoomFrame({
     title: isBloomTab
       ? "Investment (Jones): Cumulative R&D Effort vs Technological Progress"
       : "Experience (Wright): Cumulative Production vs Inverse Unit Cost",
     subtitle: isBloomTab
-      ? "Jones-law scaling (Bloom, Jones, Van Reenen & Webb 2020). Log-log plots use exact 1:1 equal-decade squares (45° = β=1); flatter curves indicate stronger diminishing returns to research effort."
-      : "Wright's Law learning curves (Santa Fe PCDB). Log-log plots use exact 1:1 equal-decade squares (45° = β=1); slope 1/β is the cost-reduction exponent with cumulative production.",
+      ? "Jones-law scaling across 9 Bloom et al. (2020) historical domains and 3 modern hardware/biotech/software extensions. Log-log plots use exact 1:1 equal-decade squares (45° = β=1)."
+      : "Wright's Law learning curves across 9 Santa Fe PCDB historical technologies and 3 modern global energy/storage curves. Log-log plots use exact 1:1 equal-decade squares (45° = β=1).",
     datasetId: DATASET_ID,
     primaryFile: isBloomTab ? "bloom_panel.csv" : "wright_panel.csv",
     meta,
@@ -1669,7 +1731,7 @@ async function renderExplorer(container, params) {
 
   const panelSummary = summary.filter((s) => s.panel === state.panel);
 
-  // Summary table of the 9 series in this law tab with explicit input/output measures
+  // Summary table of all series in this law tab with explicit input/output measures
   const sumTable = el(
     "div",
     { style: { marginTop: "14px" } },
@@ -1677,8 +1739,8 @@ async function renderExplorer(container, params) {
       "div",
       { class: "pers-subhead" },
       isBloomTab
-        ? "Investment (Jones) — R&D measures and diminishing-returns β across all 9 domains (summary.csv)"
-        : "Experience (Wright) — production measures, β, and learning rates across all 9 technologies (summary.csv)"
+        ? `Investment (Jones) — R&D measures and diminishing-returns β across all ${panelSummary.length} domains (summary.csv)`
+        : `Experience (Wright) — production measures, β, and learning rates across all ${panelSummary.length} technologies (summary.csv)`
     ),
     el(
       "div",

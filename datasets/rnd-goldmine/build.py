@@ -29,6 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BLOOM_DIR = HERE / "sources" / "bloom"
 PCDB_DIR = HERE / "sources" / "pcdb"
+MODERN_DIR = HERE / "sources" / "modern"
 
 
 def extract_matlab_matrix(text: str, var_name: str) -> list[list[float | None]]:
@@ -149,7 +150,7 @@ def load_scientist_wage() -> dict[int, float]:
     g_hi = math.log(wages[max_y] / wages[max_y - 10]) / 10.0
     for y in range(1948, min_y):
         wages[y] = wages[min_y] * math.exp(-g_lo * (min_y - y))
-    for y in range(max_y + 1, 2020):
+    for y in range(max_y + 1, 2027):
         wages[y] = wages[max_y] * math.exp(g_hi * (y - max_y))
     return wages
 
@@ -319,6 +320,104 @@ def build_bloom_panel() -> list[dict[str, str]]:
             }
         )
 
+    # --- Modern Extensions (archived in sources/modern/) ---
+    # 10. AI / GPU Hardware: NVIDIA+AMD+Intel SEC 10-K R&D (wage-deflated) vs Epoch AI frontier ML OP/s per Watt
+    sec_data = json.loads((MODERN_DIR / "sec_gpu_firms_rd.json").read_text(encoding="utf-8"))
+    firms = sec_data["firms"]
+    hw_by_yr: dict[int, float] = {}
+    with (MODERN_DIR / "epoch_ml_hardware.csv").open("r", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            dstr = (r.get("Release date") or "").strip()
+            eff_s = (r.get("Energy efficiency") or "").strip()
+            if len(dstr) >= 4 and dstr[:4].isdigit() and eff_s:
+                try:
+                    yr = int(dstr[:4])
+                    val = float(eff_s)
+                    if val > 0 and yr >= 2008:
+                        hw_by_yr[yr] = max(hw_by_yr.get(yr, 0.0), val)
+                except ValueError:
+                    pass
+    gpu_frontier = 0.0
+    for yr in range(2008, 2026):
+        nv = firms["NVIDIA"]["rd_usd_millions_by_cy"].get(str(yr))
+        am = firms["AMD"]["rd_usd_millions_by_cy"].get(str(yr))
+        it = firms["Intel"]["rd_usd_millions_by_cy"].get(str(yr))
+        if yr in hw_by_yr:
+            gpu_frontier = max(gpu_frontier, hw_by_yr[yr])
+        if nv is None or am is None or it is None or gpu_frontier <= 0 or yr not in wages:
+            continue
+        eff_res = ((nv + am + it) * 1e6) / wages[yr]
+        raw_series.append(
+            {
+                "domain": "AI / GPU hardware",
+                "category": "Modern R&D",
+                "year": yr,
+                "input_flow": eff_res,
+                "output": gpu_frontier,
+                "invert_output": False,
+                "input_unit": "NVIDIA+AMD+Intel SEC R&D researcher-years",
+                "output_unit": "Frontier ML OP/s per Watt (Epoch AI)",
+            }
+        )
+
+    # 11. DNA Sequencing: PubMed DNA/genome sequencing publications vs NHGRI cost per human genome (inverted)
+    pm_dna = json.loads((MODERN_DIR / "pubmed_dna_sequencing_counts.json").read_text(encoding="utf-8"))["counts"]
+    with (MODERN_DIR / "owid_nhgri_genome_cost.csv").open("r", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("Entity") != "World":
+                continue
+            yr = int(r["Year"])
+            cost = float(r["Cost of sequencing a full human genome"])
+            pubs = pm_dna.get(str(yr))
+            if pubs and pubs > 0 and cost > 0:
+                raw_series.append(
+                    {
+                        "domain": "DNA sequencing",
+                        "category": "Modern R&D",
+                        "year": yr,
+                        "input_flow": float(pubs),
+                        "output": cost,
+                        "invert_output": True,
+                        "input_unit": "PubMed DNA-sequencing publications",
+                        "output_unit": "cost per human genome (USD, inverted)",
+                    }
+                )
+
+    # 12. Stockfish Chess Engine: official-stockfish git commits vs fixed-hardware win-odds multiplier (10^(dElo/400))
+    sf_commits = json.loads((MODERN_DIR / "stockfish_commits_by_year.json").read_text(encoding="utf-8"))["commits_by_year"]
+    sf_elo_json = json.loads((MODERN_DIR / "stockfish_ncm_elo.json").read_text(encoding="utf-8"))
+    sf_elo_by_yr: dict[int, float] = {}
+    for ser in sf_elo_json.get("series", []):
+        xs = ser.get("x") or []
+        ys = ser.get("y") or []
+        for x, y in zip(xs, ys):
+            if x is None or y is None:
+                continue
+            yr = int(math.floor(float(x)))
+            sf_elo_by_yr[yr] = max(sf_elo_by_yr.get(yr, -1e9), float(y))
+    sf_base_elo = sf_elo_by_yr.get(2008)
+    if sf_base_elo is not None:
+        sf_best_elo = sf_base_elo
+        for yr in range(2008, 2027):
+            c = sf_commits.get(str(yr))
+            if yr in sf_elo_by_yr:
+                sf_best_elo = max(sf_best_elo, sf_elo_by_yr[yr])
+            if c and c > 0:
+                win_odds = 10.0 ** ((sf_best_elo - sf_base_elo) / 400.0)
+                raw_series.append(
+                    {
+                        "domain": "Stockfish chess engine",
+                        "category": "Modern R&D",
+                        "year": yr,
+                        "input_flow": float(c),
+                        "output": win_odds,
+                        "invert_output": False,
+                        "zero_init_stock": True,
+                        "input_unit": "Stockfish git commits",
+                        "output_unit": "win-odds multiplier vs 2008 (10^(ΔElo/400))",
+                    }
+                )
+
     # Compute perpetual-inventory cumulative R&D stock Rbar per domain (exact goldmine.qmd formula)
     by_dom: dict[str, list[dict]] = {}
     for row in raw_series:
@@ -331,7 +430,7 @@ def build_bloom_panel() -> list[dict[str, str]]:
         k = min(11, len(seq))
         diffs = [math.log(seq[i]["input_flow"] / seq[i - 1]["input_flow"]) for i in range(1, k)]
         g0 = max(0.02, sum(diffs) / len(diffs)) if diffs else 0.02
-        init_stock = seq[0]["input_flow"] / g0
+        init_stock = 0.0 if seq[0].get("zero_init_stock") else (seq[0]["input_flow"] / g0)
         running = init_stock
         for r in seq:
             running += r["input_flow"]
@@ -433,6 +532,88 @@ def build_wright_panel() -> list[dict[str, str]]:
                     "source_file": fname,
                 }
             )
+
+    # --- Modern Experience Curves (OWID / IRENA 2025-2026 / Way 2026 / Ziegler & Trancik 2021) ---
+    # 10. Solar PV modules (1975–2025)
+    with (MODERN_DIR / "owid_solar_pv_wright.csv").open("r", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("Entity") != "World":
+                continue
+            p_s = (r.get("Solar PV module cost") or "").strip()
+            c_s = (r.get("Cumulative installed solar PV capacity") or "").strip()
+            if not p_s or not c_s:
+                continue
+            price = float(p_s)
+            cum = float(c_s)
+            if price > 0 and cum > 0:
+                out_rows.append(
+                    {
+                        "technology": "Solar PV modules (1975–2025)",
+                        "year": str(int(r["Year"])),
+                        "cum_production": f"{cum:.6g}",
+                        "unit_cost": f"{price:.6g}",
+                        "inv_cost": f"{(1.0 / price):.6g}",
+                        "input_unit": "Cumulative installed capacity (MW)",
+                        "output_unit": "Module price per W (2025 USD)",
+                        "source_file": "modern/owid_solar_pv_wright.csv",
+                    }
+                )
+
+    # 11. Lithium-ion battery cells (1991–2023)
+    with (MODERN_DIR / "owid_liion_battery_wright.csv").open("r", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("Entity") != "World":
+                continue
+            p_s = (r.get("Price of lithium-ion battery cells") or "").strip()
+            c_s = (r.get("Cumulative production of lithium-ion batteries") or "").strip()
+            if not p_s or not c_s:
+                continue
+            price = float(p_s)
+            cum = float(c_s)
+            if price > 0 and cum > 0:
+                out_rows.append(
+                    {
+                        "technology": "Lithium-ion battery cells",
+                        "year": str(int(r["Year"])),
+                        "cum_production": f"{cum:.6g}",
+                        "unit_cost": f"{price:.6g}",
+                        "inv_cost": f"{(1.0 / price):.6g}",
+                        "input_unit": "Cumulative global production (GWh)",
+                        "output_unit": "Cell price per kWh (2024 USD)",
+                        "source_file": "modern/owid_liion_battery_wright.csv",
+                    }
+                )
+
+    # 12. Global onshore wind (2000–2025, IRENA 2026)
+    wind_cap: dict[int, float] = {}
+    with (MODERN_DIR / "owid_wind_capacity.csv").open("r", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("Entity") == "World" and (r.get("Wind") or "").strip():
+                wind_cap[int(r["Year"])] = float(r["Wind"])
+    with (MODERN_DIR / "owid_lcoe.csv").open("r", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("Entity") != "World":
+                continue
+            yr = int(r["Year"])
+            lcoe_s = (r.get("Onshore wind") or "").strip()
+            if not lcoe_s or yr not in wind_cap:
+                continue
+            price = float(lcoe_s)
+            cum = wind_cap[yr]
+            if price > 0 and cum > 0:
+                out_rows.append(
+                    {
+                        "technology": "Global onshore wind (2000–2025)",
+                        "year": str(yr),
+                        "cum_production": f"{cum:.6g}",
+                        "unit_cost": f"{price:.6g}",
+                        "inv_cost": f"{(1.0 / price):.6g}",
+                        "input_unit": "Cumulative global wind capacity (GW)",
+                        "output_unit": "Onshore wind LCOE (USD/kWh)",
+                        "source_file": "modern/owid_lcoe.csv",
+                    }
+                )
+
     return out_rows
 
 
@@ -474,11 +655,12 @@ def build_summary(bloom_rows: list[dict[str, str]], wright_rows: list[dict[str, 
         b = -slope
         lr = 100.0 * (1.0 - 2.0 ** (-b))
         beta = (1.0 / b) if b > 1e-6 else float("nan")
+        cat = "Modern Wright" if seq[0]["source_file"].startswith("modern/") else "Wright's law"
         summary.append(
             {
                 "panel": "wright",
                 "series": tech,
-                "category": "Wright's law",
+                "category": cat,
                 "year_start": str(int(float(seq[0]["year"]))),
                 "year_end": str(int(float(seq[-1]["year"]))),
                 "n_obs": str(len(seq)),

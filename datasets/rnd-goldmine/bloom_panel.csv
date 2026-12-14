@@ -1,4 +1,22 @@
 domain,category,year,input_flow,cum_input,init_stock,g0,output,progress,invert_output,input_unit,output_unit
+AI / GPU hardware,Modern R&D,2008,99486.1,1.78071e+06,1.68122e+06,0.0592,2.63602e+09,2.63602e+09,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2009,100641,1.88135e+06,1.68122e+06,0.0592,2.63602e+09,2.63602e+09,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2010,108138,1.98949e+06,1.68122e+06,0.0592,6.47951e+09,6.47951e+09,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2011,128467,2.11795e+06,1.68122e+06,0.0592,6.47951e+09,6.47951e+09,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2012,147769,2.26572e+06,1.68122e+06,0.0592,1.67447e+10,1.67447e+10,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2013,149953,2.41567e+06,1.68122e+06,0.0592,2.30933e+10,2.30933e+10,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2014,154737,2.57041e+06,1.68122e+06,0.0592,3.01879e+10,3.01879e+10,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2015,156931,2.72734e+06,1.68122e+06,0.0592,1.22667e+12,1.22667e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2016,162364,2.88971e+06,1.68122e+06,0.0592,1.22667e+12,1.22667e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2017,168858,3.05856e+06,1.68122e+06,0.0592,1.22667e+12,1.22667e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2018,179786,3.23835e+06,1.68122e+06,0.0592,2e+12,2e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2019,180728,3.41908e+06,1.68122e+06,0.0592,3.65714e+12,3.65714e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2020,195015,3.61409e+06,1.68122e+06,0.0592,3.65714e+12,3.65714e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2021,229619,3.84371e+06,1.68122e+06,0.0592,3.65714e+12,3.65714e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2022,289467,4.13318e+06,1.68122e+06,0.0592,3.72364e+12,3.72364e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2023,291538,4.42472e+06,1.68122e+06,0.0592,6.72222e+12,6.72222e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2024,336589,4.76131e+06,1.68122e+06,0.0592,9e+12,9e+12,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
+AI / GPU hardware,Modern R&D,2025,371983,5.13329e+06,1.68122e+06,0.0592,1.22727e+13,1.22727e+13,false,NVIDIA+AMD+Intel SEC R&D researcher-years,Frontier ML OP/s per Watt (Epoch AI)
 Cancer mortality,Medicine,1975,24740,452663,166556,0.0668,632.321,0.00158147,true,PubMed cancer publications,"deaths per 100K (ages 50+, inverted)"
 Cancer mortality,Medicine,1976,25259,477922,166556,0.0668,644.602,0.00155134,true,PubMed cancer publications,"deaths per 100K (ages 50+, inverted)"
 Cancer mortality,Medicine,1977,26840,504762,166556,0.0668,647.114,0.00154532,true,PubMed cancer publications,"deaths per 100K (ages 50+, inverted)"
@@ -129,6 +147,28 @@ Cotton yields,Agriculture,2011,2683.09,43976.1,7504.71,0.0271,825.04,825.04,fals
 Cotton yields,Agriculture,2012,2755.08,46731.2,7504.71,0.0271,826.117,826.117,false,crop seed R&D researcher-years,HP-smoothed yield (lb/acre)
 Cotton yields,Agriculture,2013,2749.74,49481,7504.71,0.0271,825.727,825.727,false,crop seed R&D researcher-years,HP-smoothed yield (lb/acre)
 Cotton yields,Agriculture,2014,2821.79,52302.8,7504.71,0.0271,824.345,824.345,false,crop seed R&D researcher-years,HP-smoothed yield (lb/acre)
+DNA sequencing,Modern R&D,2001,845,9866.29,9021.29,0.0937,9.52631e+07,1.04972e-08,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2002,857,10723.3,9021.29,0.0937,6.14484e+07,1.62738e-08,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2003,899,11622.3,9021.29,0.0937,4.01576e+07,2.49019e-08,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2004,993,12615.3,9021.29,0.0937,1.85193e+07,5.39977e-08,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2005,1178,13793.3,9021.29,0.0937,1.38011e+07,7.24579e-08,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2006,1181,14974.3,9021.29,0.0937,1.04746e+07,9.54694e-08,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2007,1258,16232.3,9021.29,0.0937,7.14757e+06,1.39908e-07,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2008,1336,17568.3,9021.29,0.0937,342502,2.91969e-06,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2009,1556,19124.3,9021.29,0.0937,70333.3,1.4218e-05,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2010,1852,20976.3,9021.29,0.0937,29091.7,3.4374e-05,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2011,2156,23132.3,9021.29,0.0937,7743.44,0.000129142,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2012,2588,25720.3,9021.29,0.0937,5901.29,0.000169454,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2013,2879,28599.3,9021.29,0.0937,5096.08,0.000196229,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2014,3731,32330.3,9021.29,0.0937,4008.11,0.000249494,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2015,4156,36486.3,9021.29,0.0937,1245.31,0.000803013,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2016,4565,41051.3,9021.29,0.0937,1175.74,0.000850528,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2017,4920,45971.3,9021.29,0.0937,1015.38,0.000984853,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2018,5839,51810.3,9021.29,0.0937,1232.28,0.000811504,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2019,6507,58317.3,9021.29,0.0937,606.32,0.00164929,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2020,7389,65706.3,9021.29,0.0937,511.97,0.00195324,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2021,8208,73914.3,9021.29,0.0937,454.05,0.0022024,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
+DNA sequencing,Modern R&D,2022,7819,81733.3,9021.29,0.0937,524.62,0.00190614,true,PubMed DNA-sequencing publications,"cost per human genome (USD, inverted)"
 Heart disease mortality,Medicine,1968,8595,99502.2,46692.2,0.0861,1632.91,0.000612404,true,PubMed heart-disease publications,"deaths per 100K (ages 65-74, inverted)"
 Heart disease mortality,Medicine,1969,8969,108471,46692.2,0.0861,1588.35,0.000629584,true,PubMed heart-disease publications,"deaths per 100K (ages 65-74, inverted)"
 Heart disease mortality,Medicine,1970,8736,117207,46692.2,0.0861,1558.22,0.000641758,true,PubMed heart-disease publications,"deaths per 100K (ages 65-74, inverted)"
@@ -311,6 +351,25 @@ Soybeans yields,Agriculture,2011,3935.94,56584.8,1297,0.1095,43.3955,43.3955,fal
 Soybeans yields,Agriculture,2012,4089.39,60674.2,1297,0.1095,44.027,44.027,false,crop seed R&D researcher-years,HP-smoothed yield (bushels/acre)
 Soybeans yields,Agriculture,2013,4052.65,64726.9,1297,0.1095,44.742,44.742,false,crop seed R&D researcher-years,HP-smoothed yield (bushels/acre)
 Soybeans yields,Agriculture,2014,4148.06,68874.9,1297,0.1095,45.511,45.511,false,crop seed R&D researcher-years,HP-smoothed yield (bushels/acre)
+Stockfish chess engine,Modern R&D,2008,298,298,0,0.0200,1,1,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2009,609,907,0,0.0200,1.89605,1.89605,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2010,682,1589,0,0.0200,2.94866,2.94866,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2011,535,2124,0,0.0200,4.37698,4.37698,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2012,425,2549,0,0.0200,4.37698,4.37698,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2013,480,3029,0,0.0200,6.38741,6.38741,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2014,399,3428,0,0.0200,7.77634,7.77634,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2015,304,3732,0,0.0200,9.55873,9.55873,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2016,229,3961,0,0.0200,13.3298,13.3298,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2017,218,4179,0,0.0200,15.4339,15.4339,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2018,326,4505,0,0.0200,17.2584,17.2584,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2019,260,4765,0,0.0200,20.4291,20.4291,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2020,364,5129,0,0.0200,40.3204,40.3204,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2021,293,5422,0,0.0200,78.691,78.691,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2022,174,5596,0,0.0200,104.858,104.858,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2023,366,5962,0,0.0200,134.493,134.493,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2024,501,6463,0,0.0200,153.1,153.1,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2025,448,6911,0,0.0200,182.821,182.821,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
+Stockfish chess engine,Modern R&D,2026,526,7437,0,0.0200,217.708,217.708,false,Stockfish git commits,win-odds multiplier vs 2008 (10^(ΔElo/400))
 US TFP,Macroeconomy,1967,2.53271e+06,1.29168e+08,1.26635e+08,0.0200,67.853,67.853,false,NIPA IP-investment researcher-years,US TFP index (BLS MFP + R&D/IPP)
 US TFP,Macroeconomy,1968,2.51971e+06,1.31688e+08,1.26635e+08,0.0200,69.562,69.562,false,NIPA IP-investment researcher-years,US TFP index (BLS MFP + R&D/IPP)
 US TFP,Macroeconomy,1969,2.47887e+06,1.34167e+08,1.26635e+08,0.0200,69.288,69.288,false,NIPA IP-investment researcher-years,US TFP index (BLS MFP + R&D/IPP)

@@ -215,3 +215,113 @@ Wind turbines (Denmark),1997,4295,6041,0.000165536,Cumulative sales (MW),Price p
 Wind turbines (Denmark),1998,5511,5958,0.000167842,Cumulative sales (MW),Price per kW (DKK),Wind_Turbine_(Denmark).json
 Wind turbines (Denmark),1999,7710,5702,0.000175377,Cumulative sales (MW),Price per kW (DKK),Wind_Turbine_(Denmark).json
 Wind turbines (Denmark),2000,9810,5563,0.000179759,Cumulative sales (MW),Price per kW (DKK),Wind_Turbine_(Denmark).json
+Solar PV modules (1975–2025),1975,0.54,132.376,0.00755426,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1976,1.08,99.5976,0.0100404,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1977,2.16,72.6611,0.0137625,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1978,3.51,51.4082,0.0194522,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1979,5.235,43.1951,0.0231508,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1980,7.965,36.605,0.0273187,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1981,12.88,29.2664,0.0341689,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1982,19.405,26.2952,0.0380298,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1983,29.255,21.2281,0.0471074,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1984,46.705,19.725,0.050697,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1985,66.455,17.2204,0.0580707,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1986,89.155,14.2447,0.0702016,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1987,113.655,12.1104,0.0825737,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1988,140.6,11.3116,0.0884048,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1989,173.35,11.6901,0.0855428,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1990,212.3,12.0911,0.0827051,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1991,257.15,11.2008,0.0892794,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1992,309.05,10.4351,0.0958303,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1993,365.9,9.75867,0.102473,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1994,423.75,9.23153,0.108324,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1995,489.25,8.53553,0.117157,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1996,565,7.97983,0.125316,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1997,650.8,7.95201,0.125754,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1998,771,7.16556,0.139556,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),1999,914.5,6.61926,0.151074,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2000,1103,6.49589,0.153944,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2001,1373,6.28445,0.159123,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2002,1738.5,5.74725,0.173996,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2003,2229.21,5.46381,0.183023,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2004,2916.28,4.6955,0.21297,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2005,4391.37,4.74567,0.210719,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2006,5912.47,5.17275,0.193321,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2007,8266.14,5.21106,0.1919,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2008,14445,4.7492,0.210562,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2009,22483.1,3.17429,0.315031,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2010,39849.2,2.51181,0.39812,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2011,70427.8,2.06089,0.485227,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2012,99540.6,1.11072,0.90032,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2013,134728,0.856605,1.1674,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2014,172967,0.790531,1.26497,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2015,220151,0.735729,1.3592,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2016,291686,0.680251,1.47005,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2017,384915,0.571353,1.75023,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2018,479046,0.509051,1.96444,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2019,580467,0.466948,2.14156,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2020,710726,0.324867,3.07818,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2021,854812,0.344569,2.90218,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2022,1.04569e+06,0.366926,2.72535,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2023,1.41056e+06,0.273493,3.65641,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2024,1.8669e+06,0.133081,7.51424,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Solar PV modules (1975–2025),2025,2.37804e+06,0.120217,8.3183,Cumulative installed capacity (MW),Module price per W (2025 USD),modern/owid_solar_pv_wright.csv
+Lithium-ion battery cells,1991,0.00013,9210.23,0.000108575,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,1992,0.00168,7388.14,0.000135352,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,1993,0.01455,5881.78,0.000170017,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,1994,0.0535486,6714.45,0.000148933,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,1995,0.176676,6301.88,0.000158683,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,1996,0.674207,5307.83,0.000188401,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,1997,1.39071,4545.29,0.000220008,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,1998,2.39991,3656.86,0.000273458,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,1999,3.89411,2769.87,0.000361027,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2000,6.11161,2690.63,0.000371661,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2001,8.76461,1878.03,0.000532473,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2002,12.4788,1345.53,0.000743202,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2003,17.9283,1040.37,0.000961198,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2004,25.2575,930.904,0.00107422,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2005,34.2257,802.537,0.00124605,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2006,46.0364,687.296,0.00145498,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2007,60.0638,655.836,0.00152477,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2008,77.3189,687.657,0.00145421,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2009,95.6352,612.576,0.00163245,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2010,118.816,550.721,0.0018158,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2011,147.869,524.598,0.00190622,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2012,182.277,539.692,0.00185291,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2013,224.905,490.894,0.0020371,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2014,278.06,434.27,0.00230272,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2015,361.555,331.943,0.00301257,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2016,468.49,259,0.003861,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2017,599.817,187,0.00534759,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2018,790.157,157,0.00636943,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2019,1003.99,132,0.00757576,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2020,1277.65,123,0.00813008,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2021,1740.66,119,0.00840336,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2022,2457.47,132,0.00757576,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Lithium-ion battery cells,2023,3511.47,111,0.00900901,Cumulative global production (GWh),Cell price per kWh (2024 USD),modern/owid_liion_battery_wright.csv
+Global onshore wind (2000–2025),2000,16.9609,0.183932,5.4368,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2001,23.9545,0.161428,6.19472,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2002,30.7232,0.149241,6.70057,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2003,38.6597,0.130733,7.64918,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2004,47.6595,0.132927,7.52295,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2005,58.4623,0.124464,8.03445,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2006,73.1428,0.128051,7.80937,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2007,91.5158,0.116611,8.57549,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2008,115.475,0.122769,8.14537,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2009,150.104,0.120361,8.30833,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2010,180.84,0.113625,8.8009,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2011,220.178,0.107713,9.28394,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2012,266.937,0.0988409,10.1173,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2013,299.758,0.0990496,10.096,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2014,349.493,0.087613,11.4138,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2015,416.384,0.0760069,13.1567,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2016,467.316,0.0697863,14.3295,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2017,514.972,0.0647908,15.4343,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2018,563.516,0.0556333,17.9748,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2019,623.076,0.049264,20.2988,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2020,733.271,0.040926,24.4344,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2021,824.191,0.0360803,27.7159,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2022,903.011,0.03402,29.3945,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2023,1018.32,0.0331404,30.1747,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2024,1132.59,0.0342834,29.1686,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv
+Global onshore wind (2000–2025),2025,1291.02,0.03295,30.349,Cumulative global wind capacity (GW),Onshore wind LCOE (USD/kWh),modern/owid_lcoe.csv

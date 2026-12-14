@@ -1,19 +1,25 @@
 panel,series,category,year_start,year_end,n_obs,beta,elasticity_inv_beta,learning_rate_pct,r2
+bloom,AI / GPU hardware,Modern R&D,2008,2025,18,0.099,10.0587,,0.8937
 bloom,Cancer mortality,Medicine,1975,2012,38,4.884,0.2047,,0.3606
 bloom,Corn yields,Agriculture,1969,2014,46,5.186,0.1928,,0.9964
 bloom,Cotton yields,Agriculture,1969,2014,46,2.853,0.3505,,0.9402
+bloom,DNA sequencing,Modern R&D,2001,2022,22,0.136,7.3670,,0.8698
 bloom,Heart disease mortality,Medicine,1968,2013,46,1.408,0.7103,,0.9521
 bloom,Moore's law,Semiconductors,1971,2014,44,0.223,4.4756,,0.9896
 bloom,New molecular entities,Medicine,1970,2015,46,3.135,0.3190,,0.9921
 bloom,Soybeans yields,Agriculture,1969,2014,46,6.732,0.1485,,0.9849
+bloom,Stockfish chess engine,Modern R&D,2008,2026,19,0.417,2.4008,,0.7537
 bloom,US TFP,Macroeconomy,1967,2015,49,2.141,0.4671,,0.9773
 bloom,Wheat yields,Agriculture,1969,2014,46,6.387,0.1566,,0.9863
 wright,DRAM,Wright's law,1971,2007,37,1.421,0.7039,38.6,0.9838
 wright,Ford Model-T,Wright's law,1910,1921,8,4.397,0.2274,14.6,0.8764
+wright,Global onshore wind (2000–2025),Modern Wright,2000,2025,26,2.515,0.3976,24.1,0.8576
 wright,Hard disk drives,Wright's law,1989,2007,19,0.977,1.0236,50.8,0.9968
 wright,Laser diodes,Wright's law,1983,1994,12,2.565,0.3898,23.7,0.9235
+wright,Lithium-ion battery cells,Modern Wright,1991,2023,33,3.192,0.3133,19.5,0.8633
 wright,Low-density polyethylene,Wright's law,1953,1968,16,2.641,0.3786,23.1,0.9388
 wright,Primary aluminum,Wright's law,1930,1968,39,3.979,0.2513,16.0,0.6995
 wright,Solar PV,Wright's law,1976,2003,28,3.330,0.3003,18.8,0.9159
+wright,Solar PV modules (1975–2025),Modern Wright,1975,2025,51,2.488,0.4020,24.3,0.9703
 wright,Transistors,Wright's law,1968,2005,38,1.223,0.8178,43.3,0.9982
 wright,Wind turbines (Denmark),Wright's law,1982,2000,19,7.574,0.1320,8.7,0.8644
