@@ -102,6 +102,8 @@ async function loadDiscoveryBundle() {
       subseries: r.subseries,
       year: Number(r.year_dec),
       value: Number(r.value),
+      status: r.status || "confirmed",
+      note: r.note || "",
     })),
   ]);
   const bySlug = new Map();
@@ -241,16 +243,25 @@ function fmtCompactVal(v) {
 }
 
 const CUT_DATE_2026 = new Date("2026-01-01T00:00:00Z");
-const NOW_DATE_2026 = new Date("2026-12-14T00:00:00Z");
+const MIN_NOW_DATE = new Date("2026-12-14T00:00:00Z");
+const TODAY_NOW = new Date();
+const NOW_DATE_2026 = TODAY_NOW > MIN_NOW_DATE ? TODAY_NOW : MIN_NOW_DATE;
+function dateToYearDec(d) {
+  const yr = d.getUTCFullYear();
+  const start = Date.UTC(yr, 0, 1);
+  const end = Date.UTC(yr + 1, 0, 1);
+  return yr + (d.getTime() - start) / (end - start);
+}
 const CUT_YEAR_2026 = 2026;
-const NOW_YEAR_2026 = 2026.95; // Dec 14, 2026
+const NOW_YEAR_2026 = dateToYearDec(NOW_DATE_2026);
 const COLOR_2026 = SERIES_COLORS.ai; // #dc2626
 const COLOR_UPPER_BOUND = "#2563eb";
 const COLOR_LOWER_BOUND = "#0f766e";
 
 /**
  * Extend a plot's x-domain right edge through NOW_DATE_2026 / NOW_YEAR_2026
- * so every Curve-Bending plot consistently displays the 2026 RHS ribbon.
+ * so every Curve-Bending plot consistently runs up to the current date with
+ * the highlighted 2026+ RHS ribbon.
  */
 function computeXDomainToNow(xs, isDate) {
   const nums = xs.map((x) => (isDate ? (x instanceof Date ? x.getTime() : NaN) : Number(x))).filter(Number.isFinite);
@@ -319,16 +330,16 @@ function build2026Marks(points, isDate) {
       x1: "x1",
       x2: "x2",
       fill: COLOR_2026,
-      fillOpacity: 0.13,
+      fillOpacity: 0.16,
     }),
   ];
   if (minX < cut) {
     marks.push(
       Plot.ruleX([isDate ? CUT_DATE_2026 : CUT_YEAR_2026], {
         stroke: COLOR_2026,
-        strokeOpacity: 0.55,
+        strokeOpacity: 0.65,
         strokeDasharray: "3,3",
-        strokeWidth: 1.15,
+        strokeWidth: 1.25,
       })
     );
   }
@@ -338,7 +349,8 @@ function build2026Marks(points, isDate) {
 /**
  * Exact unified small-multiple visual used across every Curve-Bending overview
  * card (and discovery facet cards): clean line + dots (no area fill), pre-2026
- * blue, 2026-onwards shaded ribbon on RHS + crimson highlight.
+ * blue, 2026-onwards shaded ribbon on RHS + crimson highlight, and dashed line
+ * with hollow circles for serious unconfirmed extensions.
  */
 function yearDecToDate(y) {
   const yr = Math.floor(y);
@@ -352,13 +364,14 @@ function fmtYearDecLabel(y) {
   const yr = Math.floor(y);
   const frac = y - yr;
   if (frac < 0.01) return String(yr);
-  const mo = Math.min(12, Math.max(1, Math.round(frac * 12) + 1));
+  const mo = Math.min(12, Math.max(1, Math.floor(frac * 12) + 1));
   return `${yr}-${String(mo).padStart(2, "0")}`;
 }
 
 function renderUnifiedFacetPlot({
   width,
   points,
+  unconfirmedPoints = [],
   isDate = false,
   curveType = "linear",
   yType = "linear",
@@ -370,25 +383,34 @@ function renderUnifiedFacetPlot({
   const theme = getPlotTheme();
   let useDate = isDate;
   let normPts = points;
-  if (!isDate && points.length) {
-    const xs = points.map((p) => p.x).filter(Number.isFinite);
+  let normUnconf = unconfirmedPoints || [];
+  if (!isDate && (points.length || normUnconf.length)) {
+    const xs = [...points, ...normUnconf].map((p) => p.x).filter(Number.isFinite);
     if (xs.length && Math.max(...xs) - Math.min(...xs) < 2) {
       useDate = true;
       normPts = points.map((p) => ({ ...p, x: yearDecToDate(p.x) }));
+      normUnconf = normUnconf.map((p) => ({ ...p, x: yearDecToDate(p.x) }));
     }
   }
   const { sorted, pre, post, preLine, postLine } = splitSeriesAt2026(normPts, useDate, curveType);
-  const xDom = computeXDomainToNow(sorted.map((p) => p.x), useDate);
-  const bg2026 = build2026Marks(sorted, useDate);
+  const xNum = (p) => (useDate ? p.x.getTime() : p.x);
+  const sortedUnconf = [...normUnconf]
+    .filter((p) => p.x != null && Number.isFinite(p.y))
+    .sort((a, b) => xNum(a) - xNum(b));
+
+  const allPtsForDom = [...sorted, ...sortedUnconf];
+  const xDom = computeXDomainToNow(allPtsForDom.map((p) => p.x), useDate);
+  const bg2026 = build2026Marks(allPtsForDom, useDate);
   const showPreDots = sorted.length <= 45 && pre.length > 0;
   const showPostDots = post.length > 0 && post.length <= 30;
   const lastPostDot = post.length > 30 ? [post[post.length - 1]] : [];
 
-  // For standing-record step-after curves, carry the latest standing value horizontally through NOW
   const nowVal = useDate ? NOW_DATE_2026 : NOW_YEAR_2026;
-  const lastPt = sorted[sorted.length - 1];
-  const lastX = lastPt ? (useDate ? lastPt.x.getTime() : lastPt.x) : NaN;
   const nowNum = useDate ? NOW_DATE_2026.getTime() : NOW_YEAR_2026;
+  const lastPt = sorted[sorted.length - 1];
+  const lastX = lastPt ? xNum(lastPt) : NaN;
+
+  // Carry confirmed standing-record step-after curves horizontally through NOW
   const carryLine =
     curveType === "step-after" && lastPt && lastX < nowNum
       ? [
@@ -396,6 +418,24 @@ function renderUnifiedFacetPlot({
           { x: nowVal, y: lastPt.y },
         ]
       : null;
+
+  // Unconfirmed extension path anchored cleanly at the first unconfirmed step (without overlapping confirmed pre-history)
+  let unconfLine = [];
+  if (sortedUnconf.length) {
+    if (lastPt) {
+      const firstUnconfX = xNum(sortedUnconf[0]);
+      const anchor = [...sorted].reverse().find((p) => xNum(p) <= firstUnconfX) || lastPt;
+      unconfLine.push({
+        x: curveType === "step-after" ? sortedUnconf[0].x : anchor.x,
+        y: anchor.y,
+      });
+    }
+    for (const u of sortedUnconf) unconfLine.push({ x: u.x, y: u.y });
+    const lastU = sortedUnconf[sortedUnconf.length - 1];
+    if (curveType === "step-after" && xNum(lastU) < nowNum) {
+      unconfLine.push({ x: nowVal, y: lastU.y });
+    }
+  }
 
   const yCfg = {
     type: yType,
@@ -406,12 +446,22 @@ function renderUnifiedFacetPlot({
     grid: true,
   };
   if (yDomain) yCfg.domain = yDomain;
+  else if (allPtsForDom.length) {
+    const ys = allPtsForDom.map((p) => p.y).filter(Number.isFinite);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+    if (minY === maxY) {
+      const pad = Math.max(Math.abs(minY) * 0.25, 1);
+      yCfg.domain = [Math.max(0, minY - pad), maxY + pad];
+    }
+  }
 
   const isPostPt = (d) => (useDate ? d.x >= CUT_DATE_2026 : d.x >= CUT_YEAR_2026);
   const defaultTip = (d) => {
     const xLabel = useDate && d.x instanceof Date ? d.x.toISOString().slice(0, 10) : fmtYearDecLabel(d.x);
     return `Date: ${xLabel}\nValue: ${yTickFormat ? yTickFormat(d.y) : fmtCompactVal(d.y)}`;
   };
+  const hoverPts = [...sorted, ...sortedUnconf].sort((a, b) => xNum(a) - xNum(b));
 
   return Plot.plot({
     width,
@@ -453,9 +503,19 @@ function renderUnifiedFacetPlot({
             x: "x",
             y: "y",
             stroke: post.length ? COLOR_2026 : SERIES_COLORS.primary,
-            strokeWidth: post.length ? 2.1 : 1.5,
-            strokeOpacity: post.length ? 0.85 : 0.65,
-            strokeDasharray: post.length ? null : "3,2",
+            strokeWidth: post.length ? 2.1 : 1.55,
+            strokeOpacity: sortedUnconf.length ? 0.35 : post.length ? 0.85 : 0.72,
+            strokeDasharray: sortedUnconf.length ? "2,2" : post.length ? null : "3,2",
+          })
+        : null,
+      unconfLine.length > 1
+        ? Plot.line(unconfLine, {
+            x: "x",
+            y: "y",
+            stroke: COLOR_2026,
+            strokeWidth: 2.0,
+            strokeDasharray: "4,3",
+            curve: curveType,
           })
         : null,
       showPreDots
@@ -467,22 +527,32 @@ function renderUnifiedFacetPlot({
       lastPostDot.length
         ? Plot.dot(lastPostDot, { x: "x", y: "y", fill: COLOR_2026, r: 2.8 })
         : null,
-      sorted.length
+      sortedUnconf.length
+        ? Plot.dot(sortedUnconf, {
+            x: "x",
+            y: "y",
+            fill: theme.panel,
+            stroke: COLOR_2026,
+            strokeWidth: 1.8,
+            r: 3.1,
+          })
+        : null,
+      hoverPts.length
         ? Plot.dot(
-            sorted,
+            hoverPts,
             Plot.pointerX({
               x: "x",
               y: "y",
               r: 4.3,
               fill: theme.panel,
-              stroke: (d) => (isPostPt(d) ? COLOR_2026 : SERIES_COLORS.primary),
+              stroke: (d) => (d.unconfirmed || isPostPt(d) ? COLOR_2026 : SERIES_COLORS.primary),
               strokeWidth: 1.8,
             })
           )
         : null,
-      sorted.length
+      hoverPts.length
         ? Plot.tip(
-            sorted,
+            hoverPts,
             Plot.pointerX({
               x: "x",
               y: "y",
@@ -497,25 +567,43 @@ function renderUnifiedFacetPlot({
 function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   const isDown = smeta.better === "down";
   const primarySub = pts[0]?.subseries || "primary";
-  const primary = pts.filter((p) => p.subseries === primarySub);
-  const last = primary[primary.length - 1];
-  const curveType = smeta.kind === "staircase" ? "step-after" : "linear";
+  const primaryAll = pts.filter((p) => p.subseries === primarySub);
+  const confirmed = primaryAll.filter((p) => p.status !== "unconfirmed");
+  const unconfirmed = primaryAll.filter((p) => p.status === "unconfirmed");
+  const lastConf = confirmed[confirmed.length - 1];
+  const lastUnconf = unconfirmed[unconfirmed.length - 1];
+  const curveType = smeta.kind === "staircase" || smeta.kind === "remaining" ? "step-after" : "linear";
   const cardTitle = opts.title || smeta.title;
+
+  let badge = "live";
+  if (lastConf && lastUnconf) {
+    badge = `${fmtCompactVal(lastConf.value)} → ${fmtCompactVal(lastUnconf.value)}*`;
+  } else if (lastConf) {
+    badge = `${fmtCompactVal(lastConf.value)}${isDown ? " (↓=↑)" : ""}`;
+  }
+  const footerBase = isDown ? "inverted ↑ (better)" : "monotonic ↑";
+
   return renderFacetCard({
     title: cardTitle,
     subtitle: opts.subtitle || smeta.subtitle || `${smeta.source_label}`,
-    badge: last ? `${fmtCompactVal(last.value)}${isDown ? " (↓=↑)" : ""}` : "live",
+    badge,
     badgeTone: "live",
-    footerLeft: isDown ? "inverted ↑ (better)" : "monotonic ↑",
+    footerLeft: lastUnconf ? `${footerBase} · *incl. unconfirmed` : footerBase,
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", tabId, { series: smeta.slug }),
     renderPlot: (width) =>
       renderUnifiedFacetPlot({
         width,
-        points: primary.map((p) => ({
+        points: confirmed.map((p) => ({
           x: p.year,
           y: p.value,
           tip: `${cardTitle}\nDate: ${fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`,
+        })),
+        unconfirmedPoints: unconfirmed.map((p) => ({
+          x: p.year,
+          y: p.value,
+          unconfirmed: true,
+          tip: `${cardTitle} (unconfirmed*)\nDate: ${fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}*${p.note ? `\n${p.note}` : ""}`,
         })),
         isDate: false,
         curveType,
@@ -526,14 +614,27 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
 
 function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundleMeta) {
   const isDown = smeta.better === "down";
+  const confirmedPts = pts.filter((p) => p.status !== "unconfirmed");
+  const unconfirmedPts = pts.filter((p) => p.status === "unconfirmed");
+  const hasUnconfirmed = unconfirmedPts.length > 0;
+
   let invertDown = isDown;
   let useLog = false;
+  let includeUnconfirmed = true;
   let redraw = () => {};
   const canLog = pts.every((p) => p.value > 0);
-  const subs = Array.from(new Set(pts.map((p) => p.subseries)));
-  const curveType = smeta.kind === "staircase" ? "step-after" : "linear";
+  const subs = Array.from(new Set(confirmedPts.map((p) => p.subseries)));
+  const curveType = smeta.kind === "staircase" || smeta.kind === "remaining" ? "step-after" : "linear";
 
   const controls = [];
+  if (hasUnconfirmed) {
+    controls.push(
+      checkboxControl(`Include serious unconfirmed (${unconfirmedPts.length})`, includeUnconfirmed, (c) => {
+        includeUnconfirmed = c;
+        redraw();
+      })
+    );
+  }
   if (isDown) {
     controls.push(
       checkboxControl("Orient better upward (invert Y)", invertDown, (c) => {
@@ -559,17 +660,99 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     );
   }
 
+  const legendNode = hasUnconfirmed
+    ? el(
+        "div",
+        { class: "pers-legend" },
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: SERIES_COLORS.primary } }), "Confirmed (pre-2026)"),
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026 } }), "2026+ confirmed & ribbon"),
+        el(
+          "span",
+          { class: "pers-legend-item" },
+          el("span", {
+            class: "pers-swatch",
+            style: { background: "var(--panel)", border: `1.8px solid ${COLOR_2026}`, borderRadius: "50%" },
+          }),
+          "Unconfirmed (serious*, dashed)"
+        )
+      )
+    : null;
+
   const zoom = renderZoomFrame({
     title: smeta.title,
     subtitle: `${smeta.subtitle || ""}${smeta.source_label ? ` Source: ${smeta.source_label}.` : ""}`,
     datasetId: "curve-bending-series",
     primaryFile: "points.csv",
     meta: bundleMeta,
+    legendNode,
     controls,
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId) },
     footnote: smeta.source_url ? `Upstream: ${smeta.source_url}` : "",
     renderPlot: (width) => {
-      const bg2026 = build2026Marks(pts.map((p) => ({ x: p.year, y: p.value })), false);
+      const theme = getPlotTheme();
+      const activeUnconf = includeUnconfirmed ? unconfirmedPts : [];
+      const activeAll = [...confirmedPts, ...activeUnconf];
+      const bg2026 = build2026Marks(activeAll.map((p) => ({ x: p.year, y: p.value })), false);
+
+      const lineMarks = [];
+      for (let i = 0; i < subs.length; i++) {
+        const sub = subs[i];
+        const subPts = confirmedPts.filter((p) => p.subseries === sub).sort((a, b) => a.year - b.year);
+        const col = i === 0 ? SERIES_COLORS.primary : SERIES_COLORS.secondary;
+        const drawPts =
+          curveType === "step-after" && subPts.length && subPts[subPts.length - 1].year < NOW_YEAR_2026
+            ? [...subPts, { ...subPts[subPts.length - 1], year: NOW_YEAR_2026 }]
+            : subPts;
+        if (drawPts.length > 1) {
+          lineMarks.push(
+            Plot.line(drawPts, {
+              x: "year",
+              y: "value",
+              stroke: col,
+              strokeWidth: 2.2,
+              strokeOpacity: i === 0 && activeUnconf.length ? 0.65 : 1,
+              curve: curveType,
+            })
+          );
+        }
+      }
+
+      let unconfLinePts = [];
+      if (activeUnconf.length) {
+        const p0 = confirmedPts.filter((p) => p.subseries === subs[0]).sort((a, b) => a.year - b.year);
+        const sortedU = [...activeUnconf].sort((a, b) => a.year - b.year);
+        if (p0.length) {
+          const anchor = [...p0].reverse().find((p) => p.year <= sortedU[0].year) || p0[p0.length - 1];
+          unconfLinePts.push({
+            year: curveType === "step-after" ? sortedU[0].year : anchor.year,
+            value: anchor.value,
+          });
+        }
+        for (const u of sortedU) unconfLinePts.push({ year: u.year, value: u.value });
+        const lastU = sortedU[sortedU.length - 1];
+        if (curveType === "step-after" && lastU.year < NOW_YEAR_2026) {
+          unconfLinePts.push({ year: NOW_YEAR_2026, value: lastU.value });
+        }
+      }
+
+      const ys = activeAll.map((p) => p.value).filter(Number.isFinite);
+      const yCfg = {
+        type: useLog ? "log" : "linear",
+        reverse: invertDown,
+        tickFormat: fmtCompactVal,
+        label: `${smeta.ylabel || smeta.title}${invertDown ? " (inverted: up = better)" : ""}`,
+        labelAnchor: "center",
+        grid: true,
+      };
+      if (ys.length) {
+        const minY = Math.min(...ys);
+        const maxY = Math.max(...ys);
+        if (minY === maxY && !useLog) {
+          const pad = Math.max(Math.abs(minY) * 0.25, 1);
+          yCfg.domain = [Math.max(0, minY - pad), maxY + pad];
+        }
+      }
+
       return Plot.plot({
         width,
         height: 410,
@@ -579,48 +762,70 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         marginBottom: 40,
         style: plotStyle(),
         x: {
-          domain: computeXDomainToNow(pts.map((p) => p.year), false),
+          domain: computeXDomainToNow(activeAll.map((p) => p.year), false),
           label: "Year",
           labelAnchor: "center",
           tickFormat: (d) => String(Math.round(d)),
           grid: true,
         },
-        y: {
-          type: useLog ? "log" : "linear",
-          reverse: invertDown,
-          tickFormat: fmtCompactVal,
-          label: `${smeta.ylabel || smeta.title}${invertDown ? " (inverted: up = better)" : ""}`,
-          labelAnchor: "center",
-          grid: true,
-        },
+        y: yCfg,
         marks: [
           ...bg2026,
-          ...subs.map((sub, i) =>
-            Plot.line(
-              pts.filter((p) => p.subseries === sub),
-              {
+          ...lineMarks,
+          unconfLinePts.length > 1
+            ? Plot.line(unconfLinePts, {
                 x: "year",
                 y: "value",
-                stroke: i === 0 ? SERIES_COLORS.primary : SERIES_COLORS.secondary,
+                stroke: COLOR_2026,
                 strokeWidth: 2.2,
+                strokeDasharray: "5,3",
                 curve: curveType,
-              }
-            )
-          ),
-          Plot.dot(pts, {
+              })
+            : null,
+          Plot.dot(confirmedPts, {
             x: "year",
             y: "value",
             fill: (d) => (d.year >= 2026 ? COLOR_2026 : d.subseries === subs[0] ? SERIES_COLORS.primary : SERIES_COLORS.secondary),
-            r: pts.length <= 60 ? 3.8 : 2.3,
+            r: confirmedPts.length <= 60 ? 3.8 : 2.3,
             tip: true,
-            title: (d) => `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nYear: ${d.year.toFixed(2)}\nValue: ${fmtCompactVal(d.value)}`,
+            title: (d) => `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nYear: ${fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}`,
           }),
-        ],
+          activeUnconf.length
+            ? Plot.dot(activeUnconf, {
+                x: "year",
+                y: "value",
+                fill: theme.panel,
+                stroke: COLOR_2026,
+                strokeWidth: 2.1,
+                r: 5.0,
+                tip: true,
+                title: (d) =>
+                  `${smeta.title} — Unconfirmed (serious*)\nDate: ${fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}*${d.note ? `\n${d.note}` : ""}`,
+              })
+            : null,
+        ].filter(Boolean),
       });
     },
   });
   redraw = zoom.redraw;
   container.appendChild(zoom.element);
+
+  if (hasUnconfirmed) {
+    container.appendChild(
+      el(
+        "div",
+        { class: "annot-strip", style: { marginTop: "10px" } },
+        ...unconfirmedPts.map((u) =>
+          el(
+            "div",
+            { class: "annot-item" },
+            el("strong", {}, `${fmtYearDecLabel(u.year)} → ${fmtCompactVal(u.value)}* (unconfirmed):`),
+            el("span", {}, u.note || "Pending formal verification / ratification.")
+          )
+        )
+      )
+    );
+  }
 }
 
 function parseCurlRow(r) {
@@ -856,8 +1061,30 @@ function fmtTaoBracketBadge(loVal, hiVal, hasStar) {
   return Number.isFinite(v) ? `${fmtCompactVal(v)}${star}` : "live";
 }
 
-function makeTaoBoundCard(cmeta, allRows, includeStarred = false) {
+function buildTaoStarredTail(verPts, fullPts, starDots) {
+  if (!starDots.length || !fullPts.length) return [];
+  const firstStarYr = Math.min(...starDots.map((d) => d.year));
+  let anchorVal = null;
+  for (const p of verPts) {
+    if (p.year <= firstStarYr) anchorVal = p.value;
+    else break;
+  }
+  const tail = [];
+  if (anchorVal !== null) {
+    tail.push({ year: firstStarYr, value: anchorVal });
+  }
+  for (const p of fullPts) {
+    if (p.year >= firstStarYr) tail.push(p);
+  }
+  return tail;
+}
+
+function makeTaoBoundCard(cmeta, allRows, includeStarred = true) {
   const dual = buildTaoDualData(cmeta, allRows, includeStarred);
+  const upStarDots = includeStarred ? dual.up.dots.filter((d) => d.is_starred) : [];
+  const loStarDots = includeStarred ? dual.lo.dots.filter((d) => d.is_starred) : [];
+  const upStarTail = buildTaoStarredTail(dual.upVer.pts, dual.up.pts, upStarDots);
+  const loStarTail = buildTaoStarredTail(dual.loVer.pts, dual.lo.pts, loStarDots);
   const hasStarLatest =
     includeStarred &&
     ((dual.up.dots.length && dual.up.dots[dual.up.dots.length - 1].is_starred) ||
@@ -872,12 +1099,12 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = false) {
     subtitle: `${cmeta.subtitle}${useLog ? " (log Y)" : ""}`,
     badge: fmtTaoBracketBadge(dual.lo.latestVal, dual.up.latestVal, hasStarLatest),
     badgeTone: latestYr >= 2026 ? "live" : "",
-    footerLeft: `C_${cmeta.constant_id} · ↓${nUp} / ↑${nLo} records · ${cmeta.first_year}–${latestYr}`,
+    footerLeft: `C_${cmeta.constant_id} · ↓${nUp} / ↑${nLo} records · ${cmeta.first_year}–${latestYr}${hasStarLatest ? " (*unconf.)" : ""}`,
     footerRight: "Zoom →",
     onClick: () =>
       navigate("curve-bending", "math-bounds", {
         constant: cmeta.constant_id,
-        ...(includeStarred ? { starred: "1" } : {}),
+        ...(includeStarred ? {} : { starred: "0" }),
       }),
     renderPlot: (width) => {
       const theme = getPlotTheme();
@@ -890,15 +1117,15 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = false) {
           year: r.year,
           value: r.value,
           sideLabel: "Upper bound",
-          col: r.year >= 2026 ? COLOR_2026 : COLOR_UPPER_BOUND,
-          tip: `${cmeta.title} (C_${cmeta.constant_id})\nUpper bound (${r.year}): ${r.value}${r.is_starred ? "*" : ""}\nRef: ${r.reference || "—"}`,
+          col: r.year >= 2026 || r.is_starred ? COLOR_2026 : COLOR_UPPER_BOUND,
+          tip: `${cmeta.title} (C_${cmeta.constant_id})\nUpper bound (${r.year}): ${r.value}${r.is_starred ? "* (unconfirmed / minimal verification)" : ""}\nRef: ${r.reference || "—"}`,
         })),
         ...dual.lo.dots.map((r) => ({
           year: r.year,
           value: r.value,
           sideLabel: "Lower bound",
-          col: r.year >= 2026 ? COLOR_2026 : COLOR_LOWER_BOUND,
-          tip: `${cmeta.title} (C_${cmeta.constant_id})\nLower bound (${r.year}): ${r.value}${r.is_starred ? "*" : ""}\nRef: ${r.reference || "—"}`,
+          col: r.year >= 2026 || r.is_starred ? COLOR_2026 : COLOR_LOWER_BOUND,
+          tip: `${cmeta.title} (C_${cmeta.constant_id})\nLower bound (${r.year}): ${r.value}${r.is_starred ? "* (unconfirmed / minimal verification)" : ""}\nRef: ${r.reference || "—"}`,
         })),
       ];
 
@@ -924,8 +1151,8 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = false) {
         };
       };
 
-      const upSeg = splitSide(dual.up, COLOR_UPPER_BOUND);
-      const loSeg = splitSide(dual.lo, COLOR_LOWER_BOUND);
+      const upVerSeg = splitSide(dual.upVer, COLOR_UPPER_BOUND);
+      const loVerSeg = splitSide(dual.loVer, COLOR_LOWER_BOUND);
 
       return Plot.plot({
         width,
@@ -961,79 +1188,89 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = false) {
                 curve: "step-after",
               })
             : null,
-          upSeg.pre.length > 1
-            ? Plot.line(upSeg.pre, {
+          upVerSeg.pre.length > 1
+            ? Plot.line(upVerSeg.pre, {
                 x: "year",
                 y: "value",
                 stroke: COLOR_UPPER_BOUND,
-                strokeWidth: dual.up.isConstantOnly ? 1.3 : 1.85,
-                strokeDasharray: dual.up.isConstantOnly ? "4,3" : null,
-                strokeOpacity: dual.up.isConstantOnly ? 0.7 : 0.95,
+                strokeWidth: dual.upVer.isConstantOnly ? 1.3 : 1.85,
+                strokeDasharray: dual.upVer.isConstantOnly ? "4,3" : null,
+                strokeOpacity: dual.upVer.isConstantOnly ? 0.7 : 0.95,
                 curve: "step-after",
               })
             : null,
-          upSeg.post.length > 1
-            ? Plot.line(upSeg.post, {
+          upVerSeg.post.length > 1
+            ? Plot.line(upVerSeg.post, {
                 x: "year",
                 y: "value",
-                stroke: upSeg.postCol,
-                strokeWidth: dual.up.has2026Update ? 2.25 : 1.6,
-                strokeOpacity: dual.up.has2026Update ? 1 : 0.75,
+                stroke: upVerSeg.postCol,
+                strokeWidth: dual.upVer.has2026Update ? 2.25 : 1.6,
+                strokeOpacity: dual.upVer.has2026Update ? 1 : 0.75,
                 curve: "step-after",
               })
             : null,
-          loSeg.pre.length > 1
-            ? Plot.line(loSeg.pre, {
+          loVerSeg.pre.length > 1
+            ? Plot.line(loVerSeg.pre, {
                 x: "year",
                 y: "value",
                 stroke: COLOR_LOWER_BOUND,
-                strokeWidth: dual.lo.isConstantOnly ? 1.3 : 1.85,
-                strokeDasharray: dual.lo.isConstantOnly ? "4,3" : null,
-                strokeOpacity: dual.lo.isConstantOnly ? 0.7 : 0.95,
+                strokeWidth: dual.loVer.isConstantOnly ? 1.3 : 1.85,
+                strokeDasharray: dual.loVer.isConstantOnly ? "4,3" : null,
+                strokeOpacity: dual.loVer.isConstantOnly ? 0.7 : 0.95,
                 curve: "step-after",
               })
             : null,
-          loSeg.post.length > 1
-            ? Plot.line(loSeg.post, {
+          loVerSeg.post.length > 1
+            ? Plot.line(loVerSeg.post, {
                 x: "year",
                 y: "value",
-                stroke: loSeg.postCol,
-                strokeWidth: dual.lo.has2026Update ? 2.25 : 1.6,
-                strokeOpacity: dual.lo.has2026Update ? 1 : 0.75,
+                stroke: loVerSeg.postCol,
+                strokeWidth: dual.loVer.has2026Update ? 2.25 : 1.6,
+                strokeOpacity: dual.loVer.has2026Update ? 1 : 0.75,
                 curve: "step-after",
               })
             : null,
-          Plot.dot(
-            dual.up.dots.filter((d) => !d.is_starred),
-            {
-              x: "year",
-              y: "value",
-              fill: (d) => (d.year >= 2026 ? COLOR_2026 : COLOR_UPPER_BOUND),
-              r: 2.3,
-            }
-          ),
-          Plot.dot(
-            dual.lo.dots.filter((d) => !d.is_starred),
-            {
-              x: "year",
-              y: "value",
-              fill: (d) => (d.year >= 2026 ? COLOR_2026 : COLOR_LOWER_BOUND),
-              r: 2.3,
-            }
-          ),
-          includeStarred
-            ? Plot.dot(
-                [...dual.up.dots, ...dual.lo.dots].filter((d) => d.is_starred),
-                {
-                  x: "year",
-                  y: "value",
-                  symbol: "diamond",
-                  fill: theme.panel,
-                  stroke: SERIES_COLORS.aiAssisted,
-                  strokeWidth: 1.6,
-                  r: 3.4,
-                }
-              )
+          upStarTail.length > 1
+            ? Plot.line(upStarTail, {
+                x: "year",
+                y: "value",
+                stroke: COLOR_2026,
+                strokeDasharray: "4,3",
+                strokeWidth: 1.9,
+                curve: "step-after",
+              })
+            : null,
+          loStarTail.length > 1
+            ? Plot.line(loStarTail, {
+                x: "year",
+                y: "value",
+                stroke: COLOR_2026,
+                strokeDasharray: "4,3",
+                strokeWidth: 1.9,
+                curve: "step-after",
+              })
+            : null,
+          Plot.dot(dual.upVer.dots, {
+            x: "year",
+            y: "value",
+            fill: (d) => (d.year >= 2026 ? COLOR_2026 : COLOR_UPPER_BOUND),
+            r: 2.3,
+          }),
+          Plot.dot(dual.loVer.dots, {
+            x: "year",
+            y: "value",
+            fill: (d) => (d.year >= 2026 ? COLOR_2026 : COLOR_LOWER_BOUND),
+            r: 2.3,
+          }),
+          upStarDots.length || loStarDots.length
+            ? Plot.dot([...upStarDots, ...loStarDots], {
+                x: "year",
+                y: "value",
+                fill: theme.panel,
+                stroke: COLOR_2026,
+                strokeWidth: 1.8,
+                r: 3.1,
+              })
             : null,
           allHoverPts.length
             ? Plot.dot(
@@ -1067,7 +1304,7 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = false) {
 }
 
 function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
-  let includeStarred = params.starred === "1";
+  let includeStarred = params.starred !== "0";
   const initialDual = buildTaoDualData(cmeta, allRows, includeStarred);
   let useLog = params.scale ? params.scale === "log" && initialDual.canLog : cmeta.use_log_y && initialDual.canLog;
   let redraw = () => {};
@@ -1075,7 +1312,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
   const sync = () => {
     replaceParams({
       constant: cmeta.constant_id,
-      starred: includeStarred ? "1" : "",
+      starred: includeStarred ? "" : "0",
       scale: useLog === (cmeta.use_log_y && initialDual.canLog) ? "" : useLog ? "log" : "linear",
     });
     redraw();
@@ -1100,7 +1337,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
   }
   if (cmeta.n_starred > 0) {
     controls.push(
-      checkboxControl(`Include minimal-verification (*) bounds (${cmeta.n_starred})`, includeStarred, (c) => {
+      checkboxControl(`Include unconfirmed (*) bounds (${cmeta.n_starred})`, includeStarred, (c) => {
         includeStarred = c;
         sync();
       })
@@ -1112,22 +1349,30 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
     { class: "pers-legend" },
     el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_UPPER_BOUND } }), "Upper bound (stepping ↓)"),
     el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_LOWER_BOUND } }), "Lower bound (stepping ↑)"),
-    el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026 } }), "2026 update & ribbon"),
+    el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026 } }), "2026+ update & ribbon"),
     cmeta.n_starred > 0
-      ? el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch diamond", style: { background: SERIES_COLORS.aiAssisted } }), "Minimal verification (*)")
+      ? el(
+          "span",
+          { class: "pers-legend-item" },
+          el("span", {
+            class: "pers-swatch",
+            style: { background: "var(--panel)", border: `1.8px solid ${COLOR_2026}`, borderRadius: "50%" },
+          }),
+          "Unconfirmed (*, dashed)"
+        )
       : null
   );
 
   const zoom = renderZoomFrame({
     title: `${cmeta.title} (C_${cmeta.constant_id})`,
-    subtitle: `${cmeta.subtitle}. Both upper and lower standing-record ladders from teorth/optimizationproblems (${cmeta.first_year}–2026); shaded band shows remaining open interval. Minimal-verification (*) claims excluded by default.`,
+    subtitle: `${cmeta.subtitle}. Both upper and lower standing-record ladders from teorth/optimizationproblems (${cmeta.first_year}–present); shaded band shows remaining open interval. Serious unconfirmed (*) bounds are included by default as dashed lines with hollow circles.`,
     datasetId: "math-bounds-tao",
     primaryFile: "bounds.csv",
     meta: taoMeta,
     legendNode: legend,
     controls,
-    backAction: { label: "Math Bounds", onClick: () => navigate("curve-bending", "math-bounds", includeStarred ? { starred: "1" } : {}) },
-    footnote: `Current verified bracket: ${fmtTaoBracketBadge(cmeta.lower_verified, cmeta.upper_verified, false)} · Source page: ${cmeta.tao_url}`,
+    backAction: { label: "Math Bounds", onClick: () => navigate("curve-bending", "math-bounds", includeStarred ? {} : { starred: "0" }) },
+    footnote: `Verified bracket: ${fmtTaoBracketBadge(cmeta.lower_verified, cmeta.upper_verified, false)} · Incl. unconfirmed (*): ${fmtTaoBracketBadge(cmeta.lower_all, cmeta.upper_all, cmeta.n_starred > 0)} · Source: ${cmeta.tao_url}`,
     renderPlot: (width) => {
       const theme = getPlotTheme();
       const dual = buildTaoDualData(cmeta, allRows, includeStarred);
@@ -1140,6 +1385,8 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
       const loVerDots = dual.loVer.dots;
       const upStarDots = includeStarred ? dual.up.dots.filter((d) => d.is_starred) : [];
       const loStarDots = includeStarred ? dual.lo.dots.filter((d) => d.is_starred) : [];
+      const upStarTail = buildTaoStarredTail(dual.upVer.pts, dual.up.pts, upStarDots);
+      const loStarTail = buildTaoStarredTail(dual.loVer.pts, dual.lo.pts, loStarDots);
 
       const endLabels = [];
       if (Number.isFinite(dual.up.latestVal)) {
@@ -1147,7 +1394,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
           year: dual.xEnd,
           value: dual.up.latestVal,
           txt: `Upper: ${fmtCompactVal(dual.up.latestVal)}${upStarDots.length ? "*" : ""}`,
-          col: dual.up.has2026Update ? COLOR_2026 : COLOR_UPPER_BOUND,
+          col: dual.up.has2026Update || upStarDots.length ? COLOR_2026 : COLOR_UPPER_BOUND,
           dy: -9,
         });
       }
@@ -1156,7 +1403,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
           year: dual.xEnd,
           value: dual.lo.latestVal,
           txt: `Lower: ${fmtCompactVal(dual.lo.latestVal)}${loStarDots.length ? "*" : ""}`,
-          col: dual.lo.has2026Update ? COLOR_2026 : COLOR_LOWER_BOUND,
+          col: dual.lo.has2026Update || loStarDots.length ? COLOR_2026 : COLOR_LOWER_BOUND,
           dy: 12,
         });
       }
@@ -1216,23 +1463,23 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
                 curve: "step-after",
               })
             : null,
-          upStarDots.length && dual.up.pts.length > 1
-            ? Plot.line(dual.up.pts, {
+          upStarTail.length > 1
+            ? Plot.line(upStarTail, {
                 x: "year",
                 y: "value",
-                stroke: SERIES_COLORS.aiAssisted,
-                strokeDasharray: "4,3",
-                strokeWidth: 1.8,
+                stroke: COLOR_2026,
+                strokeDasharray: "5,3",
+                strokeWidth: 2.1,
                 curve: "step-after",
               })
             : null,
-          loStarDots.length && dual.lo.pts.length > 1
-            ? Plot.line(dual.lo.pts, {
+          loStarTail.length > 1
+            ? Plot.line(loStarTail, {
                 x: "year",
                 y: "value",
-                stroke: SERIES_COLORS.aiAssisted,
-                strokeDasharray: "4,3",
-                strokeWidth: 1.8,
+                stroke: COLOR_2026,
+                strokeDasharray: "5,3",
+                strokeWidth: 2.1,
                 curve: "step-after",
               })
             : null,
@@ -1262,14 +1509,13 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
             ? Plot.dot([...upStarDots, ...loStarDots], {
                 x: "year",
                 y: "value",
-                symbol: "diamond",
                 fill: theme.panel,
-                stroke: SERIES_COLORS.aiAssisted,
+                stroke: COLOR_2026,
                 strokeWidth: 2,
-                r: 5.2,
+                r: 4.8,
                 tip: true,
                 title: (d) =>
-                  `${cmeta.title} (C_${cmeta.constant_id}) — ${d.side === "upper" ? "Upper" : "Lower"} bound (* minimal verification)\nYear: ${d.year}\nBound: ${d.value}*\nRef: ${d.reference || "—"}`,
+                  `${cmeta.title} (C_${cmeta.constant_id}) — ${d.side === "upper" ? "Upper" : "Lower"} bound (* unconfirmed / minimal verification)\nYear: ${d.year}\nBound: ${d.value}*\nRef: ${d.reference || "—"}`,
               })
             : null,
           ...endLabels.map((lbl) =>
@@ -1455,7 +1701,7 @@ async function renderOverviewTab(container) {
   const taoCard = (cid) => {
     const cm = tao.metaById.get(cid);
     const rows = tao.byId.get(cid) || [];
-    return cm && rows.length ? makeTaoBoundCard(cm, rows, false) : null;
+    return cm && rows.length ? makeTaoBoundCard(cm, rows, true) : null;
   };
 
   container.appendChild(
@@ -1472,6 +1718,10 @@ async function renderOverviewTab(container) {
         {
           title: "Cardinal value or fixed-cohort closures",
           text: "Prioritizes general-purpose ledgers, cardinal performance metrics (speedups, mathematical bounds, forecast error), or closures from a fixed problem set rather than raw submission volume (excludes arXiv counts).",
+        },
+        {
+          title: "Serious unconfirmed results included",
+          text: "Includes reasonably serious unconfirmed / active developments (e.g., Clay 'Active' Navier–Stokes & Lean-verified Riemann Hypothesis, pending Hutter Prize records, minimal-verification (*) math bounds) rendered as dashed lines with hollow circles.",
         },
         {
           title: "Balanced domain summary",
@@ -1493,8 +1743,9 @@ async function renderOverviewTab(container) {
       "div",
       { class: "cb-overview-bar" },
       el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: SERIES_COLORS.primary } }), "Pre-2026"),
-      el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 onwards (highlighted)"),
-      el("span", {}, "All curves oriented monotonically ↑ (higher = more progress / tighter bound / lower error) · hover points for details · click any card to zoom")
+      el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 onwards"),
+      el("span", { class: "cb-key" }, el("span", { class: "cb-line-dashed" }), el("span", { class: "cb-hollow-dot" }), "Unconfirmed (serious*)"),
+      el("span", {}, "All curves run through today and orient monotonically ↑ · hover for details · click to zoom")
     )
   );
 
@@ -1514,13 +1765,16 @@ async function renderOverviewTab(container) {
     }),
   ].filter(Boolean);
 
-  // 2. MATH PROBLEMS (3 cards with pre-trend — fixed N=992 Erdős cohort + Smale's 1998 problem list)
+  // 2. MATH PROBLEMS (3 canonical lists with pre-trend — fixed N=992 Erdős cohort, Millennium Prize, Smale's 1998 list)
   const mathProblemCards = [
     makeErdosSolvedCard(erdosRows),
-    makeErdosLeanCard(erdosRows),
+    discCard("math-problems", "math-millennium", {
+      title: "Millennium Prize Problems",
+      subtitle: "Unresolved out of 7 (2000–2026, incl. Clay Active*, inverted ↑)",
+    }),
     discCard("math-problems", "math-smale", {
       title: "Smale's problems (1998 list)",
-      subtitle: "Unresolved out of 19 problems (1998–2026, inverted ↑)",
+      subtitle: "Unresolved out of 19 (1998–2026, incl. Lean-verified*, inverted ↑)",
     }),
   ].filter(Boolean);
 
@@ -1532,7 +1786,7 @@ async function renderOverviewTab(container) {
     makeNanogptFacetCard(nanoAccepted),
     discCard("optimization", "algorithms-enwik9", {
       title: "Hutter Prize enwik9 compression",
-      subtitle: "Standing compressed size record in MB (inverted ↑)",
+      subtitle: "Standing compressed size record in MB (incl. unconfirmed*, inverted ↑)",
     }),
     discCard("optimization", "algorithms-stockfish", {
       title: "Stockfish dev builds (Elo gain)",
@@ -1698,6 +1952,7 @@ async function renderCyberTab(container, params) {
       const filtered = rows.filter((d) => d.date.getUTCFullYear() >= minYear);
 
       const bg2026 = build2026Marks(filtered.map((d) => ({ x: d.date, y: d.cum_total })), true);
+      const xDom = computeXDomainToNow(filtered.map((d) => d.date), true);
 
       if (state.view === "cumulative") {
         if (!state.split) {
@@ -1709,7 +1964,7 @@ async function renderCyberTab(container, params) {
             marginTop: 14,
             marginBottom: 52,
             style: plotStyle(),
-            x: { type: "utc", label: "Quarter", labelAnchor: "center" },
+            x: { type: "utc", domain: xDom, label: "Quarter", labelAnchor: "center" },
             y: { label: "Cumulative vulnerabilities disclosed", labelAnchor: "center" },
             marks: [
               ...bg2026,
@@ -1747,7 +2002,7 @@ async function renderCyberTab(container, params) {
           marginTop: 14,
           marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", label: "Quarter", labelAnchor: "center" },
+          x: { type: "utc", domain: xDom, label: "Quarter", labelAnchor: "center" },
           y: { label: "Cumulative vulnerabilities disclosed", labelAnchor: "center" },
           color: { domain: ["Total cumulative", "Other-attributed", "AI-attributed"], range: [SERIES_COLORS.primary, SERIES_COLORS.human, SERIES_COLORS.ai] },
           marks: [
@@ -1781,7 +2036,7 @@ async function renderCyberTab(container, params) {
           marginTop: 14,
           marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", label: "Quarter", labelAnchor: "center" },
+          x: { type: "utc", domain: xDom, label: "Quarter", labelAnchor: "center" },
           y: { label: "Vulnerabilities disclosed / quarter", labelAnchor: "center" },
           marks: [
             ...bg2026,
@@ -1811,7 +2066,7 @@ async function renderCyberTab(container, params) {
         marginTop: 14,
         marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Quarter", labelAnchor: "center" },
+        x: { type: "utc", domain: xDom, label: "Quarter", labelAnchor: "center" },
         y: { label: "Vulnerabilities disclosed / quarter", labelAnchor: "center" },
         color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
         marks: [
@@ -1862,6 +2117,10 @@ async function renderMathProblemsTab(container, params) {
           {
             title: "Pre-AI baseline required",
             text: "AI-era-only lists without a pre-trend baseline (e.g., FrontierMath Open Problems, launched Mar 2026) are omitted from Overview and kept here for reference only.",
+          },
+          {
+            title: "Serious unconfirmed resolutions included",
+            text: "Highly likely or formally checked resolutions awaiting multi-year prize or journal ratification (e.g., Clay 'Active' Navier–Stokes & Lean-verified Riemann Hypothesis, Hilbert 6b) are plotted as dashed lines with hollow circles.",
           },
         ],
         links: [
@@ -1996,7 +2255,12 @@ async function renderMathProblemsTab(container, params) {
         marginTop: 16,
         marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Snapshot date", labelAnchor: "center" },
+        x: {
+          type: "utc",
+          domain: computeXDomainToNow(rows.map((d) => d.date), true),
+          label: "Snapshot date",
+          labelAnchor: "center",
+        },
         y: {
           label:
             state.mode === "counts"
@@ -2053,7 +2317,7 @@ async function renderMathBoundsTab(container, params) {
 
   const state = {
     filter: params.filter === "2026" ? "2026" : "all",
-    starred: params.starred === "1",
+    starred: params.starred !== "0",
   };
 
   container.appendChild(
@@ -2069,11 +2333,11 @@ async function renderMathBoundsTab(container, params) {
         },
         {
           title: "Cardinal dual bounds",
-          text: "Plots both upper and lower standing-record values on natural axes (shading the remaining open bracket; dashed line = classical/trivial baseline) rather than raw counts of record steps.",
+          text: "Plots both upper and lower standing-record values on natural axes (shading the remaining open bracket; dashed baseline = classical/trivial bound) rather than raw counts of record steps.",
         },
         {
-          title: "Verification discipline",
-          text: "Excludes RH/GRH-conditional and withdrawn results; minimal-verification (*) claims are excluded by default and opt-in only.",
+          title: "Serious unconfirmed bounds included",
+          text: "Excludes RH/GRH-conditional and withdrawn results; serious unconfirmed / minimal-verification (*) claims are included by default as dashed lines with hollow circles (toggleable off for verified-only).",
         },
       ],
       links: [
@@ -2085,7 +2349,7 @@ async function renderMathBoundsTab(container, params) {
     })
   );
 
-  const n2026Verified = tao.seriesRows.filter((m) => m.latest_verified_year >= 2026).length;
+  const n2026All = tao.seriesRows.filter((m) => m.latest_all_year >= 2026).length;
   const gridHost = el("div");
 
   const redrawGrid = () => {
@@ -2104,7 +2368,7 @@ async function renderMathBoundsTab(container, params) {
   const sync = () => {
     replaceParams({
       filter: state.filter === "all" ? "" : state.filter,
-      starred: state.starred ? "1" : "",
+      starred: state.starred ? "" : "0",
     });
     redrawGrid();
   };
@@ -2117,7 +2381,7 @@ async function renderMathBoundsTab(container, params) {
         "Show",
         [
           { value: "all", label: `All curated (${tao.seriesRows.length})` },
-          { value: "2026", label: `2026 updates (${n2026Verified} verified)` },
+          { value: "2026", label: `2026 updates (${n2026All})` },
         ],
         state.filter,
         (v) => {
@@ -2125,7 +2389,7 @@ async function renderMathBoundsTab(container, params) {
           sync();
         }
       ),
-      checkboxControl("Include minimal-verification (*) bounds", state.starred, (v) => {
+      checkboxControl("Include unconfirmed (*) bounds", state.starred, (v) => {
         state.starred = v;
         sync();
       })
@@ -2138,8 +2402,9 @@ async function renderMathBoundsTab(container, params) {
       { class: "cb-overview-bar" },
       el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: COLOR_UPPER_BOUND } }), "Upper bound (↓)"),
       el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: COLOR_LOWER_BOUND } }), "Lower bound (↑)"),
-      el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 ribbon & updates (through Dec 2026)"),
-      el("span", {}, "Shaded gray = open interval between bounds · dashed line = classical/trivial floor or ceiling · click any card to zoom")
+      el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026+ ribbon & updates"),
+      el("span", { class: "cb-key" }, el("span", { class: "cb-line-dashed" }), el("span", { class: "cb-hollow-dot" }), "Unconfirmed (*)"),
+      el("span", {}, "Shaded gray = open interval between bounds · click any card to zoom")
     )
   );
 
@@ -2280,6 +2545,11 @@ async function renderOptimizationTab(container, params) {
       const frontier = state.metric === "speedup" ? computeMonotonicFrontier(accepted, "speedup") : accepted;
 
       const bg2026 = build2026Marks(filtered.map((d) => ({ x: d.date, y: d[yKey] })), true);
+      const xDom = computeXDomainToNow(filtered.map((d) => d.date), true);
+      const frontierToNow =
+        frontier.length && frontier[frontier.length - 1].date < NOW_DATE_2026
+          ? [...frontier, { ...frontier[frontier.length - 1], date: NOW_DATE_2026 }]
+          : frontier;
       const recPts = filtered.filter((d) => d.kind === "record");
       const prPts = filtered.filter((d) => d.kind !== "record");
 
@@ -2291,7 +2561,7 @@ async function renderOptimizationTab(container, params) {
         marginTop: 14,
         marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Record date", labelAnchor: "center" },
+        x: { type: "utc", domain: xDom, label: "Record date", labelAnchor: "center" },
         y: {
           type: state.scale,
           label:
@@ -2304,7 +2574,7 @@ async function renderOptimizationTab(container, params) {
         marks: [
           ...bg2026,
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
-          Plot.line(frontier, {
+          Plot.line(frontierToNow, {
             x: "date",
             y: yKey,
             stroke: theme.muted,
@@ -2315,14 +2585,13 @@ async function renderOptimizationTab(container, params) {
             ? Plot.dot(prPts, {
                 x: "date",
                 y: yKey,
-                fill: (d) => agentColor(d.agent),
-                stroke: theme.bg,
-                strokeWidth: 0.8,
-                r: 3.2,
-                fillOpacity: 0.45,
+                fill: theme.panel,
+                stroke: (d) => agentColor(d.agent),
+                strokeWidth: 1.6,
+                r: 3.6,
                 tip: true,
                 title: (d) =>
-                  `Record #${d.record || "PR"} (${d.kind})\nDate: ${d.dateStr}\nSpeedup: ${d.speedup.toFixed(2)}× (${d.minutes} min)\nAttribution: ${d.agent}${d.ai_system ? ` (${d.ai_system})` : ""}${d.note ? `\nNote: ${d.note}` : ""}`,
+                  `Record #${d.record || "PR"} (${d.kind}, unconfirmed)\nDate: ${d.dateStr}\nSpeedup: ${d.speedup.toFixed(2)}× (${d.minutes} min)\nAttribution: ${d.agent}${d.ai_system ? ` (${d.ai_system})` : ""}${d.note ? `\nNote: ${d.note}` : ""}`,
               })
             : null,
           Plot.dot(recPts, {

@@ -208,6 +208,14 @@
       "bytes": 1372,
       "sha256": "441cb49a3bf98551256b55608b318b0f1d6b6987f17abd764c2d3c3d6e6fcee8",
       "notes": "Primary cumulative series JSON from ai-discovery-data (output-github-pushes)"
+    },
+    {
+      "filename": "unconfirmed_supplements.json",
+      "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
+      "fetched_at": "2026-12-14T15:18:00Z",
+      "bytes": 4271,
+      "sha256": "57062c79cd22187c6d7f756df9154b592b185decddaf3725f339a22d7e39747e",
+      "notes": "Audited registry of serious unconfirmed/active 2025-2026 resolutions & records (Millennium Navier-Stokes & RH, Smale RH, Hilbert 6b & 8a, enwik9 Dec 2026)"
     }
   ]
 }

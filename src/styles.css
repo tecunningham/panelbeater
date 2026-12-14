@@ -582,8 +582,22 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   width: 14px;
   height: 11px;
   border-radius: 2px;
-  background: rgba(220, 38, 38, 0.12);
-  border-left: 1.5px dashed rgba(220, 38, 38, 0.65);
+  background: rgba(220, 38, 38, 0.16);
+  border-left: 1.5px dashed rgba(220, 38, 38, 0.7);
+}
+.cb-overview-bar .cb-line-dashed {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  border-top: 2px dashed #dc2626;
+}
+.cb-overview-bar .cb-hollow-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1.8px solid #dc2626;
 }
 
 .cb-domain-header {

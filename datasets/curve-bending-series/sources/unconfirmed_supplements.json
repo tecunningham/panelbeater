@@ -1,0 +1,75 @@
+{
+  "description": "Audited registry of reasonably serious unconfirmed / active / pending resolutions and records in Curve-Bending series, supplementing or providing exact dates and citations for upstream 'tentative' entries in ai-discovery-data.",
+  "as_of": "2026-12-14",
+  "series": {
+    "math-millennium": {
+      "replace_upstream_tentative": true,
+      "points": [
+        {
+          "year_dec": 2026.685,
+          "date": "2026-09-08",
+          "value": 5,
+          "note": "Navier-Stokes existence & smoothness (unconfirmed / Clay 'Active'): OpenAI released a Lean-formalized finite-time blowup counterexample with smooth forcing (Sep 8, 2026), followed by Buckmaster & Alpöge's unforced blowup claim (Nov 20, 2026). Clay Mathematics Institute moved Navier-Stokes to Active status (Sep 11, 2026); official prize requires publication and >=2-year community review.",
+          "source_url": "https://www.claymath.org/news/navier-stokes-announcement/"
+        },
+        {
+          "year_dec": 2026.885,
+          "date": "2026-11-20",
+          "value": 4,
+          "note": "Riemann Hypothesis (unconfirmed / Clay 'Active', Lean-verified): Levent Alpöge (Anthropic, with Claude) released a 17.4M-line Lean 4 proof of GRH/RH certified by the Lean FRO and Mathlib Initiative (Nov 21, 2026). Clay Mathematics Institute recognized the formal proof and moved RH to Active status (Dec 4, 2026), pending human-readable publication and 2-year review.",
+          "source_url": "https://www.claymath.org/news/millennium-prize-problems-update/"
+        }
+      ]
+    },
+    "math-smale": {
+      "replace_upstream_tentative": true,
+      "points": [
+        {
+          "year_dec": 2026.885,
+          "date": "2026-11-20",
+          "value": 13,
+          "note": "Smale Problem #1 — Riemann Hypothesis (unconfirmed / Lean-verified): Levent Alpöge (Anthropic, with Claude) released a formal Lean proof certified by the Lean FRO and Mathlib Initiative (Nov 21, 2026). Note: Buckmaster & Alpöge also claimed an unforced Navier-Stokes counterexample (Smale #15, Nov 20, 2026), not yet counted here pending certificate release.",
+          "source_url": "https://en.wikipedia.org/wiki/Smale%27s_problems"
+        }
+      ]
+    },
+    "math-hilbert": {
+      "replace_upstream_tentative": false,
+      "points": [
+        {
+          "year_dec": 2025.2,
+          "date": "2025-03",
+          "value": 15,
+          "note": "Hilbert Problem 6b — Kinetic derivation of fluid equations (unconfirmed / peer review): Deng, Hani & Ma (Mar 2025) derived Boltzmann and Euler/Navier-Stokes fluid equations from hard-sphere particle dynamics; recognized with Yu Deng's July 2026 Fields Medal while in peer review.",
+          "source_url": "https://en.wikipedia.org/wiki/Hilbert%27s_problems"
+        },
+        {
+          "year_dec": 2026.885,
+          "date": "2026-11-20",
+          "value": 14,
+          "note": "Hilbert Problem 8a — Riemann Hypothesis (unconfirmed / Lean-verified): Levent Alpöge (Anthropic, with Claude) released a 17.4M-line Lean proof certified by the Lean FRO and Mathlib Initiative (Nov 21, 2026). Goldbach and twin prime sub-parts of Problem 8 remain open.",
+          "source_url": "https://en.wikipedia.org/wiki/Hilbert%27s_problems"
+        }
+      ]
+    },
+    "algorithms-enwik9": {
+      "replace_upstream_tentative": false,
+      "points": [
+        {
+          "year_dec": 2026.923,
+          "date": "2026-12-03",
+          "value": 93.388956,
+          "note": "Hutter Prize enwik9 (unconfirmed / pending prize award): Dec 3, 2026 certified 1 GB enwik9 compression record (93,388,956 bytes), improving ~7% over the standing 100.42 MB awarded record.",
+          "source_url": "https://www.zo.computer/blog/achieving-sota-on-hutter-prize"
+        },
+        {
+          "year_dec": 2026.932,
+          "date": "2026-12-06",
+          "value": 93.272675,
+          "note": "Hutter Prize enwik9 (unconfirmed / pending air-gapped verification): Zo Computer autonomous agent swarm Shot #6 compressed 1 GB enwik9 to 93,272,675 bytes (<10 GiB RAM, 38.6h); standalone decompression & air-gapped verification pending.",
+          "source_url": "https://www.zo.computer/blog/achieving-sota-on-hutter-prize"
+        }
+      ]
+    }
+  }
+}

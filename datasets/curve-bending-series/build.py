@@ -68,6 +68,9 @@ def build(out_dir: Path) -> None:
     meta_rows: list[dict[str, str]] = []
     pt_rows: list[dict[str, str]] = []
 
+    sup_path = SRC / "unconfirmed_supplements.json"
+    sup_data = json.loads(sup_path.read_text(encoding="utf-8")).get("series", {}) if sup_path.is_file() else {}
+
     for cat, slug, fallback_title in SERIES_CATALOG:
         fpath = SRC / f"{slug}.json"
         if not fpath.is_file():
@@ -84,8 +87,15 @@ def build(out_dir: Path) -> None:
         total_pts = 0
         latest_x = None
         latest_y = None
+        unconf_x = None
+        unconf_y = None
+        primary_pairs: list[tuple[float, float]] = []
+        primary_sub_lbl = "primary"
+
         for idx, s in enumerate(d.get("series", [])):
             sub_lbl = str(s.get("label") or ("primary" if idx == 0 else f"series_{idx+1}"))
+            if idx == 0:
+                primary_sub_lbl = sub_lbl
             xs = s.get("x", [])
             ys = s.get("y", [])
             # Downsample very dense series (>400 pts like stockfish) deterministically while preserving endpoints & step jumps
@@ -99,6 +109,9 @@ def build(out_dir: Path) -> None:
                 kept.append(pairs[-1])
                 pairs = kept
 
+            if idx == 0:
+                primary_pairs = pairs
+
             for xv, yv in pairs:
                 pt_rows.append(
                     {
@@ -107,12 +120,50 @@ def build(out_dir: Path) -> None:
                         "subseries": sub_lbl,
                         "year_dec": fmt(xv),
                         "value": fmt(yv),
+                        "status": "confirmed",
+                        "note": "",
                     }
                 )
                 total_pts += 1
                 if idx == 0:
                     latest_x = xv
                     latest_y = yv
+
+        # Collect serious unconfirmed ("tentative") points from upstream JSON and/or audited supplements
+        sup_cfg = sup_data.get(slug, {})
+        replace_tent = bool(sup_cfg.get("replace_upstream_tentative", False))
+        unconf_entries: list[tuple[float, float, str]] = []
+
+        if not replace_tent and d.get("tentative"):
+            t0 = d["tentative"][0]
+            txs = t0.get("x", [])
+            tys = t0.get("y", [])
+            tpairs = [(float(x), float(y)) for x, y in zip(txs, tys) if x is not None and y is not None]
+            # Keep only tentative points extending beyond the confirmed primary series
+            confirmed_set = {(round(x, 6), round(y, 6)) for x, y in primary_pairs}
+            for xv, yv in tpairs:
+                if (round(xv, 6), round(yv, 6)) not in confirmed_set:
+                    unconf_entries.append((xv, yv, "Tentative / unconfirmed record (upstream ai-discovery-data)"))
+
+        for sp in sup_cfg.get("points", []):
+            unconf_entries.append((float(sp["year_dec"]), float(sp["value"]), str(sp.get("note") or "")))
+
+        unconf_entries.sort(key=lambda r: r[0])
+        for xv, yv, note in unconf_entries:
+            pt_rows.append(
+                {
+                    "slug": slug,
+                    "category": cat,
+                    "subseries": primary_sub_lbl,
+                    "year_dec": fmt(xv),
+                    "value": fmt(yv),
+                    "status": "unconfirmed",
+                    "note": note,
+                }
+            )
+            total_pts += 1
+            unconf_x = xv
+            unconf_y = yv
 
         meta_rows.append(
             {
@@ -128,6 +179,8 @@ def build(out_dir: Path) -> None:
                 "n_points": str(total_pts),
                 "latest_year": fmt(latest_x) if latest_x is not None else "",
                 "latest_value": fmt(latest_y) if latest_y is not None else "",
+                "unconfirmed_year": fmt(unconf_x) if unconf_x is not None else "",
+                "unconfirmed_value": fmt(unconf_y) if unconf_y is not None else "",
             }
         )
 
@@ -146,12 +199,14 @@ def build(out_dir: Path) -> None:
             "n_points",
             "latest_year",
             "latest_value",
+            "unconfirmed_year",
+            "unconfirmed_value",
         ],
         meta_rows,
     )
     write_csv(
         out_dir / "points.csv",
-        ["slug", "category", "subseries", "year_dec", "value"],
+        ["slug", "category", "subseries", "year_dec", "value", "status", "note"],
         pt_rows,
     )
 

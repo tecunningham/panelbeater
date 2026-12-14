@@ -426,15 +426,16 @@
       "unit": "series-specific (plotted monotonically increasing by default)",
       "cadence": "weekly / event-driven",
       "coverage": "1969-2026 (26 real-world frontiers across cyber, math problems, math bounds, optimization, and scientific output)",
-      "as_of": "2026-12-13",
+      "as_of": "2026-12-14",
       "source_name": "tecunningham/ai-discovery-data (26 cumulative real-world discovery ledgers)",
       "source_url": "https://tecunningham.github.io/ai-discovery-data/",
       "citation": "Compiled from Cunningham (2026) ai-discovery-data: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
       "license": "CC-BY-4.0 / Public research compilation",
-      "method": "Deterministic offline ingestion of 26 archived cumulative-*.json files from tecunningham/ai-discovery-data. Preserves native units and better='up'/'down' directionality so every facet renders monotonically upward by default (inverting Y-axis when lower values represent progress, such as ω or enwik9 compressed size).",
+      "method": "Deterministic offline ingestion of 26 archived cumulative-*.json files from tecunningham/ai-discovery-data plus audited serious unconfirmed/active entries (unconfirmed_supplements.json). Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality so every facet renders monotonically upward by default.",
       "limitations": [
         "Each series has distinct reporting cadences and denominator dynamics; output denominators (arXiv, Crossref, GitHub) are included in the Other tab for baseline framing.",
-        "Very high-frequency step series (Stockfish Elo) are deterministically thinned to preserve all step jumps >0.4% and exact endpoints while keeping CSV size compact."
+        "Very high-frequency step series (Stockfish Elo) are deterministically thinned to preserve all step jumps >0.4% and exact endpoints while keeping CSV size compact.",
+        "Rows tagged status='unconfirmed' reflect serious active/pending resolutions (e.g., Lean FRO-verified Riemann Hypothesis proof, Clay 'Active' Navier-Stokes claims, Deng-Hani-Ma Hilbert 6b preprint, pending Hutter Prize enwik9 records) that have not yet completed formal prize or journal ratification."
       ],
       "dashboards": [
         "curve-bending"
@@ -443,7 +444,7 @@
         {
           "path": "series_meta.csv",
           "role": "auxiliary",
-          "description": "Metadata for all 26 real-world discovery series including directionality (better=up/down), units, and primary source attribution.",
+          "description": "Metadata for all 26 real-world discovery series including directionality (better=up/down), units, confirmed/unconfirmed endpoints, and primary source attribution.",
           "columns": [
             "slug",
             "category",
@@ -456,24 +457,28 @@
             "source_url",
             "n_points",
             "latest_year",
-            "latest_value"
+            "latest_value",
+            "unconfirmed_year",
+            "unconfirmed_value"
           ],
           "rows": 26,
-          "bytes": 7348
+          "bytes": 7476
         },
         {
           "path": "points.csv",
           "role": "primary",
-          "description": "Long-format cumulative/frontier time-series observations across all 26 series.",
+          "description": "Long-format cumulative/frontier time-series observations across all 26 series with confirmed/unconfirmed status and provenance notes.",
           "columns": [
             "slug",
             "category",
             "subseries",
             "year_dec",
-            "value"
+            "value",
+            "status",
+            "note"
           ],
-          "rows": 3941,
-          "bytes": 210948
+          "rows": 3949,
+          "bytes": 256976
         }
       ],
       "pipeline": {
@@ -687,14 +692,22 @@
             "bytes": 1372,
             "sha256_short": "441cb49a3bf9",
             "content_type": ""
+          },
+          {
+            "filename": "unconfirmed_supplements.json",
+            "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
+            "retrieved_at": "",
+            "bytes": 4271,
+            "sha256_short": "57062c79cd22",
+            "content_type": ""
           }
         ],
         "audit_artifacts": []
       },
       "description": [
         "Aggregates 26 longitudinal, real-world discovery and progress time series originally compiled in tecunningham/ai-discovery-data across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
-        "Each series is rebuilt deterministically from archived JSON exports preserving native units, event/staircase semantics, and explicit directionality (better = 'up' or 'down') so Panelbeater can display every series monotonically upward with a uniform pre-2026 versus 2026-onwards visual highlight.",
-        "To prevent spurious 'curve-bending' inferences, Panelbeater applies strict editorial filtering on the Overview tab: series must have pre-AI baseline history (excluding AI-era-only series like FrontierMath Open Problems), favor cardinal performance records or fixed-set closures over raw submission counts (excluding arXiv/Crossref/GitHub volume), and prioritize general-purpose ledgers over single-target libraries."
+        "Each series is rebuilt deterministically from archived JSON exports plus an audited registry of serious unconfirmed/active resolutions (such as the September 2026 Navier-Stokes and November 2026 Lean-verified Riemann Hypothesis Millennium Prize developments, Hilbert 6b/8a, Smale #1, and pending late-2026 Hutter Prize enwik9 claims). Confirmed and unconfirmed observations are explicitly tagged so plots visually distinguish solid verified trajectories from dashed/hollow unconfirmed extensions.",
+        "Series selection follows an ex-ante non-outcome-conditioned principle: variables are tracked for domain relevance and pre-AI baseline history without conditioning on whether recent progress occurred or whether a curve has bent."
       ],
       "source_quotes": [
         {
@@ -702,6 +715,12 @@
           "source": "tecunningham/ai-discovery-data",
           "location": "README.md",
           "url": "https://github.com/tecunningham/ai-discovery-data"
+        },
+        {
+          "quote": "On 10 September 2026, CMI released a statement recognising the excitement surrounding the claims that the Navier-Stokes problem has been settled... We now look forward to following the struggle to establish a rigorous human understanding of the Riemann Hypothesis... The rules governing the prizes describe the process for evaluating what has been achieved and for assigning credit... The unhurried nature of the evaluation process remains valuable.",
+          "source": "Clay Mathematics Institute — Millennium Prize Problems Update",
+          "location": "News announcement (4 December 2026)",
+          "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
         },
         {
           "quote": "Every tested build's Elo vs Stockfish 15 on fixed hardware; higher is better",
@@ -1669,7 +1688,7 @@
       "description": [
         "Tracks chronological standing-record cardinal scalar bounds for 21 prominent mathematical optimization constants—such as the matrix multiplication exponent ω (C_15a), the Riemann zeta zero-free region constant (C_8a), the cap set constant (C_4a), and Erdős's minimum overlap constant (C_1b)—sourced from Terence Tao's crowdsourced teorth/optimizationproblems repository.",
         "Each constant is archived verbatim as its markdown definition page at a pinned repository commit and parsed offline using the exact same verified-versus-starred (`*`) distinction used by Tao's upstream scripts/bounds.py: unstarred records reflect formally verified or peer-reviewed improvements, whereas starred claims indicate minimal verification.",
-        "Panelbeater selects prominent constants with multi-decade pre-AI history and at least four verified dated improvements—without conditioning on whether recent progress or 2026 updates occurred (retaining flat historical constants such as Berry–Esseen and Moser's worm). Plots display both upper and lower standing-record bounds on natural axes rather than raw counts of record steps, and exclude minimal-verification (*) entries by default."
+        "Panelbeater selects prominent constants with multi-decade pre-AI history and at least four verified dated improvements—without conditioning on whether recent progress or 2026 updates occurred (retaining flat historical constants such as Berry–Esseen and Moser's worm). Plots display both upper and lower standing-record bounds on natural axes rather than raw counts of record steps, and include serious unconfirmed (*) bounds by default as dashed lines with hollow markers (toggleable off for verified-only)."
       ],
       "source_quotes": [
         {
