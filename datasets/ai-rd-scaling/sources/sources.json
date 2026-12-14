@@ -1,0 +1,133 @@
+{
+  "dataset": "ai-rd-scaling",
+  "sources": [
+    {
+      "filename": "ai_disclosures.json",
+      "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 16004,
+      "sha256": "e2498459ab36cb00f352af28ceb5c06533a3aebc1126c754b8df44bbf7e130cf",
+      "notes": "Audited compilation of Anthropic S-1/A technical headcount milestones, Google I/O token-volume disclosures, and literature returns-to-AI-R&D parameter table"
+    },
+    {
+      "filename": "besiroglu_erdil_ho_2024_software_rnd.pdf",
+      "url": "https://arxiv.org/pdf/2405.10494",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 1973724,
+      "sha256": "7dd52606cb621a2c84762951407ed1bdbe1c32537e553e8a10632a09da70d6ab",
+      "notes": "Besiroglu, Erdil & Ho (May 2024), Do the returns to software R&D point towards a singularity? (arXiv:2405.10494)"
+    },
+    {
+      "filename": "epoch_ai_chip_sales_chip_types.csv",
+      "url": "https://epoch.ai/data/ai_chip_sales_chip_types.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 7362,
+      "sha256": "b4ec36826b9a91350a1dba50cc70292be83f233457f06d9d9a6cfca2c9383aba",
+      "notes": "Epoch AI AI Chip Sales: chip type reference specifications"
+    },
+    {
+      "filename": "epoch_ai_chip_sales_timelines.csv",
+      "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 48644,
+      "sha256": "4c48ae69a393301d5c37ce27e2acf27481190d776aa12fbd82d6588dc8512e34",
+      "notes": "Epoch AI AI Chip Sales (updated Dec 2, 2026): quarterly AI accelerator shipments in units, H100-equivalents, and USD"
+    },
+    {
+      "filename": "epoch_llm_inference_lowest_price.csv",
+      "url": "https://epoch.ai/data/charts/llm-inference-price-trends/lowest_price_models_data.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 11563,
+      "sha256": "cb4f44d88b39e147b23ac5ff632c8a7a443729487c13c7b76f1c92987708fbc4",
+      "notes": "Epoch AI LLM Inference Price Trends: lowest API $/1M tokens at fixed benchmark thresholds (MMLU, GPQA, MATH, Arena)"
+    },
+    {
+      "filename": "epoch_llm_inference_other_models.csv",
+      "url": "https://epoch.ai/data/charts/llm-inference-price-trends/other_models_data.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 26624,
+      "sha256": "58a02792788ee513e1a3f43df51ddd308f4826ac47377767a59ac52d9f05e2ce",
+      "notes": "Epoch AI LLM Inference Price Trends: non-frontier model reference prices"
+    },
+    {
+      "filename": "epoch_notable_ai_models.csv",
+      "url": "https://epoch.ai/data/notable_ai_models.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 2300992,
+      "sha256": "5e0ae390ff3dd5b13fdc623535d5f0ce35cb1449a8bb3906ad9baa6358eb3eda",
+      "notes": "Epoch AI Notable AI Models dataset (1,104 models; 548 with Training compute FLOP)"
+    },
+    {
+      "filename": "epoch_rrd_bayesian.ipynb",
+      "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/main/code/bayesian.ipynb",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 800656,
+      "sha256": "2a790cc2d07e6a7cd0a4e4a4abb17b28e9d778c3db92e646594533901075bb0b",
+      "notes": "Ho & Whitfill (2025, Epoch AI RRD repo): Bayesian returns-to-R&D notebook with Nov 2025 OpenAlex CV+DL and NLP+DL annual paper flows"
+    },
+    {
+      "filename": "epoch_rrd_compute_spend.csv",
+      "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/main/data/ai_companies/ai_companies_compute_spend.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 7947,
+      "sha256": "4219aaca1896157dce2eed54402cdca00993ca0d1356fd73d3241a13f22edf1c",
+      "notes": "Ho & Whitfill (2025, Epoch AI RRD repo): Frontier AI lab reported compute spend"
+    },
+    {
+      "filename": "epoch_rrd_openai_rd_spend_flops.csv",
+      "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/main/data/openai_rd_spend_flops.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 661,
+      "sha256": "797673b71fb00333fc9cc6761cdb231e313fe528df4d91d832869e5623f63c63",
+      "notes": "Ho & Whitfill (2025, Epoch AI RRD repo): OpenAI annual R&D compute spend & estimated total FLOPs"
+    },
+    {
+      "filename": "epoch_rrd_staff_reports.csv",
+      "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/main/data/ai_companies/ai_companies_staff_reports.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 16398,
+      "sha256": "15da5af38ea09935f455d97134757bf49ce7de04e3d3111bf66759829437332f",
+      "notes": "Ho & Whitfill (2025, Epoch AI RRD repo): Frontier AI lab reported staff headcount"
+    },
+    {
+      "filename": "epoch_rrd_steady_state.py",
+      "url": "https://raw.githubusercontent.com/parkerwhitfill/epoch_RRD/main/code/steady_state.py",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 8164,
+      "sha256": "a6207c3b69ed8476b533dc8ed3f5fd8b1f6a94d60a9a10f440ac43bc9af01b79",
+      "notes": "Ho & Whitfill (2025, Epoch AI RRD repo): Steady-state compute bottleneck calibration script"
+    },
+    {
+      "filename": "erdil_besiroglu_ho_bayesian_update.ipynb",
+      "url": "https://raw.githubusercontent.com/ege-erdil/estimating-returns-to-rnd/main/returns_to_software_rnd_bayesian_update.ipynb",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 992353,
+      "sha256": "8ddaf9c7680d97cd1fa014ef360c1eb12dfaad09b8a2db332b484a997f6ec2a5",
+      "notes": "Erdil, Besiroglu & Ho (2024): Original Bayesian returns-to-software-R&D replication notebook"
+    },
+    {
+      "filename": "garicano_imas_2026_intelligence_explosion.html",
+      "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 340616,
+      "sha256": "3f9ac56d4a8892958c1d5d1d4f8b0091967b83ae2ee64f497057aaa3d361d78d",
+      "notes": "Garicano & Imas (Nov 13 / Dec 2, 2026), Are we approaching an intelligence explosion?"
+    },
+    {
+      "filename": "jones_anthropic_2026_rsi.pdf",
+      "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 1083556,
+      "sha256": "1794d91beb21ed2e81dcdef7569857fe9d92c4145114c751dc639c974b3ea7ad",
+      "notes": "Jones, Hermle, Jones, Korinek, Tonetti & McCrory (Dec 10, 2026), Anthropic Institute Working Paper 2026-04"
+    },
+    {
+      "filename": "owid_nvidia_quarterly_revenue_segment.csv",
+      "url": "https://ourworldindata.org/grapher/nvidia-quarterly-revenue-by-segment.csv",
+      "fetched_at": "2026-12-14T16:15:00Z",
+      "bytes": 5804,
+      "sha256": "6f03e4edfd3114aa59c35259816df3c3fe2ff3a379ba11abea54881990aa47dd",
+      "notes": "Our World in Data: NVIDIA quarterly revenue by segment (Data centers and AI, 2014-Q2 to 2026-Q4)"
+    }
+  ]
+}

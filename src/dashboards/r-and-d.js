@@ -1,9 +1,11 @@
 /**
- * R&D Dashboard (#r-and-d/investment, #r-and-d/experience).
+ * R&D Dashboard (#r-and-d/investment, #r-and-d/experience, #r-and-d/ai).
  * Cumulative R&D effort vs cumulative technological progress across 12 Jones-law
  * domains (9 Bloom, Jones, Van Reenen & Webb 2020 + 3 modern hardware/biotech/software
- * extensions) and 12 Wright's-law technologies (9 Santa Fe PCDB + 3 modern clean-energy
- * curves). Zero hardcoded observations: loads /datasets/rnd-goldmine/.
+ * extensions), 12 Wright's-law technologies (9 Santa Fe PCDB + 3 modern clean-energy
+ * curves), and 12 AI R&D / experience curves + 14 published literature estimates of
+ * returns to AI research. Zero hardcoded observations: loads /datasets/rnd-goldmine/
+ * and /datasets/ai-rd-scaling/.
  *
  * Log-log plots use exact 1:1 equal-decade square geometry (innerW === innerH and
  * equal log10 spans on X and Y) so equal multiplicative changes produce equal pixel
@@ -29,6 +31,7 @@ import { navigate, replaceParams } from "../router.js";
 import { getPlotTheme, plotStyle } from "../theme.js";
 
 const DATASET_ID = "rnd-goldmine";
+const AI_DATASET_ID = "ai-rd-scaling";
 const BLOOM_COLOR = "#2c6fbb";
 const WRIGHT_COLOR = "#c0622f";
 
@@ -48,6 +51,75 @@ const OVERLAY_PALETTE = [
 ];
 
 let cachedData = null;
+let cachedAiData = null;
+
+async function loadAiRndData() {
+  if (cachedAiData) return cachedAiData;
+  const [meta, rawJones, rawWright, rawSummary, rawLit] = await Promise.all([
+    getMeta(AI_DATASET_ID),
+    loadCsv(AI_DATASET_ID, "ai_jones_panel.csv"),
+    loadCsv(AI_DATASET_ID, "ai_wright_panel.csv"),
+    loadCsv(AI_DATASET_ID, "ai_summary.csv"),
+    loadCsv(AI_DATASET_ID, "literature_estimates.csv"),
+  ]);
+
+  const jones = rawJones.map((r) => ({
+    domain: r.domain,
+    category: r.category,
+    date: r.date,
+    year: Number(r.year),
+    input_flow: Number(r.input_flow),
+    cum_input: Number(r.cum_input),
+    init_stock: Number(r.init_stock),
+    output: Number(r.output),
+    progress: Number(r.progress),
+    raw_metric: r.raw_metric,
+    input_unit: r.input_unit,
+    output_unit: r.output_unit,
+    source_short: r.source_short,
+    note: r.note,
+  }));
+
+  const wright = rawWright.map((r) => ({
+    technology: r.technology,
+    category: r.category,
+    date: r.date,
+    year: Number(r.year),
+    cum_experience: Number(r.cum_experience),
+    unit_metric: Number(r.unit_metric),
+    progress: Number(r.progress),
+    raw_metric: r.raw_metric,
+    input_unit: r.input_unit,
+    output_unit: r.output_unit,
+    is_inverse_cost: r.is_inverse_cost === "true",
+    source_short: r.source_short,
+    note: r.note,
+  }));
+
+  const summary = rawSummary.map((r) => ({
+    ...r,
+    n_obs: Number(r.n_obs),
+    beta: r.beta ? Number(r.beta) : null,
+    elasticity: r.elasticity_inv_beta ? Number(r.elasticity_inv_beta) : null,
+    learning_rate: r.learning_rate_pct ? Number(r.learning_rate_pct) : null,
+    r2: r.r2 ? Number(r.r2) : null,
+  }));
+
+  const literature = rawLit.map((r) => ({
+    ...r,
+    r_central: r.r_central ? Number(r.r_central) : null,
+    r_lo: r.r_lo ? Number(r.r_lo) : null,
+    r_hi: r.r_hi ? Number(r.r_hi) : null,
+    beta: r.beta ? Number(r.beta) : null,
+    lambda: r.lambda ? Number(r.lambda) : null,
+    phi: r.phi ? Number(r.phi) : null,
+    phi_lo: r.phi_lo ? Number(r.phi_lo) : null,
+    phi_hi: r.phi_hi ? Number(r.phi_hi) : null,
+  }));
+
+  cachedAiData = { meta, jones, wright, summary, literature };
+  return cachedAiData;
+}
 
 async function loadRndData() {
   if (cachedData) return cachedData;
@@ -1804,13 +1876,950 @@ async function renderExplorer(container, params) {
   container.appendChild(zoomHandle.element);
 }
 
+/* ==========================================================================
+   AI TAB (#r-and-d/ai): JONES AI R&D, WRIGHT AI EXPERIENCE & LITERATURE r=λ/β
+   ========================================================================== */
+
+function shortAiLabels(row, isJones) {
+  if (!row) return { xShort: "Cumulative input", yShort: "AI progress" };
+  const iu = row.input_unit || "";
+  const ou = row.output_unit || "";
+  const xShort = iu
+    .replace("Anthropic R&D spend ($B, S-1/A)", "Anthropic R&D ($B)")
+    .replace("Anthropic technical FTE-years (S-1/A)", "Anthropic tech FTE-yrs")
+    .replace("OpenAI R&D compute (10^25 FLOP, Epoch AI)", "OpenAI R&D (10^25 FLOP)")
+    .replace("OpenAlex NLP + DL papers", "NLP+DL papers")
+    .replace("OpenAlex CV + DL papers", "CV+DL papers")
+    .replace("NVIDIA+AMD+Intel R&D (researcher-years)", "NVDA+AMD+INTC R&D")
+    .replace("Cum. AI accelerators shipped (M H100-eq., Epoch AI)", "Cum. AI GPUs (M H100e)")
+    .replace("Cum. notable-model training compute (10^24 FLOP)", "Cum. training (10^24 FLOP)")
+    .replace("Cum. NVIDIA Data Center & AI revenue ($B, OWID)", "Cum. NVIDIA DC rev ($B)")
+    .replace("Cum. OpenAI + Anthropic revenue ($B, integrated ARR)", "Cum. OAI+ANT rev ($B)")
+    .replace("Cum. Google tokens processed (quadrillions, proxy)", "Cum. Google tokens (Q)");
+  const yShort = ou
+    .replace("AECI capability mult. (2^((AECI-120)/5))", "AECI mult. (2^(Δ/5))")
+    .replace("METR 50% task horizon (minutes)", "METR 50% horizon (min)")
+    .replace("LLM compute-efficiency mult. (2014 = 1)", "LLM efficiency (2014=1)")
+    .replace("ImageNet compute-efficiency mult. (2013 = 1)", "CV efficiency (2013=1)")
+    .replace("Frontier ML OP/s per Watt (Epoch AI)", "Frontier ML OP/s per W")
+    .replace("1 / ($ per 1M tokens at GPT-4 MMLU ≥ 86%)", "1 / ($/MTok, GPT-4 MMLU)")
+    .replace("1 / ($ per 1M tokens at GPT-3 MMLU ≥ 43.9%)", "1 / ($/MTok, GPT-3 MMLU)");
+  return {
+    xShort: isJones ? `Cum. ${xShort.replace(/^Cum\.\s+/i, "")}` : xShort,
+    yShort,
+    xFull: iu,
+    yFull: ou,
+  };
+}
+
+function fmtAiDateSpan(d0, d1) {
+  if (!d0 || !d1) return "";
+  const y0 = d0.slice(0, 4);
+  const y1 = d1.slice(0, 4);
+  // Show YYYY-MM for sub-5-year modern series, YYYY for multi-decade/annual series
+  if (Number(y1) - Number(y0) <= 4 && !d0.endsWith("-07-01")) {
+    return `${d0.slice(0, 7)}–${d1.slice(0, 7)}`;
+  }
+  return `${y0}–${y1}`;
+}
+
+function buildLiteratureForestPlot(litRows, width) {
+  const theme = getPlotTheme();
+  const shortPaper = (p) =>
+    p
+      .replace("Besiroglu, Erdil & Ho (2024)", "Besiroglu et al. (2024)")
+      .replace("Besiroglu et al. (2024) / Bloom et al. (2020)", "Bloom et al. / Besiroglu (2024)");
+  const shortDomain = (d) =>
+    d
+      .replace("Language models (w/ compute bottleneck, s_K=0.67)", "Language models (compute bottleneck, s_K=0.67)")
+      .replace("AI R&D uplift feedback (observed / threshold)", "AI R&D uplift feedback (obs./thresh.)")
+      .replace("US TFP (Bloom et al. macro benchmark)", "US TFP (macro benchmark)");
+
+  const rRows = litRows
+    .filter((r) => r.metric_type === "r_lambda_over_beta" && Number.isFinite(r.r_central))
+    .map((r, i) => ({
+      ...r,
+      idx: i,
+      label: `${shortDomain(r.domain)} — ${shortPaper(r.paper)}`,
+      hasCi: Number.isFinite(r.r_lo) && Number.isFinite(r.r_hi),
+      isHist: r.group === "Historical non-AI",
+      valText:
+        Number.isFinite(r.r_lo) && Number.isFinite(r.r_hi)
+          ? `${r.r_central.toFixed(2)} [${r.r_lo.toFixed(2)}, ${r.r_hi.toFixed(2)}]`
+          : `${r.r_central.toFixed(2)} (point)`,
+    }));
+
+  const groupColors = {
+    "AI software R&D": BLOOM_COLOR,
+    "Frontier RSI & lab data": "#7c3aed",
+    "Software benchmarks": "#0f766e",
+    "Historical non-AI": "#64748b",
+  };
+
+  const domainLabels = rRows.map((r) => r.label);
+  const rowH = 26;
+  const mL = Math.min(430, Math.max(280, Math.round(width * 0.36)));
+  const mR = 138;
+  const mT = 28;
+  const mB = 42;
+
+  return Plot.plot({
+    width,
+    height: rRows.length * rowH + mT + mB,
+    marginLeft: mL,
+    marginRight: mR,
+    marginTop: mT,
+    marginBottom: mB,
+    style: plotStyle(true),
+    x: {
+      type: "log",
+      domain: [0.12, 10.5],
+      ticks: [0.15, 0.25, 0.5, 1, 2, 5, 10],
+      tickFormat: (d) => `${d}`,
+      label: "Returns to R&D parameter r = λ / β  (log scale · r > 1 = explosive / SIE regime)",
+      labelAnchor: "center",
+      grid: true,
+    },
+    y: {
+      domain: domainLabels,
+      label: null,
+      tickSize: 0,
+    },
+    marks: [
+      Plot.ruleX([1], { stroke: "#dc2626", strokeWidth: 1.5, strokeDasharray: "4,3", strokeOpacity: 0.85 }),
+      Plot.text([{ x: 1, label: "r = 1 (explosion threshold)" }], {
+        x: "x",
+        text: "label",
+        frameAnchor: "top",
+        dy: -11,
+        dx: 5,
+        textAnchor: "start",
+        fontSize: 10,
+        fontWeight: 600,
+        fill: "#dc2626",
+      }),
+      Plot.link(
+        rRows.filter((r) => r.hasCi),
+        {
+          x1: "r_lo",
+          x2: "r_hi",
+          y1: "label",
+          y2: "label",
+          stroke: (d) => groupColors[d.group] || theme.ink,
+          strokeWidth: 2,
+          strokeOpacity: 0.72,
+        }
+      ),
+      Plot.dot(
+        rRows.filter((r) => !r.isHist),
+        {
+          x: "r_central",
+          y: "label",
+          r: 4.5,
+          fill: (d) => groupColors[d.group] || theme.ink,
+          stroke: theme.panel,
+          strokeWidth: 1,
+          tip: true,
+          title: (d) =>
+            `${d.paper_full}\n${d.domain} (${d.period})\nr = ${d.valText} (${d.ci_level})\n${d.beta !== null ? `β = ${d.beta.toFixed(2)}, λ = ${d.lambda !== null ? d.lambda.toFixed(2) : "—"} · ` : ""}${d.explosive_assessment}\nSource: ${d.source_location}`,
+        }
+      ),
+      Plot.dot(
+        rRows.filter((r) => r.isHist),
+        {
+          x: "r_central",
+          y: "label",
+          r: 4.5,
+          fill: theme.panel,
+          stroke: "#64748b",
+          strokeWidth: 2,
+          tip: true,
+          title: (d) =>
+            `${d.paper_full}\n${d.domain} (${d.period})\nr = ${d.valText} (${d.ci_level})\n${d.explosive_assessment}\nSource: ${d.source_location}`,
+        }
+      ),
+      Plot.text(rRows, {
+        x: 10.5,
+        y: "label",
+        text: "valText",
+        dx: 8,
+        textAnchor: "start",
+        fontSize: 10.5,
+        fontFamily: "var(--mono)",
+        fill: theme.ink,
+      }),
+    ],
+  });
+}
+
+async function renderAiExplorer(container, params) {
+  const { meta, jones, wright, summary } = await loadAiRndData();
+  const jonesNames = Array.from(new Set(jones.map((r) => r.domain)));
+  const wrightNames = Array.from(new Set(wright.map((r) => r.technology)));
+  const allNames = [...jonesNames, ...wrightNames];
+
+  const state = {
+    series: allNames.includes(params.series) ? params.series : jonesNames[0],
+    view: params.view === "time" ? "time" : "loglog",
+    stockMode: params.stock === "none" ? "none" : "default",
+    showRays: params.rays !== "0",
+  };
+
+  const syncUrl = () => {
+    replaceParams({
+      series: state.series,
+      view: state.view === "loglog" ? "" : state.view,
+      stock: jonesNames.includes(state.series) && state.stockMode !== "default" ? state.stockMode : "",
+      rays: state.showRays ? "" : "0",
+    });
+  };
+
+  let zoomHandle = null;
+  const stockHost = el("span", { style: { display: jonesNames.includes(state.series) ? "inline-flex" : "none" } });
+
+  stockHost.appendChild(
+    selectControl(
+      "Pre-sample stock",
+      [
+        { value: "default", label: "Baseline pre-sample stock" },
+        { value: "none", label: "0 (in-sample cumulative only)" },
+      ],
+      state.stockMode,
+      (v) => {
+        state.stockMode = v;
+        syncUrl();
+        if (zoomHandle) zoomHandle.redraw();
+      }
+    )
+  );
+
+  const renderPlot = (width) => {
+    const theme = getPlotTheme();
+    const isJones = jonesNames.includes(state.series);
+    const color = isJones ? BLOOM_COLOR : WRIGHT_COLOR;
+
+    let seq = isJones
+      ? jones
+          .filter((r) => r.domain === state.series)
+          .sort((a, b) => a.year - b.year)
+          .map((r) => ({
+            ...r,
+            xVal: state.stockMode === "none" ? Math.max(1e-6, r.cum_input - r.init_stock) : r.cum_input,
+            yVal: r.progress,
+          }))
+      : wright
+          .filter((r) => r.technology === state.series)
+          .sort((a, b) => a.year - b.year)
+          .map((r) => ({
+            ...r,
+            xVal: r.cum_experience,
+            yVal: r.progress,
+          }));
+
+    const labels = shortAiLabels(seq[0], isJones);
+    const { beta, r2 } = olsBeta(
+      seq.map((r) => r.xVal),
+      seq.map((r) => r.yVal),
+      isJones
+    );
+    const elast = Number.isFinite(beta) && Math.abs(beta) > 1e-9 ? 1 / beta : NaN;
+    const isInvCost = !isJones && seq[0]?.is_inverse_cost;
+    const lr = isInvCost && Number.isFinite(elast) ? (1 - 2 ** -elast) * 100 : null;
+    const x0 = seq[0]?.xVal || 1;
+    const y0 = seq[0]?.yVal || 1;
+    const xMult = seq[seq.length - 1].xVal / x0;
+    const yMult = seq[seq.length - 1].yVal / y0;
+
+    if (state.view === "time") {
+      const idxPts = seq.map((r) => ({ ...r, xIdx: r.xVal / x0, yIdx: r.yVal / y0 }));
+      const allV = [...idxPts.map((r) => r.xIdx), ...idxPts.map((r) => r.yIdx)];
+      const yDom = [Math.min(0.85, Math.min(...allV) * 0.9), Math.max(...allV) * 1.25];
+      const startLabel = seq[0].date.endsWith("-07-01") ? seq[0].date.slice(0, 4) : seq[0].date.slice(0, 7);
+      return Plot.plot({
+        width,
+        height: 410,
+        marginLeft: 64,
+        marginRight: 28,
+        marginTop: 22,
+        marginBottom: 46,
+        style: plotStyle(true),
+        x: { label: "Date (Year)", labelAnchor: "center", tickFormat: (d) => String(d) },
+        y: {
+          type: "log",
+          domain: yDom,
+          label: `Multiple vs ${startLabel} = 1 (solid: ${labels.yShort} · dashed: ${labels.xShort})`,
+          labelAnchor: "center",
+          ticks: niceLogTicks(yDom, 6),
+          tickFormat: fmtMult,
+          grid: true,
+        },
+        marks: [
+          Plot.frame({ stroke: theme.lineSoft }),
+          Plot.line(idxPts, {
+            x: "year",
+            y: "xIdx",
+            stroke: theme.muted,
+            strokeDasharray: "4,3",
+            strokeWidth: 2,
+          }),
+          Plot.line(idxPts, { x: "year", y: "yIdx", stroke: color, strokeWidth: 2.5 }),
+          Plot.dot(idxPts, {
+            x: "year",
+            y: "yIdx",
+            fill: color,
+            r: 3.5,
+            tip: true,
+            title: (r) =>
+              `${state.series} · ${r.date}\n${r.raw_metric}\nOutcome: ${fmtMult(r.yIdx)} · Input: ${fmtMult(r.xIdx)}`,
+          }),
+        ],
+      });
+    }
+
+    // 1:1 Equal-magnitude square log-log plot + side specs + tight-bounds detail
+    const xs = seq.map((r) => r.xVal);
+    const ys = seq.map((r) => r.yVal);
+    const sq = squareLogDomains(xs, ys, { minDecades: 0.7 });
+    const { segs, labels: rayLabels } = buildBetaRays(x0, y0, sq.xDomain, sq.yDomain, [0.25, 0.5, 1, 2, 4]);
+    const unitSegs = segs.filter((s) => s.isUnit);
+    const otherSegs = segs.filter((s) => !s.isUnit);
+
+    const mL = 62;
+    const mR = 18;
+    const mT = 18;
+    const mB = 46;
+    const boxSize = Math.min(440, Math.max(260, Math.round(width * 0.52) - mL - mR));
+
+    const sqPlot = Plot.plot({
+      width: boxSize + mL + mR,
+      height: boxSize + mT + mB,
+      marginLeft: mL,
+      marginRight: mR,
+      marginTop: mT,
+      marginBottom: mB,
+      style: plotStyle(true),
+      x: {
+        type: "log",
+        domain: sq.xDomain,
+        label: labels.xFull,
+        labelAnchor: "center",
+        ticks: niceLogTicks(sq.xDomain, 5),
+        tickFormat: fmtShort,
+        grid: true,
+      },
+      y: {
+        type: "log",
+        domain: sq.yDomain,
+        label: labels.yFull,
+        labelAnchor: "center",
+        ticks: niceLogTicks(sq.yDomain, 5),
+        tickFormat: fmtShort,
+        grid: true,
+      },
+      marks: [
+        Plot.frame({ stroke: theme.lineSoft }),
+        ...(state.showRays
+          ? [
+              Plot.link(otherSegs, {
+                x1: "x1",
+                y1: "y1",
+                x2: "x2",
+                y2: "y2",
+                stroke: theme.line,
+                strokeWidth: 0.9,
+                strokeDasharray: "3,2",
+              }),
+              Plot.link(unitSegs, {
+                x1: "x1",
+                y1: "y1",
+                x2: "x2",
+                y2: "y2",
+                stroke: theme.ink,
+                strokeWidth: 1.3,
+                strokeOpacity: 0.6,
+              }),
+              Plot.text(rayLabels, {
+                x: "x",
+                y: "y",
+                text: "text",
+                fontSize: 9.5,
+                fill: theme.muted,
+                stroke: theme.panel,
+                strokeWidth: 2.5,
+                paintOrder: "stroke",
+              }),
+            ]
+          : []),
+        Plot.line(seq, { x: "xVal", y: "yVal", stroke: color, strokeWidth: 2.5 }),
+        Plot.dot(seq, {
+          x: "xVal",
+          y: "yVal",
+          fill: color,
+          r: 3.6,
+          tip: true,
+          title: (r) =>
+            `${state.series} · ${r.date}\n${r.raw_metric}\nX (${labels.xShort}): ${fmtShort(r.xVal)}\nY (${labels.yShort}): ${fmtShort(r.yVal)}`,
+        }),
+      ],
+    });
+
+    const specsCard = el(
+      "div",
+      { class: "rnd-specs-card" },
+      el("div", { class: "rnd-pane-title" }, "Series specifications & OLS fit"),
+      el(
+        "dl",
+        { class: "rnd-spec-list" },
+        el("dt", {}, "Framework"),
+        el("dd", {}, isJones ? `Jones-law AI R&D (${seq[0].category})` : `Wright's-law AI experience (${seq[0].category})`),
+        el("dt", {}, "X-axis (Input)"),
+        el("dd", {}, labels.xFull),
+        el("dt", {}, "Y-axis (Outcome)"),
+        el("dd", {}, labels.yFull),
+        el("dt", {}, "Span"),
+        el("dd", { class: "mono" }, `${seq[0].date} → ${seq[seq.length - 1].date} (n = ${seq.length})`),
+        el("dt", {}, "Total growth"),
+        el("dd", { class: "mono" }, `Input ${fmtMult(xMult)} · Outcome ${fmtMult(yMult)}`),
+        el("dt", {}, "Fitted β / 1/β"),
+        el(
+          "dd",
+          { class: "mono" },
+          `β = ${Number.isFinite(beta) ? beta.toFixed(3) : "—"} · 1/β = ${Number.isFinite(elast) ? elast.toFixed(3) : "—"} · R² = ${Number.isFinite(r2) ? r2.toFixed(3) : "—"}`
+        ),
+        lr !== null ? el("dt", {}, "Learning rate") : null,
+        lr !== null ? el("dd", { class: "mono" }, `−${lr.toFixed(1)}% per 2× cumulative H100e`) : null,
+        el("dt", {}, "Source"),
+        el("dd", {}, seq[0].source_short),
+        el("dt", {}, "Note"),
+        el("dd", {}, seq[0].note)
+      )
+    );
+
+    const xTight = [Math.min(...xs) * 0.88, Math.max(...xs) * 1.15];
+    const yTight = [Math.min(...ys) * 0.88, Math.max(...ys) * 1.15];
+    const detailW = Math.max(260, Math.min(430, width - (boxSize + mL + mR) - 36));
+    const detailSvg = Plot.plot({
+      width: detailW,
+      height: 220,
+      marginLeft: 56,
+      marginRight: 18,
+      marginTop: 12,
+      marginBottom: 42,
+      style: plotStyle(true),
+      x: {
+        type: "log",
+        domain: xTight,
+        label: labels.xShort,
+        labelAnchor: "center",
+        ticks: niceLogTicks(xTight, 4),
+        tickFormat: fmtShort,
+        grid: true,
+      },
+      y: {
+        type: "log",
+        domain: yTight,
+        label: labels.yShort,
+        labelAnchor: "center",
+        ticks: niceLogTicks(yTight, 4),
+        tickFormat: fmtShort,
+        grid: true,
+      },
+      marks: [
+        Plot.frame({ stroke: theme.lineSoft }),
+        Plot.line(seq, { x: "xVal", y: "yVal", stroke: color, strokeWidth: 2.2 }),
+        Plot.dot(seq, {
+          x: "xVal",
+          y: "yVal",
+          fill: color,
+          r: 3.2,
+          tip: true,
+          title: (r) => `${r.date}: ${r.raw_metric}\nX=${fmtShort(r.xVal)}, Y=${fmtShort(r.yVal)}`,
+        }),
+      ],
+    });
+
+    return el(
+      "div",
+      { class: "rnd-single-wrap" },
+      el(
+        "div",
+        { class: "rnd-pane" },
+        el(
+          "div",
+          { class: "rnd-pane-title" },
+          `1:1 Equal-Magnitude Square (${sq.decades.toFixed(2)}×${sq.decades.toFixed(2)} decades · 45° = β=1)`
+        ),
+        sqPlot
+      ),
+      el(
+        "div",
+        { class: "rnd-side-col" },
+        specsCard,
+        el(
+          "div",
+          { class: "rnd-detail-box" },
+          el("div", { class: "rnd-pane-title" }, "Zoomed-to-curve detail (tight data bounds)"),
+          detailSvg
+        )
+      )
+    );
+  };
+
+  const controls = [
+    segmentedControl(
+      "View",
+      [
+        { value: "loglog", label: "Inputs vs Outputs (1:1)" },
+        { value: "time", label: "Time series" },
+      ],
+      state.view,
+      (v) => {
+        state.view = v;
+        syncUrl();
+        if (zoomHandle) zoomHandle.redraw();
+      }
+    ),
+    selectControl("Series", allNames, state.series, (v) => {
+      state.series = v;
+      stockHost.style.display = jonesNames.includes(v) ? "inline-flex" : "none";
+      syncUrl();
+      if (zoomHandle) zoomHandle.redraw();
+    }),
+    stockHost,
+    checkboxControl("Constant-β rays", state.showRays, (c) => {
+      state.showRays = c;
+      syncUrl();
+      if (zoomHandle) zoomHandle.redraw();
+    }),
+  ];
+
+  zoomHandle = renderZoomFrame({
+    title: `AI R&D & Experience Scaling: ${state.series}`,
+    subtitle:
+      "1:1 equal-decade log-log geometry (45° = β=1) and indexed time-series view across AI R&D and Wright-style experience curves.",
+    datasetId: AI_DATASET_ID,
+    primaryFile: jonesNames.includes(state.series) ? "ai_jones_panel.csv" : "ai_wright_panel.csv",
+    meta,
+    controls,
+    renderPlot,
+    backAction: { label: "AI", onClick: () => navigate("r-and-d", "ai") },
+  });
+
+  container.appendChild(zoomHandle.element);
+}
+
+async function renderAiRndTab(container, params) {
+  if (params.series) {
+    return renderAiExplorer(container, params);
+  }
+
+  const { meta, jones, wright, summary, literature } = await loadAiRndData();
+
+  let mode = params.view === "time" ? "time" : "loglog";
+  let scaleMode = params.scale === "shared" ? "shared" : "series";
+
+  const jonesMap = new Map();
+  for (const r of jones) {
+    if (!jonesMap.has(r.domain)) jonesMap.set(r.domain, []);
+    jonesMap.get(r.domain).push(r);
+  }
+  const wrightMap = new Map();
+  for (const r of wright) {
+    if (!wrightMap.has(r.technology)) wrightMap.set(r.technology, []);
+    wrightMap.get(r.technology).push(r);
+  }
+  const sumByKey = new Map(summary.map((s) => [`${s.panel}|${s.series}`, s]));
+
+  const jonesOrder = summary.filter((s) => s.panel === "ai_jones").map((s) => s.series);
+  const wrightOrder = summary.filter((s) => s.panel === "ai_wright").map((s) => s.series);
+
+  const host = el("div");
+  const scaleHost = el("span", { style: { display: mode === "loglog" ? "inline-flex" : "none" } });
+
+  const makeAiFacetPlot = ({ idxSeq, labels, color, startLabel, isSharedZoom, sharedHi, width }) => {
+    const theme = getPlotTheme();
+    if (mode === "time") {
+      const pts = [
+        ...idxSeq.map((r) => ({ year: r.year, val: r.yIdx, kind: "Outcome" })),
+        ...idxSeq.map((r) => ({ year: r.year, val: r.xIdx, kind: "Input" })),
+      ];
+      const allVals = pts.map((p) => p.val);
+      const yDom = [Math.min(0.9, Math.min(...allVals) * 0.92), Math.max(...allVals) * 1.2];
+      return Plot.plot({
+        width,
+        height: 205,
+        marginLeft: 50,
+        marginRight: 16,
+        marginTop: 10,
+        marginBottom: 36,
+        style: plotStyle(true),
+        x: { label: "Year", labelAnchor: "center", tickFormat: (d) => String(d), ticks: 4 },
+        y: {
+          type: "log",
+          domain: yDom,
+          label: `Multiple (${startLabel} = 1)`,
+          labelAnchor: "center",
+          ticks: niceLogTicks(yDom, 4),
+          tickFormat: fmtMult,
+          grid: true,
+        },
+        marks: [
+          Plot.line(pts.filter((p) => p.kind === "Input"), {
+            x: "year",
+            y: "val",
+            stroke: theme.muted,
+            strokeDasharray: "3,2",
+            strokeWidth: 1.5,
+          }),
+          Plot.line(pts.filter((p) => p.kind === "Outcome"), {
+            x: "year",
+            y: "val",
+            stroke: color,
+            strokeWidth: 2.1,
+          }),
+          Plot.dot(idxSeq, Plot.pointerX({ x: "year", y: "yIdx", r: 4, fill: theme.panel, stroke: color, strokeWidth: 1.8 })),
+          Plot.tip(
+            idxSeq,
+            Plot.pointerX({
+              x: "year",
+              y: "yIdx",
+              title: (d) =>
+                `${d.series} · ${d.date}\n${d.raw_metric}\nOutcome: ${fmtMult(d.yIdx)} · Input: ${fmtMult(d.xIdx)}`,
+            })
+          ),
+        ],
+      });
+    }
+
+    // Exact 1:1 equal-magnitude square log-log plot
+    const mL = 54;
+    const mR = 14;
+    const mT = 10;
+    const mB = 42;
+    const boxSize = Math.min(235, Math.max(178, width - mL - mR));
+    const xs = idxSeq.map((r) => r.xIdx);
+    const ys = idxSeq.map((r) => r.yIdx);
+    const { xDomain, yDomain } = squareLogDomains(xs, ys, {
+      minDecades: 0.65,
+      fixedDomain: isSharedZoom ? [0.9, sharedHi] : null,
+    });
+    const { segs } = buildBetaRays(1, 1, xDomain, yDomain, [0.5, 1, 2, 4]);
+    const unitSegs = segs.filter((s) => s.isUnit);
+    const otherSegs = segs.filter((s) => !s.isUnit);
+    const maxX = Math.max(...xs);
+    const maxY = Math.max(...ys);
+    const clippedNote =
+      isSharedZoom && (maxX > sharedHi || maxY > sharedHi)
+        ? `↗ extends to ${fmtMult(maxX)} in · ${fmtMult(maxY)} out`
+        : null;
+    const visibleSeq = isSharedZoom ? idxSeq.filter((r) => r.xIdx <= sharedHi && r.yIdx <= sharedHi) : idxSeq;
+
+    return Plot.plot({
+      width: boxSize + mL + mR,
+      height: boxSize + mT + mB,
+      marginLeft: mL,
+      marginRight: mR,
+      marginTop: mT,
+      marginBottom: mB,
+      style: plotStyle(true),
+      x: {
+        type: "log",
+        domain: xDomain,
+        label: `${labels.xShort} (${startLabel}=1)`,
+        labelAnchor: "center",
+        ticks: niceLogTicks(xDomain, 4),
+        tickFormat: fmtMult,
+        grid: true,
+      },
+      y: {
+        type: "log",
+        domain: yDomain,
+        label: labels.yShort.includes("=1") ? labels.yShort : `${labels.yShort} (${startLabel}=1)`,
+        labelAnchor: "center",
+        ticks: niceLogTicks(yDomain, 4),
+        tickFormat: fmtMult,
+        grid: true,
+      },
+      marks: [
+        Plot.frame({ stroke: theme.lineSoft }),
+        Plot.link(otherSegs, {
+          x1: "x1",
+          y1: "y1",
+          x2: "x2",
+          y2: "y2",
+          stroke: theme.line,
+          strokeWidth: 0.75,
+          strokeOpacity: 0.65,
+          strokeDasharray: "2,2",
+        }),
+        Plot.link(unitSegs, {
+          x1: "x1",
+          y1: "y1",
+          x2: "x2",
+          y2: "y2",
+          stroke: theme.ink,
+          strokeWidth: 1.15,
+          strokeOpacity: 0.55,
+        }),
+        Plot.line(idxSeq, { x: "xIdx", y: "yIdx", stroke: color, strokeWidth: 2.2, clip: true }),
+        Plot.dot(idxSeq, { x: "xIdx", y: "yIdx", fill: color, r: 2.2, clip: true }),
+        Plot.dot(visibleSeq, Plot.pointer({ x: "xIdx", y: "yIdx", r: 4.2, fill: theme.panel, stroke: color, strokeWidth: 1.8 })),
+        Plot.tip(
+          visibleSeq,
+          Plot.pointer({
+            x: "xIdx",
+            y: "yIdx",
+            title: (d) =>
+              `${d.series} · ${d.date}\n${d.raw_metric}\n${labels.xShort}: ${fmtMult(d.xIdx)}\n${labels.yShort}: ${fmtMult(d.yIdx)}`,
+          })
+        ),
+        clippedNote
+          ? Plot.text([clippedNote], {
+              frameAnchor: "top-right",
+              dx: -5,
+              dy: 7,
+              fontSize: 9,
+              fontWeight: 600,
+              fill: color,
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
+            })
+          : null,
+      ].filter(Boolean),
+    });
+  };
+
+  const renderFacets = () => {
+    host.innerHTML = "";
+    const isSharedZoom = scaleMode === "shared";
+
+    const buildCard = (name, isJones) => {
+      const seq = (isJones ? jonesMap.get(name) : wrightMap.get(name)) || [];
+      const sm = sumByKey.get(`${isJones ? "ai_jones" : "ai_wright"}|${name}`);
+      const x0 = isJones ? seq[0]?.cum_input || 1 : seq[0]?.cum_experience || 1;
+      const y0 = seq[0]?.progress || 1;
+      const span = fmtAiDateSpan(seq[0]?.date, seq[seq.length - 1]?.date);
+      const startLabel = seq[0]?.date.endsWith("-07-01") ? seq[0].date.slice(0, 4) : seq[0]?.date.slice(0, 7);
+      const labels = shortAiLabels(seq[0], isJones);
+      const idxSeq = seq.map((r) => ({
+        ...r,
+        series: name,
+        xIdx: (isJones ? r.cum_input : r.cum_experience) / x0,
+        yIdx: r.progress / y0,
+      }));
+      const maxX = Math.max(...idxSeq.map((r) => r.xIdx));
+      const maxY = Math.max(...idxSeq.map((r) => r.yIdx));
+      const isInvCost = !isJones && seq[0]?.is_inverse_cost;
+
+      return renderFacetCard({
+        title: name,
+        subtitle:
+          mode === "time"
+            ? `${span} · Solid: ${labels.yShort} · Dashed: ${labels.xShort}`
+            : isInvCost && sm?.learning_rate
+            ? `${span} · −${sm.learning_rate.toFixed(0)}%/2× · ${fmtMult(maxX)} → ${fmtMult(maxY)}`
+            : `${span} · Input ${fmtMult(maxX)} → Outcome ${fmtMult(maxY)}`,
+        badge: isInvCost && sm?.learning_rate ? `−${sm.learning_rate.toFixed(0)}%/2×` : sm?.beta !== null ? `β ≈ ${sm.beta.toFixed(2)}` : "—",
+        badgeTone: isInvCost ? "live" : sm && sm.beta !== null && sm.beta < 1 ? "live" : "",
+        footerLeft: sm
+          ? isInvCost
+            ? `β=${sm.beta.toFixed(2)} · b=${sm.elasticity.toFixed(2)} · R²=${sm.r2.toFixed(2)}`
+            : `1/β=${sm.elasticity.toFixed(2)} · R²=${sm.r2.toFixed(2)}`
+          : "",
+        footerRight: "Zoom →",
+        onClick: () =>
+          navigate("r-and-d", "ai", {
+            series: name,
+            ...(mode === "time" ? { view: "time" } : {}),
+          }),
+        renderPlot: (width) =>
+          makeAiFacetPlot({
+            idxSeq,
+            labels,
+            color: isJones ? BLOOM_COLOR : WRIGHT_COLOR,
+            startLabel,
+            isSharedZoom,
+            sharedHi: 10000,
+            width,
+          }),
+      });
+    };
+
+    const scaleExplain =
+      mode === "loglog"
+        ? isSharedZoom
+          ? "shared 1:1 square (1×–10K× box; 45° = β=1)"
+          : "1:1 equal-magnitude square (1 decade X = 1 decade Y; 45° = β=1)"
+        : "time series indexed to start = 1 (Outcome solid · Input dashed)";
+
+    host.append(
+      renderFacetGroup({
+        title: "Jones-Law AI R&D Scaling (Cumulative R&D Effort vs AI Progress)",
+        subtitle: `Anthropic S-1/A R&D & technical staff (Jones et al. 2026; Garicano & Imas 2026), OpenAI R&D compute (Ho & Whitfill 2025), OpenAlex NLP/CV papers (Besiroglu et al. 2024), and GPU hardware · ${scaleExplain}`,
+        gridClass: "facet-grid-3",
+        items: jonesOrder.map((n) => buildCard(n, true)),
+      }),
+      renderFacetGroup({
+        title: "Wright's-Law AI Experience Curves (Cumulative GPUs, Compute, Revenue & Tokens)",
+        subtitle: `Epoch AI H100e chip shipments vs fixed-quality $/MTok inference prices, notable-model training FLOPs, NVIDIA DC revenue, OpenAI+Anthropic ARR, and Google token proxy · ${scaleExplain}`,
+        gridClass: "facet-grid-3",
+        items: wrightOrder.map((n) => buildCard(n, false)),
+      })
+    );
+
+    // Section 3: Published Literature Returns-to-AI-R&D Forest Plot + Table
+    const litPlotMount = el("div", { style: { width: "100%", overflowX: "auto" } });
+    const renderLitPlot = () => {
+      const w = Math.max(660, litPlotMount.clientWidth || 980);
+      litPlotMount.innerHTML = "";
+      litPlotMount.appendChild(buildLiteratureForestPlot(literature, w));
+    };
+
+    const litTable = el(
+      "div",
+      { class: "pers-table-wrap", style: { marginTop: "12px" } },
+      el(
+        "table",
+        { class: "pers-table" },
+        el(
+          "thead",
+          {},
+          el(
+            "tr",
+            {},
+            el("th", {}, "Study"),
+            el("th", {}, "Domain / Specification"),
+            el("th", {}, "Period"),
+            el("th", { class: "num" }, "Parameter"),
+            el("th", {}, "Interval / Threshold"),
+            el("th", {}, "Input & Output Measures"),
+            el("th", {}, "Implication")
+          )
+        ),
+        el(
+          "tbody",
+          {},
+          literature.map((r) => {
+            let paramStr = "—";
+            let ciStr = "—";
+            if (r.metric_type === "r_lambda_over_beta" && r.r_central !== null) {
+              paramStr = `r = ${r.r_central.toFixed(2)}`;
+              ciStr =
+                r.r_lo !== null && r.r_hi !== null
+                  ? `[${r.r_lo.toFixed(2)}, ${r.r_hi.toFixed(2)}] (${r.ci_level})`
+                  : r.ci_level;
+            } else if (r.metric_type === "phi_diminishing" && r.phi !== null) {
+              paramStr = `φ = ${r.phi.toFixed(2)}`;
+              ciStr =
+                r.phi_lo !== null && r.phi_hi !== null
+                  ? `[${r.phi_lo.toFixed(2)}, ${r.phi_hi.toFixed(2)}] (β=${r.beta?.toFixed(2)})`
+                  : "—";
+            } else if (r.metric_type === "feedback_threshold") {
+              paramStr = `λ* < ${r.lambda?.toFixed(2)}`;
+              ciStr = "69% hit AECI 300 by 2028";
+            }
+            return el(
+              "tr",
+              {},
+              el(
+                "td",
+                {},
+                el(
+                  "a",
+                  { href: r.source_url, target: "_blank", rel: "noopener", style: { fontWeight: "600" } },
+                  r.paper
+                )
+              ),
+              el("td", {}, r.domain),
+              el("td", { class: "mono" }, r.period),
+              el("td", { class: "num mono" }, paramStr),
+              el("td", { class: "mono", style: { fontSize: "11px" } }, ciStr),
+              el(
+                "td",
+                { style: { fontSize: "11.5px", color: "var(--muted)" } },
+                `${r.input_measure} → ${r.output_measure}`
+              ),
+              el("td", { style: { fontSize: "11.5px" } }, r.explosive_assessment)
+            );
+          })
+        )
+      )
+    );
+
+    const litSection = el(
+      "section",
+      { class: "facet-group", style: { marginTop: "14px" } },
+      el(
+        "div",
+        { class: "facet-group-head" },
+        el("h3", { class: "facet-group-title" }, "Published Literature Estimates of Returns to AI Research"),
+        el(
+          "p",
+          { class: "facet-group-sub" },
+          "Forest plot compares commensurable r = λ/β estimates (filled: AI/software; hollow: Bloom et al. US TFP; dashed line: r = 1 singularity threshold). Garicano & Imas (2026, φ = 1 − β) and Jones et al. (2026, Anthropic WP 2026-04 feedback threshold λ* < 0.35) use different parameterizations and are reported alongside in the table below."
+        )
+      ),
+      litPlotMount,
+      litTable
+    );
+
+    host.appendChild(litSection);
+    requestAnimationFrame(renderLitPlot);
+  };
+
+  scaleHost.appendChild(
+    segmentedControl(
+      "Square scale",
+      [
+        { value: "series", label: "1:1 per series" },
+        { value: "shared", label: "Shared 1:1 (1×–10K×)" },
+      ],
+      scaleMode,
+      (v) => {
+        scaleMode = v;
+        replaceParams({ view: mode === "loglog" ? "" : mode, scale: v === "series" ? "" : v });
+        renderFacets();
+      }
+    )
+  );
+
+  const controlsBar = el(
+    "div",
+    { class: "zoom-chrome", style: { marginBottom: "10px" } },
+    el(
+      "div",
+      { class: "zoom-chrome-left" },
+      segmentedControl(
+        "View",
+        [
+          { value: "loglog", label: "Inputs vs Outputs (1:1)" },
+          { value: "time", label: "Time series" },
+        ],
+        mode,
+        (v) => {
+          mode = v;
+          scaleHost.style.display = v === "loglog" ? "inline-flex" : "none";
+          replaceParams({ view: v === "loglog" ? "" : v, scale: scaleMode === "series" ? "" : scaleMode });
+          renderFacets();
+        }
+      ),
+      scaleHost
+    )
+  );
+
+  container.append(controlsBar, host, renderLineageDrawer(meta, AI_DATASET_ID));
+  renderFacets();
+}
+
 export const rndDashboard = {
   id: "r-and-d",
   label: "R&D",
-  description: "Investment (Jones) and Experience (Wright) scaling laws: cumulative inputs vs outputs and time series.",
+  description: "Investment (Jones), Experience (Wright), and AI R&D scaling laws: cumulative inputs vs outputs and literature returns.",
   defaultTab: "investment",
   tabs: [
     { id: "investment", label: "Investment (Jones)", kind: "facet", render: (c, p) => renderLawTab("bloom", c, p) },
     { id: "experience", label: "Experience (Wright)", kind: "facet", render: (c, p) => renderLawTab("wright", c, p) },
+    { id: "ai", label: "AI", kind: "facet", render: (c, p) => renderAiRndTab(c, p) },
   ],
 };

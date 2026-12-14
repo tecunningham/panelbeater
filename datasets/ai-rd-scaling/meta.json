@@ -1,0 +1,87 @@
+{
+  "id": "ai-rd-scaling",
+  "title": "AI R&D Scaling, Experience Curves, and Literature Returns-to-Research Estimates",
+  "short_title": "AI R&D & Experience Curves",
+  "metric": "Cumulative AI R&D effort (spend, technical headcount, R&D compute, OpenAlex papers) and cumulative AI scale (H100-eq. chips shipped, training FLOPs, NVIDIA DC revenue, frontier lab revenue, Google tokens) vs frontier AI progress (AECI capability multiplier, METR task horizon, algorithmic compute efficiency, inverse fixed-quality inference price)",
+  "unit": "log-log β, 1/β, LR, r = λ/β",
+  "cadence": "irregular / event-dated & quarterly",
+  "coverage": "2008–2026 (6 Jones-law AI R&D curves, 6 Wright's-law AI experience curves, and 14 published literature estimates of returns to AI/software R&D)",
+  "as_of": "2026-12-14",
+  "source_name": "Besiroglu, Erdil & Ho (2024); Ho & Whitfill (2025, Epoch AI); Garicano & Imas (2026); Jones et al. (2026, Anthropic WP 2026-04); Epoch AI Chip Sales, Notable Models & Inference Price Trends; OWID NVIDIA Revenue; Anthropic S-1/A; METR",
+  "source_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+  "citation": "Besiroglu, T., Erdil, E., & Ho, A. (2024), 'Do the returns to software R&D point towards a singularity?', arXiv:2405.10494; Ho, A., & Whitfill, P. (2025), Epoch AI Returns to AI R&D (parkerwhitfill/epoch_RRD); Garicano, L., & Imas, A. (2026), 'Are we approaching an intelligence explosion?'; Jones, C. I., Hermle, J., Jones, B. F., Korinek, A., Tonetti, C., & McCrory, P. (2026), 'Recursive Self-Improvement and the Pace of AI Progress', Anthropic Institute WP 2026-04; Tadepalli, S. (2026), GovAI arXiv:2610.33447; Cunningham et al. (2026), arXiv:2609.15802; Epoch AI (2025, 2026); Our World in Data (2026); METR (2026).",
+  "license": "Academic papers / CC BY 4.0 (Epoch AI, OWID, METR) / Public SEC & corporate disclosures",
+  "method": "Rebuilt deterministically offline from 16 locally archived primary files in sources/ (with SHA-256 verification) plus audited sibling Panelbeater datasets (lab-rd-metrics, capability-indices, metr-time-horizon, ai-financials, rnd-goldmine). Continuous-time R&D spend, technical headcount, lab revenue, and token-volume flows are integrated log-linearly between reported anchors to exact frontier model release dates. AECI scores are converted to a cardinal task-horizon capability multiplier Q = 2^((AECI - 120)/5) following Jones et al. (2026, Eq. 9: 5 AECI points ≈ 1 doubling of task horizon). Fixed-quality inference price curves pair Epoch AI's lowest API price ($/1M tokens) meeting GPT-4 (MMLU >= 86%) or GPT-3 (MMLU >= 43.9%) thresholds against cumulative AI accelerator compute shipped (millions of H100-equivalents) from Epoch AI's AI Chip Sales dataset (complete quarters through 2026-Q3). OLS regressions match rnd-goldmine conventions: Jones curves fit ln(X) ~ β·ln(Y); Wright curves fit ln(Y) ~ b·ln(X) with β = 1/b and learning rate LR = 1 − 2^(−b) for inverse-cost series.",
+  "limitations": [
+    "In both Garicano & Imas (2026) and Jones et al. (2026), aggregate time-series data cannot separately identify research congestion (λ) from diminishing returns to ideas (β = 1 − φ) without an external assumption on λ or the starting knowledge stock.",
+    "Single-lab R&D curves (Anthropic S-1/A R&D and technical headcount; OpenAI R&D compute) pair firm-specific inputs against industry-frontier capability benchmarks (AECI and METR); cross-lab knowledge spillovers mean true industry R&D inputs are larger than single-lab spend.",
+    "Converting AECI to a cardinal multiplier Q = 2^((AECI - 120)/5) relies on the empirical equivalence of 5 AECI points ≈ 1 doubling of METR task horizon; alternative linear-in-AECI or log-odds scalings yield different β values.",
+    "Epoch AI's fixed-quality LLM inference price series currently runs through Feb 2025 (GPT-4 MMLU) and Oct 2024 (GPT-3 MMLU), reflecting API list prices rather than provider marginal inference costs.",
+    "Cumulative Google tokens processed (quadrillions) is a disclosure-interpolated proxy between five public corporate anchors (May 2024 to Q3 2026), not a continuous audited global token ledger; global tokens are substantially larger."
+  ],
+  "dashboards": [
+    "r-and-d"
+  ],
+  "files": [
+    {
+      "path": "ai_jones_panel.csv",
+      "role": "primary",
+      "description": "Six Jones-law AI R&D curves pairing cumulative R&D effort (Anthropic S-1/A R&D spend, Anthropic technical FTE-years, OpenAI R&D compute FLOPs, OpenAlex NLP+DL and CV+DL papers, NVIDIA+AMD+Intel SEC R&D) against frontier AI progress."
+    },
+    {
+      "path": "ai_wright_panel.csv",
+      "role": "auxiliary",
+      "description": "Six Wright's-law style AI experience curves pairing cumulative AI scale (Epoch AI H100-eq. chip shipments, notable-model training FLOPs, NVIDIA Data Center revenue, OpenAI+Anthropic integrated revenue, Google tokens proxy) against inverse fixed-quality inference price or frontier capability."
+    },
+    {
+      "path": "ai_summary.csv",
+      "role": "auxiliary",
+      "description": "Fitted OLS diminishing-returns parameter β, elasticity 1/β, Wright learning rate (for inverse-cost curves), R², observation count, and date span for all 12 AI R&D and experience curves."
+    },
+    {
+      "path": "literature_estimates.csv",
+      "role": "auxiliary",
+      "description": "Structured compilation of 14 published empirical estimates of returns to AI and software research (r = λ/β, φ = 1 − β, and feedback thresholds) across Besiroglu/Erdil/Ho (2024), Ho & Whitfill (2025), Garicano & Imas (2026), Jones et al. (2026), Tadepalli (2026), Cunningham et al. (2026), and Bloom et al. (2020)."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  },
+  "description": [
+    "Compiles empirical evidence on how cumulative R&D effort and cumulative commercial/compute scale translate into AI progress, organized into three complementary lenses: (1) six Jones-law AI R&D curves relating cumulative research inputs to capability and algorithmic efficiency; (2) six Wright's-law style AI experience curves relating cumulative AI accelerator shipments, training compute, hardware/lab revenue, and token volumes to fixed-quality inference prices and frontier capabilities; and (3) a structured comparison of 14 published literature estimates of returns to AI and software research.",
+    "The empirical debate over whether AI R&D exhibits diminishing returns (semi-endogenous growth, r < 1) or self-sustaining acceleration (r > 1) hinges on three archived primary studies included here. Besiroglu, Erdil & Ho (2024) and Ho & Whitfill (2025, Epoch AI) find central unconstrained returns r = λ/β above 1 in language models (1.89, 90% CI 1.07–3.21) and computer vision (1.26–1.44), but show that imposing a realistic compute bottleneck (s_K = 0.67) reduces effective LLM software returns below 1 (0.62, 90% CI 0.35–1.06). Using Anthropic S-1/A R&D filings and AECI frontier scores through late 2026, Garicano & Imas (2026) estimate φ = 0.84 (range 0.66–0.94 < 1, diminishing returns) unless congestion is severe (λ < 0.30–0.45), while Jones et al. (2026, Anthropic WP 2026-04) show the AECI slope accelerated +62%/yr (15.3 → 32.3 pts/yr across Oct 2025), implying net positive feedback if λ < 0.35.",
+    "On the Wright's-law side, pairing Epoch AI's quarterly AI accelerator shipment ledger (2022–2026, reaching 36.9M H100-equivalents) against Epoch AI's fixed-quality LLM inference price series yields steep 66%–69% price declines per doubling of cumulative H100e compute shipped (nearly 3× steeper than solar PV's 24% learning rate), reflecting the combined compounding of hardware co-design, algorithmic efficiency, and competitive API margin compression."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Before October 2025, the index rose by about 15 points per year. Since then, the slope has more than doubled, to 32 points per year. ... Over the full sample, [the average acceleration] is about 0.48 per year, so the slope of the AECI rises by about 62 percent per year (e^0.48 ≈ 1.62). ... For example, at g_κ = 1.4, if λ is below about 0.35 then we are in the explosive case with b̃ > 0. If λ is above this value then we are in the semi-endogenous growth case with b̃ < 0.",
+      "source": "Jones, Hermle, Jones, Korinek, Tonetti & McCrory (Dec 10, 2026), Anthropic Institute Working Paper 2026-04",
+      "location": "Sections 1 & 3.2 (pp. 2, 12–13)",
+      "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+      "archived_file": "sources/jones_anthropic_2026_rsi.pdf"
+    },
+    {
+      "quote": "Robustness is in the appendix, but we find that ϕ is below one whether inputs are dollars, number of employees or a mix, with or without lags, under the different index versions (see Appendix F, Table F1 and Sections F4 and F6). ... In short, we find the evidence points to ϕ below one. Holding inputs fixed, progress would slow. Progress sped up because inputs grew.",
+      "source": "Garicano & Imas (Nov 13 / Dec 2, 2026), Are we approaching an intelligence explosion?",
+      "location": "Section 2, Estimating the model & Is a break needed in October 2025?",
+      "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence",
+      "archived_file": "sources/garicano_imas_2026_intelligence_explosion.html"
+    },
+    {
+      "quote": "We find that the returns to software R&D are generally higher than those found in Bloom et al. (2020) for hardware and macro TFP, with posterior medians of r = λ/β around 1.44 (90% CI: 0.82–2.42) in computer vision, 1.58 (0.46–3.67) in RL, 3.54 (1.28–6.90) in SAT solvers, 1.08 (0.25–3.10) in linear programming, and 0.825 ± 0.15 (MLE) in Stockfish.",
+      "source": "Besiroglu, Erdil & Ho (2024), Do the returns to software R&D point towards a singularity?",
+      "location": "Tables 4, 7 & 8 (arXiv:2405.10494)",
+      "url": "https://arxiv.org/abs/2405.10494",
+      "archived_file": "sources/besiroglu_erdil_ho_2024_software_rnd.pdf"
+    },
+    {
+      "quote": "The dataset for this insight combines data on large language model (LLM) API prices and benchmark scores from Artificial Analysis and Epoch AI. ... Lowest inference prices at fixed performance.",
+      "source": "Epoch AI (2025), LLM inference prices have fallen rapidly but unequally across tasks",
+      "location": "lowest_price_models_data.csv",
+      "url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+      "archived_file": "sources/epoch_llm_inference_lowest_price.csv"
+    }
+  ]
+}

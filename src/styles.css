@@ -814,24 +814,32 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 
 .seg {
   display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  background: var(--panel-subtle);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
+  border-radius: 7px;
 }
 .seg button {
   border: 0;
-  background: var(--bg);
-  color: var(--ink);
-  padding: 4px 10px;
+  background: transparent;
+  color: var(--muted);
+  padding: 3px 10px;
   font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 5px;
   cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
 }
-.seg button + button {
-  border-left: 1px solid var(--line);
+.seg button:hover {
+  color: var(--ink);
 }
 .seg button[aria-pressed="true"] {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), inset 0 0 0 1px var(--line);
 }
 
 .ctrl-select {
@@ -850,6 +858,9 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   font-size: 12.5px;
   color: var(--ink);
   cursor: pointer;
+}
+.ctrl-check input[type="checkbox"] {
+  accent-color: #3d4657;
 }
 
 /* Screenshot-ready figure card */
