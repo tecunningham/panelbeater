@@ -163,7 +163,8 @@ async function loadTaoBoundsBundle() {
   return cachedTaoBounds;
 }
 
-function renderInclusionBox({ criteria, links = [] }) {
+function renderInclusionBox({ criteria, links = [], label = "Inclusion criteria" }) {
+  const items = Array.isArray(criteria) ? criteria : [criteria];
   const linkNodes = [];
   links.forEach((lnk, idx) => {
     if (idx > 0) linkNodes.push(el("span", { style: { opacity: 0.45 } }, "·"));
@@ -187,13 +188,43 @@ function renderInclusionBox({ criteria, links = [] }) {
       );
     }
   });
+
+  const listNode = el(
+    "ol",
+    { class: "cb-inclusion-list" },
+    ...items.map((item) =>
+      typeof item === "string"
+        ? el("li", {}, item)
+        : el("li", {}, el("strong", {}, `${item.title}: `), item.text)
+    )
+  );
+
+  const metaParts = [`${items.length} ${items.length === 1 ? "criterion" : "criteria"}`];
+  if (links.length) metaParts.push(`${links.length} external ${links.length === 1 ? "link" : "links"}`);
+
   return el(
-    "div",
+    "details",
     { class: "cb-inclusion-box" },
-    el("div", {}, el("strong", {}, "Inclusion criteria: "), criteria),
-    links.length
-      ? el("div", { class: "cb-inclusion-links" }, el("strong", {}, "External analyses:"), ...linkNodes)
-      : null
+    el(
+      "summary",
+      { class: "cb-inclusion-summary" },
+      el(
+        "span",
+        { class: "cb-inclusion-title" },
+        el("span", { class: "cb-inclusion-chevron", "aria-hidden": "true" }, "▸"),
+        el("strong", {}, label),
+        el("span", { class: "cb-inclusion-meta" }, `· ${metaParts.join(" · ")}`)
+      ),
+      el("span", { class: "cb-inclusion-hint", "aria-hidden": "true" })
+    ),
+    el(
+      "div",
+      { class: "cb-inclusion-body" },
+      listNode,
+      links.length
+        ? el("div", { class: "cb-inclusion-links" }, el("strong", {}, "External analyses:"), ...linkNodes)
+        : null
+    )
   );
 }
 
@@ -1429,8 +1460,24 @@ async function renderOverviewTab(container) {
 
   container.appendChild(
     renderInclusionBox({
-      criteria:
-        "Requires pre-AI baseline / pre-trend data so any inflection can be judged against the historical trajectory (excluding AI-era-only series such as FrontierMath Open Problems). Shows 3 prominent series per domain prioritizing general-purpose ledgers, cardinal performance metrics (speedups, mathematical bounds, forecast error), or closures from a fixed problem set rather than raw paper or step counts; excludes arXiv volume.",
+      criteria: [
+        {
+          title: "No outcome selection",
+          text: "Series are chosen ex ante as relevant real-world progress indicators—never conditioned on recent progress or whether a curve has bent (flat and non-accelerating series are retained).",
+        },
+        {
+          title: "Pre-AI baseline required",
+          text: "Must include pre-AI / pre-trend history so any post-2026 shift can be judged against the historical trajectory (excludes AI-era-only series such as FrontierMath Open Problems).",
+        },
+        {
+          title: "Cardinal value or fixed-cohort closures",
+          text: "Prioritizes general-purpose ledgers, cardinal performance metrics (speedups, mathematical bounds, forecast error), or closures from a fixed problem set rather than raw submission volume (excludes arXiv counts).",
+        },
+        {
+          title: "Balanced domain summary",
+          text: "Displays 3 representative series per domain; full domain catalogues live in each sub-tab.",
+        },
+      ],
       links: [
         { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
         { label: "Has forecast error fallen?", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
@@ -1526,8 +1573,24 @@ async function renderCyberTab(container, params) {
   if (!params || params.series !== "curl") {
     container.appendChild(
       renderInclusionBox({
-        criteria:
-          "Public vulnerability disclosure ledgers with multi-year pre-AI baselines, prioritizing general-purpose catalogues (NVD, CISA KEV, OSS-Fuzz) alongside major software targets (Microsoft, Firefox, OpenSSL, curl). Caveat: advisory counts can reflect submission/triage volume as well as capability.",
+        criteria: [
+          {
+            title: "No outcome selection",
+            text: "Tracks established public vulnerability disclosure ledgers ex ante, regardless of whether AI-attributed disclosures have accelerated or remained flat.",
+          },
+          {
+            title: "Pre-AI baseline required",
+            text: "Requires multi-year historical disclosure records prior to 2026 so recent rates can be compared to pre-AI trajectories.",
+          },
+          {
+            title: "General-purpose priority",
+            text: "Highlights broad cross-ecosystem catalogues (NVD, CISA KEV, OSS-Fuzz) alongside major target software (Microsoft, Firefox, OpenSSL, curl).",
+          },
+          {
+            title: "Measurement caveat",
+            text: "Advisory counts reflect submission, disclosure, and triage volume as well as underlying vulnerability-discovery capability.",
+          },
+        ],
         links: [
           { label: "NIST NVD", url: "https://nvd.nist.gov/" },
           { label: "CISA KEV Catalogue", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
@@ -1787,8 +1850,20 @@ async function renderMathProblemsTab(container, params) {
   if (!params || params.series !== "erdos") {
     container.appendChild(
       renderInclusionBox({
-        criteria:
-          "Closures and formalizations from fixed, pre-specified open-problem lists with pre-AI / pre-trend baseline data (fixed N=992 Aug-2025 Erdős cohort; Smale, Hilbert, Millennium & Landau lists). AI-era-only lists without a pre-trend baseline (such as FrontierMath Open Problems, launched Mar 2026) fail the curve-bending criterion and are excluded from Overview.",
+        criteria: [
+          {
+            title: "No outcome selection",
+            text: "Tracks canonical open-problem lists chosen ex ante, regardless of whether resolution rates have recently changed (lists with zero recent closures such as Millennium and Landau are retained).",
+          },
+          {
+            title: "Fixed problem universe",
+            text: "Measures closures and formalizations within a fixed, pre-specified cohort (fixed N=992 Aug-2025 Erdős cohort; Smale, Hilbert, Millennium & Landau lists) so catalogue expansion cannot inflate progress.",
+          },
+          {
+            title: "Pre-AI baseline required",
+            text: "AI-era-only lists without a pre-trend baseline (e.g., FrontierMath Open Problems, launched Mar 2026) are omitted from Overview and kept here for reference only.",
+          },
+        ],
         links: [
           { label: "erdosproblems.com", url: "https://www.erdosproblems.com/" },
           { label: "teorth/erdosproblems", url: "https://github.com/teorth/erdosproblems" },
@@ -1983,8 +2058,24 @@ async function renderMathBoundsTab(container, params) {
 
   container.appendChild(
     renderInclusionBox({
-      criteria:
-        "Cardinal standing-record scalar bounds from teorth/optimizationproblems with multi-decade pre-AI history and ≥ 4 verified (unstarred) dated improvements. Plots BOTH upper and lower bounds on the same natural axes (shading the remaining open bracket; dashed line = classical/trivial constant baseline). Excludes raw counts of record steps, RH-conditional results, and minimal-verification (*) claims by default.",
+      criteria: [
+        {
+          title: "No outcome selection",
+          text: "Constants are selected for mathematical prominence and historical record depth—never conditioned on recent tightening or 2026 updates (flat historical constants such as Berry–Esseen [2013] and Moser's worm [2021] are retained).",
+        },
+        {
+          title: "Historical record depth",
+          text: "Scalar optimization constants from teorth/optimizationproblems with multi-decade pre-AI history and ≥ 4 verified (unstarred) dated improvements.",
+        },
+        {
+          title: "Cardinal dual bounds",
+          text: "Plots both upper and lower standing-record values on natural axes (shading the remaining open bracket; dashed line = classical/trivial baseline) rather than raw counts of record steps.",
+        },
+        {
+          title: "Verification discipline",
+          text: "Excludes RH/GRH-conditional and withdrawn results; minimal-verification (*) claims are excluded by default and opt-in only.",
+        },
+      ],
       links: [
         { label: "teorth/optimizationproblems", url: "https://teorth.github.io/optimizationproblems/" },
         { label: "Tao Announcement Post", url: "https://terrytao.wordpress.com/2026/01/22/a-crowdsourced-repository-for-optimization-constants/" },
@@ -2073,8 +2164,20 @@ async function renderOptimizationTab(container, params) {
   if (!params || params.series !== "nanogpt") {
     container.appendChild(
       renderInclusionBox({
-        criteria:
-          "Cardinal performance records with human / pre-AI baseline history on fixed computational benchmarks (training speedup, compressed bytes, Elo strength, MILP runtime/solutions) rather than commit or submission volume.",
+        criteria: [
+          {
+            title: "No outcome selection",
+            text: "Tracks prominent fixed computational benchmarks ex ante—regardless of whether recent records have accelerated or whether breakthroughs are human- or AI-driven.",
+          },
+          {
+            title: "Cardinal performance metric",
+            text: "Measures objective scalar records (training speedup, compressed bytes, Elo strength, MILP runtime/solutions) rather than commit or submission volume.",
+          },
+          {
+            title: "Human / pre-AI baseline",
+            text: "Requires an established human or pre-AI trajectory so recent record improvements can be evaluated against prior rates of progress.",
+          },
+        ],
         links: [
           { label: "modded-nanogpt Speedrun", url: "https://github.com/KellerJordan/modded-nanogpt" },
           { label: "Hutter Prize (enwik9)", url: "http://prize.hutter1.net/" },
@@ -3335,8 +3438,24 @@ async function renderForecastErrorTab(container, params) {
 
   container.appendChild(
     renderInclusionBox({
-      criteria:
-        "Published operational verification statistics at fixed lead times over fixed populations (110 series across 7 domains; lower = better). Annualized rates are OLS slopes on log₁₀(error) or mean-normalized linear error. Default Headline view selects 22 non-redundant flagship enterprises to avoid agency double-counting; short-span series and fixed-formula controls (Elo, naive trend rules) are toggleable.",
+      criteria: [
+        {
+          title: "No outcome selection",
+          text: "Includes all domains with comparable public verification series regardless of whether forecast error has fallen, stayed flat, or worsened.",
+        },
+        {
+          title: "Fixed lead time & population",
+          text: "Tracks published operational verification statistics at a fixed lead time over a fixed population (110 series across 7 domains; lower = better).",
+        },
+        {
+          title: "Non-redundant headline scope",
+          text: "Default Headline view selects 22 flagship enterprises (1–2 per agency) to avoid agency double-counting; all 80 long-run evolving series and 30 short-span or fixed-formula controls (Elo, naive trend rules) remain toggleable.",
+        },
+        {
+          title: "Consistent rate estimation",
+          text: "Annualized improvement rates are OLS slopes on log₁₀(error) for log-scaled series or mean-normalized linear error.",
+        },
+      ],
       links: [
         { label: "Has forecast error fallen? (ai-discovery-data)", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
         { label: "2026 Sub-Annual Tracker", url: "https://tecunningham.github.io/ai-discovery-data/forecast-2026.html" },
@@ -3512,8 +3631,16 @@ async function renderOtherTab(container, params) {
   }
   container.appendChild(
     renderInclusionBox({
-      criteria:
-        "Secondary reference series (including raw output volumes such as arXiv/Crossref/GitHub pushes and historical integer factorization) kept for completeness but excluded from the Overview in favor of cardinal value metrics.",
+      criteria: [
+        {
+          title: "No outcome selection",
+          text: "Tracks secondary reference series without conditioning on recent progress or whether a curve has bent.",
+        },
+        {
+          title: "Excluded from Overview",
+          text: "Raw output volumes (arXiv, Crossref, GitHub pushes) and historical reference series (integer factorization) are retained for completeness but omitted from Overview in favor of cardinal value metrics.",
+        },
+      ],
       links: [
         { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
         { label: "Crossref Stats", url: "https://www.crossref.org/" },

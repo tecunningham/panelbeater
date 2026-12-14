@@ -1669,7 +1669,7 @@
       "description": [
         "Tracks chronological standing-record cardinal scalar bounds for 21 prominent mathematical optimization constants—such as the matrix multiplication exponent ω (C_15a), the Riemann zeta zero-free region constant (C_8a), the cap set constant (C_4a), and Erdős's minimum overlap constant (C_1b)—sourced from Terence Tao's crowdsourced teorth/optimizationproblems repository.",
         "Each constant is archived verbatim as its markdown definition page at a pinned repository commit and parsed offline using the exact same verified-versus-starred (`*`) distinction used by Tao's upstream scripts/bounds.py: unstarred records reflect formally verified or peer-reviewed improvements, whereas starred claims indicate minimal verification.",
-        "Panelbeater selects constants with multi-decade pre-AI history, at least four verified dated improvements, and active recent progress, plotting the actual cardinal bound value (inverted upward when lower bounds are tighter) rather than raw counts of record steps, and excluding minimal-verification (*) entries by default."
+        "Panelbeater selects prominent constants with multi-decade pre-AI history and at least four verified dated improvements—without conditioning on whether recent progress or 2026 updates occurred (retaining flat historical constants such as Berry–Esseen and Moser's worm). Plots display both upper and lower standing-record bounds on natural axes rather than raw counts of record steps, and exclude minimal-verification (*) entries by default."
       ],
       "source_quotes": [
         {
