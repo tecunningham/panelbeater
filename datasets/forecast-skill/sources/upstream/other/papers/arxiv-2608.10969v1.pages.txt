@@ -1,0 +1,67 @@
+===== arxiv-2608.10969v1.pdf page 7 =====
+Published as a conference paper at ICLR 2026
+
+
+
+
+4     E XPERIMENTS
+
+4.1    E XPERIMENTAL S ETUP
+
+Datasets. We evaluate our method on three widely used clinical time series benchmarks: MIMIC-III
+(Johnson et al., 2016), PhysioNet Challenge 2012 (P12) (Silva et al., 2012), and PhysioNet Challenge
+2019 (P19) (Reyna et al., 2019). These datasets feature diverse patient populations, varying recording
+frequencies, and significant missingness, reflecting the challenges of real-world ICU records. All
+tasks are framed as binary classifications: in-hospital mortality for MIMIC-III and P12, and sepsis
+onset for P19. Detailed preprocessing procedures and statistics are provided in Appendix B.
+Baselines. We compare our method against strong baselines across two categories. Irregularity-
+aware models encompass: variants of RNNs (RNN-Mean, RNN-Decay, and RNN-∆t ; details in
+Appendix C.1), GRU-D (Che et al., 2018), ODE-RNN (Rubanova et al., 2019), L-ODE-RNN (Chen
+et al., 2018), L-ODE-ODE (Chen et al., 2018), mTAND (Shukla & Marlin, 2021), Warpformer (Zhang
+et al., 2023), and MTSFormer (Zheng et al., 2024), which explicitly model missing values, irregular
+sampling, or continuous-time dynamics. This category also includes MTGNN (Wu et al., 2020) and
+Raindrop (Zhang et al., 2022), which further incorporate inter-signal dependencies through learned
+or predefined graphs. Interpretable models are: RETAIN (Choi et al., 2016), IMV-LSTM (Guo et al.,
+2019), and DARNN (Qin et al., 2017), which aim to provide signal- and temporal-level interpretability.
+Implementation details and hyperparameter settings for all baselines are given in Appendix C.1.
+Implementation Details. Each dataset is split into training, validation, and test sets in an 8:1:1
+ratio, with stratified sampling on both outcome labels and key patient characteristics (e. g., gender,
+ICU type) to preserve class balance. Hyperparameters are chosen via grid search on the validation
+split, and for baselines, we mirror the tuning ranges and protocols of their sources to ensure a fair
+comparison; detailed settings are provided in Appendix C.1. Models are trained for up to 100 epochs
+with Adam optimizer (learning rate tuned per dataset), employing early stopping with a patience of
+10 epochs based on the validation loss. We report both AUROC and AUPRC to account for class
+imbalance, and all results are averaged over five trials with distinct random seeds. All experiments
+were conducted on a server with an Intel Xeon Silver 4314 processor (16 cores, 2.40GHz), 256GB
+RAM, and dual NVIDIA GeForce RTX 3090 GPUs (24GB VRAM each). All training experiments
+utilize a single GPU configuration.
+
+Table 1: Model performance in terms of AUROC and AUPRC. For both metrics, we report mean
+± std in % over five random seeds. The first block lists strong baselines designed for irregular time
+series, the second block includes interpretable models, and the final block shows results for our
+proposed method. We highlight the best and the second-best results per column.
+
+                            P12                         P19                    MIMIC-III
+      Models
+                  AUROC           AUPRC        AUROC          AUPRC        AUROC     AUPRC
+   RNN-∆t        82.46±1.57    47.29±4.33    89.21±0.63    51.20±2.50     82.98±2.27    50.31±4.22
+  RNN-Mean       82.38±2.11    47.80±3.98    88.08±0.88    45.80±2.10     84.18±1.70    50.06±5.17
+ RNN-Decay       84.26±1.10    49.81±3.31    89.15±1.15    49.73±3.46     87.63±0.79    56.29±3.29
+   GRU-D         84.45±1.90    50.74±4.96    88.73±0.86    47.81±3.37     86.36±1.68    56.14±1.87
+  ODE-RNN        83.02±1.72    48.64±2.68    89.97±0.86    54.29±2.76     88.07±0.77    61.03±2.00
+ L-ODE-RNN       80.59±2.06    41.40±4.15    89.63±1.31    51.02±3.77     86.98±0.58    56.88±2.20
+ L-ODE-ODE       83.93±1.14    49.55±1.43    90.01±2.04    53.54±6.12     87.36±0.94    59.09±1.93
+   MTGNN         80.95±1.71    43.61±4.93    86.94±1.65    40.97±5.26     86.24±0.67    51.74±0.92
+   mTAND         84.30±1.69    50.05±3.96    81.73±1.53    37.27±3.93     88.00±0.31    57.73±2.21
+ RAINDROP        83.03±1.37    45.91±3.55    87.41±1.13    46.33±3.09     87.18±1.51    57.06±6.01
+ Warpformer      84.88±0.48    50.62±1.25    89.95±0.57    54.10±2.38     89.17±0.57    61.52±1.93
+ MTSFormer       83.65±1.70    50.31±4.30    87.88±0.61    48.80±2.97     88.14±0.50    61.09±0.95
+    IMV-LSTM     84.02±1.30    49.08±3.28    84.80±2.76    42.87±8.27     86.85±1.33    54.96±3.61
+     DARNN       79.84±1.36    42.70±2.09    74.36±3.50    20.89±2.73     82.56±1.25    46.33±4.08
+     RETAIN      83.08±1.11    49.27±3.01    78.09±2.22    26.04±1.35     82.40±0.94    46.55±1.96
+    GARLIC       86.40±0.86    56.89±1.75    90.96±0.84    55.29±2.45     90.09±0.45    64.85±1.68
+
+
+
+
+                                                  7

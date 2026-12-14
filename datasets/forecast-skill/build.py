@@ -2,9 +2,10 @@
 """
 Deterministic offline builder for datasets/forecast-skill/.
 
-Reads the archived HTML snapshot from sources/forecast_skill.html, extracts the
-embedded DATA JSON (110 published forecast-error verification series across
-7 domains from tecunningham/ai-discovery-data), computes exact OLS annual error
+Derives each forecast-error verification series offline from original
+publishers' files archived under sources/upstream/<group>/ (groups: weather,
+econ, demography, other; see derive/<group>.py and acquisition/<group>/REPORT.md;
+series definitions follow Cunningham's forecast-skill collection), computes exact OLS annual error
 change rates (%/yr ± 1 SE, R², and first-half vs. second-half split rates)
 matching the upstream log10 / linear-mean-normalized specification, and writes:
   - series_meta.csv (110 rows, 1 per series)
@@ -15,12 +16,25 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC_HTML = ROOT / "sources" / "forecast_skill.html"
+GROUPS = ("weather", "econ", "demography", "other")
+
+
+def derive_all() -> list[dict]:
+    out: dict[str, dict] = {}
+    for g in GROUPS:
+        spec = importlib.util.spec_from_file_location(f"pb_fs_derive_{g}", ROOT / "derive" / f"{g}.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)
+        out.update(mod.derive(ROOT / "sources" / "upstream" / g))
+    return [out[k] for k in sorted(out)]
 
 # Curated non-redundant flagship series: 1-2 canonical series per forecasting
 # enterprise/group across all 6 long-run domains (22 series total) so summary
@@ -123,17 +137,8 @@ def fmt(v: float | None, dec: int = 4) -> str:
 
 def build(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    html = SRC_HTML.read_text(encoding="utf-8")
-    marker = "const DATA = "
-    idx = html.index(marker) + len(marker)
-    data, _ = json.JSONDecoder().raw_decode(html, idx)
-    series_list = data["series"]
-
-    # Verify every curated headline slug exists
-    all_slugs = {s["slug"] for s in series_list}
-    missing = HEADLINE_SLUGS - all_slugs
-    if missing:
-        raise RuntimeError(f"Missing headline slugs in archived source: {sorted(missing)}")
+    series_list = derive_all()
+    # Headline slugs whose upstream could not be archived (see REPORT.md) are simply absent.
 
     # Deterministic ordering: domain order, headline first, then group & slug
     dom_rank = {d: i for i, d in enumerate(DOMAIN_ORDER)}

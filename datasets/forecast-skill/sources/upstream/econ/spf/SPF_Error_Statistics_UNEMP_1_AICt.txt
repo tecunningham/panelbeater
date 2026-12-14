@@ -1,0 +1,1245 @@
+Error Statistics for the Survey of Professional Forecasters for Unemployment Rate
+
+Release Date: 08/22/2025
+
+Tom Stark
+Assistant Vice President | Assistant Director
+Real-Time Data Research Center
+Economic Research Department
+Federal Reserve Bank of Philadelphia
+
+Source for Historical Realizations: Bureau of Labor Statistics via Haver Analytics
+
+
+1. OVERVIEW.
+
+This document reports error statistics for median projections from the Survey of Professional
+Forecasters (SPF), conducted since 1990 by the Federal Reserve Bank of Philadelphia. We provide
+the results in a series of tables and, in the PDF version of this document, a number of charts. The
+tables show the survey variable forecast and, importantly, the transformation of the data that we used to
+generate the statistics. (The transformation is usually a quarter-over-quarter growth rate, expressed
+in annualized percentage points. However, some variables, such as interest rates, the unemployment rate,
+and housing starts are untransformed and, thus, expressed in their natural units.)
+
+The paragraphs below explain the format of the tables and charts and the methods used to compute the
+statistics. These paragraphs are general. The same discussion applies to all variables in the survey.
+
+2. DESCRIPTION OF TABLES.
+
+Tables 1A-1B report error statistics for various forecast horizons, sample periods, and choices of the
+real-time historical value that we used to assess accuracy. In each quarterly survey, we ask our
+panelists for their projections for the current quarter and the next four quarters. The current quarter
+is defined as the quarter in which we conducted the survey. Our tables provide error statistics separately
+for each quarter of this five-quarter horizon, beginning with the current quarter (denoted H = 1) and ending
+with the quarter that is four quarters in the future (H = 5). For each horizon, we report the mean forecast
+error [ME(S)], the mean absolute forecast error [MAE(S)], and the root-mean-square error [RMSE(S)].
+All are standard measures of accuracy, though the academic literature generally places the most weight on
+the latter.
+
+We define a forecast error as the difference between the historical value and the forecast. The mean error
+for each horizon is simply the average of the forecast errors at that horizon, constructed over the sample
+periods shown in Table 1A. Other things the same, a forecast with a mean error close to zero is better than
+one with a mean error far from zero. The mean absolute error is the sample average of the absolute value
+of the errors. Many analysts prefer this measure to the mean error because it does not allow large positive
+errors to offset large negative errors. In this sense, the mean absolute error gives a cleaner estimate
+of the size of the errors. Decision makers, however, may care not only about the average size of the
+errors but also about their variability, as measured by variance. Our last measure of accuracy is one that
+reflects the influence of the mean error and the variance of the error. The root-mean-square error for
+the SPF [RMSE(S)], the measure most often used by analysts and academicians, is the square root of the
+the average squared error. The lower the root-mean-square error, the more accurate the forecast.
+
+2.1. Benchmark Models.
+
+The forecast error statistics from the SPF are of interest in their own right. However, it is often more
+interesting to compare such statistics with those of alternative, or benchmark, forecasts. Tables 1A-1B
+report four such comparisons. They show the ratio of the root-mean-square error of the SPF forecast to that
+of four benchmark models. The benchmark models are statistical equations that we estimate on the data.
+We use the equations to generate projections for the same horizons included in the survey. In effect, we
+imagine standing back in time at each date when a survey was conducted and generating a separate forecast
+with each benchmark model. We do this in the same way that a survey panelist would have done using his own
+model.
+
+Table 1A reports the root-mean-square-error ratios using as many observations as possible for each model.
+The number of observations can differ from model to model. We first compute the RMSE for each model. We
+then construct the ratio.
+
+Table 1B reports RMSE ratios after we adjust the samples to include only the observations common to
+both models in the pair. Accordingly, the ratios reported in Table 1B may differ slightly from
+those of Table 1A, depending on the availability of sufficient real-time observations for estimating
+the benchmark models or for computing the errors of the SPF or benchmark forecasts. Table 1B also reports
+three two-sided p-values for each ratio. The p-values, corrected for the presence of heteroskedasticity
+and serial correlation in the time series of differences in squared forecast errors, are those for
+the test of equality of mean-square error between the SPF and the benchmark. The p-values are those for:
+
+    (1) The Diebold-Mariano statistic (July 1995, Journal of Business and Economic Statistics), using a
+        uniform lag window with the truncation lag set to the forecast horizon minus unity. When the
+        uniform lag window produces a nonpositive standard error, the Bartlett window is used.
+
+    (2) The Harvey-Leybourne-Newbold correction (1997, International Journal of Forecasting) to the
+        Diebold-Mariano statistic.
+
+    (3) The Diebold-Mariano statistic, using a Bartlett lag window with the truncation lag increased
+        four quarters beyond that of (1) and (2).
+
+A RMSE ratio below unity indicates that the SPF consensus (median) forecast has a root-mean-square error
+lower than that of the benchmark. This means the SPF is more accurate. We now describe the benchmark models.
+The first is perhaps the simplest of all possible benchmarks: A no-change model. In this model, the forecast
+for quarter T, the one-step-ahead or current-quarter forecast, is simply the historical value for the prior
+quarter (T - 1). There is, in other words, no change in the forecast compared with the historical value.
+Moreover, the forecast for the remaining quarters of the horizon is the same as the forecast for the current
+quarter. We denote the relative RMSE ratio for this benchmark as RMSE(S/NC), using NC to indicate no change.
+The second and third benchmark models generate projections using one or more historical observations of the
+the variable forecast, weighted by coefficients estimated from the data. Such autoregressive (AR)
+models can be formulated in two ways. We can estimate one model to generate the forecasts at all horizons,
+using an iteration method to generate the projections beyond the current quarter (IAR), or we can directly
+estimate a new model for each forecast horizon (DAR). The latter formulation has been shown to reduce the
+bias in a forecast when the underlying model is characterized by certain types of misspecification. The
+root-mean-square error ratios are denoted RMSE(S/IAR) and RMSE(S/DAR), respectively.
+
+The one- through five-step-ahead projections of the benchmark models use information on the quarterly
+average of the variable forecast. The latest historical observation is for the quarter that is one quarter
+before the quarter of the first projection in the horizon. In contrast, the panelists generate their
+projections with the help of additional information. They submit their projections near the middle of each
+quarter and hence have access to some monthly indicators for the first month of each quarter, when those
+data are released before the survey deadline. This puts the projections of panelists for some variables
+at an advantage relative to the corresponding benchmark projections. Moreover, the panelists may also
+examine the very recent historical values of such monthly indicators in forming their projections for
+quarterly averages. Such monthly statistical momentum represents an advantage not shared by the benchmark
+models, which use only quarterly averages. For survey variables whose observations are reported at a
+monthly frequency, such as interest rates, industrial production, housing starts, and unemployment, we
+estimate and forecast a fourth benchmark model, the DARM. This model adds recent monthly historical values
+to the specification of the DAR model. For the projections for unemployment, nonfarm payroll employment,
+and interest rates, we add the values of monthly observations, beginning with that for the first month
+of the first quarter of the forecast horizon. These values should be in the information set of the survey
+panelists at the time they formed their projections. In contrast, for variables such as housing
+starts and industrial production, we include only lagged values of monthly observations. For such
+variables, the panelists would not have known the monthly observation for the first month of the first
+quarter of the forecast horizon. In general, we find that adding monthly observations to the benchmark
+DAR models improves accuracy. Indeed, for the projections for interest rates and the unemployment rate,
+the accuracy of the benchmark DARM projections rivals that of the SPF projections.
+
+2.2. Real-Time Data.
+
+All benchmark models are estimated on a rolling, fixed window of 60 real-time quarterly observations.
+Lag lengths, based on either the Akaike information criterion (AIC) or the Schwarz information
+criterion (SIC), are re-estimated each period. The tables below indicate whether the lag length was
+was chosen by the AIC or SIC.
+
+We would like to make the comparison between the SPF forecast and the forecasts of each benchmark as
+fair as possible. Therefore, we must subject the benchmark models to the same data environment the
+survey panelists faced when they made their projections. This is important because macroeconomic
+data are revised often, and we do not want the benchmark models to use a data set that differs from the one
+our panelists would have used. We estimate and forecast the benchmark models with real-time data from the
+Philadelphia Fed real-time data set, using the vintage of data that the survey panelists would have had
+at the time they generated their own projections. (For more information on the Philadelphia Fed
+real-time data set, go to www.philadelphiafed.org/econ/forecast/real-time-data/.)
+
+An open question in the literature on forecasting is: What version or vintage of the data should we use to
+compute the errors? A closely related question is: What version of the data are professional forecasters
+trying to predict? Our computations take no strong position on these questions. In Tables 1A - 1B, we
+evaluate the projections (SPF and benchmark) with five alternative measures of the historical values, all
+from the Philadelphia Fed real-time data set. These measures range from the initial-release values to the
+values as we know them today. All together, we compute the forecast error statistics using the following
+five alternative measures of historical values:
+
+
+       (1) The initial or first-release value;
+       (2) The revised value as it appears one quarter after the initial release;
+       (3) The revised value as it appears five quarters after the initial release;
+       (4) The revised value as it appears nine quarters after the initial release;
+       (5) The revised value as it appears today.
+
+
+Each measure of the historical value has advantages and disadvantages. The initial-release value is the
+first measure released by government statistical agencies. A forecaster might be very interested in this
+measure because it enables him to evaluate his latest forecast soon after he generated it. However, early
+releases of the data are often subject to large measurement error. Subsequent releases [(2) - (5)]
+are more accurate, but they are available much later than the initial release. As we go from the first
+measure to the fifth, we get more reliability, at the cost of higher delays in availability.
+
+The last two columns in Table 1A report the number of observations that we used to compute the error
+statistics. Some observations are omitted because the data are missing in the real-time data set,
+such as occurred when federal government statistical agencies closed in late 1995.
+
+2.3. Recent Projections and Realizations.
+
+Tables 2 to 7 provide information on recent projections and realizations. They show how we align the data
+prior to computing the forecast errors that form the backbone of the computations in Tables 1A - 1B. Any
+error can be written as the equation given by error = realization - forecast. For our computations, we must
+be more precise because, for each projection (SPF and benchmarks), we have different periods forecast (T)
+different forecast horizons (h), and several measures of the realization (m). Thus, we can define the
+forecast error more precisely as
+
+
+                 error( T, h, m ) = realization( T, m ) - forecast( T, h ).
+
+
+Tables 2 to 7 are organized along these lines. Table 2 shows recent forecasts from the SPF. Each column
+gives the projection for a different horizon or forecast step (h), beginning with that for the current
+quarter, defined as the quarter in which we conducted the survey. The dates (T) given in the rows show the
+periods forecast. These also correspond to the dates that we conducted the survey. Tables 3 to 6 report the
+recent projections of the four benchmark models. They are organized in the same way as Table 2. Table 7
+reports recent values of the five alternative realizations (m) we use to compute the error statistics.
+
+2.4. Qualifications.
+
+We note two minor qualifications to the methods discussed above. The first concerns the vintage of data
+that we used to estimate and forecast the benchmark models for CPI inflation. The second concerns the five
+measures of realizations used for the unemployment rate, nonfarm payroll employment, and CPI inflation. To
+estimate and forecast the benchmark models for CPI inflation, we use the vintage of data that would have
+been available in the middle of each quarter. This postdates by one month the vintage that SPF panelists
+would have had at their disposal when they formed their projections.
+
+To compute the realizations for unemployment, nonfarm payroll employment, and CPI inflation, we use the
+vintages associated with the middle of each quarter. The measure that we call initial comes from this
+vintage, even though the initial estimate was available in the vintage dated one month earlier. Thus,
+for these variables, our initial estimate reflects some revision by government statistical agencies.
+The effect for unemployment and CPI inflation is likely small. The effect could be somewhat larger for
+nonfarm payroll employment.
+
+3. DESCRIPTION OF GRAPHS.
+
+3.1. Root-Mean-Square Errors.
+
+For each sample period shown in Table 1, we provide graphs of the root-mean-square error for the SPF forecast.
+There is one page for each sample period. On each page, we plot (for each forecast horizon) the RMSE
+on the y-axis. The x-axis shows the measure of the historical value that we used to compute the RMSE.
+These range from the value on its initial release to the value one quarter later to the value as we know it
+now (at the time we made the computation).
+
+The graphs provide a tremendous amount of information. If we focus on a particular graph, we can see how
+a change in the measure of the realization (x-axis) affects the root-mean-square-error measure of accuracy.
+The effect is pronounced for some variables, such as real GDP and some of its components. For others,
+there is little or no effect. For example, because the historical data on interest rates are not revised,
+the estimated RMSE is the same in each case.
+
+If we compare a particular point on one graph with the same point on another, we see how the forecast
+horizon affects accuracy. In general, the RMSE rises (accuracy falls) as the forecast horizon lengthens.
+Finally, if we compare a graph on one page with the corresponding graph on another page, we see how our
+estimates of accuracy in the SPF change with the sample period. Periods characterized by a high degree of
+economic turbulence will generally produce large RMSEs.
+
+3.2. Fan Charts.
+
+The last chart plots recent historical values and the latest SPF forecast. It also shows confidence
+intervals for the forecast, based on back-of-the-envelope calculations. The historical values and
+the SPF forecast are those associated with the latest vintage of data and survey, respectively,
+available at the time we ran our computer programs. The confidence intervals are constructed under the
+assumption that the historical forecast errors over the sample (shown in the footnote) follow a normal
+distribution with a mean of zero and a variance given by the squared root-mean-square error. The latter
+is estimated over the aforementioned sample, using the measure of history listed in the footnote.
+
+4. SPECIAL TREATMENT OF COVID-19 EXTREME HISTORICAL OBSERVATIONS.
+
+Many macroeconomic variables experienced extreme values in 2020:Q2 and 2020:Q3 due to the partial shutdown
+of the U.S. economy at the end of March 2020. In some cases, these extreme values adversely affected
+the estimation of parameters in the benchmark models. The effect produced unrealistic parameter values
+in the models. In some cases, the models became dynamically unstable in sample periods that encompassed
+the 2020:Q2 and 2020:Q3 observations, leading to distorted forecast error statistics in those benchmark
+models for some survey variables. Comparisons with the SPF projections became hard to defend.
+
+Beginning with the error statistics published following the 2022:Q1 survey, we proceed in the following
+way. For some survey variables, we scale back the magnitude of the historical extreme observations for
+2020:Q2 and 2020:Q3. We make these adjustment before the estimation of parameters in the benchmark models
+but reverse the adjustment prior to forecasting the models. The intent is to prevent adverse, unrealistic
+effects on the parameter estimates while allowing the extreme historical observations to condition the
+projections. These adjustments to extreme historical observations do not change the historical realizations
+used to compute forecast errors or forecast error statistics: We continue to use unadjusted, official
+U.S. government data for these purposes.
+
+The survey variables for which we make the adjustments are: Nominal GDP, Unemployment, Employment,
+Industrial Production, Real GDP, and Real Personal Consumption Expenditures. We do not adjust the
+historical values for the remaining variables.
+
+
+
+
+_________________________________________________________________________________________________
+Table 1A.
+Forecast Error Summary Statistics for SPF Variable: UNEMP (Unemployment Rate)
+_________________________________________________________________________________________________
+
+Computed Over Various Sample Periods
+Various Measures of Realizations
+Transformation: Level
+Lag Length for IAR(p), DAR(p), and DARM(p) Models:  AIC
+
+Source for Historical Realizations: Bureau of Labor Statistics via Haver Analytics
+
+Last Updated: 08/22/2025 15:56
+_________________________________________________________________________________________________
+
+     H       ME(S) MAE(S) RMSE(S) RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) Nspf  N
+
+                   History: Initial Release
+1985:01-2023:01
+           1 -0.06   0.13    0.30       0.34        0.17        0.17         0.64  153 153
+           2 -0.06   0.32    0.91       0.79        0.38        0.47         0.58  153 153
+           3 -0.04   0.46    1.06       0.81        0.33        0.44         0.47  153 153
+           4 -0.01   0.57    1.14       0.78        0.30        0.45         0.55  153 153
+           5  0.02   0.68    1.24       0.77        0.29        0.42         0.44  153 153
+1985:01-1996:04
+           1 -0.04   0.12    0.14       0.64        0.66        0.66         0.97   48  48
+           2 -0.09   0.23    0.28       0.75        0.73        0.73         0.87   48  48
+           3 -0.10   0.33    0.39       0.76        0.71        0.71         0.77   48  48
+           4 -0.10   0.39    0.49       0.76        0.69        0.70         0.76   48  48
+           5 -0.10   0.49    0.59       0.74        0.68        0.71         0.74   48  48
+1997:01-2023:01
+           1 -0.07   0.13    0.35       0.33        0.16        0.16         0.63  105 105
+           2 -0.04   0.36    1.09       0.80        0.38        0.46         0.58  105 105
+           3 -0.01   0.52    1.25       0.81        0.33        0.44         0.47  105 105
+           4  0.04   0.65    1.33       0.78        0.29        0.44         0.54  105 105
+           5  0.07   0.77    1.45       0.77        0.28        0.41         0.43  105 105
+     H       ME(S) MAE(S) RMSE(S) RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) Nspf  N
+
+                   History: One Qtr After Initial Release
+1985:01-2023:01
+           1 -0.06   0.13    0.30       0.34        0.17        0.17         0.64  153 153
+           2 -0.06   0.32    0.92       0.79        0.38        0.47         0.58  153 153
+           3 -0.04   0.46    1.06       0.81        0.33        0.44         0.47  153 153
+           4 -0.01   0.57    1.14       0.78        0.30        0.45         0.55  153 153
+           5  0.02   0.69    1.24       0.76        0.29        0.42         0.44  153 153
+1985:01-1996:04
+           1 -0.04   0.12    0.14       0.63        0.67        0.67         0.95   48  48
+           2 -0.09   0.23    0.28       0.74        0.73        0.73         0.87   48  48
+           3 -0.10   0.33    0.39       0.76        0.71        0.71         0.77   48  48
+           4 -0.10   0.39    0.49       0.75        0.69        0.70         0.76   48  48
+           5 -0.10   0.49    0.59       0.74        0.68        0.71         0.74   48  48
+1997:01-2023:01
+           1 -0.07   0.14    0.35       0.33        0.16        0.16         0.63  105 105
+           2 -0.04   0.36    1.09       0.80        0.38        0.46         0.58  105 105
+           3 -0.01   0.52    1.25       0.81        0.33        0.44         0.47  105 105
+           4  0.04   0.65    1.33       0.78        0.29        0.44         0.54  105 105
+           5  0.07   0.78    1.45       0.77        0.28        0.41         0.43  105 105
+     H       ME(S) MAE(S) RMSE(S) RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) Nspf  N
+
+                   History: Five Qtrs After Initial Release
+1985:01-2023:01
+           1 -0.07   0.13    0.30       0.33        0.17        0.17         0.64  153 153
+           2 -0.06   0.32    0.92       0.79        0.38        0.47         0.58  153 153
+           3 -0.04   0.46    1.06       0.81        0.33        0.45         0.47  153 153
+           4 -0.01   0.57    1.14       0.78        0.30        0.45         0.55  153 153
+           5  0.02   0.69    1.25       0.77        0.29        0.42         0.45  153 153
+1985:01-1996:04
+           1 -0.04   0.11    0.13       0.64        0.66        0.66         0.89   48  48
+           2 -0.09   0.22    0.27       0.74        0.72        0.72         0.85   48  48
+           3 -0.10   0.32    0.38       0.75        0.70        0.70         0.76   48  48
+           4 -0.10   0.38    0.48       0.75        0.68        0.69         0.74   48  48
+           5 -0.10   0.47    0.57       0.73        0.66        0.70         0.73   48  48
+1997:01-2023:01
+           1 -0.08   0.14    0.35       0.33        0.16        0.16         0.63  105 105
+           2 -0.05   0.37    1.09       0.80        0.38        0.46         0.58  105 105
+           3 -0.01   0.52    1.26       0.81        0.33        0.44         0.47  105 105
+           4  0.03   0.66    1.34       0.78        0.29        0.44         0.55  105 105
+           5  0.07   0.78    1.45       0.77        0.29        0.41         0.44  105 105
+     H       ME(S) MAE(S) RMSE(S) RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) Nspf  N
+
+                   History: Nine Qtrs After Initial Release
+1985:01-2023:01
+           1 -0.07   0.13    0.30       0.34        0.17        0.17         0.65  153 153
+           2 -0.06   0.32    0.91       0.79        0.38        0.47         0.58  153 153
+           3 -0.04   0.46    1.06       0.81        0.33        0.44         0.47  153 153
+           4 -0.01   0.57    1.14       0.78        0.30        0.45         0.55  153 153
+           5  0.02   0.69    1.24       0.76        0.29        0.42         0.44  153 153
+1985:01-1996:04
+           1 -0.04   0.11    0.13       0.63        0.65        0.65         0.89   48  48
+           2 -0.09   0.22    0.27       0.74        0.73        0.73         0.85   48  48
+           3 -0.10   0.32    0.38       0.76        0.70        0.71         0.78   48  48
+           4 -0.10   0.38    0.48       0.75        0.68        0.70         0.75   48  48
+           5 -0.10   0.47    0.57       0.73        0.67        0.70         0.73   48  48
+1997:01-2023:01
+           1 -0.08   0.14    0.35       0.34        0.17        0.17         0.64  105 105
+           2 -0.05   0.36    1.08       0.79        0.38        0.46         0.58  105 105
+           3 -0.01   0.52    1.25       0.81        0.33        0.44         0.47  105 105
+           4  0.03   0.66    1.33       0.78        0.29        0.44         0.54  105 105
+           5  0.07   0.78    1.45       0.77        0.28        0.41         0.43  105 105
+     H       ME(S) MAE(S) RMSE(S) RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) Nspf  N
+
+                   History: Latest Vintage
+1985:01-2023:01
+           1 -0.06   0.13    0.30       0.34        0.17        0.17         0.65  153 153
+           2 -0.05   0.32    0.91       0.79        0.38        0.47         0.58  153 153
+           3 -0.03   0.46    1.06       0.81        0.33        0.45         0.47  153 153
+           4  0.00   0.58    1.14       0.78        0.30        0.45         0.55  153 153
+           5  0.03   0.70    1.25       0.77        0.29        0.42         0.45  153 153
+1985:01-1996:04
+           1 -0.01   0.12    0.15       0.64        0.71        0.71         0.91   48  48
+           2 -0.06   0.24    0.29       0.74        0.76        0.76         0.90   48  48
+           3 -0.07   0.33    0.41       0.76        0.74        0.75         0.81   48  48
+           4 -0.07   0.40    0.51       0.76        0.72        0.74         0.79   48  48
+           5 -0.07   0.50    0.61       0.74        0.71        0.74         0.78   48  48
+1997:01-2023:01
+           1 -0.08   0.14    0.35       0.33        0.17        0.17         0.63  105 105
+           2 -0.05   0.36    1.09       0.79        0.38        0.46         0.58  105 105
+           3 -0.01   0.52    1.25       0.81        0.33        0.44         0.47  105 105
+           4  0.03   0.66    1.33       0.78        0.29        0.44         0.55  105 105
+           5  0.07   0.78    1.45       0.77        0.29        0.41         0.43  105 105
+
+Notes for Table 1A.
+
+(1) The forecast horizon is given by H, where H = 1 is the SPF forecast for the current quarter.
+(2) The headers ME(S), MAE(S), and RMSE(S) are mean error, mean absolute error, and
+    root-mean-square error for the SPF.
+(3) The header RMSE(S/NC) is the ratio of the SPF RMSE to that of the no-change (NC) model.
+(4) The headers RMSE(S/IAR), RMSE(S/DAR) and RMSE(S/DARM) are the ratios of the SPF RMSE to the RMSE
+    of the iterated and direct autoregressive models and the direct autoregressive model augmented
+    with monthly observations, respectively. All models are estimated on a rolling window of 60
+    observations from the Philadelphia Fed real-time data set.
+(5) The headers Nspf and N are the number of observations analyzed for the SPF and benchmark models.
+(6) When the variable forecast is a growth rate or an interest rate, it is expressed in annualized
+    percentage points. When the variable forecast is the unemployment rate, it is expressed in percentage
+    points.
+(7) Sample periods refer to the dates forecast, not the dates when the forecasts were made.
+
+Source: Tom Stark, Research Department, FRB Philadelphia.
+
+
+________________________________________________________________________________________________________
+Table 1B.
+Ratios of Root-Mean-Square Errors for SPF Variable: UNEMP (Unemployment Rate)
+Alternative P-Values in Parentheses
+________________________________________________________________________________________________________
+
+Computed Over Various Sample Periods
+Various Measures of Realizations
+Transformation: Level
+Lag Length for IAR(p), DAR(p), and DARM(p) Models:  AIC
+
+Source for Historical Realizations: Bureau of Labor Statistics via Haver Analytics
+
+Last Updated: 08/22/2025 15:56
+________________________________________________________________________________________________________
+
+                        History: Initial Release
+                        1985:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.335       0.168       0.168        0.644 153 153 153 153
+          (0.165)     (0.058)     (0.058)      (0.417)
+          (0.168)     (0.061)     (0.061)      (0.420)
+          (0.236)     (0.238)     (0.238)      (0.325)
+
+     2      0.794       0.383       0.467        0.583 153 153 153 153
+          (0.103)     (0.273)     (0.227)      (0.276)
+          (0.108)     (0.280)     (0.233)      (0.283)
+          (0.102)     (0.281)     (0.253)      (0.260)
+
+     3      0.806       0.333       0.445        0.473 153 153 153 153
+          (0.044)     (0.289)     (0.277)      (0.285)
+          (0.050)     (0.299)     (0.286)      (0.294)
+          (0.050)     (0.281)     (0.268)      (0.257)
+
+     4      0.777       0.298       0.451        0.551 153 153 153 153
+          (0.054)     (0.282)     (0.266)      (0.260)
+          (0.062)     (0.294)     (0.279)      (0.273)
+          (0.044)     (0.271)     (0.262)      (0.253)
+
+     5      0.765       0.293       0.420        0.444 153 153 153 153
+          (0.065)     (0.276)     (0.266)      (0.263)
+          (0.075)     (0.292)     (0.282)      (0.279)
+          (0.044)     (0.270)     (0.261)      (0.249)
+
+                        History: Initial Release
+                        1985:01-1996:04
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.635       0.658       0.658        0.965  48  48  48  48
+          (0.001)     (0.000)     (0.000)      (0.760)
+          (0.002)     (0.001)     (0.001)      (0.764)
+          (0.006)     (0.000)     (0.000)      (0.725)
+
+     2      0.747       0.729       0.732        0.867  48  48  48  48
+          (0.092)     (0.000)     (0.000)      (0.180)
+          (0.109)     (0.000)     (0.000)      (0.200)
+          (0.070)     (0.000)     (0.000)      (0.133)
+
+     3      0.761       0.708       0.714        0.771  48  48  48  48
+          (0.112)     (0.001)     (0.001)      (0.001)
+          (0.138)     (0.003)     (0.004)      (0.003)
+          (0.060)     (0.002)     (0.003)      (0.003)
+
+     4      0.756       0.685       0.704        0.758  48  48  48  48
+          (0.038)     (0.023)     (0.036)      (0.016)
+          (0.060)     (0.040)     (0.058)      (0.030)
+          (0.009)     (0.017)     (0.032)      (0.019)
+
+     5      0.740       0.678       0.709        0.744  48  48  48  48
+          (0.005)     (0.052)     (0.102)      (0.071)
+          (0.014)     (0.084)     (0.145)      (0.108)
+          (0.001)     (0.032)     (0.076)      (0.064)
+
+                        History: Initial Release
+                        1997:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.327       0.163       0.163        0.632 105 105 105 105
+          (0.169)     (0.057)     (0.057)      (0.419)
+          (0.174)     (0.061)     (0.061)      (0.423)
+          (0.237)     (0.234)     (0.234)      (0.323)
+
+     2      0.795       0.379       0.463        0.578 105 105 105 105
+          (0.113)     (0.273)     (0.227)      (0.276)
+          (0.122)     (0.282)     (0.237)      (0.285)
+          (0.110)     (0.278)     (0.251)      (0.257)
+
+     3      0.808       0.328       0.439        0.466 105 105 105 105
+          (0.052)     (0.288)     (0.277)      (0.285)
+          (0.061)     (0.302)     (0.291)      (0.299)
+          (0.057)     (0.278)     (0.267)      (0.255)
+
+     4      0.779       0.291       0.442        0.543 105 105 105 105
+          (0.065)     (0.279)     (0.267)      (0.263)
+          (0.077)     (0.298)     (0.286)      (0.282)
+          (0.052)     (0.267)     (0.263)      (0.255)
+
+     5      0.767       0.285       0.410        0.434 105 105 105 105
+          (0.081)     (0.273)     (0.266)      (0.262)
+          (0.098)     (0.296)     (0.289)      (0.286)
+          (0.056)     (0.266)     (0.261)      (0.248)
+
+                        History: One Qtr After Initial Release
+                        1985:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.336       0.169       0.169        0.643 153 153 153 153
+          (0.163)     (0.058)     (0.058)      (0.415)
+          (0.167)     (0.061)     (0.061)      (0.417)
+          (0.235)     (0.238)     (0.238)      (0.323)
+
+     2      0.795       0.384       0.468        0.583 153 153 153 153
+          (0.100)     (0.273)     (0.227)      (0.276)
+          (0.105)     (0.280)     (0.234)      (0.283)
+          (0.100)     (0.281)     (0.254)      (0.260)
+
+     3      0.805       0.333       0.444        0.473 153 153 153 153
+          (0.043)     (0.289)     (0.276)      (0.285)
+          (0.049)     (0.299)     (0.286)      (0.295)
+          (0.049)     (0.281)     (0.268)      (0.257)
+
+     4      0.777       0.298       0.451        0.551 153 153 153 153
+          (0.053)     (0.282)     (0.266)      (0.260)
+          (0.061)     (0.295)     (0.279)      (0.273)
+          (0.043)     (0.271)     (0.262)      (0.253)
+
+     5      0.765       0.293       0.420        0.444 153 153 153 153
+          (0.064)     (0.276)     (0.266)      (0.264)
+          (0.075)     (0.293)     (0.282)      (0.280)
+          (0.043)     (0.270)     (0.261)      (0.249)
+
+                        History: One Qtr After Initial Release
+                        1985:01-1996:04
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.631       0.665       0.665        0.950  48  48  48  48
+          (0.001)     (0.000)     (0.000)      (0.672)
+          (0.002)     (0.001)     (0.001)      (0.677)
+          (0.006)     (0.000)     (0.000)      (0.621)
+
+     2      0.743       0.728       0.732        0.868  48  48  48  48
+          (0.087)     (0.000)     (0.000)      (0.186)
+          (0.104)     (0.000)     (0.000)      (0.207)
+          (0.067)     (0.000)     (0.000)      (0.138)
+
+     3      0.757       0.707       0.713        0.771  48  48  48  48
+          (0.111)     (0.001)     (0.001)      (0.001)
+          (0.137)     (0.002)     (0.003)      (0.004)
+          (0.060)     (0.002)     (0.002)      (0.003)
+
+     4      0.753       0.686       0.705        0.756  48  48  48  48
+          (0.039)     (0.021)     (0.034)      (0.014)
+          (0.061)     (0.038)     (0.055)      (0.027)
+          (0.010)     (0.015)     (0.030)      (0.017)
+
+     5      0.738       0.677       0.709        0.744  48  48  48  48
+          (0.005)     (0.049)     (0.100)      (0.071)
+          (0.014)     (0.081)     (0.142)      (0.108)
+          (0.001)     (0.030)     (0.074)      (0.064)
+
+                        History: One Qtr After Initial Release
+                        1997:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.328       0.164       0.164        0.632 105 105 105 105
+          (0.168)     (0.057)     (0.057)      (0.417)
+          (0.173)     (0.061)     (0.061)      (0.421)
+          (0.237)     (0.234)     (0.234)      (0.322)
+
+     2      0.796       0.380       0.464        0.579 105 105 105 105
+          (0.111)     (0.273)     (0.228)      (0.276)
+          (0.119)     (0.282)     (0.237)      (0.286)
+          (0.107)     (0.278)     (0.252)      (0.257)
+
+     3      0.808       0.327       0.439        0.466 105 105 105 105
+          (0.051)     (0.288)     (0.277)      (0.285)
+          (0.060)     (0.302)     (0.291)      (0.299)
+          (0.056)     (0.278)     (0.267)      (0.255)
+
+     4      0.778       0.291       0.443        0.543 105 105 105 105
+          (0.064)     (0.279)     (0.267)      (0.263)
+          (0.077)     (0.298)     (0.286)      (0.282)
+          (0.052)     (0.267)     (0.263)      (0.256)
+
+     5      0.767       0.285       0.410        0.434 105 105 105 105
+          (0.081)     (0.273)     (0.266)      (0.263)
+          (0.098)     (0.296)     (0.289)      (0.286)
+          (0.056)     (0.266)     (0.261)      (0.248)
+
+                        History: Five Qtrs After Initial Release
+                        1985:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.333       0.168       0.168        0.640 153 153 153 153
+          (0.165)     (0.058)     (0.058)      (0.409)
+          (0.168)     (0.061)     (0.061)      (0.412)
+          (0.236)     (0.238)     (0.238)      (0.317)
+
+     2      0.793       0.384       0.468        0.585 153 153 153 153
+          (0.099)     (0.273)     (0.227)      (0.276)
+          (0.104)     (0.279)     (0.234)      (0.283)
+          (0.099)     (0.280)     (0.253)      (0.260)
+
+     3      0.806       0.334       0.446        0.475 153 153 153 153
+          (0.043)     (0.289)     (0.277)      (0.285)
+          (0.048)     (0.299)     (0.286)      (0.295)
+          (0.049)     (0.281)     (0.269)      (0.257)
+
+     4      0.777       0.299       0.451        0.553 153 153 153 153
+          (0.054)     (0.281)     (0.266)      (0.261)
+          (0.061)     (0.294)     (0.279)      (0.273)
+          (0.044)     (0.271)     (0.262)      (0.254)
+
+     5      0.766       0.294       0.421        0.445 153 153 153 153
+          (0.064)     (0.277)     (0.267)      (0.264)
+          (0.074)     (0.293)     (0.283)      (0.280)
+          (0.043)     (0.270)     (0.262)      (0.249)
+
+                        History: Five Qtrs After Initial Release
+                        1985:01-1996:04
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.645       0.663       0.663        0.892  48  48  48  48
+          (0.002)     (0.000)     (0.000)      (0.380)
+          (0.003)     (0.001)     (0.001)      (0.390)
+          (0.010)     (0.000)     (0.000)      (0.297)
+
+     2      0.736       0.721       0.723        0.853  48  48  48  48
+          (0.077)     (0.000)     (0.000)      (0.145)
+          (0.093)     (0.000)     (0.000)      (0.164)
+          (0.059)     (0.000)     (0.000)      (0.097)
+
+     3      0.752       0.696       0.702        0.764  48  48  48  48
+          (0.097)     (0.001)     (0.001)      (0.001)
+          (0.123)     (0.002)     (0.003)      (0.004)
+          (0.050)     (0.002)     (0.002)      (0.003)
+
+     4      0.746       0.676       0.695        0.744  48  48  48  48
+          (0.034)     (0.020)     (0.031)      (0.011)
+          (0.056)     (0.036)     (0.051)      (0.023)
+          (0.009)     (0.014)     (0.027)      (0.014)
+
+     5      0.728       0.664       0.696        0.731  48  48  48  48
+          (0.004)     (0.042)     (0.086)      (0.060)
+          (0.013)     (0.071)     (0.127)      (0.094)
+          (0.000)     (0.025)     (0.063)      (0.054)
+
+                        History: Five Qtrs After Initial Release
+                        1997:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.325       0.163       0.163        0.630 105 105 105 105
+          (0.169)     (0.057)     (0.057)      (0.414)
+          (0.174)     (0.061)     (0.061)      (0.418)
+          (0.236)     (0.235)     (0.235)      (0.319)
+
+     2      0.795       0.381       0.465        0.580 105 105 105 105
+          (0.109)     (0.272)     (0.227)      (0.276)
+          (0.117)     (0.282)     (0.237)      (0.286)
+          (0.105)     (0.277)     (0.251)      (0.257)
+
+     3      0.809       0.329       0.441        0.469 105 105 105 105
+          (0.051)     (0.288)     (0.278)      (0.285)
+          (0.059)     (0.302)     (0.292)      (0.299)
+          (0.056)     (0.278)     (0.268)      (0.255)
+
+     4      0.779       0.292       0.444        0.546 105 105 105 105
+          (0.064)     (0.279)     (0.267)      (0.264)
+          (0.076)     (0.298)     (0.286)      (0.283)
+          (0.052)     (0.267)     (0.263)      (0.256)
+
+     5      0.769       0.286       0.412        0.436 105 105 105 105
+          (0.081)     (0.273)     (0.266)      (0.263)
+          (0.097)     (0.296)     (0.290)      (0.286)
+          (0.056)     (0.266)     (0.262)      (0.248)
+
+                        History: Nine Qtrs After Initial Release
+                        1985:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.343       0.172       0.172        0.650 153 153 153 153
+          (0.162)     (0.059)     (0.059)      (0.412)
+          (0.165)     (0.061)     (0.061)      (0.415)
+          (0.235)     (0.239)     (0.239)      (0.317)
+
+     2      0.791       0.382       0.466        0.581 153 153 153 153
+          (0.098)     (0.273)     (0.228)      (0.276)
+          (0.104)     (0.280)     (0.234)      (0.283)
+          (0.099)     (0.281)     (0.254)      (0.260)
+
+     3      0.805       0.333       0.445        0.473 153 153 153 153
+          (0.044)     (0.289)     (0.277)      (0.286)
+          (0.049)     (0.299)     (0.287)      (0.295)
+          (0.050)     (0.281)     (0.269)      (0.258)
+
+     4      0.776       0.297       0.450        0.552 153 153 153 153
+          (0.054)     (0.282)     (0.266)      (0.261)
+          (0.062)     (0.295)     (0.279)      (0.274)
+          (0.044)     (0.271)     (0.263)      (0.255)
+
+     5      0.764       0.293       0.419        0.444 153 153 153 153
+          (0.065)     (0.277)     (0.267)      (0.264)
+          (0.076)     (0.293)     (0.283)      (0.280)
+          (0.044)     (0.270)     (0.262)      (0.249)
+
+                        History: Nine Qtrs After Initial Release
+                        1985:01-1996:04
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.630       0.645       0.645        0.891  48  48  48  48
+          (0.002)     (0.000)     (0.000)      (0.340)
+          (0.004)     (0.000)     (0.000)      (0.350)
+          (0.011)     (0.000)     (0.000)      (0.257)
+
+     2      0.738       0.728       0.729        0.848  48  48  48  48
+          (0.088)     (0.000)     (0.000)      (0.138)
+          (0.105)     (0.000)     (0.000)      (0.157)
+          (0.065)     (0.000)     (0.000)      (0.083)
+
+     3      0.760       0.702       0.709        0.778  48  48  48  48
+          (0.099)     (0.001)     (0.001)      (0.003)
+          (0.125)     (0.002)     (0.004)      (0.008)
+          (0.049)     (0.002)     (0.002)      (0.006)
+
+     4      0.752       0.681       0.700        0.751  48  48  48  48
+          (0.034)     (0.022)     (0.036)      (0.015)
+          (0.055)     (0.040)     (0.058)      (0.029)
+          (0.008)     (0.017)     (0.033)      (0.018)
+
+     5      0.731       0.671       0.700        0.734  48  48  48  48
+          (0.004)     (0.048)     (0.093)      (0.062)
+          (0.013)     (0.080)     (0.134)      (0.098)
+          (0.000)     (0.030)     (0.069)      (0.058)
+
+                        History: Nine Qtrs After Initial Release
+                        1997:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.336       0.167       0.167        0.640 105 105 105 105
+          (0.166)     (0.058)     (0.058)      (0.417)
+          (0.171)     (0.062)     (0.062)      (0.421)
+          (0.235)     (0.235)     (0.235)      (0.319)
+
+     2      0.793       0.378       0.462        0.577 105 105 105 105
+          (0.108)     (0.273)     (0.228)      (0.276)
+          (0.116)     (0.282)     (0.237)      (0.286)
+          (0.105)     (0.277)     (0.251)      (0.257)
+
+     3      0.807       0.328       0.439        0.467 105 105 105 105
+          (0.051)     (0.288)     (0.278)      (0.286)
+          (0.060)     (0.302)     (0.292)      (0.300)
+          (0.056)     (0.278)     (0.268)      (0.256)
+
+     4      0.777       0.290       0.443        0.545 105 105 105 105
+          (0.064)     (0.279)     (0.267)      (0.265)
+          (0.077)     (0.298)     (0.286)      (0.284)
+          (0.052)     (0.267)     (0.263)      (0.257)
+
+     5      0.767       0.285       0.410        0.434 105 105 105 105
+          (0.082)     (0.273)     (0.266)      (0.263)
+          (0.099)     (0.296)     (0.290)      (0.286)
+          (0.057)     (0.266)     (0.262)      (0.248)
+
+                        History: Latest Vintage
+                        1985:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.343       0.173       0.173        0.647 153 153 153 153
+          (0.162)     (0.059)     (0.059)      (0.407)
+          (0.166)     (0.062)     (0.062)      (0.410)
+          (0.235)     (0.239)     (0.239)      (0.314)
+
+     2      0.793       0.384       0.468        0.583 153 153 153 153
+          (0.095)     (0.273)     (0.228)      (0.277)
+          (0.101)     (0.280)     (0.234)      (0.283)
+          (0.096)     (0.281)     (0.254)      (0.261)
+
+     3      0.806       0.334       0.446        0.474 153 153 153 153
+          (0.043)     (0.290)     (0.278)      (0.286)
+          (0.048)     (0.299)     (0.287)      (0.296)
+          (0.048)     (0.282)     (0.270)      (0.259)
+
+     4      0.776       0.299       0.452        0.554 153 153 153 153
+          (0.053)     (0.282)     (0.267)      (0.262)
+          (0.061)     (0.295)     (0.279)      (0.275)
+          (0.043)     (0.271)     (0.263)      (0.256)
+
+     5      0.766       0.295       0.422        0.446 153 153 153 153
+          (0.064)     (0.277)     (0.268)      (0.265)
+          (0.075)     (0.293)     (0.284)      (0.281)
+          (0.044)     (0.270)     (0.263)      (0.250)
+
+                        History: Latest Vintage
+                        1985:01-1996:04
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.642       0.712       0.712        0.914  48  48  48  48
+          (0.003)     (0.001)     (0.001)      (0.364)
+          (0.005)     (0.002)     (0.002)      (0.373)
+          (0.034)     (0.000)     (0.000)      (0.346)
+
+     2      0.741       0.757       0.760        0.905  48  48  48  48
+          (0.098)     (0.000)     (0.000)      (0.349)
+          (0.116)     (0.001)     (0.001)      (0.369)
+          (0.088)     (0.001)     (0.001)      (0.269)
+
+     3      0.763       0.737       0.747        0.812  48  48  48  48
+          (0.119)     (0.004)     (0.006)      (0.011)
+          (0.147)     (0.008)     (0.013)      (0.020)
+          (0.068)     (0.009)     (0.011)      (0.018)
+
+     4      0.757       0.716       0.736        0.788  48  48  48  48
+          (0.045)     (0.045)     (0.069)      (0.046)
+          (0.070)     (0.069)     (0.098)      (0.071)
+          (0.013)     (0.037)     (0.066)      (0.054)
+
+     5      0.744       0.712       0.743        0.777  48  48  48  48
+          (0.007)     (0.088)     (0.158)      (0.133)
+          (0.018)     (0.129)     (0.207)      (0.180)
+          (0.001)     (0.062)     (0.128)      (0.124)
+
+                        History: Latest Vintage
+                        1997:01-2023:01
+
+  H    RMSE(S/NC) RMSE(S/IAR) RMSE(S/DAR) RMSE(S/DARM) N1  N2  N3  N4
+     1      0.333       0.167       0.167        0.634 105 105 105 105
+          (0.167)     (0.058)     (0.058)      (0.411)
+          (0.172)     (0.062)     (0.062)      (0.415)
+          (0.236)     (0.235)     (0.235)      (0.315)
+
+     2      0.795       0.379       0.463        0.578 105 105 105 105
+          (0.107)     (0.273)     (0.228)      (0.276)
+          (0.115)     (0.282)     (0.237)      (0.286)
+          (0.104)     (0.278)     (0.251)      (0.257)
+
+     3      0.808       0.328       0.439        0.467 105 105 105 105
+          (0.051)     (0.288)     (0.278)      (0.286)
+          (0.060)     (0.302)     (0.292)      (0.300)
+          (0.056)     (0.278)     (0.268)      (0.256)
+
+     4      0.777       0.291       0.443        0.545 105 105 105 105
+          (0.065)     (0.279)     (0.267)      (0.265)
+          (0.077)     (0.298)     (0.286)      (0.283)
+          (0.052)     (0.267)     (0.263)      (0.257)
+
+     5      0.767       0.285       0.411        0.435 105 105 105 105
+          (0.082)     (0.273)     (0.266)      (0.263)
+          (0.099)     (0.296)     (0.290)      (0.286)
+          (0.057)     (0.266)     (0.262)      (0.248)
+
+
+Notes for Table 1B.
+
+(1) The forecast horizon is given by H, where H = 1 is the SPF forecast for the current quarter.
+(2) The headers RMSE(S/NC), RMSE(S/IAR), RMSE(S/DAR), and RMSE(S/DARM) are the ratios of the SPF
+    root-mean-square error to that of the benchmark models: No-change (NC), indirect autoregression (IAR),
+    direct autoregession (DAR), and direct autoregression augmented with monthly information (DARM).
+    These statistics may differ slightly from those reported in Table 1A because they incorporate only
+    those observations common to both the SPF and the benchmark model. The previous statistics make use
+    of all available observations for each model.
+(3) All models are estimated on a rolling window of 60 observations from the Philadelphia Fed real-time
+    data set.
+(4) A set of three two-sided p-values (in parentheses) accompanies each statistic. These are the p-values
+    for the test of the equality of mean-square-error. The first is for the Diebold-Mariano (1995, JBES)
+    statistic, using a uniform lag window with the trunction lag set to the forecast horizon minus one.
+    (The tables report the p-values using a Bartlett window when the uniform window produces a negative
+    standard error.) The second is for the Harvey-Leybourne-Newbold (1997, IJF) correction to the
+    Diebold-Mariano statistic. The third is for the Diebold-Mariano statistic, using a Bartlett lag
+    window with the truncation lag increased four quarters.
+(5) The headers N1, N2, N3, and N4 show the number of observations used in constructing each ratio of
+    root-mean-square errors.
+(6) Sample periods refer to the dates forecast, not the dates when the forecasts were made.
+
+Source: Tom Stark, Research Department, FRB Philadelphia.
+
+
+
+______________________________________________________________________________
+Table 2. Recent SPF Forecasts
+        (Dated at the Quarter Forecast)
+______________________________________________________________________________
+
+Variable: UNEMP (Unemployment Rate)
+By Forecast Step (1 to 5)
+Transformation: Level
+
+Last Updated: 08/22/2025 15:56
+______________________________________________________________________________
+
+Qtr Forecast Step 1 Step 2 Step 3 Step 4 Step 5
+2018:04       3.700  3.729  3.800  3.804  4.033
+2019:01       3.861  3.667  3.700  3.769  3.800
+2019:02       3.697  3.700  3.623  3.639  3.746
+2019:03       3.625  3.611  3.679  3.640  3.616
+2019:04       3.600  3.600  3.600  3.696  3.600
+2020:01       3.560  3.600  3.631  3.630  3.723
+2020:02      16.119  3.513  3.600  3.600  3.620
+2020:03      10.000 12.943  3.547  3.653  3.685
+2020:04       7.000  9.500 11.000  3.582  3.700
+2021:01       6.346  6.700  9.000  9.338  3.587
+2021:02       5.822  6.098  6.499  8.400  8.780
+2021:03       5.300  5.250  5.700  6.100  7.800
+2021:04       4.520  4.878  4.896  5.400  5.800
+2022:01       3.900  4.300  4.600  4.700  5.096
+2022:02       3.600  3.700  4.100  4.400  4.500
+2022:03       3.535  3.500  3.574  3.900  4.179
+2022:04       3.698  3.700  3.500  3.500  3.850
+2023:01       3.500  3.824  3.800  3.500  3.405
+2023:02       3.600  3.700  4.044  3.900  3.530
+2023:03       3.600  3.764  3.920  4.267  3.952
+2023:04       3.888  3.723  4.000  4.050  4.432
+2024:01       3.764  4.000  3.900  4.100  4.200
+2024:02       3.900  3.900  4.019  4.000  4.200
+2024:03       4.200  3.994  3.990  4.165  4.100
+2024:04       4.200  4.300  4.000  4.000  4.200
+2025:01       4.122  4.213  4.300  4.090  4.095
+2025:02       4.200  4.178  4.273  4.313  4.095
+2025:03       4.300  4.343  4.200  4.247  4.298
+2025:04          NA  4.400  4.471  4.290  4.292
+2026:01          NA     NA  4.433  4.500  4.270
+2026:02          NA     NA     NA  4.468  4.500
+2026:03          NA     NA     NA     NA  4.495
+
+Notes for Table 2.
+
+(1) Each column gives the sequence of SPF projections for a given forecast step. The forecast steps
+    range from one (the forecast for the quarter in which the survey was conducted) to four quarters
+    in the future (step 5).
+(2) The dates listed in the rows are the dates forecast, not the dates when the forecasts were made,
+    with the exception of the forecast at step one, for which the two dates coincide.
+
+Source: Tom Stark, Research Department, FRB Philadelphia.
+
+
+
+______________________________________________________________________________________________
+Table 3. Recent Benchmark Model 1 IAR Forecasts
+        (Dated at the Quarter Forecast)
+______________________________________________________________________________________________
+
+Variable: UNEMP (Unemployment Rate)
+By Forecast Step (1 to 5)
+Transformation: Level
+Lag Length for IAR(p):  AIC
+
+Source for Historical Realizations: Bureau of Labor Statistics via Haver Analytics
+
+Last Updated: 08/22/2025 15:56
+______________________________________________________________________________________________
+
+Qtr Forecast Step 1 Step 2 Step 3 Step 4 Step 5
+2018:04       3.821  3.830  4.360  4.186  4.696
+2019:01       3.862  3.871  3.878  4.529  4.329
+2019:02       3.979  3.971  3.968  3.971  4.723
+2019:03       3.496  4.124  4.116  4.106  4.102
+2019:04       3.690  3.438  4.293  4.285  4.275
+2020:01       3.503  3.790  3.445  4.477  4.469
+2020:02       4.131  3.528  3.921  3.503  4.667
+2020:03      22.845  4.418  3.598  4.075  3.601
+2020:04      15.981 32.491  4.690  3.700  4.243
+2021:01      16.273 11.332 41.119  4.943  3.826
+2021:02       6.199 11.693 16.661 47.858  5.174
+2021:03       5.989  6.228  6.917 11.706 51.897
+2021:04       5.257  6.039  6.254 16.673 15.613
+2022:01       4.427  5.369  6.084  6.278 12.398
+2022:02       4.015  4.601  5.469  6.125  6.299
+2022:03       3.820  4.210  4.760  5.559  6.161
+2022:04       3.778  4.021  4.388  4.903  5.641
+2023:01       3.800  3.971  4.205  4.549  5.033
+2023:02       3.692  3.984  4.148  4.372  4.696
+2023:03       3.741  3.870  4.153  4.309  4.525
+2023:04       3.847  3.902  4.033  4.307  4.458
+2024:01       3.857  3.983  4.050  4.183  4.449
+2024:02       3.901  3.972  4.109  4.187  4.321
+2024:03       4.088  3.995  4.079  4.226  4.314
+2024:04       4.276  4.168  4.081  4.178  4.334
+2025:01       4.218  4.345  4.241  4.161  4.269
+2025:02       4.189  4.293  4.408  4.308  4.235
+2025:03       4.251  4.268  4.360  4.464  4.369
+2025:04          NA  4.325  4.338  4.420  4.515
+2026:01          NA     NA  4.390  4.400  4.474
+2026:02          NA     NA     NA  4.448  4.455
+2026:03          NA     NA     NA     NA  4.498
+
+Notes for Table 3.
+
+(1) Each column gives the sequence of benchmark IAR projections for a given forecast step. The forecast
+    steps range from one to five. The first step corresponds to the forecast that SPF panelists
+    make for the quarter in which the survey is conducted.
+(2) The dates listed in the rows are the dates forecast, not the dates when the forecasts were made,
+    with the exception of the forecast at step one, for which the two dates coincide.
+(3) The IAR benchmark model is estimated on a fixed 60-quarter rolling window. Its forecasts are
+    computed with the indirect method. Estimation uses data from the Philadelphia Fed real-time
+    data set.
+
+Source: Tom Stark, Research Department, FRB Philadelphia.
+
+
+
+_________________________________________________________________________________________________
+Table 4. Recent Benchmark Model 2 No-Change Forecasts
+        (Dated at the Quarter Forecast)
+_________________________________________________________________________________________________
+
+Variable: UNEMP (Unemployment Rate)
+By Forecast Step (1 to 5)
+Transformation: Level
+
+Source for Historical Realizations: Bureau of Labor Statistics via Haver Analytics
+
+Last Updated: 08/22/2025 15:56
+_________________________________________________________________________________________________
+
+Qtr Forecast Step 1 Step 2 Step 3 Step 4 Step 5
+2018:04       3.833  3.900  4.100  4.100  4.300
+2019:01       3.800  3.833  3.900  4.100  4.100
+2019:02       3.867  3.800  3.833  3.900  4.100
+2019:03       3.633  3.867  3.800  3.833  3.900
+2019:04       3.633  3.633  3.867  3.800  3.833
+2020:01       3.533  3.633  3.633  3.867  3.800
+2020:02       3.833  3.533  3.633  3.633  3.867
+2020:03      13.033  3.833  3.533  3.633  3.633
+2020:04       8.833 13.033  3.833  3.533  3.633
+2021:01       6.767  8.833 13.033  3.833  3.533
+2021:02       6.167  6.767  8.833 13.033  3.833
+2021:03       5.933  6.167  6.767  8.833 13.033
+2021:04       5.133  5.933  6.167  6.767  8.833
+2022:01       4.233  5.133  5.933  6.167  6.767
+2022:02       3.800  4.233  5.133  5.933  6.167
+2022:03       3.600  3.800  4.233  5.133  5.933
+2022:04       3.567  3.600  3.800  4.233  5.133
+2023:01       3.600  3.567  3.600  3.800  4.233
+2023:02       3.500  3.600  3.567  3.600  3.800
+2023:03       3.567  3.500  3.600  3.567  3.600
+2023:04       3.700  3.567  3.500  3.600  3.567
+2024:01       3.733  3.700  3.567  3.500  3.600
+2024:02       3.800  3.733  3.700  3.567  3.500
+2024:03       4.000  3.800  3.733  3.700  3.567
+2024:04       4.200  4.000  3.800  3.733  3.700
+2025:01       4.133  4.200  4.000  3.800  3.733
+2025:02       4.100  4.133  4.200  4.000  3.800
+2025:03       4.167  4.100  4.133  4.200  4.000
+2025:04          NA  4.167  4.100  4.133  4.200
+2026:01          NA     NA  4.167  4.100  4.133
+2026:02          NA     NA     NA  4.167  4.100
+2026:03          NA     NA     NA     NA  4.167
+
+Notes for Table 4.
+
+(1) Each column gives the sequence of benchmark no-change projections for a given forecast step.
+    The forecast steps range from one to five. The first step corresponds to the forecast that SPF
+    panelists make for the quarter in which the survey is conducted.
+(2) The dates listed in the rows are the dates forecast, not the dates when the forecasts were made,
+    with the exception of the forecast at step one, for which the two dates coincide.
+(3) The projections use data from the Philadelphia Fed real-time data set.
+
+Source: Tom Stark, Research Department, FRB Philadelphia.
+
+
+
+______________________________________________________________________________________________
+Table 5. Recent Benchmark Model 3 DAR Forecasts
+        (Dated at the Quarter Forecast)
+______________________________________________________________________________________________
+
+Variable: UNEMP (Unemployment Rate)
+By Forecast Step (1 to 5)
+Transformation: Level
+Lag Length for DAR(p):  AIC
+
+Source for Historical Realizations: Bureau of Labor Statistics via Haver Analytics
+
+Last Updated: 08/22/2025 15:56
+______________________________________________________________________________________________
+
+Qtr Forecast Step 1 Step 2 Step 3 Step 4 Step 5
+2018:04       3.821  3.778  4.425  4.142  4.779
+2019:01       3.862  3.884  3.819  4.586  4.294
+2019:02       3.979  3.967  4.019  3.964  4.798
+2019:03       3.496  4.138  4.099  4.173  4.115
+2019:04       3.690  3.456  4.317  4.295  4.404
+2020:01       3.503  3.782  3.498  4.488  4.499
+2020:02       4.131  3.547  3.949  3.594  4.714
+2020:03      22.845  4.415  3.624  4.153  3.737
+2020:04      15.981 25.752  4.714  3.789  4.355
+2021:01      16.273  1.381 31.155  4.967  4.001
+2021:02       6.199  0.114 -0.527 32.202  5.247
+2021:03       5.989  0.697  2.341 -1.644 36.487
+2021:04       5.257  6.044  2.442  1.960 -3.387
+2022:01       4.427  5.401  2.264  4.956  1.227
+2022:02       4.015  4.666  1.618  4.846  4.759
+2022:03       3.820  4.294  4.859  4.456  5.646
+2022:04       3.778  4.105  4.528  4.305  5.580
+2023:01       3.800  4.054  4.353  4.774  5.223
+2023:02       3.692  4.061  4.291  4.627  5.171
+2023:03       3.741  3.953  4.285  4.568  4.901
+2023:04       3.847  3.978  4.174  4.544  4.858
+2024:01       3.857  4.055  4.184  4.434  4.836
+2024:02       3.901  4.038  4.235  4.425  4.728
+2024:03       4.088  4.045  4.197  4.453  4.704
+2024:04       4.276  4.184  4.170  4.397  4.704
+2025:01       4.218  4.351  4.261  4.342  4.633
+2025:02       4.189  4.301  4.385  4.384  4.551
+2025:03       4.251  4.276  4.331  4.458  4.551
+2025:04          NA  4.332  4.310  4.372  4.576
+2026:01          NA     NA  4.362  4.342  4.458
+2026:02          NA     NA     NA  4.392  4.391
+2026:03          NA     NA     NA     NA  4.425
+
+Notes for Table 5.
+
+(1) Each column gives the sequence of benchmark DAR projections for a given forecast step. The forecast
+    steps range from one to five. The first step corresponds to the forecast that SPF panelists
+    make for the quarter in which the survey is conducted.
+(2) The dates listed in the rows are the dates forecast, not the dates when the forecasts were made,
+    with the exception of the forecast at step one, for which the two dates coincide.
+(3) The DAR benchmark model is estimated on a fixed 60-quarter rolling window. Its forecasts are
+    computed with the direct method. Estimation uses data from the Philadelphia Fed real-time
+    data set.
+
+Source: Tom Stark, Research Department, FRB Philadelphia.
+
+
+
+______________________________________________________________________________________________
+Table 6. Recent Benchmark Model 4 DARM Forecasts
+        (Dated at the Quarter Forecast)
+______________________________________________________________________________________________
+
+Variable: UNEMP (Unemployment Rate)
+By Forecast Step (1 to 5)
+Transformation: Level
+Lag Length for DARM(p):  AIC
+
+Source for Historical Realizations: Bureau of Labor Statistics via Haver Analytics
+
+Last Updated: 08/22/2025 15:56
+______________________________________________________________________________________________
+
+Qtr Forecast Step 1 Step 2 Step 3 Step 4 Step 5
+2018:04       3.716  3.725  3.952  4.302  4.260
+2019:01       4.044  3.806  3.818  4.077  4.457
+2019:02       3.645  4.175  3.867  4.009  4.253
+2019:03       3.610  3.603  4.353  3.948  4.268
+2019:04       3.658  3.633  3.612  4.638  4.079
+2020:01       3.600  3.788  3.782  3.719  4.973
+2020:02      15.245  3.671  3.870  3.959  3.994
+2020:03      13.767 21.284  3.763  3.994  4.179
+2020:04       6.359 16.592 24.081  3.914  4.117
+2021:01       6.053  2.702 21.894 25.904  4.179
+2021:02       5.839  6.296 -1.005  0.308 26.805
+2021:03       5.434  5.922  3.288  0.438 26.213
+2021:04       4.474  5.685  5.485  5.295 -1.696
+2022:01       3.781  4.225  5.170  5.120  2.248
+2022:02       3.458  3.254  4.219  2.565  5.066
+2022:03       3.522  3.292  2.980  3.938  5.881
+2022:04       3.679  3.881  3.290  2.787  4.225
+2023:01       3.399  3.931  4.135  3.350  3.097
+2023:02       3.450  3.605  4.651  4.394  3.766
+2023:03       3.576  3.818  3.884  4.852  4.841
+2023:04       3.968  3.988  4.279  4.372  4.733
+2024:01       3.696  4.347  4.441  5.220  4.590
+2024:02       3.912  3.854  4.714  5.511  5.274
+2024:03       4.290  4.064  4.000  5.744  5.596
+2024:04       4.041  4.476  4.349  4.203  5.276
+2025:01       4.015  4.118  4.553  4.625  4.439
+2025:02       4.226  4.160  4.184  4.719  4.757
+2025:03       4.139  4.431  4.318  4.214  4.943
+2025:04          NA  4.220  4.493  4.424  4.309
+2026:01          NA     NA  4.295  4.574  4.464
+2026:02          NA     NA     NA  4.342  4.709
+2026:03          NA     NA     NA     NA  4.362
+
+Notes for Table 6.
+
+(1) Each column gives the sequence of benchmark DARM projections for a given forecast step. The forecast
+    steps range from one to five. The first step corresponds to the forecast that SPF panelists
+    make for the quarter in which the survey is conducted.
+(2) The dates listed in the rows are the dates forecast, not the dates when the forecasts were made,
+    with the exception of the forecast at step one, for which the two dates coincide.
+(3) The DARM benchmark model is estimated on a fixed 60-quarter rolling window. Its forecasts are
+    computed with the direct method and incorporate recent monthly values of the dependent variable.
+    Estimation uses data from the Philadelphia Fed real-time data set.
+
+Source: Tom Stark, Research Department, FRB Philadelphia.
+
+
+
+______________________________________________________________________
+Table 7. Recent Realizations (Various Measures)
+         Philadelphia Fed Real-Time Data Set
+______________________________________________________________________
+
+Variable: UNEMP (Unemployment Rate)
+Transformation: Level
+
+Source for Historical Realizations: Bureau of Labor Statistics via Haver Analytics
+
+Last Updated: 08/22/2025 15:56
+
+Column (1):   Initial Release
+Column (2):   One Qtr After Initial Release
+Column (3):   Five Qtrs After Initial Release
+Column (4):   Nine Qtrs After Initial Release
+Column (5):   Latest Vintage
+_______________________________________________________________________
+
+Obs. Date  (1)    (2)    (3)    (4)    (5)
+2018:04    3.800  3.800  3.800  3.833  3.833
+2019:01    3.867  3.867  3.867  3.867  3.867
+2019:02    3.633  3.633  3.633  3.667  3.633
+2019:03    3.633  3.633  3.600  3.633  3.600
+2019:04    3.533  3.533  3.600  3.600  3.600
+2020:01    3.833  3.833  3.800  3.800  3.833
+2020:02   13.033 13.033 13.067 12.967 13.000
+2020:03    8.833  8.800  8.833  8.833  8.800
+2020:04    6.767  6.767  6.767  6.767  6.767
+2021:01    6.167  6.167  6.200  6.200  6.233
+2021:02    5.933  5.933  5.900  5.933  5.933
+2021:03    5.133  5.100  5.133  5.067  5.067
+2021:04    4.233  4.233  4.200  4.167  4.200
+2022:01    3.800  3.800  3.800  3.800  3.833
+2022:02    3.600  3.600  3.600  3.633  3.633
+2022:03    3.567  3.567  3.533  3.533  3.533
+2022:04    3.600  3.600  3.567  3.567  3.567
+2023:01    3.500  3.500  3.500  3.533  3.533
+2023:02    3.567  3.567  3.567     NA  3.533
+2023:03    3.700  3.700  3.667     NA  3.667
+2023:04    3.733  3.733  3.800     NA  3.800
+2024:01    3.800  3.800  3.833     NA  3.833
+2024:02    4.000  4.000     NA     NA  4.000
+2024:03    4.200  4.167     NA     NA  4.167
+2024:04    4.133  4.133     NA     NA  4.133
+2025:01    4.100  4.100     NA     NA  4.100
+2025:02    4.167     NA     NA     NA  4.167
+2025:03       NA     NA     NA     NA     NA
+2025:04       NA     NA     NA     NA     NA
+2026:01       NA     NA     NA     NA     NA
+2026:02       NA     NA     NA     NA     NA
+2026:03       NA     NA     NA     NA     NA
+
+Notes for Table 7.
+
+(1) Each column reports a sequence of realizations from the Philadelphia Fed real-time data set.
+(2) The date listed in each row is the observation date.
+(3) Moving across a particular row shows how the observation is revised in subsequent releases.
+
+Source: Tom Stark, Research Department, FRB Philadelphia.

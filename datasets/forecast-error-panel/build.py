@@ -113,7 +113,7 @@ def forecast_skill():
                 lead_days=lead_days(r["lead"], r["group"]), cadence="annual", metric=r["unit"],
                 unit=r["unit"], baseline="", prospective=prosp, evolving=r["forecaster"] != "fixed",
                 n_per_year=n, break_note="", note="", source="forecast-skill",
-                source_url="https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill",
+                source_url=r["upstream_url"] or "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill",
                 points=sorted(pts[r["slug"]], key=lambda p: p["t"])))
     return out
 

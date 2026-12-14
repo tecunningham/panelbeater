@@ -559,8 +559,8 @@ macro-imf-g7-1y,2021,1.311,true,human,"October 2020 WEO forecasts for 2021, 7 G7
 macro-imf-g7-1y,2022,1.7686,true,human,"October 2021 WEO forecasts for 2022, 7 G7 economies",https://db.nomics.world/IMF/WEO:2021-10
 macro-imf-g7-1y,2023,0.5321,true,human,"October 2022 WEO forecasts for 2023, 7 G7 economies",https://db.nomics.world/IMF/WEO:2022-10
 macro-imf-g7-1y,2024,0.616,true,human,"October 2023 WEO forecasts for 2024, 7 G7 economies",https://db.nomics.world/IMF/WEO:2023-10
-macro-imf-world-1y,2009,3.632,true,human,October 2008 WEO forecast for 2009,https://db.nomics.world/IMF/WEOAGG:2008-10/001.NGDP_RPCH.pcent_change
-macro-imf-world-1y,2010,1.908,true,human,October 2009 WEO forecast for 2010,https://db.nomics.world/IMF/WEOAGG:2009-10/001.NGDP_RPCH.pcent_change
+macro-imf-world-1y,2009,3.632,true,human,October 2008 WEO forecast for 2009,https://db.nomics.world/IMF/WEOAGG:2008-10/1.NGDP_RPCH.annual_pcent_change
+macro-imf-world-1y,2010,1.908,true,human,October 2009 WEO forecast for 2010,https://db.nomics.world/IMF/WEOAGG:2009-10/001.NGDP_RPCH.annual_pcent_change
 macro-imf-world-1y,2011,0.369,true,human,October 2010 WEO forecast for 2011,https://db.nomics.world/IMF/WEOAGG:2010-10/001.NGDP_RPCH.pcent_change
 macro-imf-world-1y,2013,0.615,true,human,October 2012 WEO forecast for 2013,https://db.nomics.world/IMF/WEOAGG:2012-10/001.NGDP_RPCH.pcent_change
 macro-imf-world-1y,2014,0.199,true,human,October 2013 WEO forecast for 2014,https://db.nomics.world/IMF/WEOAGG:2013-10/001.NGDP_RPCH.pcent_change
@@ -571,11 +571,11 @@ macro-imf-world-1y,2018,0.107,true,human,October 2017 WEO forecast for 2018,http
 macro-imf-world-1y,2019,0.756,true,human,October 2018 WEO forecast for 2019,https://db.nomics.world/IMF/WEOAGG:2018-10/001.NGDP_RPCH.pcent_change
 macro-imf-world-1y,2020,6.677,true,human,October 2019 WEO forecast for 2020,https://db.nomics.world/IMF/WEOAGG:2019-10/001.NGDP_RPCH.pcent_change
 macro-imf-world-1y,2021,0.956,true,human,October 2020 WEO forecast for 2021,https://db.nomics.world/IMF/WEOAGG:2020-10/001.NGDP_RPCH.pcent_change
-macro-imf-world-1y,2022,1.473,true,human,October 2021 WEO forecast for 2022,https://db.nomics.world/IMF/WEOAGG:2021-10/001.NGDP_RPCH.pcent_change
-macro-imf-world-1y,2023,0.559,true,human,October 2022 WEO forecast for 2023,https://db.nomics.world/IMF/WEOAGG:2022-10/001.NGDP_RPCH.pcent_change
+macro-imf-world-1y,2022,1.473,true,human,October 2021 WEO forecast for 2022,https://db.nomics.world/IMF/WEOAGG:2021-10/1.NGDP_RPCH.pcent_change
+macro-imf-world-1y,2023,0.559,true,human,October 2022 WEO forecast for 2023,https://db.nomics.world/IMF/WEOAGG:2022-10/1.NGDP_RPCH.pcent_change
 macro-imf-world-1y,2024,0.351,true,human,October 2023 WEO forecast for 2024,https://db.nomics.world/IMF/WEOAGG:2023-10/001.NGDP_RPCH.pcent_change
-macro-imf-world-spring-1y,2009,4.37,true,human,April 2008 WEO forecast for 2009,https://db.nomics.world/IMF/WEOAGG:2008-04/001.NGDP_RPCH.pcent_change
-macro-imf-world-spring-1y,2010,3.122,true,human,April 2009 WEO forecast for 2010,https://db.nomics.world/IMF/WEOAGG:2009-04/001.NGDP_RPCH.pcent_change
+macro-imf-world-spring-1y,2009,4.37,true,human,April 2008 WEO forecast for 2009,https://db.nomics.world/IMF/WEOAGG:2008-04/1.NGDP_RPCH.annual_pcent_change
+macro-imf-world-spring-1y,2010,3.122,true,human,April 2009 WEO forecast for 2010,https://db.nomics.world/IMF/WEOAGG:2009-04/1.NGDP_RPCH.annual_pcent_change
 macro-imf-world-spring-1y,2011,0.489,true,human,April 2010 WEO forecast for 2011,https://db.nomics.world/IMF/WEOAGG:2010-04/001.NGDP_RPCH.pcent_change
 macro-imf-world-spring-1y,2012,1.361,true,human,April 2011 WEO forecast for 2012,https://db.nomics.world/IMF/WEOAGG:2011-04/001.NGDP_RPCH.pcent_change
 macro-imf-world-spring-1y,2013,1.068,true,human,April 2012 WEO forecast for 2013,https://db.nomics.world/IMF/WEOAGG:2012-04/001.NGDP_RPCH.pcent_change
@@ -587,7 +587,7 @@ macro-imf-world-spring-1y,2018,0.049,true,human,April 2017 WEO forecast for 2018
 macro-imf-world-spring-1y,2019,1.045,true,human,April 2018 WEO forecast for 2019,https://db.nomics.world/IMF/WEOAGG:2018-04/001.NGDP_RPCH.pcent_change
 macro-imf-world-spring-1y,2020,6.876,true,human,April 2019 WEO forecast for 2020,https://db.nomics.world/IMF/WEOAGG:2019-04/001.NGDP_RPCH.pcent_change
 macro-imf-world-spring-1y,2021,0.312,true,human,April 2020 WEO forecast for 2021,https://db.nomics.world/IMF/WEOAGG:2020-04/001.NGDP_RPCH.pcent_change
-macro-imf-world-spring-1y,2022,0.999,true,human,April 2021 WEO forecast for 2022,https://db.nomics.world/IMF/WEOAGG:2021-04/001.NGDP_RPCH.pcent_change
+macro-imf-world-spring-1y,2022,0.999,true,human,April 2021 WEO forecast for 2022,https://db.nomics.world/IMF/WEOAGG:2021-04/1.NGDP_RPCH.pcent_change
 macro-imf-world-spring-1y,2023,0.337,true,human,April 2022 WEO forecast for 2023,https://db.nomics.world/IMF/WEOAGG:2022-04/001.NGDP_RPCH.pcent_change
 macro-imf-world-spring-1y,2024,0.269,true,human,April 2023 WEO forecast for 2024,https://db.nomics.world/IMF/WEOAGG:2023-04/001.NGDP_RPCH.pcent_change
 macro-imf-country-mean-1y,2009,5.0469,true,human,October 2008 WEO forecasts for 2009,https://db.nomics.world/IMF/WEO:2008-10
@@ -819,12 +819,12 @@ elec-polling-error-world,2001,1.719,true,human,"3 election(s), 3 country/countri
 elec-polling-error-world,2002,2.352,true,human,"9 election(s), 8 country/countries",https://doi.org/10.7910/DVN/8421DX
 elec-polling-error-world,2004,3.638,true,human,"4 election(s), 4 country/countries",https://doi.org/10.7910/DVN/8421DX
 elec-polling-error-world,2005,1.643,true,human,"5 election(s), 5 country/countries",https://doi.org/10.7910/DVN/8421DX
-elec-polling-error-world,2006,1.963,true,human,"9 election(s), 8 country/countries",https://doi.org/10.7910/DVN/8421DX
+elec-polling-error-world,2006,1.963,true,human,"10 election(s), 8 country/countries",https://doi.org/10.7910/DVN/8421DX
 elec-polling-error-world,2007,1.643,true,human,"5 election(s), 4 country/countries",https://doi.org/10.7910/DVN/8421DX
 elec-polling-error-world,2008,1.766,true,human,"6 election(s), 6 country/countries",https://doi.org/10.7910/DVN/8421DX
-elec-polling-error-world,2009,1.95,true,human,"6 election(s), 7 country/countries",https://doi.org/10.7910/DVN/8421DX
+elec-polling-error-world,2009,1.95,true,human,"7 election(s), 7 country/countries",https://doi.org/10.7910/DVN/8421DX
 elec-polling-error-world,2010,2.248,true,human,"11 election(s), 9 country/countries",https://doi.org/10.7910/DVN/8421DX
-elec-polling-error-world,2011,1.799,true,human,"12 election(s), 11 country/countries",https://doi.org/10.7910/DVN/8421DX
+elec-polling-error-world,2011,1.799,true,human,"13 election(s), 11 country/countries",https://doi.org/10.7910/DVN/8421DX
 elec-polling-error-world,2012,2.61,true,human,"12 election(s), 9 country/countries",https://doi.org/10.7910/DVN/8421DX
 elec-polling-error-world,2013,1.689,true,human,"7 election(s), 7 country/countries",https://doi.org/10.7910/DVN/8421DX
 elec-polling-error-world,2014,1.933,true,human,"6 election(s), 5 country/countries",https://doi.org/10.7910/DVN/8421DX
@@ -844,7 +844,7 @@ elec-generic-ballot,2016,3.65,true,human,2016 presidential year,https://raw.gith
 elec-generic-ballot,2018,1.2,true,human,2018 midterm,https://raw.githubusercontent.com/fivethirtyeight/data/master/pollster-ratings/raw_polls.csv
 elec-generic-ballot,2020,4.86,true,human,2020 presidential year,https://raw.githubusercontent.com/fivethirtyeight/data/master/pollster-ratings/raw_polls.csv
 elec-generic-ballot,2022,2.33,true,human,2022 midterm,https://raw.githubusercontent.com/fivethirtyeight/data/master/pollster-ratings/raw_polls.csv
-elec-generic-ballot,2026,5.3,false,human,2026 midterm,https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections
+elec-generic-ballot,2026,5.4,false,human,2026 midterm,https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections
 elec-us-pres-aapor,1980,6,true,human,"1980 national polls, final two weeks",https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf
 elec-us-pres-aapor,2000,2.8,true,human,"2000 national polls, final two weeks",https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf
 elec-us-pres-aapor,2004,2.1,true,human,"2004 national polls, final two weeks",https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf
@@ -913,22 +913,6 @@ act-population-onsuk-10y,2006,0.96,true,human,"2006-based NPP, target 2016",http
 act-population-onsuk-10y,2008,0.97,true,human,"2008-based NPP, target 2018",https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries
 act-population-onsuk-10y,2010,0.64,true,human,"2010-based NPP, target 2020",https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries
 act-population-onsuk-10y,2012,0.54,true,human,"2012-based NPP, target 2022",https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries
-act-ssa-cost-4y,2006,2.2,true,human,"2006 report, CY2010 outturn",https://www.ssa.gov/OACT/TR/2011/III_A_cyoper.html
-act-ssa-cost-4y,2007,0.2,true,human,"2007 report, CY2011 outturn",https://www.ssa.gov/OACT/TR/2012/III_A_cyoper.html
-act-ssa-cost-4y,2008,1,true,human,"2008 report, CY2012 outturn",https://www.ssa.gov/OACT/TR/2013/III_A_cyoper.html
-act-ssa-cost-4y,2009,0,true,human,"2009 report, CY2013 outturn",https://www.ssa.gov/OACT/TR/2014/III_A_cyoper.html
-act-ssa-cost-4y,2010,2.6,true,human,"2010 report, CY2014 outturn",https://www.ssa.gov/OACT/TR/2015/III_A_cyoper.html
-act-ssa-cost-4y,2011,1.5,true,human,"2011 report, CY2015 outturn",https://www.ssa.gov/OACT/TR/2016/III_A_cyoper.html
-act-ssa-cost-4y,2012,7.2,true,human,"2012 report, CY2016 outturn",https://www.ssa.gov/OACT/TR/2017/III_A_cyoper.html
-act-ssa-cost-4y,2013,9.8,true,human,"2013 report, CY2017 outturn",https://www.ssa.gov/OACT/TR/2018/III_A_cyoper.html
-act-ssa-cost-4y,2014,8.7,true,human,"2014 report, CY2018 outturn",https://www.ssa.gov/OACT/TR/2019/III_A_cyoper.html
-act-ssa-cost-4y,2015,8.4,true,human,"2015 report, CY2019 outturn",https://www.ssa.gov/OACT/TR/2020/III_A_cyoper.html
-act-ssa-cost-4y,2016,6.1,true,human,"2016 report, CY2020 outturn",https://www.ssa.gov/OACT/TR/2021/III_A_cyoper.html
-act-ssa-cost-4y,2017,7,true,human,"2017 report, CY2021 outturn",https://www.ssa.gov/OACT/TR/2022/III_A_cyoper.html
-act-ssa-cost-4y,2018,2.6,true,human,"2018 report, CY2022 outturn",https://www.ssa.gov/OACT/TR/2023/III_A_cyoper.html
-act-ssa-cost-4y,2019,4.6,true,human,"2019 report, CY2023 outturn",https://www.ssa.gov/OACT/TR/2024/III_A_cyoper.html
-act-ssa-cost-4y,2020,6.7,true,human,"2020 report, CY2024 outturn",https://www.ssa.gov/OACT/TR/2025/III_A_cyoper.html
-act-ssa-cost-4y,2021,9.3,true,human,"2021 report, CY2025 outturn",https://www.ssa.gov/OACT/TR/2026/III_A_cyoper.html
 act-wpp-e0-10y,1992,1.7721,true,human,"1992 Revision, target 2002",https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1992-Excel-files.zip
 act-wpp-e0-10y,1994,2.2098,true,human,"1994 Revision, target 2004",https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1994-Excel-files.zip
 act-wpp-e0-10y,1996,2.1021,true,human,"1996 Revision, target 2006",https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1996-Excel-files.zip
@@ -1111,14 +1095,6 @@ act-population-onsuk-20y,1996,6.1,true,human,"1996-based NPP, target 2016",https
 act-population-onsuk-20y,1998,4.8,true,human,"1998-based NPP, target 2018",https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries
 act-population-onsuk-20y,2000,4.26,true,human,"2000-based NPP, target 2020",https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries
 act-population-onsuk-20y,2002,6.15,true,human,"2002-based NPP, target 2022",https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries
-act-ssa-benefits-4y,1998,1.5,true,human,"1998 report, CY2002 outturn",https://www.ssa.gov/OACT/TR/TR03/III_cyoper.html
-act-ssa-benefits-4y,1999,1.6,true,human,"1999 report, CY2003 outturn",https://www.ssa.gov/OACT/TR/TR04/III_cyoper.html
-act-ssa-benefits-4y,2000,1.4,true,human,"2000 report, CY2004 outturn",https://www.ssa.gov/OACT/TR/TR05/III_cyoper.html
-act-ssa-benefits-4y,2001,2,true,human,"2001 report, CY2005 outturn",https://www.ssa.gov/OACT/TR/TR06/III_cyoper.html
-act-ssa-benefits-4y,2002,1.1,true,human,"2002 report, CY2006 outturn",https://www.ssa.gov/OACT/TR/TR07/III_cyoper.html
-act-ssa-benefits-4y,2003,2.7,true,human,"2003 report, CY2007 outturn",https://www.ssa.gov/OACT/TR/TR08/III_cyoper.html
-act-ssa-benefits-4y,2004,4.9,true,human,"2004 report, CY2008 outturn",https://www.ssa.gov/OACT/TR/2009/III_cyoper.html
-act-ssa-benefits-4y,2005,6.2,true,human,"2005 report, CY2009 outturn",https://www.ssa.gov/OACT/TR/2010/III_cyoper.html
 act-wpp-e0-20y,1992,2.7669,true,human,"1992 Revision, target 2012",https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1992-Excel-files.zip
 act-wpp-e0-20y,1994,2.9934,true,human,"1994 Revision, target 2014",https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1994-Excel-files.zip
 act-wpp-e0-20y,1996,2.7547,true,human,"1996 Revision, target 2016",https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1996-Excel-files.zip
@@ -1471,7 +1447,6 @@ med-sepsis-seymour-icu,1996,0.25,true,human,LODS,https://pmc.ncbi.nlm.nih.gov/ar
 med-sepsis-seymour-icu,1996,0.26,true,human,SOFA,https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/
 med-sepsis-seymour-icu,2016,0.34,true,human,qSOFA,https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/
 med-sepsis-seymour-nonicu,1992,0.24,true,human,SIRS criteria,https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/
-med-sepsis-seymour-nonicu,1996,0.18,true,human,LODS,https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/
 med-sepsis-seymour-nonicu,1996,0.21,true,human,SOFA,https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/
 med-sepsis-seymour-nonicu,2016,0.19,true,human,qSOFA,https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/
 sport-football-closing-brier,2012,0.57637,true,human,2012-13 season,https://www.football-data.co.uk/data.php
@@ -1511,193 +1486,75 @@ sport-football-odds-brier,2022,0.58256,true,human,2022-23 season,https://www.foo
 sport-football-odds-brier,2023,0.56693,true,human,2023-24 season,https://www.football-data.co.uk/data.php
 sport-football-odds-brier,2024,0.57337,true,human,2024-25 season,https://www.football-data.co.uk/data.php
 sport-football-odds-brier,2025,0.58274,true,human,2025-26 season,https://www.football-data.co.uk/data.php
-sport-nba-brier,1947,0.4287,true,human,1946-47 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1948,0.45105,true,human,1947-48 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1949,0.39832,true,human,1948-49 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1950,0.37037,true,human,1949-50 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1951,0.40258,true,human,1950-51 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1952,0.39117,true,human,1951-52 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1953,0.36257,true,human,1952-53 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1954,0.41358,true,human,1953-54 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1955,0.4508,true,human,1954-55 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1956,0.48324,true,human,1955-56 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1957,0.44363,true,human,1956-57 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1958,0.4534,true,human,1957-58 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1959,0.411,true,human,1958-59 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1960,0.39089,true,human,1959-60 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1961,0.43772,true,human,1960-61 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1962,0.42067,true,human,1961-62 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1963,0.40979,true,human,1962-63 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1964,0.40668,true,human,1963-64 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1965,0.44013,true,human,1964-65 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1966,0.42666,true,human,1965-66 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1967,0.41369,true,human,1966-67 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1968,0.41048,true,human,1967-68 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1969,0.42136,true,human,1968-69 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1970,0.44917,true,human,1969-70 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1971,0.4266,true,human,1970-71 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1972,0.39583,true,human,1971-72 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1973,0.38521,true,human,1972-73 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1974,0.43513,true,human,1973-74 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1975,0.40777,true,human,1974-75 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1976,0.42208,true,human,1975-76 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1977,0.42201,true,human,1976-77 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1978,0.41323,true,human,1977-78 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1979,0.42779,true,human,1978-79 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1980,0.39777,true,human,1979-80 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1981,0.40203,true,human,1980-81 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1982,0.41622,true,human,1981-82 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1983,0.39562,true,human,1982-83 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1984,0.41793,true,human,1983-84 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1985,0.40515,true,human,1984-85 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1986,0.39382,true,human,1985-86 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1987,0.38366,true,human,1986-87 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1988,0.37103,true,human,1987-88 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1989,0.36798,true,human,1988-89 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1990,0.36548,true,human,1989-90 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1991,0.37793,true,human,1990-91 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1992,0.38847,true,human,1991-92 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1993,0.40401,true,human,1992-93 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1994,0.3795,true,human,1993-94 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1995,0.41635,true,human,1994-95 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1996,0.38573,true,human,1995-96 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1997,0.3835,true,human,1996-97 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1998,0.3734,true,human,1997-98 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,1999,0.41407,true,human,1998-99 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2000,0.40254,true,human,1999-00 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2001,0.41221,true,human,2000-01 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2002,0.43732,true,human,2001-02 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2003,0.41342,true,human,2002-03 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2004,0.42292,true,human,2003-04 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2005,0.41759,true,human,2004-05 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2006,0.43133,true,human,2005-06 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2007,0.43881,true,human,2006-07 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2008,0.40258,true,human,2007-08 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2009,0.39435,true,human,2008-09 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2010,0.4034,true,human,2009-10 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2011,0.40434,true,human,2010-11 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2012,0.41655,true,human,2011-12 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2013,0.40694,true,human,2012-13 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2014,0.42526,true,human,2013-14 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2015,0.41688,true,human,2014-15 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2016,0.39884,true,human,2015-16 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2017,0.43857,true,human,2016-17 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2018,0.42972,true,human,2017-18 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2019,0.4302,true,human,2018-19 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2020,0.44644,true,human,2019-20 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2021,0.46712,true,human,2020-21 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2022,0.45445,true,human,2021-22 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nba-brier,2023,0.46114,true,human,2022-23 season,https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv
-sport-nfl-brier,1920,0.25824,true,human,1920 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1921,0.31052,true,human,1921 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1922,0.28252,true,human,1922 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1923,0.30961,true,human,1923 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1924,0.34085,true,human,1924 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1925,0.33642,true,human,1925 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1926,0.32746,true,human,1926 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1927,0.41748,true,human,1927 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1928,0.40263,true,human,1928 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1929,0.25275,true,human,1929 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1930,0.34628,true,human,1930 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1931,0.33758,true,human,1931 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1932,0.31612,true,human,1932 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1933,0.3596,true,human,1933 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1934,0.32519,true,human,1934 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1935,0.40258,true,human,1935 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1936,0.33263,true,human,1936 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1937,0.38774,true,human,1937 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1938,0.43618,true,human,1938 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1939,0.26389,true,human,1939 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1940,0.34729,true,human,1940 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1941,0.30386,true,human,1941 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1942,0.33582,true,human,1942 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1943,0.29041,true,human,1943 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1944,0.30065,true,human,1944 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1945,0.37458,true,human,1945 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1946,0.43075,true,human,1946 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1947,0.35363,true,human,1947 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1948,0.31247,true,human,1948 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1949,0.33699,true,human,1949 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1950,0.40333,true,human,1950 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1951,0.42539,true,human,1951 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1952,0.46915,true,human,1952 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1953,0.34974,true,human,1953 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1954,0.38827,true,human,1954 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1955,0.45208,true,human,1955 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1956,0.48451,true,human,1956 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1957,0.48616,true,human,1957 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1958,0.38734,true,human,1958 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1959,0.45252,true,human,1959 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1960,0.4367,true,human,1960 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1961,0.38806,true,human,1961 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1962,0.39466,true,human,1962 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1963,0.39863,true,human,1963 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1964,0.43435,true,human,1964 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1965,0.43314,true,human,1965 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1966,0.39246,true,human,1966 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1967,0.37609,true,human,1967 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1968,0.37604,true,human,1968 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1969,0.33321,true,human,1969 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1970,0.40014,true,human,1970 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1971,0.41407,true,human,1971 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1972,0.41305,true,human,1972 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1973,0.35324,true,human,1973 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1974,0.43227,true,human,1974 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1975,0.3726,true,human,1975 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1976,0.35787,true,human,1976 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1977,0.38703,true,human,1977 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1978,0.4436,true,human,1978 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1979,0.4496,true,human,1979 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1980,0.45279,true,human,1980 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1981,0.46778,true,human,1981 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1982,0.45635,true,human,1982 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1983,0.47434,true,human,1983 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1984,0.40854,true,human,1984 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1985,0.39952,true,human,1985 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1986,0.40794,true,human,1986 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1987,0.47807,true,human,1987 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1988,0.45603,true,human,1988 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1989,0.44077,true,human,1989 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1990,0.43302,true,human,1990 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1991,0.40263,true,human,1991 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1992,0.41653,true,human,1992 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1993,0.45933,true,human,1993 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1994,0.45895,true,human,1994 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1995,0.45331,true,human,1995 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1996,0.42357,true,human,1996 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1997,0.43797,true,human,1997 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1998,0.39552,true,human,1998 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,1999,0.44964,true,human,1999 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2000,0.44317,true,human,2000 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2001,0.45799,true,human,2001 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2002,0.44677,true,human,2002 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2003,0.44174,true,human,2003 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2004,0.447,true,human,2004 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2005,0.42118,true,human,2005 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2006,0.46994,true,human,2006 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2007,0.43086,true,human,2007 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2008,0.43615,true,human,2008 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2009,0.4109,true,human,2009 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2010,0.46651,true,human,2010 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2011,0.42623,true,human,2011 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2012,0.43847,true,human,2012 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2013,0.42965,true,human,2013 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2014,0.41167,true,human,2014 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2015,0.45077,true,human,2015 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2016,0.43362,true,human,2016 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2017,0.4346,true,human,2017 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2018,0.44275,true,human,2018 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2019,0.44778,true,human,2019 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2020,0.4368,true,human,2020 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2021,0.46927,true,human,2021 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-nfl-brier,2022,0.44366,true,human,2022 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv
-sport-spi-brier,2016,0.55684,true,human,2016-17 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv
-sport-spi-brier,2017,0.57274,true,human,2017-18 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv
-sport-spi-brier,2018,0.57844,true,human,2018-19 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv
-sport-spi-brier,2019,0.58631,true,human,2019-20 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv
-sport-spi-brier,2020,0.58858,true,human,2020-21 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv
-sport-spi-brier,2021,0.58586,true,human,2021-22 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv
-sport-spi-brier,2022,0.58432,true,human,2022-23 season,https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv
+sport-nba-brier,1947,0.4287,true,human,1946-47 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1948,0.45105,true,human,1947-48 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1949,0.39832,true,human,1948-49 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1950,0.37037,true,human,1949-50 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1951,0.40258,true,human,1950-51 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1952,0.39117,true,human,1951-52 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1953,0.36257,true,human,1952-53 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1954,0.41358,true,human,1953-54 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1955,0.4508,true,human,1954-55 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1956,0.48324,true,human,1955-56 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1957,0.44363,true,human,1956-57 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1958,0.4534,true,human,1957-58 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1959,0.411,true,human,1958-59 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1960,0.39089,true,human,1959-60 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1961,0.43772,true,human,1960-61 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1962,0.42067,true,human,1961-62 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1963,0.40979,true,human,1962-63 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1964,0.40668,true,human,1963-64 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1965,0.44013,true,human,1964-65 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1966,0.42666,true,human,1965-66 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1967,0.41369,true,human,1966-67 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1968,0.41048,true,human,1967-68 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1969,0.42136,true,human,1968-69 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1970,0.44917,true,human,1969-70 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1971,0.4266,true,human,1970-71 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1972,0.39583,true,human,1971-72 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1973,0.38521,true,human,1972-73 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1974,0.43513,true,human,1973-74 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1975,0.40777,true,human,1974-75 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1976,0.42208,true,human,1975-76 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1977,0.42201,true,human,1976-77 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1978,0.41323,true,human,1977-78 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1979,0.42779,true,human,1978-79 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1980,0.39777,true,human,1979-80 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1981,0.40203,true,human,1980-81 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1982,0.41622,true,human,1981-82 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1983,0.39562,true,human,1982-83 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1984,0.41793,true,human,1983-84 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1985,0.40515,true,human,1984-85 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1986,0.39382,true,human,1985-86 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1987,0.38366,true,human,1986-87 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1988,0.37103,true,human,1987-88 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1989,0.36798,true,human,1988-89 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1990,0.36548,true,human,1989-90 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1991,0.37793,true,human,1990-91 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1992,0.38847,true,human,1991-92 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1993,0.40401,true,human,1992-93 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1994,0.3795,true,human,1993-94 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1995,0.41635,true,human,1994-95 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1996,0.38573,true,human,1995-96 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1997,0.3835,true,human,1996-97 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1998,0.3734,true,human,1997-98 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,1999,0.41407,true,human,1998-99 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2000,0.40254,true,human,1999-00 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2001,0.41221,true,human,2000-01 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2002,0.43732,true,human,2001-02 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2003,0.41342,true,human,2002-03 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2004,0.42292,true,human,2003-04 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2005,0.41759,true,human,2004-05 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2006,0.43133,true,human,2005-06 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2007,0.43881,true,human,2006-07 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2008,0.40258,true,human,2007-08 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2009,0.39435,true,human,2008-09 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2010,0.4034,true,human,2009-10 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2011,0.40434,true,human,2010-11 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2012,0.41655,true,human,2011-12 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2013,0.40694,true,human,2012-13 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2014,0.42526,true,human,2013-14 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
+sport-nba-brier,2015,0.41688,true,human,2014-15 season,https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv
 epi-covid-relwis-1wk,2020.2917,0.5624,true,human,2020Q2,https://forecast-eval.s3.us-east-2.amazonaws.com/score_cards_nation_deaths.csv.gz
 epi-covid-relwis-1wk,2020.5417,0.6515,true,human,2020Q3,https://forecast-eval.s3.us-east-2.amazonaws.com/score_cards_nation_deaths.csv.gz
 epi-covid-relwis-1wk,2020.7917,0.7607,true,human,2020Q4,https://forecast-eval.s3.us-east-2.amazonaws.com/score_cards_nation_deaths.csv.gz

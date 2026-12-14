@@ -3022,8 +3022,8 @@
             "source",
             "source_url"
           ],
-          "rows": 131,
-          "bytes": 131739
+          "rows": 127,
+          "bytes": 128254
         },
         {
           "path": "points.csv",
@@ -3041,8 +3041,8 @@
             "ratio",
             "n"
           ],
-          "rows": 4934,
-          "bytes": 336748
+          "rows": 4792,
+          "bytes": 327921
         }
       ],
       "dashboards": [
@@ -3057,23 +3057,24 @@
     },
     {
       "id": "forecast-skill",
-      "title": "Long-Run Forecast Error Verification Series Across Domains (ai-discovery-data)",
+      "title": "Long-Run Forecast Error Verification Series Across Domains",
       "short_title": "Forecast Error Trends",
       "metric": "Published forecast error at fixed lead times (lower = better), annualized % error change (OLS on log10 or mean-normalized error), and midpoint acceleration",
       "unit": "native error units, × series median, and %/year",
       "cadence": "annual / election-cycle / vintage",
-      "coverage": "1920–2026 (110 verification series across 7 domains: Weather, Macroeconomics, Elections, Actuarial, Medicine, Sport, Epidemiology; 80 evolving regular-span series; 22 curated headline enterprises; 1,722 observations)",
+      "coverage": "1936–2026 (106 verification series across 7 domains; 1,579 observations)",
       "as_of": "2026-12-04",
-      "source_name": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-      "source_url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
-      "citation": "Cunningham, T. (2026), Has forecast error fallen? ai-discovery-data, https://tecunningham.github.io/ai-discovery-data/forecast-skill.html.",
+      "source_name": "Original publishers: NOAA NHC, ECMWF, Philadelphia Fed SPF, IMF WEO (via DBnomics), UN WPP, ONS, Eurostat, FiveThirtyEight, football-data.co.uk, American Presidency Project, forecast-eval, Papers with Code archive, and peer-reviewed papers",
+      "source_url": "https://www.nhc.noaa.gov/verification/",
+      "citation": "Each series is rebuilt from its original publisher's data or paper (sources/sources.json; acquisition/<group>/REPORT.md). Series definitions follow Cunningham, T. (2026), 'Has forecast error fallen?'.",
       "license": "CC-BY / Public research compilation (upstream verification records from NHC, ECMWF, Philadelphia Fed SPF, IMF WEO, UN WPP, UK ONS, SSA Trustees, MIMIC-III/PhysioNet/EHRSHOT, and election polling archives)",
-      "method": "Deterministic offline parse of the archived forecast-skill.html DATA payload (as of 2026-12-04). Recomputes exact OLS slopes on log10(error) for log-scaled series (or mean-normalized linear error for linear-scaled series) to produce comparable annualized percentage change rates (%/yr ± 1 SE), R², and first-half vs. second-half acceleration splits for series with >=12 observations and >=5 points per half. Curates 22 non-redundant headline series (one primary representative per forecasting enterprise/group) while preserving all 110 series including short-span series and fixed-formula controls (Elo and naive trend rules).",
+      "method": "Offline derivation of each verification series from original files archived under sources/upstream/{weather,econ,demography,other}/ (fetch scripts in acquisition/<group>/fetch.py; derivation in derive/<group>.py; values that exist only in PDFs or papers are transcribed with page/table locations and checked against the archived text; large downloads kept as reduced extracts with the original URL, SHA-256 and size; 137 archived files). Recomputes exact OLS slopes on log10(error) for log-scaled series (or mean-normalized linear error for linear-scaled series) to produce comparable annualized percentage change rates (%/yr ± 1 SE), R², and first-half vs. second-half split rates. Not rebuilt because the only copy is unreachable from the build environment: act-ssa-cost-4y and act-ssa-benefits-4y (ssa.gov blocks automated access), sport-nfl-brier and sport-spi-brier (Internet Archive only), NBA seasons 2015-16 to 2022-23, and one sepsis value (LODS).",
       "limitations": [
         "Realised forecast error conflates forecaster skill with how predictable the world happened to be (e.g., 2008 and 2020 macro shocks); only naive-rule skill ratios and cross-sectional rankings separate the two.",
         "Standard errors assume independent annual residuals, which understates uncertainty when shocks affect an entire domain or election cycle simultaneously.",
         "Published operational verification series exist only in domains that score themselves publicly; ML weather models (GraphCast, AIFS, GenCast) lack a multi-year annual operational verification archive prior to 2025.",
-        "Short-span series (trend_quality=short) and fixed-formula controls (forecaster=fixed, such as NBA/NFL Elo or naive trend extrapolations) are excluded from default trend summaries."
+        "Short-span series (trend_quality=short) and fixed-formula controls (forecaster=fixed, such as NBA/NFL Elo or naive trend extrapolations) are excluded from default trend summaries.",
+        "Four series and some seasons/points of the original collection are omitted because their only copies (ssa.gov, Internet Archive, a reCAPTCHA-protected PMC page) cannot be fetched by the build environment."
       ],
       "dashboards": [
         "curve-bending"
@@ -3122,8 +3123,8 @@
             "upstream_url",
             "upstream_json"
           ],
-          "rows": 110,
-          "bytes": 536914
+          "rows": 106,
+          "bytes": 525593
         },
         {
           "path": "points.csv",
@@ -3138,8 +3139,8 @@
             "label",
             "url"
           ],
-          "rows": 1722,
-          "bytes": 277242
+          "rows": 1579,
+          "bytes": 256195
         }
       ],
       "pipeline": {
@@ -3147,39 +3148,1116 @@
         "sources_manifest": "sources/sources.json",
         "archived_sources": [
           {
-            "filename": "forecast_skill.html",
-            "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
-            "retrieved_at": "",
-            "bytes": 922986,
-            "sha256_short": "4cdbfe418dd4",
+            "filename": "upstream/weather/nhc_1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf",
+            "url": "https://www.nhc.noaa.gov/verification/pdfs/1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf",
+            "retrieved_at": "2026-12-14T21:40:19Z",
+            "bytes": 167451,
+            "sha256_short": "9f8cda885729",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/weather/nhc_1990-present_OFCL_ATL_annual_int_errors.pdf",
+            "url": "https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf",
+            "retrieved_at": "2026-12-14T21:40:19Z",
+            "bytes": 163420,
+            "sha256_short": "0f61129e0ea1",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/weather/ecmwf_wmolcdnv_z500_ccaf_nhem_an_T72.json",
+            "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=72&runningMean=1",
+            "retrieved_at": "2026-12-14T21:40:19Z",
+            "bytes": 115926,
+            "sha256_short": "56cd78c35770",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/weather/ecmwf_wmolcdnv_z500_ccaf_nhem_an_T120.json",
+            "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=120&runningMean=1",
+            "retrieved_at": "2026-12-14T21:40:19Z",
+            "bytes": 103065,
+            "sha256_short": "396c548b43ec",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/weather/ecmwf_wmolcdnv_z500_ccaf_nhem_an_T168.json",
+            "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=168&runningMean=1",
+            "retrieved_at": "2026-12-14T21:40:19Z",
+            "bytes": 85294,
+            "sha256_short": "91ed236a8714",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/weather/ecmwf_wmolcdnv_z500_ccaf_nhem_an_T240.json",
+            "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=240&runningMean=1",
+            "retrieved_at": "2026-12-14T21:40:19Z",
+            "bytes": 75386,
+            "sha256_short": "9525eed77176",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/weather/nhc_atl_track_transcription.csv",
+            "url": "https://www.nhc.noaa.gov/verification/pdfs/1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf",
+            "retrieved_at": "2026-12-14T21:40:19Z",
+            "bytes": 7370,
+            "sha256_short": "edf6bbecf3ec",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/weather/nhc_atl_intensity_transcription.csv",
+            "url": "https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf",
+            "retrieved_at": "2026-12-14T21:40:19Z",
+            "bytes": 5183,
+            "sha256_short": "9451b25b2c49",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/weather/sources.json",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 6286,
+            "sha256_short": "7cae72807468",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/spf/Data_SPF_Error_Statistics_RGDP_3_AIC.xls",
+            "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/RGDP/Data_SPF_Error_Statistics_RGDP_3_AIC.xls",
+            "retrieved_at": "2026-12-14T21:40:36Z",
+            "bytes": 123120,
+            "sha256_short": "bd27c8a01d22",
+            "content_type": "application/vnd.ms-excel"
+          },
+          {
+            "filename": "upstream/econ/spf/Data_SPF_Error_Statistics_UNEMP_1_AIC.xls",
+            "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/UNEMP/Data_SPF_Error_Statistics_UNEMP_1_AIC.xls",
+            "retrieved_at": "2026-12-14T21:40:36Z",
+            "bytes": 130116,
+            "sha256_short": "0e16e4d691da",
+            "content_type": "application/vnd.ms-excel"
+          },
+          {
+            "filename": "upstream/econ/spf/Data_SPF_Error_Statistics_CPI_1_AIC.xls",
+            "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/CPI/Data_SPF_Error_Statistics_CPI_1_AIC.xls",
+            "retrieved_at": "2026-12-14T21:40:37Z",
+            "bytes": 109908,
+            "sha256_short": "71f02242b019",
+            "content_type": "application/vnd.ms-excel"
+          },
+          {
+            "filename": "upstream/econ/spf/SPF_Error_Statistics_RGDP_3_AICt.txt",
+            "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/RGDP/SPF_Error_Statistics_RGDP_3_AICt.txt",
+            "retrieved_at": "2026-12-14T21:40:37Z",
+            "bytes": 69259,
+            "sha256_short": "8bcdc2593008",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/econ/spf/SPF_Error_Statistics_UNEMP_1_AICt.txt",
+            "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/UNEMP/SPF_Error_Statistics_UNEMP_1_AICt.txt",
+            "retrieved_at": "2026-12-14T21:40:37Z",
+            "bytes": 68871,
+            "sha256_short": "7b7dc022775e",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/econ/spf/SPF_Error_Statistics_CPI_1_AICt.txt",
+            "url": "https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/CPI/SPF_Error_Statistics_CPI_1_AICt.txt",
+            "retrieved_at": "2026-12-14T21:40:38Z",
+            "bytes": 50239,
+            "sha256_short": "ab15c402eb67",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2008-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2008-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:40:46Z",
+            "bytes": 248692,
+            "sha256_short": "c79a66b88df0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2008-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2008-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:40:48Z",
+            "bytes": 33169,
+            "sha256_short": "a828192af512",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2008-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2008-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:40:53Z",
+            "bytes": 248776,
+            "sha256_short": "390648103c41",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2008-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2008-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:40:55Z",
+            "bytes": 33174,
+            "sha256_short": "f05c355af731",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2009-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2009-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:01Z",
+            "bytes": 254905,
+            "sha256_short": "c3c9bf359255",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2009-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2009-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:02Z",
+            "bytes": 33603,
+            "sha256_short": "20b8d4902db1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2009-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2009-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:08Z",
+            "bytes": 254998,
+            "sha256_short": "2cb47ce160c0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2009-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2009-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:09Z",
+            "bytes": 33579,
+            "sha256_short": "44b63f58ea75",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2010-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2010-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:14Z",
+            "bytes": 257518,
+            "sha256_short": "9dda41cfe8ec",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2010-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2010-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:16Z",
+            "bytes": 32266,
+            "sha256_short": "9ba8e6f86656",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2010-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2010-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:21Z",
+            "bytes": 257819,
+            "sha256_short": "bedb1393b431",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2010-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2010-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:23Z",
+            "bytes": 32571,
+            "sha256_short": "ee7fb924c077",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2011-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2011-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:29Z",
+            "bytes": 264278,
+            "sha256_short": "0d572c7e3b0b",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2011-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2011-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:30Z",
+            "bytes": 32912,
+            "sha256_short": "939079be2407",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2012-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2012-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:37Z",
+            "bytes": 269044,
+            "sha256_short": "d2e7b4c780d6",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2012-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2012-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:39Z",
+            "bytes": 33324,
+            "sha256_short": "26b4d437f12c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2012-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2012-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:44Z",
+            "bytes": 271789,
+            "sha256_short": "b5dd8388337b",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2012-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2012-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:46Z",
+            "bytes": 33346,
+            "sha256_short": "b58ed4de1718",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2013-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2013-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:52Z",
+            "bytes": 279568,
+            "sha256_short": "562cbe47b409",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2013-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2013-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:54Z",
+            "bytes": 33760,
+            "sha256_short": "a1e29bc0d925",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2013-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2013-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:41:59Z",
+            "bytes": 281024,
+            "sha256_short": "5222bc2da75e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2013-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2013-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:01Z",
+            "bytes": 34602,
+            "sha256_short": "f904a589bd73",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2014-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2014-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:06Z",
+            "bytes": 285865,
+            "sha256_short": "8451816c4101",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2014-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2014-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:07Z",
+            "bytes": 35014,
+            "sha256_short": "00ea5912afcb",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2014-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2014-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:14Z",
+            "bytes": 285841,
+            "sha256_short": "4cd74563f8ed",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2014-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2014-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:15Z",
+            "bytes": 35008,
+            "sha256_short": "2e7c46a902cd",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2015-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2015-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:21Z",
+            "bytes": 290750,
+            "sha256_short": "eca67165e540",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2015-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2015-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:24Z",
+            "bytes": 35393,
+            "sha256_short": "2580eb3e3dc3",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2015-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2015-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:30Z",
+            "bytes": 290768,
+            "sha256_short": "ba5688497876",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2015-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2015-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:32Z",
+            "bytes": 35390,
+            "sha256_short": "2229762d2887",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2016-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2016-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:38Z",
+            "bytes": 298660,
+            "sha256_short": "d02f19a156ab",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2016-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2016-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:40Z",
+            "bytes": 35779,
+            "sha256_short": "722dc168c2f4",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2016-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2016-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:45Z",
+            "bytes": 298699,
+            "sha256_short": "9644d09e83f0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2016-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2016-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:47Z",
+            "bytes": 35776,
+            "sha256_short": "38b367b98b23",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2017-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2017-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:52Z",
+            "bytes": 305097,
+            "sha256_short": "6c2503b0d7a5",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2017-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2017-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:54Z",
+            "bytes": 36170,
+            "sha256_short": "3658c6cf3e7a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2017-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2017-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:42:59Z",
+            "bytes": 306863,
+            "sha256_short": "4af9c1c3ded5",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2017-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2017-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:03Z",
+            "bytes": 36286,
+            "sha256_short": "01cda60e70fd",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2018-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2018-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:07Z",
+            "bytes": 311755,
+            "sha256_short": "415e871a2c60",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2018-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2018-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:09Z",
+            "bytes": 36682,
+            "sha256_short": "bd0eefbc78f6",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2018-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2018-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:15Z",
+            "bytes": 313398,
+            "sha256_short": "65a5068fdbae",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2018-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2018-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:16Z",
+            "bytes": 36677,
+            "sha256_short": "ef47e95d01f2",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2019-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2019-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:21Z",
+            "bytes": 318414,
+            "sha256_short": "8bb9e85f3bb9",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2019-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2019-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:23Z",
+            "bytes": 36990,
+            "sha256_short": "80bf224d4de3",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2019-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2019-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:30Z",
+            "bytes": 318625,
+            "sha256_short": "d4e2f2f6d2dc",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2019-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2019-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:31Z",
+            "bytes": 33560,
+            "sha256_short": "a2f6841d8138",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2020-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2020-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:39Z",
+            "bytes": 299585,
+            "sha256_short": "c3765ef824bc",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2020-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2020-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:40Z",
+            "bytes": 29987,
+            "sha256_short": "a5d93fc3f64a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2020-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2020-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:46Z",
+            "bytes": 325446,
+            "sha256_short": "a1ba7b088e70",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2020-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2020-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:47Z",
+            "bytes": 33921,
+            "sha256_short": "f9f1f868c5a6",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2021-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2021-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:54Z",
+            "bytes": 330417,
+            "sha256_short": "a54c65a3e7eb",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2021-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2021-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:43:56Z",
+            "bytes": 34259,
+            "sha256_short": "8a1212309356",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2021-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2021-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:02Z",
+            "bytes": 332146,
+            "sha256_short": "c7019dfcd1fb",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2021-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2021-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:04Z",
+            "bytes": 34271,
+            "sha256_short": "7242a50bf9e2",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2022-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2022-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:09Z",
+            "bytes": 337442,
+            "sha256_short": "cab7df26a32a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2022-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2022-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:11Z",
+            "bytes": 34758,
+            "sha256_short": "df063fa27e15",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2022-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2022-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:16Z",
+            "bytes": 337619,
+            "sha256_short": "c6e35f36b87f",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2022-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2022-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:18Z",
+            "bytes": 34757,
+            "sha256_short": "6039661b50c1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2023-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2023-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:23Z",
+            "bytes": 342574,
+            "sha256_short": "2f78070bc830",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2023-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2023-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:25Z",
+            "bytes": 35096,
+            "sha256_short": "b10d423e0f05",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2023-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2023-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:30Z",
+            "bytes": 342606,
+            "sha256_short": "cc4b66d116dd",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2023-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2023-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:31Z",
+            "bytes": 35099,
+            "sha256_short": "780813c7e094",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2024-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2024-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:38Z",
+            "bytes": 347722,
+            "sha256_short": "55d2e08bc75b",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2024-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2024-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:39Z",
+            "bytes": 35442,
+            "sha256_short": "c8734674d417",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2024-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2024-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:45Z",
+            "bytes": 347751,
+            "sha256_short": "d80409ec76f2",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2024-10_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2024-10/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:47Z",
+            "bytes": 35448,
+            "sha256_short": "746543fba8b5",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEO_2025-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2025-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:53Z",
+            "bytes": 352792,
+            "sha256_short": "06fc2adbbe2f",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/weo/WEOAGG_2025-04_NGDP_RPCH.json",
+            "url": "https://api.db.nomics.world/v22/series/IMF/WEOAGG:2025-04/.NGDP_RPCH.?observations=1&limit=1000",
+            "retrieved_at": "2026-12-14T21:44:54Z",
+            "bytes": 35770,
+            "sha256_short": "70b22c2aa55a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/econ/sources.json",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 57170,
+            "sha256_short": "59c6b8d0974c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/demography/dbnomics/proj_15naasmr_BSL.csv.gz",
+            "url": "https://api.db.nomics.world/v22/series/Eurostat/proj_15naasmr",
+            "retrieved_at": "2026-12-14T22:01:46Z",
+            "bytes": 1680305,
+            "sha256_short": "c60f1c38d1a6",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/dbnomics/proj_18naasmr_BSL.csv.gz",
+            "url": "https://api.db.nomics.world/v22/series/Eurostat/proj_18naasmr",
+            "retrieved_at": "2026-12-14T22:05:02Z",
+            "bytes": 2221243,
+            "sha256_short": "3bf4b57c782c",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/eurostat/demo_mlifetable_probdeath_F_M_2000on.csv.gz",
+            "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_mlifetable/A.PROBDEATH.F+M../?format=SDMX-CSV&compressed=true&startPeriod=2000",
+            "retrieved_at": "2026-12-14T21:58:57Z",
+            "bytes": 1134767,
+            "sha256_short": "6c76c1257ff3",
+            "content_type": "application/vnd.sdmx.data+csv;version=1.0.0"
+          },
+          {
+            "filename": "upstream/demography/eurostat/proj_19naasmr_BSL.csv.gz",
+            "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/proj_19naasmr/?format=SDMX-CSV&compressed=true",
+            "retrieved_at": "2026-12-14T21:58:55Z",
+            "bytes": 2345458,
+            "sha256_short": "efda04efb9e0",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/ons/lifeexpectancyprojectionsandestimatesuk.xlsx",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries/current/lifeexpectancyprojectionsandestimatesuk.xlsx",
+            "retrieved_at": "2026-12-14T21:58:42Z",
+            "bytes": 258858,
+            "sha256_short": "1d4c2a562f5b",
+            "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+          },
+          {
+            "filename": "upstream/demography/ons/populationprojectionsandestimatesuk.xlsx",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries/current/populationprojectionsandestimatesuk.xlsx",
+            "retrieved_at": "2026-12-14T21:58:42Z",
+            "bytes": 263035,
+            "sha256_short": "8af4aed5873f",
+            "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+          },
+          {
+            "filename": "upstream/demography/ons/ukcalyr08.xls.gz",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/adhocs/0063602008basedmortalityratesukcalendaryear/ukcalyr08.xls",
+            "retrieved_at": "2026-12-14T21:58:44Z",
+            "bytes": 1725035,
+            "sha256_short": "f9d20c7f1593",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/ons/ukcalyr10.xls.gz",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/adhocs/0063612010basedmortalityratesukcalendaryear/ukcalyr10.xls",
+            "retrieved_at": "2026-12-14T21:58:47Z",
+            "bytes": 1493094,
+            "sha256_short": "e2ce59c53bbf",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/ons/ukppp18qx.xls",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom/2018based/ukppp18qx.xls",
+            "retrieved_at": "2026-12-14T21:58:49Z",
+            "bytes": 439296,
+            "sha256_short": "33da7e5776b6",
+            "content_type": "application/vnd.ms-excel;charset=utf-8"
+          },
+          {
+            "filename": "upstream/demography/ons/ukppp24qx.xlsx",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom/2024based/ukppp24qx.xlsx",
+            "retrieved_at": "2026-12-14T21:58:49Z",
+            "bytes": 322140,
+            "sha256_short": "fbc6991bbeea",
+            "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8"
+          },
+          {
+            "filename": "upstream/demography/ons/wukprincipal12qxr.xls",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom/2012based/wukprincipal12qxr.xls",
+            "retrieved_at": "2026-12-14T21:58:47Z",
+            "bytes": 547328,
+            "sha256_short": "a2f05c0633a6",
+            "content_type": "application/vnd.ms-excel;charset=utf-8"
+          },
+          {
+            "filename": "upstream/demography/ons/wukprincipal14qx.xls",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom/2014based/wukprincipal14qx.xls",
+            "retrieved_at": "2026-12-14T21:58:48Z",
+            "bytes": 461824,
+            "sha256_short": "437a823946be",
+            "content_type": "application/vnd.ms-excel;charset=utf-8"
+          },
+          {
+            "filename": "upstream/demography/ons/wukprincipal16qx.xls",
+            "url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom/2016based/wukprincipal16qx.xls",
+            "retrieved_at": "2026-12-14T21:58:48Z",
+            "bytes": 471552,
+            "sha256_short": "be2940a93d87",
+            "content_type": "application/vnd.ms-excel;charset=utf-8"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP1992_LIFE_EXPECTANCY_0.xls.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1992-Excel-files.zip",
+            "retrieved_at": "2026-12-14T21:58:10Z",
+            "bytes": 67655,
+            "sha256_short": "08ae5c34270a",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP1994_LIFE_EXPECTANCY_0.xls.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1994-Excel-files.zip",
+            "retrieved_at": "2026-12-14T21:58:10Z",
+            "bytes": 72356,
+            "sha256_short": "b08dda301adb",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP1996_LIFE_EXPECTANCY_0.xls.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1996-Excel-files.zip",
+            "retrieved_at": "2026-12-14T21:58:11Z",
+            "bytes": 73035,
+            "sha256_short": "c3d8f92f32a6",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP1998_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP1998-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:12Z",
+            "bytes": 240635,
+            "sha256_short": "54c7ec686b29",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2000_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2000-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:12Z",
+            "bytes": 256001,
+            "sha256_short": "28c1d11c3c8d",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2002_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2002-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:13Z",
+            "bytes": 263787,
+            "sha256_short": "2f0fb7653402",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2004_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2004-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:15Z",
+            "bytes": 269506,
+            "sha256_short": "b7e0a037d86d",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2006_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2006-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:17Z",
+            "bytes": 273624,
+            "sha256_short": "758c6050858b",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2008_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2008-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:20Z",
+            "bytes": 275764,
+            "sha256_short": "aa06e6390338",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2010_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2010-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:24Z",
+            "bytes": 766614,
+            "sha256_short": "5b329db37b54",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2012_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2012-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:29Z",
+            "bytes": 607755,
+            "sha256_short": "86723a2396a8",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2015_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2015-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:34Z",
+            "bytes": 618906,
+            "sha256_short": "0589c2821954",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2017_Period_Indicators_Medium.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/5_Archive/WPP2017-CSV-data.zip",
+            "retrieved_at": "2026-12-14T21:58:40Z",
+            "bytes": 656101,
+            "sha256_short": "c131d25839e7",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/wpp/WPP2024_Demographic_Indicators_Medium_countries_LEx_IMR_to2023.csv.gz",
+            "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+            "retrieved_at": "2026-12-14T21:58:41Z",
+            "bytes": 186201,
+            "sha256_short": "e4b81a8b25df",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/demography/sources.json",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 28430,
+            "sha256_short": "c7ffffa3bfb7",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/other/epi/score_cards_nation_deaths.csv.gz",
+            "url": "https://forecast-eval.s3.us-east-2.amazonaws.com/score_cards_nation_deaths.csv.gz",
+            "retrieved_at": "2026-12-14T22:09:20Z",
+            "bytes": 990966,
+            "sha256_short": "97d23b8f7fdf",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/other/football-data/big5_season_files_reduced.csv.gz",
+            "url": "https://www.football-data.co.uk/data.php",
+            "retrieved_at": "2026-12-14T22:18:34Z",
+            "bytes": 620573,
+            "sha256_short": "08c614b9d3a1",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/other/football-data/notes.txt",
+            "url": "https://www.football-data.co.uk/notes.txt",
+            "retrieved_at": "2026-12-14T22:18:34Z",
+            "bytes": 7750,
+            "sha256_short": "02b5e76154ad",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/other/fte/nbaallelo_reduced.csv.gz",
+            "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv",
+            "retrieved_at": "2026-12-14T22:22:14Z",
+            "bytes": 810380,
+            "sha256_short": "884ee53047ac",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/other/papers/arxiv-1904.12206v1.pdf",
+            "url": "https://arxiv.org/pdf/1904.12206v1",
+            "retrieved_at": "2026-12-14T22:12:31Z",
+            "bytes": 650026,
+            "sha256_short": "c1da6025421f",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/other/papers/arxiv-2502.17403v4.pages.txt",
+            "url": "https://arxiv.org/pdf/2502.17403v4",
+            "retrieved_at": "2026-12-14T22:12:48Z",
+            "bytes": 4007,
+            "sha256_short": "1d9788350fe7",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/other/papers/arxiv-2502.17403v6.pages.txt",
+            "url": "https://arxiv.org/pdf/2502.17403v6",
+            "retrieved_at": "2026-12-14T22:12:51Z",
+            "bytes": 7739,
+            "sha256_short": "a62ec2722bed",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/other/papers/arxiv-2608.10969v1.pages.txt",
+            "url": "https://arxiv.org/pdf/2608.10969v1",
+            "retrieved_at": "2026-12-14T22:12:45Z",
+            "bytes": 5005,
+            "sha256_short": "f708eefac6b3",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/other/papers/arxiv-2611.41419v1.pdf",
+            "url": "https://arxiv.org/pdf/2611.41419v1",
+            "retrieved_at": "2026-12-14T22:12:54Z",
+            "bytes": 1089410,
+            "sha256_short": "fd7103e0c5eb",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/other/papers/pmc-PMC11108771.xml",
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11108771/fullTextXML",
+            "retrieved_at": "2026-12-14T22:14:05Z",
+            "bytes": 119208,
+            "sha256_short": "efa68a15691a",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "upstream/other/papers/pmc-PMC12074788.xml",
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12074788/fullTextXML",
+            "retrieved_at": "2026-12-14T22:13:42Z",
+            "bytes": 85179,
+            "sha256_short": "41bc13ab399e",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "upstream/other/papers/pmc-PMC2869403.xml",
+            "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2869403/fullTextXML",
+            "retrieved_at": "2026-12-14T22:13:27Z",
+            "bytes": 111128,
+            "sha256_short": "10a1c72ed1f1",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "upstream/other/polls/greenpapers_G26_house_vote_by_party.html",
+            "url": "https://www.thegreenpapers.com/G26/HouseVoteByParty.phtml",
+            "retrieved_at": "2026-12-14T22:01:58Z",
+            "bytes": 555907,
+            "sha256_short": "8472f4c16d23",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/other/polls/jw/JenningsWlezien_Dataverse_Fig2.do",
+            "url": "https://dataverse.harvard.edu/api/access/datafile/3107214",
+            "retrieved_at": "2026-12-14T22:03:23Z",
+            "bytes": 9031,
+            "sha256_short": "b239349d2d86",
+            "content_type": "application/x-stata-syntax"
+          },
+          {
+            "filename": "upstream/other/polls/jw/JenningsWlezien_Dataverse_Fig2_Corrected.do",
+            "url": "https://dataverse.harvard.edu/api/access/datafile/4086925",
+            "retrieved_at": "2026-12-14T22:03:23Z",
+            "bytes": 11405,
+            "sha256_short": "209d677fc694",
+            "content_type": "application/x-stata-syntax"
+          },
+          {
+            "filename": "upstream/other/polls/jw/LONG_MI_NATURE_20180111_final_week.tsv.gz",
+            "url": "https://dataverse.harvard.edu/api/access/datafile/3107210?variables=v18293042,v18293038,v18293052,v18293046,v18293031,v18293044,v18293034,v18293048,v18293047",
+            "retrieved_at": "2026-12-14T22:03:51Z",
+            "bytes": 43128,
+            "sha256_short": "46699e3669b4",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/other/polls/pew_first_look_polling_2026.html",
+            "url": "https://www.pewresearch.org/short-reads/2026/11/12/a-first-look-at-polling-performance-in-2026/",
+            "retrieved_at": "2026-12-14T22:01:57Z",
+            "bytes": 456682,
+            "sha256_short": "57cf41b32874",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/other/polls/raw_polls_reduced.csv.gz",
+            "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/pollster-ratings/raw_polls.csv",
+            "retrieved_at": "2026-12-14T22:19:22Z",
+            "bytes": 95770,
+            "sha256_short": "f083c71251d0",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/other/polls/ucsb_election_year_presidential_preferences.html",
+            "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+            "retrieved_at": "2026-12-14T22:01:55Z",
+            "bytes": 60170,
+            "sha256_short": "3799059bd0fe",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/other/polls/wikipedia_2026_us_house_elections.wiki",
+            "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&action=raw",
+            "retrieved_at": "2026-12-14T22:01:55Z",
+            "bytes": 495509,
+            "sha256_short": "505696e0151e",
+            "content_type": "text/x-wiki"
+          },
+          {
+            "filename": "upstream/other/polls/wikipedia_opinion_polling_for_us_presidential_elections.wiki",
+            "url": "https://en.wikipedia.org/w/index.php?title=Opinion_polling_for_United_States_presidential_elections&action=raw",
+            "retrieved_at": "2026-12-14T22:01:55Z",
+            "bytes": 46527,
+            "sha256_short": "f274377a544d",
+            "content_type": "text/x-wiki"
+          },
+          {
+            "filename": "upstream/other/pwc/time-series-classification_physionet-challenge-2012.json",
+            "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables/resolve/7dd607a42427a2c27fcedc689a7415df58788c50/data/train-00000-of-00004.parquet",
+            "retrieved_at": "2026-12-14T22:03:56Z",
+            "bytes": 18274,
+            "sha256_short": "91e662dbf7d8",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/other/transcriptions.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 23982,
+            "sha256_short": "3548025cc442",
             "content_type": ""
+          },
+          {
+            "filename": "upstream/other/transcriptions_verified.txt",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 178,
+            "sha256_short": "eb785483b386",
+            "content_type": ""
+          },
+          {
+            "filename": "upstream/other/sources.json",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 50988,
+            "sha256_short": "6eabe34c0f4a",
+            "content_type": "application/json"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
-        "Tracks whether whole forecasting enterprises have reduced their prediction error over decades, assembling 110 published fixed-lead verification series across seven domains (weather, macroeconomics, elections, actuarial/demography, clinical risk prediction, sport, and epidemiology) from Tom Cunningham's ai-discovery-data project.",
+        "Tracks whether whole forecasting enterprises have reduced their prediction error over decades, assembling 106 published fixed-lead verification series across seven domains (weather, macroeconomics, elections, actuarial/demography, clinical risk prediction, sport, and epidemiology), rebuilt from each publisher's own verification files and papers (series definitions follow Tom Cunningham's forecast-skill collection).",
         "The core empirical finding is stark asymmetry across domains: steady multi-decade improvement is the exception, and the exception is weather (all 12 long weather series improve at a median of ~2%/yr; NHC 48-hour hurricane track error falls 3.4%/yr over 56 years from 186 nm to 53 nm, R² = 0.89). By contrast, macroeconomic forecasts (SPF GDP/CPI/unemployment, IMF WEO), national election polls across 45 countries, European football closing odds, and national population projections show near-zero or slightly worsening long-run error trends.",
         "Where cross-sectional or naive-rule controls are available (IMF country-level skill ratios, UN WPP life expectancy vs. trend rules) and in clinical risk prediction benchmarks (MIMIC-III, PhysioNet 2012, EHRSHOT), the database separates forecaster skill from macro shocks and highlights where ML produced a one-time step followed by a plateau rather than ongoing acceleration."
       ],
       "source_quotes": [
         {
-          "quote": "Over decades, steady improvement is the exception, and the exception is weather. All twelve long weather series improve, at a median of 2% a year; the hurricane centre's 48-hour track error has fallen 3.4% a year for fifty-six years.",
-          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-          "location": "Main findings",
-          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
-        },
-        {
-          "quote": "Each series is one published verification statistic, at one fixed lead time, over one fixed population, one row per year or season. Lead time is held fixed within a series because it dominates everything else",
-          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-          "location": "Method",
-          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
-        },
-        {
-          "quote": "Realised error measures how predictable the world was as much as how good the forecaster is. The single most important caveat, and it cuts both ways: an improving series may be facing an easier world, and a flat one may be holding its own against a harder one.",
-          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-          "location": "What this cannot tell you",
-          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
+          "quote": "Average NHC Atlantic Track Forecast Errors (n mi)",
+          "source": "NOAA National Hurricane Center — Forecast Verification",
+          "location": "page 1 heading",
+          "url": "https://www.nhc.noaa.gov/verification/pdfs/1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf",
+          "archived_file": "sources/upstream/weather/nhc_1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf"
         }
       ]
     },
