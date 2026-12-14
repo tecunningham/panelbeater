@@ -751,7 +751,7 @@ async function renderOverviewTab(container) {
   container.appendChild(
     renderInclusionBox({
       criteria:
-        "3 prominent, high-signal series per domain prioritizing cardinal performance metrics (speedups, mathematical bounds, accuracy) or closures from a fixed problem set rather than raw counts of papers or record steps; excludes arXiv volume.",
+        "Requires pre-AI baseline / pre-trend data so any inflection can be judged against the historical trajectory (excluding AI-era-only series such as FrontierMath Open Problems). Shows 3 prominent series per domain prioritizing cardinal performance metrics (speedups, mathematical bounds, accuracy) or closures from a fixed problem set rather than raw paper or step counts; excludes arXiv volume.",
       links: [
         { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
         { label: "Tao Optimization Constants", url: "https://teorth.github.io/optimizationproblems/" },
@@ -800,7 +800,7 @@ async function renderOverviewTab(container) {
     }),
   ].filter(Boolean);
 
-  // 2. MATH PROBLEMS (3 cards — fixed N=992 Erdős cohort + FrontierMath Open)
+  // 2. MATH PROBLEMS (3 cards with pre-trend — fixed N=992 Erdős cohort + Smale's 1998 problem list)
   const mathProblemCards = [
     renderFacetCard({
       title: "Erdős problems solved (fixed N=992)",
@@ -834,9 +834,9 @@ async function renderOverviewTab(container) {
           curveType: "linear",
         }),
     }),
-    discCard("math-problems", "math-frontiermath-open", {
-      title: "FrontierMath Open Problems",
-      subtitle: "Cumulative open research problems solved (Epoch AI)",
+    discCard("math-problems", "math-smale", {
+      title: "Smale's problems (1998 list)",
+      subtitle: "Unresolved out of 19 problems (1998–2026, inverted ↑)",
     }),
   ].filter(Boolean);
 
@@ -939,7 +939,7 @@ async function renderCyberTab(container, params) {
   container.appendChild(
     renderInclusionBox({
       criteria:
-        "Public vulnerability disclosure ledgers for prominent software targets (curl, OpenSSL, Firefox, Microsoft) and curated catalogues (CISA KEV, NVD, OSS-Fuzz). Caveat: advisory counts can reflect submission/triage volume as well as capability.",
+        "Public vulnerability disclosure ledgers with multi-year pre-AI baselines for prominent software targets (curl, OpenSSL, Firefox, Microsoft) and curated catalogues (CISA KEV, NVD, OSS-Fuzz). Caveat: advisory counts can reflect submission/triage volume as well as capability.",
       links: [
         { label: "curl Security & AI Reports (Stenberg)", url: "https://daniel.haxx.se/blog/" },
         { label: "CISA KEV Catalogue", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
@@ -1181,7 +1181,7 @@ async function renderMathProblemsTab(container, params) {
   container.appendChild(
     renderInclusionBox({
       criteria:
-        "Closures and formalizations from fixed, pre-specified open-problem lists (fixed N=992 Aug-2025 Erdős cohort; Epoch FrontierMath Open; classical Hilbert/Smale/Millennium lists) rather than expanding catalogues or raw paper volume.",
+        "Closures and formalizations from fixed, pre-specified open-problem lists with pre-AI / pre-trend baseline data (fixed N=992 Aug-2025 Erdős cohort; Smale, Hilbert, Millennium & Landau lists). AI-era-only lists without a pre-trend baseline (such as FrontierMath Open Problems, launched Mar 2026) fail the curve-bending criterion and are excluded from Overview.",
       links: [
         { label: "erdosproblems.com", url: "https://www.erdosproblems.com/" },
         { label: "teorth/erdosproblems", url: "https://github.com/teorth/erdosproblems" },
@@ -1320,17 +1320,32 @@ async function renderMathProblemsTab(container, params) {
 
   redrawFn = zoom.redraw;
   container.appendChild(zoom.element);
-  const mathCards = disc.smetaRows
-    .filter((m) => m.category === "math-problems")
+  const mathMeta = disc.smetaRows.filter((m) => m.category === "math-problems");
+  const historicalMath = mathMeta
+    .filter((m) => m.slug !== "math-frontiermath-open")
     .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "math-problems"));
+  const noPretrendMath = mathMeta
+    .filter((m) => m.slug === "math-frontiermath-open")
+    .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "math-problems"));
+
   container.appendChild(
     renderFacetGroup({
-      title: "Additional math problem ledgers",
-      subtitle: `${mathCards.length} series (ai-discovery-data)`,
+      title: "Historical open-problem lists with pre-AI baseline",
+      subtitle: `${historicalMath.length} fixed lists (ai-discovery-data)`,
       gridClass: "facet-grid",
-      items: mathCards,
+      items: historicalMath,
     })
   );
+  if (noPretrendMath.length) {
+    container.appendChild(
+      renderFacetGroup({
+        title: "AI-era only (no pre-trend · excluded from Overview)",
+        subtitle: "Launched in 2026 with no pre-AI baseline; kept for reference only",
+        gridClass: "facet-grid",
+        items: noPretrendMath,
+      })
+    );
+  }
 }
 
 async function renderMathBoundsTab(container, params) {
@@ -1355,7 +1370,7 @@ async function renderMathBoundsTab(container, params) {
   container.appendChild(
     renderInclusionBox({
       criteria:
-        "Cardinal standing-record scalar bounds from teorth/optimizationproblems with ≥ 4 verified (unstarred) dated improvements and active recent progress (one primary tightening bound per constant). Excludes raw counts of record steps, RH-conditional results, and minimal-verification (*) claims by default.",
+        "Cardinal standing-record scalar bounds from teorth/optimizationproblems with multi-decade pre-AI history, ≥ 4 verified (unstarred) dated improvements, and active recent progress (one primary tightening bound per constant). Excludes raw counts of record steps, RH-conditional results, and minimal-verification (*) claims by default.",
       links: [
         { label: "teorth/optimizationproblems", url: "https://teorth.github.io/optimizationproblems/" },
         { label: "Tao Announcement Post", url: "https://terrytao.wordpress.com/2026/01/22/a-crowdsourced-repository-for-optimization-constants/" },
@@ -1426,7 +1441,7 @@ async function renderOptimizationTab(container, params) {
   container.appendChild(
     renderInclusionBox({
       criteria:
-        "Cardinal performance records on fixed computational benchmarks (training speedup, compressed bytes, Elo strength, MILP runtime/solutions) rather than commit or submission volume.",
+        "Cardinal performance records with human / pre-AI baseline history on fixed computational benchmarks (training speedup, compressed bytes, Elo strength, MILP runtime/solutions) rather than commit or submission volume.",
       links: [
         { label: "modded-nanogpt Speedrun", url: "https://github.com/KellerJordan/modded-nanogpt" },
         { label: "Hutter Prize (enwik9)", url: "http://prize.hutter1.net/" },
