@@ -40,5 +40,24 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Records wall-clock training time (minutes on 8× NVIDIA H100 GPUs) required to train a GPT-2-scale language model to a fixed cross-entropy validation loss target (≤ 3.28) on the FineWeb validation set in the public modded-nanogpt speedrun.",
+    "Starting from Andrej Karpathy's 45.0-minute llm.c baseline in May 2024, each accepted community pull request is timed on identical 8×H100 hardware and logged with date, duration, and attribution (human, AI-assisted, or AI-credited), alongside unvetted open-PR claims kept separate from accepted records.",
+    "In Panelbeater's Curve-Bending views, wall-clock minutes are transformed monotonically upward into speedup factors relative to the 45.0-minute baseline (speedup = 45.0 / minutes), providing a clean cardinal algorithmic efficiency metric with a pre-AI-assisted human baseline before 2026."
+  ],
+  "source_quotes": [
+    {
+      "quote": "This repository hosts the NanoGPT speedrun, in which we (collaboratively|competitively) search for the fastest algorithm to use 8 NVIDIA H100 GPUs to train a language model that attains 3.28 cross-entropy loss on the FineWeb validation set.",
+      "source": "KellerJordan/modded-nanogpt",
+      "location": "README.md",
+      "url": "https://github.com/KellerJordan/modded-nanogpt"
+    },
+    {
+      "quote": "The target (3.28 validation loss on FineWeb) follows Andrej Karpathy's GPT-2 replication in llm.c, which attains that loss after running for 45 minutes.",
+      "source": "KellerJordan/modded-nanogpt",
+      "location": "README.md",
+      "url": "https://github.com/KellerJordan/modded-nanogpt"
+    }
+  ]
 }

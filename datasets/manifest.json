@@ -183,7 +183,35 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Tracks five core financial indicators for the AI ecosystem: annualized revenue run-rates (ARR) for OpenAI and Anthropic, quarterly cash capital expenditure across the five major hyperscalers (Amazon, Alphabet, Microsoft, Meta, Oracle), macro AI investment versus revenue series (Big-4 capex, Nvidia data-center revenue, U.S. Census data-center construction), post-money private valuations for OpenAI, Anthropic, and xAI, and a cross-benchmark inference cost index across frontier models.",
+        "Revenue, capex, topline, and valuation tables are compiled from SEC filings (10-Q/10-K/S-1), press disclosures, U.S. Census construction releases, and Epoch AI transaction records, archived locally from METR's tom-dashboard JSON exports. The inference cost series fits a log-additive model of API benchmark-run cost across 15 benchmarks from tecunningham/eci-benchmark-logodds.",
+        "All series retain raw reported observations without pre-fitted trend overlays so Panelbeater computes growth rates transparently. Users should note that hyperscaler capex reflects total firmwide capital spending (including non-AI logistics or cloud infrastructure), lab ARR represents annualized recent-month run-rates rather than booked GAAP revenue, and private valuations come from heterogeneous primary, secondary, and IPO transactions."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Run rate is a recent month or four weeks scaled to a year, not revenue already booked. Booked calendar-year revenue for the two labs is about $4.1B (2024), about $18B (2025) and about $91B (2026, part forecast), which gives the same growth factors.",
+          "source": "METR tom-dashboard — OpenAI + Anthropic revenue run rate",
+          "location": "revenue.json notes",
+          "url": "https://metr.github.io/tom-dashboard/#finances",
+          "archived_file": "sources/revenue.json"
+        },
+        {
+          "quote": "This is all capital expenditure, not AI only. Amazon's figure covers the whole company, including warehouses and logistics.",
+          "source": "METR tom-dashboard — Hyperscaler capex by company",
+          "location": "capex.json notes",
+          "url": "https://metr.github.io/tom-dashboard/#finances",
+          "archived_file": "sources/capex.json"
+        },
+        {
+          "quote": "Each point is a valuation set at a single transaction, compiled by Epoch AI with a source for each. Between rounds the value is unknown; lines only join the points.",
+          "source": "METR tom-dashboard — AI lab valuations",
+          "location": "valuations.json notes",
+          "url": "https://metr.github.io/tom-dashboard/#finances",
+          "archived_file": "sources/valuations.json"
+        }
+      ]
     },
     {
       "id": "algorithms-nanogpt",
@@ -239,7 +267,26 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Records wall-clock training time (minutes on 8× NVIDIA H100 GPUs) required to train a GPT-2-scale language model to a fixed cross-entropy validation loss target (≤ 3.28) on the FineWeb validation set in the public modded-nanogpt speedrun.",
+        "Starting from Andrej Karpathy's 45.0-minute llm.c baseline in May 2024, each accepted community pull request is timed on identical 8×H100 hardware and logged with date, duration, and attribution (human, AI-assisted, or AI-credited), alongside unvetted open-PR claims kept separate from accepted records.",
+        "In Panelbeater's Curve-Bending views, wall-clock minutes are transformed monotonically upward into speedup factors relative to the 45.0-minute baseline (speedup = 45.0 / minutes), providing a clean cardinal algorithmic efficiency metric with a pre-AI-assisted human baseline before 2026."
+      ],
+      "source_quotes": [
+        {
+          "quote": "This repository hosts the NanoGPT speedrun, in which we (collaboratively|competitively) search for the fastest algorithm to use 8 NVIDIA H100 GPUs to train a language model that attains 3.28 cross-entropy loss on the FineWeb validation set.",
+          "source": "KellerJordan/modded-nanogpt",
+          "location": "README.md",
+          "url": "https://github.com/KellerJordan/modded-nanogpt"
+        },
+        {
+          "quote": "The target (3.28 validation loss on FineWeb) follows Andrej Karpathy's GPT-2 replication in llm.c, which attains that loss after running for 45 minutes.",
+          "source": "KellerJordan/modded-nanogpt",
+          "location": "README.md",
+          "url": "https://github.com/KellerJordan/modded-nanogpt"
+        }
+      ]
     },
     {
       "id": "capability-indices",
@@ -333,7 +380,42 @@
           "sources/audit_gci_v2.png",
           "sources/audit_gci_v1.png"
         ]
-      }
+      },
+      "description": [
+        "Compiles five latent composite AI capability indices built on Item Response Theory (IRT) or logistic benchmark-aggregation methodologies: Epoch AI's Epoch Capabilities Index (ECI), Anthropic's AECI, OpenAI's OECI (OCI), Google DeepMind's General Capability Index (GCI v1 and v2), and METR's Capability Index (MCI).",
+        "Each index is preserved on its native published scale alongside cross-index model overlaps so Panelbeater can linearly align each series to ECI (via overlapping public models) and directly test whether labs' internal indices exhibit different acceleration rates or systematically favor their own models.",
+        "Primary data are extracted offline from archived HTML/JSON publications and PDF safety reports (with visual overlay audits for PDF-digitized GCI figures). Because each organization selects a different mixture of public and private benchmarks—and includes unreleased internal checkpoints on AECI—native scores are not directly commensurable without overlap alignment."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Compare this to a measure of total model capability, like the Epoch Capability Index (ECI) or Anthropic's internal version of the same (AECI), which combines many different capability benchmarks into one scale. The AECI captures progress from pretraining, RL, and whatever else may be invented next.",
+          "source": "Anthropic — Measuring capabilities and pacing the frontier",
+          "location": "HTML essay (Dec 2026)",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "archived_file": "sources/anthropic_pacing.html"
+        },
+        {
+          "quote": "The methodology behind OpenAI ECI (OECI) is very similar to Epoch's methodology, but OECI uses a combination of public benchmarks and OpenAI internal benchmarks. Here, we graph the OECI of 20 publicly released OpenAI models and 28 other models.",
+          "source": "OpenAI — Jagged intelligence / OECI release",
+          "location": "HTML essay",
+          "url": "https://openai.com/",
+          "archived_file": "sources/openai_jagged.html"
+        },
+        {
+          "quote": "We do this by measuring its general capability using GCI v2, our internal General Capability Index modeled on the Epoch Capabilities Index (ECI).",
+          "source": "Google DeepMind — Gemini 4 Carbon Safety Report",
+          "location": "Material Capability Change (MCC) assessment",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+          "archived_file": "sources/gemini_4_carbon.pdf"
+        },
+        {
+          "quote": "For our IRT fits we include TH1.1, TH2, and MirrorCode. We also include a larger set of models. Trend CIs are calculated by bootstrapping over models, families, and runs.",
+          "source": "METR — Q4 2026 Capability Update (MCI)",
+          "location": "metr_mci.json subtitle",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "archived_file": "sources/metr_mci.json"
+        }
+      ]
     },
     {
       "id": "curve-bending-series",
@@ -607,7 +689,34 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Aggregates 26 longitudinal, real-world discovery and progress time series originally compiled in tecunningham/ai-discovery-data across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
+        "Each series is rebuilt deterministically from archived JSON exports preserving native units, event/staircase semantics, and explicit directionality (better = 'up' or 'down') so Panelbeater can display every series monotonically upward with a uniform pre-2026 versus 2026-onwards visual highlight.",
+        "To prevent spurious 'curve-bending' inferences, Panelbeater applies strict editorial filtering on the Overview tab: series must have pre-AI baseline history (excluding AI-era-only series like FrontierMath Open Problems), favor cardinal performance records or fixed-set closures over raw submission counts (excluding arXiv/Crossref/GitHub volume), and prioritize general-purpose ledgers over single-target libraries."
+      ],
+      "source_quotes": [
+        {
+          "quote": "The goal is to track rates of discovery over time across many domains and see whether there has been a recent acceleration; the collection supports LLMs' Contribution to Discovery. A series is included when it has a consistent definition, a usable time axis, and public, rebuildable data. Evidence about AI usage is useful context, but is not required.",
+          "source": "tecunningham/ai-discovery-data",
+          "location": "README.md",
+          "url": "https://github.com/tecunningham/ai-discovery-data"
+        },
+        {
+          "quote": "Every tested build's Elo vs Stockfish 15 on fixed hardware; higher is better",
+          "source": "ai-discovery-data — Stockfish dev builds",
+          "location": "algorithms-stockfish.json subtitle",
+          "url": "https://nextchessmove.com/dev-builds",
+          "archived_file": "sources/algorithms-stockfish.json"
+        },
+        {
+          "quote": "Standing CPU-capped records on the 1 GB corpus; lower total size is better",
+          "source": "ai-discovery-data — Hutter Prize enwik9",
+          "location": "algorithms-enwik9.json subtitle",
+          "url": "https://prize.hutter1.net/",
+          "archived_file": "sources/algorithms-enwik9.json"
+        }
+      ]
     },
     {
       "id": "cyber-curl",
@@ -661,7 +770,26 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Tracks quarterly published security advisories for the curl networking library and CLI tool from 2000 through October 2026, disaggregated by whether the official advisory finder credit carries an explicit AI marker.",
+        "Upstream vulnerability records originate from the curl project's machine-readable security ledger (curl.se/docs/vuln.json) and are aggregated by disclosure quarter via tecunningham/ai-discovery-data.",
+        "Because curl is a single C codebase whose advisory volume can reflect shifting maintainer triage policies, bug-bounty rules, and targeted AI scanning campaigns, Panelbeater treats it as one target-specific software panel on the Cyber tab rather than a standalone headline indicator of ecosystem-wide vulnerability discovery."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Metric: vulnerabilities disclosed per quarter, split by whether the finder credit carries an AI marker. Coverage: 2000–2026, partial through 2026-10-14.",
+          "source": "tecunningham/ai-discovery-data — curl vulnerability disclosures",
+          "location": "problems/cyber-curl/README.md",
+          "url": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/cyber-curl"
+        },
+        {
+          "quote": "Verdict: accelerating — 69 disclosures through 2026-10-14 annualize to roughly 88 against 9 in 2025 and a 13.1/year mean over 2014–2023.",
+          "source": "tecunningham/ai-discovery-data — curl vulnerability disclosures",
+          "location": "problems/cyber-curl/README.md",
+          "url": "https://curl.se/docs/vuln.json"
+        }
+      ]
     },
     {
       "id": "eci-frontier",
@@ -734,7 +862,26 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Contains the Epoch Capabilities Index (ECI) latent capability scores (with 90% credible intervals) for 257 dated AI models alongside 2,895 underlying model-by-benchmark percentage accuracy scores spanning seven domains (Software engineering, Math, Reasoning & games, Agents & computer use, Language & knowledge, Science, and Multimodal).",
+        "Epoch AI fits a logistic Item Response Theory (IRT) model across 30+ diverse evaluations so that each model receives a single scalar capability score on a linear log-odds scale, allowing benchmarks that saturate early (e.g., MMLU) to be stitched seamlessly onto newer frontier evaluations (e.g., FrontierMath, SWE-bench Verified, APEX-Agents).",
+        "Panelbeater vendors the normalized JSON snapshot from tecunningham/eci-benchmark-logodds into models.csv and scores.csv to power the Benchmarks ECI log-odds frontier plot (mapping ECI onto the median benchmark log-odds scale), domain-grouped benchmark facets, and per-lab capability panels."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Frontier over time. Frontier ECI with the benchmark scores behind it, in log-odds.",
+          "source": "tecunningham/eci-benchmark-logodds (ECI Explorer)",
+          "location": "README.md",
+          "url": "https://github.com/tecunningham/eci-benchmark-logodds"
+        },
+        {
+          "quote": "The Epoch Capabilities Index (ECI) is widely used to measure the progress trend in general AI capabilities.",
+          "source": "OpenAI / Epoch AI ECI reference",
+          "location": "Epoch AI ECI benchmark page",
+          "url": "https://epoch.ai/benchmarks/eci"
+        }
+      ]
     },
     {
       "id": "econ-forecasts",
@@ -1023,7 +1170,35 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Catalogs quantitative and qualitative medium-term macroeconomic forecasts of AI's impact on economic growth—measuring excess annual growth in GDP, Gross World Product (GWP), total factor productivity (TFP/MFP), or labor productivity over a non-AI baseline—paired with historical general-purpose-technology benchmarks (electricity, ICT, steam, industrial revolution).",
+        "Entries cover academic economists (Acemoglu, Aghion & Bunel, Korinek & Suh, Jones, Nordhaus), central banks and fiscal authorities (CBO, OBR, PWBM, BIS, IMF, OECD), investment banks and consultancies (Goldman Sachs, McKinsey, PwC, Vanguard), expert surveys, and AI lab scenario essays. Twenty primary PDFs and HTML documents are archived locally under sources/ with SHA-256 checksums.",
+        "Every quantitative forecast in catalog.json preserves its original stated metric, horizon, point/range estimate, forecast type (central estimate vs. scenario/upper bound), and verbatim supporting quote, enabling Panelbeater to normalize annual growth rates transparently without erasing methodological differences between level-shift and growth-rate projections."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Hover any point for the source, its stated range, and a supporting quote. Filled markers are the author’s own forecast or an institution’s central projection; open markers are scenarios, model simulations, illustrations, possibilities and aspirational targets",
+          "source": "Tom Cunningham — Forecasts of AI's Effect on Economic Growth",
+          "location": "Figure 1 caption",
+          "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+          "archived_file": "sources/cunningham_2025_seed_post.html"
+        },
+        {
+          "quote": "widespread adoption of generative AI could raise overall labor productivity growth by around 1.5pp/year (vs. a recent 1.5% average growth pace)",
+          "source": "Goldman Sachs (Briggs & Kodnani 2023) — cited in econ-forecasts/catalog.json",
+          "location": "catalog.json quantitative entry",
+          "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+          "archived_file": "catalog.json"
+        },
+        {
+          "quote": "Generative AI could enable labor productivity growth of 0.1 to 0.6 percent annually through 2040",
+          "source": "McKinsey Global Institute (2023) — cited in econ-forecasts/catalog.json",
+          "location": "catalog.json quantitative entry",
+          "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+          "archived_file": "sources/cunningham_2025_seed_post.html"
+        }
+      ]
     },
     {
       "id": "forecastbench-error",
@@ -1102,7 +1277,26 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Tracks out-of-sample probabilistic forecasting accuracy and Brier scores for dated baseline LLMs and tournament AI forecasting systems relative to human Superforecaster and Public medians on ForecastBench.",
+        "Maintained by the Forecasting Research Institute (FRI), ForecastBench evaluates models continuously on newly resolving real-world questions split into live prediction-market questions (Polymarket, Metaculus, Manifold, Kalshi) and statistical dataset questions (FRED, ACLED, Wikipedia, Yahoo Finance), preventing training-set contamination.",
+        "Panelbeater ingests the official baseline and tournament leaderboard CSVs together with FRI's parity-date estimates, displaying both difficulty-adjusted accuracy (upward = better) and inverted Brier error so AI progress can be anchored directly against human forecaster benchmarks."
+      ],
+      "source_quotes": [
+        {
+          "quote": "A dynamic, contamination-free benchmark of LLM forecasting accuracy with human comparison groups, serving as a valuable proxy for general intelligence.",
+          "source": "Forecasting Research Institute — ForecastBench",
+          "location": "forecastbench/README.md",
+          "url": "https://github.com/forecastingresearch/forecastbench"
+        },
+        {
+          "quote": "Leaderboards and datasets are updated nightly and available at github.com/forecastingresearch/forecastbench-datasets.",
+          "source": "Forecasting Research Institute — ForecastBench",
+          "location": "forecastbench/README.md",
+          "url": "https://github.com/forecastingresearch/forecastbench-datasets"
+        }
+      ]
     },
     {
       "id": "lab-rd-metrics",
@@ -1228,7 +1422,35 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Captures internal AI R&D input and productivity series for frontier labs—principally Anthropic's annualized R&D expenditure, P&L operating lines, estimated compute versus non-compute R&D split, cash versus stock-based personnel costs, and internal staff self-reported AI coding/R&D productivity uplift multipliers.",
+        "Financial R&D lines derive from Anthropic's amended S-1 disclosures archived via METR's tom-dashboard JSON exports, while staff uplift estimates digitize METR's published tracking of Anthropic internal surveys and Slack polls across 2025–2026.",
+        "Users should interpret the compute split as an upper-bound accounting residual (total compute minus cost of revenue, since filings treat compute as a shared pool across training, research, and internal Claude use) and treat self-reported uplift polls as noisy, method-shifting subjective estimates rather than controlled RCTs."
+      ],
+      "source_quotes": [
+        {
+          "quote": "The filing defines R&D as mainly compute for model development, research and internal usage workloads, plus personnel, software and overhead.",
+          "source": "METR tom-dashboard — Anthropic R&D spend & cost of revenue",
+          "location": "rd-run-rate.json notes",
+          "url": "https://metr.github.io/tom-dashboard/#anthropic",
+          "archived_file": "sources/rd-run-rate.json"
+        },
+        {
+          "quote": "This split is our estimate, not a figure in the filing. R&D compute is derived as total compute and infrastructure expense minus cost of revenue. It is an upper bound because cost of revenue is not all compute and because free-tier compute is booked in sales and marketing.",
+          "source": "METR tom-dashboard — Anthropic R&D: compute vs non-compute",
+          "location": "rd-composition.json notes",
+          "url": "https://metr.github.io/tom-dashboard/#anthropic",
+          "archived_file": "sources/rd-composition.json"
+        },
+        {
+          "quote": "The method changes along the series: two targeted surveys asking about hours saved, two asking about percentage increase, then broad Slack polls.",
+          "source": "METR tom-dashboard — Anthropic staff self-reported uplift",
+          "location": "uplift.json notes",
+          "url": "https://metr.github.io/tom-dashboard/#anthropic",
+          "archived_file": "sources/uplift.json"
+        }
+      ]
     },
     {
       "id": "math-bounds-tao",
@@ -1304,7 +1526,27 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Tracks chronological standing-record cardinal scalar bounds for 21 prominent mathematical optimization constants—such as the matrix multiplication exponent ω (C_15a), the Riemann zeta zero-free region constant (C_8a), the cap set constant (C_4a), and Erdős's minimum overlap constant (C_1b)—sourced from Terence Tao's crowdsourced teorth/optimizationproblems repository.",
+        "Each constant is archived verbatim as its markdown definition page at a pinned repository commit and parsed offline using the exact same verified-versus-starred (`*`) distinction used by Tao's upstream scripts/bounds.py: unstarred records reflect formally verified or peer-reviewed improvements, whereas starred claims indicate minimal verification.",
+        "Panelbeater selects constants with multi-decade pre-AI history, at least four verified dated improvements, and active recent progress, plotting the actual cardinal bound value (inverted upward when lower bounds are tighter) rather than raw counts of record steps, and excluding minimal-verification (*) entries by default."
+      ],
+      "source_quotes": [
+        {
+          "quote": "A curated collection of optimization constants C in mathematics, often arising from solving a variational problem, or finding the best constant in a functional inequality. This repository is focused on recording the best known upper and lower bounds on constants that have an active literature, and encourages crowdsourced contributions and updates.",
+          "source": "Terence Tao et al. — teorth/optimizationproblems",
+          "location": "README.md",
+          "url": "https://github.com/teorth/optimizationproblems"
+        },
+        {
+          "quote": "We define $C\\_{15a}$ to be the matrix multiplication exponent $\\omega$, the smallest real number such that two $n \\times n$ matrices over a field can be multiplied using $O(n^{\\omega + o(1)})$ arithmetic operations.",
+          "source": "teorth/optimizationproblems — Constant 15a",
+          "location": "constants/15a.md (archived at commit 0738bcaf07)",
+          "url": "https://teorth.github.io/optimizationproblems/constants/15a.html",
+          "archived_file": "sources/teorth_optimizationproblems_selected.json"
+        }
+      ]
     },
     {
       "id": "math-erdos",
@@ -1371,7 +1613,20 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Records monthly stocks of solved and Lean-formalized Erdős problems from August 2025 through December 2026, extracted directly from the git commit history of data/problems.yaml in the community-maintained teorth/erdosproblems repository (mirroring erdosproblems.com).",
+        "Because contributors continuously transcribe older, already-solved Erdős problems into the database (expanding the full catalogue from 992 to 1,221 problems), raw full-catalogue counts conflate genuine new mathematical resolutions with archival transcription. Panelbeater therefore computes exact fixed-cohort series holding the initial N=992 problem numbers present on 2025-08-31 constant across all 17 monthly snapshots.",
+        "Both fixed-cohort and expanding-catalogue totals are preserved in data.csv alongside the exact commit SHA for each monthly snapshot; Panelbeater defaults to the fixed N=992 cohort on Overview and Math Problems so post-2025 movement reflects status changes on an unchanging problem set."
+      ],
+      "source_quotes": [
+        {
+          "quote": "A community database for the problems on the erdosproblems.com site. The table below is auto-generated from the YAML file data/problems.yaml, which is the \"ground truth\" for this data as far as this repository is concerned.",
+          "source": "teorth/erdosproblems",
+          "location": "README.md",
+          "url": "https://github.com/teorth/erdosproblems"
+        }
+      ]
     },
     {
       "id": "metr-time-horizon",
@@ -1524,7 +1779,28 @@
         "audit_artifacts": [
           "sources/audit_aisi_cyber.png"
         ]
-      }
+      },
+      "description": [
+        "Compiles 17 autonomous task-completion time-horizon metrics measuring the human-equivalent task duration (in minutes, at 50% or 80% success probability) that dated AI models can complete reliably across software engineering, ML research, cyber CTF, mathematics, science, desktop GUI, robotics, and autonomous driving.",
+        "Primary data combine METR's official benchmark_results_1_1.yaml, METR's Q4 2026 Capability Update JSON releases (pooled TH1.1+TH2, TH2 verifiable, MirrorCode CLI replication, High-Lifecycle-Cost tasks, OpenAI internal delegated research), UK AISI autonomous cyber CTF horizons, and METR's Cross-Domain Suite (SWE-bench Verified, LiveCodeBench, MATH, Mock AIME, GPQA Diamond, OSWorld, WebArena, RLBench, Tesla FSD).",
+        "For every metric, Panelbeater fits log-linear doubling times over comparable windows (defaulting to the trailing 12 months of each suite, with toggles for 2024+ frontier and full span) so readers can compare whether doubling times are shortening across verifiable versus open-ended domains."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Across TH1.1 and TH2 we find that capabilities are still increasing quickly, doubling roughly every 3.6 months.",
+          "source": "METR — Q4 2026 Capability Update",
+          "location": "pooled_th11_th2_p50.json title",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "archived_file": "sources/q4_2026/pooled_th11_th2_p50.json"
+        },
+        {
+          "quote": "TH2 does not contain many short tasks, so to constrain its logistic fits we add short (<10m) TH1.1 tasks to TH2 in this figure. We also show trends on MirrorCode, another verifiable task distribution. Trends are fit to frontier models.",
+          "source": "METR — Q4 2026 Capability Update",
+          "location": "separate_suites_p50.json title & subtitle",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+          "archived_file": "sources/q4_2026/separate_suites_p50.json"
+        }
+      ]
     },
     {
       "id": "perplexity-metrics",
@@ -1639,7 +1915,28 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Assembles three distinct, non-pooled pretraining compression loss series measuring base-model language modeling progress over time: (1) OpenAI's log-perplexity on a fixed internal codebase snapshot (plus Microsoft MAI base models evaluated on the identical snapshot and tokenizer, and optional ANPI/Tu proxy estimates), (2) Anthropic's December 2026 internal codebase pretraining loss across 22 released and 3 unreleased internal models, and (3) UncheatableEval's October 2026 tokenizer-invariant bits-per-byte (BPB) across 48 open-weight base models.",
+        "Because each lab evaluates on its own private corpus and tokenizer, OpenAI nats/token (~0.70–1.00) and Anthropic codebase loss (~0.22–0.32) live on completely different numerical scales and are always plotted in separate aligned panels alongside open-weight UncheatableEval BPB.",
+        "Pairing pretraining loss against ECI and AECI reveals how post-training RL can raise downstream capability at flat base-model loss (e.g., o1/o3 and Claude 3.5→3.7 Sonnet), while renewed pretraining loss drops in 2026 lift both loss and composite capability simultaneously."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase. Lower is better. Microsoft's models were evaluated on the same set, with the same tokenizer, with OpenAI's permission.",
+          "source": "METR tom-dashboard — Pretraining loss, OpenAI code eval",
+          "location": "perplexity.json subtitle",
+          "url": "https://metr.github.io/tom-dashboard/#overview",
+          "archived_file": "sources/perplexity.json"
+        },
+        {
+          "quote": "The two labs’ pretraining loss curves have rather different shapes, but, as can be seen below, the labs’ best released models have stayed within about 10 points of each other on the AECI. That is an early sign that loss alone does not determine capability. Claude 3.5, 3.6, and 3.7 Sonnet follow the same pattern: they have near-identical pretraining losses, but their AECI scores differ (130, 133, and 140, respectively).",
+          "source": "Anthropic — Measuring capabilities and pacing the frontier",
+          "location": "HTML essay (Dec 2026)",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "archived_file": "sources/anthropic_pacing.html"
+        }
+      ]
     },
     {
       "id": "persuasion-rcts",
@@ -2059,7 +2356,28 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Relational database of randomized controlled trials (RCTs) measuring AI persuasion across five normalized tables (papers, experiments, experimental arms, effect estimates, and model metadata), linking treatment effects on attitudes, behavioral intentions, and real-world behaviors (such as petition signing and charitable donations) to exact experimental fielding dates and model release dates.",
+        "Effect estimates are extracted offline from 27 locally archived primary sources—including peer-reviewed PMC XMLs, arXiv v2 HTML/PDFs, LaTeX regression tables, replication CSVs (Anthropic 2024, Hackenburg Scaling 2025, Hackenburg Levers 2025, Hackenburg Actions 2026, Hackenburg Expert 2026, Bai 2025, Salvi 2025, Lin 2025, Velez 2026, Caffier 2026, Costello 2024/2026), and Hölbling et al.'s (2025) meta-analysis replication repository.",
+        "Following strict meta-analytic conventions, positive effects always denote greater persuasion in the AI condition; distinct estimands (AI vs. ordinary human, AI vs. expert human, AI vs. neutral control, AI vs. AI variant) are never pooled together; fielding dates are never substituted with publication dates; and preprints, errata (e.g., Costello 2024), and unverified transcriptions are explicitly flagged."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Here, in a series of four preregistered experiments (n = 18,978 conversations from 6,923 people), we pitted AI systems against a range of human persuaders, including laypeople, winners of a separately preregistered four-round online persuasion tournament, professional canvassers, and world championship debaters. We found that AI systems were reliably more persuasive than expert humans",
+          "source": "Hackenburg et al. (2026) — AI out-persuades expert humans in text-based dialogue",
+          "location": "Abstract (arXiv:2606.16475v2)",
+          "url": "https://arxiv.org/html/2606.16475v2",
+          "archived_file": "sources/hackenburg_expert_2026.html"
+        },
+        {
+          "quote": "Across three pre-registered experiments (total N = 4829), participants who read persuasive messages generated by LLMs showed significantly more attitude change across a range of policies - including polarized policies, like an assault weapons ban, a carbon tax, and a paid parental-leave program",
+          "source": "Bai et al. (2025) — LLM-generated messages can persuade humans on policy issues",
+          "location": "Abstract (Nature Communications)",
+          "url": "https://doi.org/10.1038/s41467-025-61345-5",
+          "archived_file": "sources/bai_2025_pmc.xml"
+        }
+      ]
     },
     {
       "id": "rnd-goldmine",
@@ -2292,7 +2610,28 @@
           }
         ],
         "audit_artifacts": []
-      }
+      },
+      "description": [
+        "Brings together 18 canonical empirical scaling curves relating cumulative research or production effort to cumulative technological progress across two classic economic frameworks: 9 Jones-law / Bloom et al. (2020) research-investment domains (Moore's law, Corn, Soybeans, Cotton, Wheat, Cancer, Heart Disease, Pharmaceutical NMEs, and U.S. Aggregate TFP) and 9 Wright's-law experience-curve technologies from the Santa Fe Institute Performance Curve Database (Photovoltaics, Transistors, DRAM, Hard Disk Drives, Laser Diodes, Ford Model-T, Primary Aluminum, LDPE, and Offshore Wind/Ethanol-class industrial technologies).",
+        "All 9 Bloom et al. series are rebuilt deterministically offline from the archived Stanford AER MATLAB replication scripts (WageEducation.m, IntelGraph.m, SeedYields.m, HeartDisease.m, Cancer.m, NMEGraph.m, AggregateBLSIPP.m), measuring effective researchers (nominal R&D deflated by college-educated scientist wages) or scientific publications against physical or economic progress. All 9 Wright's-law series come from archived Santa Fe PCDB JSON records measuring cumulative output against inverse inflation-adjusted unit cost.",
+        "In Panelbeater's R&D dashboard, log-log plots enforce exact 1:1 equal-decade geometry so a 45° slope corresponds to unit elasticity (β = 1 in the Jones goldmine model Ȧ = R·A^(1−β)), with each series also inspectable as indexed time series and paired with outlier-aware zoomed panels."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Basic Idea TFP calculation using BLS's decadal TFP growth numbers",
+          "source": "Bloom, Jones, Van Reenen & Webb (2020) — AER Replication Package",
+          "location": "AggregateBLSIPP.m & WageEducation.m header notes",
+          "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+          "archived_file": "sources/bloom/AggregateBLSIPP.m"
+        },
+        {
+          "quote": "See HeartDisease/Mortality1968-2015_65-74.txt for mortality rate data from CDC Wonder.",
+          "source": "Bloom, Jones, Van Reenen & Webb (2020) — AER Replication Package",
+          "location": "HeartDisease.m header notes",
+          "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+          "archived_file": "sources/bloom/HeartDisease.m"
+        }
+      ]
     }
   ]
 }

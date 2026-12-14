@@ -58,5 +58,25 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Tracks chronological standing-record cardinal scalar bounds for 21 prominent mathematical optimization constants—such as the matrix multiplication exponent ω (C_15a), the Riemann zeta zero-free region constant (C_8a), the cap set constant (C_4a), and Erdős's minimum overlap constant (C_1b)—sourced from Terence Tao's crowdsourced teorth/optimizationproblems repository.",
+    "Each constant is archived verbatim as its markdown definition page at a pinned repository commit and parsed offline using the exact same verified-versus-starred (`*`) distinction used by Tao's upstream scripts/bounds.py: unstarred records reflect formally verified or peer-reviewed improvements, whereas starred claims indicate minimal verification.",
+    "Panelbeater selects constants with multi-decade pre-AI history, at least four verified dated improvements, and active recent progress, plotting the actual cardinal bound value (inverted upward when lower bounds are tighter) rather than raw counts of record steps, and excluding minimal-verification (*) entries by default."
+  ],
+  "source_quotes": [
+    {
+      "quote": "A curated collection of optimization constants C in mathematics, often arising from solving a variational problem, or finding the best constant in a functional inequality. This repository is focused on recording the best known upper and lower bounds on constants that have an active literature, and encourages crowdsourced contributions and updates.",
+      "source": "Terence Tao et al. — teorth/optimizationproblems",
+      "location": "README.md",
+      "url": "https://github.com/teorth/optimizationproblems"
+    },
+    {
+      "quote": "We define $C\\_{15a}$ to be the matrix multiplication exponent $\\omega$, the smallest real number such that two $n \\times n$ matrices over a field can be multiplied using $O(n^{\\omega + o(1)})$ arithmetic operations.",
+      "source": "teorth/optimizationproblems — Constant 15a",
+      "location": "constants/15a.md (archived at commit 0738bcaf07)",
+      "url": "https://teorth.github.io/optimizationproblems/constants/15a.html",
+      "archived_file": "sources/teorth_optimizationproblems_selected.json"
+    }
+  ]
 }

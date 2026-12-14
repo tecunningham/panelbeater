@@ -41,5 +41,26 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Brings together 18 canonical empirical scaling curves relating cumulative research or production effort to cumulative technological progress across two classic economic frameworks: 9 Jones-law / Bloom et al. (2020) research-investment domains (Moore's law, Corn, Soybeans, Cotton, Wheat, Cancer, Heart Disease, Pharmaceutical NMEs, and U.S. Aggregate TFP) and 9 Wright's-law experience-curve technologies from the Santa Fe Institute Performance Curve Database (Photovoltaics, Transistors, DRAM, Hard Disk Drives, Laser Diodes, Ford Model-T, Primary Aluminum, LDPE, and Offshore Wind/Ethanol-class industrial technologies).",
+    "All 9 Bloom et al. series are rebuilt deterministically offline from the archived Stanford AER MATLAB replication scripts (WageEducation.m, IntelGraph.m, SeedYields.m, HeartDisease.m, Cancer.m, NMEGraph.m, AggregateBLSIPP.m), measuring effective researchers (nominal R&D deflated by college-educated scientist wages) or scientific publications against physical or economic progress. All 9 Wright's-law series come from archived Santa Fe PCDB JSON records measuring cumulative output against inverse inflation-adjusted unit cost.",
+    "In Panelbeater's R&D dashboard, log-log plots enforce exact 1:1 equal-decade geometry so a 45° slope corresponds to unit elasticity (β = 1 in the Jones goldmine model Ȧ = R·A^(1−β)), with each series also inspectable as indexed time series and paired with outlier-aware zoomed panels."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Basic Idea TFP calculation using BLS's decadal TFP growth numbers",
+      "source": "Bloom, Jones, Van Reenen & Webb (2020) — AER Replication Package",
+      "location": "AggregateBLSIPP.m & WageEducation.m header notes",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "archived_file": "sources/bloom/AggregateBLSIPP.m"
+    },
+    {
+      "quote": "See HeartDisease/Mortality1968-2015_65-74.txt for mortality rate data from CDC Wonder.",
+      "source": "Bloom, Jones, Van Reenen & Webb (2020) — AER Replication Package",
+      "location": "HeartDisease.m header notes",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "archived_file": "sources/bloom/HeartDisease.m"
+    }
+  ]
 }

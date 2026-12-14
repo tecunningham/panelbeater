@@ -43,5 +43,18 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Records monthly stocks of solved and Lean-formalized Erdős problems from August 2025 through December 2026, extracted directly from the git commit history of data/problems.yaml in the community-maintained teorth/erdosproblems repository (mirroring erdosproblems.com).",
+    "Because contributors continuously transcribe older, already-solved Erdős problems into the database (expanding the full catalogue from 992 to 1,221 problems), raw full-catalogue counts conflate genuine new mathematical resolutions with archival transcription. Panelbeater therefore computes exact fixed-cohort series holding the initial N=992 problem numbers present on 2025-08-31 constant across all 17 monthly snapshots.",
+    "Both fixed-cohort and expanding-catalogue totals are preserved in data.csv alongside the exact commit SHA for each monthly snapshot; Panelbeater defaults to the fixed N=992 cohort on Overview and Math Problems so post-2025 movement reflects status changes on an unchanging problem set."
+  ],
+  "source_quotes": [
+    {
+      "quote": "A community database for the problems on the erdosproblems.com site. The table below is auto-generated from the YAML file data/problems.yaml, which is the \"ground truth\" for this data as far as this repository is concerned.",
+      "source": "teorth/erdosproblems",
+      "location": "README.md",
+      "url": "https://github.com/teorth/erdosproblems"
+    }
+  ]
 }

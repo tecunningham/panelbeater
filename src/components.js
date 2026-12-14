@@ -233,9 +233,45 @@ async function exportFigurePng(frameEl, filenameBase, title, subtitle, provenanc
   }
 }
 
+export function renderSourceQuotes(quotes = [], datasetId = "") {
+  if (!quotes || !quotes.length) return null;
+  return el(
+    "div",
+    { class: "source-quotes" },
+    quotes.map((q) =>
+      el(
+        "blockquote",
+        { class: "source-quote" },
+        el("p", { class: "source-quote-text" }, `“${q.quote}”`),
+        el(
+          "footer",
+          { class: "source-quote-cite" },
+          "— ",
+          q.url
+            ? el("a", { href: q.url, target: "_blank", rel: "noopener" }, q.source)
+            : el("span", {}, q.source),
+          q.location ? ` (${q.location})` : "",
+          q.archived_file && datasetId
+            ? [
+                " · ",
+                el(
+                  "a",
+                  { href: datasetGithubUrl(datasetId, q.archived_file), target: "_blank", rel: "noopener" },
+                  q.archived_file
+                ),
+              ]
+            : null
+        )
+      )
+    )
+  );
+}
+
 export function renderLineageDrawer(meta, datasetId) {
   if (!meta) return null;
   const ghUrl = datasetGithubUrl(datasetId);
+  const descParas = Array.isArray(meta.description) ? meta.description : [];
+  const quotes = Array.isArray(meta.source_quotes) ? meta.source_quotes : [];
   return el(
     "details",
     { class: "lineage-drawer" },
@@ -243,8 +279,23 @@ export function renderLineageDrawer(meta, datasetId) {
       "summary",
       {},
       el("span", {}, `Data lineage · /datasets/${datasetId}/`),
-      el("span", { class: "summary-hint" }, `as of ${meta.as_of} · expand`)
+      el("span", { class: "summary-hint" }, `as of ${meta.as_of}${quotes.length ? ` · ${quotes.length} source quote${quotes.length > 1 ? "s" : ""}` : ""} · expand`)
     ),
+    descParas.length
+      ? el(
+          "div",
+          { class: "lineage-desc" },
+          descParas.map((p) => el("p", {}, p))
+        )
+      : null,
+    quotes.length
+      ? el(
+          "div",
+          { class: "lineage-quotes-block" },
+          el("div", { class: "lineage-subhead" }, "Primary-source quotes"),
+          renderSourceQuotes(quotes, datasetId)
+        )
+      : null,
     el(
       "dl",
       { class: "lineage-grid" },

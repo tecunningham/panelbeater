@@ -15,7 +15,7 @@
   "limitations": [
     "Cross-domain horizons from METR (Jul 2025) use imputed logistic slopes (0.60) where only aggregate benchmark scores were available and end in mid-2025.",
     "UK AISI cyber p80 horizons are evaluated under a 2.5M token cap; Claude Mythos Preview and GPT-5.5 saturate the 6 longest (>8h) tasks.",
-    "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6\u20137 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites."
+    "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6–7 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites."
   ],
   "dashboards": [
     "benchmarks",
@@ -39,5 +39,26 @@
     "audit_artifacts": [
       "sources/audit_aisi_cyber.png"
     ]
-  }
+  },
+  "description": [
+    "Compiles 17 autonomous task-completion time-horizon metrics measuring the human-equivalent task duration (in minutes, at 50% or 80% success probability) that dated AI models can complete reliably across software engineering, ML research, cyber CTF, mathematics, science, desktop GUI, robotics, and autonomous driving.",
+    "Primary data combine METR's official benchmark_results_1_1.yaml, METR's Q4 2026 Capability Update JSON releases (pooled TH1.1+TH2, TH2 verifiable, MirrorCode CLI replication, High-Lifecycle-Cost tasks, OpenAI internal delegated research), UK AISI autonomous cyber CTF horizons, and METR's Cross-Domain Suite (SWE-bench Verified, LiveCodeBench, MATH, Mock AIME, GPQA Diamond, OSWorld, WebArena, RLBench, Tesla FSD).",
+    "For every metric, Panelbeater fits log-linear doubling times over comparable windows (defaulting to the trailing 12 months of each suite, with toggles for 2024+ frontier and full span) so readers can compare whether doubling times are shortening across verifiable versus open-ended domains."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Across TH1.1 and TH2 we find that capabilities are still increasing quickly, doubling roughly every 3.6 months.",
+      "source": "METR — Q4 2026 Capability Update",
+      "location": "pooled_th11_th2_p50.json title",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "archived_file": "sources/q4_2026/pooled_th11_th2_p50.json"
+    },
+    {
+      "quote": "TH2 does not contain many short tasks, so to constrain its logistic fits we add short (<10m) TH1.1 tasks to TH2 in this figure. We also show trends on MirrorCode, another verifiable task distribution. Trends are fit to frontier models.",
+      "source": "METR — Q4 2026 Capability Update",
+      "location": "separate_suites_p50.json title & subtitle",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "archived_file": "sources/q4_2026/separate_suites_p50.json"
+    }
+  ]
 }

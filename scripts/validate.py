@@ -87,6 +87,26 @@ def validate_dataset(ds_dir: Path) -> tuple[dict | None, list[str]]:
     if not isinstance(meta.get("limitations"), list):
         errors.append(f"{ds_id}: 'limitations' must be a list of strings")
 
+    desc = meta.get("description")
+    if not isinstance(desc, list) or len(desc) < 2 or not all(isinstance(p, str) and p.strip() for p in desc):
+        errors.append(f"{ds_id}: 'description' must be a list of at least 2 non-empty paragraphs")
+
+    quotes = meta.get("source_quotes")
+    if not isinstance(quotes, list) or not quotes:
+        errors.append(f"{ds_id}: 'source_quotes' must be a non-empty list of verbatim quote objects")
+    else:
+        for idx, q in enumerate(quotes):
+            if not isinstance(q, dict):
+                errors.append(f"{ds_id}: source_quotes[{idx}] must be an object")
+                continue
+            for qfield in ("quote", "source", "location", "url"):
+                if not isinstance(q.get(qfield), str) or not q[qfield].strip():
+                    errors.append(f"{ds_id}: source_quotes[{idx}] missing or empty '{qfield}'")
+            arch = q.get("archived_file")
+            if arch:
+                if not (ds_dir / arch).is_file():
+                    errors.append(f"{ds_id}: source_quotes[{idx}] archived_file '{arch}' does not exist")
+
     dashboards = meta.get("dashboards")
     if not isinstance(dashboards, list) or not dashboards:
         errors.append(f"{ds_id}: 'dashboards' must be a non-empty list")

@@ -55,5 +55,24 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Contains the Epoch Capabilities Index (ECI) latent capability scores (with 90% credible intervals) for 257 dated AI models alongside 2,895 underlying model-by-benchmark percentage accuracy scores spanning seven domains (Software engineering, Math, Reasoning & games, Agents & computer use, Language & knowledge, Science, and Multimodal).",
+    "Epoch AI fits a logistic Item Response Theory (IRT) model across 30+ diverse evaluations so that each model receives a single scalar capability score on a linear log-odds scale, allowing benchmarks that saturate early (e.g., MMLU) to be stitched seamlessly onto newer frontier evaluations (e.g., FrontierMath, SWE-bench Verified, APEX-Agents).",
+    "Panelbeater vendors the normalized JSON snapshot from tecunningham/eci-benchmark-logodds into models.csv and scores.csv to power the Benchmarks ECI log-odds frontier plot (mapping ECI onto the median benchmark log-odds scale), domain-grouped benchmark facets, and per-lab capability panels."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Frontier over time. Frontier ECI with the benchmark scores behind it, in log-odds.",
+      "source": "tecunningham/eci-benchmark-logodds (ECI Explorer)",
+      "location": "README.md",
+      "url": "https://github.com/tecunningham/eci-benchmark-logodds"
+    },
+    {
+      "quote": "The Epoch Capabilities Index (ECI) is widely used to measure the progress trend in general AI capabilities.",
+      "source": "OpenAI / Epoch AI ECI reference",
+      "location": "Epoch AI ECI benchmark page",
+      "url": "https://epoch.ai/benchmarks/eci"
+    }
+  ]
 }

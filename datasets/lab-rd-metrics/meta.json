@@ -40,5 +40,33 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Captures internal AI R&D input and productivity series for frontier labs—principally Anthropic's annualized R&D expenditure, P&L operating lines, estimated compute versus non-compute R&D split, cash versus stock-based personnel costs, and internal staff self-reported AI coding/R&D productivity uplift multipliers.",
+    "Financial R&D lines derive from Anthropic's amended S-1 disclosures archived via METR's tom-dashboard JSON exports, while staff uplift estimates digitize METR's published tracking of Anthropic internal surveys and Slack polls across 2025–2026.",
+    "Users should interpret the compute split as an upper-bound accounting residual (total compute minus cost of revenue, since filings treat compute as a shared pool across training, research, and internal Claude use) and treat self-reported uplift polls as noisy, method-shifting subjective estimates rather than controlled RCTs."
+  ],
+  "source_quotes": [
+    {
+      "quote": "The filing defines R&D as mainly compute for model development, research and internal usage workloads, plus personnel, software and overhead.",
+      "source": "METR tom-dashboard — Anthropic R&D spend & cost of revenue",
+      "location": "rd-run-rate.json notes",
+      "url": "https://metr.github.io/tom-dashboard/#anthropic",
+      "archived_file": "sources/rd-run-rate.json"
+    },
+    {
+      "quote": "This split is our estimate, not a figure in the filing. R&D compute is derived as total compute and infrastructure expense minus cost of revenue. It is an upper bound because cost of revenue is not all compute and because free-tier compute is booked in sales and marketing.",
+      "source": "METR tom-dashboard — Anthropic R&D: compute vs non-compute",
+      "location": "rd-composition.json notes",
+      "url": "https://metr.github.io/tom-dashboard/#anthropic",
+      "archived_file": "sources/rd-composition.json"
+    },
+    {
+      "quote": "The method changes along the series: two targeted surveys asking about hours saved, two asking about percentage increase, then broad Slack polls.",
+      "source": "METR tom-dashboard — Anthropic staff self-reported uplift",
+      "location": "uplift.json notes",
+      "url": "https://metr.github.io/tom-dashboard/#anthropic",
+      "archived_file": "sources/uplift.json"
+    }
+  ]
 }

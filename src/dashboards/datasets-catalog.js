@@ -1,4 +1,4 @@
-import { el } from "../components.js";
+import { el, renderSourceQuotes } from "../components.js";
 import { datasetFileUrl, datasetGithubUrl, getManifest } from "../data.js";
 import { buildHash } from "../router.js";
 
@@ -16,7 +16,7 @@ export async function renderDatasetsCatalog(container) {
         el(
           "p",
           { class: "page-desc" },
-          `${manifest.dataset_count} vendored datasets under /datasets/<id>/ validated by scripts/validate.py. Each file is directly downloadable and linked to its upstream source.`
+          `${manifest.dataset_count} vendored datasets under /datasets/<id>/ validated by scripts/validate.py. Each dataset includes multi-paragraph documentation, verbatim primary-source quotes, archived originals, and downloadable CSVs.`
         )
       )
     )
@@ -36,7 +36,7 @@ export async function renderDatasetsCatalog(container) {
             "tr",
             {},
             el("th", {}, "Dataset ID"),
-            el("th", {}, "Title & Metric"),
+            el("th", {}, "Title, Description & Primary Quotes"),
             el("th", {}, "Coverage / As of"),
             el("th", {}, "Used in"),
             el("th", {}, "Files & Lineage")
@@ -58,7 +58,28 @@ export async function renderDatasetsCatalog(container) {
                 "td",
                 {},
                 el("div", { style: { fontWeight: 600 } }, ds.title),
-                el("div", { style: { color: "var(--muted)", fontSize: "12.5px", marginTop: "2px" } }, ds.metric)
+                el("div", { style: { color: "var(--muted)", fontSize: "12.5px", marginTop: "2px" } }, ds.metric),
+                (ds.description && ds.description.length) || (ds.source_quotes && ds.source_quotes.length)
+                  ? el(
+                      "details",
+                      { class: "catalog-notes" },
+                      el(
+                        "summary",
+                        {},
+                        `Notes & primary quotes (${(ds.description || []).length} paragraphs · ${(ds.source_quotes || []).length} quote${(ds.source_quotes || []).length === 1 ? "" : "s"})`
+                      ),
+                      ds.description && ds.description.length
+                        ? el(
+                            "div",
+                            { class: "lineage-desc" },
+                            ds.description.map((p) => el("p", {}, p))
+                          )
+                        : null,
+                      ds.source_quotes && ds.source_quotes.length
+                        ? renderSourceQuotes(ds.source_quotes, ds.id)
+                        : null
+                    )
+                  : null
               ),
               el(
                 "td",

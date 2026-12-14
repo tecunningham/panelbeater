@@ -47,5 +47,33 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Catalogs quantitative and qualitative medium-term macroeconomic forecasts of AI's impact on economic growth—measuring excess annual growth in GDP, Gross World Product (GWP), total factor productivity (TFP/MFP), or labor productivity over a non-AI baseline—paired with historical general-purpose-technology benchmarks (electricity, ICT, steam, industrial revolution).",
+    "Entries cover academic economists (Acemoglu, Aghion & Bunel, Korinek & Suh, Jones, Nordhaus), central banks and fiscal authorities (CBO, OBR, PWBM, BIS, IMF, OECD), investment banks and consultancies (Goldman Sachs, McKinsey, PwC, Vanguard), expert surveys, and AI lab scenario essays. Twenty primary PDFs and HTML documents are archived locally under sources/ with SHA-256 checksums.",
+    "Every quantitative forecast in catalog.json preserves its original stated metric, horizon, point/range estimate, forecast type (central estimate vs. scenario/upper bound), and verbatim supporting quote, enabling Panelbeater to normalize annual growth rates transparently without erasing methodological differences between level-shift and growth-rate projections."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Hover any point for the source, its stated range, and a supporting quote. Filled markers are the author’s own forecast or an institution’s central projection; open markers are scenarios, model simulations, illustrations, possibilities and aspirational targets",
+      "source": "Tom Cunningham — Forecasts of AI's Effect on Economic Growth",
+      "location": "Figure 1 caption",
+      "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+      "archived_file": "sources/cunningham_2025_seed_post.html"
+    },
+    {
+      "quote": "widespread adoption of generative AI could raise overall labor productivity growth by around 1.5pp/year (vs. a recent 1.5% average growth pace)",
+      "source": "Goldman Sachs (Briggs & Kodnani 2023) — cited in econ-forecasts/catalog.json",
+      "location": "catalog.json quantitative entry",
+      "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+      "archived_file": "catalog.json"
+    },
+    {
+      "quote": "Generative AI could enable labor productivity growth of 0.1 to 0.6 percent annually through 2040",
+      "source": "McKinsey Global Institute (2023) — cited in econ-forecasts/catalog.json",
+      "location": "catalog.json quantitative entry",
+      "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
+      "archived_file": "sources/cunningham_2025_seed_post.html"
+    }
+  ]
 }

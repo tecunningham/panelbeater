@@ -36,10 +36,24 @@ datasets/<id>/
 | `citation` | string | Plain-text citation |
 | `license` | string | Upstream license or terms |
 | `method` | string | Factual note on retrieval, parsing, or transformation |
+| `description` | string[] | 2–3 concise clinical paragraphs describing what the dataset measures/represents, how the upstream source constructs it, and key interpretive caveats |
+| `source_quotes` | object[] | Verbatim primary-source excerpts `{ "quote", "source", "location", "url", "archived_file"? }` serving as auditable source-of-truth definitions |
 | `limitations` | string[] | Short clinical bullet statements of known scope limits |
 | `files` | object[] | Processed files `{ "path", "role", "description", "columns" }` |
 | `dashboards` | string[] | Dashboard IDs that consume this dataset |
 | `pipeline` | object | Optional audit metadata `{ "build_script": "build.py", "sources_manifest": "sources/sources.json", "audit_artifacts": ["sources/audit_*.png"] }` |
+
+### Example `source_quotes` entry
+
+```json
+{
+  "quote": "Exact verbatim excerpt copied from the upstream document or archived local source.",
+  "source": "Primary publication or repository name",
+  "location": "Section, page, figure, or file path",
+  "url": "https://example.org/primary-source",
+  "archived_file": "sources/original_file.pdf"
+}
+```
 
 ## `sources/sources.json` schema
 

@@ -46,5 +46,40 @@
       "sources/audit_gci_v2.png",
       "sources/audit_gci_v1.png"
     ]
-  }
+  },
+  "description": [
+    "Compiles five latent composite AI capability indices built on Item Response Theory (IRT) or logistic benchmark-aggregation methodologies: Epoch AI's Epoch Capabilities Index (ECI), Anthropic's AECI, OpenAI's OECI (OCI), Google DeepMind's General Capability Index (GCI v1 and v2), and METR's Capability Index (MCI).",
+    "Each index is preserved on its native published scale alongside cross-index model overlaps so Panelbeater can linearly align each series to ECI (via overlapping public models) and directly test whether labs' internal indices exhibit different acceleration rates or systematically favor their own models.",
+    "Primary data are extracted offline from archived HTML/JSON publications and PDF safety reports (with visual overlay audits for PDF-digitized GCI figures). Because each organization selects a different mixture of public and private benchmarks—and includes unreleased internal checkpoints on AECI—native scores are not directly commensurable without overlap alignment."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Compare this to a measure of total model capability, like the Epoch Capability Index (ECI) or Anthropic's internal version of the same (AECI), which combines many different capability benchmarks into one scale. The AECI captures progress from pretraining, RL, and whatever else may be invented next.",
+      "source": "Anthropic — Measuring capabilities and pacing the frontier",
+      "location": "HTML essay (Dec 2026)",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "archived_file": "sources/anthropic_pacing.html"
+    },
+    {
+      "quote": "The methodology behind OpenAI ECI (OECI) is very similar to Epoch's methodology, but OECI uses a combination of public benchmarks and OpenAI internal benchmarks. Here, we graph the OECI of 20 publicly released OpenAI models and 28 other models.",
+      "source": "OpenAI — Jagged intelligence / OECI release",
+      "location": "HTML essay",
+      "url": "https://openai.com/",
+      "archived_file": "sources/openai_jagged.html"
+    },
+    {
+      "quote": "We do this by measuring its general capability using GCI v2, our internal General Capability Index modeled on the Epoch Capabilities Index (ECI).",
+      "source": "Google DeepMind — Gemini 4 Carbon Safety Report",
+      "location": "Material Capability Change (MCC) assessment",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "archived_file": "sources/gemini_4_carbon.pdf"
+    },
+    {
+      "quote": "For our IRT fits we include TH1.1, TH2, and MirrorCode. We also include a larger set of models. Trend CIs are calculated by bootstrapping over models, families, and runs.",
+      "source": "METR — Q4 2026 Capability Update (MCI)",
+      "location": "metr_mci.json subtitle",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "archived_file": "sources/metr_mci.json"
+    }
+  ]
 }

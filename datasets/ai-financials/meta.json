@@ -52,5 +52,33 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Tracks five core financial indicators for the AI ecosystem: annualized revenue run-rates (ARR) for OpenAI and Anthropic, quarterly cash capital expenditure across the five major hyperscalers (Amazon, Alphabet, Microsoft, Meta, Oracle), macro AI investment versus revenue series (Big-4 capex, Nvidia data-center revenue, U.S. Census data-center construction), post-money private valuations for OpenAI, Anthropic, and xAI, and a cross-benchmark inference cost index across frontier models.",
+    "Revenue, capex, topline, and valuation tables are compiled from SEC filings (10-Q/10-K/S-1), press disclosures, U.S. Census construction releases, and Epoch AI transaction records, archived locally from METR's tom-dashboard JSON exports. The inference cost series fits a log-additive model of API benchmark-run cost across 15 benchmarks from tecunningham/eci-benchmark-logodds.",
+    "All series retain raw reported observations without pre-fitted trend overlays so Panelbeater computes growth rates transparently. Users should note that hyperscaler capex reflects total firmwide capital spending (including non-AI logistics or cloud infrastructure), lab ARR represents annualized recent-month run-rates rather than booked GAAP revenue, and private valuations come from heterogeneous primary, secondary, and IPO transactions."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Run rate is a recent month or four weeks scaled to a year, not revenue already booked. Booked calendar-year revenue for the two labs is about $4.1B (2024), about $18B (2025) and about $91B (2026, part forecast), which gives the same growth factors.",
+      "source": "METR tom-dashboard — OpenAI + Anthropic revenue run rate",
+      "location": "revenue.json notes",
+      "url": "https://metr.github.io/tom-dashboard/#finances",
+      "archived_file": "sources/revenue.json"
+    },
+    {
+      "quote": "This is all capital expenditure, not AI only. Amazon's figure covers the whole company, including warehouses and logistics.",
+      "source": "METR tom-dashboard — Hyperscaler capex by company",
+      "location": "capex.json notes",
+      "url": "https://metr.github.io/tom-dashboard/#finances",
+      "archived_file": "sources/capex.json"
+    },
+    {
+      "quote": "Each point is a valuation set at a single transaction, compiled by Epoch AI with a source for each. Between rounds the value is unknown; lines only join the points.",
+      "source": "METR tom-dashboard — AI lab valuations",
+      "location": "valuations.json notes",
+      "url": "https://metr.github.io/tom-dashboard/#finances",
+      "archived_file": "sources/valuations.json"
+    }
+  ]
 }

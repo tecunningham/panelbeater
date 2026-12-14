@@ -35,5 +35,32 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Aggregates 26 longitudinal, real-world discovery and progress time series originally compiled in tecunningham/ai-discovery-data across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
+    "Each series is rebuilt deterministically from archived JSON exports preserving native units, event/staircase semantics, and explicit directionality (better = 'up' or 'down') so Panelbeater can display every series monotonically upward with a uniform pre-2026 versus 2026-onwards visual highlight.",
+    "To prevent spurious 'curve-bending' inferences, Panelbeater applies strict editorial filtering on the Overview tab: series must have pre-AI baseline history (excluding AI-era-only series like FrontierMath Open Problems), favor cardinal performance records or fixed-set closures over raw submission counts (excluding arXiv/Crossref/GitHub volume), and prioritize general-purpose ledgers over single-target libraries."
+  ],
+  "source_quotes": [
+    {
+      "quote": "The goal is to track rates of discovery over time across many domains and see whether there has been a recent acceleration; the collection supports LLMs' Contribution to Discovery. A series is included when it has a consistent definition, a usable time axis, and public, rebuildable data. Evidence about AI usage is useful context, but is not required.",
+      "source": "tecunningham/ai-discovery-data",
+      "location": "README.md",
+      "url": "https://github.com/tecunningham/ai-discovery-data"
+    },
+    {
+      "quote": "Every tested build's Elo vs Stockfish 15 on fixed hardware; higher is better",
+      "source": "ai-discovery-data — Stockfish dev builds",
+      "location": "algorithms-stockfish.json subtitle",
+      "url": "https://nextchessmove.com/dev-builds",
+      "archived_file": "sources/algorithms-stockfish.json"
+    },
+    {
+      "quote": "Standing CPU-capped records on the 1 GB corpus; lower total size is better",
+      "source": "ai-discovery-data — Hutter Prize enwik9",
+      "location": "algorithms-enwik9.json subtitle",
+      "url": "https://prize.hutter1.net/",
+      "archived_file": "sources/algorithms-enwik9.json"
+    }
+  ]
 }

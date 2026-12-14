@@ -30,5 +30,24 @@
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Tracks out-of-sample probabilistic forecasting accuracy and Brier scores for dated baseline LLMs and tournament AI forecasting systems relative to human Superforecaster and Public medians on ForecastBench.",
+    "Maintained by the Forecasting Research Institute (FRI), ForecastBench evaluates models continuously on newly resolving real-world questions split into live prediction-market questions (Polymarket, Metaculus, Manifold, Kalshi) and statistical dataset questions (FRED, ACLED, Wikipedia, Yahoo Finance), preventing training-set contamination.",
+    "Panelbeater ingests the official baseline and tournament leaderboard CSVs together with FRI's parity-date estimates, displaying both difficulty-adjusted accuracy (upward = better) and inverted Brier error so AI progress can be anchored directly against human forecaster benchmarks."
+  ],
+  "source_quotes": [
+    {
+      "quote": "A dynamic, contamination-free benchmark of LLM forecasting accuracy with human comparison groups, serving as a valuable proxy for general intelligence.",
+      "source": "Forecasting Research Institute — ForecastBench",
+      "location": "forecastbench/README.md",
+      "url": "https://github.com/forecastingresearch/forecastbench"
+    },
+    {
+      "quote": "Leaderboards and datasets are updated nightly and available at github.com/forecastingresearch/forecastbench-datasets.",
+      "source": "Forecasting Research Institute — ForecastBench",
+      "location": "forecastbench/README.md",
+      "url": "https://github.com/forecastingresearch/forecastbench-datasets"
+    }
+  ]
 }

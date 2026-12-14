@@ -2,8 +2,8 @@
   "id": "perplexity-metrics",
   "title": "Pretraining Loss & Perplexity Series (OpenAI, Anthropic, and Open-Weight BPB)",
   "short_title": "Pretraining Perplexity & Loss",
-  "metric": "Base-model pretraining loss on each lab's fixed internal codebase (OpenAI nats/token; Anthropic codebase loss \u2014 non-comparable scales) plus apples-to-apples open-weight bits-per-byte on UncheatableEval Oct 2026",
-  "unit": "series-specific (nats/token, loss, or bits/byte \u2014 lower is better)",
+  "metric": "Base-model pretraining loss on each lab's fixed internal codebase (OpenAI nats/token; Anthropic codebase loss — non-comparable scales) plus apples-to-apples open-weight bits-per-byte on UncheatableEval Oct 2026",
+  "unit": "series-specific (nats/token, loss, or bits/byte — lower is better)",
   "cadence": "event (model release / report)",
   "coverage": "2022-03 to 2026-12 (OpenAI + Microsoft MAI, Anthropic Dec 2026 release, 48 open-weight base models on UncheatableEval 2026-10, plus optional Tu & ANPI overlays)",
   "as_of": "2026-12-13",
@@ -11,10 +11,10 @@
   "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
   "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic / Jared Kaplan (2026-12-04) Measuring model capabilities for pacing the frontier; Mustafa Suleyman / Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); METR (2026-11-24).",
   "license": "Public research compilation",
-  "method": "Deterministic offline parse of three distinct, non-pooled primary sources: (1) OpenAI codebase log-perplexity + Microsoft MAI on the identical eval/tokenizer (perplexity.json), (2) Anthropic's 22 released & internal models on Anthropic's own codebase plus paired AECI scores (anthropic_pacing.html), and (3) 48 open-weight base models (1B\u201336B, 2023\u20132026) evaluated in tokenizer-invariant bits-per-byte on identical freshly published Oct 2026 texts across 15 domains (UncheatableEval 2026-10).",
+  "method": "Deterministic offline parse of three distinct, non-pooled primary sources: (1) OpenAI codebase log-perplexity + Microsoft MAI on the identical eval/tokenizer (perplexity.json), (2) Anthropic's 22 released & internal models on Anthropic's own codebase plus paired AECI scores (anthropic_pacing.html), and (3) 48 open-weight base models (1B–36B, 2023–2026) evaluated in tokenizer-invariant bits-per-byte on identical freshly published Oct 2026 texts across 15 domains (UncheatableEval 2026-10).",
   "limitations": [
-    "OpenAI (0.73\u20130.99) and Anthropic (0.22\u20130.31) measure loss on different internal codebases and tokenizers; their y-axes are non-comparable and must be viewed in separate panels.",
-    "UncheatableEval 2026-10 covers open-weight base models up to ~36B parameters on a single GPU/cluster budget (excluding 400B\u20131T MoEs); fixed-size 7B\u20139B trajectories isolate algorithmic/data progress cleanly.",
+    "OpenAI (0.73–0.99) and Anthropic (0.22–0.31) measure loss on different internal codebases and tokenizers; their y-axes are non-comparable and must be viewed in separate panels.",
+    "UncheatableEval 2026-10 covers open-weight base models up to ~36B parameters on a single GPU/cluster budget (excluding 400B–1T MoEs); fixed-size 7B–9B trajectories isolate algorithmic/data progress cleanly.",
     "Base-model pretraining loss does not capture RL/post-training or test-time reasoning gains (e.g. Claude 3.5/3.6/3.7 Sonnet share identical 0.279 pretraining loss while AECI rises 130 -> 140.5)."
   ],
   "dashboards": [
@@ -35,12 +35,33 @@
     {
       "path": "open_weight_bpb.csv",
       "role": "auxiliary",
-      "description": "48 open-weight base models (2023\u20132026) measured apples-to-apples in bits-per-byte across 15 uncontaminated Oct 2026 domains (UncheatableEval)."
+      "description": "48 open-weight base models (2023–2026) measured apples-to-apples in bits-per-byte across 15 uncontaminated Oct 2026 domains (UncheatableEval)."
     }
   ],
   "pipeline": {
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
     "audit_artifacts": []
-  }
+  },
+  "description": [
+    "Assembles three distinct, non-pooled pretraining compression loss series measuring base-model language modeling progress over time: (1) OpenAI's log-perplexity on a fixed internal codebase snapshot (plus Microsoft MAI base models evaluated on the identical snapshot and tokenizer, and optional ANPI/Tu proxy estimates), (2) Anthropic's December 2026 internal codebase pretraining loss across 22 released and 3 unreleased internal models, and (3) UncheatableEval's October 2026 tokenizer-invariant bits-per-byte (BPB) across 48 open-weight base models.",
+    "Because each lab evaluates on its own private corpus and tokenizer, OpenAI nats/token (~0.70–1.00) and Anthropic codebase loss (~0.22–0.32) live on completely different numerical scales and are always plotted in separate aligned panels alongside open-weight UncheatableEval BPB.",
+    "Pairing pretraining loss against ECI and AECI reveals how post-training RL can raise downstream capability at flat base-model loss (e.g., o1/o3 and Claude 3.5→3.7 Sonnet), while renewed pretraining loss drops in 2026 lift both loss and composite capability simultaneously."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase. Lower is better. Microsoft's models were evaluated on the same set, with the same tokenizer, with OpenAI's permission.",
+      "source": "METR tom-dashboard — Pretraining loss, OpenAI code eval",
+      "location": "perplexity.json subtitle",
+      "url": "https://metr.github.io/tom-dashboard/#overview",
+      "archived_file": "sources/perplexity.json"
+    },
+    {
+      "quote": "The two labs’ pretraining loss curves have rather different shapes, but, as can be seen below, the labs’ best released models have stayed within about 10 points of each other on the AECI. That is an early sign that loss alone does not determine capability. Claude 3.5, 3.6, and 3.7 Sonnet follow the same pattern: they have near-identical pretraining losses, but their AECI scores differ (130, 133, and 140, respectively).",
+      "source": "Anthropic — Measuring capabilities and pacing the frontier",
+      "location": "HTML essay (Dec 2026)",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "archived_file": "sources/anthropic_pacing.html"
+    }
+  ]
 }
