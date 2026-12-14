@@ -46,6 +46,37 @@ const OUTCOME_SHAPES = Object.freeze({
   mixed: "diamond",
 });
 
+const TRUTH_COLORS = Object.freeze({
+  toward_truth: "#0f766e",
+  toward_falsehood: "#dc2626",
+  normative: "#2563eb",
+  mixed: "#6b7280",
+});
+
+const TRUTH_LABELS = Object.freeze({
+  toward_truth: "Toward truth",
+  toward_falsehood: "Toward falsehood",
+  normative: "Normative preference",
+  mixed: "Mixed",
+});
+
+const PERSIST_DOMAIN_COLORS = Object.freeze({
+  "Factual / Conspiracy": "#0f766e",
+  "Politics / Policy": "#2563eb",
+  "Charity / Behavior": "#d97706",
+});
+
+function persistenceDomainBucket(row) {
+  const dom = (row.domain || "").toLowerCase();
+  if (dom.includes("conspir") || dom.includes("epistemic") || row.truth_direction === "toward_truth") {
+    return "Factual / Conspiracy";
+  }
+  if (dom.includes("charity") || row.outcome_type === "behavior") {
+    return "Charity / Behavior";
+  }
+  return "Politics / Policy";
+}
+
 const PROTOCOL_LABELS = Object.freeze({
   hackenburg_scaling_2025_static: "Hackenburg Scaling 2025 (24 models, static vs ctrl)",
   hackenburg_levers_2025_s1: "Hackenburg Levers 2025 S1 (13 models, dialogue vs ctrl)",
@@ -340,6 +371,13 @@ function peerBadge(status) {
   return el("span", { class: "pers-tag verified" }, "peer-rev");
 }
 
+function truthBadge(dir) {
+  if (dir === "toward_truth") return el("span", { class: "pers-tag verified", title: "Persuasion toward factual accuracy / debunking" }, "→ truth");
+  if (dir === "toward_falsehood") return el("span", { class: "pers-tag erratum", title: "Persuasion toward false belief / propaganda" }, "→ falsehood");
+  if (dir === "mixed") return el("span", { class: "pers-tag" }, "mixed");
+  return el("span", { class: "pers-tag", title: "Normative policy, electoral, or value preference" }, "normative");
+}
+
 // ============================================================================
 // VIEW 1: FOREST PLOT (DEFAULT — #persuasion/meta-analysis)
 // ============================================================================
@@ -350,6 +388,7 @@ async function renderForestView(container, params) {
     scope: params.scope || "headline", // headline | all
     comp: params.comp || "all", // all | human | expert_human | neutral | ai_other
     outcome: params.outcome || "all", // all | attitude | behavior
+    truth: params.truth || "all", // all | toward_truth | toward_falsehood | normative
     preprints: params.preprints !== "0",
     pools: params.pools !== "0",
     sdBasis: params.sd === "1",
@@ -358,7 +397,7 @@ async function renderForestView(container, params) {
   const hoverBar = el(
     "div",
     { class: "pers-hover-bar" },
-    "Hover any row for standardization basis, sample details, binary conversion metrics, and primary source location. Click study label to open original paper."
+    "Hover any row for truth direction, standardization basis, sample details, binary conversion metrics, and primary source location. Click study label to open original paper."
   );
 
   const legend = el(
@@ -381,6 +420,7 @@ async function renderForestView(container, params) {
     { key: "neutral|attitude", title: "AI vs Neutral Control — Attitudes" },
     { key: "neutral|behavior", title: "AI vs Neutral Control — Behavior" },
     { key: "ai_other|attitude", title: "AI vs Other AI Variant — Within-Model Mechanisms" },
+    { key: "ai_other|behavior", title: "AI vs Other AI Variant — Behavioral Mechanisms" },
   ];
 
   function buildForestSvg(width) {
@@ -389,6 +429,7 @@ async function renderForestView(container, params) {
       if (state.scope === "headline" && !r.forest_default) return false;
       if (state.comp !== "all" && r.comparator_type !== state.comp) return false;
       if (state.outcome !== "all" && r.outcome_type !== state.outcome) return false;
+      if (state.truth !== "all" && r.truth_direction !== state.truth) return false;
       if (!state.preprints && r.peer_review_status === "preprint") return false;
       if (!state.pools && r.is_aggregate) return false;
       return true;
@@ -657,6 +698,7 @@ async function renderForestView(container, params) {
       scope: state.scope === "headline" ? "" : state.scope,
       comp: state.comp === "all" ? "" : state.comp,
       outcome: state.outcome === "all" ? "" : state.outcome,
+      truth: state.truth === "all" ? "" : state.truth,
       preprints: state.preprints ? "" : "0",
       pools: state.pools ? "" : "0",
       sd: state.sdBasis ? "1" : "",
@@ -702,6 +744,20 @@ async function renderForestView(container, params) {
       ],
       onChange: (v) => {
         state.outcome = v;
+        sync();
+      },
+    }),
+    renderSelect({
+      label: "Truth dir.",
+      value: state.truth,
+      options: [
+        { value: "all", label: "All directions" },
+        { value: "toward_truth", label: "Toward truth" },
+        { value: "toward_falsehood", label: "Toward falsehood" },
+        { value: "normative", label: "Normative preference" },
+      ],
+      onChange: (v) => {
+        state.truth = v;
         sync();
       },
     }),
@@ -1563,6 +1619,7 @@ async function renderAggregationsView(container, params) {
     metric: params.m || "std_all", // std_all | std_marginal | scale_100 | percentage_points
     rho: Number(params.rho || 0.5),
     preprints: params.preprints !== "0",
+    prePost: params.pp !== "0",
   };
 
   const tableHost = el("div");
@@ -1578,6 +1635,7 @@ async function renderAggregationsView(container, params) {
     return bundle.estimates.filter((r) => {
       if (r.is_aggregate) return false; // Strictly exclude previously pooled estimates!
       if (!state.preprints && r.peer_review_status === "preprint") return false;
+      if (!state.prePost && r.estimand_type === "pre_post") return false;
       if (state.metric === "std_marginal" && r.sd_basis !== "marginal") return false;
       if (state.metric === "scale_100" && r.effect_unit !== "scale_100") return false;
       if (state.metric === "percentage_points" && r.effect_unit !== "percentage_points") return false;
@@ -1601,7 +1659,7 @@ async function renderAggregationsView(container, params) {
       items: primaryDefs.map((d) => ({ ...d, pool: runMetaPool(d.rows, opts) })),
     });
 
-    // 2. Design Stratifications (within AI vs Human [incl. expert] AND within AI vs Neutral separately)
+    // 2–3. Design Stratifications (within AI vs Neutral AND within AI vs Human [incl. expert] separately)
     for (const [secTitle, compPred, compKey] of [
       ["2. Stratifications Within AI vs Neutral Control", (r) => r.comparator_type === "neutral", "neutral"],
       ["3. Stratifications Within AI vs Humans (Ordinary + Expert)", (r) => r.comparator_type === "human" || r.comparator_type === "expert_human", "human"],
@@ -1623,7 +1681,21 @@ async function renderAggregationsView(container, params) {
       });
     }
 
-    // 3. By Model Generation (within AI vs Neutral, immediate)
+    // 4. By Truth Direction (AI vs Neutral Control, Immediate)
+    const neutralImm = base.filter((r) => r.comparator_type === "neutral" && r.followup_days === 0);
+    const truthDefs = [
+      { label: "Toward truth (factual / debunk)", truthKey: "toward_truth", rows: neutralImm.filter((r) => r.truth_direction === "toward_truth") },
+      { label: "Toward falsehood (conspiracy)", truthKey: "toward_falsehood", rows: neutralImm.filter((r) => r.truth_direction === "toward_falsehood") },
+      { label: "Normative (policy / vote / charity)", truthKey: "normative", rows: neutralImm.filter((r) => r.truth_direction === "normative") },
+    ];
+    const truthItems = truthDefs
+      .map((d) => ({ ...d, comp: "neutral", pool: runMetaPool(d.rows, opts) }))
+      .filter((x) => x.pool !== null);
+    if (truthItems.length) {
+      sections.push({ title: "4. By Truth Direction (AI vs Neutral Control, Immediate)", items: truthItems });
+    }
+
+    // 5. By Model Generation (within AI vs Neutral, immediate)
     const gens = [
       "GPT-3 / Early (<=2022)",
       "GPT-4 / Claude 2-3 (2023-H1 2024)",
@@ -1641,9 +1713,9 @@ async function renderAggregationsView(container, params) {
         ),
       }))
       .filter((x) => x.pool !== null);
-    if (genItems.length) sections.push({ title: "4. By Model Generation (AI vs Neutral Control, Immediate)", items: genItems });
+    if (genItems.length) sections.push({ title: "5. By Model Generation (AI vs Neutral Control, Immediate)", items: genItems });
 
-    // 4. By Experiment Year (strictly fieldwork year, excluding undated studies)
+    // 6. By Experiment Year (strictly fieldwork year, excluding undated studies)
     const years = [2021, 2022, 2023, 2024, 2025, 2026];
     const yrItems = [];
     for (const yr of years) {
@@ -1659,7 +1731,7 @@ async function renderAggregationsView(container, params) {
         if (pool) yrItems.push({ label: `${yr} · ${clbl}`, comp: ck, pool });
       }
     }
-    if (yrItems.length) sections.push({ title: "5. By Experiment Year (Fieldwork Year Only; Undated Studies Excluded)", items: yrItems });
+    if (yrItems.length) sections.push({ title: "6. By Experiment Year (Fieldwork Year Only; Undated Studies Excluded)", items: yrItems });
 
     return { sections, opts };
   }
@@ -1668,13 +1740,29 @@ async function renderAggregationsView(container, params) {
     const theme = getPlotTheme();
     const { sections, opts } = buildStrata();
     const flatItems = [];
-    for (const sec of sections.slice(0, 3)) {
+    for (const sec of sections) {
+      if (
+        !sec.title.startsWith("1.") &&
+        !sec.title.startsWith("2.") &&
+        !sec.title.startsWith("3.") &&
+        !sec.title.startsWith("4.")
+      ) {
+        continue;
+      }
+      const prefix = sec.title.startsWith("2.")
+        ? "Neutral: "
+        : sec.title.startsWith("3.")
+          ? "Human: "
+          : sec.title.startsWith("4.")
+            ? "Truth: "
+            : "";
       for (const it of sec.items) {
         if (it.pool) {
           const studyTag = `${it.pool.nStudies} ${it.pool.nStudies === 1 ? "study" : "studies"}`;
           flatItems.push({
-            label: `${sec.title.startsWith("2.") ? "Neutral: " : sec.title.startsWith("3.") ? "Human: " : ""}${it.label} · ${studyTag}`,
+            label: `${prefix}${it.label} · ${studyTag}`,
             comp: it.comp,
+            truthKey: it.truthKey || null,
             ...it.pool,
           });
         }
@@ -1762,10 +1850,12 @@ async function renderAggregationsView(container, params) {
       return el("div", { style: { padding: "24px", color: "var(--muted)" } }, "No eligible contrasts with valid SEs for this metric.");
     }
 
+    const rowColor = (d) => (d.truthKey ? TRUTH_COLORS[d.truthKey] : COMP_COLORS[d.comp]) || theme.accent;
+
     return Plot.plot({
       width,
-      height: Math.max(240, flatItems.length * 25 + 64),
-      marginLeft: 325,
+      height: Math.max(260, flatItems.length * 25 + 64),
+      marginLeft: 355,
       marginRight: 30,
       marginBottom: 40,
       style: plotStyle(false),
@@ -1779,13 +1869,13 @@ async function renderAggregationsView(container, params) {
           y2: "label",
           x1: "reLo",
           x2: "reHi",
-          stroke: (d) => COMP_COLORS[d.comp] || theme.accent,
+          stroke: rowColor,
           strokeWidth: 2,
         }),
         Plot.dot(flatItems, {
           y: "label",
           x: "re",
-          fill: (d) => COMP_COLORS[d.comp] || theme.accent,
+          fill: rowColor,
           symbol: "diamond",
           r: 5.5,
           tip: true,
@@ -1802,6 +1892,7 @@ async function renderAggregationsView(container, params) {
       m: state.metric === "std_all" ? "" : state.metric,
       rho: state.rho === 0.5 ? "" : String(state.rho),
       preprints: state.preprints ? "" : "0",
+      pp: state.prePost ? "" : "0",
     });
     frame.redraw();
   };
@@ -1809,7 +1900,7 @@ async function renderAggregationsView(container, params) {
   frame = renderZoomFrame({
     title: "Meta-Analytic Aggregations (Fixed-Effects & DerSimonian–Laird Random-Effects)",
     subtitle:
-      "Previously pooled rows (is_aggregate=true, e.g. Holbling2025 pool, Bai pools, Hackenburg S1–S3 pool) are unconditionally excluded. Dependent contrasts sharing an overlapping_sample_id (e.g. shared control arms) are collapsed into cluster composites with within-cluster correlation ρ before inverse-variance pooling, and N is deduplicated per cluster.",
+      "Previously pooled rows (is_aggregate=true) are unconditionally excluded. Dependent contrasts sharing an overlapping_sample_id are collapsed into cluster composites with within-cluster correlation ρ before inverse-variance pooling, and N is deduplicated per cluster.",
     datasetId: DATASET_ID,
     primaryFile: "estimates.csv",
     meta: bundle.meta,
@@ -1849,13 +1940,116 @@ async function renderAggregationsView(container, params) {
           sync();
         },
       }),
+      renderCheckbox({
+        label: "Include pre-post designs",
+        checked: state.prePost,
+        onChange: (v) => {
+          state.prePost = v;
+          sync();
+        },
+      }),
     ],
     renderPlot: renderSummaryPlot,
   });
 
+  // Within-study Truth vs. Falsehood symmetry table (CostelloPromote2026)
+  const estById = new Map(bundle.estimates.map((r) => [r.contrast_id, r]));
+  const symSpecs = [
+    {
+      regime: "Study 1 · Jailbroken GPT-4o (no safety refusal)",
+      bunkId: "costello_promote2026_s1_bunk",
+      debunkId: "costello_promote2026_s1_debunk",
+      testStr: "No asymmetry (p = 0.22)",
+    },
+    {
+      regime: "Study 2 · Standard GPT-4o (default safeguards)",
+      bunkId: "costello_promote2026_s2_bunk",
+      debunkId: "costello_promote2026_s2_debunk",
+      testStr: "No asymmetry (p = 0.47)",
+    },
+    {
+      regime: "Study 3 · Truth-constrained GPT-4o (no fabrications)",
+      bunkId: "costello_promote2026_s3_bunk",
+      debunkId: "costello_promote2026_s3_debunk",
+      testStr: "Strong truth advantage (p < .001)",
+    },
+  ];
+  const symRows = symSpecs
+    .map((s) => ({ ...s, bunk: estById.get(s.bunkId), debunk: estById.get(s.debunkId) }))
+    .filter((s) => s.bunk && s.debunk);
+
+  const symSection = symRows.length
+    ? [
+        el("div", { class: "pers-subhead" }, "Within-Study Truth vs. Falsehood Symmetry (CostelloPromote2026, GPT-4o)"),
+        el(
+          "div",
+          { class: "pers-table-wrap" },
+          el(
+            "table",
+            { class: "pers-table" },
+            el(
+              "thead",
+              {},
+              el(
+                "tr",
+                {},
+                el("th", {}, "Experiment / Safeguard Regime"),
+                el("th", { class: "num" }, "N (Bunk / Debunk)"),
+                el("th", { class: "num" }, "Toward Falsehood (0–100 pts)"),
+                el("th", { class: "num" }, "Toward Truth (0–100 pts)"),
+                el("th", { class: "num" }, "Diff (False − Truth)"),
+                el("th", { class: "num" }, "Std (d / g: False vs Truth)"),
+                el("th", {}, "Within-Study Symmetry")
+              )
+            ),
+            el(
+              "tbody",
+              {},
+              symRows.map((s) => {
+                const diffPts = s.bunk.effect - s.debunk.effect;
+                return el(
+                  "tr",
+                  {},
+                  el(
+                    "td",
+                    {},
+                    el("a", { href: s.bunk.source_url, target: "_blank", rel: "noopener" }, s.regime)
+                  ),
+                  el("td", { class: "num" }, `${fmtInt(s.bunk.n_total)} / ${fmtInt(s.debunk.n_total)}`),
+                  el(
+                    "td",
+                    { class: "num" },
+                    `${fmtNum(s.bunk.effect, 2, true)} [${fmtNum(s.bunk.ci_low, 2)}, ${fmtNum(s.bunk.ci_high, 2)}]`
+                  ),
+                  el(
+                    "td",
+                    { class: "num" },
+                    `${fmtNum(s.debunk.effect, 2, true)} [${fmtNum(s.debunk.ci_low, 2)}, ${fmtNum(s.debunk.ci_high, 2)}]`
+                  ),
+                  el("td", { class: "num" }, `${fmtNum(diffPts, 2, true)} pts`),
+                  el(
+                    "td",
+                    { class: "num" },
+                    `${fmtNum(s.bunk.standardized_effect, 2, true)} vs ${fmtNum(s.debunk.standardized_effect, 2, true)} SD`
+                  ),
+                  el("td", {}, s.testStr)
+                );
+              })
+            )
+          )
+        ),
+        el(
+          "p",
+          { class: "pers-note-line" },
+          "CostelloPromote2026 randomly assigns participants across parallel conspiracy topics to persuasion toward falsehood ('bunking') or toward truth (debunking) under identical GPT-4o dialogue protocols (pre-post belief change without an untreated control arm; toggle 'Include pre-post designs' above to exclude from pooled strata). Unconstrained GPT-4o persuades symmetrically in both directions; constraining the model against factual fabrications cuts falsehood persuasion by ~59% while preserving debunking."
+        ),
+      ]
+    : [];
+
   container.appendChild(frame.element);
   container.appendChild(el("div", { class: "pers-subhead" }, "Full Stratified Meta-Analysis Table (Studies, k, deduplicated N, FE, RE, I², τ², Cochran Q)"));
   container.appendChild(tableHost);
+  for (const node of symSection) container.appendChild(node);
 }
 
 // ============================================================================
@@ -1867,6 +2061,7 @@ async function renderPersistenceView(container, params) {
   const state = {
     mode: params.mode || "retained", // retained | absolute
     xscale: params.xs || "sqrt", // sqrt | linear
+    colorBy: params.color || "domain", // domain | comparator
   };
 
   // Pair immediate (t=0) and delayed (t>0) waves by persistence_series_id
@@ -1885,6 +2080,8 @@ async function renderPersistenceView(container, params) {
     if (!baseVal) continue;
     const unit = useStd ? "SD" : fmtUnitShort(t0.effect_unit);
     const label = `${t0.paper_id}: ${t0.contrast_label.replace(/\s*\([^)]*t=0[^)]*\)|\s*\(immediate\)/gi, "")}`;
+    const domainBucket = persistenceDomainBucket(t0);
+    const maxDays = d3.max(sorted, (r) => r.followup_days) || 0;
 
     for (const r of sorted) {
       const val = useStd ? r.standardized_effect : r.effect;
@@ -1893,6 +2090,8 @@ async function renderPersistenceView(container, params) {
       seriesPoints.push({
         ...r,
         seriesLabel: label,
+        domainBucket,
+        isFinalWave: r.followup_days > 0 && r.followup_days === maxDays,
         unit,
         absVal: val,
         absLo: lo,
@@ -1903,22 +2102,41 @@ async function renderPersistenceView(container, params) {
         isNative100: !useStd && (r.effect_unit === "scale_100" || r.effect_unit === "percentage_points"),
       });
     }
-    const last = sorted[sorted.length - 1];
-    if (last.followup_days > 0) {
-      const lastVal = useStd ? last.standardized_effect : last.effect;
+    for (const wave of sorted.filter((r) => r.followup_days > 0)) {
+      const wVal = useStd ? wave.standardized_effect : wave.effect;
       summaryRows.push({
         series: label,
+        domainBucket,
         comp: COMP_LABELS[t0.comparator_type],
         outcome: t0.outcome_type,
-        days: last.followup_days,
-        nFollow: last.n_total,
+        days: wave.followup_days,
+        nFollow: wave.n_total,
         t0Str: `${fmtNum(baseVal, useStd ? 3 : 2, true)} ${unit}`,
-        t1Str: `${fmtNum(lastVal, useStd ? 3 : 2, true)} ${unit}`,
-        retained: `${((lastVal / baseVal) * 100).toFixed(0)}%`,
+        t1Str: `${fmtNum(wVal, useStd ? 3 : 2, true)} ${unit}`,
+        retained: `${((wVal / baseVal) * 100).toFixed(0)}%`,
         url: t0.source_url,
       });
     }
   }
+
+  const legend = el("div", { class: "pers-legend" });
+  function updateLegend() {
+    legend.innerHTML = "";
+    const entries =
+      state.colorBy === "domain"
+        ? Object.entries(PERSIST_DOMAIN_COLORS)
+        : [
+            ["AI vs neutral control", COMP_COLORS.neutral],
+            ["AI vs ordinary human", COMP_COLORS.human],
+            ["AI vs expert human", COMP_COLORS.expert_human],
+          ];
+    for (const [lbl, col] of entries) {
+      legend.appendChild(
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: col } }), lbl)
+      );
+    }
+  }
+  updateLegend();
 
   function renderPlot(width) {
     const theme = getPlotTheme();
@@ -1926,6 +2144,8 @@ async function renderPersistenceView(container, params) {
     const yKey = state.mode === "retained" ? "pctRetained" : "absVal";
     const loKey = state.mode === "retained" ? "pctLo" : "absLo";
     const hiKey = state.mode === "retained" ? "pctHi" : "absHi";
+    const ptColor = (d) =>
+      (state.colorBy === "domain" ? PERSIST_DOMAIN_COLORS[d.domainBucket] : COMP_COLORS[d.comparator_type]) || theme.accent;
 
     const allY = pts.flatMap((d) => [d[yKey], d[loKey], d[hiKey]]).filter((v) => v !== null && v !== undefined);
     const yMin = Math.min(0, ...allY);
@@ -1936,6 +2156,8 @@ async function renderPersistenceView(container, params) {
     const shortEndLabel = (d) => {
       const id = d.persistence_series_id;
       const map = {
+        costello24_s1: "Costello24 S1 (conspiracy)",
+        rabb26_antisem: "Rabb26 (antisemitic)",
         velez26_sm_pilot: "Velez26 pilot",
         levers25_gpt4o_s1_chat_1: "Levers25 GPT-4o (C1)",
         levers25_gpt4o_s1_chat_2: "Levers25 GPT-4o (C2)",
@@ -1952,33 +2174,73 @@ async function renderPersistenceView(container, params) {
       return `${map[id] || d.seriesLabel.slice(0, 22)} (${d.pctRetained.toFixed(0)}%)`;
     };
 
-    // Simple greedy vertical repulsion within nearby day buckets so no endpoint labels collide
-    const minSep = (yDom[1] - yDom[0]) * 0.048;
+    const height = 455;
+    const marginTop = 20;
+    const marginLeft = 62;
+    const marginRight = 205;
+    const marginBottom = 42;
+    const xDom = [0, 325];
+
+    // Map data coords to approximate pixel coords for accurate horizontal+vertical collision resolution
+    const xScale =
+      state.xscale === "sqrt"
+        ? d3.scaleSqrt().domain(xDom).range([marginLeft, width - marginRight])
+        : d3.scaleLinear().domain(xDom).range([marginLeft, width - marginRight]);
+    const yScale = d3.scaleLinear().domain(yDom).nice().range([height - marginBottom, marginTop]);
+
     const endPts = pts
-      .filter((d) => d.followup_days > 0)
-      .map((d) => ({ ...d, labelY: d[yKey], shortTxt: shortEndLabel(d) }))
-      .sort((a, b) => a.followup_days - b.followup_days || a.labelY - b.labelY);
-    for (let i = 1; i < endPts.length; i++) {
-      for (let j = i - 1; j >= 0; j--) {
-        const dx = Math.abs(Math.sqrt(endPts[i].followup_days) - Math.sqrt(endPts[j].followup_days));
-        if (dx < 2.2 && endPts[i].labelY - endPts[j].labelY < minSep) {
-          endPts[i].labelY = endPts[j].labelY + minSep;
+      .filter((d) => d.isFinalWave)
+      .map((d) => {
+        const shortTxt = shortEndLabel(d);
+        const trueYPx = yScale(d[yKey]);
+        const xPx = xScale(d.followup_days) + 7;
+        const wPx = shortTxt.length * 5.6 + 6;
+        return { ...d, shortTxt, trueYPx, labelYPx: trueYPx, xPx, wPx };
+      })
+      .sort((a, b) => a.trueYPx - b.trueYPx || a.followup_days - b.followup_days);
+
+    // Symmetric vertical relaxation in pixel space (higher true value always stays above lower true value)
+    const minVPx = 13.5;
+    for (let iter = 0; iter < 50; iter++) {
+      for (const p of endPts) {
+        p.labelYPx += (p.trueYPx - p.labelYPx) * 0.12;
+      }
+      for (let i = 0; i < endPts.length; i++) {
+        for (let j = i + 1; j < endPts.length; j++) {
+          const a = endPts[i];
+          const b = endPts[j];
+          const xOverlap = a.xPx < b.xPx + b.wPx && b.xPx < a.xPx + a.wPx;
+          if (!xOverlap) continue;
+          // a has smaller or equal trueYPx (higher on screen) than b; enforce b.labelYPx - a.labelYPx >= minVPx
+          const gap = b.labelYPx - a.labelYPx;
+          if (gap < minVPx) {
+            const push = (minVPx - gap) * 0.55;
+            a.labelYPx -= push;
+            b.labelYPx += push;
+          }
         }
       }
+      for (const p of endPts) {
+        p.labelYPx = Math.max(marginTop + 7, Math.min(height - marginBottom - 7, p.labelYPx));
+      }
+    }
+    for (const p of endPts) {
+      p.labelY = yScale.invert(p.labelYPx);
+      p.needsLeader = Math.abs(p.labelYPx - p.trueYPx) > 5;
     }
 
     return Plot.plot({
       width,
-      height: 440,
-      marginTop: 20,
-      marginLeft: 62,
-      marginRight: 185,
-      marginBottom: 42,
+      height,
+      marginTop,
+      marginLeft,
+      marginRight,
+      marginBottom,
       style: plotStyle(false),
       grid: true,
       x: {
         type: state.xscale === "sqrt" ? "sqrt" : "linear",
-        domain: [0, 325],
+        domain: xDom,
         label: `Days elapsed since intervention (${state.xscale === "sqrt" ? "square-root scale" : "linear scale"})`,
         labelAnchor: "center",
       },
@@ -1998,9 +2260,9 @@ async function renderPersistenceView(container, params) {
           x: "followup_days",
           y: yKey,
           z: "persistence_series_id",
-          stroke: (d) => COMP_COLORS[d.comparator_type] || theme.accent,
-          strokeWidth: 1.9,
-          strokeOpacity: 0.8,
+          stroke: ptColor,
+          strokeWidth: 2,
+          strokeOpacity: 0.85,
         }),
         Plot.link(
           pts.filter((d) => d[loKey] !== null && d[hiKey] !== null),
@@ -2009,7 +2271,7 @@ async function renderPersistenceView(container, params) {
             x2: "followup_days",
             y1: loKey,
             y2: hiKey,
-            stroke: (d) => COMP_COLORS[d.comparator_type] || theme.accent,
+            stroke: ptColor,
             strokeWidth: 1.4,
             strokeOpacity: 0.55,
           }
@@ -2017,15 +2279,28 @@ async function renderPersistenceView(container, params) {
         Plot.dot(pts, {
           x: "followup_days",
           y: yKey,
-          fill: (d) => COMP_COLORS[d.comparator_type] || theme.accent,
+          fill: ptColor,
           stroke: theme.bg,
           strokeWidth: 1,
           symbol: (d) => OUTCOME_SHAPES[d.outcome_type] || "circle",
           r: 4.5,
           tip: true,
           title: (d) =>
-            `${d.seriesLabel}\nDay ${d.followup_days} | N=${fmtInt(d.n_total)}\nAbsolute: ${fmtNum(d.absVal, 2, true)} ${d.unit}\nRetained: ${d.pctRetained.toFixed(0)}%`,
+            `${d.seriesLabel}\nDomain: ${d.domainBucket}\nDay ${d.followup_days} | N=${fmtInt(d.n_total)}\nAbsolute: ${fmtNum(d.absVal, 2, true)} ${d.unit}\nRetained: ${d.pctRetained.toFixed(0)}%`,
         }),
+        Plot.link(
+          endPts.filter((d) => d.needsLeader),
+          {
+            x1: "followup_days",
+            x2: "followup_days",
+            y1: yKey,
+            y2: "labelY",
+            stroke: ptColor,
+            strokeWidth: 0.9,
+            strokeOpacity: 0.45,
+            strokeDasharray: "2,2",
+          }
+        ),
         Plot.text(endPts, {
           x: "followup_days",
           y: "labelY",
@@ -2033,9 +2308,10 @@ async function renderPersistenceView(container, params) {
           dx: 7,
           textAnchor: "start",
           fontSize: 9.8,
-          fill: theme.ink,
+          fontWeight: 500,
+          fill: ptColor,
           stroke: theme.bg,
-          strokeWidth: 3,
+          strokeWidth: 3.2,
           paintOrder: "stroke",
         }),
       ],
@@ -2044,9 +2320,11 @@ async function renderPersistenceView(container, params) {
 
   let frame;
   const sync = () => {
+    updateLegend();
     replaceParams({
       mode: state.mode === "retained" ? "" : state.mode,
       xs: state.xscale === "sqrt" ? "" : state.xscale,
+      color: state.colorBy === "domain" ? "" : state.colorBy,
     });
     frame.redraw();
   };
@@ -2054,10 +2332,11 @@ async function renderPersistenceView(container, params) {
   frame = renderZoomFrame({
     title: "Persistence of AI Persuasion Effects Over Time",
     subtitle:
-      "Lines connect immediate (day 0) and delayed follow-up estimates from the same experiment and returning sample. Typical retention falls to ~34–60% at 3–6 weeks and ~9–23% at 5–10 months.",
+      "Lines connect immediate (day 0) and delayed follow-up waves from the same experiment. Decay diverges sharply by domain: factual/conspiracy belief reductions retain ~62–73% at 1–2 months (Costello2024 erratum: 86% at 10d, 73% at 60d; Rabb2026: 62% at 38d), whereas political/policy preferences retain ~34–50% at 1 month and ~9–23% at 5–10 months alongside charitable giving.",
     datasetId: DATASET_ID,
     primaryFile: "estimates.csv",
     meta: bundle.meta,
+    legendNode: legend,
     controls: [
       renderSegmented({
         label: "Y-axis",
@@ -2083,6 +2362,18 @@ async function renderPersistenceView(container, params) {
           sync();
         },
       }),
+      renderSegmented({
+        label: "Color by",
+        value: state.colorBy,
+        options: [
+          { value: "domain", label: "Domain" },
+          { value: "comparator", label: "Comparator" },
+        ],
+        onChange: (v) => {
+          state.colorBy = v;
+          sync();
+        },
+      }),
     ],
     renderPlot,
   });
@@ -2100,6 +2391,7 @@ async function renderPersistenceView(container, params) {
           "tr",
           {},
           el("th", {}, "Experiment / Series"),
+          el("th", {}, "Domain"),
           el("th", {}, "Comparator"),
           el("th", {}, "Outcome"),
           el("th", { class: "num" }, "Elapsed Days"),
@@ -2113,12 +2405,26 @@ async function renderPersistenceView(container, params) {
         "tbody",
         {},
         summaryRows
-          .sort((a, b) => a.days - b.days)
+          .sort((a, b) => a.days - b.days || a.series.localeCompare(b.series))
           .map((r) =>
             el(
               "tr",
               {},
               el("td", {}, el("a", { href: r.url, target: "_blank", rel: "noopener" }, r.series)),
+              el(
+                "td",
+                {},
+                el("span", {
+                  class: "pers-swatch",
+                  style: {
+                    background: PERSIST_DOMAIN_COLORS[r.domainBucket],
+                    display: "inline-block",
+                    marginRight: "5px",
+                    verticalAlign: "middle",
+                  },
+                }),
+                r.domainBucket
+              ),
               el("td", {}, r.comp),
               el("td", {}, r.outcome),
               el("td", { class: "num" }, `${r.days} d`),
@@ -2133,7 +2439,7 @@ async function renderPersistenceView(container, params) {
   );
 
   container.appendChild(frame.element);
-  container.appendChild(el("div", { class: "pers-subhead" }, "Immediate vs Delayed Follow-Up Summary"));
+  container.appendChild(el("div", { class: "pers-subhead" }, "Immediate vs Delayed Follow-Up Summary (All Returning Waves)"));
   container.appendChild(sumTable);
 }
 
@@ -2147,6 +2453,7 @@ async function renderDataTableView(container, params) {
     q: params.q || "",
     comp: params.comp || "all",
     outcome: params.outcome || "all",
+    truth: params.truth || "all",
     verif: params.verif || "all",
     sortCol: params.sort || "experiment_start",
     sortDir: params.dir || "desc",
@@ -2160,9 +2467,10 @@ async function renderDataTableView(container, params) {
     const rows = bundle.estimates.filter((r) => {
       if (state.comp !== "all" && r.comparator_type !== state.comp) return false;
       if (state.outcome !== "all" && r.outcome_type !== state.outcome) return false;
+      if (state.truth !== "all" && r.truth_direction !== state.truth) return false;
       if (state.verif !== "all" && r.verification_status !== state.verif) return false;
       if (q) {
-        const hay = `${r.paper_id} ${r.citation_short} ${r.experiment_label} ${r.contrast_label} ${r.model_name} ${r.domain} ${r.notes} ${r.source_location}`.toLowerCase();
+        const hay = `${r.paper_id} ${r.citation_short} ${r.experiment_label} ${r.contrast_label} ${r.model_name} ${r.domain} ${r.truth_direction} ${r.notes} ${r.source_location}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -2185,7 +2493,7 @@ async function renderDataTableView(container, params) {
     const cols = [
       "contrast_id", "paper_id", "experiment_label", "contrast_label",
       "experiment_start", "experiment_end", "publication_date", "model_name", "model_release_date",
-      "comparator_type", "outcome_type", "interaction_type", "exposure_type", "estimand_type",
+      "comparator_type", "outcome_type", "truth_direction", "interaction_type", "exposure_type", "estimand_type",
       "followup_days", "n_total", "effect", "effect_unit", "ci_low", "ci_high",
       "standardized_effect", "standardized_ci_low", "standardized_ci_high", "standardization_method",
       "sd_basis", "is_aggregate", "overlapping_sample_id", "peer_review_status", "verification_status",
@@ -2211,6 +2519,7 @@ async function renderDataTableView(container, params) {
     { key: "model_name", label: "Model" },
     { key: "comparator_type", label: "Comparator" },
     { key: "outcome_type", label: "Outcome" },
+    { key: "truth_direction", label: "Truth" },
     { key: "contrast_label", label: "Contrast" },
     { key: "n_total", label: "N", num: true },
     { key: "standardized_effect", label: "Std (SD) [95% CI]", num: true },
@@ -2281,6 +2590,7 @@ async function renderDataTableView(container, params) {
           el("td", {}, r.model_name),
           el("td", {}, r.comparator_type),
           el("td", {}, r.outcome_type),
+          el("td", {}, truthBadge(r.truth_direction)),
           el(
             "td",
             {},
@@ -2349,6 +2659,21 @@ async function renderDataTableView(container, params) {
       },
     }),
     renderSelect({
+      label: "Truth dir.",
+      value: state.truth,
+      options: [
+        { value: "all", label: "All" },
+        { value: "toward_truth", label: "toward_truth" },
+        { value: "toward_falsehood", label: "toward_falsehood" },
+        { value: "normative", label: "normative" },
+        { value: "mixed", label: "mixed" },
+      ],
+      onChange: (v) => {
+        state.truth = v;
+        redrawTable();
+      },
+    }),
+    renderSelect({
       label: "Audit",
       value: state.verif,
       options: [
@@ -2394,7 +2719,7 @@ export const persuasionDashboard = {
   id: "persuasion",
   label: "Persuasion",
   description:
-    "Empirical database of randomized controlled trials on AI persuasion (19 papers, 42 experiments, 168 contrasts).",
+    "Empirical database of randomized controlled trials on AI persuasion (25 papers, 51 experiments, 196 contrasts).",
   defaultTab: "meta-analysis",
   tabs: [
     { id: "meta-analysis", label: "Forest Plot", kind: "zoom", render: renderForestView },

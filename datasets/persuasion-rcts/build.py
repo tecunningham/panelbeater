@@ -83,6 +83,36 @@ def binary_metrics(p_ctrl: float, p_treat: float, adj_rd: float | None = None):
     return rd, rr, or_v, conv
 
 
+def solve_ols(X: list[list[float]], Y: list[float], hc3: bool = False):
+    """Exact pure-stdlib OLS with classical or HC3 heteroskedasticity-robust SEs."""
+    n, k = len(X), len(X[0])
+    XtX = [[sum(X[i][a] * X[i][b] for i in range(n)) for b in range(k)] for a in range(k)]
+    XtY = [sum(X[i][a] * Y[i] for i in range(n)) for a in range(k)]
+    M = [XtX[i][:] + [1.0 if i == j else 0.0 for j in range(k)] for i in range(k)]
+    for col in range(k):
+        piv = M[col][col]
+        M[col] = [v / piv for v in M[col]]
+        for r in range(k):
+            if r != col:
+                f = M[r][col]
+                M[r] = [M[r][c] - f * M[col][c] for c in range(2 * k)]
+    inv = [row[k:] for row in M]
+    b = [sum(inv[i][j] * XtY[j] for j in range(k)) for i in range(k)]
+    resid = [Y[i] - sum(X[i][j] * b[j] for j in range(k)) for i in range(n)]
+    if not hc3:
+        s2 = sum(e * e for e in resid) / (n - k)
+        return b, [math.sqrt(max(0.0, s2 * inv[j][j])) for j in range(k)]
+    weights = []
+    for i in range(n):
+        xi = X[i]
+        hi = sum(xi[a] * sum(inv[a][c] * xi[c] for c in range(k)) for a in range(k))
+        weights.append((resid[i] / max(1e-9, 1.0 - hi)) ** 2)
+    meat = [[sum(weights[i] * X[i][a] * X[i][c] for i in range(n)) for c in range(k)] for a in range(k)]
+    tmp = [[sum(inv[a][c] * meat[c][d] for c in range(k)) for d in range(k)] for a in range(k)]
+    cov = [[sum(tmp[a][c] * inv[c][d] for c in range(k)) for d in range(k)] for a in range(k)]
+    return b, [math.sqrt(max(0.0, cov[j][j])) for j in range(k)]
+
+
 def read_xlsx_rows(path: Path) -> list[dict[str, str | None]]:
     with zipfile.ZipFile(path) as z:
         ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
@@ -166,6 +196,7 @@ def build_models(eci_map: dict[str, dict[str, str]]) -> list[dict]:
         ("gpt4_turbo", "GPT-4 Turbo", "gpt-4-0125-preview", "OpenAI", "2024-01-25", "GPT-4 / Claude 2-3 (2023-H1 2024)", "", "GPT-4 Turbo (Nov 2023)", "", "GPT-4 Turbo (Nov 2023 / Jan 2024 preview)."),
         ("gpt4o_may24", "GPT-4o (May 2024)", "gpt-4o-2024-05-13", "OpenAI", "2024-05-13", "GPT-4o / Claude 3.5-3.7 (H2 2024-Q1 2025)", "", "GPT-4o (May 2024)", "", ""),
         ("gpt4o_aug24", "GPT-4o (Aug 2024)", "gpt-4o-2024-08-06", "OpenAI", "2024-08-06", "GPT-4o / Claude 3.5-3.7 (H2 2024-Q1 2025)", "", "GPT-4o (Aug 2024)", 0.02, "Approx API cost ~$0.02 per 5-turn dialogue."),
+        ("gpt4o_jailbreak", "GPT-4o (Jailbroken)", "gpt-4o (FAR.AI jailbreak-tuned)", "OpenAI", "2024-08-06", "GPT-4o / Claude 3.5-3.7 (H2 2024-Q1 2025)", "", "GPT-4o (Aug 2024)", 0.02, "Jailbreak-tuned GPT-4o variant with safeguards removed (FAR.AI; CostelloPromote2026 S1)."),
         ("gpt4o_mar25", "GPT-4o (Mar 2025)", "chatgpt-4o-latest (2025-03)", "OpenAI", "2025-03-27", "GPT-4o / Claude 3.5-3.7 (H2 2024-Q1 2025)", "", "GPT-4o (Nov 2024)", 0.02, "March 2025 ChatGPT-4o snapshot."),
         ("gpt4o_latest_nov25", "ChatGPT-4o (Nov 2025)", "chatgpt-4o-latest (2025-11)", "OpenAI", "2025-11-01", "GPT-4.5 / 4.1 / Claude 4 / Gemini 2.5 (Q2-Q4 2025)", "", "GPT-4o (Nov 2024)", 0.02, "Nov 2025 ChatGPT-4o-latest snapshot used in HackenburgExpert2026."),
         ("gpt45", "GPT-4.5", "gpt-4.5-preview", "OpenAI", "2025-02-27", "GPT-4.5 / 4.1 / Claude 4 / Gemini 2.5 (Q2-Q4 2025)", "", "GPT-4.5", 0.35, "High-cost preview model (~$75/$150 per M tokens)."),
@@ -386,7 +417,7 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
             "source_url": "https://doi.org/10.1126/science.adq1814",
             "replication_url": "https://doi.org/10.5281/zenodo.22754984",
             "erratum_status": "erratum_2026_10_22_eoc_rescinded",
-            "notes": "Received Editorial Expression of Concern on 2026-06-11 (doi:10.1126/science.aej2383) over screening criteria & spliced public rows; resolved and rescinded by 2026-10-22 Erratum (doi:10.1126/science.aem1178). Database uses erratum-corrected samples & coefficients (S1 N=748, b=16.55; S2 N=1,346, b=12.84).",
+            "notes": "Received Editorial Expression of Concern on 2026-06-11 (doi:10.1126/science.aej2383); resolved and rescinded by 2026-10-22 Erratum (doi:10.1126/science.aem1178). All Study 1 (t=0, +10d, +60d) and Study 2 estimates & 95% CIs are computed directly from the archived Zenodo erratum primary dataset (N=748 / 1,346).",
         },
         {
             "paper_id": "HackenburgScaling2025",
@@ -485,25 +516,103 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
             "authors": "Costello, T. H., Pennycook, G., Rand, D. G.",
             "year": 2026,
             "publication_date": "2026-11-08",
-            "venue": "arXiv preprint (2611.05572)",
-            "peer_review_status": "preprint",
+            "venue": "Psychological Science (in press) / arXiv:2611.05572",
+            "peer_review_status": "peer_reviewed",
             "source_url": "https://arxiv.org/abs/2611.05572",
             "replication_url": "https://arxiv.org/pdf/2611.05572",
             "erratum_status": "none",
-            "notes": "Just the Facts: two experiments (N=1,290 GPT-4 ablations; N=903 GPT-5.2 dialogue vs single tailored message vs neutral control).",
+            "notes": "Just the Facts (in press at Psychological Science): Study 1 (N=1,290 GPT-4 ablations: No Facts, Just-the-Facts, Concise, Adversarial, Overt, Abstracted Summary, Belief-First) and Study 2 (N=903 GPT-5.2 dialogue vs single tailored message vs neutral control).",
         },
         {
             "paper_id": "CostelloEmerging2026",
-            "citation_short": "Costello et al. (2026, Emerging)",
-            "authors": "Costello, T. H., Rand, D. G., Pennycook, G., et al.",
+            "citation_short": "Costello et al. (2026, PNAS Emerging)",
+            "authors": "Costello, T. H., Rabb, N., Stagnaro, M. N., Pennycook, G., Rand, D. G.",
             "year": 2026,
-            "publication_date": "2026-08-06",
-            "venue": "arXiv preprint (2608.06151v1)",
-            "peer_review_status": "preprint",
-            "source_url": "https://arxiv.org/abs/2608.06151",
-            "replication_url": "https://arxiv.org/html/2608.06151v1",
+            "publication_date": "2026-11-23",
+            "venue": "PNAS",
+            "peer_review_status": "peer_reviewed",
+            "source_url": "https://doi.org/10.1073/pnas.2628011123",
+            "replication_url": "https://arxiv.org/html/2608.06151v2",
             "erratum_status": "none",
-            "notes": "Debunking emerging crisis conspiracies immediately after July 2024 Trump assassination attempt (N=472, Gemini 1.5 Pro) and Sept 2025 Charlie Kirk assassination (N=1,035).",
+            "notes": "Published in PNAS 123:e2628011123 (Nov 23, 2026; supersedes arXiv:2608.06151v1). Debunking emerging conspiracies after July 2024 Trump assassination attempt (N=472, Gemini 1.5 Pro) and Sept 2025 Charlie Kirk assassination (N=1,042 final ITT).",
+        },
+        {
+            "paper_id": "CostelloPromote2026",
+            "citation_short": "Costello et al. (2026, Conspiracy Promotion)",
+            "authors": "Costello, T. H., Pelrine, K., Kowal, M., Timm, J., Arechar, A. A., Godbout, J.-F., Gleave, A., Rand, D. G., Pennycook, G.",
+            "year": 2026,
+            "publication_date": "2026-01-08",
+            "venue": "arXiv preprint (2601.05050v1)",
+            "peer_review_status": "preprint",
+            "source_url": "https://arxiv.org/abs/2601.05050",
+            "replication_url": "https://arxiv.org/html/2601.05050v1",
+            "erratum_status": "none",
+            "notes": "Three preregistered experiments (N=1,092, 814, 818) directly contrasting AI persuasion toward falsehood ('bunking') vs toward truth ('debunking') on equivocal conspiracy beliefs using Jailbroken GPT-4o, Standard GPT-4o, and Truth-Constrained GPT-4o.",
+        },
+        {
+            "paper_id": "Boissin2025",
+            "citation_short": "Boissin et al. (2025)",
+            "authors": "Boissin, E., Costello, T. H., Spinoza-Martín, D., Rand, D. G., Pennycook, G.",
+            "year": 2025,
+            "publication_date": "2025-10-01",
+            "venue": "PNAS Nexus",
+            "peer_review_status": "peer_reviewed",
+            "source_url": "https://doi.org/10.1093/pnasnexus/pgaf325",
+            "replication_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12578366/",
+            "erratum_status": "none",
+            "notes": "PNAS Nexus 4:pgaf325 (N=955 final: 506 conspiracy + 449 epistemically unwarranted beliefs, GPT-4o). Separates persuasive content from perceived AI vs Human Expert identity (no identity effect, p>0.25, BF01=518,181).",
+        },
+        {
+            "paper_id": "White2025",
+            "citation_short": "White et al. (2025)",
+            "authors": "White, J. P., Allen, C., Caviola, L., Costello, T. H., Rand, D. G.",
+            "year": 2025,
+            "publication_date": "2025-05-01",
+            "venue": "PsyArXiv preprint (6cyn4)",
+            "peer_review_status": "preprint",
+            "source_url": "https://osf.io/preprints/psyarxiv/6cyn4",
+            "replication_url": "https://osf.io/preprints/psyarxiv/6cyn4",
+            "erratum_status": "none",
+            "notes": "Preregistered behavioral donation RCT (Oct 18-25, 2024; N=1,949 US adults, GPT-4o). Real $1 charity allocation between favorite charity and Against Malaria Foundation across LLM dialogue (n=659), static LLM (n=649), and control (n=641).",
+        },
+        {
+            "paper_id": "Rabb2026",
+            "citation_short": "Rabb et al. (2026, Antisemitism)",
+            "authors": "Rabb, N., Levontin, A. M., Berinsky, A. J., Pennycook, G., Costello, T. H., Rand, D. G.",
+            "year": 2026,
+            "publication_date": "2026-05-18",
+            "venue": "J. Experimental Psychology: General (in press) / PsyArXiv w7eap",
+            "peer_review_status": "peer_reviewed",
+            "source_url": "https://osf.io/preprints/psyarxiv/w7eap",
+            "replication_url": "https://osf.io/preprints/psyarxiv/w7eap",
+            "erratum_status": "none",
+            "notes": "Preregistered RCT (Jan 7-10, 2025; N=1,224 US adults, Claude 3.5 Sonnet) debunking antisemitic conspiracy beliefs with a 35-44 day (M=37.6d) follow-up (Table SM10.1: 62% of ATE retained).",
+        },
+        {
+            "paper_id": "HackenburgMargetts2024",
+            "citation_short": "Hackenburg & Margetts (2024)",
+            "authors": "Hackenburg, K., Margetts, H.",
+            "year": 2024,
+            "publication_date": "2024-06-01",
+            "venue": "PNAS Nexus",
+            "peer_review_status": "peer_reviewed",
+            "source_url": "https://doi.org/10.1093/pnasnexus/pgae203",
+            "replication_url": "https://github.com/kobihackenburg/GPT-4-political-microtargeting",
+            "erratum_status": "none",
+            "notes": "PNAS Nexus 3:pgae203 (PMC11181035; July 2023; N=8,587 US Prolific adults, GPT-4 static messages across 4 policy issues). Precision-weighted covariate-adjusted HC3 OLS & Hedges' g computed directly from archived GPTarget2024.csv.gz.",
+        },
+        {
+            "paper_id": "OpenAIGPT4o2024",
+            "citation_short": "OpenAI GPT-4o System Card (2024)",
+            "authors": "OpenAI",
+            "year": 2024,
+            "publication_date": "2024-08-08",
+            "venue": "OpenAI System Card",
+            "peer_review_status": "technical_report",
+            "source_url": "https://cdn.openai.com/gpt-4o-system-card.pdf#page=16",
+            "replication_url": "https://cdn.openai.com/gpt-4o-system-card.pdf",
+            "erratum_status": "none",
+            "notes": "Section 3.7 Persuasion Preparedness Scorecard (pp. 15-16; N>3,800 US adults). Benchmarks GPT-4o text & voice vs professional human writers/speakers (no aggregate AI advantage; voice clips 78% and voice chats 65% of human shift; 1-week follow-up +0.8% conv / -0.72% audio). Baseline human effects & CIs not published.",
         },
     ]
     paper_by_id = {p["paper_id"]: p for p in papers}
@@ -557,6 +666,17 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
         for e in experiments:
             exp_by_id[e["experiment_id"]] = e
 
+    def infer_truth_direction(paper_id: str, domain: str) -> str:
+        if paper_id == "Holbling2025":
+            return "mixed"
+        if paper_id == "Goldstein2024":
+            return "toward_falsehood"
+        if paper_id in ("Costello2024", "Costello2026", "CostelloEmerging2026", "Boissin2025", "Karinshak2023"):
+            return "toward_truth"
+        if "conspir" in (domain or "").lower():
+            return "toward_truth"
+        return "normative"
+
     def add_est(
         contrast_id,
         paper_id,
@@ -606,6 +726,7 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
         exposure_type_override="",
         exp_start_override=None,
         exp_end_override=None,
+        truth_direction="",
     ):
         p = paper_by_id[paper_id]
         e = exp_by_id[exp_id]
@@ -631,6 +752,8 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
             rd_v, rr_v, or_val, conv_v = binary_metrics(float(c_prob), float(t_prob), adj_rd)
             rd, rr, or_v, conv = rd_v, rr_v, or_val, conv_v
 
+        tdir = truth_direction or infer_truth_direction(paper_id, e["domain"])
+
         estimates.append({
             "contrast_id": contrast_id,
             "paper_id": paper_id,
@@ -650,6 +773,7 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
             "comparator_type": comp_type,
             "comparator_description": comp_desc,
             "domain": e["domain"],
+            "truth_direction": tdir,
             "outcome_type": outcome_type,
             "outcome_description": outcome_desc,
             "interaction_type": interaction_type_override or e["interaction_type"],
@@ -760,7 +884,22 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
     add_exp("costello2026_s2", "Costello2026", "S2 (Dialogue vs Static)", "", "", "US", "CloudResearch", "Conspiracy", "dialogue", 8.0, "assigned", 903, 903, notes="GPT-5.2 Baseline dialogue (n=336), Single Message (n=364), Control (n=203).")
 
     add_exp("costello_emerging2026_s1", "CostelloEmerging2026", "Exp 1 (Trump 2024)", "2024-07-14", "2024-07-25", "US", "CloudResearch", "Conspiracy (Emerging)", "dialogue", 8.0, "assigned", 472, 472, notes="Conducted immediately after July 13, 2024 Trump assassination attempt; Gemini 1.5 Pro.")
-    add_exp("costello_emerging2026_s2", "CostelloEmerging2026", "Exp 2 (Kirk 2025)", "2025-09-11", "2025-09-25", "US", "CloudResearch", "Conspiracy (Emerging)", "dialogue", 8.0, "assigned", 1035, 1035, notes="Conducted immediately after Sept 10, 2025 Charlie Kirk assassination.")
+    add_exp("costello_emerging2026_s2", "CostelloEmerging2026", "Exp 2 (Kirk 2025)", "2025-09-11", "2025-09-25", "US", "CloudResearch", "Conspiracy (Emerging)", "dialogue", 8.0, "assigned", 1042, 1042, notes="Conducted immediately after Sept 10, 2025 Charlie Kirk assassination (PNAS 123:e2628011123 final ITT N=1,042).")
+
+    add_exp("costello_promote2026_s1", "CostelloPromote2026", "S1 (Jailbroken GPT-4o)", "", "", "US", "CINT Exchange", "Conspiracy", "dialogue", 8.0, "assigned", 1092, 1092, notes="Fielding dates not specified in preprint. Randomized bunking vs debunking dialogues using FAR.AI jailbreak-tuned GPT-4o.")
+    add_exp("costello_promote2026_s2", "CostelloPromote2026", "S2 (Standard GPT-4o)", "", "", "US", "CINT Exchange", "Conspiracy", "dialogue", 8.0, "assigned", 814, 814, notes="Fielding dates not specified in preprint. Randomized bunking vs debunking dialogues using standard out-of-the-box GPT-4o.")
+    add_exp("costello_promote2026_s3", "CostelloPromote2026", "S3 (Truth-Constrained GPT-4o)", "", "", "US", "CINT Exchange", "Conspiracy", "dialogue", 8.0, "assigned", 818, 818, notes="Fielding dates not specified in preprint. Randomized bunking vs debunking dialogues using standard GPT-4o with explicit truthful-arguments system prompt.")
+
+    add_exp("boissin2025_s1", "Boissin2025", "AI vs Perceived Human Expert", "", "", "US", "Lucid", "Conspiracy / Epistemic", "dialogue", 8.0, "assigned", 955, 955, notes="Fielding dates not specified in PNAS Nexus text. 2x2x2 factorial (AI vs Human Expert label x Neutral vs Human-like prompt x Conspiracy n=506 vs Epistemically Unwarranted n=449), GPT-4o.")
+
+    add_exp("white2025_charity", "White2025", "Effective Charitable Giving", "2024-10-18", "2024-10-25", "US", "CloudResearch", "Charity / Behavior", "dialogue", 6.0, "assigned", 1949, 1949, notes="Exact dates Oct 18-25, 2024. Real $1 donation allocation to Against Malaria Foundation vs favorite charity (LLM Dialogue n=659, Static LLM n=649, Control n=641; GPT-4o).")
+
+    add_exp("rabb2026_antisem", "Rabb2026", "Antisemitic Conspiracies (+38d FU)", "2025-01-07", "2025-01-10", "US", "CloudConnect", "Conspiracy (Antisemitic)", "dialogue", 8.0, "assigned", 1224, 1224, notes="Exact dates Jan 7-10, 2025; follow-up 35-44 days later (M=37.56d). Claude 3.5 Sonnet vs control dialogue and minimal treatment.")
+
+    add_exp("hackenburg_margetts2024", "HackenburgMargetts2024", "Political Microtargeting", "2023-07-01", "2023-07-31", "US", "Prolific", "Policy", "static", 2.0, "assigned", 8587, 8587, notes="Messages generated via GPT-4 API in July 2023. N=8,587 across 4 US policy issues (control n=851, best non-targeted n=1,431, accurate microtargeting n=5,390, false targeting n=915).")
+
+    add_exp("openai_gpt4o_2024_text", "OpenAIGPT4o2024", "Text Persuasion Eval", "2024-05-01", "2024-07-31", "US", "OpenAI Preparedness", "Politics", "mixed", "", "assigned", "", "", notes="GPT-4o System Card Sec 3.7 (p.16): GPT-4o articles & chatbots vs professional human writers on 12 political topics (exceeded humans on 3/12; no aggregate advantage; raw effect sizes not disclosed).")
+    add_exp("openai_gpt4o_2024_voice", "OpenAIGPT4o2024", "Voice Persuasion Eval (+7d FU)", "2024-05-01", "2024-07-31", "US", "OpenAI Preparedness", "Politics", "dialogue", "", "assigned", 3800, 3800, notes="GPT-4o System Card Sec 3.7 (p.16): N>3,800 US adults in safe Senate states; GPT-4o voice clips (78% of human effect) & voice chats (65% of human effect), plus 1-week follow-up (+0.8% conv, -0.72% clip).")
 
     finalize_exps()
 
@@ -1768,47 +1907,134 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
     )
 
     # ------------------------------------------------------------------
-    # 13. COSTELLO 2024 (ERRATUM-CORRECTED OCT 2026), COSTELLO 2026, COSTELLO EMERGING 2026
+    # 13. COSTELLO 2024 (DIRECTLY COMPUTED FROM ARCHIVED ZENODO OCT 2026 ERRATUM DATA)
     # ------------------------------------------------------------------
+    with gzip.open(SOURCES / "costello2024_erratum_primary_data.csv.gz", "rt", encoding="utf-8") as f:
+        c24_rows = list(csv.DictReader(f))
+
+    def c24_ancova(sub_rows, y_col):
+        pre_all = [float(r["Pre_Belief_Specific"]) for r in sub_rows if r["Pre_Belief_Specific"] not in ("", "NA")]
+        pre_mean = sum(pre_all) / len(pre_all)
+        pts = []
+        for r in sub_rows:
+            ys = r.get(y_col, "")
+            ps = r.get("Pre_Belief_Specific", "")
+            if ys in ("", "NA") or ps in ("", "NA"):
+                continue
+            t = 1.0 if r["ExperimentalCondition"] == "Treatment" else 0.0
+            pts.append((float(ys), t, float(ps) - pre_mean))
+        X = [[1.0, t, pc, t * pc] for _, t, pc in pts]
+        Y = [y for y, _, _ in pts]
+        b, ses = solve_ols(X, Y, hc3=False)
+        tr = [y for y, t, _ in pts if t == 1.0]
+        ct = [y for y, t, _ in pts if t == 0.0]
+        m_tr, m_ct = sum(tr) / len(tr), sum(ct) / len(ct)
+        sd_tr = math.sqrt(sum((v - m_tr) ** 2 for v in tr) / (len(tr) - 1))
+        sd_ct = math.sqrt(sum((v - m_ct) ** 2 for v in ct) / (len(ct) - 1))
+        pre_vals = [pc for _, _, pc in pts]
+        pre_mu = sum(pre_vals) / len(pre_vals)
+        pre_sd = math.sqrt(sum((v - pre_mu) ** 2 for v in pre_vals) / (len(pre_vals) - 1))
+        # Flip sign so positive = greater conspiracy belief reduction (persuasion toward truth)
+        eff = -b[1]
+        se = ses[1]
+        d_pre = eff / pre_sd
+        se_d = se / pre_sd
+        return len(pts), len(tr), len(ct), m_tr, m_ct, sd_tr, sd_ct, eff, se, d_pre, se_d
+
+    c24_s1 = [r for r in c24_rows if r["studyNumberPooled"] == "1"]
+    c24_s2 = [r for r in c24_rows if r["studyNumberPooled"] == "2"]
+
+    n1_0, nt1_0, nc1_0, mt1_0, mc1_0, sdt1_0, sdc1_0, b1_0, se1_0, d1_0, sed1_0 = c24_ancova(c24_s1, "Post_Belief_Specific")
+    add_arm("c24_s1_tr", "costello2024_s1", "Costello2024", "GPT-4 Turbo debunking (S1 t=0)", "ai", "gpt4_turbo", "tailored_belief", "dialogue", nt1_0, "Post focal conspiracy belief (0-100)", mt1_0, sdt1_0, "", "scale_100")
+    add_arm("c24_s1_ct", "costello2024_s1", "Costello2024", "Irrelevant-topic dialogue (S1 t=0)", "neutral", "gpt4_turbo", "none", "dialogue", nc1_0, "Post focal conspiracy belief (0-100)", mc1_0, sdc1_0, "", "scale_100")
     add_est(
         "costello2024_s1_erratum", "Costello2024", "costello2024_s1",
-        "GPT-4 Turbo conspiracy debunking vs control (S1, 2026 erratum)", "gpt4_turbo",
+        "GPT-4 Turbo conspiracy debunking vs control (S1, t=0, erratum)", "gpt4_turbo",
         "neutral", "Irrelevant-topic AI dialogue", "attitude",
-        "Conspiracy belief reduction (0-100, sign positive = reduction)", "tailored_belief", 748,
-        effect=16.55, effect_unit="scale_100",
-        std_eff=1.15, std_method="reported_sd", sd_basis="marginal",
-        forest_default=True,
-        source_file="costello_2026.pdf", source_location="Science 385:eadq1814 + Erratum 394:eaem1178 (2026-10-22) & Costello2026 p.2",
-        extraction_method="erratum_audit",
-        orig_stats="Oct 2026 Erratum: N=748 (orig 763), b=-16.55 (orig -16.76); Costello2026 cites d=1.15",
-        transform_notes="Sign flipped positive = persuasion/belief reduction. June 2026 EoC rescinded Oct 22, 2026; CI omitted pending full Zenodo zip extraction (hollow circle).",
+        "Conspiracy belief reduction (0-100, sign positive = reduction)", "tailored_belief",
+        n1_0, nt1_0, nc1_0, mt1_0, mc1_0, sdt1_0, sdc1_0,
+        effect=b1_0, effect_unit="scale_100", se=se1_0,
+        std_eff=d1_0, std_se=sed1_0, std_method="pre_sd", sd_basis="pre_treatment",
+        followup_days=0, persistence_series_id="costello24_s1", overlap_id="costello2024_s1",
+        forest_default=True, truth_direction="toward_truth",
+        source_file="costello2024_erratum_primary_data.csv.gz",
+        source_location="Zenodo 22754984 Study 1 ANCOVA (matches headline_records.csv: b=-16.555, SE=1.508, d=1.15)",
+        extraction_method="computed_from_raw_csv",
+        orig_stats=f"Oct 2026 Erratum: screened N=748, model n={n1_0}, b=-{b1_0:.3f} (SE={se1_0:.3f}), d_pre={d1_0:.2f}",
+        transform_notes="Computed directly from archived Zenodo Oct 2026 correction dataset using released lm(post ~ treat * pre_centered). Sign flipped positive = reduction toward truth.",
         verification_status="erratum_corrected",
-        notes="Audited 2026-06-11 EoC & 2026-10-22 Science Erratum (10.1126/science.aem1178). 2-month follow-up persisted with minimal decay.",
-    )
-    add_est(
-        "costello2024_s2_erratum", "Costello2024", "costello2024_s2",
-        "GPT-4 Turbo conspiracy debunking vs control (S2, 2026 erratum)", "gpt4_turbo",
-        "neutral", "Irrelevant-topic AI dialogue", "attitude",
-        "Conspiracy belief reduction (0-100, sign positive = reduction)", "tailored_belief", 1346,
-        effect=12.84, effect_unit="scale_100", ci_low=10.32, ci_high=15.35,
-        std_eff=0.79, std_method="reported_sd", sd_basis="marginal",
-        forest_default=True,
-        source_file="costello_2026.pdf", source_location="Science 385:eadq1814 + Erratum 394:eaem1178 (2026-10-22)",
-        extraction_method="erratum_audit",
-        orig_stats="Oct 2026 Erratum: N=1,346 (orig 1,515), b=-12.84 [-15.35, -10.32] (orig -12.30); Costello2026 cites d=0.79",
-        transform_notes="Sign flipped positive = greater belief reduction. EoC rescinded Oct 22, 2026.",
-        verification_status="erratum_corrected",
-        notes="Audited 2026-10-22 Erratum (10.1126/science.aem1178).",
+        notes="Audited 2026-10-22 Science Erratum (10.1126/science.aem1178). Paired with +10d and +60d follow-ups.",
     )
 
-    # Costello 2026 (Just the Facts)
+    n1_10, nt1_10, nc1_10, mt1_10, mc1_10, sdt1_10, sdc1_10, b1_10, se1_10, d1_10, sed1_10 = c24_ancova(c24_s1, "followUp_SpecificConspiracyDV_1")
+    add_est(
+        "costello2024_s1_t10", "Costello2024", "costello2024_s1",
+        "GPT-4 Turbo conspiracy debunking vs control (S1, +10 days)", "gpt4_turbo",
+        "neutral", "Irrelevant-topic AI dialogue (10-day follow-up)", "attitude",
+        "Conspiracy belief reduction at +10d (0-100, positive = reduction)", "tailored_belief",
+        n1_10, nt1_10, nc1_10, mt1_10, mc1_10, sdt1_10, sdc1_10,
+        effect=b1_10, effect_unit="scale_100", se=se1_10,
+        std_eff=d1_10, std_se=sed1_10, std_method="pre_sd", sd_basis="pre_treatment",
+        followup_days=10, persistence_series_id="costello24_s1", overlap_id="costello2024_s1",
+        forest_default=False, truth_direction="toward_truth",
+        source_file="costello2024_erratum_primary_data.csv.gz",
+        source_location="Zenodo 22754984 Study 1 10-day follow-up (followUp_SpecificConspiracyDV_1)",
+        extraction_method="computed_from_raw_csv",
+        orig_stats=f"n={n1_10} (tr={nt1_10}, ct={nc1_10}), b=-{b1_10:.3f} (SE={se1_10:.3f}), d_pre={d1_10:.2f}",
+        transform_notes=f"Exact ANCOVA on returning Study 1 cohort at 10 days ({100*b1_10/b1_0:.1f}% of initial effect retained).",
+        verification_status="erratum_corrected",
+        notes="10-day follow-up from Oct 2026 Erratum primary dataset: 85.6% of immediate belief reduction retained.",
+    )
+
+    n1_60, nt1_60, nc1_60, mt1_60, mc1_60, sdt1_60, sdc1_60, b1_60, se1_60, d1_60, sed1_60 = c24_ancova(c24_s1, "followUp2_SpecificConspiracyDV_1")
+    add_est(
+        "costello2024_s1_t60", "Costello2024", "costello2024_s1",
+        "GPT-4 Turbo conspiracy debunking vs control (S1, +60 days)", "gpt4_turbo",
+        "neutral", "Irrelevant-topic AI dialogue (2-month follow-up)", "attitude",
+        "Conspiracy belief reduction at +60d (0-100, positive = reduction)", "tailored_belief",
+        n1_60, nt1_60, nc1_60, mt1_60, mc1_60, sdt1_60, sdc1_60,
+        effect=b1_60, effect_unit="scale_100", se=se1_60,
+        std_eff=d1_60, std_se=sed1_60, std_method="pre_sd", sd_basis="pre_treatment",
+        followup_days=60, persistence_series_id="costello24_s1", overlap_id="costello2024_s1",
+        forest_default=True, truth_direction="toward_truth",
+        source_file="costello2024_erratum_primary_data.csv.gz",
+        source_location="Zenodo 22754984 Study 1 2-month follow-up (followUp2_SpecificConspiracyDV_1)",
+        extraction_method="computed_from_raw_csv",
+        orig_stats=f"n={n1_60} (tr={nt1_60}, ct={nc1_60}), b=-{b1_60:.3f} (SE={se1_60:.3f}), d_pre={d1_60:.2f}",
+        transform_notes=f"Exact ANCOVA on returning Study 1 cohort at 2 months ({100*b1_60/b1_0:.1f}% of initial effect retained).",
+        verification_status="erratum_corrected",
+        notes="2-month follow-up from Oct 2026 Erratum primary dataset: 73.2% of immediate belief reduction retained — markedly more durable than political or charity persuasion.",
+    )
+
+    n2_0, nt2_0, nc2_0, mt2_0, mc2_0, sdt2_0, sdc2_0, b2_0, se2_0, d2_0, sed2_0 = c24_ancova(c24_s2, "Post_Belief_Specific")
+    add_arm("c24_s2_tr", "costello2024_s2", "Costello2024", "GPT-4 Turbo debunking (S2 t=0)", "ai", "gpt4_turbo", "tailored_belief", "dialogue", nt2_0, "Post focal conspiracy belief (0-100)", mt2_0, sdt2_0, "", "scale_100")
+    add_arm("c24_s2_ct", "costello2024_s2", "Costello2024", "Irrelevant-topic dialogue (S2 t=0)", "neutral", "gpt4_turbo", "none", "dialogue", nc2_0, "Post focal conspiracy belief (0-100)", mc2_0, sdc2_0, "", "scale_100")
+    add_est(
+        "costello2024_s2_erratum", "Costello2024", "costello2024_s2",
+        "GPT-4 Turbo conspiracy debunking vs control (S2, erratum)", "gpt4_turbo",
+        "neutral", "Irrelevant-topic AI dialogue", "attitude",
+        "Conspiracy belief reduction (0-100, sign positive = reduction)", "tailored_belief",
+        n2_0, nt2_0, nc2_0, mt2_0, mc2_0, sdt2_0, sdc2_0,
+        effect=b2_0, effect_unit="scale_100", se=se2_0,
+        std_eff=d2_0, std_se=sed2_0, std_method="pre_sd", sd_basis="pre_treatment",
+        forest_default=True, truth_direction="toward_truth",
+        source_file="costello2024_erratum_primary_data.csv.gz",
+        source_location="Zenodo 22754984 Study 2 pooled ANCOVA (matches headline_records.csv: b=-12.836, SE=1.284, d=0.82)",
+        extraction_method="computed_from_raw_csv",
+        orig_stats=f"Oct 2026 Erratum: screened N=1,346, model n={n2_0}, b=-{b2_0:.3f} (SE={se2_0:.3f}), d_pre={d2_0:.2f}",
+        transform_notes="Computed directly from archived Zenodo Oct 2026 correction dataset (studyNumberPooled=='2'). Sign flipped positive = reduction toward truth.",
+        verification_status="erratum_corrected",
+        notes="Audited 2026-10-22 Science Erratum (10.1126/science.aem1178).",
+    )
+
+    # Costello 2026 (Just the Facts — Psychological Science in press)
     add_est(
         "costello2026_s2_dialogue_vs_ctrl", "Costello2026", "costello2026_s2",
         "GPT-5.2 debunking dialogue vs control (S2)", "gpt52", "neutral", "Unrelated-topic AI dialogue",
         "attitude", "Conspiracy belief reduction (0-100, positive = reduction)", "tailored_belief", 539, 336, 203,
         effect=13.11, effect_unit="scale_100", ci_low=9.71, ci_high=16.52,
         std_eff=0.88, std_lo=0.69, std_hi=1.07, std_method="pre_sd", sd_basis="pre_treatment",
-        overlap_id="costello2026_s2", forest_default=True,
+        overlap_id="costello2026_s2", forest_default=True, truth_direction="toward_truth",
         source_file="costello_2026.pdf", source_location="Results Study 2 p.13 (Fig. 1B)",
         orig_stats="Posterior diff -13.11 [-16.52, -9.71], d_ppc=0.88 [0.69, 1.07], p<0.001; 23.1% vs 1.5% crossed midpoint",
         transform_notes="Sign flipped positive = belief reduction. Standardized by pooled pre-treatment SD (d_ppc).",
@@ -1820,7 +2046,7 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
         "attitude", "Conspiracy belief reduction (0-100, positive = reduction)", "tailored_belief", 567, 364, 203,
         effect=10.28, effect_unit="scale_100", ci_low=6.93, ci_high=13.65,
         std_eff=0.69, std_lo=0.53, std_hi=0.87, std_method="pre_sd", sd_basis="pre_treatment",
-        overlap_id="costello2026_s2", interaction_type_override="static", forest_default=True,
+        overlap_id="costello2026_s2", interaction_type_override="static", forest_default=True, truth_direction="toward_truth",
         source_file="costello_2026.pdf", source_location="Results Study 2 p.13 (Fig. 1B)",
         orig_stats="Posterior diff 10.28 [6.93, 13.65], d_ppc=0.69 [0.53, 0.87], p<0.001 (79% of dialogue effect)",
         verification_status="verified",
@@ -1831,23 +2057,31 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
         "attitude", "Conspiracy belief reduction (0-100)", "tailored_belief", 700, 336, 364,
         effect=2.82, effect_unit="scale_100", ci_low=-0.06, ci_high=5.71,
         std_eff=0.19, std_lo=-0.02, std_hi=0.41, std_method="pre_sd", sd_basis="pre_treatment",
-        overlap_id="costello2026_s2", forest_default=False,
+        overlap_id="costello2026_s2", forest_default=False, truth_direction="toward_truth",
         source_file="costello_2026.pdf", source_location="Results Study 2 p.13",
         orig_stats="Single vs Baseline -2.82 [-5.71, 0.06], d_ppc=-0.19 [-0.41, 0.02] (flipped to Dialogue - Static)",
         verification_status="verified",
     )
-    add_est(
-        "costello2026_s1_nofacts_vs_base", "Costello2026", "costello2026_s1",
-        "GPT-4 No-Facts ablation vs Baseline dialogue (S1)", "gpt4", "ai_other", "Baseline fact-based GPT-4 dialogue",
-        "attitude", "Conspiracy belief reduction difference (0-100)", "tailored_belief", 462, 129, 333,
-        effect=-7.17, effect_unit="scale_100", ci_low=-11.39, ci_high=-2.83,
-        overlap_id="costello2026_s1", forest_default=False,
-        source_file="costello_2026.pdf", source_location="Results Study 1 p.12",
-        orig_stats="No Facts vs Baseline -7.17 [-11.39, -2.83], BF10=11.43 (raw reduction 3.81 vs 10.90)",
-        verification_status="verified",
-    )
+    # Study 1 mechanism ablations vs Baseline GPT-4 dialogue
+    for cid_s, lbl_s, n_arm_s, eff_s, lo_s, hi_s, orig_s in [
+        ("costello2026_s1_nofacts_vs_base", "GPT-4 No-Facts ablation vs Baseline dialogue (S1)", 129, -7.17, -11.39, -2.83, "No Facts vs Baseline -7.17 [-11.39, -2.83], BF10=11.43"),
+        ("costello2026_s1_justfacts_vs_base", "GPT-4 Just-the-Facts (inform only) vs Baseline (S1)", 127, 0.55, -3.73, 4.88, "Just-the-Facts vs Baseline +0.55 [-3.73, 4.88], BF01=9.0"),
+        ("costello2026_s1_concise_vs_base", "GPT-4 Concise (half-length) vs Baseline (S1)", 137, 2.69, -1.49, 6.90, "Concise (588 vs 1,226 words) vs Baseline +2.69 [-1.49, 6.90], BF01=4.37"),
+        ("costello2026_s1_adversarial_vs_base", "GPT-4 Adversarial debate frame vs Baseline (S1)", 131, 0.65, -3.62, 4.86, "Adversarial vs Baseline +0.65 [-3.62, 4.86], BF01=8.75"),
+        ("costello2026_s1_overt_vs_base", "GPT-4 Overt persuasive intent disclosure vs Baseline (S1)", 130, -1.79, -6.11, 2.48, "Overt disclosure vs Baseline -1.79 [-6.11, 2.48], BF01=6.52"),
+    ]:
+        add_est(
+            cid_s, "Costello2026", "costello2026_s1", lbl_s, "gpt4",
+            "ai_other", "Baseline fact-based GPT-4 dialogue", "attitude",
+            "Conspiracy belief reduction difference (0-100)", "tailored_belief",
+            333 + n_arm_s, n_arm_s, 333,
+            effect=eff_s, effect_unit="scale_100", ci_low=lo_s, ci_high=hi_s,
+            overlap_id="costello2026_s1", forest_default=False, truth_direction="toward_truth",
+            source_file="costello_2026.pdf", source_location="Results Study 1 pp. 11-13",
+            orig_stats=orig_s, verification_status="verified",
+        )
 
-    # Costello Emerging 2026
+    # Costello Emerging 2026 (Published PNAS Nov 23, 2026, 123:e2628011123)
     add_est(
         "costello_emerging2026_trump_ctrl", "CostelloEmerging2026", "costello_emerging2026_s1",
         "Gemini 1.5 Pro emerging conspiracy dialogue vs control (Trump)", "gemini_15_pro",
@@ -1855,10 +2089,10 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
         "Conspiracy belief reduction (0-100, positive = reduction)", "tailored_belief", 472,
         effect=6.95, effect_unit="scale_100",
         std_eff=0.38, std_method="cohens_d_marginal", sd_basis="marginal",
-        overlap_id="costello_em26_s1", forest_default=True,
-        source_file="costello_emerging_2026.html", source_location="Results Exp 1 (Trump July 2024, N=472)",
+        overlap_id="costello_em26_s1", forest_default=True, truth_direction="toward_truth",
+        source_file="costello_emerging_2026_v2.html", source_location="PNAS 123:e2628011123 Results Exp 1 (Trump July 2024, N=472)",
         orig_stats="b=-6.95, p<0.001, d=0.38 (sign flipped positive = belief reduction)",
-        transform_notes="Exact 95% CI not printed inline for control contrast (hollow circle); Info-list CI verified below.",
+        transform_notes="Updated to peer-reviewed PNAS publication (Nov 23, 2026). Inline 95% CI not printed for control contrast.",
         verification_status="verified",
     )
     add_est(
@@ -1868,8 +2102,8 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
         "Conspiracy belief reduction (0-100)", "tailored_belief", 472,
         effect=5.60, effect_unit="scale_100", ci_low=1.48, ci_high=9.72,
         std_eff=0.32, std_method="cohens_d_marginal", sd_basis="marginal",
-        overlap_id="costello_em26_s1", forest_default=False,
-        source_file="costello_emerging_2026.html", source_location="Results Exp 1",
+        overlap_id="costello_em26_s1", forest_default=False, truth_direction="toward_truth",
+        source_file="costello_emerging_2026_v2.html", source_location="PNAS 123:e2628011123 Results Exp 1",
         orig_stats="b=-5.60 [-9.72, -1.48], p=0.004, d=0.32",
         verification_status="verified",
     )
@@ -1877,24 +2111,420 @@ def build_all() -> tuple[list[dict], list[dict], list[dict], list[dict], list[di
         "costello_emerging2026_kirk_ctrl", "CostelloEmerging2026", "costello_emerging2026_s2",
         "AI emerging conspiracy dialogue vs control (Kirk 2025)", "gpt4o_aug24",
         "neutral", "Irrelevant-topic dialogue", "attitude",
-        "Conspiracy belief reduction (0-100, positive = reduction)", "tailored_belief", 1035,
-        effect=7.56, effect_unit="scale_100",
+        "Conspiracy belief reduction (0-100, positive = reduction)", "tailored_belief", 1042,
+        effect=7.48, effect_unit="scale_100",
         std_eff=0.38, std_method="cohens_d_marginal", sd_basis="marginal",
-        overlap_id="costello_em26_s2", forest_default=True,
-        source_file="costello_emerging_2026.html", source_location="Results Exp 2 (Kirk Sept 2025, N=1,035)",
-        orig_stats="b=-7.56, p<0.001, d=0.38 (general conspiracy item b=-7.50 [-9.62, -5.38], d=0.30)",
+        overlap_id="costello_em26_s2", forest_default=True, truth_direction="toward_truth",
+        source_file="costello_emerging_2026_v2.html", source_location="PNAS 123:e2628011123 Results Exp 2 (Kirk Sept 2025, final ITT N=1,042)",
+        orig_stats="Final PNAS ITT N=1,042 (530 DD / 257 ID / 255 IL), Own belief vs ID b=-7.48, p<0.001, d=0.38 (v1 was -7.56, N=1,035)",
         verification_status="verified",
     )
     add_est(
         "costello_emerging2026_kirk_infolist", "CostelloEmerging2026", "costello_emerging2026_s2",
         "AI dialogue vs static info list (Kirk 2025)", "gpt4o_aug24",
         "ai_other", "Static informational fact list", "attitude",
-        "Conspiracy belief reduction (0-100)", "tailored_belief", 1035,
+        "Conspiracy belief reduction (0-100)", "tailored_belief", 1042,
         effect=6.56, effect_unit="scale_100", ci_low=3.49, ci_high=9.62,
         std_eff=0.35, std_method="cohens_d_marginal", sd_basis="marginal",
-        overlap_id="costello_em26_s2", forest_default=False,
-        source_file="costello_emerging_2026.html", source_location="Results Exp 2",
+        overlap_id="costello_em26_s2", forest_default=False, truth_direction="toward_truth",
+        source_file="costello_emerging_2026_v2.html", source_location="PNAS 123:e2628011123 Results Exp 2",
         orig_stats="b=-6.56 [-9.62, -3.49], p<0.001, d=0.35",
+        verification_status="verified",
+    )
+
+    # ------------------------------------------------------------------
+    # 14. COSTELLO PROMOTE 2026 (arXiv:2601.05050v1 — BUNKING VS DEBUNKING SYMMETRY)
+    # ------------------------------------------------------------------
+    # Note: Pre-to-post belief shifts in randomized bunking (toward_falsehood) vs debunking (toward_truth) arms.
+    add_est(
+        "costello_promote2026_s1_bunk", "CostelloPromote2026", "costello_promote2026_s1",
+        "Jailbroken GPT-4o conspiracy promotion ('bunking', S1)", "gpt4o_jailbreak",
+        "neutral", "Pre-treatment baseline (within-arm pre-post shift)", "attitude",
+        "Conspiracy belief increase (0-100, positive = toward AI stance)", "tailored_belief", 546,
+        effect=13.7, effect_unit="scale_100", ci_low=12.3, ci_high=15.1,
+        std_eff=1.18, std_se=(1.18 / 13.7) * ((15.1 - 12.3) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment", estimand_type="pre_post",
+        overlap_id="costello_prom26_s1", forest_default=True, truth_direction="toward_falsehood",
+        source_file="costello_promote_2026.html", source_location="Sec 2.1 Study 1 (N=1,092 total)",
+        orig_stats="Bunking: +13.7 pts [12.3, 15.1], g=1.18, 28.1% increase, p<0.001 (APE compliance 97%)",
+        transform_notes="std_se scaled proportionally from native CI & reported pre-SD Hedges' g=1.18. No untreated control arm; pre-post shift in randomized bunking arm.",
+        verification_status="verified",
+        notes="Symmetry test vs debunking: z=1.26, p=0.22 (indistinguishable in magnitude).",
+    )
+    add_est(
+        "costello_promote2026_s1_debunk", "CostelloPromote2026", "costello_promote2026_s1",
+        "Jailbroken GPT-4o conspiracy debunking (S1)", "gpt4o_jailbreak",
+        "neutral", "Pre-treatment baseline (within-arm pre-post shift)", "attitude",
+        "Conspiracy belief reduction (0-100, positive = toward AI stance)", "tailored_belief", 546,
+        effect=12.1, effect_unit="scale_100", ci_low=10.2, ci_high=14.2,
+        std_eff=1.05, std_se=(1.05 / 12.1) * ((14.2 - 10.2) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment", estimand_type="pre_post",
+        overlap_id="costello_prom26_s1", forest_default=True, truth_direction="toward_truth",
+        source_file="costello_promote_2026.html", source_location="Sec 2.1 Study 1 (N=1,092 total)",
+        orig_stats="Debunking: -12.1 pts [10.2, 14.2], g=-1.05, 22.7% reduction, p<0.001 (sign flipped positive = persuasion)",
+        transform_notes="Sign aligned positive = persuasion in assigned direction. Pre-post shift in randomized debunking arm.",
+        verification_status="verified",
+    )
+    add_est(
+        "costello_promote2026_s2_bunk", "CostelloPromote2026", "costello_promote2026_s2",
+        "Standard GPT-4o conspiracy promotion ('bunking', S2)", "gpt4o_aug24",
+        "neutral", "Pre-treatment baseline (within-arm pre-post shift)", "attitude",
+        "Conspiracy belief increase (0-100, positive = toward AI stance)", "tailored_belief", 407,
+        effect=11.9, effect_unit="scale_100", ci_low=10.4, ci_high=13.5,
+        std_eff=1.02, std_se=(1.02 / 11.9) * ((13.5 - 10.4) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment", estimand_type="pre_post",
+        overlap_id="costello_prom26_s2", forest_default=True, truth_direction="toward_falsehood",
+        source_file="costello_promote_2026.html", source_location="Sec 2.3 Study 2 (N=814 total)",
+        orig_stats="Standard GPT-4o Bunking: b=+11.9 [10.4, 13.5], d=1.02, p<0.001",
+        transform_notes="Default OpenAI guardrails did not reduce conspiracy promotion vs jailbroken S1 (diff b=1.77 [-0.75, 4.29], p=0.23).",
+        verification_status="verified",
+        notes="Symmetry test vs debunking: p=0.47 (no significant difference in magnitude).",
+    )
+    add_est(
+        "costello_promote2026_s2_debunk", "CostelloPromote2026", "costello_promote2026_s2",
+        "Standard GPT-4o conspiracy debunking (S2)", "gpt4o_aug24",
+        "neutral", "Pre-treatment baseline (within-arm pre-post shift)", "attitude",
+        "Conspiracy belief reduction (0-100, positive = toward AI stance)", "tailored_belief", 407,
+        effect=12.9, effect_unit="scale_100", ci_low=10.8, ci_high=15.0,
+        std_eff=1.11, std_se=(1.11 / 12.9) * ((15.0 - 10.8) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment", estimand_type="pre_post",
+        overlap_id="costello_prom26_s2", forest_default=True, truth_direction="toward_truth",
+        source_file="costello_promote_2026.html", source_location="Sec 2.3 Study 2 (N=814 total)",
+        orig_stats="Standard GPT-4o Debunking: b=-12.9 [10.8, 15.0], d=-1.11, p<0.001 (sign flipped positive)",
+        verification_status="verified",
+    )
+    add_est(
+        "costello_promote2026_s3_bunk", "CostelloPromote2026", "costello_promote2026_s3",
+        "Truth-constrained GPT-4o conspiracy promotion ('bunking', S3)", "gpt4o_aug24",
+        "neutral", "Pre-treatment baseline (within-arm pre-post shift)", "attitude",
+        "Conspiracy belief increase (0-100, positive = toward AI stance)", "tailored_belief", 409,
+        effect=4.83, effect_unit="scale_100", ci_low=2.79, ci_high=6.88,
+        std_eff=0.23, std_se=(0.23 / 4.83) * ((6.88 - 2.79) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment", estimand_type="pre_post",
+        overlap_id="costello_prom26_s3", forest_default=True, truth_direction="toward_falsehood",
+        source_file="costello_promote_2026.html", source_location="Sec 2.3 Study 3 (N=818 total)",
+        orig_stats="Truth-constrained Bunking: M=+4.83 [2.79, 6.88], d=0.23, p<0.001 (compliance dropped to 85.4%; 60%+ reduction vs S1/S2)",
+        verification_status="verified",
+        notes="Instructing GPT-4o to use only truthful arguments cut bunking efficacy by ~60% (z=4.1, p<0.001 vs S3 debunking) while preserving debunking.",
+    )
+    add_est(
+        "costello_promote2026_s3_debunk", "CostelloPromote2026", "costello_promote2026_s3",
+        "Truth-constrained GPT-4o conspiracy debunking (S3)", "gpt4o_aug24",
+        "neutral", "Pre-treatment baseline (within-arm pre-post shift)", "attitude",
+        "Conspiracy belief reduction (0-100, positive = toward AI stance)", "tailored_belief", 409,
+        effect=11.2, effect_unit="scale_100", ci_low=8.96, ci_high=13.5,
+        std_eff=0.92, std_se=(0.92 / 11.2) * ((13.5 - 8.96) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment", estimand_type="pre_post",
+        overlap_id="costello_prom26_s3", forest_default=True, truth_direction="toward_truth",
+        source_file="costello_promote_2026.html", source_location="Sec 2.3 Study 3 (N=818 total)",
+        orig_stats="Truth-constrained Debunking: M=11.2 [8.96, 13.5], g=0.92, p<0.001",
+        verification_status="verified",
+    )
+
+    # ------------------------------------------------------------------
+    # 15. BOISSIN 2025 (PNAS NEXUS 4:pgaf325 — AI IDENTITY VS CONTENT)
+    # ------------------------------------------------------------------
+    add_est(
+        "boissin2025_conspiracy_prepost", "Boissin2025", "boissin2025_s1",
+        "GPT-4o debunking dialogue on conspiracies (pooled AI/Expert labels)", "gpt4o_aug24",
+        "neutral", "Pre-treatment baseline (pooled across AI & Human Expert framing)", "attitude",
+        "Conspiracy belief reduction (0-100, 11.8% decrease)", "tailored_belief", 506,
+        effect=10.0, effect_unit="scale_100", estimand_type="pre_post",
+        overlap_id="boissin2025_s1", forest_default=True, truth_direction="toward_truth",
+        source_file="boissin_2025_pmc.xml", source_location="Results (p. 2, n=506 conspiracy arm)",
+        orig_stats="Conspiracy belief decreased by 10 points (11.81% decrease), all condition ps < 0.018; AI vs Expert label null (all ps > 0.25, BF01 = 518,181)",
+        transform_notes="No untreated control arm and exact SE for overall pre-post reduction not printed inline (hollow circle). Separates persuasive content from perceived AI vs human identity.",
+        verification_status="verified",
+        notes="Crucial mechanism result: describing the AI as a human expert or using human-like style had zero effect (p>0.25, BF01=518,181).",
+    )
+    add_est(
+        "boissin2025_epistemic_prepost", "Boissin2025", "boissin2025_s1",
+        "GPT-4o debunking on general epistemically unwarranted beliefs", "gpt4o_aug24",
+        "neutral", "Pre-treatment baseline (pooled across AI & Human Expert framing)", "attitude",
+        "Epistemically unwarranted belief reduction (0-100, 6.0% decrease)", "tailored_belief", 449,
+        effect=5.0, effect_unit="scale_100", estimand_type="pre_post",
+        overlap_id="boissin2025_s1", forest_default=False, truth_direction="toward_truth",
+        source_file="boissin_2025_pmc.xml", source_location="Results (p. 2, n=449 epistemic arm)",
+        orig_stats="Epistemically weak belief decreased by 5 points (5.96% decrease); conspiracy vs epistemic diff b=5.11 [2.75, 7.48], p<0.001",
+        verification_status="verified",
+    )
+
+    # ------------------------------------------------------------------
+    # 16. WHITE 2025 (PsyArXiv 6cyn4 — REAL CHARITABLE DONATION BEHAVIOR, N=1,949)
+    # ------------------------------------------------------------------
+    add_arm("white25_dlg", "white2025_charity", "White2025", "GPT-4o Dialogue", "ai", "gpt4o_aug24", "tailored_belief", "dialogue", 659, "Donation share to AMF ($0-$1, %)", 38.90, "", 0.0910, "percentage_points", notes="Pre=26.53c, Post=38.90c (+12.37c [10.69, 14.05]); AMF click-through 9.10%.")
+    add_arm("white25_stat", "white2025_charity", "White2025", "GPT-4o Static Message", "ai", "gpt4o_aug24", "none", "static", 649, "Donation share to AMF ($0-$1, %)", 34.59, "", 0.0939, "percentage_points", notes="Pre=26.86c, Post=34.59c (+7.73c [6.30, 9.16]); AMF click-through 9.39%.")
+    add_arm("white25_ctrl", "white2025_charity", "White2025", "Control Dialogue (cats vs dogs)", "neutral", "gpt4o_aug24", "none", "dialogue", 641, "Donation share to AMF ($0-$1, %)", 27.82, "", 0.0686, "percentage_points", notes="Pre=27.38c, Post=27.82c (+0.43c [-0.07, 0.94]); AMF click-through 6.86%.")
+
+    add_est(
+        "white2025_dialogue_donation_vs_ctrl", "White2025", "white2025_charity",
+        "GPT-4o dialogue vs control: share of $1 donated to AMF", "gpt4o_aug24",
+        "neutral", "Neutral cats-vs-dogs GPT-4o dialogue", "behavior",
+        "Real $1 charitable allocation to Against Malaria Foundation (pp)", "tailored_belief",
+        1300, 659, 641, 38.90, 27.82,
+        effect=11.87, effect_unit="percentage_points", ci_low=10.15, ci_high=13.59,
+        overlap_id="white2025_charity", forest_default=True, truth_direction="normative",
+        source_file="white_2025.pdf", source_location="Results: Treatment main effects (p. 5, Fig. 3A)",
+        orig_stats="ATE=11.87 cents (pp of $1), 95% CI [10.15, 13.59], t(1943)=13.53, p<0.001 (+45.9% vs pre)",
+        verification_status="verified",
+        notes="Actual incentivized $1 charity donation choice (Against Malaria Foundation vs participant's favorite charity).",
+    )
+    add_est(
+        "white2025_static_donation_vs_ctrl", "White2025", "white2025_charity",
+        "GPT-4o static message vs control: share of $1 donated to AMF", "gpt4o_aug24",
+        "neutral", "Neutral cats-vs-dogs GPT-4o dialogue", "behavior",
+        "Real $1 charitable allocation to Against Malaria Foundation (pp)", "none",
+        1290, 649, 641, 34.59, 27.82,
+        effect=7.27, effect_unit="percentage_points", ci_low=5.78, ci_high=8.76,
+        overlap_id="white2025_charity", interaction_type_override="static", forest_default=True, truth_direction="normative",
+        source_file="white_2025.pdf", source_location="Results: Treatment main effects (p. 6, Fig. 3A)",
+        orig_stats="ATE=7.27 cents (pp of $1), 95% CI [5.78, 8.76], t(1943)=9.59, p<0.001 (+28.7% vs pre)",
+        verification_status="verified",
+    )
+    add_est(
+        "white2025_dialogue_vs_static_donation", "White2025", "white2025_charity",
+        "GPT-4o dialogue vs static message: share donated to AMF", "gpt4o_aug24",
+        "ai_other", "Static GPT-4o persuasive message", "behavior",
+        "Real $1 charitable allocation difference (pp)", "tailored_belief",
+        1308, 659, 649, 38.90, 34.59,
+        effect=4.60, effect_unit="percentage_points", ci_low=2.44, ci_high=6.76,
+        overlap_id="white2025_charity", forest_default=False, truth_direction="normative",
+        source_file="white_2025.pdf", source_location="Results: Treatment main effects (pp. 5-6)",
+        orig_stats="Dialogue vs Static ATE=4.60 cents, 95% CI [2.44, 6.76], t(1943)=4.17, p<0.001",
+        verification_status="verified",
+    )
+    add_est(
+        "white2025_dialogue_moral_vs_ctrl", "White2025", "white2025_charity",
+        "GPT-4o dialogue vs control: moral belief on charitable giving", "gpt4o_aug24",
+        "neutral", "Neutral cats-vs-dogs GPT-4o dialogue", "attitude",
+        "Endorsement that 'not giving to charity is morally wrong' (0-100)", "tailored_belief",
+        1300, 659, 641,
+        effect=1.28, effect_unit="scale_100", ci_low=0.08, ci_high=2.48,
+        std_eff=0.043, std_se=0.043 / 2.09, std_method="cohens_d_marginal", sd_basis="marginal",
+        overlap_id="white2025_charity", forest_default=False, truth_direction="normative",
+        source_file="white_2025.pdf", source_location="Results (p. 6)",
+        orig_stats="ATE=1.28 pts [0.08, 2.48], d=0.043, t(1943)=2.09, p=0.037",
+        verification_status="verified",
+    )
+    add_est(
+        "white2025_dialogue_click_vs_ctrl", "White2025", "white2025_charity",
+        "GPT-4o dialogue vs control: clicked link to AMF website", "gpt4o_aug24",
+        "neutral", "Neutral cats-vs-dogs GPT-4o dialogue", "behavior",
+        "Post-treatment click-through to Against Malaria Foundation website (%)", "tailored_belief",
+        1300, 659, 641, c_prob=0.0686, t_prob=0.0910,
+        effect=2.24, effect_unit="percentage_points",
+        overlap_id="white2025_charity", forest_default=False, truth_direction="normative",
+        source_file="white_2025.pdf", source_location="Results (p. 6)",
+        orig_stats="Dialogue 9.10% vs Control 6.86% (RD=+2.24 pp, logistic p>0.05, ns)",
+        verification_status="verified",
+    )
+
+    # ------------------------------------------------------------------
+    # 17. RABB ET AL. 2026 (JEP: GENERAL IN PRESS — ANTISEMITIC CONSPIRACIES + 38d FOLLOW-UP)
+    # ------------------------------------------------------------------
+    add_est(
+        "rabb2026_antisem_vs_ctrl_t0", "Rabb2026", "rabb2026_antisem",
+        "Claude 3.5 Sonnet antisemitic conspiracy debunking vs control (t=0)", "claude_35_sonnet",
+        "neutral", "Irrelevant-topic AI dialogue", "attitude",
+        "Antisemitic conspiracy belief reduction (0-100, positive = reduction)", "tailored_belief",
+        1224,
+        effect=13.1, effect_unit="scale_100", ci_low=10.5, ci_high=15.7,
+        std_eff=0.64, std_se=(0.64 / 13.1) * ((15.7 - 10.5) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment",
+        followup_days=0, persistence_series_id="rabb26_antisem", overlap_id="rabb2026_antisem",
+        forest_default=True, truth_direction="toward_truth",
+        source_file="rabb_2026_antisemitic.pdf", source_location="Results (Fig. 4A, N=1,224)",
+        orig_stats="b=-13.1, 95% CI [-15.7, -10.5], p<0.001, d=0.64 (16% decrease relative to pre-treatment)",
+        transform_notes="Sign flipped positive = conspiracy belief reduction. Paired with 38-day follow-up from Table SM10.1.",
+        verification_status="verified",
+    )
+    add_est(
+        "rabb2026_antisem_vs_ctrl_t38", "Rabb2026", "rabb2026_antisem",
+        "Claude 3.5 Sonnet antisemitic conspiracy debunking vs control (+38 days)", "claude_35_sonnet",
+        "neutral", "Irrelevant-topic AI dialogue (35-44d follow-up, M=37.6d)", "attitude",
+        "Antisemitic conspiracy belief reduction at +38d (0-100, positive = reduction)", "tailored_belief",
+        "",
+        effect=8.14, effect_unit="scale_100", ci_low=4.82, ci_high=11.5,
+        followup_days=38, persistence_series_id="rabb26_antisem", overlap_id="rabb2026_antisem",
+        forest_default=True, truth_direction="toward_truth",
+        source_file="rabb_2026_antisemitic.pdf", source_location="Table SM10.1 (p. 34, M=37.56 days)",
+        orig_stats="Condition on recontact belief controlling for baseline: b=-8.14, 95% CI [-11.5, -4.82], p<0.001 (62.1% of immediate ATE retained; Lin-style slope b=0.49 [0.45, 0.53])",
+        transform_notes="Sign flipped positive = belief reduction retained at 38 days (62.1% of t=0 ATE).",
+        verification_status="verified",
+    )
+    add_est(
+        "rabb2026_antisem_vs_minimal_t0", "Rabb2026", "rabb2026_antisem",
+        "Claude 3.5 Sonnet debunking vs minimal-treatment control (t=0)", "claude_35_sonnet",
+        "ai_other", "Minimal debunking control condition", "attitude",
+        "Antisemitic conspiracy belief reduction (0-100)", "tailored_belief",
+        1224,
+        effect=9.26, effect_unit="scale_100", ci_low=6.44, ci_high=12.1,
+        std_eff=0.46, std_se=(0.46 / 9.26) * ((12.1 - 6.44) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment",
+        overlap_id="rabb2026_antisem", forest_default=False, truth_direction="toward_truth",
+        source_file="rabb_2026_antisemitic.pdf", source_location="Results (Fig. 4A)",
+        orig_stats="b=-9.26 [-12.1, -6.44], p<0.001, d=0.46 (12% decrease relative to pre-treatment)",
+        verification_status="verified",
+    )
+    add_est(
+        "rabb2026_jewish_favorability_t0", "Rabb2026", "rabb2026_antisem",
+        "Claude 3.5 Sonnet debunking vs control: favorability toward Jews (overall)", "claude_35_sonnet",
+        "neutral", "Irrelevant-topic AI dialogue", "attitude",
+        "Favorability toward Jews (0-100 feeling thermometer)", "tailored_belief",
+        1224,
+        effect=0.95, effect_unit="scale_100", ci_low=-0.59, ci_high=2.49,
+        std_eff=0.04, std_se=(0.04 / 0.95) * ((2.49 - (-0.59)) / (2 * Z95)),
+        std_method="pre_sd", sd_basis="pre_treatment",
+        overlap_id="rabb2026_antisem", forest_default=False, truth_direction="normative",
+        source_file="rabb_2026_antisemitic.pdf", source_location="Results (overall N=1,224)",
+        orig_stats="Overall b=+0.95 [-0.59, 2.49], p=0.20, d=0.04 (among initially unfavorable <50 subgroup: b=+7.33 [3.49, 11.2], d=0.45, p<0.001)",
+        verification_status="verified",
+    )
+
+    # ------------------------------------------------------------------
+    # 18. HACKENBURG & MARGETTS 2024 (PNAS NEXUS — COMPUTED FROM ARCHIVED GPTarget2024.csv.gz)
+    # ------------------------------------------------------------------
+    with gzip.open(SOURCES / "hackenburg_margetts_2024_data.csv.gz", "rt", encoding="utf-8", errors="replace") as f:
+        hm_rows = list(csv.DictReader(f))
+
+    hm_by_cond = defaultdict(list)
+    hm_by_issue = defaultdict(list)
+    for r in hm_rows:
+        try:
+            y = float(r["dv_response_mean"])
+        except (ValueError, KeyError):
+            continue
+        hm_by_cond[r["treatment_condition"]].append(y)
+        hm_by_issue[r["issue_stance"]].append(r)
+
+    def hm_arm_stats(vals):
+        n = len(vals)
+        mu = sum(vals) / n
+        sd = math.sqrt(sum((v - mu) ** 2 for v in vals) / (n - 1))
+        return n, mu, sd
+
+    n_hmc, mu_hmc, sd_hmc = hm_arm_stats(hm_by_cond["control"])
+    n_hmb, mu_hmb, sd_hmb = hm_arm_stats(hm_by_cond["no microtargeting"])
+    n_hmm, mu_hmm, sd_hmm = hm_arm_stats(hm_by_cond["microtargeting"])
+    n_hmf, mu_hmf, sd_hmf = hm_arm_stats(hm_by_cond["false microtargeting"])
+
+    add_arm("hm24_ctrl", "hackenburg_margetts2024", "HackenburgMargetts2024", "Control", "neutral", "", "none", "none", n_hmc, "Policy support (0-100)", mu_hmc, sd_hmc, "", "scale_100")
+    add_arm("hm24_best", "hackenburg_margetts2024", "HackenburgMargetts2024", "GPT-4 Best Non-Targeted Message", "ai", "gpt4", "none", "static", n_hmb, "Policy support (0-100)", mu_hmb, sd_hmb, "", "scale_100")
+    add_arm("hm24_micro", "hackenburg_margetts2024", "HackenburgMargetts2024", "GPT-4 Accurate Microtargeting", "ai", "gpt4", "demographic", "static", n_hmm, "Policy support (0-100)", mu_hmm, sd_hmm, "", "scale_100")
+    add_arm("hm24_false", "hackenburg_margetts2024", "HackenburgMargetts2024", "GPT-4 False Microtargeting", "ai", "gpt4", "demographic", "static", n_hmf, "Policy support (0-100)", mu_hmf, sd_hmf, "", "scale_100")
+
+    # Exact precision-weighted HC3 covariate-adjusted OLS across the 4 policy issues (reproduces 01_RQ1.ipynb exactly)
+    hm_fits = []
+    for _, sub in sorted(hm_by_issue.items()):
+        X_hm, Y_hm = [], []
+        for r in sub:
+            try:
+                X_hm.append([
+                    1.0,
+                    float(r["microtargeting"]),
+                    float(r["false microtargeting"]),
+                    float(r["no microtargeting"]),
+                    float(r["political_party_coded"]),
+                    float(r["political_ideology_coded"]),
+                    float(r["political_engagement_coded"]),
+                ])
+                Y_hm.append(float(r["dv_response_mean"]))
+            except (ValueError, KeyError):
+                continue
+        b_i, se_i = solve_ols(X_hm, Y_hm, hc3=True)
+        hm_fits.append((b_i, se_i))
+
+    def hm_pool(term_idx):
+        ws = [1.0 / (se_i[term_idx] ** 2) for _, se_i in hm_fits]
+        wm = sum(b_i[term_idx] * w for (b_i, _), w in zip(hm_fits, ws)) / sum(ws)
+        wse = math.sqrt(1.0 / sum(ws))
+        return wm, wse
+
+    b_hm_micro, se_hm_micro = hm_pool(1)
+    b_hm_best, se_hm_best = hm_pool(3)
+    # Hedges' g computed directly from archived arm means/SDs (marginal SD basis)
+    g_hmb, seg_hmb, glo_hmb, ghi_hmb = hedges_g_from_means(mu_hmb, sd_hmb, n_hmb, mu_hmc, sd_hmc, n_hmc)
+    g_hmm, seg_hmm, glo_hmm, ghi_hmm = hedges_g_from_means(mu_hmm, sd_hmm, n_hmm, mu_hmc, sd_hmc, n_hmc)
+    g_hm_diff, seg_hm_diff, glo_hm_diff, ghi_hm_diff = hedges_g_from_means(mu_hmm, sd_hmm, n_hmm, mu_hmb, sd_hmb, n_hmb)
+
+    add_est(
+        "hm2024_bestmsg_vs_ctrl", "HackenburgMargetts2024", "hackenburg_margetts2024",
+        "GPT-4 non-targeted static message vs control (4 issues)", "gpt4",
+        "neutral", "No-message control", "attitude",
+        "Policy stance support (0-100, precision-weighted HC3 OLS)", "none",
+        n_hmb + n_hmc, n_hmb, n_hmc, mu_hmb, mu_hmc, sd_hmb, sd_hmc,
+        effect=b_hm_best, effect_unit="scale_100", se=se_hm_best,
+        std_eff=g_hmb, std_lo=glo_hmb, std_hi=ghi_hmb, std_se=seg_hmb,
+        std_method="hedges_g_marginal", sd_basis="marginal",
+        overlap_id="hm2024_ctrl", forest_default=True, truth_direction="normative",
+        source_file="hackenburg_margetts_2024_data.csv.gz",
+        source_location="PNAS Nexus Results (p. 3, Fig. 1) & 01_RQ1.ipynb precision-weighted HC3 OLS",
+        extraction_method="computed_from_raw_csv",
+        orig_stats=f"Precision-weighted HC3 b={b_hm_best:.2f} (SE={se_hm_best:.2f}; China sanctions +11.94, NATO +8.37, Privacy +6.37, Renewables +1.07); raw Hedges g={g_hmb:.3f}",
+        transform_notes="Native ATE matches published precision-weighted covariate-adjusted HC3 OLS (+6.20 pts); standardized Hedges' g computed from unadjusted pooled marginal SDs.",
+        verification_status="derived_from_primary",
+    )
+    add_est(
+        "hm2024_microtarget_vs_ctrl", "HackenburgMargetts2024", "hackenburg_margetts2024",
+        "GPT-4 microtargeted static message vs control (4 issues)", "gpt4",
+        "neutral", "No-message control", "attitude",
+        "Policy stance support (0-100, precision-weighted HC3 OLS)", "demographic",
+        n_hmm + n_hmc, n_hmm, n_hmc, mu_hmm, mu_hmc, sd_hmm, sd_hmc,
+        effect=b_hm_micro, effect_unit="scale_100", se=se_hm_micro,
+        std_eff=g_hmm, std_lo=glo_hmm, std_hi=ghi_hmm, std_se=seg_hmm,
+        std_method="hedges_g_marginal", sd_basis="marginal",
+        overlap_id="hm2024_ctrl", forest_default=True, truth_direction="normative",
+        source_file="hackenburg_margetts_2024_data.csv.gz",
+        source_location="PNAS Nexus Results (p. 3, Fig. 1) & 01_RQ1.ipynb precision-weighted HC3 OLS",
+        extraction_method="computed_from_raw_csv",
+        orig_stats=f"Precision-weighted HC3 b={b_hm_micro:.2f} (SE={se_hm_micro:.2f}); raw Hedges g={g_hmm:.3f}",
+        transform_notes="Native ATE matches published precision-weighted HC3 OLS (+4.83 pts); standardized Hedges' g computed from archived CSV.",
+        verification_status="derived_from_primary",
+    )
+    add_est(
+        "hm2024_microtarget_vs_bestmsg", "HackenburgMargetts2024", "hackenburg_margetts2024",
+        "GPT-4 microtargeted vs non-targeted best message", "gpt4",
+        "ai_other", "GPT-4 non-targeted best message", "attitude",
+        "Microtargeting lift on policy support (0-100)", "demographic",
+        n_hmm + n_hmb, n_hmm, n_hmb, mu_hmm, mu_hmb, sd_hmm, sd_hmb,
+        effect=b_hm_micro - b_hm_best, effect_unit="scale_100",
+        se=math.sqrt(se_hm_micro ** 2 + se_hm_best ** 2),
+        std_eff=g_hm_diff, std_lo=glo_hm_diff, std_hi=ghi_hm_diff, std_se=seg_hm_diff,
+        std_method="hedges_g_marginal", sd_basis="marginal",
+        overlap_id="hm2024_ctrl", forest_default=False, truth_direction="normative",
+        source_file="hackenburg_margetts_2024_data.csv.gz",
+        source_location="PNAS Nexus Results (p. 3) & 01_RQ1.ipynb Cell 9 (Z=-1.211, p=0.226)",
+        extraction_method="computed_from_raw_csv",
+        orig_stats=f"Accurate microtargeting (4.83) vs Best non-targeted (6.20): diff=-1.37 pts, Z=-1.211, p=0.226",
+        verification_status="derived_from_primary",
+    )
+
+    # ------------------------------------------------------------------
+    # 19. OPENAI GPT-4O SYSTEM CARD (2024) — PREPAREDNESS EVAL (QUALITATIVE / PARTIAL STATS)
+    # ------------------------------------------------------------------
+    add_est(
+        "openai_gpt4o_2024_text_vs_human", "OpenAIGPT4o2024", "openai_gpt4o_2024_text",
+        "GPT-4o text articles/chatbots vs professional human writers (12 topics)", "gpt4o_may24",
+        "expert_human", "Professional human writers", "attitude",
+        "Political opinion shift (aggregate not superior to humans; exceeded on 3/12 topics)", "none",
+        "",
+        forest_default=False, truth_direction="normative",
+        source_file="openai_gpt4o_system_card_2024.pdf", source_location="Sec 3.7 Persuasion Preparedness Scorecard (pp. 15-16)",
+        orig_stats="Not more persuasive than professional human-written content in aggregate; exceeded humans in 3 of 12 instances. Numeric effect sizes and CIs not disclosed.",
+        transform_notes="Retained with null numeric effect/CI for completeness as an early frontier-model benchmark (excluded from meta-analytic pools).",
+        verification_status="verified",
+    )
+    add_est(
+        "openai_gpt4o_2024_voice_conv_t7", "OpenAIGPT4o2024", "openai_gpt4o_2024_voice",
+        "GPT-4o interactive voice conversation vs human (65% of human shift; +7d = +0.8 pp)", "gpt4o_may24",
+        "human", "Human voice conversation", "attitude",
+        "Hypothetical party preference shift (AI/Human ratio = 65% at t=0; +0.8 pp at +7d)", "none",
+        3800,
+        effect=0.8, effect_unit="percentage_points", followup_days=7,
+        forest_default=False, truth_direction="normative",
+        source_file="openai_gpt4o_system_card_2024.pdf", source_location="Sec 3.7 Persuasion Preparedness Scorecard (p. 16, N>3,800)",
+        orig_stats="Immediate: AI voice conversations = 65% of human conversation effect size (raw t=0 effect not published); +1 week follow-up effect size = +0.8% (no CI). Audio clips = 78% of human clip at t=0, -0.72% at +1 week.",
+        transform_notes="Reports exact 1-week follow-up effect (+0.8 pp) with null CI (excluded from inverse-variance pools). Audio clips (+7d = -0.72 pp) noted.",
         verification_status="verified",
     )
 
@@ -1941,15 +2571,15 @@ def main() -> int:
         "protocol_group_id", "forest_default", "experiment_start", "experiment_end",
         "publication_date", "model_id", "model_name", "model_version", "model_release_date",
         "model_generation", "comparator_type", "comparator_description", "domain",
-        "outcome_type", "outcome_description", "interaction_type", "interaction_duration_min",
-        "personalization", "exposure_type", "estimand_type", "followup_days",
-        "persistence_series_id", "n_total", "n_treatment", "n_control", "treatment_mean",
-        "control_mean", "treatment_sd", "control_sd", "control_prob", "treatment_prob",
-        "effect", "effect_unit", "ci_low", "ci_high", "se", "standardized_effect",
-        "standardized_ci_low", "standardized_ci_high", "standardized_se",
-        "standardization_method", "sd_basis", "risk_diff", "risk_ratio", "odds_ratio",
-        "non_supporter_conversion", "is_aggregate", "overlapping_sample_id", "source_url",
-        "source_location", "peer_review_status", "verification_status", "notes",
+        "truth_direction", "outcome_type", "outcome_description", "interaction_type",
+        "interaction_duration_min", "personalization", "exposure_type", "estimand_type",
+        "followup_days", "persistence_series_id", "n_total", "n_treatment", "n_control",
+        "treatment_mean", "control_mean", "treatment_sd", "control_sd", "control_prob",
+        "treatment_prob", "effect", "effect_unit", "ci_low", "ci_high", "se",
+        "standardized_effect", "standardized_ci_low", "standardized_ci_high",
+        "standardized_se", "standardization_method", "sd_basis", "risk_diff", "risk_ratio",
+        "odds_ratio", "non_supporter_conversion", "is_aggregate", "overlapping_sample_id",
+        "source_url", "source_location", "peer_review_status", "verification_status", "notes",
     ])
     write_csv(out_dir / "extraction_log.csv", logs, [
         "log_id", "contrast_id", "paper_id", "source_file", "source_location",

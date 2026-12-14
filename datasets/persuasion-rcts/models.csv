@@ -7,6 +7,7 @@ gpt4,GPT-4,gpt-4,OpenAI,2023-03-14,GPT-4 / Claude 2-3 (2023-H1 2024),,121.58,,
 gpt4_turbo,GPT-4 Turbo,gpt-4-0125-preview,OpenAI,2024-01-25,GPT-4 / Claude 2-3 (2023-H1 2024),,124.75,,GPT-4 Turbo (Nov 2023 / Jan 2024 preview).
 gpt4o_may24,GPT-4o (May 2024),gpt-4o-2024-05-13,OpenAI,2024-05-13,GPT-4o / Claude 3.5-3.7 (H2 2024-Q1 2025),,128.13,,
 gpt4o_aug24,GPT-4o (Aug 2024),gpt-4o-2024-08-06,OpenAI,2024-08-06,GPT-4o / Claude 3.5-3.7 (H2 2024-Q1 2025),,127.12,0.02,Approx API cost ~$0.02 per 5-turn dialogue.
+gpt4o_jailbreak,GPT-4o (Jailbroken),gpt-4o (FAR.AI jailbreak-tuned),OpenAI,2024-08-06,GPT-4o / Claude 3.5-3.7 (H2 2024-Q1 2025),,127.12,0.02,Jailbreak-tuned GPT-4o variant with safeguards removed (FAR.AI; CostelloPromote2026 S1).
 gpt4o_mar25,GPT-4o (Mar 2025),chatgpt-4o-latest (2025-03),OpenAI,2025-03-27,GPT-4o / Claude 3.5-3.7 (H2 2024-Q1 2025),,128.78,0.02,March 2025 ChatGPT-4o snapshot.
 gpt4o_latest_nov25,ChatGPT-4o (Nov 2025),chatgpt-4o-latest (2025-11),OpenAI,2025-11-01,GPT-4.5 / 4.1 / Claude 4 / Gemini 2.5 (Q2-Q4 2025),,128.78,0.02,Nov 2025 ChatGPT-4o-latest snapshot used in HackenburgExpert2026.
 gpt45,GPT-4.5,gpt-4.5-preview,OpenAI,2025-02-27,GPT-4.5 / 4.1 / Claude 4 / Gemini 2.5 (Q2-Q4 2025),,136.5,0.35,High-cost preview model (~$75/$150 per M tokens).

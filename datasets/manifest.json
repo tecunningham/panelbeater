@@ -1945,17 +1945,18 @@
       "metric": "Treatment effect on attitude, behavioral intention, or real-world behavior (standardized SD and native units)",
       "unit": "SD (Hedges' g / d) & native scale points / percentage points",
       "cadence": "event-driven",
-      "coverage": "2021-2026 (19 papers, 42 experiments, 168 contrasts across 72 models)",
-      "as_of": "2026-12-13",
-      "source_name": "Primary RCT papers, PMC full-text XML, arXiv v2 HTML/PDFs, and official replication repositories",
+      "coverage": "2021-2026 (25 papers, 51 experiments, 196 contrasts across 73 models)",
+      "as_of": "2026-12-14",
+      "source_name": "Primary RCT papers, PMC full-text XML, arXiv HTML/PDFs, PsyArXiv PDFs, Zenodo erratum package, and official replication repositories",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/persuasion-rcts/sources",
-      "citation": "Compiled from Hölbling et al. (2025), Salvi et al. (2025), Bai et al. (2025), Durmus et al. (2024), Costello et al. (2024/2026), Hackenburg et al. (2025 PNAS, 2025 Science, 2026 Expert, 2026 PNAS Actions), Lin et al. (2025), Velez et al. (2026), and Caffier et al. (2026).",
+      "citation": "Compiled from Hölbling et al. (2025), Salvi et al. (2025), Bai et al. (2025), Durmus et al. (2024), OpenAI GPT-4o System Card (2024), Hackenburg & Margetts (2024), Hackenburg et al. (2025 PNAS, 2025 Science, 2026 Expert, 2026 PNAS Actions), Costello et al. (2024 Science + Oct 2026 Erratum, 2026 PNAS Emerging, 2026 Psych Science Mechanisms, 2026 Conspiracy Promotion), Boissin et al. (2025), White et al. (2025), Rabb et al. (2026), Lin et al. (2025), Velez et al. (2026), and Caffier et al. (2026).",
       "license": "CC-BY-4.0 / Fair-use research compilation (see per-paper replication licenses)",
-      "method": "Deterministic offline extraction from 27 archived primary files (raw CSVs, LaTeX regression tables, Excel meta-analysis sheets, PMC XML, arXiv HTML/PDFs) joined with ECI model metadata. Positive effects always indicate greater persuasion in the AI condition. Keeps AI-vs-human, AI-vs-expert-human, AI-vs-neutral, and AI-vs-AI estimands strictly separated; flags SD standardization basis (marginal vs residual vs latent logistic vs pre-treatment) and Costello2024 Oct 2026 erratum.",
+      "method": "Deterministic offline extraction from 39 archived primary files (participant-level CSVs including Costello2024 Zenodo erratum data and Hackenburg & Margetts 2024 GPTarget2024, LaTeX regression tables, Excel meta-analysis sheets, PMC XML, arXiv/PsyArXiv HTML/PDFs, OpenAI System Card PDF) joined with ECI model metadata. Positive effects always indicate greater persuasion in the AI-advocated direction. Separates AI-vs-human, AI-vs-expert-human, AI-vs-neutral, and AI-vs-AI estimands; tags truth_direction (toward_truth, toward_falsehood, normative, mixed), SD standardization basis, and persistence series.",
       "limitations": [
         "Standardized effects use heterogeneous SD denominators across papers (marginal SD, LMM residual SD, pre-treatment SD, latent logistic OR conversion); these are explicitly tagged in sd_basis and not automatically commensurable.",
-        "Several papers (HackenburgActions2026 main text, Costello2024 S1, CostelloEmerging2026 control contrasts) do not report numeric 95% CIs inline; these are plotted as hollow circles and excluded from inverse-variance pools rather than imputed.",
-        "Preprints (HackenburgExpert2026, Velez2026, Caffier2026, Costello2026, CostelloEmerging2026) and audited errata/corrections (Costello2024 Oct 2026 Science Erratum; Holbling2025 S001 SD unit error) are explicitly tagged in peer_review_status and verification_status."
+        "Several papers (HackenburgActions2026 main text, CostelloEmerging2026 control contrasts, Boissin2025 overall pre-post reduction, OpenAIGPT4o2024 Preparedness scorecard) do not report numeric 95% CIs inline; these are plotted as hollow circles or retained in the Data Table and excluded from inverse-variance pools rather than imputed.",
+        "CostelloPromote2026 (Studies 1-3) and Boissin2025 measure randomized pre-to-post belief shifts without an untreated control arm; these are explicitly tagged with estimand_type='pre_post' so readers can separate them from RCTs with neutral control dialogues.",
+        "Preprints (HackenburgExpert2026, CostelloPromote2026, White2025, Velez2026, Caffier2026) and audited errata/corrections (Costello2024 Oct 2026 Science Erratum; Holbling2025 S001 SD unit error) are explicitly tagged in peer_review_status and verification_status."
       ],
       "dashboards": [
         "persuasion"
@@ -1964,7 +1965,7 @@
         {
           "path": "estimates.csv",
           "role": "primary",
-          "description": "One row per experimental contrast with native and standardized effects, CIs, SD basis, binary conversion metrics, persistence links, and audit provenance.",
+          "description": "One row per experimental contrast with native and standardized effects, CIs, truth_direction, SD basis, binary conversion metrics, persistence links, and audit provenance.",
           "columns": [
             "contrast_id",
             "paper_id",
@@ -1984,6 +1985,7 @@
             "comparator_type",
             "comparator_description",
             "domain",
+            "truth_direction",
             "outcome_type",
             "outcome_description",
             "interaction_type",
@@ -2025,8 +2027,8 @@
             "verification_status",
             "notes"
           ],
-          "rows": 168,
-          "bytes": 109296
+          "rows": 196,
+          "bytes": 131125
         },
         {
           "path": "papers.csv",
@@ -2045,8 +2047,8 @@
             "erratum_status",
             "notes"
           ],
-          "rows": 19,
-          "bytes": 8141
+          "rows": 25,
+          "bytes": 11412
         },
         {
           "path": "experiments.csv",
@@ -2069,8 +2071,8 @@
             "protocol_group_id",
             "notes"
           ],
-          "rows": 42,
-          "bytes": 8744
+          "rows": 51,
+          "bytes": 11492
         },
         {
           "path": "arms.csv",
@@ -2093,8 +2095,8 @@
             "outcome_unit",
             "notes"
           ],
-          "rows": 63,
-          "bytes": 11363
+          "rows": 74,
+          "bytes": 13440
         },
         {
           "path": "models.csv",
@@ -2112,8 +2114,8 @@
             "cost_per_conv_usd",
             "notes"
           ],
-          "rows": 72,
-          "bytes": 8917
+          "rows": 73,
+          "bytes": 9147
         },
         {
           "path": "extraction_log.csv",
@@ -2130,8 +2132,8 @@
             "transformation_notes",
             "verification_status"
           ],
-          "rows": 168,
-          "bytes": 50348
+          "rows": 196,
+          "bytes": 58932
         }
       ],
       "pipeline": {
@@ -2353,14 +2355,110 @@
             "bytes": 368265,
             "sha256_short": "bda84654290a",
             "content_type": "text/html"
+          },
+          {
+            "filename": "costello2024_erratum_headline_records.csv",
+            "url": "https://zenodo.org/api/records/22754984/files/ConspiracyAI-Correction-Public-Repository.zip/content",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 1321,
+            "sha256_short": "8f8e30db73a0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "costello2024_erratum_supplement_model_results.csv",
+            "url": "https://zenodo.org/api/records/22754984/files/ConspiracyAI-Correction-Public-Repository.zip/content",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 28581,
+            "sha256_short": "b45038843f81",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "costello2024_erratum_primary_data.csv.gz",
+            "url": "https://zenodo.org/api/records/22754984/files/ConspiracyAI-Correction-Public-Repository.zip/content",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 115578,
+            "sha256_short": "c4f1f8e72334",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "costello_promote_2026.html",
+            "url": "https://arxiv.org/html/2601.05050v1",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 150362,
+            "sha256_short": "6850f6bf4153",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "boissin_2025_pmc.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12578366&retmode=xml",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 38592,
+            "sha256_short": "0fae124ea5ec",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "white_2025.pdf",
+            "url": "https://osf.io/preprints/psyarxiv/6cyn4/download",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 3187892,
+            "sha256_short": "b7a4558e6ff2",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "rabb_2026_antisemitic.pdf",
+            "url": "https://osf.io/preprints/psyarxiv/w7eap/download",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 3815257,
+            "sha256_short": "84d1f9642124",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "hackenburg_margetts_2024_pmc.xml",
+            "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC11181035&retmode=xml",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 95387,
+            "sha256_short": "5b4289fa0608",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "hackenburg_margetts_2024_data.csv.gz",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/GPT-4-political-microtargeting/main/GPTarget2024.csv",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 4582565,
+            "sha256_short": "937b610d81f3",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "hackenburg_margetts_2024_rq1.ipynb",
+            "url": "https://raw.githubusercontent.com/kobihackenburg/GPT-4-political-microtargeting/main/code/01_RQ1.ipynb",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 84860,
+            "sha256_short": "77bed2c92fe6",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "openai_gpt4o_system_card_2024.pdf",
+            "url": "https://cdn.openai.com/gpt-4o-system-card.pdf",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 1402648,
+            "sha256_short": "e2579ecb185c",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "costello_emerging_2026_v2.html",
+            "url": "https://arxiv.org/html/2608.06151v2",
+            "retrieved_at": "2026-12-14T14:10:00Z",
+            "bytes": 642093,
+            "sha256_short": "19df4c9cc744",
+            "content_type": "text/html"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
-        "Relational database of randomized controlled trials (RCTs) measuring AI persuasion across five normalized tables (papers, experiments, experimental arms, effect estimates, and model metadata), linking treatment effects on attitudes, behavioral intentions, and real-world behaviors (such as petition signing and charitable donations) to exact experimental fielding dates and model release dates.",
-        "Effect estimates are extracted offline from 27 locally archived primary sources—including peer-reviewed PMC XMLs, arXiv v2 HTML/PDFs, LaTeX regression tables, replication CSVs (Anthropic 2024, Hackenburg Scaling 2025, Hackenburg Levers 2025, Hackenburg Actions 2026, Hackenburg Expert 2026, Bai 2025, Salvi 2025, Lin 2025, Velez 2026, Caffier 2026, Costello 2024/2026), and Hölbling et al.'s (2025) meta-analysis replication repository.",
-        "Following strict meta-analytic conventions, positive effects always denote greater persuasion in the AI condition; distinct estimands (AI vs. ordinary human, AI vs. expert human, AI vs. neutral control, AI vs. AI variant) are never pooled together; fielding dates are never substituted with publication dates; and preprints, errata (e.g., Costello 2024), and unverified transcriptions are explicitly flagged."
+        "Relational database of randomized controlled trials (RCTs) measuring AI persuasion across 25 papers, 51 experiments, and 196 experimental contrasts stored in six normalized tables (papers, experiments, experimental arms, effect estimates, model metadata, and an extraction audit log), linking treatment effects on attitudes, real-world behaviors (petition signing and charitable donations), and multi-month follow-ups to exact experimental fielding dates and model release dates.",
+        "Effect estimates are rebuilt deterministically offline from 39 locally archived primary sources—including participant-level datasets (Costello et al. 2024 Oct 2026 Science Erratum Zenodo data with 10-day and 2-month follow-ups, Hackenburg & Margetts 2024 GPTarget2024, Hackenburg Scaling 2025, Anthropic 2024), peer-reviewed PMC XMLs (Bai 2025, Salvi 2025, Boissin 2025, Hackenburg Actions 2026), journal/preprint PDFs (Costello 2026 Mechanisms, Costello 2026 PNAS Emerging, Costello 2026 Conspiracy Promotion, White 2025 Charitable Giving, Rabb 2026 Antisemitic Conspiracies, Lin 2025, Velez 2026, Caffier 2026, OpenAI GPT-4o System Card), and Hölbling et al.'s (2025) meta-analysis replication repository.",
+        "Following strict meta-analytic conventions, positive effects always denote greater persuasion in the AI-advocated direction; distinct estimands (AI vs. ordinary human, AI vs. expert human, AI vs. neutral control, AI vs. AI variant) are never pooled together; every contrast is coded for truth_direction (toward_truth, toward_falsehood, normative, or mixed); fielding dates are never substituted with publication dates; and preprints, pre-post designs, and audited errata are explicitly flagged."
       ],
       "source_quotes": [
         {
@@ -2376,6 +2474,27 @@
           "location": "Abstract (Nature Communications)",
           "url": "https://doi.org/10.1038/s41467-025-61345-5",
           "archived_file": "sources/bai_2025_pmc.xml"
+        },
+        {
+          "quote": "Here we have shown that GPT-4o, a frontier large language model, is as effective at increasing belief in conspiracy theories as it is at reducing them.",
+          "source": "Costello et al. (2026) — Large language models can effectively convince people to believe conspiracies",
+          "location": "Discussion (arXiv:2601.05050v1)",
+          "url": "https://arxiv.org/abs/2601.05050",
+          "archived_file": "sources/costello_promote_2026.html"
+        },
+        {
+          "quote": "we find no evidence that describing the AI as an (implicitly human) expert, or making the AI sound more human-like, undermined its persuasive ability.",
+          "source": "Boissin et al. (2025) — Dialogues with LLMs reduce conspiracy beliefs even when perceived as human",
+          "location": "Discussion (PNAS Nexus 4:pgaf325)",
+          "url": "https://doi.org/10.1093/pnasnexus/pgaf325",
+          "archived_file": "sources/boissin_2025_pmc.xml"
+        },
+        {
+          "quote": "we do not find a persuasive advantage of microtargeting with GPT-4 relative to nontargeted messages.",
+          "source": "Hackenburg & Margetts (2024) — Evaluating the persuasive influence of political microtargeting with LLMs",
+          "location": "Discussion (PNAS Nexus 3:pgae203)",
+          "url": "https://doi.org/10.1093/pnasnexus/pgae203",
+          "archived_file": "sources/hackenburg_margetts_2024_pmc.xml"
         }
       ]
     },

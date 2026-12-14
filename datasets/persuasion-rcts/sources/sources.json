@@ -243,6 +243,114 @@
       "sha256": "bda84654290a2d621ac951cfbdfe6006d6ee91e6e57c187826463da3832f583b",
       "content_type": "text/html",
       "notes": "Velez et al. (2026) arXiv:2611.36730v1 full HTML including Appendices A-I."
+    },
+    {
+      "filename": "costello2024_erratum_headline_records.csv",
+      "url": "https://zenodo.org/api/records/22754984/files/ConspiracyAI-Correction-Public-Repository.zip/content",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "8f8e30db73a03cdd94e7c2abe83b2173d4af12f9f28ee9f5cd36bd0f5b4db17b",
+      "bytes": 1321,
+      "content_type": "text/csv",
+      "notes": "Costello et al. (2024) Science Oct 2026 Erratum official headline comparison records (Zenodo 10.5281/zenodo.22754984)."
+    },
+    {
+      "filename": "costello2024_erratum_supplement_model_results.csv",
+      "url": "https://zenodo.org/api/records/22754984/files/ConspiracyAI-Correction-Public-Repository.zip/content",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "b45038843f811922775a56427bfe65a45ec672dd60a81f0f18b5107bef55231a",
+      "bytes": 28581,
+      "content_type": "text/csv",
+      "notes": "Costello et al. (2024) Science Oct 2026 Erratum supplemental regression model results (Zenodo 10.5281/zenodo.22754984)."
+    },
+    {
+      "filename": "costello2024_erratum_primary_data.csv.gz",
+      "url": "https://zenodo.org/api/records/22754984/files/ConspiracyAI-Correction-Public-Repository.zip/content",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "c4f1f8e72334629a3d42347d33cf92e81627ded51b7b9a97c05726521e7be381",
+      "bytes": 115578,
+      "content_type": "application/gzip",
+      "notes": "Costello et al. (2024) Oct 2026 Erratum deidentified primary analysis dataset (N=2,094: S1 immediate, 10-day, 2-month follow-ups & S2; Zenodo 10.5281/zenodo.22754984)."
+    },
+    {
+      "filename": "costello_promote_2026.html",
+      "url": "https://arxiv.org/html/2601.05050v1",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "6850f6bf4153b342aff4f8465207190553cd4196c63920bc87008e97bb8bf4e6",
+      "bytes": 150362,
+      "content_type": "text/html",
+      "notes": "Costello, Pelrine et al. (2026) arXiv:2601.05050v1 full text: Large language models can effectively convince people to believe conspiracies (Studies 1-3)."
+    },
+    {
+      "filename": "boissin_2025_pmc.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12578366&retmode=xml",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "0fae124ea5ec8a7d5575ab21bb2b30b3e81e30477e039d7d84d41ba5bfa943de",
+      "bytes": 38592,
+      "content_type": "application/xml",
+      "notes": "Boissin, Costello, Spinoza-Martin, Rand & Pennycook (2025) PNAS Nexus 4:pgaf325 full-text PMC XML."
+    },
+    {
+      "filename": "white_2025.pdf",
+      "url": "https://osf.io/preprints/psyarxiv/6cyn4/download",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "b7a4558e6ff2269549f6c53194b8fc286c42524932c1d64b30766b38c24f944c",
+      "bytes": 3187892,
+      "content_type": "application/pdf",
+      "notes": "White, Allen, Caviola, Costello & Rand (2025) PsyArXiv 6cyn4: Increasing the effectiveness of charitable giving with AI-generated persuasion (N=1,949)."
+    },
+    {
+      "filename": "rabb_2026_antisemitic.pdf",
+      "url": "https://osf.io/preprints/psyarxiv/w7eap/download",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "84d1f964212464619075514983685f148cf01de12fe96cee241a9b55f9631f78",
+      "bytes": 3815257,
+      "content_type": "application/pdf",
+      "notes": "Rabb, Levontin, Berinsky, Pennycook, Costello & Rand (2026, JEP: General in press) PsyArXiv w7eap: Short dialogues with AI reduce belief in antisemitic conspiracy theories (N=1,224 + 38d follow-up)."
+    },
+    {
+      "filename": "hackenburg_margetts_2024_pmc.xml",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC11181035&retmode=xml",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "5b4289fa06087f0886b3b6d30178445eb9d6bfc934e883f9f9ed7ea5b978020f",
+      "bytes": 95387,
+      "content_type": "application/xml",
+      "notes": "Hackenburg & Margetts (2024) PNAS Nexus 3:pgae203 full-text PMC XML (N=8,587 political microtargeting RCT)."
+    },
+    {
+      "filename": "hackenburg_margetts_2024_data.csv.gz",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/GPT-4-political-microtargeting/main/GPTarget2024.csv",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "937b610d81f34602bdafcf06ccf9feca829f01e48e0ac025e0a61ad455464053",
+      "bytes": 4582565,
+      "content_type": "application/gzip",
+      "notes": "Hackenburg & Margetts (2024) participant-level primary dataset (GPTarget2024.csv, gzipped, N=8,587)."
+    },
+    {
+      "filename": "hackenburg_margetts_2024_rq1.ipynb",
+      "url": "https://raw.githubusercontent.com/kobihackenburg/GPT-4-political-microtargeting/main/code/01_RQ1.ipynb",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "77bed2c92fe6745ebfc7b92aefa432b4e47ba09b65fba76162462cff84c80153",
+      "bytes": 84860,
+      "content_type": "application/json",
+      "notes": "Hackenburg & Margetts (2024) official RQ1 analysis notebook with covariate-adjusted OLS outputs."
+    },
+    {
+      "filename": "openai_gpt4o_system_card_2024.pdf",
+      "url": "https://cdn.openai.com/gpt-4o-system-card.pdf",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "e2579ecb185cbc13bac39f9dbf25e1917f78e1ea5a3a5023165c6614fb5db724",
+      "bytes": 1402648,
+      "content_type": "application/pdf",
+      "notes": "OpenAI GPT-4o System Card (Aug 2024), Section 3.7 Persuasion Preparedness Scorecard (pp. 15-16)."
+    },
+    {
+      "filename": "costello_emerging_2026_v2.html",
+      "url": "https://arxiv.org/html/2608.06151v2",
+      "retrieved_at": "2026-12-14T14:10:00Z",
+      "sha256": "19df4c9cc7447273d11f0edd53758d988bbaaf5fb3475a634151113c8e46902d",
+      "bytes": 642093,
+      "content_type": "text/html",
+      "notes": "Costello, Rabb, Stagnaro, Pennycook & Rand (2026, PNAS 123:e2628011123) arXiv:2608.06151v2 final manuscript HTML."
     }
   ]
 }

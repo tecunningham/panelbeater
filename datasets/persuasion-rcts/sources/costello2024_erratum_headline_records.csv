@@ -1,0 +1,7 @@
+record,study,screened_n,model_n,term,estimate,std_error,statistic,p_value,conf_low,conf_high,df,d,specification
+Article,Study 1,774,,ExperimentalConditionTreatment,-16.8,,,,-19.7,-13.8,,1.15,Values printed in the article
+Article,Study 2,1515,,ExperimentalConditionTreatment,-12.3,,,,-14.72,-10.07,,0.79,Values printed in the article
+Released code on released data,Study 1,763,,ExperimentalConditionTreatment,-16.76,,,,-19.69,-13.82,,1.15,Released code run on the released data
+Released code on released data,Study 2,1346,,ExperimentalConditionTreatment,-12.84,,,,-15.35,-10.32,,0.82,Released code run on the released data
+"Corrected rebuild, released-code specification",Study 1,748,738,ExperimentalConditionTreatment,-16.554970307164336,1.5077618577682552,-10.979830947354323,4.4900329874040344e-26,-19.515010206324046,-13.594930408004625,734,1.15,Ordinary lm; screened-cohort-centered pretreatment belief and treatment interaction; classical model-based standard errors
+"Corrected rebuild, released-code specification",Study 2,1346,1306,ExperimentalConditionTreatment,-12.83582449188051,1.2836038321449688,-9.999833414669057,9.84383424543273e-23,-15.353982665005304,-10.317666318755716,1302,0.82,Ordinary lm; screened-cohort-centered pretreatment belief and treatment interaction; classical model-based standard errors
