@@ -5,18 +5,17 @@
   "metric": "Vulnerabilities disclosed per quarter in curl, split by whether the finder credit carries an explicit AI marker.",
   "unit": "disclosures / quarter",
   "cadence": "quarterly",
-  "coverage": "2000-Q4 to 2026-Q4 (partial through 2026-10-14)",
-  "as_of": "2026-10-14",
+  "coverage": "2000-Q4 to 2026-Q4 (partial through 2026-12-09)",
+  "as_of": "2026-12-09",
   "source_name": "curl project",
   "source_url": "https://curl.se/docs/vuln.json",
-  "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/cyber-curl",
-  "citation": "curl project (2026). Security vulnerability database (vuln.json). Vendored via tecunningham/ai-discovery-data.",
+  "citation": "curl project (2026). Security vulnerability database (vuln.json). https://curl.se/docs/vuln.json",
   "license": "curl / MIT-like (public security advisories)",
-  "method": "Vendored verbatim from problems/cyber-curl/curl-by-quarter.csv in tecunningham/ai-discovery-data. Counts published advisories by disclosure quarter and explicit AI finder credit.",
+  "method": "Fetched directly from https://curl.se/docs/vuln.json and archived in sources/. build.py counts advisories by `published` quarter; a CVE is AI-attributed if any FINDER credit matches an explicit AI-method marker (GPT, Big Sleep, Mythos, Gemini, LLM, agent, 'using AI'; Claude/Codex from 2024) or an AI-lab/AI-security affiliation (Anthropic, OpenAI, Aisle, XBOW, ZeroPath, AntAISecurityLab, Autonomous Code Security). Marker rules follow lib/credits.py in tecunningham/ai-discovery-data.",
   "limitations": [
     "Measures disclosed vulnerabilities rather than bugs introduced or remaining.",
     "AI attribution relies on self-reported finder credits and likely undercounts uncredited AI-assisted reports.",
-    "2026-Q4 is a partial quarter through 2026-10-14."
+    "2026-Q4 is a partial quarter through 2026-12-09."
   ],
   "files": [
     {
@@ -40,22 +39,17 @@
     "audit_artifacts": []
   },
   "description": [
-    "Tracks quarterly published security advisories for the curl networking library and CLI tool from 2000 through October 2026, disaggregated by whether the official advisory finder credit carries an explicit AI marker.",
-    "Upstream vulnerability records originate from the curl project's machine-readable security ledger (curl.se/docs/vuln.json) and are aggregated by disclosure quarter via tecunningham/ai-discovery-data.",
+    "Tracks quarterly published security advisories for the curl networking library and CLI tool from 2000 through December 2026, disaggregated by whether the official advisory finder credit carries an explicit AI marker.",
+    "Records come directly from the curl project's machine-readable security ledger (curl.se/docs/vuln.json, OSV format); Panelbeater counts advisories by `published` quarter and classifies FINDER credits with a fixed marker list.",
     "Because curl is a single C codebase whose advisory volume can reflect shifting maintainer triage policies, bug-bounty rules, and targeted AI scanning campaigns, Panelbeater treats it as one target-specific software panel on the Cyber tab rather than a standalone headline indicator of ecosystem-wide vulnerability discovery."
   ],
   "source_quotes": [
     {
-      "quote": "Metric: vulnerabilities disclosed per quarter, split by whether the finder credit carries an AI marker. Coverage: 2000–2026, partial through 2026-10-14.",
-      "source": "tecunningham/ai-discovery-data — curl vulnerability disclosures",
-      "location": "problems/cyber-curl/README.md",
-      "url": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/cyber-curl"
-    },
-    {
-      "quote": "Verdict: accelerating — 69 disclosures through 2026-10-14 annualize to roughly 88 against 9 in 2025 and a 13.1/year mean over 2014–2023.",
-      "source": "tecunningham/ai-discovery-data — curl vulnerability disclosures",
-      "location": "problems/cyber-curl/README.md",
-      "url": "https://curl.se/docs/vuln.json"
+      "quote": "\"id\": \"CURL-CVE-2026-125701\", \"summary\": \"HTTP/2 proxy CONNECT leaks auth to HTTP/3 origin\", \"published\": \"2026-12-09T08:00:00.00Z\", credits FINDER: \"Anthropic's OSS Scanner\"",
+      "source": "curl project — vuln.json",
+      "location": "entry CURL-CVE-2026-125701",
+      "url": "https://curl.se/docs/vuln.json",
+      "archived_file": "sources/vuln.json"
     }
   ]
 }

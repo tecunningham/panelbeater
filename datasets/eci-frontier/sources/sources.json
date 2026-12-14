@@ -2,13 +2,31 @@
   "schema_version": 1,
   "sources": [
     {
-      "filename": "eci_data.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/eci_data.json",
-      "retrieved_at": "2026-12-13T16:46:00Z",
-      "sha256": "bad1956417cc545bb40274cf9186366b60b6c5c3d85a84fc40fd2febe4ea4a5d",
-      "bytes": 61424,
-      "content_type": "application/json",
-      "notes": "Epoch AI ECI snapshot (2026-11-18) vendored via tecunningham/eci-benchmark-logodds."
+      "filename": "eci_scores.csv",
+      "url": "https://epoch.ai/data/eci_scores.csv",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "e8a1dd8382d043d2652350b0e4db1000bd119dc2db030fc647c9fb658f4c751a",
+      "bytes": 33075,
+      "content_type": "text/csv",
+      "notes": "Epoch AI Capabilities Index: per-model ECI, 90% CI, release date, organization. CC BY 4.0."
+    },
+    {
+      "filename": "eci_benchmarks.csv",
+      "url": "https://epoch.ai/data/eci_benchmarks.csv",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "105cc32a9cfe4c1660d45d9215bc42f3551c7f6ed7da738b31013d62cfaddcbf",
+      "bytes": 390013,
+      "content_type": "text/csv",
+      "notes": "Epoch AI model x benchmark scores used to fit the ECI (identical to epoch_capabilities_index/processed_data_for_eci.csv in https://epoch.ai/data/benchmark_data.zip). CC BY 4.0."
+    },
+    {
+      "filename": "benchmark_areas.csv",
+      "url": "https://epoch.ai/benchmarks",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "b822cfcbe0e15896003a6f044154e1a5f12c2155d579e6250c2a7c49b9e7973d",
+      "bytes": 1738,
+      "content_type": "text/csv",
+      "notes": "Hand coding (not an online file): benchmark -> domain area for Panelbeater facets; 'CritPt v2' added as Science."
     }
   ]
 }

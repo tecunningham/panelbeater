@@ -2,13 +2,22 @@
   "schema_version": 1,
   "sources": [
     {
-      "filename": "nanogpt-records.csv",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-nanogpt/nanogpt-records.csv",
-      "retrieved_at": "2026-12-13T16:46:00Z",
-      "sha256": "bb76dbec86825fc6069e513465bee34db0300161713cb0949f3f95485ac1ae96",
-      "bytes": 6386,
+      "filename": "README.md",
+      "url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/master/README.md",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "f6aca8e6ab3e3ec7c85e5393b8bf32d9e04edc5c4c1b722a9f2c73b7cc83163f",
+      "bytes": 54932,
+      "content_type": "text/markdown",
+      "notes": "Upstream modded-nanogpt README; Track 1 record table (record, time, date) parsed by build.py."
+    },
+    {
+      "filename": "annotations.csv",
+      "url": "https://github.com/KellerJordan/modded-nanogpt/pulls",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "62d6c853b2bc99ceef38769af32a0db76ebbe755cd9c1f66851dda58dbbd44d7",
+      "bytes": 3581,
       "content_type": "text/csv",
-      "notes": "modded-nanogpt record table vendored via tecunningham/ai-discovery-data (upstream: KellerJordan/modded-nanogpt)."
+      "notes": "Hand coding (not an online file): AI attribution per record from README prose / PR merge-commit trailers, re-timing notes, and open Track 1 PR claims as of 2026-12-03. Each row's note names its evidence."
     }
   ]
 }

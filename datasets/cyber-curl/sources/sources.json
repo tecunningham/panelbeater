@@ -2,13 +2,13 @@
   "schema_version": 1,
   "sources": [
     {
-      "filename": "curl-by-quarter.csv",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-curl/curl-by-quarter.csv",
-      "retrieved_at": "2026-12-13T16:46:00Z",
-      "sha256": "e91e52727b2c0bb5ae2ba74bce63eb29c0a3a1e65650fc6da261b55efaff3b6f",
-      "bytes": 941,
-      "content_type": "text/csv",
-      "notes": "Quarterly curl vulnerability disclosures vendored via tecunningham/ai-discovery-data (upstream: https://curl.se/docs/vuln.json)."
+      "filename": "vuln.json",
+      "url": "https://curl.se/docs/vuln.json",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "da480f6bad4a8f145bde39b66dc9e79a0e60bcf93bd4388200488a1fba7ce9bc",
+      "bytes": 693332,
+      "content_type": "application/json",
+      "notes": "curl project's OSV-format vulnerability database, fetched directly from curl.se. Latest advisory published 2026-12-09."
     }
   ]
 }

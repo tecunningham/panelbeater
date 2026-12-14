@@ -1,0 +1,59 @@
+benchmark,area
+ANLI,Language & knowledge
+APEX-Agents,Agents & computer use
+ARC AI2,Science
+ARC-AGI,Reasoning & games
+ARC-AGI-2,Reasoning & games
+Aider polyglot,Software engineering
+BBH,Reasoning & games
+Balrog,Reasoning & games
+CL-bench,Language & knowledge
+CL-bench Life,Language & knowledge
+CadEval,Multimodal
+Chess Puzzles,Reasoning & games
+CritPt v2,Science
+Cybench,Software engineering
+DTBench,Reasoning & games
+DeepResearch Bench,Agents & computer use
+EBR-bench,Reasoning & games
+ExploitBench,Software engineering
+Fiction.LiveBench,Language & knowledge
+FrontierCode,Software engineering
+FrontierMath-2025-02-28-Private,Math
+FrontierMath-Tier-4-2025-07-01-Private,Math
+FrontierMath-Tier-4-v2-Private,Math
+FrontierMath-Tiers-1-3-v2-Private,Math
+FrontierSWE,Software engineering
+Furniture Assembly,Multimodal
+GDPval,Agents & computer use
+GPQA diamond,Science
+GSM8K,Math
+GSO-Bench,Software engineering
+GeoBench,Multimodal
+HellaSwag,Language & knowledge
+LAMBADA,Language & knowledge
+LMCA,Reasoning & games
+MATH level 5,Math
+METR Time Horizons,Agents & computer use
+MMLU,Language & knowledge
+MirrorCode,Software engineering
+Mystery Game Puzzles,Reasoning & games
+OSWorld,Agents & computer use
+OSWorld 2.0,Agents & computer use
+OTIS Mock AIME 2024-2025,Math
+OpenBookQA,Science
+PIQA,Language & knowledge
+PostTrainBench,Software engineering
+ProofBench,Math
+Remote Labor Index,Agents & computer use
+SimpleBench,Reasoning & games
+SimpleQA Verified,Language & knowledge
+SpireClimb,Reasoning & games
+Surface Evolver Bench,Science
+Terminal Bench,Software engineering
+The Agent Company,Agents & computer use
+TriviaQA,Language & knowledge
+VPCT,Multimodal
+WeirdML,Software engineering
+WeirdML v3,Software engineering
+Winogrande,Language & knowledge

@@ -9,10 +9,9 @@
   "as_of": "2026-12-05",
   "source_name": "KellerJordan/modded-nanogpt",
   "source_url": "https://github.com/KellerJordan/modded-nanogpt",
-  "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/algorithms-nanogpt",
-  "citation": "Jordan, K. et al. (2026). modded-nanogpt record log. Vendored via tecunningham/ai-discovery-data.",
+  "citation": "Jordan, K. et al. (2026). modded-nanogpt: NanoGPT speedrun record log. https://github.com/KellerJordan/modded-nanogpt",
   "license": "MIT",
-  "method": "Vendored verbatim from problems/algorithms-nanogpt/nanogpt-records.csv in tecunningham/ai-discovery-data, recording date, wall-clock minutes, and human vs AI attribution.",
+  "method": "build.py parses the Track 1 record table of the upstream README (archived in sources/README.md) for record number, time and date; repeated record numbers are re-timings. AI attribution, re-timing notes and open-PR claims come from sources/annotations.csv, a hand-coded file whose notes cite the README prose, PR or merge-commit evidence.",
   "limitations": [
     "Includes benchmark re-timings and open PR claims flagged in the kind column; filter to kind=record for accepted records.",
     "Measures algorithmic + systems optimization on one fixed GPT-2-scale target rather than frontier-scale pretraining."
@@ -51,13 +50,15 @@
       "quote": "This repository hosts the NanoGPT speedrun, in which we (collaboratively|competitively) search for the fastest algorithm to use 8 NVIDIA H100 GPUs to train a language model that attains 3.28 cross-entropy loss on the FineWeb validation set.",
       "source": "KellerJordan/modded-nanogpt",
       "location": "README.md",
-      "url": "https://github.com/KellerJordan/modded-nanogpt"
+      "url": "https://github.com/KellerJordan/modded-nanogpt",
+      "archived_file": "sources/README.md"
     },
     {
       "quote": "The target (3.28 validation loss on FineWeb) follows Andrej Karpathy's GPT-2 replication in llm.c, which attains that loss after running for 45 minutes.",
       "source": "KellerJordan/modded-nanogpt",
       "location": "README.md",
-      "url": "https://github.com/KellerJordan/modded-nanogpt"
+      "url": "https://github.com/KellerJordan/modded-nanogpt",
+      "archived_file": "sources/README.md"
     }
   ]
 }

@@ -5,16 +5,15 @@
   "metric": "Latent model capability score on the Epoch Capabilities Index (log-odds scale) and underlying benchmark accuracy scores.",
   "unit": "ECI points / accuracy",
   "cadence": "event (model release)",
-  "coverage": "2023-02-24 to 2026-11-17 (257 models, 57 benchmarks, 2,895 scores)",
-  "as_of": "2026-11-18",
+  "coverage": "2023-02-24 to 2026-12-08 (269 models, 58 benchmarks, 3,103 scores)",
+  "as_of": "2026-12-14",
   "source_name": "Epoch AI",
   "source_url": "https://epoch.ai/benchmarks/eci",
-  "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
-  "citation": "Epoch AI (2026). Epoch Capabilities Index (benchmark_data.zip snapshot 2026-11-18). Vendored via tecunningham/eci-benchmark-logodds.",
+  "citation": "Epoch AI (2026). 'Capabilities & benchmarking': Epoch Capabilities Index. Retrieved from https://epoch.ai/benchmarks (eci_scores.csv, eci_benchmarks.csv; 2026-12-14).",
   "license": "CC BY 4.0 (Epoch AI benchmark data)",
-  "method": "Extracted directly from data/eci_data.json in tecunningham/eci-benchmark-logodds into normalized models.csv (257 models with 90% credible intervals) and scores.csv (2,895 model-benchmark pairs).",
+  "method": "Fetched directly from Epoch AI (https://epoch.ai/data/eci_scores.csv and https://epoch.ai/data/eci_benchmarks.csv), archived in sources/. build.py writes models.csv (269 models with 90% CIs; lab = Epoch's first listed organization, with Google→Google DeepMind and Microsoft Research→Microsoft, blanks filled from the model family) and scores.csv (3,103 model-benchmark pairs; domain area from the hand-coded sources/benchmark_areas.csv).",
   "limitations": [
-    "Epoch's November 2026 snapshot uses a Bayesian Beta-likelihood fit; models with fewer than four scores in (10%, 90%) are excluded.",
+    "Epoch refits the ECI as models and benchmarks are added, so earlier models' scores shift between snapshots (median ~0.1–1 point between the 2026-11-18 and 2026-12-14 snapshots).",
     "Release dates reflect public announcement or API availability rather than training completion."
   ],
   "files": [
@@ -57,16 +56,16 @@
     "audit_artifacts": []
   },
   "description": [
-    "Contains the Epoch Capabilities Index (ECI) latent capability scores (with 90% credible intervals) for 257 dated AI models alongside 2,895 underlying model-by-benchmark percentage accuracy scores spanning seven domains (Software engineering, Math, Reasoning & games, Agents & computer use, Language & knowledge, Science, and Multimodal).",
+    "Contains the Epoch Capabilities Index (ECI) latent capability scores (with 90% credible intervals) for 269 dated AI models alongside 3,103 underlying model-by-benchmark percentage accuracy scores spanning seven domains (Software engineering, Math, Reasoning & games, Agents & computer use, Language & knowledge, Science, and Multimodal).",
     "Epoch AI fits a logistic Item Response Theory (IRT) model across 30+ diverse evaluations so that each model receives a single scalar capability score on a linear log-odds scale, allowing benchmarks that saturate early (e.g., MMLU) to be stitched seamlessly onto newer frontier evaluations (e.g., FrontierMath, SWE-bench Verified, APEX-Agents).",
-    "Panelbeater vendors the normalized JSON snapshot from tecunningham/eci-benchmark-logodds into models.csv and scores.csv to power the Benchmarks ECI log-odds frontier plot (mapping ECI onto the median benchmark log-odds scale), domain-grouped benchmark facets, and per-lab capability panels."
+    "Panelbeater fetches Epoch's ECI score and benchmark-score CSVs directly and normalizes them into models.csv and scores.csv to power the Benchmarks ECI log-odds frontier plot, domain-grouped benchmark facets, and per-lab capability panels."
   ],
   "source_quotes": [
     {
-      "quote": "Frontier over time. Frontier ECI with the benchmark scores behind it, in log-odds.",
-      "source": "tecunningham/eci-benchmark-logodds (ECI Explorer)",
-      "location": "README.md",
-      "url": "https://github.com/tecunningham/eci-benchmark-logodds"
+      "quote": "Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons Attribution license.",
+      "source": "Epoch AI benchmark_data.zip README",
+      "location": "README.md, Licensing",
+      "url": "https://epoch.ai/data/benchmark_data.zip"
     },
     {
       "quote": "The Epoch Capabilities Index (ECI) is widely used to measure the progress trend in general AI capabilities.",

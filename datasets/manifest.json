@@ -522,10 +522,9 @@
       "as_of": "2026-12-05",
       "source_name": "KellerJordan/modded-nanogpt",
       "source_url": "https://github.com/KellerJordan/modded-nanogpt",
-      "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/algorithms-nanogpt",
-      "citation": "Jordan, K. et al. (2026). modded-nanogpt record log. Vendored via tecunningham/ai-discovery-data.",
+      "citation": "Jordan, K. et al. (2026). modded-nanogpt: NanoGPT speedrun record log. https://github.com/KellerJordan/modded-nanogpt",
       "license": "MIT",
-      "method": "Vendored verbatim from problems/algorithms-nanogpt/nanogpt-records.csv in tecunningham/ai-discovery-data, recording date, wall-clock minutes, and human vs AI attribution.",
+      "method": "build.py parses the Track 1 record table of the upstream README (archived in sources/README.md) for record number, time and date; repeated record numbers are re-timings. AI attribution, re-timing notes and open-PR claims come from sources/annotations.csv, a hand-coded file whose notes cite the README prose, PR or merge-commit evidence.",
       "limitations": [
         "Includes benchmark re-timings and open PR claims flagged in the kind column; filter to kind=record for accepted records.",
         "Measures algorithmic + systems optimization on one fixed GPT-2-scale target rather than frontier-scale pretraining."
@@ -556,11 +555,19 @@
         "sources_manifest": "sources/sources.json",
         "archived_sources": [
           {
-            "filename": "nanogpt-records.csv",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-nanogpt/nanogpt-records.csv",
-            "retrieved_at": "2026-12-13T16:46:00Z",
-            "bytes": 6386,
-            "sha256_short": "bb76dbec8682",
+            "filename": "README.md",
+            "url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/master/README.md",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 54932,
+            "sha256_short": "f6aca8e6ab3e",
+            "content_type": "text/markdown"
+          },
+          {
+            "filename": "annotations.csv",
+            "url": "https://github.com/KellerJordan/modded-nanogpt/pulls",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 3581,
+            "sha256_short": "62d6c853b2bc",
             "content_type": "text/csv"
           }
         ],
@@ -576,13 +583,15 @@
           "quote": "This repository hosts the NanoGPT speedrun, in which we (collaboratively|competitively) search for the fastest algorithm to use 8 NVIDIA H100 GPUs to train a language model that attains 3.28 cross-entropy loss on the FineWeb validation set.",
           "source": "KellerJordan/modded-nanogpt",
           "location": "README.md",
-          "url": "https://github.com/KellerJordan/modded-nanogpt"
+          "url": "https://github.com/KellerJordan/modded-nanogpt",
+          "archived_file": "sources/README.md"
         },
         {
           "quote": "The target (3.28 validation loss on FineWeb) follows Andrej Karpathy's GPT-2 replication in llm.c, which attains that loss after running for 45 minutes.",
           "source": "KellerJordan/modded-nanogpt",
           "location": "README.md",
-          "url": "https://github.com/KellerJordan/modded-nanogpt"
+          "url": "https://github.com/KellerJordan/modded-nanogpt",
+          "archived_file": "sources/README.md"
         }
       ]
     },
@@ -1043,18 +1052,17 @@
       "metric": "Vulnerabilities disclosed per quarter in curl, split by whether the finder credit carries an explicit AI marker.",
       "unit": "disclosures / quarter",
       "cadence": "quarterly",
-      "coverage": "2000-Q4 to 2026-Q4 (partial through 2026-10-14)",
-      "as_of": "2026-10-14",
+      "coverage": "2000-Q4 to 2026-Q4 (partial through 2026-12-09)",
+      "as_of": "2026-12-09",
       "source_name": "curl project",
       "source_url": "https://curl.se/docs/vuln.json",
-      "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/cyber-curl",
-      "citation": "curl project (2026). Security vulnerability database (vuln.json). Vendored via tecunningham/ai-discovery-data.",
+      "citation": "curl project (2026). Security vulnerability database (vuln.json). https://curl.se/docs/vuln.json",
       "license": "curl / MIT-like (public security advisories)",
-      "method": "Vendored verbatim from problems/cyber-curl/curl-by-quarter.csv in tecunningham/ai-discovery-data. Counts published advisories by disclosure quarter and explicit AI finder credit.",
+      "method": "Fetched directly from https://curl.se/docs/vuln.json and archived in sources/. build.py counts advisories by `published` quarter; a CVE is AI-attributed if any FINDER credit matches an explicit AI-method marker (GPT, Big Sleep, Mythos, Gemini, LLM, agent, 'using AI'; Claude/Codex from 2024) or an AI-lab/AI-security affiliation (Anthropic, OpenAI, Aisle, XBOW, ZeroPath, AntAISecurityLab, Autonomous Code Security). Marker rules follow lib/credits.py in tecunningham/ai-discovery-data.",
       "limitations": [
         "Measures disclosed vulnerabilities rather than bugs introduced or remaining.",
         "AI attribution relies on self-reported finder credits and likely undercounts uncredited AI-assisted reports.",
-        "2026-Q4 is a partial quarter through 2026-10-14."
+        "2026-Q4 is a partial quarter through 2026-12-09."
       ],
       "files": [
         {
@@ -1068,7 +1076,7 @@
             "other_attributed"
           ],
           "rows": 59,
-          "bytes": 881
+          "bytes": 882
         }
       ],
       "dashboards": [
@@ -1079,33 +1087,28 @@
         "sources_manifest": "sources/sources.json",
         "archived_sources": [
           {
-            "filename": "curl-by-quarter.csv",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-curl/curl-by-quarter.csv",
-            "retrieved_at": "2026-12-13T16:46:00Z",
-            "bytes": 941,
-            "sha256_short": "e91e52727b2c",
-            "content_type": "text/csv"
+            "filename": "vuln.json",
+            "url": "https://curl.se/docs/vuln.json",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 693332,
+            "sha256_short": "da480f6bad4a",
+            "content_type": "application/json"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
-        "Tracks quarterly published security advisories for the curl networking library and CLI tool from 2000 through October 2026, disaggregated by whether the official advisory finder credit carries an explicit AI marker.",
-        "Upstream vulnerability records originate from the curl project's machine-readable security ledger (curl.se/docs/vuln.json) and are aggregated by disclosure quarter via tecunningham/ai-discovery-data.",
+        "Tracks quarterly published security advisories for the curl networking library and CLI tool from 2000 through December 2026, disaggregated by whether the official advisory finder credit carries an explicit AI marker.",
+        "Records come directly from the curl project's machine-readable security ledger (curl.se/docs/vuln.json, OSV format); Panelbeater counts advisories by `published` quarter and classifies FINDER credits with a fixed marker list.",
         "Because curl is a single C codebase whose advisory volume can reflect shifting maintainer triage policies, bug-bounty rules, and targeted AI scanning campaigns, Panelbeater treats it as one target-specific software panel on the Cyber tab rather than a standalone headline indicator of ecosystem-wide vulnerability discovery."
       ],
       "source_quotes": [
         {
-          "quote": "Metric: vulnerabilities disclosed per quarter, split by whether the finder credit carries an AI marker. Coverage: 2000–2026, partial through 2026-10-14.",
-          "source": "tecunningham/ai-discovery-data — curl vulnerability disclosures",
-          "location": "problems/cyber-curl/README.md",
-          "url": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/cyber-curl"
-        },
-        {
-          "quote": "Verdict: accelerating — 69 disclosures through 2026-10-14 annualize to roughly 88 against 9 in 2025 and a 13.1/year mean over 2014–2023.",
-          "source": "tecunningham/ai-discovery-data — curl vulnerability disclosures",
-          "location": "problems/cyber-curl/README.md",
-          "url": "https://curl.se/docs/vuln.json"
+          "quote": "\"id\": \"CURL-CVE-2026-125701\", \"summary\": \"HTTP/2 proxy CONNECT leaks auth to HTTP/3 origin\", \"published\": \"2026-12-09T08:00:00.00Z\", credits FINDER: \"Anthropic's OSS Scanner\"",
+          "source": "curl project — vuln.json",
+          "location": "entry CURL-CVE-2026-125701",
+          "url": "https://curl.se/docs/vuln.json",
+          "archived_file": "sources/vuln.json"
         }
       ]
     },
@@ -1116,16 +1119,15 @@
       "metric": "Latent model capability score on the Epoch Capabilities Index (log-odds scale) and underlying benchmark accuracy scores.",
       "unit": "ECI points / accuracy",
       "cadence": "event (model release)",
-      "coverage": "2023-02-24 to 2026-11-17 (257 models, 57 benchmarks, 2,895 scores)",
-      "as_of": "2026-11-18",
+      "coverage": "2023-02-24 to 2026-12-08 (269 models, 58 benchmarks, 3,103 scores)",
+      "as_of": "2026-12-14",
       "source_name": "Epoch AI",
       "source_url": "https://epoch.ai/benchmarks/eci",
-      "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
-      "citation": "Epoch AI (2026). Epoch Capabilities Index (benchmark_data.zip snapshot 2026-11-18). Vendored via tecunningham/eci-benchmark-logodds.",
+      "citation": "Epoch AI (2026). 'Capabilities & benchmarking': Epoch Capabilities Index. Retrieved from https://epoch.ai/benchmarks (eci_scores.csv, eci_benchmarks.csv; 2026-12-14).",
       "license": "CC BY 4.0 (Epoch AI benchmark data)",
-      "method": "Extracted directly from data/eci_data.json in tecunningham/eci-benchmark-logodds into normalized models.csv (257 models with 90% credible intervals) and scores.csv (2,895 model-benchmark pairs).",
+      "method": "Fetched directly from Epoch AI (https://epoch.ai/data/eci_scores.csv and https://epoch.ai/data/eci_benchmarks.csv), archived in sources/. build.py writes models.csv (269 models with 90% CIs; lab = Epoch's first listed organization, with Google→Google DeepMind and Microsoft Research→Microsoft, blanks filled from the model family) and scores.csv (3,103 model-benchmark pairs; domain area from the hand-coded sources/benchmark_areas.csv).",
       "limitations": [
-        "Epoch's November 2026 snapshot uses a Bayesian Beta-likelihood fit; models with fewer than four scores in (10%, 90%) are excluded.",
+        "Epoch refits the ECI as models and benchmarks are added, so earlier models' scores shift between snapshots (median ~0.1–1 point between the 2026-11-18 and 2026-12-14 snapshots).",
         "Release dates reflect public announcement or API availability rather than training completion."
       ],
       "files": [
@@ -1141,8 +1143,8 @@
             "eci_lo",
             "eci_hi"
           ],
-          "rows": 257,
-          "bytes": 14519
+          "rows": 269,
+          "bytes": 15195
         },
         {
           "path": "scores.csv",
@@ -1158,8 +1160,8 @@
             "eci",
             "score"
           ],
-          "rows": 2895,
-          "bytes": 257354
+          "rows": 3103,
+          "bytes": 277428
         }
       ],
       "dashboards": [
@@ -1171,27 +1173,43 @@
         "sources_manifest": "sources/sources.json",
         "archived_sources": [
           {
-            "filename": "eci_data.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/eci_data.json",
-            "retrieved_at": "2026-12-13T16:46:00Z",
-            "bytes": 61424,
-            "sha256_short": "bad1956417cc",
-            "content_type": "application/json"
+            "filename": "eci_scores.csv",
+            "url": "https://epoch.ai/data/eci_scores.csv",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 33075,
+            "sha256_short": "e8a1dd8382d0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "eci_benchmarks.csv",
+            "url": "https://epoch.ai/data/eci_benchmarks.csv",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 390013,
+            "sha256_short": "105cc32a9cfe",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "benchmark_areas.csv",
+            "url": "https://epoch.ai/benchmarks",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 1738,
+            "sha256_short": "b822cfcbe0e1",
+            "content_type": "text/csv"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
-        "Contains the Epoch Capabilities Index (ECI) latent capability scores (with 90% credible intervals) for 257 dated AI models alongside 2,895 underlying model-by-benchmark percentage accuracy scores spanning seven domains (Software engineering, Math, Reasoning & games, Agents & computer use, Language & knowledge, Science, and Multimodal).",
+        "Contains the Epoch Capabilities Index (ECI) latent capability scores (with 90% credible intervals) for 269 dated AI models alongside 3,103 underlying model-by-benchmark percentage accuracy scores spanning seven domains (Software engineering, Math, Reasoning & games, Agents & computer use, Language & knowledge, Science, and Multimodal).",
         "Epoch AI fits a logistic Item Response Theory (IRT) model across 30+ diverse evaluations so that each model receives a single scalar capability score on a linear log-odds scale, allowing benchmarks that saturate early (e.g., MMLU) to be stitched seamlessly onto newer frontier evaluations (e.g., FrontierMath, SWE-bench Verified, APEX-Agents).",
-        "Panelbeater vendors the normalized JSON snapshot from tecunningham/eci-benchmark-logodds into models.csv and scores.csv to power the Benchmarks ECI log-odds frontier plot (mapping ECI onto the median benchmark log-odds scale), domain-grouped benchmark facets, and per-lab capability panels."
+        "Panelbeater fetches Epoch's ECI score and benchmark-score CSVs directly and normalizes them into models.csv and scores.csv to power the Benchmarks ECI log-odds frontier plot, domain-grouped benchmark facets, and per-lab capability panels."
       ],
       "source_quotes": [
         {
-          "quote": "Frontier over time. Frontier ECI with the benchmark scores behind it, in log-odds.",
-          "source": "tecunningham/eci-benchmark-logodds (ECI Explorer)",
-          "location": "README.md",
-          "url": "https://github.com/tecunningham/eci-benchmark-logodds"
+          "quote": "Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons Attribution license.",
+          "source": "Epoch AI benchmark_data.zip README",
+          "location": "README.md, Licensing",
+          "url": "https://epoch.ai/data/benchmark_data.zip"
         },
         {
           "quote": "The Epoch Capabilities Index (ECI) is widely used to measure the progress trend in general AI capabilities.",
