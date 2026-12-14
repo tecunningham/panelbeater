@@ -1,0 +1,926 @@
+[
+ {
+  "id": "2016-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Apr",
+  "retrieved_at": "2026-12-14T21:41:23Z",
+  "sha256": "6ec436112ec92c2e352db9fd7be9a1da38d6789d10fd6c9a92f0b8b3d1539e2e",
+  "bytes": 331894
+ },
+ {
+  "id": "2016-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Aug",
+  "retrieved_at": "2026-12-14T21:41:25Z",
+  "sha256": "c05c4b4992331c12ed1e3416877f31a565313419af32433f4be7409b85c3f55f",
+  "bytes": 427143
+ },
+ {
+  "id": "2016-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Dec",
+  "retrieved_at": "2026-12-14T21:41:26Z",
+  "sha256": "801acdde9032b3fd140619d7fee366fc57a887ad26815971f58370d9862dc19d",
+  "bytes": 594162
+ },
+ {
+  "id": "2016-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Jan",
+  "retrieved_at": "2026-12-14T21:41:26Z",
+  "sha256": "edf294172a29a57131d515b10f170746d39b86d71ce14ac143a265f2a3474faa",
+  "bytes": 150420
+ },
+ {
+  "id": "2016-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Jul",
+  "retrieved_at": "2026-12-14T21:41:27Z",
+  "sha256": "0ff88f4f08b9e1fa12b5b7e0a1d6f92319a9bd97fe1b388ceb4e4da32ecb3447",
+  "bytes": 608439
+ },
+ {
+  "id": "2016-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Jun",
+  "retrieved_at": "2026-12-14T21:41:28Z",
+  "sha256": "e98d07c12b1c4d8124d36d5a1a7c3aa8550442207a16712f9e2e99ae94bdc4f7",
+  "bytes": 403625
+ },
+ {
+  "id": "2016-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-May",
+  "retrieved_at": "2026-12-14T21:41:29Z",
+  "sha256": "3e03dade844e89b8c6d7ee5f856f66a0084b8b0bfb0e312e02834b7026302159",
+  "bytes": 482455
+ },
+ {
+  "id": "2016-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Nov",
+  "retrieved_at": "2026-12-14T21:41:29Z",
+  "sha256": "b2dbddca0b7fe4010edf8dedd57ac3b735d207498e7f5be2cc99ac3736d82cd6",
+  "bytes": 1189953
+ },
+ {
+  "id": "2016-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Oct",
+  "retrieved_at": "2026-12-14T21:41:30Z",
+  "sha256": "57b9211fa7fc02a3b5e2e407285dec9b3366b4a3278d5f7051941bf3346d5e93",
+  "bytes": 702839
+ },
+ {
+  "id": "2016-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2016-Sep",
+  "retrieved_at": "2026-12-14T21:41:31Z",
+  "sha256": "90ab460cc48195f998ff0a667c3575760c105863f3dded2fd96680e89d156831",
+  "bytes": 594048
+ },
+ {
+  "id": "2017-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Apr",
+  "retrieved_at": "2026-12-14T21:41:31Z",
+  "sha256": "5a5a0ebeaed4b9847621cf5c0bae4e31ea115112c6be6db316aea7d9b13fa182",
+  "bytes": 798548
+ },
+ {
+  "id": "2017-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Aug",
+  "retrieved_at": "2026-12-14T21:41:32Z",
+  "sha256": "b81824efe842a59ca1b9435104c5dc48eeca79c7206a2c21d3c823cfb6da9f09",
+  "bytes": 647027
+ },
+ {
+  "id": "2017-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Dec",
+  "retrieved_at": "2026-12-14T21:41:33Z",
+  "sha256": "9d9b10982f7d537519abf0be006ef3e825485058dab8b52f3749013464bf52fe",
+  "bytes": 510125
+ },
+ {
+  "id": "2017-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Feb",
+  "retrieved_at": "2026-12-14T21:41:34Z",
+  "sha256": "31ecfb2acb6c75134ced8b29bbeb30b62430784dec3ba0bde18626454ded03f1",
+  "bytes": 55008
+ },
+ {
+  "id": "2017-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Jan",
+  "retrieved_at": "2026-12-14T21:41:35Z",
+  "sha256": "48bfa5b5b20e175d7410daa65cdc54e9b9fdf7480c3cdd0cfb8db505347418ab",
+  "bytes": 98858
+ },
+ {
+  "id": "2017-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Jul",
+  "retrieved_at": "2026-12-14T21:41:36Z",
+  "sha256": "4978d2b9cdb7691c457bae748cd9fbe60af8b786aea0512bd8e0d030113e1b8d",
+  "bytes": 967094
+ },
+ {
+  "id": "2017-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Jun",
+  "retrieved_at": "2026-12-14T21:41:37Z",
+  "sha256": "4b10c5f04c9e1dd35ff812db2d0863a77e71286779b25e8e7f0ba17120a6899e",
+  "bytes": 1903082
+ },
+ {
+  "id": "2017-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Mar",
+  "retrieved_at": "2026-12-14T21:41:37Z",
+  "sha256": "0c5d01bdf74607648ef724655267d5b19dedea609d44889cd6b2185f540919bc",
+  "bytes": 1741722
+ },
+ {
+  "id": "2017-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-May",
+  "retrieved_at": "2026-12-14T21:41:38Z",
+  "sha256": "e31f08e4ce344eb01dcfeb1da2bff5267275d80d19cf8648675ddfc9fc7da1b5",
+  "bytes": 1211158
+ },
+ {
+  "id": "2017-May-B",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-May-B",
+  "retrieved_at": "2026-12-14T21:41:39Z",
+  "sha256": "e38b1ff9395a724c678aeafc3928ab5c233e827cf596a09472411bd17d73a67b",
+  "bytes": 1936
+ },
+ {
+  "id": "2017-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Nov",
+  "retrieved_at": "2026-12-14T21:41:40Z",
+  "sha256": "e7740cca881928c462a2e0f529fcd9b1fe628b1d02efa3a05fe153d1cf158780",
+  "bytes": 863226
+ },
+ {
+  "id": "2017-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Oct",
+  "retrieved_at": "2026-12-14T21:41:41Z",
+  "sha256": "e2ba5fc0e6f30e919d034d487a03cbaf2d610d084c5adc7736e8e2ad14990212",
+  "bytes": 798237
+ },
+ {
+  "id": "2017-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2017-Sep",
+  "retrieved_at": "2026-12-14T21:41:41Z",
+  "sha256": "8c705953c06641e73987e5ca2ad67da2a96c39611ce10f238512952b56d1d8eb",
+  "bytes": 1198961
+ },
+ {
+  "id": "2018-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Apr",
+  "retrieved_at": "2026-12-14T21:41:42Z",
+  "sha256": "53bec3f1b5e8d70e805e7b82d9a399a5d93b480f9984e6997a38c5a227d818be",
+  "bytes": 909161
+ },
+ {
+  "id": "2018-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Aug",
+  "retrieved_at": "2026-12-14T21:41:43Z",
+  "sha256": "5da3bb4852d14aec1010fbd98942491d41d45f2f233b63aa7de598735265ce17",
+  "bytes": 1046545
+ },
+ {
+  "id": "2018-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Dec",
+  "retrieved_at": "2026-12-14T21:41:43Z",
+  "sha256": "f197dcaed905358a4fbec7a6519c52f642b374a22952a5385424d5c2bee6f256",
+  "bytes": 882552
+ },
+ {
+  "id": "2018-FEB",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-FEB",
+  "retrieved_at": "2026-12-14T21:41:44Z",
+  "sha256": "9eaede4dd2e25e6c9ac82633a05f2d0230af4447a088412a33de85b940991e83",
+  "bytes": 721591
+ },
+ {
+  "id": "2018-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Jan",
+  "retrieved_at": "2026-12-14T21:41:44Z",
+  "sha256": "f2a2c23b6b04269c62abc9396b851f870771c82c856032431738c8f3b2ead5e0",
+  "bytes": 1098281
+ },
+ {
+  "id": "2018-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Jul",
+  "retrieved_at": "2026-12-14T21:41:45Z",
+  "sha256": "362a74d55cffe683b8e6676a4122fad07df9a10a4eb802d8867e402141886e0f",
+  "bytes": 773919
+ },
+ {
+  "id": "2018-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Jun",
+  "retrieved_at": "2026-12-14T21:41:46Z",
+  "sha256": "b196e5cb383465e739a10958a7f4f8ca88ddb3b62dd04b2e40e875e26097e298",
+  "bytes": 722147
+ },
+ {
+  "id": "2018-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Mar",
+  "retrieved_at": "2026-12-14T21:41:46Z",
+  "sha256": "257824d61bb061ed2eda5bfd5916902c917f9be8cf3d034cebe3dba9e7546078",
+  "bytes": 1158972
+ },
+ {
+  "id": "2018-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-May",
+  "retrieved_at": "2026-12-14T21:41:47Z",
+  "sha256": "e46263cf7681587b065bef9107389ab6e41eb9bd683deab787c6af87dfc1c0e2",
+  "bytes": 1096530
+ },
+ {
+  "id": "2018-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Nov",
+  "retrieved_at": "2026-12-14T21:41:47Z",
+  "sha256": "9fffc9eb7fac131625d1c0d12b9269755a371b882edd62ca14582ed7b460010b",
+  "bytes": 860122
+ },
+ {
+  "id": "2018-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Oct",
+  "retrieved_at": "2026-12-14T21:41:48Z",
+  "sha256": "9a36380cf5a8dd8dae6596b4ca46588acbb471ef6f7d91ae9adaed14fb773781",
+  "bytes": 808187
+ },
+ {
+  "id": "2018-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2018-Sep",
+  "retrieved_at": "2026-12-14T21:41:48Z",
+  "sha256": "f56fd891943350cea49b2a29b88655271faaeb7add79c584287734ff2b9edce1",
+  "bytes": 776163
+ },
+ {
+  "id": "2019-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Apr",
+  "retrieved_at": "2026-12-14T21:41:49Z",
+  "sha256": "bab27518e05b68b682107ccc972fa23618bcc46246810ad5362e4260e9f0ce68",
+  "bytes": 2011444
+ },
+ {
+  "id": "2019-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Aug",
+  "retrieved_at": "2026-12-14T21:41:50Z",
+  "sha256": "c072cc5503200931a11ad9e200daf0bbf982fd8772035951ef21e0615e7587af",
+  "bytes": 1804657
+ },
+ {
+  "id": "2019-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Dec",
+  "retrieved_at": "2026-12-14T21:41:50Z",
+  "sha256": "26b99833501bb6b785db25c93c7e05615965211b0c20d5b7bf2e0e6161085ebd",
+  "bytes": 780106
+ },
+ {
+  "id": "2019-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Feb",
+  "retrieved_at": "2026-12-14T21:41:51Z",
+  "sha256": "1bc579e2e8211e5de2938f56533286aaa3a1b5bf5dc77498bc44dd175d8e455d",
+  "bytes": 2160872
+ },
+ {
+  "id": "2019-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Jan",
+  "retrieved_at": "2026-12-14T21:41:52Z",
+  "sha256": "b3aa9a7b41e14f67c02ae0b787a482eb1373240995d6d05c544ef3ca23c60a5d",
+  "bytes": 1355437
+ },
+ {
+  "id": "2019-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Jul",
+  "retrieved_at": "2026-12-14T21:41:53Z",
+  "sha256": "e7e2e0f2edbfecdbf57adf0080941049fc7a46e48fb68fb54965d9e32ba31c74",
+  "bytes": 1465224
+ },
+ {
+  "id": "2019-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Jun",
+  "retrieved_at": "2026-12-14T21:41:54Z",
+  "sha256": "755dee1eb8d1ec0c40f7e262b8b5450c9016ba6c96c0e1a37fac145461c58091",
+  "bytes": 1901690
+ },
+ {
+  "id": "2019-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Mar",
+  "retrieved_at": "2026-12-14T21:41:55Z",
+  "sha256": "f4a3b9e70720826bcbe65f6b5bd4b6c7df45ad06e1fd2a2f791b2fa64ec965fd",
+  "bytes": 1162061
+ },
+ {
+  "id": "2019-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-May",
+  "retrieved_at": "2026-12-14T21:41:56Z",
+  "sha256": "b472e8301b274b1be1bd17dfe3a935d370565c1ae471ffe1591e9654f3f9d8b0",
+  "bytes": 2403110
+ },
+ {
+  "id": "2019-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Nov",
+  "retrieved_at": "2026-12-14T21:41:57Z",
+  "sha256": "8ac465bf2b5dee2941184c3a8f1ae3df5ae4c0812fdc6408029133102bbfd2b3",
+  "bytes": 1911507
+ },
+ {
+  "id": "2019-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Oct",
+  "retrieved_at": "2026-12-14T21:41:58Z",
+  "sha256": "849eedcaa9e9fbbca52f575839f4ff5db178e89985ad452a5584d4a4acea510f",
+  "bytes": 1012725
+ },
+ {
+  "id": "2019-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2019-Sep",
+  "retrieved_at": "2026-12-14T21:41:58Z",
+  "sha256": "1e9265823e88c56d96878418a4732893ba4963769ff82c3f29bcb4d23b63e498",
+  "bytes": 1746982
+ },
+ {
+  "id": "2020-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Apr",
+  "retrieved_at": "2026-12-14T21:41:59Z",
+  "sha256": "fabff5d0b3a61589ad889b40c47db659767193a56cf39143cae438d846e7d71d",
+  "bytes": 1886528
+ },
+ {
+  "id": "2020-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Aug",
+  "retrieved_at": "2026-12-14T21:42:00Z",
+  "sha256": "46376c7f9312a399e2e425413bd34f2c471785ea4453a316a2e1b25741b69398",
+  "bytes": 3411835
+ },
+ {
+  "id": "2020-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Dec",
+  "retrieved_at": "2026-12-14T21:42:01Z",
+  "sha256": "bcdc67bd65b0ce279b76d8252ec4659db58cf9c92f0f7213b32000141306ebb3",
+  "bytes": 849513
+ },
+ {
+  "id": "2020-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Feb",
+  "retrieved_at": "2026-12-14T21:42:02Z",
+  "sha256": "523ca88e2ba1ac26ed88c02e6bee7068e9b72e03c090ac6ab7b6384e26dc9c8d",
+  "bytes": 2086691
+ },
+ {
+  "id": "2020-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Jan",
+  "retrieved_at": "2026-12-14T21:42:02Z",
+  "sha256": "70cdc7cad1a766d057437d46e9a32e3a014cd2d39a4d2bc32943a344826d85fd",
+  "bytes": 1561160
+ },
+ {
+  "id": "2020-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Jul",
+  "retrieved_at": "2026-12-14T21:42:03Z",
+  "sha256": "1950f8b0da409b7332f0ea495794b4e0d261394a88c6e667d80018c2fcbae0b3",
+  "bytes": 2544819
+ },
+ {
+  "id": "2020-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Jun",
+  "retrieved_at": "2026-12-14T21:42:04Z",
+  "sha256": "cb26696fd5a2f2865ee0723bf74cd5cb09b6d0429b1ed8b308a90b99e5596e92",
+  "bytes": 2358258
+ },
+ {
+  "id": "2020-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Mar",
+  "retrieved_at": "2026-12-14T21:42:05Z",
+  "sha256": "2c638c4fab08df4f14cf93fe474bc6a5e7c0fa515b962c10f5515dc8c6a0b217",
+  "bytes": 2166986
+ },
+ {
+  "id": "2020-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-May",
+  "retrieved_at": "2026-12-14T21:42:06Z",
+  "sha256": "f9c7ba586027ec0e90fbfd5f49ca64dbae57cf30423549b95bda007fa12eaccc",
+  "bytes": 2085646
+ },
+ {
+  "id": "2020-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Nov",
+  "retrieved_at": "2026-12-14T21:42:07Z",
+  "sha256": "75fbe810c2d5c0f25284c57f93b77b0b2d1e3611a7e3882491dfc7a4f62362e0",
+  "bytes": 1764364
+ },
+ {
+  "id": "2020-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Oct",
+  "retrieved_at": "2026-12-14T21:42:08Z",
+  "sha256": "3570cfc68e874dc350011dab152611ba062da4fdece2371c8f839fed18d2d9f5",
+  "bytes": 1597362
+ },
+ {
+  "id": "2020-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2020-Sep",
+  "retrieved_at": "2026-12-14T21:42:09Z",
+  "sha256": "33ae0216dd5961c7d26f354db22cb5671f133a31a74bd2e490d07fbc9b7121cb",
+  "bytes": 2520908
+ },
+ {
+  "id": "2021-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Apr",
+  "retrieved_at": "2026-12-14T21:42:09Z",
+  "sha256": "78843f12980ee7b5b6f37f156e44064de68b77a7eaa25aa171b9f29323be1e61",
+  "bytes": 2588641
+ },
+ {
+  "id": "2021-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Aug",
+  "retrieved_at": "2026-12-14T21:42:10Z",
+  "sha256": "dbcd3e6471620c451789b7cf0a005b7ff063dbfddf26f2bc02d483ec7399c4c4",
+  "bytes": 1080046
+ },
+ {
+  "id": "2021-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Dec",
+  "retrieved_at": "2026-12-14T21:42:12Z",
+  "sha256": "df2ae890b8086a35ac51f222617695bb2949be308d5a685f8f4943c5bd020274",
+  "bytes": 1531822
+ },
+ {
+  "id": "2021-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Feb",
+  "retrieved_at": "2026-12-14T21:42:12Z",
+  "sha256": "acb1b22d9de009960f089d1e446f18fd4ca6871fadc00131fa03d6f79eabc61e",
+  "bytes": 1198709
+ },
+ {
+  "id": "2021-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Jan",
+  "retrieved_at": "2026-12-14T21:42:13Z",
+  "sha256": "2cebb23a58063b36189e7e658473556ad876fd284018300c430286432033f95f",
+  "bytes": 2218486
+ },
+ {
+  "id": "2021-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Jul",
+  "retrieved_at": "2026-12-14T21:42:14Z",
+  "sha256": "1e32c832acaf7fb77baf4f78ed37f545fd978330b0b99e3507f5f144531c8f2a",
+  "bytes": 2204352
+ },
+ {
+  "id": "2021-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Jun",
+  "retrieved_at": "2026-12-14T21:42:15Z",
+  "sha256": "257460e7d6bfc1986251d62d0600c4a875072010a94eb4b5b6a44675f01468ef",
+  "bytes": 912930
+ },
+ {
+  "id": "2021-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Mar",
+  "retrieved_at": "2026-12-14T21:42:16Z",
+  "sha256": "45abfc188739b923b994887f2d7dd2b3e53c40ef3321bc3d2533cc98c1dec862",
+  "bytes": 1983693
+ },
+ {
+  "id": "2021-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-May",
+  "retrieved_at": "2026-12-14T21:42:17Z",
+  "sha256": "74667eff6a003e7fefd205a3a25b3c195441b5a03c4315a6bee10cec52175562",
+  "bytes": 998511
+ },
+ {
+  "id": "2021-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Nov",
+  "retrieved_at": "2026-12-14T21:42:17Z",
+  "sha256": "281eee5ba565294df04ba5e32b9fec6437a188fe3cc1d503e3fc33cdfac1c0d7",
+  "bytes": 1087166
+ },
+ {
+  "id": "2021-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Oct",
+  "retrieved_at": "2026-12-14T21:42:18Z",
+  "sha256": "182c27cd987aef56eef22bf9871696ed2bbf7f5ea4539456abdf79c04cf6258b",
+  "bytes": 1476587
+ },
+ {
+  "id": "2021-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2021-Sep",
+  "retrieved_at": "2026-12-14T21:42:19Z",
+  "sha256": "ca2a4fe7b2e723971fc644d732ee559f5877f696452bfe25ff6d9383eaa33943",
+  "bytes": 1399833
+ },
+ {
+  "id": "2022-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Apr",
+  "retrieved_at": "2026-12-14T21:42:20Z",
+  "sha256": "293a2ff5cf62d2d62c48f794401e9e9bc7a10144c880c0d8fc854b0bf76522a4",
+  "bytes": 3125442
+ },
+ {
+  "id": "2022-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Aug",
+  "retrieved_at": "2026-12-14T21:42:21Z",
+  "sha256": "b5a0221b9fb3cbae11df0a30224699ddbc8c24f9502bece5f05161b061bb2381",
+  "bytes": 2290809
+ },
+ {
+  "id": "2022-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Dec",
+  "retrieved_at": "2026-12-14T21:42:22Z",
+  "sha256": "274ef6455439f60cb92596f093b62a8f2830d06cbe478ddca024b7be241f3de3",
+  "bytes": 1464254
+ },
+ {
+  "id": "2022-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Feb",
+  "retrieved_at": "2026-12-14T21:42:23Z",
+  "sha256": "bff411c069071f0b6e003d369191aa406092a438cde8289b19fcbc21efaf5b1f",
+  "bytes": 1170829
+ },
+ {
+  "id": "2022-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Jan",
+  "retrieved_at": "2026-12-14T21:42:24Z",
+  "sha256": "4673a3a0d443016ad7cf628a4847fd54916c7cf06e729c5762ab31321f09ff26",
+  "bytes": 3143968
+ },
+ {
+  "id": "2022-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Jul",
+  "retrieved_at": "2026-12-14T21:42:25Z",
+  "sha256": "c902727cee78079a13cbdd6b841b1cd403f790f1df0649954ff68381e339d8e3",
+  "bytes": 1840007
+ },
+ {
+  "id": "2022-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Jun",
+  "retrieved_at": "2026-12-14T21:42:25Z",
+  "sha256": "cf5a68d85030e2d813142404955f8aa29c11b63dca137e1762c21bac3f3c0eb8",
+  "bytes": 1243462
+ },
+ {
+  "id": "2022-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Mar",
+  "retrieved_at": "2026-12-14T21:42:26Z",
+  "sha256": "578ebca56651becb443a54380990f82907e868736b91bfde10df7ef9bb8f0ae7",
+  "bytes": 1685000
+ },
+ {
+  "id": "2022-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-May",
+  "retrieved_at": "2026-12-14T21:42:27Z",
+  "sha256": "68c9aae4f1b543b98611077e53f4054dfef507fb9c9efcb1417ce044815f0db3",
+  "bytes": 2016091
+ },
+ {
+  "id": "2022-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Nov",
+  "retrieved_at": "2026-12-14T21:42:28Z",
+  "sha256": "271e9a8a9cd73ee21010c01873d2c6f2cf4f7fc83289b06dd62ad85b7f1aed90",
+  "bytes": 1655517
+ },
+ {
+  "id": "2022-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Oct",
+  "retrieved_at": "2026-12-14T21:42:29Z",
+  "sha256": "9ecad9b571abb6685d21bac8b84e3e2de8390c2294b7bb01946f25235f5ef6d4",
+  "bytes": 2370015
+ },
+ {
+  "id": "2022-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2022-Sep",
+  "retrieved_at": "2026-12-14T21:42:29Z",
+  "sha256": "3ea75854b531313a5b1ff07df3a76fdec82bd58e6123fbd9f6b07158b9ff6fb5",
+  "bytes": 1913346
+ },
+ {
+  "id": "2023-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Apr",
+  "retrieved_at": "2026-12-14T21:42:30Z",
+  "sha256": "589adf721e06cfc26dc21df5db11af7be2da737e7f33843f690587177017ae54",
+  "bytes": 2149245
+ },
+ {
+  "id": "2023-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Aug",
+  "retrieved_at": "2026-12-14T21:42:31Z",
+  "sha256": "aff9484a6e3b38be75d4b407a167bc96874a323cd7016080ac05292ccc19db9f",
+  "bytes": 1789228
+ },
+ {
+  "id": "2023-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Dec",
+  "retrieved_at": "2026-12-14T21:42:31Z",
+  "sha256": "0d7186f6e7fc1a1d1210fb37aca059f5dc3639702e05f5b05c4a94ab8a9b5659",
+  "bytes": 890959
+ },
+ {
+  "id": "2023-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Feb",
+  "retrieved_at": "2026-12-14T21:42:32Z",
+  "sha256": "950b21c7f10c99d36d1ac3723e806e2811bb88a59bd1b69f1d0aa8ae1df7d261",
+  "bytes": 2024122
+ },
+ {
+  "id": "2023-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Jan",
+  "retrieved_at": "2026-12-14T21:42:33Z",
+  "sha256": "cf038531143c268ecdd536811fc592fc7d0c82402ec0e9d37452d91ef3563ead",
+  "bytes": 2117852
+ },
+ {
+  "id": "2023-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Jul",
+  "retrieved_at": "2026-12-14T21:42:35Z",
+  "sha256": "be60db6d493a2412c3802f45481fd94bbcb0cc6f9ded7d9030f716bae4f138bf",
+  "bytes": 2709171
+ },
+ {
+  "id": "2023-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Jun",
+  "retrieved_at": "2026-12-14T21:42:36Z",
+  "sha256": "6af5acd94db812eec44189e374340ce0b3cc4a20d60b77960ed9b54297c8f7ed",
+  "bytes": 1946309
+ },
+ {
+  "id": "2023-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Mar",
+  "retrieved_at": "2026-12-14T21:42:37Z",
+  "sha256": "f356903afc1afd317fa650286e2445f137cb058007d3a7481a22f9268612c3ef",
+  "bytes": 2322650
+ },
+ {
+  "id": "2023-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-May",
+  "retrieved_at": "2026-12-14T21:42:38Z",
+  "sha256": "6ed66d687a26199f5db0cdde10f13e4bc6418856e1ac4bdff8e92ae93e00c240",
+  "bytes": 1340938
+ },
+ {
+  "id": "2023-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Nov",
+  "retrieved_at": "2026-12-14T21:42:39Z",
+  "sha256": "f5453384dd4158004e81502a5b7e90ea4df7f5990716ff5f9337893a0f3e1df6",
+  "bytes": 1408633
+ },
+ {
+  "id": "2023-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Oct",
+  "retrieved_at": "2026-12-14T21:42:40Z",
+  "sha256": "9795f94999d20117325c2a6e3f502292cf7667495be311605402eee3f822a71d",
+  "bytes": 2684598
+ },
+ {
+  "id": "2023-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2023-Sep",
+  "retrieved_at": "2026-12-14T21:42:40Z",
+  "sha256": "b93614b1aa2bff058bae119ca28c8ca892a3005eb733fa8d94842c24fd84fded",
+  "bytes": 1300007
+ },
+ {
+  "id": "2024-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Apr",
+  "retrieved_at": "2026-12-14T21:42:41Z",
+  "sha256": "5b32d56cec6729ced1784141d5d3ba71960131425b864390630d21a016250c60",
+  "bytes": 3992797
+ },
+ {
+  "id": "2024-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Aug",
+  "retrieved_at": "2026-12-14T21:42:42Z",
+  "sha256": "50dd69b07e105620e42284197a709d20b47bdef90f4ea26f29da1d880c3ba43b",
+  "bytes": 2673225
+ },
+ {
+  "id": "2024-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Dec",
+  "retrieved_at": "2026-12-14T21:42:44Z",
+  "sha256": "e33d1c15229ee436117b4f30700c56e379fb6af5d68619a148a24ec982ba9278",
+  "bytes": 6478194
+ },
+ {
+  "id": "2024-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Feb",
+  "retrieved_at": "2026-12-14T21:42:45Z",
+  "sha256": "4c25690bc792d99d8309d9205d5625778698b24e24292bcb9fe0d9589477d79f",
+  "bytes": 1900956
+ },
+ {
+  "id": "2024-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Jan",
+  "retrieved_at": "2026-12-14T21:42:46Z",
+  "sha256": "5de0c332e30a9528011b1be078aef6bd9596f1d5cd6320d5d2df87a0103a2e39",
+  "bytes": 2013341
+ },
+ {
+  "id": "2024-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Jul",
+  "retrieved_at": "2026-12-14T21:42:47Z",
+  "sha256": "067c91d7ce7d1ebabf81d4a358caf8e0d4b29dc4a30e10024136719487f31fd4",
+  "bytes": 4321000
+ },
+ {
+  "id": "2024-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Jun",
+  "retrieved_at": "2026-12-14T21:42:48Z",
+  "sha256": "c4663d07f1329234794e74a4bf26d17d5a4d8320136dcadfe8c7fa09df15d382",
+  "bytes": 1644326
+ },
+ {
+  "id": "2024-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Mar",
+  "retrieved_at": "2026-12-14T21:42:49Z",
+  "sha256": "0f904e2ae1bce369124bebfc18a9ffbb5eaf1033d0ae46e837467dccf33eac6e",
+  "bytes": 1821521
+ },
+ {
+  "id": "2024-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-May",
+  "retrieved_at": "2026-12-14T21:42:50Z",
+  "sha256": "9d7a7b6cab452f77f2c93b43d8cb89fc429cb0e26a5013b43b54edc4bbb1c1ca",
+  "bytes": 2938237
+ },
+ {
+  "id": "2024-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Nov",
+  "retrieved_at": "2026-12-14T21:42:51Z",
+  "sha256": "5aec587e39e6be3d7d8d858dc4ec0b89b64d516db61341d95ab7863d52d387d9",
+  "bytes": 5279751
+ },
+ {
+  "id": "2024-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Oct",
+  "retrieved_at": "2026-12-14T21:42:53Z",
+  "sha256": "5a5e6e2affc81df69ec97714ef1a3e80da2ffd9ae0a6d6b7a9e98e65d591a62b",
+  "bytes": 6527201
+ },
+ {
+  "id": "2024-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2024-Sep",
+  "retrieved_at": "2026-12-14T21:42:54Z",
+  "sha256": "879c6e3642f1d09701d98326b09cdbd2e6b511c1390eeb3314d67324fac3cd19",
+  "bytes": 4692751
+ },
+ {
+  "id": "2025-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Apr",
+  "retrieved_at": "2026-12-14T21:42:55Z",
+  "sha256": "3d3ea29368c709b1cf7187c3c6f2ba42349dd82396265043fbaa6f322d19d1ee",
+  "bytes": 3532259
+ },
+ {
+  "id": "2025-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Aug",
+  "retrieved_at": "2026-12-14T21:42:55Z",
+  "sha256": "ae17800c0458df81ba3decb8113e3251bd63dc5a66c068d2cfc2ad5dcf88dc9b",
+  "bytes": 2670981
+ },
+ {
+  "id": "2025-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Dec",
+  "retrieved_at": "2026-12-14T21:42:56Z",
+  "sha256": "f3ae8de1c5fe192b847a32ed010cd8bddc389b0fe7d202395a45900638987a9c",
+  "bytes": 1975263
+ },
+ {
+  "id": "2025-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Feb",
+  "retrieved_at": "2026-12-14T21:42:57Z",
+  "sha256": "42850ecd0d16d0357e0b76a149d5cc53168fcd3fd82aa2ac4357f15e51dbcb57",
+  "bytes": 2639437
+ },
+ {
+  "id": "2025-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Jan",
+  "retrieved_at": "2026-12-14T21:42:58Z",
+  "sha256": "1d2ff223bdbeadd41a0225f648922e04d0fa0ae3c5fc65f0a970efbcbfa3cd9c",
+  "bytes": 4519812
+ },
+ {
+  "id": "2025-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Jul",
+  "retrieved_at": "2026-12-14T21:42:59Z",
+  "sha256": "df47eac68698a65e3c3f7938cfa6bc80cd55201794ec52550c6250a8d2d83be4",
+  "bytes": 4105294
+ },
+ {
+  "id": "2025-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Jun",
+  "retrieved_at": "2026-12-14T21:43:00Z",
+  "sha256": "6ba2e0a1c5d29ffa55bcc226b3a823f6436d0dbae4099af32c6e9e5fbfba6ebf",
+  "bytes": 1937762
+ },
+ {
+  "id": "2025-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Mar",
+  "retrieved_at": "2026-12-14T21:43:01Z",
+  "sha256": "905436bc3c21d4aa7c828d5a1417c7b0768fb1cc1f75dde4009f22b5d6743146",
+  "bytes": 2018806
+ },
+ {
+  "id": "2025-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-May",
+  "retrieved_at": "2026-12-14T21:43:02Z",
+  "sha256": "61aaa005d6d16a2a1b0d6f9b4bdafe62be850e0eba554cc44dc143310de0dea4",
+  "bytes": 2510020
+ },
+ {
+  "id": "2025-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Nov",
+  "retrieved_at": "2026-12-14T21:43:02Z",
+  "sha256": "5f449d221e7f2e134f603e85aaa29c25fc4c580b66c1ced7effe474c4f8100a7",
+  "bytes": 1597088
+ },
+ {
+  "id": "2025-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Oct",
+  "retrieved_at": "2026-12-14T21:43:04Z",
+  "sha256": "c44fc97bcaafb4a8bbae00b4bb5db0f47223eee7ac051dd1e28fb587e7b173d6",
+  "bytes": 4061166
+ },
+ {
+  "id": "2025-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2025-Sep",
+  "retrieved_at": "2026-12-14T21:43:04Z",
+  "sha256": "15a210dfd1e323e699d0618a1a83be30f7000a09be4528c0f6e4a1fa9e08f6d0",
+  "bytes": 3008241
+ },
+ {
+  "id": "2026-Apr",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Apr",
+  "retrieved_at": "2026-12-14T21:43:06Z",
+  "sha256": "cf3cea735605e7c845787150e06e6d85daa49867c59534b61ebc5f772c242b4b",
+  "bytes": 5436685
+ },
+ {
+  "id": "2026-Aug",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Aug",
+  "retrieved_at": "2026-12-14T21:43:08Z",
+  "sha256": "c76ad61355b878c26466c6565e326b6e0a27ff2bbdabd5094c931f4829846ef8",
+  "bytes": 10128002
+ },
+ {
+  "id": "2026-Dec",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec",
+  "retrieved_at": "2026-12-14T21:43:10Z",
+  "sha256": "234cbe971019c62aa84ec1ece7dffc9b34a9c3be4efcea25169a579336c5ff48",
+  "bytes": 21890904
+ },
+ {
+  "id": "2026-Feb",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Feb",
+  "retrieved_at": "2026-12-14T21:43:11Z",
+  "sha256": "af8840ed2d4e488f70a6cc4f012da5757ea2e71bd07de1413b64487099a27c29",
+  "bytes": 1395758
+ },
+ {
+  "id": "2026-Jan",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Jan",
+  "retrieved_at": "2026-12-14T21:43:12Z",
+  "sha256": "4addf6f962ddeed0b8c49f0cc421f48f0d9b0d64d106de50ff0b169dcebb3f1a",
+  "bytes": 2752993
+ },
+ {
+  "id": "2026-Jul",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Jul",
+  "retrieved_at": "2026-12-14T21:43:14Z",
+  "sha256": "2452f7d4fc118c98701a678091d6eb9b82aee65dcc81dcaf96630182277f4293",
+  "bytes": 13243145
+ },
+ {
+  "id": "2026-Jun",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Jun",
+  "retrieved_at": "2026-12-14T21:43:16Z",
+  "sha256": "b80868f3388876203d4aa3744aff4e668622c5fb75d584f92ce0c842afa29fdd",
+  "bytes": 6201850
+ },
+ {
+  "id": "2026-Mar",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Mar",
+  "retrieved_at": "2026-12-14T21:43:17Z",
+  "sha256": "0157f86135db47f270dc61ffc98ee54e91c629458bdd2736a2548ea5dda21f04",
+  "bytes": 2927794
+ },
+ {
+  "id": "2026-May",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-May",
+  "retrieved_at": "2026-12-14T21:43:18Z",
+  "sha256": "2d0ddea570471f7506f74b15893c471aa49a69801f1c986bc69b57a8bf210e5c",
+  "bytes": 5526832
+ },
+ {
+  "id": "2026-Nov",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Nov",
+  "retrieved_at": "2026-12-14T21:43:21Z",
+  "sha256": "0f6bf7f591a4bd748e15332b7e44db1cadc2d5a08c5dce6f646bddd651c7ddd6",
+  "bytes": 23008577
+ },
+ {
+  "id": "2026-Oct",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Oct",
+  "retrieved_at": "2026-12-14T21:43:26Z",
+  "sha256": "30f94cfbf519aba8b63e1c5d99d74800a27989ef63a07faa54e211ce18a6f4f4",
+  "bytes": 32901033
+ },
+ {
+  "id": "2026-Sep",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Sep",
+  "retrieved_at": "2026-12-14T21:43:29Z",
+  "sha256": "7cf96bb18785af412421cfc53e54837ef235eadc9261fcbd9dbbf9c116e34fea",
+  "bytes": 23787498
+ },
+ {
+  "id": "Dec-2026",
+  "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/Dec-2026",
+  "retrieved_at": "2026-12-14T21:43:30Z",
+  "sha256": "e979b75bc341eb32e978cc013674db9422a0547e871f3d219aa68b0efd846be1",
+  "bytes": 20091
+ }
+]

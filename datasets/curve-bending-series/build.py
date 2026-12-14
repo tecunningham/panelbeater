@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Deterministic offline builder for datasets/curve-bending-series/.
 
-Reads all 26 archived cumulative-*.json files from tecunningham/ai-discovery-data
-and writes:
+Derives all 26 cumulative step series offline from the original publishers'
+data archived under sources/upstream/<group>/ (groups: cyber, records, ledgers;
+see derive/<group>.py and acquisition/<group>/REPORT.md), applies the audited
+sources/unconfirmed_supplements.json, and writes:
   - series_meta.csv (26 series metadata rows: slug, category, title, subtitle, better, kind, ylabel, source_label, source_url, n_points, latest_year, latest_value)
   - points.csv (long-format monotonic time-series rows: slug, category, subseries, year_dec, value)
 """
@@ -11,7 +13,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -82,6 +86,20 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> 
         w.writerows(rows)
 
 
+GROUPS = ("cyber", "records", "ledgers")
+
+
+def derive_all() -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for g in GROUPS:
+        spec = importlib.util.spec_from_file_location(f"pb_cbs_derive_{g}", HERE / "derive" / f"{g}.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)
+        out.update(mod.derive(SRC / "upstream" / g))
+    return out
+
+
 def build(out_dir: Path) -> None:
     meta_rows: list[dict[str, str]] = []
     pt_rows: list[dict[str, str]] = []
@@ -89,11 +107,11 @@ def build(out_dir: Path) -> None:
     sup_path = SRC / "unconfirmed_supplements.json"
     sup_data = json.loads(sup_path.read_text(encoding="utf-8")).get("series", {}) if sup_path.is_file() else {}
 
+    derived = derive_all()
     for cat, slug, fallback_title in SERIES_CATALOG:
-        fpath = SRC / f"{slug}.json"
-        if not fpath.is_file():
+        if slug not in derived:
             continue
-        d = json.loads(fpath.read_text(encoding="utf-8"))
+        d = derived[slug]
         title = str(d.get("title") or fallback_title)
         subtitle = str(d.get("subtitle") or "")
         better = str(d.get("better") or "up")
@@ -162,7 +180,7 @@ def build(out_dir: Path) -> None:
             confirmed_set = {(round(x, 6), round(y, 6)) for x, y in primary_pairs}
             for xv, yv in tpairs:
                 if (round(xv, 6), round(yv, 6)) not in confirmed_set:
-                    unconf_entries.append((xv, yv, year_dec_to_date_str(xv), "Tentative / unconfirmed record (upstream ai-discovery-data)"))
+                    unconf_entries.append((xv, yv, year_dec_to_date_str(xv), "Tentative / unconfirmed record (claimed, not yet confirmed by the original source)"))
 
         for sp in sup_cfg.get("points", []):
             xv = float(sp["year_dec"])

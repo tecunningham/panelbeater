@@ -733,11 +733,11 @@
       "cadence": "weekly / event-driven",
       "coverage": "1969-2026 (26 real-world frontiers across cyber, math problems, math bounds, optimization, and scientific output)",
       "as_of": "2026-12-14",
-      "source_name": "tecunningham/ai-discovery-data (26 cumulative real-world discovery ledgers)",
-      "source_url": "https://tecunningham.github.io/ai-discovery-data/",
-      "citation": "Compiled from Cunningham (2026) ai-discovery-data: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
+      "source_name": "Original publishers: NVD, CISA, OSV/OSS-Fuzz, OpenSSL, Mozilla, Microsoft MSRC, Epoch AI, Clay Institute, Wikipedia, arXiv, Gurobi, MIPLIB, CVRPLIB, Hutter Prize, Stockfish, teorth/optimizationproblems, arXiv stats, Crossref, GitHub Innovation Graph",
+      "source_url": "https://nvd.nist.gov/",
+      "citation": "Each series is built from its original publisher's data (see sources/sources.json and acquisition/<group>/REPORT.md). Series definitions follow Cunningham (2026), ai-discovery-data.",
       "license": "CC-BY-4.0 / Public research compilation",
-      "method": "Deterministic offline ingestion of 26 archived cumulative-*.json files from tecunningham/ai-discovery-data plus audited serious unconfirmed/active entries (unconfirmed_supplements.json). Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality so every facet renders monotonically upward by default.",
+      "method": "Offline derivation of 26 cumulative step series from original upstream data archived under sources/upstream/{cyber,records,ledgers}/ (fetch scripts in acquisition/<group>/fetch.py; derivation in derive/<group>.py; large raw downloads kept as reduced extracts with the original URL, SHA-256 and size recorded). Hand-compiled ledgers (Hilbert, Landau, Millennium, Smale, sphere packing, autoconvolution, matrix ω, CIFAR-10, Gurobi, factorization) are rebuilt row by row, each row checked against a verbatim quote from an archived original document. Plus audited serious unconfirmed/active entries (unconfirmed_supplements.json). Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality.",
       "limitations": [
         "Each series has distinct reporting cadences and denominator dynamics; output denominators (arXiv, Crossref, GitHub) are included in the Other tab for baseline framing.",
         "Very high-frequency step series (Stockfish Elo) are deterministically thinned to preserve all step jumps >0.4% and exact endpoints while keeping CSV size compact.",
@@ -768,7 +768,7 @@
             "unconfirmed_value"
           ],
           "rows": 26,
-          "bytes": 7510
+          "bytes": 7922
         },
         {
           "path": "points.csv",
@@ -784,8 +784,8 @@
             "status",
             "note"
           ],
-          "rows": 3949,
-          "bytes": 301401
+          "rows": 4009,
+          "bytes": 306507
         }
       ],
       "pipeline": {
@@ -793,236 +793,1614 @@
         "sources_manifest": "sources/sources.json",
         "archived_sources": [
           {
-            "filename": "algorithms-cifar10.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cifar10/cumulative-algorithms-cifar10.json",
-            "retrieved_at": "",
-            "bytes": 797,
-            "sha256_short": "3b011f23d17b",
-            "content_type": ""
-          },
-          {
-            "filename": "algorithms-cvrplib.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cvrplib/cumulative-algorithms-cvrplib.json",
-            "retrieved_at": "",
-            "bytes": 1031,
-            "sha256_short": "b300e1c9f0f1",
-            "content_type": ""
-          },
-          {
-            "filename": "algorithms-enwik9.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-enwik9/cumulative-algorithms-enwik9.json",
-            "retrieved_at": "",
-            "bytes": 1084,
-            "sha256_short": "a0d32426d64c",
-            "content_type": ""
-          },
-          {
-            "filename": "algorithms-gurobi.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-gurobi/cumulative-algorithms-gurobi.json",
-            "retrieved_at": "",
-            "bytes": 655,
-            "sha256_short": "ad2e6e0f202d",
-            "content_type": ""
-          },
-          {
-            "filename": "algorithms-miplib.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-miplib/cumulative-algorithms-miplib.json",
-            "retrieved_at": "",
-            "bytes": 1172,
-            "sha256_short": "aa6e984a81f9",
-            "content_type": ""
-          },
-          {
-            "filename": "algorithms-stockfish.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-stockfish/cumulative-algorithms-stockfish.json",
-            "retrieved_at": "",
-            "bytes": 75681,
-            "sha256_short": "7e6ee2484a4c",
-            "content_type": ""
-          },
-          {
-            "filename": "cyber-firefox.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-firefox/cumulative-cyber-firefox.json",
-            "retrieved_at": "",
-            "bytes": 1484,
-            "sha256_short": "c99e918166b7",
-            "content_type": ""
-          },
-          {
-            "filename": "cyber-kev-exploited.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-kev-exploited/cumulative-cyber-kev-exploited.json",
-            "retrieved_at": "",
-            "bytes": 979,
-            "sha256_short": "703249136fff",
-            "content_type": ""
-          },
-          {
-            "filename": "cyber-microsoft.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-microsoft/cumulative-cyber-microsoft.json",
-            "retrieved_at": "",
-            "bytes": 3672,
-            "sha256_short": "8429e08d8642",
-            "content_type": ""
-          },
-          {
-            "filename": "cyber-nvd-disclosed.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-nvd-disclosed/cumulative-cyber-nvd-disclosed.json",
-            "retrieved_at": "",
-            "bytes": 1565,
-            "sha256_short": "bacfaab2c4b3",
-            "content_type": ""
-          },
-          {
-            "filename": "cyber-openssl.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-openssl/cumulative-cyber-openssl.json",
-            "retrieved_at": "",
-            "bytes": 1985,
-            "sha256_short": "2dab67edcfdc",
-            "content_type": ""
-          },
-          {
-            "filename": "cyber-oss-fuzz.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-oss-fuzz/cumulative-cyber-oss-fuzz.json",
-            "retrieved_at": "",
-            "bytes": 1111,
-            "sha256_short": "b3bec1436716",
-            "content_type": ""
-          },
-          {
-            "filename": "integer-factorization.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/integer-factorization/cumulative-integer-factorization.json",
-            "retrieved_at": "",
-            "bytes": 843,
-            "sha256_short": "cd89e08433f0",
-            "content_type": ""
-          },
-          {
-            "filename": "math-alphaevolve-records.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-alphaevolve-records/cumulative-math-alphaevolve-records.json",
-            "retrieved_at": "",
-            "bytes": 931,
-            "sha256_short": "b09f1a4cb8bc",
-            "content_type": ""
-          },
-          {
-            "filename": "math-frontiermath-open.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-frontiermath-open/cumulative-math-frontiermath-open.json",
-            "retrieved_at": "",
-            "bytes": 663,
-            "sha256_short": "7310301ba1b4",
-            "content_type": ""
-          },
-          {
-            "filename": "math-hilbert.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-hilbert/cumulative-math-hilbert.json",
-            "retrieved_at": "",
-            "bytes": 723,
-            "sha256_short": "6de797b0f236",
-            "content_type": ""
-          },
-          {
-            "filename": "math-landau.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-landau/cumulative-math-landau.json",
-            "retrieved_at": "",
-            "bytes": 443,
-            "sha256_short": "bc98c0ae5543",
-            "content_type": ""
-          },
-          {
-            "filename": "math-millennium.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-millennium/cumulative-math-millennium.json",
-            "retrieved_at": "",
-            "bytes": 627,
-            "sha256_short": "3251a2536252",
-            "content_type": ""
-          },
-          {
-            "filename": "math-optimization-constants.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-optimization-constants/cumulative-math-optimization-constants.json",
-            "retrieved_at": "",
-            "bytes": 22541,
-            "sha256_short": "110bc8c7391c",
-            "content_type": ""
-          },
-          {
-            "filename": "math-smale.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-smale/cumulative-math-smale.json",
-            "retrieved_at": "",
-            "bytes": 802,
-            "sha256_short": "d0b9d407ee01",
-            "content_type": ""
-          },
-          {
-            "filename": "math-sphere-packing.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sphere-packing/cumulative-math-sphere-packing.json",
-            "retrieved_at": "",
-            "bytes": 714,
-            "sha256_short": "b5dc07396582",
-            "content_type": ""
-          },
-          {
-            "filename": "math-sums-autoconvolution.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sums-autoconvolution/cumulative-math-sums-autoconvolution.json",
-            "retrieved_at": "",
-            "bytes": 862,
-            "sha256_short": "d4cc03549d63",
-            "content_type": ""
-          },
-          {
-            "filename": "matrix-omega.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/matrix-omega/cumulative-matrix-omega.json",
-            "retrieved_at": "",
-            "bytes": 893,
-            "sha256_short": "7b64ee9b6fc1",
-            "content_type": ""
-          },
-          {
-            "filename": "output-arxiv.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-arxiv/cumulative-output-arxiv.json",
-            "retrieved_at": "",
-            "bytes": 15040,
-            "sha256_short": "bb85c5758023",
-            "content_type": ""
-          },
-          {
-            "filename": "output-crossref.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-crossref/cumulative-output-crossref.json",
-            "retrieved_at": "",
-            "bytes": 938,
-            "sha256_short": "73e938fd67b4",
-            "content_type": ""
-          },
-          {
-            "filename": "output-github-pushes.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-github-pushes/cumulative-output-github-pushes.json",
-            "retrieved_at": "",
-            "bytes": 1372,
-            "sha256_short": "441cb49a3bf9",
-            "content_type": ""
-          },
-          {
             "filename": "unconfirmed_supplements.json",
             "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
             "retrieved_at": "",
             "bytes": 4271,
             "sha256_short": "57062c79cd22",
             "content_type": ""
+          },
+          {
+            "filename": "upstream/cyber/kev/known_exploited_vulnerabilities.json",
+            "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+            "retrieved_at": "2026-12-14T21:41:12Z",
+            "bytes": 1937523,
+            "sha256_short": "efe803f6ad8c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/cyber/mozilla/announce-cve-mentions.csv",
+            "url": "https://github.com/mozilla/foundation-security-advisories/tree/350733a0a0e55ccf9dd63a4b81e24a5dcb6c249d/announce",
+            "retrieved_at": "2026-12-14T21:41:14Z",
+            "bytes": 517404,
+            "sha256_short": "dba805fda20b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/cyber/mozilla/foundation-security-advisories-announce.tar.gz",
+            "url": "https://github.com/mozilla/foundation-security-advisories/tree/350733a0a0e55ccf9dd63a4b81e24a5dcb6c249d/announce",
+            "retrieved_at": "2026-12-14T21:41:14Z",
+            "bytes": 291554,
+            "sha256_short": "5754d8e4405b",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/cyber/msrc/documents.json",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/",
+            "retrieved_at": "2026-12-14T21:41:22Z",
+            "bytes": 30996,
+            "sha256_short": "3f90b9e14f1a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/cyber/msrc/msrc-vulnerability-entries.csv.gz",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/",
+            "retrieved_at": "2026-12-14T21:41:22Z",
+            "bytes": 169706,
+            "sha256_short": "6345bbdb1e2c",
+            "content_type": "text/csv+gzip"
+          },
+          {
+            "filename": "upstream/cyber/msrc/updates.json",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+            "retrieved_at": "2026-12-14T21:41:22Z",
+            "bytes": 55845,
+            "sha256_short": "ecc83f5e9950",
+            "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8"
+          },
+          {
+            "filename": "upstream/cyber/nvd/nvd-api-quarter-totals.json",
+            "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+            "retrieved_at": "2026-12-14T21:41:22Z",
+            "bytes": 7128,
+            "sha256_short": "20ee326a4e3d",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/cyber/nvd/nvd-cves-published.csv.gz",
+            "url": "https://nvd.nist.gov/vuln/data-feeds",
+            "retrieved_at": "2026-12-14T21:41:22Z",
+            "bytes": 3010059,
+            "sha256_short": "3e825e98527b",
+            "content_type": "text/csv+gzip"
+          },
+          {
+            "filename": "upstream/cyber/openssl/release-metadata-secjson.tar.gz",
+            "url": "https://github.com/openssl/release-metadata/tree/a96fff9d2ca0c010191bd94e075ce2bef05064b9/secjson",
+            "retrieved_at": "2026-12-14T21:41:14Z",
+            "bytes": 168382,
+            "sha256_short": "efa8769bb02a",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/cyber/oss-fuzz/all.zip",
+            "url": "https://osv-vulnerabilities.storage.googleapis.com/OSS-Fuzz/all.zip",
+            "retrieved_at": "2026-12-14T21:41:13Z",
+            "bytes": 3174121,
+            "sha256_short": "974739c9e85d",
+            "content_type": "application/zip"
+          },
+          {
+            "filename": "upstream/cyber/sources.json",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 10664,
+            "sha256_short": "f84586991f7e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_1609.08000.pdf",
+            "url": "https://arxiv.org/pdf/1609.08000",
+            "retrieved_at": "2026-12-14T21:45:36Z",
+            "bytes": 45520,
+            "sha256_short": "4c9be030b0cc",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_1702.02631.pdf",
+            "url": "https://arxiv.org/pdf/1702.02631",
+            "retrieved_at": "2026-12-14T21:45:37Z",
+            "bytes": 239791,
+            "sha256_short": "8b5802640dc4",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_1901.09411.pdf",
+            "url": "https://arxiv.org/pdf/1901.09411",
+            "retrieved_at": "2026-12-14T21:45:37Z",
+            "bytes": 449606,
+            "sha256_short": "51355505eb15",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_2201.05704.pdf",
+            "url": "https://arxiv.org/pdf/2201.05704",
+            "retrieved_at": "2026-12-14T21:45:37Z",
+            "bytes": 569241,
+            "sha256_short": "04dadbe7cac2",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_2506.13131.pdf.txt",
+            "url": "https://arxiv.org/pdf/2506.13131",
+            "retrieved_at": "2026-12-14T21:45:38Z",
+            "bytes": 133355,
+            "sha256_short": "44867414867e",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_2511.02864.pdf.txt",
+            "url": "https://arxiv.org/pdf/2511.02864",
+            "retrieved_at": "2026-12-14T21:45:38Z",
+            "bytes": 266283,
+            "sha256_short": "d518223899fb",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_2601.05943.pdf",
+            "url": "https://arxiv.org/pdf/2601.05943",
+            "retrieved_at": "2026-12-14T21:45:39Z",
+            "bytes": 608432,
+            "sha256_short": "9e8a50b1b961",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_abs_1609.08000.html",
+            "url": "https://arxiv.org/abs/1609.08000",
+            "retrieved_at": "2026-12-14T21:45:36Z",
+            "bytes": 38058,
+            "sha256_short": "d97fdcec2aee",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_abs_1702.02631.html",
+            "url": "https://arxiv.org/abs/1702.02631",
+            "retrieved_at": "2026-12-14T21:45:36Z",
+            "bytes": 41314,
+            "sha256_short": "03e605502161",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_abs_1901.09411.html",
+            "url": "https://arxiv.org/abs/1901.09411",
+            "retrieved_at": "2026-12-14T21:45:37Z",
+            "bytes": 38468,
+            "sha256_short": "a28e6ab53f57",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_abs_2201.05704.html",
+            "url": "https://arxiv.org/abs/2201.05704",
+            "retrieved_at": "2026-12-14T21:45:37Z",
+            "bytes": 37261,
+            "sha256_short": "54061e23c923",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_abs_2506.13131.html",
+            "url": "https://arxiv.org/abs/2506.13131",
+            "retrieved_at": "2026-12-14T21:45:37Z",
+            "bytes": 45047,
+            "sha256_short": "c071431db2f9",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_abs_2511.02864.html",
+            "url": "https://arxiv.org/abs/2511.02864",
+            "retrieved_at": "2026-12-14T21:45:38Z",
+            "bytes": 43157,
+            "sha256_short": "9256f49b474c",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/arxiv_abs_2601.05943.html",
+            "url": "https://arxiv.org/abs/2601.05943",
+            "retrieved_at": "2026-12-14T21:45:38Z",
+            "bytes": 41523,
+            "sha256_short": "ba90fceb0c84",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/friedman_maxmin.html",
+            "url": "https://erich-friedman.github.io/packing/maxmin/",
+            "retrieved_at": "2026-12-14T21:45:36Z",
+            "bytes": 9156,
+            "sha256_short": "ca8ea3eae086",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/alphaevolve/friedman_maxmin3.html",
+            "url": "https://erich-friedman.github.io/packing/maxmin3/",
+            "retrieved_at": "2026-12-14T21:45:36Z",
+            "bytes": 9537,
+            "sha256_short": "46141d677555",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/annotations/alphaevolve_record_steps.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T21:55:08Z",
+            "bytes": 5151,
+            "sha256_short": "048f3e41a381",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/records/annotations/enwik9_pending.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T21:55:08Z",
+            "bytes": 1668,
+            "sha256_short": "9c4deadbe50f",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/records/annotations/frontiermath_solve_dates.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T21:55:08Z",
+            "bytes": 3654,
+            "sha256_short": "7ffaac766df1",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/records/arxiv/get_monthly_submissions.csv",
+            "url": "https://arxiv.org/stats/get_monthly_submissions",
+            "retrieved_at": "2026-12-14T21:44:51Z",
+            "bytes": 7328,
+            "sha256_short": "459d844a1080",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2010.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2010-01-01,until-created-date:2010-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:44:58Z",
+            "bytes": 192,
+            "sha256_short": "7f0478a7c288",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2011.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2011-01-01,until-created-date:2011-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:00Z",
+            "bytes": 192,
+            "sha256_short": "7f157d5b1cf0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2012.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2012-01-01,until-created-date:2012-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:03Z",
+            "bytes": 192,
+            "sha256_short": "d9deaac6d3ef",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2013.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2013-01-01,until-created-date:2013-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:05Z",
+            "bytes": 192,
+            "sha256_short": "f66d2a0d4d45",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2014.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2014-01-01,until-created-date:2014-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:08Z",
+            "bytes": 192,
+            "sha256_short": "48085619ba17",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2015.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2015-01-01,until-created-date:2015-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:10Z",
+            "bytes": 192,
+            "sha256_short": "b83479dae2bc",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2016.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2016-01-01,until-created-date:2016-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:12Z",
+            "bytes": 192,
+            "sha256_short": "6665256ec6d0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2017.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2017-01-01,until-created-date:2017-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:13Z",
+            "bytes": 192,
+            "sha256_short": "6f2b22b4648c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2018.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2018-01-01,until-created-date:2018-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:15Z",
+            "bytes": 192,
+            "sha256_short": "b6a6d5602b84",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2019.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2019-01-01,until-created-date:2019-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:20Z",
+            "bytes": 192,
+            "sha256_short": "2704fe0f96f9",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2020.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2020-01-01,until-created-date:2020-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:22Z",
+            "bytes": 193,
+            "sha256_short": "12e7bb791bed",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2021.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2021-01-01,until-created-date:2021-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:24Z",
+            "bytes": 193,
+            "sha256_short": "7f87e1b22723",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2022.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2022-01-01,until-created-date:2022-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:26Z",
+            "bytes": 193,
+            "sha256_short": "77f48ac3ef7e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2023.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2023-01-01,until-created-date:2023-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:28Z",
+            "bytes": 193,
+            "sha256_short": "b13aded05c3a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2024.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2024-01-01,until-created-date:2024-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:30Z",
+            "bytes": 193,
+            "sha256_short": "de9bebcff319",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2025.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2025-01-01,until-created-date:2025-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:32Z",
+            "bytes": 193,
+            "sha256_short": "1cd888b5d136",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/crossref/works_created_2026.json",
+            "url": "https://api.crossref.org/works?filter=from-created-date:2026-01-01,until-created-date:2026-12-31&rows=0",
+            "retrieved_at": "2026-12-14T21:45:34Z",
+            "bytes": 193,
+            "sha256_short": "9c8d3818f768",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/cvrplib/updates_page_01.html",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=1",
+            "retrieved_at": "2026-12-14T21:44:40Z",
+            "bytes": 61874,
+            "sha256_short": "9b7f2ca47ad7",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/records/cvrplib/updates_page_02.html",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=2",
+            "retrieved_at": "2026-12-14T21:44:40Z",
+            "bytes": 61081,
+            "sha256_short": "c28b33422e05",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/records/cvrplib/updates_page_03.html",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=3",
+            "retrieved_at": "2026-12-14T21:44:41Z",
+            "bytes": 47755,
+            "sha256_short": "6df1d5e1955c",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/records/cvrplib/updates_page_04.html",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=4",
+            "retrieved_at": "2026-12-14T21:44:42Z",
+            "bytes": 48551,
+            "sha256_short": "6dbde13eac9e",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/records/cvrplib/updates_page_05.html",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=5",
+            "retrieved_at": "2026-12-14T21:44:43Z",
+            "bytes": 49553,
+            "sha256_short": "7a326e652f86",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/records/cvrplib/updates_page_06.html",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=6",
+            "retrieved_at": "2026-12-14T21:44:45Z",
+            "bytes": 45469,
+            "sha256_short": "10824e431029",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/records/cvrplib/updates_page_07.html",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=7",
+            "retrieved_at": "2026-12-14T21:44:46Z",
+            "bytes": 46300,
+            "sha256_short": "813075b05f4b",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/records/cvrplib/updates_page_08.html",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=8",
+            "retrieved_at": "2026-12-14T21:44:47Z",
+            "bytes": 45675,
+            "sha256_short": "266030430d4c",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/records/enwik9/mattmahoney_dc_text.html",
+            "url": "https://mattmahoney.net/dc/text.html",
+            "retrieved_at": "2026-12-14T21:44:48Z",
+            "bytes": 723082,
+            "sha256_short": "347d64fbd786",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/enwik9/prize.hutter1.net.html",
+            "url": "http://prize.hutter1.net/",
+            "retrieved_at": "2026-12-14T21:44:48Z",
+            "bytes": 54356,
+            "sha256_short": "aed08e09d3a8",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/ext_arxiv_abs_2608.08538.html",
+            "url": "https://arxiv.org/abs/2608.08538",
+            "retrieved_at": "2026-12-14T21:48:04Z",
+            "bytes": 41510,
+            "sha256_short": "d802dd4e6899",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/frontiermath/ext_arxiv_abs_2609.11912.html",
+            "url": "https://arxiv.org/abs/2609.11912",
+            "retrieved_at": "2026-12-14T21:48:04Z",
+            "bytes": 40841,
+            "sha256_short": "def296ff2675",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/frontiermath/ext_epoch_substack_first-ai-solution.html",
+            "url": "https://epochai.substack.com/p/first-ai-solution-on-frontiermath",
+            "retrieved_at": "2026-12-14T21:48:04Z",
+            "bytes": 174946,
+            "sha256_short": "5a608dacc674",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/frontiermath/ext_roed314_gq2_development_success.html",
+            "url": "https://roed314.github.io/gq2/development/success/",
+            "retrieved_at": "2026-12-14T21:48:33Z",
+            "bytes": 11248,
+            "sha256_short": "2dbdf78752be",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/frontiermath/ext_zenodo_record_22826419.json",
+            "url": "https://zenodo.org/api/records/22826419",
+            "retrieved_at": "2026-12-14T21:48:33Z",
+            "bytes": 5297,
+            "sha256_short": "9558f13f9d39",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/apery-irrationality.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/apery-irrationality",
+            "retrieved_at": "2026-12-14T21:47:48Z",
+            "bytes": 110039,
+            "sha256_short": "2801f8a75de9",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/arithmetic-kakeya.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/arithmetic-kakeya",
+            "retrieved_at": "2026-12-14T21:47:49Z",
+            "bytes": 115567,
+            "sha256_short": "9fd83b7c706c",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/baillie-psw.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/baillie-psw",
+            "retrieved_at": "2026-12-14T21:47:49Z",
+            "bytes": 109429,
+            "sha256_short": "2c54326b2f2f",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/chowla-cosine.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/chowla-cosine",
+            "retrieved_at": "2026-12-14T21:47:49Z",
+            "bytes": 109086,
+            "sha256_short": "598ce68174c8",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/class-group-rank.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/class-group-rank",
+            "retrieved_at": "2026-12-14T21:47:50Z",
+            "bytes": 109771,
+            "sha256_short": "749cc7096fcd",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/committee-election.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/committee-election",
+            "retrieved_at": "2026-12-14T21:47:50Z",
+            "bytes": 110757,
+            "sha256_short": "034b61c658e4",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/condorcet-winning-sets.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/condorcet-winning-sets",
+            "retrieved_at": "2026-12-14T21:47:50Z",
+            "bytes": 109654,
+            "sha256_short": "ccf01b0c2a0f",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/conway-99-graph.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/conway-99-graph",
+            "retrieved_at": "2026-12-14T21:47:51Z",
+            "bytes": 106952,
+            "sha256_short": "880c8fd3a474",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/degree-sensitivity-boolean.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/degree-sensitivity-boolean",
+            "retrieved_at": "2026-12-14T21:47:51Z",
+            "bytes": 107334,
+            "sha256_short": "7fa80ae93863",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/diophantine-septuple.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/diophantine-septuple",
+            "retrieved_at": "2026-12-14T21:47:51Z",
+            "bytes": 107967,
+            "sha256_short": "a8c11f395967",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/earth-moon.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/earth-moon",
+            "retrieved_at": "2026-12-14T21:47:52Z",
+            "bytes": 109704,
+            "sha256_short": "f628522236b0",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/efx.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/efx",
+            "retrieved_at": "2026-12-14T21:47:52Z",
+            "bytes": 110282,
+            "sha256_short": "130cbda0c64c",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/elliptic-curve-discrete-logarithm.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-discrete-logarithm",
+            "retrieved_at": "2026-12-14T21:47:52Z",
+            "bytes": 108687,
+            "sha256_short": "a75f41ac7a4d",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/elliptic-curve-point-count.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-point-count",
+            "retrieved_at": "2026-12-14T21:47:52Z",
+            "bytes": 110232,
+            "sha256_short": "eabd9792f248",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/elliptic-curve-rank.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank",
+            "retrieved_at": "2026-12-14T21:47:53Z",
+            "bytes": 109842,
+            "sha256_short": "39ee22a322df",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/euler-sum-of-powers.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/euler-sum-of-powers",
+            "retrieved_at": "2026-12-14T21:47:53Z",
+            "bytes": 107865,
+            "sha256_short": "7ec34cfee5fd",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/explicit-deformations.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/explicit-deformations",
+            "retrieved_at": "2026-12-14T21:47:53Z",
+            "bytes": 110574,
+            "sha256_short": "ce690599dc66",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/genus-2-jacobian-torsion.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/genus-2-jacobian-torsion",
+            "retrieved_at": "2026-12-14T21:47:54Z",
+            "bytes": 111872,
+            "sha256_short": "dcc96846b914",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/genus-2-rational-points.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/genus-2-rational-points",
+            "retrieved_at": "2026-12-14T21:47:54Z",
+            "bytes": 110853,
+            "sha256_short": "9921f2a803e0",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/hadamard.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/hadamard",
+            "retrieved_at": "2026-12-14T21:47:54Z",
+            "bytes": 107411,
+            "sha256_short": "8517636c3a47",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/hall-conjecture.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/hall-conjecture",
+            "retrieved_at": "2026-12-14T21:47:54Z",
+            "bytes": 107591,
+            "sha256_short": "75c40ab27b08",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/heesch-number.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/heesch-number",
+            "retrieved_at": "2026-12-14T21:47:55Z",
+            "bytes": 111596,
+            "sha256_short": "318c6108b212",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/hirsch-conjecture.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/hirsch-conjecture",
+            "retrieved_at": "2026-12-14T21:47:55Z",
+            "bytes": 108704,
+            "sha256_short": "ad20e42c90af",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/inverse-galois.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/inverse-galois",
+            "retrieved_at": "2026-12-14T21:47:55Z",
+            "bytes": 107576,
+            "sha256_short": "2c90efbd6db4",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/jones-unknot.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/jones-unknot",
+            "retrieved_at": "2026-12-14T21:47:56Z",
+            "bytes": 109003,
+            "sha256_short": "4d69e399cf97",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/klt-del-pezzo-surface.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/klt-del-pezzo-surface",
+            "retrieved_at": "2026-12-14T21:47:56Z",
+            "bytes": 108677,
+            "sha256_short": "106d5f1e29fe",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/large-mahler-measure.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/large-mahler-measure",
+            "retrieved_at": "2026-12-14T21:47:56Z",
+            "bytes": 110344,
+            "sha256_short": "fb8f033e9920",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/large-steiner-systems.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/large-steiner-systems",
+            "retrieved_at": "2026-12-14T21:47:56Z",
+            "bytes": 106762,
+            "sha256_short": "667030c941b2",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/leech-trees.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/leech-trees",
+            "retrieved_at": "2026-12-14T21:47:57Z",
+            "bytes": 107224,
+            "sha256_short": "13ad6a5a4b25",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/lonely-runner.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/lonely-runner",
+            "retrieved_at": "2026-12-14T21:47:57Z",
+            "bytes": 108227,
+            "sha256_short": "0aeb254e4627",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/matrix-multiplication.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/matrix-multiplication",
+            "retrieved_at": "2026-12-14T21:47:57Z",
+            "bytes": 110292,
+            "sha256_short": "359e70341410",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/missing-moore-graph.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/missing-moore-graph",
+            "retrieved_at": "2026-12-14T21:47:57Z",
+            "bytes": 107863,
+            "sha256_short": "1ad2daff59e0",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/no-three-in-line.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/no-three-in-line",
+            "retrieved_at": "2026-12-14T21:47:58Z",
+            "bytes": 109189,
+            "sha256_short": "a7f1a1b03f49",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/numerical-semigroups.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/numerical-semigroups",
+            "retrieved_at": "2026-12-14T21:47:58Z",
+            "bytes": 109854,
+            "sha256_short": "96cfe8966725",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/polya-laplacian-spectrum.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/polya-laplacian-spectrum",
+            "retrieved_at": "2026-12-14T21:47:58Z",
+            "bytes": 109264,
+            "sha256_short": "8018465e4b27",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/polynomial-minimal-surface.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/polynomial-minimal-surface",
+            "retrieved_at": "2026-12-14T21:47:59Z",
+            "bytes": 109415,
+            "sha256_short": "54f5e20c48fb",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/polynomial-square-few-coefficients.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/polynomial-square-few-coefficients",
+            "retrieved_at": "2026-12-14T21:47:59Z",
+            "bytes": 107990,
+            "sha256_short": "9f871ab09331",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/prime-factorization.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/prime-factorization",
+            "retrieved_at": "2026-12-14T21:47:59Z",
+            "bytes": 110489,
+            "sha256_short": "4ca4030f89aa",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/prime-generating-polynomials.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/prime-generating-polynomials",
+            "retrieved_at": "2026-12-14T21:47:59Z",
+            "bytes": 109673,
+            "sha256_short": "1ad171e348c7",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/q2-absolute-galois.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/q2-absolute-galois",
+            "retrieved_at": "2026-12-14T21:48:00Z",
+            "bytes": 110217,
+            "sha256_short": "763b53110415",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/quadratic-field-class-number.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/quadratic-field-class-number",
+            "retrieved_at": "2026-12-14T21:48:00Z",
+            "bytes": 108678,
+            "sha256_short": "2f34c065ce37",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/ramsey-66.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/ramsey-66",
+            "retrieved_at": "2026-12-14T21:48:00Z",
+            "bytes": 108398,
+            "sha256_short": "5f99ad6a44f3",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/ramsey-book-graphs.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/ramsey-book-graphs",
+            "retrieved_at": "2026-12-14T21:48:00Z",
+            "bytes": 108785,
+            "sha256_short": "22acdf96ec19",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/ramsey-hypergraphs.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/ramsey-hypergraphs",
+            "retrieved_at": "2026-12-14T21:48:01Z",
+            "bytes": 113073,
+            "sha256_short": "3115940a197c",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/slice-ribbon.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/slice-ribbon",
+            "retrieved_at": "2026-12-14T21:48:01Z",
+            "bytes": 111856,
+            "sha256_short": "bdd69cc3da3e",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/small-diophantine.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/small-diophantine",
+            "retrieved_at": "2026-12-14T21:48:01Z",
+            "bytes": 108591,
+            "sha256_short": "cda99d99de5f",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/smooth-poincare-4d.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/smooth-poincare-4d",
+            "retrieved_at": "2026-12-14T21:48:02Z",
+            "bytes": 113896,
+            "sha256_short": "5ffb3fcebae0",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/square-class-groups.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/square-class-groups",
+            "retrieved_at": "2026-12-14T21:48:02Z",
+            "bytes": 109898,
+            "sha256_short": "9b072f8e830d",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/stretched-lr-coefficients.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/stretched-lr-coefficients",
+            "retrieved_at": "2026-12-14T21:48:02Z",
+            "bytes": 107602,
+            "sha256_short": "41b9709a78f7",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/sum-of-three-cubes.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/sum-of-three-cubes",
+            "retrieved_at": "2026-12-14T21:48:02Z",
+            "bytes": 109151,
+            "sha256_short": "fed5e47afbf9",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/superpermutations.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/superpermutations",
+            "retrieved_at": "2026-12-14T21:48:03Z",
+            "bytes": 110780,
+            "sha256_short": "2dd5a8b72394",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/symplectic-ball-packing.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/symplectic-ball-packing",
+            "retrieved_at": "2026-12-14T21:48:03Z",
+            "bytes": 109021,
+            "sha256_short": "b887756ece21",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/thrackles.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/thrackles",
+            "retrieved_at": "2026-12-14T21:48:03Z",
+            "bytes": 108495,
+            "sha256_short": "553ec764d0ef",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/pages/unknotting-number.html",
+            "url": "https://epoch.ai/frontiermath/open-problems/unknotting-number",
+            "retrieved_at": "2026-12-14T21:48:04Z",
+            "bytes": 106758,
+            "sha256_short": "ad048f3bdb0f",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/frontiermath/sitemap-pages-0.xml",
+            "url": "https://epoch.ai/sitemap-pages-0.xml",
+            "retrieved_at": "2026-12-14T21:47:48Z",
+            "bytes": 20695,
+            "sha256_short": "e0cc3f805864",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "upstream/records/github/git_pushes.csv",
+            "url": "https://raw.githubusercontent.com/github/innovationgraph/main/data/git_pushes.csv",
+            "retrieved_at": "2026-12-14T21:44:52Z",
+            "bytes": 75668,
+            "sha256_short": "adbb384b1246",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/miplib/news.html",
+            "url": "https://miplib.zib.de/news.html",
+            "retrieved_at": "2026-12-14T21:44:50Z",
+            "bytes": 22559,
+            "sha256_short": "6a0f0a7d9d02",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/records/optimization/constants.tar.gz",
+            "url": "https://github.com/teorth/optimizationproblems/tree/13dfdb3d5e41a6bed93a5b9e4d79acd103a08c03/constants",
+            "retrieved_at": "2026-12-14T21:44:53Z",
+            "bytes": 654167,
+            "sha256_short": "a5259aa524f3",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "upstream/records/stockfish/nextchessmove_dev-builds.html",
+            "url": "https://nextchessmove.com/dev-builds",
+            "retrieved_at": "2026-12-14T21:44:51Z",
+            "bytes": 3662324,
+            "sha256_short": "30615fcaa3ba",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/records/sources.json",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 50591,
+            "sha256_short": "5627dbd8d854",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/ledgers/algorithms-cifar10.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 15776,
+            "sha256_short": "12ed0814d6f2",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/algorithms-gurobi.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 2718,
+            "sha256_short": "86350215d023",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/docs/afp_jacobian_counterexample.html",
+            "url": "https://isa-afp.org/entries/Jacobian_Counterexample.html",
+            "retrieved_at": "2026-12-14T21:59:01Z",
+            "bytes": 8811,
+            "sha256_short": "1cc92768c142",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/alpoge_remark.pdf",
+            "url": "https://alpo.ge/remark.pdf",
+            "retrieved_at": "2026-12-14T21:58:27Z",
+            "bytes": 245114,
+            "sha256_short": "3fc97784b71d",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/ledgers/docs/alpoge_remark.pdf.txt",
+            "url": "https://alpo.ge/remark.pdf",
+            "retrieved_at": "2026-12-14T21:58:27Z",
+            "bytes": 13273,
+            "sha256_short": "9b4d7b036542",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_1105.3779.excerpt.txt",
+            "url": "https://export.arxiv.org/pdf/1105.3779v1",
+            "retrieved_at": "2026-12-14T21:59:48Z",
+            "bytes": 1396,
+            "sha256_short": "7bfd22406fe9",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_1105.3779_abs.html",
+            "url": "https://export.arxiv.org/abs/1105.3779",
+            "retrieved_at": "2026-12-14T21:59:20Z",
+            "bytes": 39000,
+            "sha256_short": "0a0644a00543",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2312.10026.excerpt.txt",
+            "url": "https://export.arxiv.org/pdf/2312.10026v1",
+            "retrieved_at": "2026-12-14T21:59:45Z",
+            "bytes": 1628,
+            "sha256_short": "f8f04c45a793",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2312.10026_abs.html",
+            "url": "https://export.arxiv.org/abs/2312.10026",
+            "retrieved_at": "2026-12-14T21:59:18Z",
+            "bytes": 37955,
+            "sha256_short": "92f9215156fe",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2404.00498_abs.html",
+            "url": "https://export.arxiv.org/abs/2404.00498",
+            "retrieved_at": "2026-12-14T21:59:09Z",
+            "bytes": 39505,
+            "sha256_short": "b4d3e3690e57",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2404.16349_abs.html",
+            "url": "https://export.arxiv.org/abs/2404.16349",
+            "retrieved_at": "2026-12-14T21:59:31Z",
+            "bytes": 40269,
+            "sha256_short": "34e9ab826097",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2404.16349v1_abs.html",
+            "url": "https://export.arxiv.org/abs/2404.16349v1",
+            "retrieved_at": "2026-12-14T21:59:28Z",
+            "bytes": 39919,
+            "sha256_short": "8617f1341050",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2503.01800_abs.html",
+            "url": "https://export.arxiv.org/abs/2503.01800",
+            "retrieved_at": "2026-12-14T21:59:35Z",
+            "bytes": 39375,
+            "sha256_short": "199cc23dc153",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2504.05042_abs.html",
+            "url": "https://export.arxiv.org/abs/2504.05042",
+            "retrieved_at": "2026-12-14T21:59:22Z",
+            "bytes": 39037,
+            "sha256_short": "ba809bcdf1aa",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2511.02864.pdf.txt",
+            "url": "https://export.arxiv.org/pdf/2511.02864",
+            "retrieved_at": "2026-12-14T21:59:42Z",
+            "bytes": 319116,
+            "sha256_short": "74c71c4687b9",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2511.02864_abs.html",
+            "url": "https://export.arxiv.org/abs/2511.02864",
+            "retrieved_at": "2026-12-14T21:59:26Z",
+            "bytes": 43730,
+            "sha256_short": "bfd517b10be3",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2606.05105_abs.html",
+            "url": "https://export.arxiv.org/abs/2606.05105",
+            "retrieved_at": "2026-12-14T21:59:24Z",
+            "bytes": 40268,
+            "sha256_short": "f771531d197f",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2606.13313.pdf",
+            "url": "https://export.arxiv.org/pdf/2606.13313",
+            "retrieved_at": "2026-12-14T21:59:37Z",
+            "bytes": 516972,
+            "sha256_short": "a2caa78faa41",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2606.13313.pdf.txt",
+            "url": "https://export.arxiv.org/pdf/2606.13313",
+            "retrieved_at": "2026-12-14T21:59:37Z",
+            "bytes": 53427,
+            "sha256_short": "cb7b94d36f22",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2606.13313_abs.html",
+            "url": "https://export.arxiv.org/abs/2606.13313",
+            "retrieved_at": "2026-12-14T21:59:15Z",
+            "bytes": 38689,
+            "sha256_short": "450cfe12140b",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/arxiv_2608.16884_abs.html",
+            "url": "https://export.arxiv.org/abs/2608.16884",
+            "retrieved_at": "2026-12-14T21:59:33Z",
+            "bytes": 40983,
+            "sha256_short": "3085a3f74b8d",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/caramba_dlp240-rsa240.txt",
+            "url": "https://caramba.loria.fr/dlp240-rsa240.txt",
+            "retrieved_at": "2026-12-14T21:59:12Z",
+            "bytes": 4741,
+            "sha256_short": "8cc66a53650f",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/ledgers/docs/caramba_rsa250.txt",
+            "url": "https://caramba.loria.fr/rsa250.txt",
+            "retrieved_at": "2026-12-14T21:59:11Z",
+            "bytes": 2580,
+            "sha256_short": "7b91f61caffc",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "upstream/ledgers/docs/clay_millennium_problems.html",
+            "url": "https://www.claymath.org/millennium-problems/",
+            "retrieved_at": "2026-12-14T21:58:16Z",
+            "bytes": 180696,
+            "sha256_short": "72dca75d3b1a",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/clay_navier_stokes_equation.html",
+            "url": "https://www.claymath.org/millennium/navier-stokes-equation/",
+            "retrieved_at": "2026-12-14T21:58:18Z",
+            "bytes": 200300,
+            "sha256_short": "ad33b455cb10",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/clay_news_millennium_prize_problems_update.html",
+            "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
+            "retrieved_at": "2026-12-14T21:58:22Z",
+            "bytes": 179487,
+            "sha256_short": "a43d1f10ed03",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/clay_news_navier_stokes_announcement.html",
+            "url": "https://www.claymath.org/news/navier-stokes-announcement/",
+            "retrieved_at": "2026-12-14T21:58:21Z",
+            "bytes": 179588,
+            "sha256_short": "3440223d3560",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/clay_poincare_conjecture.html",
+            "url": "https://www.claymath.org/millennium/poincare-conjecture/",
+            "retrieved_at": "2026-12-14T21:58:17Z",
+            "bytes": 207666,
+            "sha256_short": "55f7bcb56e73",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/clay_riemann_hypothesis.html",
+            "url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+            "retrieved_at": "2026-12-14T21:58:20Z",
+            "bytes": 199106,
+            "sha256_short": "ac5fd8a4bd75",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/clay_rules.html",
+            "url": "https://www.claymath.org/millennium-problems/rules/",
+            "retrieved_at": "2026-12-14T21:58:23Z",
+            "bytes": 168348,
+            "sha256_short": "a9179e99d4dd",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/cognition_factoring_rsa-260.html",
+            "url": "https://cognition.com/blog/factoring-rsa-260",
+            "retrieved_at": "2026-12-14T21:59:13Z",
+            "bytes": 633321,
+            "sha256_short": "d8de054f82e4",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/fulcrum_fable_cifar_speedrun.html",
+            "url": "https://fulcrum.inc/2026/07/09/fable-cifar-speedrun.html",
+            "retrieved_at": "2026-12-14T21:59:08Z",
+            "bytes": 301270,
+            "sha256_short": "778448a5cd36",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/git_KellerJordan_cifar10-airbench.json",
+            "url": "https://github.com/KellerJordan/cifar10-airbench",
+            "retrieved_at": "2026-12-14T22:00:05Z",
+            "bytes": 9629,
+            "sha256_short": "408a3f730476",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/ledgers/docs/git_hiverge_cifar10-speedrun.json",
+            "url": "https://github.com/hiverge/cifar10-speedrun",
+            "retrieved_at": "2026-12-14T22:00:07Z",
+            "bytes": 3548,
+            "sha256_short": "dbd4fbe2e901",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/ledgers/docs/git_openai_NavierStokesAndEuler.json",
+            "url": "https://github.com/openai/NavierStokesAndEuler",
+            "retrieved_at": "2026-12-14T22:00:09Z",
+            "bytes": 525,
+            "sha256_short": "4c3c1428d9cf",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/ledgers/docs/git_tysam-code_hlb-CIFAR10.json",
+            "url": "https://github.com/tysam-code/hlb-CIFAR10",
+            "retrieved_at": "2026-12-14T22:04:51Z",
+            "bytes": 5699,
+            "sha256_short": "084c0781e04a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_KellerJordan_cifar10-airbench_README.md",
+            "url": "https://raw.githubusercontent.com/KellerJordan/cifar10-airbench/4c1b6d1e3889b037efadcfd5c0ea65b246592362/README.md",
+            "retrieved_at": "2026-12-14T21:59:07Z",
+            "bytes": 5134,
+            "sha256_short": "b103950493e7",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_hiverge_cifar10-speedrun_README.md",
+            "url": "https://raw.githubusercontent.com/hiverge/cifar10-speedrun/06c60727547042c847d919c5848e807e8119d582/README.md",
+            "retrieved_at": "2026-12-14T21:59:07Z",
+            "bytes": 5095,
+            "sha256_short": "0dde4a8c9f4e",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_leanprover-community_riemann-hypothesis_README.md",
+            "url": "https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/48f2e3d4f7d56beca6d33b435fe22e3793f91cd0/README.md",
+            "retrieved_at": "2026-12-14T21:58:26Z",
+            "bytes": 5951,
+            "sha256_short": "bf6dd2a445e6",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_openai_NavierStokesAndEuler_README.md",
+            "url": "https://raw.githubusercontent.com/openai/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/README.md",
+            "retrieved_at": "2026-12-14T21:58:25Z",
+            "bytes": 2470,
+            "sha256_short": "25f3752edf6d",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_openai_math_380.md",
+            "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md",
+            "retrieved_at": "2026-12-14T21:58:29Z",
+            "bytes": 3175,
+            "sha256_short": "66179283e92e",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_tysam-code_hlb-CIFAR10_README_v0.1.0.md",
+            "url": "https://raw.githubusercontent.com/tysam-code/hlb-CIFAR10/v0.1.0/README.md",
+            "retrieved_at": "2026-12-14T22:00:10Z",
+            "bytes": 4701,
+            "sha256_short": "fa0147ce3ffb",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_tysam-code_hlb-CIFAR10_README_v0.2.0.md",
+            "url": "https://raw.githubusercontent.com/tysam-code/hlb-CIFAR10/v0.2.0/README.md",
+            "retrieved_at": "2026-12-14T22:00:10Z",
+            "bytes": 4928,
+            "sha256_short": "f848f1e3248f",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_tysam-code_hlb-CIFAR10_README_v0.3.0.md",
+            "url": "https://raw.githubusercontent.com/tysam-code/hlb-CIFAR10/v0.3.0/README.md",
+            "retrieved_at": "2026-12-14T22:00:10Z",
+            "bytes": 4493,
+            "sha256_short": "a6332c45c8fd",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_tysam-code_hlb-CIFAR10_README_v0.4.0.md",
+            "url": "https://raw.githubusercontent.com/tysam-code/hlb-CIFAR10/v0.4.0/README.md",
+            "retrieved_at": "2026-12-14T22:00:10Z",
+            "bytes": 4318,
+            "sha256_short": "4c66d4b564ed",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_tysam-code_hlb-CIFAR10_README_v0.5.0.md",
+            "url": "https://raw.githubusercontent.com/tysam-code/hlb-CIFAR10/v0.5.0/README.md",
+            "retrieved_at": "2026-12-14T22:00:10Z",
+            "bytes": 4410,
+            "sha256_short": "eec06c7ca896",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_tysam-code_hlb-CIFAR10_README_v0.6.0.md",
+            "url": "https://raw.githubusercontent.com/tysam-code/hlb-CIFAR10/v0.6.0/README.md",
+            "retrieved_at": "2026-12-14T22:00:11Z",
+            "bytes": 4416,
+            "sha256_short": "d2a0bff914f6",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/github_tysam-code_hlb-CIFAR10_README_v0.7.0.md",
+            "url": "https://raw.githubusercontent.com/tysam-code/hlb-CIFAR10/v0.7.0/README.md",
+            "retrieved_at": "2026-12-14T22:00:11Z",
+            "bytes": 4685,
+            "sha256_short": "7974d8b8cbef",
+            "content_type": "text/plain; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/gurobi_pr_10.0.html",
+            "url": "https://www.gurobi.com/company/newsroom/gurobi-10-delivers-blazing-fast-speed",
+            "retrieved_at": "2026-12-14T21:59:02Z",
+            "bytes": 569993,
+            "sha256_short": "46a177d6dcd2",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/ledgers/docs/gurobi_pr_11.0.html",
+            "url": "https://www.gurobi.com/company/newsroom/gurobi-11-delivers-global-nonlinear-solving",
+            "retrieved_at": "2026-12-14T21:59:03Z",
+            "bytes": 562093,
+            "sha256_short": "a73f04b45f74",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/ledgers/docs/gurobi_pr_12.0.html",
+            "url": "https://www.gurobi.com/company/newsroom/gurobi-12-0-brings-new-performance-improvements-innovative-nonlinear-capabilities-and-smarter-resource-management",
+            "retrieved_at": "2026-12-14T21:59:04Z",
+            "bytes": 563466,
+            "sha256_short": "850fdf01aa77",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/ledgers/docs/gurobi_pr_13.0.html",
+            "url": "https://www.gurobi.com/company/newsroom/gurobi-releases-version-13-0-with-improved-performance-and-new-solving-capabilities",
+            "retrieved_at": "2026-12-14T21:59:05Z",
+            "bytes": 576681,
+            "sha256_short": "429fdb5620b0",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/ledgers/docs/gurobi_pr_14.0.html",
+            "url": "https://www.gurobi.com/company/newsroom/gurobi-releases-version-14.0-with-major-performance-advances-to-expand-what%E2%80%99s-possible-with-optimization",
+            "retrieved_at": "2026-12-14T21:59:05Z",
+            "bytes": 578613,
+            "sha256_short": "33dbe2f345ac",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/ledgers/docs/gurobi_whats_new.html",
+            "url": "https://www.gurobi.com/product/whats-new",
+            "retrieved_at": "2026-12-14T21:59:06Z",
+            "bytes": 709066,
+            "sha256_short": "15d4b18d4b37",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "upstream/ledgers/docs/iacr_eprint_2010-006.html",
+            "url": "https://eprint.iacr.org/2010/006",
+            "retrieved_at": "2026-12-14T21:59:15Z",
+            "bytes": 13840,
+            "sha256_short": "79434b0eba79",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/lean_blog_riemann_hypothesis.html",
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+            "retrieved_at": "2026-12-14T21:58:27Z",
+            "bytes": 8451,
+            "sha256_short": "9d92c082d5e0",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/openai_navier_stokes_blog.html",
+            "url": "https://openai.com/index/navier-stokes-solution/",
+            "retrieved_at": "2026-12-14T21:58:25Z",
+            "bytes": 414761,
+            "sha256_short": "d859b33a070e",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/saweis_rsa-896.html",
+            "url": "https://saweis.net/posts/rsa-896.html",
+            "retrieved_at": "2026-12-14T21:59:14Z",
+            "bytes": 7556,
+            "sha256_short": "8557cd7d8860",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/tao_2026-11-20_unforced.html",
+            "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+            "retrieved_at": "2026-12-14T21:58:28Z",
+            "bytes": 196192,
+            "sha256_short": "f246ace91449",
+            "content_type": "text/html; charset=UTF-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/wiki_computational_complexity_of_matrix_multiplication.json",
+            "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&revids=1390928938",
+            "retrieved_at": "2026-12-14T21:58:02Z",
+            "bytes": 44184,
+            "sha256_short": "c74f01f21c08",
+            "content_type": "application/json; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/wiki_hilberts_problems.json",
+            "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&revids=1390720774",
+            "retrieved_at": "2026-12-14T21:57:07Z",
+            "bytes": 55787,
+            "sha256_short": "7e98229ddafa",
+            "content_type": "application/json; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/wiki_landaus_problems.json",
+            "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&revids=1357581813",
+            "retrieved_at": "2026-12-14T21:57:11Z",
+            "bytes": 18049,
+            "sha256_short": "a133942e61a0",
+            "content_type": "application/json; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/wiki_matrix_multiplication_algorithm.json",
+            "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&revids=1391467614",
+            "retrieved_at": "2026-12-14T21:58:07Z",
+            "bytes": 43622,
+            "sha256_short": "4b8a2621d8aa",
+            "content_type": "application/json; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/wiki_rsa_numbers.json",
+            "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&revids=1386368002",
+            "retrieved_at": "2026-12-14T21:57:03Z",
+            "bytes": 73449,
+            "sha256_short": "b160aa318bd4",
+            "content_type": "application/json; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/wiki_sha1.json",
+            "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&titles=SHA-1",
+            "retrieved_at": "2026-12-14T21:58:11Z",
+            "bytes": 53538,
+            "sha256_short": "48b23b690aad",
+            "content_type": "application/json; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/wiki_smales_problems.json",
+            "url": "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&rvprop=ids|timestamp|content&rvslots=main&revids=1388223030",
+            "retrieved_at": "2026-12-14T21:57:15Z",
+            "bytes": 22861,
+            "sha256_short": "0c1a0dc76886",
+            "content_type": "application/json; charset=utf-8"
+          },
+          {
+            "filename": "upstream/ledgers/docs/zenodo_21514514.json",
+            "url": "https://zenodo.org/api/records/21514514",
+            "retrieved_at": "2026-12-14T21:59:00Z",
+            "bytes": 18665,
+            "sha256_short": "1392dd671454",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/ledgers/integer-factorization.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 9487,
+            "sha256_short": "cf40c2e7fdca",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/math-hilbert.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 11908,
+            "sha256_short": "7257b9695873",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/math-landau.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 1958,
+            "sha256_short": "e5ca2dce30e5",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/math-millennium.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 3656,
+            "sha256_short": "0e43c7cd465c",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/math-smale.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 8303,
+            "sha256_short": "d91a5c2f72a1",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/math-sphere-packing.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 3330,
+            "sha256_short": "4bce64ba4531",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/math-sums-autoconvolution.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 5673,
+            "sha256_short": "a5af14c26928",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/matrix-omega.csv",
+            "url": "",
+            "retrieved_at": "2026-12-14T22:10:03Z",
+            "bytes": 5749,
+            "sha256_short": "d4aa3358b184",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "upstream/ledgers/sources.json",
+            "url": "",
+            "retrieved_at": "2026-12-14T00:00:00Z",
+            "bytes": 40246,
+            "sha256_short": "7cdda50afade",
+            "content_type": "application/json"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
-        "Aggregates 26 longitudinal, real-world discovery and progress time series originally compiled in tecunningham/ai-discovery-data across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
+        "Aggregates 26 longitudinal, real-world discovery and progress time series whose definitions follow Cunningham's ai-discovery-data and which are rebuilt here from the original publishers' data across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
         "Each series is rebuilt deterministically from archived JSON exports plus an audited registry of serious unconfirmed/active resolutions (such as the September 2026 Navier-Stokes and November 2026 Lean-verified Riemann Hypothesis Millennium Prize developments, Hilbert 6b/8a, Smale #1, and pending late-2026 Hutter Prize enwik9 claims). Confirmed and unconfirmed observations are explicitly tagged so plots visually distinguish solid verified trajectories from dashed/hollow unconfirmed extensions.",
         "Series selection follows an ex-ante non-outcome-conditioned principle: variables are tracked for domain relevance and pre-AI baseline history without conditioning on whether recent progress occurred or whether a curve has bent."
       ],
       "source_quotes": [
-        {
-          "quote": "The goal is to track rates of discovery over time across many domains and see whether there has been a recent acceleration; the collection supports LLMs' Contribution to Discovery. A series is included when it has a consistent definition, a usable time axis, and public, rebuildable data. Evidence about AI usage is useful context, but is not required.",
-          "source": "tecunningham/ai-discovery-data",
-          "location": "README.md",
-          "url": "https://github.com/tecunningham/ai-discovery-data"
-        },
         {
           "quote": "On 10 September 2026, CMI released a statement recognising the excitement surrounding the claims that the Navier-Stokes problem has been settled... We now look forward to following the struggle to establish a rigorous human understanding of the Riemann Hypothesis... The rules governing the prizes describe the process for evaluating what has been achieved and for assigning credit... The unhurried nature of the evaluation process remains valuable.",
           "source": "Clay Mathematics Institute — Millennium Prize Problems Update",
@@ -1030,18 +2408,18 @@
           "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
         },
         {
-          "quote": "Every tested build's Elo vs Stockfish 15 on fixed hardware; higher is better",
-          "source": "ai-discovery-data — Stockfish dev builds",
-          "location": "algorithms-stockfish.json subtitle",
+          "quote": "This yields an approximate Elo difference and establishes confidence in the strength of the dev builds.",
+          "source": "Next Chess Move — Stockfish dev builds",
+          "location": "dev-builds page",
           "url": "https://nextchessmove.com/dev-builds",
-          "archived_file": "sources/algorithms-stockfish.json"
+          "archived_file": "sources/upstream/records/stockfish/nextchessmove_dev-builds.html"
         },
         {
-          "quote": "Standing CPU-capped records on the 1 GB corpus; lower total size is better",
-          "source": "ai-discovery-data — Hutter Prize enwik9",
-          "location": "algorithms-enwik9.json subtitle",
-          "url": "https://prize.hutter1.net/",
-          "archived_file": "sources/algorithms-enwik9.json"
+          "quote": "Prize for Compressing Human Knowledge",
+          "source": "Hutter Prize",
+          "location": "page title",
+          "url": "http://prize.hutter1.net/",
+          "archived_file": "sources/upstream/records/enwik9/prize.hutter1.net.html"
         }
       ]
     },

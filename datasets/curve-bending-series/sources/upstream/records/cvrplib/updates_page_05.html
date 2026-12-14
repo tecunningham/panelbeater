@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="utf-8">
+    <title>Updates – CVRPLib</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="DC.title" content="CVRPLib: VRP Instance Library and BKS Challenge">
+    <meta name="DC.creator" content="Rafael Martinelli">
+    <meta name="DC.creator" content="Eduardo Queiroga">
+    <meta name="DC.creator" content="Anand Subramanian">
+    <meta name="DC.creator" content="Eduardo Uchoa">
+    <meta name="DC.contributor" content="Galgos / DI / PUC-Rio">
+    <meta name="DC.publisher" content="Galgos / DI / PUC-Rio">
+    <meta name="DC.date" content="2025-11-12">
+    <meta name="DC.date.modified" content="2025-12-12">
+    <meta name="DC.type" content="InteractiveResource">
+    <meta name="DC.format" content="text/html">
+    <meta name="DC.identifier" content="https://galgos.inf.puc-rio.br/cvrplib/index.php/">
+    <meta name="DC.language" content="en">
+    <meta name="DC.subject" content="Vehicle Routing Problem">
+    <meta name="DC.subject" content="CVRP Instances">
+    <meta name="DC.subject" content="Benchmark Library">
+    <meta name="DC.description" content="CVRPLib is a resource library for vehicle routing problems instances and solutions, including challenges and tools for exploring, validating, and submitting results.">
+    <meta name="DC.coverage.temporal" content="2025-11-12/2025-12-12">
+    <meta name="DC.rights" content="All rights reserved.">
+
+    <link rel="icon" href="/cvrplib/assets/images/truck-8dbFYYH.svg" type="image/svg+xml">
+
+    <script src="/cvrplib/assets/scripts/theme-init-hcip9aG.js"></script>
+            <link rel="stylesheet" href="/cvrplib/assets/styles/app-beojjJr.css">
+        <link rel="stylesheet" href="/cvrplib/assets/styles/toast-ijq8pW8.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1/font/bootstrap-icons.css">
+    </head>
+<body class="d-flex flex-column min-vh-100">
+
+    <div class="bg-body-secondary border-bottom">
+        <div class="container pt-2">
+            <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                <a href="/cvrplib/index.php/en" class="text-decoration-none">
+                    <div class="d-flex align-items-baseline flex-wrap gap-2">
+                        <span class="h5 brand-title fw-semibold">CVRPLib</span>
+                        <span class="text-muted small">Capacitated Vehicle Routing Problem Library</span>
+                    </div>
+                </a>
+
+                <nav class="d-flex flex-wrap gap-3 small mb-1 d-none d-md-flex">
+                    <a class="text-muted text-decoration-none" href="https://galgos.inf.puc-rio.br" target="_blank" rel="noopener noreferrer">Galgos</a>
+                    <a class="text-muted text-decoration-none" href="https://www.inf.puc-rio.br" target="_blank" rel="noopener noreferrer">DI</a>
+                    <a class="text-muted text-decoration-none" href="https://www.puc-rio.br" target="_blank" rel="noopener noreferrer">PUC-Rio</a>
+                    <a class="text-muted text-decoration-none" href="https://www.producao.uff.br" target="_blank" rel="noopener noreferrer">TPP</a>
+                    <a class="text-muted text-decoration-none" href="https://www.uff.br" target="_blank" rel="noopener noreferrer">UFF</a>
+                    <a class="text-muted text-decoration-none" href="https://www.ufpb.br" target="_blank" rel="noopener noreferrer">UFPB</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <button class="navbar-toggler px-1" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <span class="navbar-toggler-icon fs-6"></span>
+        </button>
+        <div id="navMain" class="collapse navbar-collapse">
+                        <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown dropdown-hover">
+                                        <a class="nav-link dropdown-toggle" href="/cvrplib/index.php/en/problems" id="navProblems"
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-hover-link>
+                        Problems
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navProblems">
+                                                                                                            <li>
+                                <div class="dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="/cvrplib/index.php/en/cvrp" id="navProblemCVRP"
+                                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                                        CVRP
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navProblemCVRP">
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp">Overview</a></li>
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp/instances">Instances</a></li>
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp/links">Links</a></li>
+                                                                                    <li><hr class="dropdown-divider"></li>
+                                            <li><h6 class="dropdown-header">Challenges</h6></li>
+                                                                                            <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/overview">CVRP BKS Challenge</a></li>
+                                                                                                                                                                        <li><hr class="dropdown-divider"></li>
+                                            <li><h6 class="dropdown-header">Pages</h6></li>
+                                                                                            <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp/exact-challenge">Exact Challenge</a></li>
+                                                                                            <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp/xml100">XML100</a></li>
+                                                                                                                        </ul>
+                                </div>
+                            </li>
+                                                                                                            <li>
+                                <div class="dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="/cvrplib/index.php/en/vrptw" id="navProblemVRPTW"
+                                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                                        VRPTW
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navProblemVRPTW">
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/vrptw">Overview</a></li>
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/vrptw/instances">Instances</a></li>
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/vrptw/links">Links</a></li>
+                                                                                    <li><hr class="dropdown-divider"></li>
+                                            <li><h6 class="dropdown-header">Challenges</h6></li>
+                                                                                            <li><a class="dropdown-item" href="/cvrplib/index.php/en/challenges/vrptw/overview">VRPTW BKS Challenge</a></li>
+                                                                                                                                                                </ul>
+                                </div>
+                            </li>
+                                            </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link "
+                       href="/cvrplib/index.php/en/mission">Mission</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link "
+                       href="/cvrplib/index.php/en/plot">Plot</a>
+                </li>
+                <li class="nav-item dropdown dropdown-hover">
+                                        <a class="nav-link dropdown-toggle" href="/cvrplib/index.php/en/check/single" id="navCheck"
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                        Check
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navCheck">
+                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/check/single">Single File</a></li>
+                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/check/archive">Archive File</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown dropdown-hover">
+                                        <a class="nav-link dropdown-toggle" href="/cvrplib/index.php/en/challenges" id="navChallenges"
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-hover-link>
+                        Challenges
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navChallenges">
+                                                    <li>
+                                <div class="dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="/cvrplib/index.php/en/challenges/vrptw/overview" id="navChallenge1"
+                                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                                        VRPTW BKS Challenge
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navChallenge1">
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/challenges/vrptw/overview">Overview</a></li>
+                                                                            </ul>
+                                </div>
+                            </li>
+                                                    <li>
+                                <div class="dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="/cvrplib/index.php/en/bks_challenge/overview" id="navChallenge2"
+                                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                                        CVRP BKS Challenge
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navChallenge2">
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/overview">Overview</a></li>
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/teams">Teams</a></li>
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/score/">Overall Score</a></li>
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/score/instances">Instances</a></li>
+                                                                            </ul>
+                                </div>
+                            </li>
+                                            </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       href="/cvrplib/index.php/en/updates/">Updates</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link "
+                       href="/cvrplib/index.php/en/about">About</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="#" data-theme-toggle aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <i class="bi" data-theme-icon></i>
+                        <span class="ms-1 d-inline d-lg-none" data-theme-label></span>
+                    </a>
+                </li>
+                                    <li class="nav-item">
+                        <a class="nav-link "
+                           href="/cvrplib/index.php/en/login">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                        </a>
+                    </li>
+                            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    <div class="modal fade"
+         id="cookieConsentModal"
+         tabindex="-1"
+         aria-labelledby="cookieConsentLabel"
+         aria-hidden="true"
+         data-update-url=""
+         data-csrf-token="">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cookieConsentLabel">Cookies on CVRPLib</h5>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">
+                        This site relies on essential cookies for security and core functions.
+                        Analytics cookies are disabled unless you consent to their use.
+                        More information is available in our
+                        <a href="/cvrplib/index.php/en/register/terms">Terms of Use</a>
+                        and
+                        <a href="/cvrplib/index.php/en/register/privacy">Privacy Policy</a>.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button id="cookie-decline" type="button" class="btn btn-outline-secondary">
+                        Decline
+                    </button>
+                    <button id="cookie-accept" type="button" class="btn btn-success">
+                        Accept
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<main class="flex-grow-1">
+        <section class="bg-body-secondary py-3 border-bottom">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/cvrplib/index.php/en">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Updates</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="container">
+            <div class="d-flex justify-content-center align-items-center mb-4 position-relative">
+                <h1 class="mb-0 text-center">Updates</h1>
+                            </div>
+
+            <p class="text-muted">Any person or group can submit improved solutions. After the solutions are checked, they will be included
+                in CVRPLib. On the other hand, claims of new optimal solutions will only be accepted if a citable reference for the method
+                used is provided. Each change in the status of an instance will be recorded chronologically on this page.</p>
+
+                            <div class="list-group mb-4">
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>October 25, 2023</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Proven optimal VRPTW solutions by João Marcos Pereira Silva and Eduardo Uchoa using <a href="https://vrpsolver.math.u-bordeaux.fr/">VRPSolver</a> with a <a href="/media/com_vrp/docs/EURO_2022.pdf">new cluster branching strategy</a>: C2_2_4 (1695), RC2_2_10 (1989.2).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>September 14, 2023</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Proven optimal CVRP and VRPTW solutions by João Marcos Pereira Silva and Eduardo Uchoa using <a href="https://vrpsolver.math.u-bordeaux.fr/">VRPSolver</a> with a <a href="/media/com_vrp/docs/EURO_2022.pdf">new cluster branching strategy</a>: RC1_2_9 (3073.3), RC1_2_10 (2990.5), X-n344-k43 (42050), X-n351-k40 (25896), X-n367-k17 (22814), and X-n670-k130 (146332).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>June 26, 2023</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved VRPTW solutions reported by Simen T. Vadseth, Henrik Andersson, Jean-François Cordeau, and Magnus Stålhane: R1_6_4 (15720.8), R1_8_3 (29301.2), R1_8_5 (33494.0), R1_8_10 (30918.3), R2_8_1 (24963.8), R2_8_5 (22795.6), R2_8_8 (12611.6), C1_10_8 (41648.0), R1_10_1 (53026.1), R1_10_2 (48261.6), R1_10_3 (44673.3), R1_10_6 (46928.2), R2_10_4 (17811.4), R2_10_8 (17403.7), RC1_10_1 (45790.7), RC1_10_3 (42121.9), RC1_10_6 (44898.2), RC1_10_7 (44409.0), RC1_10_9 (43858.0), RC2_10_4 (15654.7).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>June 5, 2023</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved VRPTW solutions reported by Niels Wouda, Leon Lan, and Wouter Kool using <a href="https://github.com/PyVRP/PyVRP">PyVRP solver</a>: C1_10_3 (40060.0), C2_8_4 (10639.6), R1_4_2 (8873.2), R1_4_3 (7781.6), R1_4_9 (8673.8), R1_6_2 (18519.8), R2_4_10 (5638.1), R2_6_4 (7914.5), R2_6_7 (9770.3), R2_8_10 (19964.2), R2_8_1 (24968.8), R2_8_3 (17229.5), R2_8_4 (13152.8), R2_8_5 (22798.2), R2_8_7 (16351.2), RC1_6_1 (16944.2), RC1_8_1 (29952.8), RC1_8_6 (29148.7), RC1_8_7 (28734.0), RC1_8_8 (28390.0), RC1_8_9 (28331.6), RC2_10_7 (24391.4), RC2_10_8 (23279.8), RC2_8_6 (17190.6), RC2_8_9 (15177.2). 
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>May 28, 2023</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved VRPTW solutions reported by Niels Wouda, Leon Lan, and Wouter Kool using <a href="https://github.com/PyVRP/PyVRP">PyVRP solver</a>: C2_8_4 (10641.9), R1_6_2 (18554.4), R2_6_7 (9774.1), R2_8_10 (19977.7), RC1_6_1 (16952.3), RC1_8_7 (28781.0), RC2_10_10 (21731.2), RC2_10_7 (24392.2), RC2_6_10 (8973.3).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>January 18, 2023</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved solutions reported by Jørgen Skålnes, Simen T. Vadseth, Henrik Andersson, and Magnus Stålhane from NTNU using a <a href="http://axiomresearchproject.com/publication_files/BC_Mat_Preprint_2023.pdf">branch-and-cut embedded matheuristic</a>: Brussels2 (345468), Flanders1 (7240118), Flanders2 (4373245).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>January 18, 2023</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Proven optimal VRPTW solutions by João Marcos Pereira Silva and Eduardo Uchoa using <a href="https://vrpsolver.math.u-bordeaux.fr/">VRPSolver</a> with a <a href="/media/com_vrp/docs/EURO_2022.pdf">new cluster branching strategy</a>: C1_10_1 (42444.8), C1_10_5 (42434.8), C1_10_6 (42437.0), C1_6_1 (14076.6), C1_6_2 (13948.3), C1_6_3 (13756.5), C1_6_4 (13538.6), C1_6_5 (14066.8), C1_6_6 (14070.9), C1_6_7 (14066.8), C1_6_8 (13991.2), C1_6_9 (13664.5), C1_8_1 (25156.9), C1_8_5 (25138.6), C1_8_6 (25133.3), C1_8_7 (25127.3). For instance C1_6_3, the optimal solution found was an improved one.
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>January 5, 2023</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved solution obtained by Mariá C.V. Nascimento (Universidade Federal de São Paulo) and Vinícius R. Máximo  (Universidade Federal de São Paulo): Flanders2 (4373316).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 15, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved VRPTW solutions reported by Piotr Sielski, Piotr Cybula, Mariusz Kok, Przemysław Pełka, Marek Rogalski (<a href="https://otimo.pro">Otimo</a>, and University of Łódź, Poland): C1_10_2 (41337.8), C1_8_8 (24809.7), C2_8_4 (10650.0), R1_10_1 (53046.5), R1_4_5 (9184.6), R1_6_5 (19294.9), R1_6_9 (18474.1), R1_8_1 (36345.0), R2_10_10 (29840.5), R2_10_6 (29124.7), R2_8_10 (19984.8), R2_8_3 (17234.8), R2_8_7 (16357.5), RC1_8_10 (28168.5), RC1_8_1 (29978.9), RC1_8_2 (28290.1), RC1_8_3 (27447.7), RC1_8_4 (26557.2), RC1_8_5 (29219.9), RC1_8_6 (29194.2), RC1_8_7 (28788.6), RC1_8_8 (28418.1), RC1_8_9 (28347.1), RC2_10_10 (21736.1), RC2_10_3 (19618.1), RC2_10_7 (24395.8), RC2_10_8 (23280.2), RC2_8_10 (14370.9), RC2_8_6 (17195.1), RC2_8_9 (15183.0).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>October 10, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved VRPTW solutions reported by Piotr Sielski, Piotr Cybula, Mariusz Kok, Przemysław Pełka, Marek Rogalski (<a href="https://otimo.pro">Otimo</a>, and University of Łódź, Poland): C1_6_10 (13617.5), C1_8_10 (24026.7), C2_10_4 (15459.5), R1_10_1 (53046.6), R1_4_3 (7784.3), R1_6_5 (19301.3), R1_6_9 (18476.4), R1_8_1 (36380.8), R2_10_7 (23102.2), R2_8_4 (13160.8), R2_8_6 (19740.5), RC1_4_5 (8152.3), RC1_6_3 (15181.3), RC1_8_10 (28173.0), RC1_8_2 (28309.4), RC1_8_3 (27451.1), RC1_8_4 (26574.6), RC1_8_5 (29249.9), RC1_8_6 (29198.8), RC1_8_7 (28795.2), RC1_8_8 (28420.9), RC1_8_9 (28356.9), RC2_10_3 (19624.3), RC2_10_9 (22731.6), RC2_6_10 (8974.7), RC2_8_10 (14374.9), RC2_8_2 (16709.5), RC2_8_4 (10969.4).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>August 31, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved VRPTW solutions reported by Piotr Sielski, Piotr Cybula, Mariusz Kok, Przemysław Pełka, Marek Rogalski (<a href="https://otimo.pro">Otimo</a>, and University of Łódź, Poland): C1_10_2 (41352.1), C1_10_8 (41652.1), C1_8_3 (24156.1), C1_8_8 (24810.1), C2_10_9 (16075.4), C2_6_4 (6877.0), C2_6_7 (7491.3), C2_8_4 (10650.3), R1_4_2 (8873.3), R2_10_10 (29850.7), R2_10_1 (36881.0), R2_10_2 (31241.9), R2_10_3 (24399.0), R2_10_5 (34132.8), R2_10_6 (29126.5), R2_10_9 (31990.6), R2_4_8 (4000.1), R2_6_10 (11837.0), R2_6_2 (12976.3), R2_6_5 (13790.2), R2_6_6 (11847.8), R2_6_9 (12736.8), R2_8_10 (19985.6), R2_8_1 (24969.8), R2_8_3 (17235.1), R2_8_5 (22801.6), R2_8_6 (19745.2), R2_8_7 (16359.7), R2_8_9 (21282.7), RC1_4_1 (8522.9), RC2_10_1 (28122.6), RC2_10_2 (24248.6), RC2_10_3 (19624.7), RC2_10_5 (25797.5), RC2_10_6 (25782.5), RC2_10_7 (24420.5), RC2_10_8 (23281.2), RC2_6_7 (10289.4), RC2_6_8 (9779.0), RC2_8_1 (19201.3), RC2_8_2 (16710.1), RC2_8_3 (14013.6), RC2_8_6 (17196.6), RC2_8_7 (16362.2), RC2_8_8 (15528.8).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>August 8, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved VRPTW solution reported by Piotr Sielski, Piotr Cybula, Mariusz Kok, Przemysław Pełka, Marek Rogalski (<a href="https://otimo.pro">Otimo</a>, and University of Łódź, Poland): RC1_4_10 (7581.2).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>August 8, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved solution reported by The-Viet Bui (Singapore Management University): Loggi-n501-k24 (177078).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>July 5, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Proven optimal solution by João Marcos Pereira Silva and Eduardo Uchoa using <a href="https://vrpsolver.math.u-bordeaux.fr/">VRPSolver</a> with a <a href="https://pubsonline.informs.org/doi/10.1287/ijoc.2024.1036">new cluster branching strategy</a>: X-n256-k16 (18839).</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>May 3, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved solutions reported by Francesco Cavaliere (University of Bologna, Italy), Matteo Fischetti (University of Padova, Italy), and Keld Helsgaun (Roskilde University, Denmark), obtained using the solver <a href="https://github.com/c4v4/LKH-SP">LKHSP</a>: Antwerp2 (291350), Brussels1 (501719), Flanders1 (7240124), Flanders2 (4373320), Loggi-n401-k23 (336903), Loggi-n501-k24 (177176), Loggi-n901-k42 (246301).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>April 29, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                CVRPLIB now also has benchmarks for the VRP with time windows (VRPTW). The benchmarks of Solomon (1987) and Homberger and Gehring (1999) have been included. Here we assume the convention of the <a href="http://dimacs.rutgers.edu/programs/challenge/vrp/vrptw">12th DIMACS Implementation Challenge</a> and recent exact algorithms (<a href="https://doi.org/10.1287/opre.1110.0975">Baldacci et al, 2011</a>, <a href="https://doi.org/10.1287/ijoc.2016.0744">Pecin et al, 2017</a>, <a href="https://doi.org/10.1007/s10107-020-01523-z">Pessoa et al, 2020</a>, <a href="https://doi.org/10.1287/trsc.2020.0985">Sadykov et al, 2020</a>), which is to minimize the total distance, where Euclidean distances are obtained from the location coordinates and then truncated to one decimal place. Some of the current BKSs were found by Thibaut Vidal with UHGS, some others by <a href="https://vrpsolver.math.u-bordeaux.fr/">VRPSolver</a>, whereas most of them were found by participants of the DIMACS challenge in a pre-competition phase as reported <a href="https://docs.google.com/spreadsheets/d/1DjwXDs8e024bqwT7Tg6KhUDsJjfHMDcpPzsb8mYRjoY/edit?usp=sharing">here</a>. The BKSs for the hierarchical objective (usually adopted for heuristics in the literature) are already managed by the <a href="https://www.sintef.no/projectweb/top/vrptw/">Transportation Optimization Portal of SINTEF Applied Mathematics</a>.
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>April 6, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Francesco Cavaliere (University of Bologna, Italy), Matteo Fischetti (University of Padova, Italy), and Keld Helsgaun (Roskilde University, Denmark), obtained using <a href="http://webhotel4.ruc.dk/~keld/research/LKH-3/">LKH-3</a> code for merging the previously best solutions with solutions obtained by solver <a href="https://github.com/c4v4/LKH-SP">LKHSP</a>: Antwerp2 (291351), Brussels1 (501720), Brussels2 (345481), Flanders1 (7240141), Flanders2 (4373322).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>March 1, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                New set XML100 (all instances with 100 customers), proposed in <a href="https://openreview.net/forum?id=yHiMXKN6nTl">"10,000 optimal CVRP solutions for testing machine learning based heuristics"</a> by Queiroga et al. A <a href="/media/com_vrp/instances/Vrp-Set-XML100.zip">single zip file</a> contains the instances, the optimal solutions, and the instance generator Python code.
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>February 9, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Improved solutions obtained in the <a href="http://dimacs.rutgers.edu/programs/challenge/vrp/cvrp/">DIMACS Challenge</a> by Mariá C.V. Nascimento (Universidade Federal de São Paulo), Vinícius R. Máximo  (Universidade Federal de São Paulo), and Jean-François Cordeau (HEC Montréal) with the solver AILS-II: Loggi-n401-k23 (336915), Loggi-n501-k24 ((177351)), Loggi-n901-k42 (246384), ORTEC-n455-k41 (292485), ORTEC-n701-k64 (445543). Improved solution obtained in the <a href="http://dimacs.rutgers.edu/programs/challenge/vrp/cvrp/">DIMACS Challenge</a> by Luca Accorsi (University of Bologna), Francesco Cavaliere (University of Bologna), and Daniele Vigo (University of Bologna) with the solver <a href="https://github.com/falcopt/f4d">FSP4D</a>: Golden_12 (1100.67).
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>February 7, 2022</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                Proven optimal DCVRP solution by João Marcos Pereira Silva using <a href="https://vrpsolver.math.u-bordeaux.fr/">VRPSolver</a>: CMT13 (1541.14).
+                            </div>
+                                                    </div>
+                                    </div>
+
+                                    <nav aria-label="Updates pagination">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item ">
+                                                                    <a class="page-link" href="/cvrplib/index.php/en/updates/?page=4" tabindex="-1">Previous</a>
+                                                            </li>
+
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=1">1</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=2">2</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=3">3</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=4">4</a>
+                                                                    </li>
+                                                            <li class="page-item active">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=5" aria-current="page">
+                                            5
+                                            <span class="visually-hidden">(current)</span>
+                                        </a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=6">6</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=7">7</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=8">8</a>
+                                                                    </li>
+                            
+                            <li class="page-item ">
+                                                                    <a class="page-link" href="/cvrplib/index.php/en/updates/?page=6">Next</a>
+                                                            </li>
+                        </ul>
+                    </nav>
+                                    </div>
+    </section>
+</main>
+
+<div aria-live="polite" aria-atomic="true" class="position-relative">
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+            </div>
+</div>
+
+<footer class="bg-body-secondary border-top py-3 mt-4">
+    <div class="container small text-muted">
+        2026 CVRPLib
+    </div>
+</footer>
+
+    <script src="/cvrplib/assets/scripts/mathjax-aWYIBI1.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    
+<script type="importmap">
+{
+    "imports": {
+        "app": "/cvrplib/assets/app-6xhuAkX.js",
+        "/cvrplib/assets/bootstrap.js": "/cvrplib/assets/bootstrap-xCO4u8H.js",
+        "bootstrap": "/cvrplib/assets/vendor/bootstrap/bootstrap.index-t1i0N5P.js",
+        "/cvrplib/assets/scripts/toast.js": "/cvrplib/assets/scripts/toast-O9C-TU9.js",
+        "/cvrplib/assets/scripts/plot-viewer.js": "/cvrplib/assets/scripts/plot-viewer-kgZbzuD.js",
+        "/cvrplib/assets/scripts/theme-toggle.js": "/cvrplib/assets/scripts/theme-toggle-HQ3iCUo.js",
+        "/cvrplib/assets/scripts/recaptcha-theme.js": "/cvrplib/assets/scripts/recaptcha-theme-XtWsDBH.js",
+        "/cvrplib/assets/scripts/cookie-consent.js": "/cvrplib/assets/scripts/cookie-consent-rg-19-d.js",
+        "/cvrplib/assets/scripts/check-form.js": "/cvrplib/assets/scripts/check-form-n9WgKm2.js",
+        "/cvrplib/assets/scripts/publish-fields.js": "/cvrplib/assets/scripts/publish-fields-v6OqhxR.js",
+        "/cvrplib/assets/scripts/plot-form.js": "/cvrplib/assets/scripts/plot-form-gSejnkc.js",
+        "/cvrplib/assets/scripts/menu-hover.js": "/cvrplib/assets/scripts/menu-hover-NaKDVxr.js",
+        "/cvrplib/assets/scripts/copy-text.js": "/cvrplib/assets/scripts/copy-text-Nnp9unG.js",
+        "/cvrplib/assets/scripts/score/challenge-countdown.js": "/cvrplib/assets/scripts/score/challenge-countdown-PkjHSVy.js",
+        "/cvrplib/assets/scripts/score/score-evolution-chart.js": "/cvrplib/assets/scripts/score/score-evolution-chart-OKdQsTm.js",
+        "/cvrplib/assets/scripts/score/bkss-evolution-chart.js": "/cvrplib/assets/scripts/score/bkss-evolution-chart-IUlpvSg.js",
+        "@symfony/stimulus-bundle": "/cvrplib/assets/@symfony/stimulus-bundle/loader-IOzBDLu.js",
+        "@popperjs/core": "/cvrplib/assets/vendor/@popperjs/core/core.index-u58qDur.js",
+        "graphology": "/cvrplib/assets/vendor/graphology/graphology.index-yC3_LFf.js",
+        "graphology-layout-forceatlas2": "/cvrplib/assets/vendor/graphology-layout-forceatlas2/graphology-layout-forceatlas2.index-0xl3Phk.js",
+        "sigma": "/cvrplib/assets/vendor/sigma/sigma.index-bLTR2U7.js",
+        "/cvrplib/assets/scripts/colors.js": "/cvrplib/assets/scripts/colors-NYS30o9.js",
+        "/cvrplib/assets/scripts/plot-timeline.js": "/cvrplib/assets/scripts/plot-timeline-QQUt-uw.js",
+        "/cvrplib/assets/scripts/plot-playback.js": "/cvrplib/assets/scripts/plot-playback-KQzGlWy.js",
+        "apexcharts": "/cvrplib/assets/vendor/apexcharts/apexcharts.index-Vjm3FtT.js",
+        "@hotwired/stimulus": "/cvrplib/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js",
+        "/cvrplib/assets/@symfony/stimulus-bundle/controllers.js": "/cvrplib/assets/@symfony/stimulus-bundle/controllers-Afna3WE.js",
+        "graphology-utils/is-graph": "/cvrplib/assets/vendor/graphology-utils/is-graph-bFECs0O.js",
+        "graphology-utils/getters": "/cvrplib/assets/vendor/graphology-utils/getters-wp85EWe.js",
+        "bootstrap/dist/css/bootstrap.min.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement(`link`),{rel:`stylesheet`,href:`/cvrplib/assets/vendor/bootstrap/dist/css/bootstrap.min-z0zQt-h.css`}))"
+    }
+}
+</script><script>
+if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (function () {
+    const script = document.createElement('script');
+    script.src = 'https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js';
+    if (document.currentScript?.nonce) script.nonce = document.currentScript.nonce;
+    script.setAttribute('crossorigin', 'anonymous');
+    script.setAttribute('integrity', 'sha384-ie1x72Xck445i0j4SlNJ5W5iGeL3Dpa0zD48MZopgWsjNB/lt60SuG1iduZGNnJn');
+    document.head.appendChild(script);
+})();
+</script>
+<link rel="modulepreload" href="/cvrplib/assets/app-6xhuAkX.js">
+<link rel="modulepreload" href="/cvrplib/assets/bootstrap-xCO4u8H.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/bootstrap/bootstrap.index-t1i0N5P.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/toast-O9C-TU9.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/plot-viewer-kgZbzuD.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/theme-toggle-HQ3iCUo.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/recaptcha-theme-XtWsDBH.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/cookie-consent-rg-19-d.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/check-form-n9WgKm2.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/publish-fields-v6OqhxR.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/plot-form-gSejnkc.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/menu-hover-NaKDVxr.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/copy-text-Nnp9unG.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/score/challenge-countdown-PkjHSVy.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/score/score-evolution-chart-OKdQsTm.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/score/bkss-evolution-chart-IUlpvSg.js">
+<link rel="modulepreload" href="/cvrplib/assets/@symfony/stimulus-bundle/loader-IOzBDLu.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/@popperjs/core/core.index-u58qDur.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/graphology/graphology.index-yC3_LFf.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/graphology-layout-forceatlas2/graphology-layout-forceatlas2.index-0xl3Phk.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/sigma/sigma.index-bLTR2U7.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/colors-NYS30o9.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/plot-timeline-QQUt-uw.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/plot-playback-KQzGlWy.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/apexcharts/apexcharts.index-Vjm3FtT.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js">
+<link rel="modulepreload" href="/cvrplib/assets/@symfony/stimulus-bundle/controllers-Afna3WE.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/graphology-utils/is-graph-bFECs0O.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/graphology-utils/getters-wp85EWe.js">
+<script type="module">import 'app';</script>
+</body>
+</html>

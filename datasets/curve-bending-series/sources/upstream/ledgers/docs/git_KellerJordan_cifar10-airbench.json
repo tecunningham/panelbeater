@@ -1,0 +1,283 @@
+{
+ "repo": "https://github.com/KellerJordan/cifar10-airbench",
+ "head": "4c1b6d1e3889b037efadcfd5c0ea65b246592362",
+ "path": "README.md",
+ "pattern": "airbench9[0-9][a-z_]*\\.py[^|\\n]*\\|\\s*9[0-9.]+%\\s*\\|\\s*[0-9.]+ ?s",
+ "commits": [
+  {
+   "sha": "1d4c83eb6cb5323fe873dd66521ed8584de70ed8",
+   "committer_date": "2024-03-20T12:07:37+00:00",
+   "committer_date_utc": "2024-03-20T12:07:37Z",
+   "subject": "update readme",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.05% | 46.3s"
+   ]
+  },
+  {
+   "sha": "a3de6ee64007d59cdcc95388eaf6d8ebb2aca479",
+   "committer_date": "2024-06-14T00:09:19+00:00",
+   "committer_date_utc": "2024-06-14T00:09:19Z",
+   "subject": "update airbench96 time after 20% improvement",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.01% | 37.0s"
+   ]
+  },
+  {
+   "sha": "c02658149ce0ff611beb507b69b4fcc4455db578",
+   "committer_date": "2024-06-14T00:43:53+00:00",
+   "committer_date_utc": "2024-06-14T00:43:53Z",
+   "subject": "tune the weight decay for airbench96",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.01% | 35.8s"
+   ]
+  },
+  {
+   "sha": "d7f64f6eaa8c5e33d5f4f35c36a88c4ed56bbbb0",
+   "committer_date": "2024-06-14T00:46:31+00:00",
+   "committer_date_utc": "2024-06-14T00:46:31Z",
+   "subject": "increase evidence",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.02% | 35.8s"
+   ]
+  },
+  {
+   "sha": "32cb985cabd8155d992fbf865714f2e7a3f6cdf0",
+   "committer_date": "2024-06-14T01:09:27+00:00",
+   "committer_date_utc": "2024-06-14T01:09:27Z",
+   "subject": "remove custom bn momentum",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.01% | 35.8s"
+   ]
+  },
+  {
+   "sha": "4f5d80ee7a96ce544f5c5c8a5e056eac871598a9",
+   "committer_date": "2024-06-14T02:45:49+00:00",
+   "committer_date_utc": "2024-06-14T02:45:49Z",
+   "subject": "scale down airbench96 network, giving small time improvement and big flops improve",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.01% | 34.7s"
+   ]
+  },
+  {
+   "sha": "c8b541282288cc06759c208dfd0642fb40586a05",
+   "committer_date": "2024-06-14T04:01:15+00:00",
+   "committer_date_utc": "2024-06-14T04:01:15Z",
+   "subject": "more evidence",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s"
+   ]
+  },
+  {
+   "sha": "d94fab9c99819464efc4bf831fe4aa3fb2cd3363",
+   "committer_date": "2024-08-10T03:15:58+00:00",
+   "committer_date_utc": "2024-08-10T03:15:58Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench96.py` | 96.03% | 28.0s"
+   ]
+  },
+  {
+   "sha": "efe02757c484de665936462e46169d14eec7c9b6",
+   "committer_date": "2024-08-10T03:21:03+00:00",
+   "committer_date_utc": "2024-08-10T03:21:03Z",
+   "subject": "smaller proxy",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench96.py` | 96.03% | 27.3s"
+   ]
+  },
+  {
+   "sha": "b40601cd33a543a85fb2313805da3dd9399627df",
+   "committer_date": "2024-08-10T03:28:31+00:00",
+   "committer_date_utc": "2024-08-10T03:28:31Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.29s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench96_faster.py` | 96.03% | 27.3s"
+   ]
+  },
+  {
+   "sha": "2501e327ecdaaa094f18bc2b7f8b12a8848cd48e",
+   "committer_date": "2024-08-11T17:25:04+00:00",
+   "committer_date_utc": "2024-08-11T17:25:04Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench96_faster.py` | 96.03% | 27.3s"
+   ]
+  },
+  {
+   "sha": "9e369306a7ae0e06dd93437e605b21ed2bb6f1d2",
+   "committer_date": "2024-08-12T02:55:17+00:00",
+   "committer_date_utc": "2024-08-12T02:55:17Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench96_faster.py` | 96.00% | 27.3s"
+   ]
+  },
+  {
+   "sha": "addffbfca8f5dd323b512ecebe96ad7b1a6a9aba",
+   "committer_date": "2024-09-27T13:02:01+00:00",
+   "committer_date_utc": "2024-09-27T13:02:01Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench94_spectral.py` | 94.05% | 2.73s",
+    "airbench96_faster.py` | 96.00% | 27.3s"
+   ]
+  },
+  {
+   "sha": "00e4a0a3cef82fc752c17453bab2435ddc1f7f1e",
+   "committer_date": "2024-09-29T11:02:21+00:00",
+   "committer_date_utc": "2024-09-29T11:02:21Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench94_spectral.py` | 94.05% | 2.67s",
+    "airbench96_faster.py` | 96.00% | 27.3s"
+   ]
+  },
+  {
+   "sha": "1da61ae58ee9c112e7f166fac3b97d245aa72942",
+   "committer_date": "2024-10-12T12:27:28+00:00",
+   "committer_date_utc": "2024-10-12T12:27:28Z",
+   "subject": "rename",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench94_muon.py` | 94.05% | 2.67s",
+    "airbench96_faster.py` | 96.00% | 27.3s"
+   ]
+  },
+  {
+   "sha": "3702f2a116b7a58255579bb646b66a751a63b2bb",
+   "committer_date": "2024-11-10T00:42:44+00:00",
+   "committer_date_utc": "2024-11-10T00:42:44Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench94_muon.py` | 94.02% | 2.66s",
+    "airbench96_faster.py` | 96.00% | 27.3s"
+   ]
+  },
+  {
+   "sha": "ebf9cee1c5e907e8f3fe0b9c886a8cb83028f528",
+   "committer_date": "2024-11-10T00:57:59+00:00",
+   "committer_date_utc": "2024-11-10T00:57:59Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s",
+    "airbench94_muon.py` | 94.01% | 2.59s",
+    "airbench96_faster.py` | 96.00% | 27.3s"
+   ]
+  },
+  {
+   "sha": "7f032afb8b16c7c00ffc04bde8f1198283cb0cb8",
+   "committer_date": "2025-02-09T22:56:01-08:00",
+   "committer_date_utc": "2025-02-10T06:56:01Z",
+   "subject": "Update README.md",
+   "record_lines": [
+    "airbench94_muon.py` | 94.01% | 2.59s",
+    "airbench96_faster.py` | 96.00% | 27.3s",
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s"
+   ]
+  },
+  {
+   "sha": "1bd987dd7b049e6ba44835e7e24572e01cd682a9",
+   "committer_date": "2025-02-10T00:15:22-08:00",
+   "committer_date_utc": "2025-02-10T08:15:22Z",
+   "subject": "Update README.md",
+   "record_lines": [
+    "airbench94_muon.py](./airbench94_muon.py) | 94.01% | 2.59s",
+    "airbench96_faster.py` | 96.00% | 27.3s",
+    "airbench94_compiled.py` | 94.01% | 3.09s",
+    "airbench94.py` | 94.01% | 3.83s",
+    "airbench95.py` | 95.01% | 10.4s",
+    "airbench96.py` | 96.03% | 34.7s"
+   ]
+  },
+  {
+   "sha": "48d2ab0da21f87c1f62b3b28faf5cce54f730efd",
+   "committer_date": "2025-02-10T00:16:09-08:00",
+   "committer_date_utc": "2025-02-10T08:16:09Z",
+   "subject": "Update README.md",
+   "record_lines": [
+    "airbench94_muon.py](./airbench94_muon.py) | 94.01% | 2.59s",
+    "airbench96_faster.py](airbench96_faster.py) | 96.00% | 27.3s",
+    "airbench94_compiled.py](airbench94_compiled.py) | 94.01% | 3.09s",
+    "airbench94.py](airbench94.py) | 94.01% | 3.83s",
+    "airbench95.py](airbench95.py) | 95.01% | 10.4s",
+    "airbench96.py](airbench96.py) | 96.03% | 34.7s"
+   ]
+  },
+  {
+   "sha": "1b8f794961dede8c4a3480bc7753904818f70d97",
+   "committer_date": "2025-03-01T23:48:19+00:00",
+   "committer_date_utc": "2025-03-01T23:48:19Z",
+   "subject": ".",
+   "record_lines": [
+    "airbench94_muon.py](./airbench94_muon.py) | 94.01% | 2.59s",
+    "airbench96_faster.py](airbench96_faster.py) | 96.00% | 27.3s",
+    "airbench94_compiled.py](legacy/airbench94_compiled.py) | 94.01% | 3.09s",
+    "airbench94.py](legacy/airbench94.py) | 94.01% | 3.83s",
+    "airbench95.py](legacy/airbench95.py) | 95.01% | 10.4s",
+    "airbench96.py](legacy/airbench96.py) | 96.03% | 34.7s"
+   ]
+  }
+ ]
+}
