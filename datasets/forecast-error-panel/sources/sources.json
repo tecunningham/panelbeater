@@ -1,0 +1,93 @@
+{
+ "schema_version": 1,
+ "sources": [
+  {
+   "filename": "../../forecast-skill/series_meta.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/forecast-skill/series_meta.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "c195cbf3ff6e4b76df3c98b7b20a2a08e99644197c9afea4c40ebc0498f9486b",
+   "bytes": 536914,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../forecast-skill/points.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/forecast-skill/points.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "9a323d243041bf2f24928f3e15c4055512b70d51504498a99a6035c75c2b5957",
+   "bytes": 277242,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/data.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/data.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "c43c99a818dd4fb36fb03a65a42e0433059a3180dbf6c6e47c25668827f73532",
+   "bytes": 210474,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/other/eia-steo/data/steo_monthly_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/other/eia-steo/data/steo_monthly_summary.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "236f55e06915c98082001e81acd4288509c561c5c6b299d4a4e24e83cf1d80b7",
+   "bytes": 918336,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/other/cnrfc/data/cnrfc_monthly_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/other/cnrfc/data/cnrfc_monthly_summary.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "6a62ce54d488d6f0c89f7d37183816ebae7d94d652a830a2bf840ad150d7c14f",
+   "bytes": 255393,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/other/airnow/data/airnow_monthly_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/other/airnow/data/airnow_monthly_summary.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "02cd2a5ce204a961c8c5995dae88cd760829d0558a3ff382bc174cfaf9cc7177",
+   "bytes": 36965,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/other/flusight/data/flusight_monthly_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/other/flusight/data/flusight_monthly_summary.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "c018b0021aabe2e0c9f3e337b419df596925da3a367f718d8a905809b3b1a593",
+   "bytes": 10854,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/other/usda-wasde/data/wasde_annual_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/other/usda-wasde/data/wasde_annual_summary.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "1e974d126c2e9dbfd6f19a9fb48b6b6e39bad03a5b9b68b3a8afaf9da7122828",
+   "bytes": 5074,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/other/opsd-entsoe-load/data/entsoe_load_monthly_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/other/opsd-entsoe-load/data/entsoe_load_monthly_summary.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "42b13ccb4fbf8db2ae5515f82bd40fb244996d05d0433007c207cd46f47e8ec4",
+   "bytes": 113335,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/econ-surprises/derived/econ_surprises_monthly_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/econ-surprises/derived/econ_surprises_monthly_summary.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "9abe3c58f904f374075aa79ba7a028cbe858d7af75deac5a30b873d009b802fc",
+   "bytes": 116269,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/earnings/derived/sovai_eps_surprise_monthly_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/earnings/derived/sovai_eps_surprise_monthly_summary.csv",
+   "retrieved_at": "2026-12-14T21:00:00Z",
+   "sha256": "b1296664079280bac32c5c13f41df96c5c21018ebd54e1a1260af397abfb0cb8",
+   "bytes": 6662,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  }
+ ]
+}

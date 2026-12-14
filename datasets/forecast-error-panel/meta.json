@@ -1,0 +1,35 @@
+{
+  "id": "forecast-error-panel",
+  "title": "Forecast error panel: one inclusion rule and one trend test for every series",
+  "short_title": "Forecast error panel",
+  "metric": "Forecast error of each series relative to its pre-2023 geometric mean, with a log-linear pre-2023 trend and the mean 2023+ deviation from that trend (%)",
+  "unit": "ratio to pre-2023 level; % deviation from trend",
+  "cadence": "monthly",
+  "coverage": "131 series across 7 domains, 1920–2026; 29 meet the inclusion rule, 23 enter the summary",
+  "as_of": "2026-12-14",
+  "source_name": "Compiled from the forecast-skill and operational-forecasts datasets",
+  "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-error-panel",
+  "citation": "See the forecast-skill and operational-forecasts datasets and each acquisition folder's NOTES.md for upstream citations (EIA-930, NESO/Elexon, NOAA SWPC, NHC, ECMWF, EIA STEO, NWS CNRFC, AirNow, CDC FluSight, USDA WASDE, OPSD/ENTSO-E, Forex Factory, sovai).",
+  "license": "Derived aggregates. Upstream terms vary; see the source datasets.",
+  "method": "build.py reads the processed series from ../forecast-skill and ../operational-forecasts (offline), applies the same inclusion rule to every series (prospective, evolving forecaster, lead ≤183 days, ≥100 forecasts/yr, ≥5 years before 2023, data in 2025 or later), fits log(error) on time before 2023, and measures the mean log deviation of 2023+ periods from the extrapolated trend. 95% intervals use a circular moving-block bootstrap of pre-2023 residuals (block 12 months or 2 years) with refitting.",
+  "description": [
+    "Each series is one forecaster forecasting one target at a fixed lead, scored by its own error metric. Values are divided by the series' pre-2023 geometric mean so that every card reads 1 at the old level and lower is better.",
+    "The summary statistic is the average percentage by which 2023+ errors sit above (positive) or below (negative) the extrapolated pre-2023 trend. Negative values mean errors fell faster than the earlier trend.",
+    "Series with a documented comparability break (definition, footprint or measurement change) are shown but left out of the summary."
+  ],
+  "source_quotes": [
+    {"quote": "Yesterday’s hourly day-ahead demand forecast for today", "location": "Daily files, p. 2", "source": "EIA-930 transmittal instructions", "url": "https://www.eia.gov/survey/form/eia_930/instructions.pdf", "archived_file": "../operational-forecasts/acquisition/eia930/docs/EIA930_instructions.pdf"}
+  ],
+  "limitations": [
+    "Realizations per year are approximate and come from each source's design, not counted observations.",
+    "Deviations from short (5–11 year) pre-trends are imprecise, and annual series have only two or three post-2023 points.",
+    "Series differ in metric, so only relative changes are comparable across cards.",
+    "Several series share forecasters (e.g. NHC and ECMWF leads), so summary dots are not independent."
+  ],
+  "files": [
+    {"path": "series.csv", "role": "primary", "description": "One row per series: metadata, inclusion tests and failures, break notes, pre-2023 slope and 2023+ deviation with 95% interval."},
+    {"path": "points.csv", "role": "supporting", "description": "One row per series and period: native error, error relative to pre-2023 level, fitted trend and 95% prediction band (2023+), ratio to naive baseline where available, and count."}
+  ],
+  "dashboards": ["curve-bending"],
+  "pipeline": {"build_script": "build.py", "inputs": ["../forecast-skill/series_meta.csv", "../forecast-skill/points.csv", "../operational-forecasts/data.csv", "../operational-forecasts/acquisition/*/data|derived/*summary*.csv"]}
+}

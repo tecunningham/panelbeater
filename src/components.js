@@ -699,3 +699,69 @@ export function renderAnnotationNotes(annotations = []) {
     })
   );
 }
+
+/** Collapsible inclusion-criteria box (ordered list plus optional links). */
+export function renderInclusionBox({ criteria, links = [], label = "Inclusion criteria" }) {
+  const items = Array.isArray(criteria) ? criteria : [criteria];
+  const linkNodes = [];
+  links.forEach((lnk, idx) => {
+    if (idx > 0) linkNodes.push(el("span", { style: { opacity: 0.45 } }, "·"));
+    if (lnk.hash) {
+      linkNodes.push(
+        el(
+          "a",
+          {
+            href: lnk.hash,
+            onclick: (e) => {
+              e.preventDefault();
+              window.location.hash = lnk.hash;
+            },
+          },
+          lnk.label
+        )
+      );
+    } else {
+      linkNodes.push(
+        el("a", { href: lnk.url, target: "_blank", rel: "noopener noreferrer" }, `${lnk.label} ↗`)
+      );
+    }
+  });
+
+  const listNode = el(
+    "ol",
+    { class: "cb-inclusion-list" },
+    ...items.map((item) =>
+      typeof item === "string"
+        ? el("li", {}, item)
+        : el("li", {}, el("strong", {}, `${item.title}: `), item.text)
+    )
+  );
+
+  const metaParts = [`${items.length} ${items.length === 1 ? "criterion" : "criteria"}`];
+  if (links.length) metaParts.push(`${links.length} external ${links.length === 1 ? "analysis" : "analyses"}`);
+
+  return el(
+    "details",
+    { class: "cb-inclusion-box" },
+    el(
+      "summary",
+      { class: "cb-inclusion-summary" },
+      el(
+        "span",
+        { class: "cb-inclusion-title" },
+        el("span", { class: "cb-inclusion-chevron", "aria-hidden": "true" }, "▸"),
+        el("strong", {}, label),
+        el("span", { class: "cb-inclusion-meta" }, `· ${metaParts.join(" · ")}`)
+      ),
+      el("span", { class: "cb-inclusion-hint", "aria-hidden": "true" })
+    ),
+    el(
+      "div",
+      { class: "cb-inclusion-body" },
+      listNode,
+      links.length
+        ? el("div", { class: "cb-inclusion-links" }, el("strong", {}, "External analyses:"), ...linkNodes)
+        : null
+    )
+  );
+}

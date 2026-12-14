@@ -30,7 +30,8 @@ def demand():
         groups = defaultdict(list)
         for t, (actual, forecast) in data.items():
             lag = data.get(t - timedelta(days=7), (0,))[0]
-            if min(actual, forecast, lag) > 0:
+            # Drop gross reporting errors (forecast < half or > double reported demand), not forecast misses.
+            if min(actual, forecast, lag) > 0 and 0.5 <= forecast / actual <= 2:
                 groups[t.strftime("%Y-%m")].append((abs(actual-forecast), abs(actual-lag), actual))
         for month, rows in groups.items():
             if len(rows) < 0.9 * 24 * days(month):
