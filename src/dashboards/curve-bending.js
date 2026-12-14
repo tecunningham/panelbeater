@@ -202,7 +202,7 @@ function renderInclusionBox({ criteria, links = [], label = "Inclusion criteria"
   );
 
   const metaParts = [`${items.length} ${items.length === 1 ? "criterion" : "criteria"}`];
-  if (links.length) metaParts.push(`${links.length} external ${links.length === 1 ? "link" : "links"}`);
+  if (links.length) metaParts.push(`${links.length} external ${links.length === 1 ? "analysis" : "analyses"}`);
 
   return el(
     "details",
@@ -1729,10 +1729,11 @@ async function renderOverviewTab(container) {
         },
       ],
       links: [
-        { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
-        { label: "Has forecast error fallen?", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
-        { label: "Tao Optimization Constants", url: "https://teorth.github.io/optimizationproblems/" },
-        { label: "Erdős Problems", url: "https://www.erdosproblems.com/" },
+        { label: "METR: Have We Seen an Acceleration in Discoveries? (Aug 2026)", url: "https://metr.org/notes/2026-08-14-llm-contribution-to-discoveries/" },
+        { label: "FRI: How Close Is Recursive Self-Improvement? (Nov 2026)", url: "https://forecastingresearch.org/research/recursive-self-improvement" },
+        { label: "Binder: Quantifying the Mathocalypse (Dec 2026)", url: "https://defensesindepth.bio/quantifying-the-mathocalypse/" },
+        { label: "New Things Under the Sun: Growth with Incomplete Automation (Dec 2026)", url: "https://www.newthingsunderthesun.com/pub/c8iblevg" },
+        { label: "Cunningham: Has Forecast Error Fallen?", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
       ],
     })
   );
@@ -1846,11 +1847,10 @@ async function renderCyberTab(container, params) {
           },
         ],
         links: [
-          { label: "NIST NVD", url: "https://nvd.nist.gov/" },
-          { label: "CISA KEV Catalogue", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
-          { label: "Google Project Zero", url: "https://googleprojectzero.blogspot.com/" },
-          { label: "UK AISI Cyber Evals", url: "https://www.aisi.gov.uk/" },
-          { label: "curl Security & AI Reports", url: "https://daniel.haxx.se/blog/" },
+          { label: "Google Threat Intel: Vulnerability Discovery & Exploitation Trends in the AI Era (Sep 2026)", url: "https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era" },
+          { label: "METR: Have We Seen an Acceleration in Discoveries? (Aug 2026)", url: "https://metr.org/notes/2026-08-14-llm-contribution-to-discoveries/" },
+          { label: "VulnCheck: State of Exploitation 1H-2026", url: "https://www.vulncheck.com/blog/state-of-exploitation-1h-2026" },
+          { label: "CSA Research Note: AI Vulnerability Disclosure Velocity (May 2026)", url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-vuln-discovery-velocity-disclosure-cris/" },
         ],
       })
     );
@@ -2124,10 +2124,10 @@ async function renderMathProblemsTab(container, params) {
           },
         ],
         links: [
-          { label: "erdosproblems.com", url: "https://www.erdosproblems.com/" },
-          { label: "teorth/erdosproblems", url: "https://github.com/teorth/erdosproblems" },
-          { label: "Epoch FrontierMath Open", url: "https://epoch.ai/frontiermath/open-problems" },
-          { label: "Terence Tao's Blog", url: "https://terrytao.wordpress.com/" },
+          { label: "Binder: Quantifying the Mathocalypse (Dec 2026)", url: "https://defensesindepth.bio/quantifying-the-mathocalypse/" },
+          { label: "METR: Have We Seen an Acceleration in Discoveries? (Aug 2026)", url: "https://metr.org/notes/2026-08-14-llm-contribution-to-discoveries/" },
+          { label: "Terence Tao on AI — Living Summary", url: "https://teorth.github.io/tao-web/ai-views.html" },
+          { label: "Quanta: Why the Legendary Erdős Problems Are Falling to AI (Aug 2026)", url: "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" },
         ],
       })
     );
@@ -2341,10 +2341,10 @@ async function renderMathBoundsTab(container, params) {
         },
       ],
       links: [
-        { label: "teorth/optimizationproblems", url: "https://teorth.github.io/optimizationproblems/" },
-        { label: "Tao Announcement Post", url: "https://terrytao.wordpress.com/2026/01/22/a-crowdsourced-repository-for-optimization-constants/" },
-        { label: "DeepMind AlphaEvolve Problems", url: "https://github.com/google-deepmind/alphaevolve_repository_of_problems" },
-        { label: "ExpDB (Tao & Trudgian)", url: "https://teorth.github.io/expdb/" },
+        { label: "Terence Tao: Tracking Optimization Constants (Jan 2026)", url: "https://terrytao.wordpress.com/2026/01/22/a-crowdsourced-repository-for-optimization-constants/" },
+        { label: "Terence Tao on AI — Living Summary", url: "https://teorth.github.io/tao-web/ai-views.html" },
+        { label: "arXiv:2610.17090 — Mining OpenAI's Oct 2026 Math Release", url: "https://arxiv.org/html/2610.17090v1" },
+        { label: "METR: Have We Seen an Acceleration in Discoveries? (Aug 2026)", url: "https://metr.org/notes/2026-08-14-llm-contribution-to-discoveries/" },
       ],
     })
   );
@@ -2444,10 +2444,10 @@ async function renderOptimizationTab(container, params) {
           },
         ],
         links: [
-          { label: "modded-nanogpt Speedrun", url: "https://github.com/KellerJordan/modded-nanogpt" },
-          { label: "Hutter Prize (enwik9)", url: "http://prize.hutter1.net/" },
-          { label: "Stockfish Regression Tests", url: "https://tests.stockfishchess.org/" },
-          { label: "MIPLIB 2017", url: "https://miplib.zib.de/" },
+          { label: "METR: Expenditure Horizon on modded-nanogpt (Jul 2026)", url: "https://metr.org/blog/2026-07-21-expenditure-horizon/" },
+          { label: "METR: Have We Seen an Acceleration in Discoveries? (Aug 2026)", url: "https://metr.org/notes/2026-08-14-llm-contribution-to-discoveries/" },
+          { label: "METR: AI R&D Acceleration Assessment at Anthropic (Nov 2026)", url: "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/" },
+          { label: "Zo Computer: Achieving SOTA on the Hutter Prize (Dec 2026)", url: "https://www.zo.computer/blog/achieving-sota-on-hutter-prize" },
         ],
       })
     );
@@ -3743,10 +3743,11 @@ async function renderForecastErrorTab(container, params) {
         },
       ],
       links: [
-        { label: "Has forecast error fallen? (ai-discovery-data)", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
-        { label: "2026 Sub-Annual Tracker", url: "https://tecunningham.github.io/ai-discovery-data/forecast-2026.html" },
-        { label: "ForecastBench (FRI)", url: "https://www.forecastbench.org/" },
-        { label: "Panelbeater Econ Forecasts", hash: "#econ-forecasts/timeline" },
+        { label: "Cunningham: Has Forecast Error Fallen?", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
+        { label: "Cunningham: 2026 Sub-Annual Forecast Error Tracker", url: "https://tecunningham.github.io/ai-discovery-data/forecast-2026.html" },
+        { label: "FRI: How Well Can LLMs Predict the Future? (ForecastBench Trend)", url: "https://forecastingresearch.substack.com/p/ai-llm-forecasting-model-forecastbench-benchmark" },
+        { label: "EA Forum: AI Forecasting in 2026 — What 11 Analyses Say", url: "https://forum.effectivealtruism.org/posts/Spyz3wESZu2eeqhDj/ai-forecasting-in-2026-what-11-analyses-say" },
+        { label: "ECMWF: 2025 Forecast Evaluation (IFS vs AIFS)", url: "https://www.ecmwf.int/en/about/media-centre/news/2026/2025-forecast-evaluation" },
       ],
     })
   );
@@ -3938,8 +3939,9 @@ async function renderOtherTab(container, params) {
         },
       ],
       links: [
-        { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
-        { label: "Crossref Stats", url: "https://www.crossref.org/" },
+        { label: "arXiv:2610.34449 — Break in Preprint Growth (Oct 2026)", url: "https://arxiv.org/pdf/2610.34449" },
+        { label: "arXiv:2609.04872 — Generative AI Gold Rush in Theory/Comp (Sep 2026)", url: "https://arxiv.org/html/2609.04872v1" },
+        { label: "METR: Have We Seen an Acceleration in Discoveries? (Aug 2026)", url: "https://metr.org/notes/2026-08-14-llm-contribution-to-discoveries/" },
       ],
     })
   );
