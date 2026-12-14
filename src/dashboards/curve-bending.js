@@ -2820,10 +2820,9 @@ function makeForecastSkillFacetCard(sm, rawPts, yMode, returnParams) {
             ? Plot.dot(aiPts, {
                 x: "t",
                 y: "y",
-                symbol: "diamond",
                 fill: COLOR_2026,
                 stroke: theme.panel,
-                strokeWidth: 0.7,
+                strokeWidth: 0.9,
                 r: 3.1,
               })
             : null,
@@ -2887,7 +2886,7 @@ function renderForecastSkillZoom(container, sm, rawPts, meta, backParams) {
   ];
   if (rawPts.some((p) => p.credit === "ai")) {
     legendItems.push(
-      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch diamond", style: { background: COLOR_2026 } }), "AI / ML method")
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026 } }), "AI / ML method")
     );
   }
   if (rawPts.some((p) => p.credit === "unknown")) {
@@ -3009,10 +3008,9 @@ function renderForecastSkillZoom(container, sm, rawPts, meta, backParams) {
             ? Plot.dot(aiPts, {
                 x: "t",
                 y: "y",
-                symbol: "diamond",
                 fill: COLOR_2026,
                 stroke: theme.panel,
-                strokeWidth: 0.9,
+                strokeWidth: 1.1,
                 r: 4.8,
                 tip: true,
                 title: (d) => `${sm.short}\nPeriod: ${d.label || d.t}\nError: ${fmtCompactVal(d.y)} (${sm.unit})\nCredit: AI / ML`,
@@ -3199,11 +3197,10 @@ function renderForecastSkillDomainSummary(seriesList, scopeLabel) {
           Plot.dot(domRows, {
             x: (d) => Math.max(X_LO, Math.min(X_HI, d.med)),
             y: "label",
-            symbol: "diamond",
             fill: "color",
-            stroke: theme.panel,
-            strokeWidth: 1.4,
-            r: 6.8,
+            stroke: theme.ink,
+            strokeWidth: 1.8,
+            r: 5.8,
             tip: true,
             title: (d) =>
               `${d.label} (n=${d.n} series)\nMedian: ${fmtRateBadge(d.med)} (IQR: ${fmtRateBadge(d.q25)} to ${fmtRateBadge(d.q75)})\nSig. improving: ${d.nImp} · Sig. worse: ${d.nWorse}`,
@@ -3236,7 +3233,7 @@ function renderForecastSkillDomainSummary(seriesList, scopeLabel) {
         el(
           "div",
           { class: "figure-subtitle" },
-          `Diamonds = domain median; bands = IQR; dots = individual series (darker = |rate| > 2 SE). Across ${valid.length} series: median ${fmtRateBadge(overallMed)}, ${totalSigImp} significantly improving, ${totalSigWorse} worsening.`
+          `Bold ringed circles = domain median; bands = IQR; small dots = individual series (darker = |rate| > 2 SE). Across ${valid.length} series: median ${fmtRateBadge(overallMed)}, ${totalSigImp} significantly improving, ${totalSigWorse} worsening.`
         )
       )
     ),

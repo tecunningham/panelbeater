@@ -43,7 +43,7 @@ const OUTCOME_SHAPES = Object.freeze({
   attitude: "circle",
   behavior: "square",
   intention: "triangle",
-  mixed: "diamond",
+  mixed: "cross",
 });
 
 const TRUTH_COLORS = Object.freeze({
@@ -823,7 +823,7 @@ async function renderTimeSeriesView(container, params) {
     el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COMP_COLORS.human } }), "AI vs ordinary human"),
     el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COMP_COLORS.expert_human } }), "AI vs expert human"),
     el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COMP_COLORS.neutral } }), "AI vs neutral control"),
-    el("span", { class: "pers-legend-item" }, "Shape: ● attitude · ■ behavior · ♦ mixed · ○ hollow = no 95% CI · horizontal bar = experiment date range")
+    el("span", { class: "pers-legend-item" }, "Shape: ● attitude · ■ behavior · ▲ intention · + mixed · ○ hollow = no 95% CI · horizontal bar = experiment date range")
   );
 
   let omittedNoDate = 0;
@@ -915,10 +915,10 @@ async function renderTimeSeriesView(container, params) {
           x: "xVal",
           y: "yVal",
           fill: (d) => COMP_COLORS[d.comparator_type] || theme.muted,
-          stroke: theme.bg,
-          strokeWidth: 0.9,
-          symbol: (d) => (d.is_aggregate ? "diamond" : OUTCOME_SHAPES[d.outcome_type] || "circle"),
-          r: (d) => (d.is_aggregate ? 6 : 4.5),
+          stroke: (d) => (d.is_aggregate ? theme.ink : theme.bg),
+          strokeWidth: (d) => (d.is_aggregate ? 2.0 : 0.9),
+          symbol: (d) => OUTCOME_SHAPES[d.outcome_type] || "circle",
+          r: (d) => (d.is_aggregate ? 5.8 : 4.5),
           tip: true,
           title: (d) =>
             `${d.citation_short} · ${d.experiment_label}\n${d.contrast_label}\nModel: ${d.model_name}\nComparator: ${COMP_LABELS[d.comparator_type]}\nExp date: ${fmtExpDate(d.experiment_start, d.experiment_end)} | Model release: ${d.model_release_date || "n.r."}\nEffect: ${fmtNum(d.yVal, 3, true)} [${fmtNum(d.yLo, 3)}, ${fmtNum(d.yHi, 3)}]${d.sd_basis && state.metric === "std" ? ` (${d.sd_basis})` : ""}\nN = ${fmtInt(d.n_total)}`,
@@ -1876,8 +1876,9 @@ async function renderAggregationsView(container, params) {
           y: "label",
           x: "re",
           fill: rowColor,
-          symbol: "diamond",
-          r: 5.5,
+          stroke: theme.panel,
+          strokeWidth: 1.2,
+          r: 5.2,
           tip: true,
           title: (d) =>
             `${d.label}\nRE: ${fmtNum(d.re, dec, true)} [${fmtNum(d.reLo, dec)}, ${fmtNum(d.reHi, dec)}] ${opts.unit}\nFE: ${fmtNum(d.fe, dec, true)} [${fmtNum(d.feLo, dec)}, ${fmtNum(d.feHi, dec)}]\nStudies: ${d.nStudies} ${d.nStudies === 1 ? "paper" : "papers"} (${d.nExperiments} exp.) — ${d.paperIds.join(", ")}\nk=${d.kContrasts} (${d.kClusters} clusters), N=${fmtInt(d.nDedup)}, I²=${d.i2.toFixed(1)}%`,

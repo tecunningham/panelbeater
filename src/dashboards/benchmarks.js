@@ -714,7 +714,7 @@ async function renderIndicesTab(container, params) {
     primaryFile: "data.csv",
     meta,
     legendNode: legendWrap,
-    footnote: "Hollow diamonds = unreleased internal models",
+    footnote: "Unfilled circles = unreleased internal models",
     controls: [
       segmentedControl(
         "Scale",
@@ -798,7 +798,7 @@ async function renderIndicesTab(container, params) {
         const pub = subset.filter((r) => !r.is_internal);
         const intl = subset.filter((r) => r.is_internal);
         const fr = computeFrontier(state.includeInternal ? subset : pub, "yPlot");
-        const pts = state.frontierOnly ? fr : pub;
+        const pts = state.frontierOnly ? fr.filter((r) => !r.is_internal) : pub;
 
         marks.push(
           Plot.line(fr, {
@@ -867,11 +867,10 @@ async function renderIndicesTab(container, params) {
             Plot.dot(intl, {
               x: "date",
               y: "yPlot",
-              symbol: "diamond",
               fill: theme.bg,
               stroke: color,
-              strokeWidth: 1.8,
-              r: 5,
+              strokeWidth: 2,
+              r: 4.5,
               tip: true,
               title: (d) =>
                 `${INDEX_META[d.index].label} (INTERNAL) — ${d.model}\nDate: ${d.dateStr}\nScore: ${d.score.toFixed(1)}\nSource: ${d.source}`,

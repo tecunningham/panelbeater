@@ -1067,17 +1067,17 @@ function renderBreakdownsTab(bundle, params) {
       );
     }
 
-    // Forecast medians (bold diamond)
+    // Forecast medians (bold square)
     if (medians.length) {
       marks.push(
         Plot.dot(medians, {
           x: "_x",
           y: "_y",
-          symbol: "diamond",
-          r: 7.5,
+          symbol: "square",
+          r: 5.8,
           fill: theme.ink,
           stroke: theme.panel,
-          strokeWidth: 1.6,
+          strokeWidth: 1.5,
           title: "_label",
         })
       );
@@ -1179,13 +1179,13 @@ function renderBreakdownsTab(bundle, params) {
     { class: "pers-legend" },
     el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: "var(--ink)" } }), "Central forecast / survey median (●)"),
     el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch hollow", style: { color: "var(--ink)" } }), "Scenario / simulation / upper bound (○)"),
-    el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch diamond", style: { background: "var(--ink)" } }), "Median of central forecasts only (◆)")
+    el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch square", style: { background: "var(--ink)" } }), "Median of central forecasts only (■)")
   );
 
   zoomHandle = renderZoomFrame({
     title: "Distribution of AI Growth Forecasts by Group, Methodology, Measure & Region",
     subtitle:
-      "Black diamonds (◆) show medians computed exclusively over central forecasts/survey medians (●); conditional scenarios (○) are summarized separately in the table below. Note: in Karger et al. (2026) FRI/Chicago Fed survey, AI Experts (n=47) report the same 2025–2030 median unconditional excess growth (+0.5 pp/yr) as Economists, whereas their rapid-AI 90th percentile reaches the 10% cap.",
+      "Black squares (■) show medians computed exclusively over central forecasts/survey medians (●); conditional scenarios (○) are summarized separately in the table below. Note: in Karger et al. (2026) FRI/Chicago Fed survey, AI Experts (n=47) report the same 2025–2030 median unconditional excess growth (+0.5 pp/yr) as Economists, whereas their rapid-AI 90th percentile reaches the 10% cap.",
     datasetId: DATASET_ID,
     primaryFile: "forecasts.csv",
     meta: bundle.meta,
