@@ -113,7 +113,7 @@ export function plotStyle(compact = false) {
     background: "transparent",
     color: t.ink,
     fontFamily: t.fontSans,
-    fontSize: compact ? "10.5px" : "12px",
+    fontSize: compact ? "9.5px" : "11px",
     overflow: "visible",
   };
 }

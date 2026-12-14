@@ -139,7 +139,7 @@ function card(s, bySlug, open) {
     badgeTone: s.break_note ? "warn" : "placeholder",
     footerLeft: s.first + "–" + s.last + (s.dev === null ? "" : " · 2023+ " + fmtPct(s.dev) + " vs trend"),
     onClick: () => open(s.slug),
-    renderPlot: width => seriesPlot(s, bySlug.get(s.slug) || [], { width, height: 180, compact: true }),
+    renderPlot: width => seriesPlot(s, bySlug.get(s.slug) || [], { width, height: 140, compact: true }),
   });
 }
 

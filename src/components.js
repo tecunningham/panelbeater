@@ -53,7 +53,10 @@ export function renderFacetGroup({
   );
   const head = el("div", { class: "facet-group-head" }, headLeft, action || null);
   const grid = el("div", { class: gridClass }, ...items);
-  return el("section", { class: "facet-group" }, head, grid, footer || null);
+  // --n (card count) lets small groups share a row on wide screens (see .facet-group in styles.css).
+  const section = el("section", { class: "facet-group" }, head, grid, footer || null);
+  section.style.setProperty("--n", String(Math.max(1, items.length)));
+  return section;
 }
 
 /**

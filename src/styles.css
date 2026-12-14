@@ -102,7 +102,7 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 14.5px/1.5 var(--font-sans);
+  font: 13px/1.45 var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -141,9 +141,9 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 }
 
 .topbar-inner {
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
-  padding: 6px 20px 0;
+  padding: 4px 16px 0;
   display: flex;
   align-items: flex-end;
   gap: 16px;
@@ -206,9 +206,9 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 }
 
 .subbar-inner {
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
-  padding: 6px 20px 0;
+  padding: 4px 16px 0;
   display: flex;
   align-items: flex-end;
   gap: 12px;
@@ -253,9 +253,9 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 
 /* Main page container */
 .page {
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
-  padding: 14px 20px 40px;
+  padding: 10px 16px 32px;
   min-height: calc(100vh - 130px);
 }
 
@@ -321,15 +321,15 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 
 .facet-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
   align-items: stretch;
 }
 
 .facet-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 10px;
   align-items: stretch;
 }
 .facet-grid-2 > .figure-frame {
@@ -353,8 +353,8 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 
 .facet-grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
   align-items: stretch;
 }
 @media (max-width: 980px) {
@@ -372,18 +372,18 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 .facet-group {
   background: var(--group-bg);
   border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  padding: 12px 14px 14px;
-  margin: 0 0 16px;
+  border-radius: 8px;
+  padding: 8px 10px 10px;
+  margin: 0 0 10px;
 }
 .facet-group-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px 14px;
-  margin: 0 0 10px;
-  padding-bottom: 6px;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  padding-bottom: 4px;
   border-bottom: 1px solid var(--line-soft);
 }
 .facet-group-head-left {
@@ -637,8 +637,8 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   flex-direction: column;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px 14px 10px;
+  border-radius: 6px;
+  padding: 7px 9px 6px;
   box-shadow: var(--shadow-card);
   cursor: pointer;
   transition: border-color 120ms ease, box-shadow 120ms ease;
@@ -665,22 +665,22 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 }
 
 .facet-title {
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink);
   line-height: 1.25;
 }
 
 .facet-sub {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   line-height: 1.35;
 }
 
 .facet-plot {
   flex: 1;
-  min-height: 165px;
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -699,16 +699,16 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 8px;
-  padding-top: 7px;
+  margin-top: 4px;
+  padding-top: 4px;
   border-top: 1px solid var(--line-soft);
-  font-size: 11.5px;
+  font-size: 10.5px;
   color: var(--muted);
 }
 
 .facet-foot .mono {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .facet-zoom-cue {
@@ -895,7 +895,7 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 
 .figure-caption {
   margin: 0;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
   max-width: 96ch;
   line-height: 1.5;
@@ -1170,7 +1170,7 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   color: var(--muted);
 }
 .site-footer-inner {
-  max-width: 1320px;
+  max-width: none;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -1489,3 +1489,18 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 .fe-facts dd { margin: 0; }
 .fe-excluded { margin-top: 18px; }
 .fe-excluded > summary { cursor: pointer; font: 600 14px/1.3 var(--font-sans); padding: 8px 0; }
+
+/* Compact flow: sibling facet groups share rows, each sized by its card count. */
+:has(> .facet-group + .facet-group) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  column-gap: 10px;
+}
+:has(> .facet-group + .facet-group) > :not(.facet-group) {
+  flex: 1 1 100%;
+}
+:has(> .facet-group + .facet-group) > .facet-group {
+  flex: 1 1 calc(var(--n, 3) * 245px);
+  min-width: 0;
+}
