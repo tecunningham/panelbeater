@@ -2,26 +2,26 @@
   "id": "math-bounds-tao",
   "title": "Cardinal Mathematical Optimization Bounds (Tao Repository)",
   "short_title": "Math bounds (Tao)",
-  "metric": "Chronological standing-record cardinal upper or lower bounds for 21 prominent mathematical optimization constants.",
-  "unit": "native cardinal constant value (inverted when lower is tighter)",
+  "metric": "Chronological standing-record cardinal upper and lower bounds (feasible bracket) for 21 prominent mathematical optimization constants.",
+  "unit": "native cardinal constant value (upper bound stepping down, lower bound stepping up)",
   "cadence": "event-based (annual standing records)",
-  "coverage": "1899 to 2026 (21 cardinal constants; verified unstarred bounds + optional minimal-verification * bounds)",
-  "as_of": "2026-12-13",
+  "coverage": "1899 to 2026 (21 cardinal constants; both upper and lower bounds; verified unstarred bounds + optional minimal-verification * bounds)",
+  "as_of": "2026-12-14",
   "source_name": "teorth/optimizationproblems (Terence Tao et al.)",
   "source_url": "https://teorth.github.io/optimizationproblems/",
   "upstream_repo": "https://github.com/teorth/optimizationproblems",
   "citation": "Tao, T. & contributors (2026). Optimization Constants in Mathematics (teorth/optimizationproblems, commit 0738bcaf07).",
   "license": "Public repository data (teorth/optimizationproblems)",
-  "method": "Selected 21 prominent scalar optimization constants from teorth/optimizationproblems with >=4 verified (unstarred) dated standing-record improvements (one primary tightening bound per constant). Parsed chronologically using Tao's scripts/bounds.py decimal rules, excluding conditional (RH/GRH) and withdrawn entries. Verified (unstarred) bounds are separated from minimal-verification (*) bounds so unrefereed claims are opt-in rather than mixed into headline curves.",
+  "method": "Selected 21 prominent scalar optimization constants from teorth/optimizationproblems with >=4 verified (unstarred) dated standing-record improvements. Extracts BOTH upper-bound and lower-bound chronological standing-record ladders (plus undated trivial/classical floors or ceilings where applicable) using Tao's scripts/bounds.py decimal rules, excluding conditional (RH/GRH) and withdrawn entries. Verified (unstarred) bounds are separated from minimal-verification (*) bounds so unrefereed claims are opt-in.",
   "limitations": [
     "Bounds marked with an asterisk (*) in teorth/optimizationproblems have minimal verification (unrefereed preprints or AI-assisted claims) and are excluded from default curves unless explicitly toggled on.",
-    "Only single-scalar standing records with dated references are included; non-scalar or changing-form bounds (e.g. asymptotic sphere-packing formulas) are excluded to avoid plotting raw event counts."
+    "Only single-scalar standing records with dated references (plus classical/trivial constant baselines) are included; non-scalar or changing-form bounds (e.g. asymptotic sphere-packing formulas) are excluded to avoid plotting raw event counts."
   ],
   "files": [
     {
       "path": "series_meta.csv",
       "role": "metadata",
-      "description": "Metadata and latest verified/starred record values for each of the 21 cardinal math bounds.",
+      "description": "Metadata and latest verified/starred upper and lower bound bracket values for each of the 21 cardinal math constants.",
       "columns": [
         "constant_id",
         "title",
@@ -29,24 +29,34 @@
         "side",
         "better",
         "n_verified",
+        "n_lower_verified",
+        "n_upper_verified",
         "n_starred",
         "first_year",
         "latest_verified_year",
         "latest_verified_value",
         "latest_all_year",
         "latest_all_value",
+        "lower_verified",
+        "upper_verified",
+        "lower_all",
+        "upper_all",
+        "has_both_sides",
+        "use_log_y",
         "tao_url"
       ]
     },
     {
       "path": "bounds.csv",
       "role": "primary",
-      "description": "Chronological standing-record ladders (verified and starred rows) for each constant.",
+      "description": "Chronological standing-record upper and lower bound ladders (verified, starred, and trivial/classical baseline rows) for each constant.",
       "columns": [
         "constant_id",
+        "side",
         "year",
         "value",
         "is_starred",
+        "is_trivial",
         "reference"
       ]
     }

@@ -142,14 +142,28 @@ def parse_bound_value(expr: str) -> Decimal | None:
     return paren_val
 
 
-def parse_year_from_ref(ref_cell: str, full_text: str) -> int | None:
-    yrs = [int(y) for y in re.findall(r"(?<!\d)(1[789]\d{2}|20[0-2]\d)(?!\d)", ref_cell)]
+def parse_year_from_ref(rcell: str, ccell: str, full_text: str) -> int | None:
+    rc_low = clean_ref(rcell).lower()
+    if rc_low in ("", "-", "trivial", "classical", "folklore", "elementary"):
+        return None
+    # Prefer year directly inside reference cell or its bibliography key
+    yrs = [int(y) for y in re.findall(r"(?<!\d)(1[789]\d{2}|20[0-2]\d)(?!\d)", rcell)]
     if yrs:
         return max(yrs)
-    for k in re.findall(r"\[([^\]]+)\]", ref_cell):
-        m = re.search(r"\[" + re.escape(k) + r"\][^\n]*?(1[789]\d{2}|20[0-2]\d)", full_text)
+    for k in re.findall(r"\[([^\]]+)\]", rcell):
+        # Match markdown reference definition or bibliography bullet at start of line for [key]
+        m = re.search(r"(?m)^(?:\s*[-*]\s*)?\[" + re.escape(k) + r"\][^\n]*?(1[789]\d{2}|20[0-2]\d)", full_text)
         if m:
             return int(m.group(1))
+        # Fallback: 2-digit year at end of citation key like [ErSz83] or [GP19] or [P25]
+        m2 = re.search(r"(\d{2})$", k.strip())
+        if m2:
+            yy = int(m2.group(1))
+            return 1900 + yy if yy >= 30 else 2000 + yy
+    # Fallback to comments only if reference cell had a real citation/author name
+    yrs_c = [int(y) for y in re.findall(r"(?<!\d)(1[789]\d{2}|20[0-2]\d)(?!\d)", ccell)]
+    if yrs_c:
+        return max(yrs_c)
     return None
 
 
@@ -160,12 +174,21 @@ def clean_ref(ref_cell: str) -> str:
     return s
 
 
-def extract_ladder(md_text: str, side: str) -> tuple[list[tuple[int, float, bool, str]], list[tuple[int, float, bool, str]]]:
+def extract_ladder(
+    md_text: str, side: str
+) -> tuple[list[tuple[int, float, bool, str]], list[tuple[int, float, bool, str]], tuple[float, str] | None]:
     sections = re.split(r"^##\s+", md_text, flags=re.M)
     raw_rows = []
+    trivial_candidates: list[tuple[float, str]] = []
     for sec in sections[1:]:
         hdr = sec.splitlines()[0].strip().lower()
-        s = "upper" if "upper bound" in hdr else "lower" if "lower bound" in hdr else None
+        s = (
+            "upper"
+            if hdr.startswith("known upper bound") or hdr.startswith("upper bound")
+            else "lower"
+            if hdr.startswith("known lower bound") or hdr.startswith("lower bound")
+            else None
+        )
         if s != side:
             continue
         for line in sec.splitlines()[1:]:
@@ -180,12 +203,24 @@ def extract_ladder(md_text: str, side: str) -> tuple[list[tuple[int, float, bool
             if is_excluded_row(line):
                 continue
             v = parse_bound_value(bcell)
-            yr = parse_year_from_ref(rcell + " " + ccell, md_text)
+            if v is None or not math.isfinite(float(v)):
+                continue
             star = is_row_starred(bcell)
-            if v is not None and yr is not None and math.isfinite(float(v)):
-                raw_rows.append((yr, float(v), star, clean_ref(rcell)))
+            yr = parse_year_from_ref(rcell, ccell, md_text)
+            ref_clean = clean_ref(rcell) or "Classical / trivial"
+            if yr is not None:
+                raw_rows.append((yr, float(v), star, ref_clean))
+            elif not star:
+                trivial_candidates.append((float(v), ref_clean))
 
     direction = "down" if side == "upper" else "up"
+    trivial_best: tuple[float, str] | None = None
+    if trivial_candidates:
+        trivial_best = (
+            min(trivial_candidates, key=lambda x: x[0])
+            if direction == "down"
+            else max(trivial_candidates, key=lambda x: x[0])
+        )
 
     def build_ladder(include_star: bool) -> list[tuple[int, float, bool, str]]:
         by_yr: dict[int, tuple[float, bool, str]] = {}
@@ -207,7 +242,7 @@ def extract_ladder(md_text: str, side: str) -> tuple[list[tuple[int, float, bool
                 ladder.append((yr, val, st, ref))
         return ladder
 
-    return build_ladder(False), build_ladder(True)
+    return build_ladder(False), build_ladder(True), trivial_best
 
 
 def fmt_val(v: float) -> str:
@@ -223,47 +258,106 @@ def build(out_dir: Path) -> None:
 
     for item in src["constants"]:
         cid = item["constant_id"]
-        side = item["side"]
-        better = "down" if side == "upper" else "up"
-        lv, la = extract_ladder(item["markdown"], side)
+        pri_side = item["side"]
+        better = "down" if pri_side == "upper" else "up"
 
-        # Emit all verified standing-record steps + any strictly tighter starred (*) steps
-        for yr, val, st, ref in lv:
-            bound_rows.append(
-                {
-                    "constant_id": cid,
-                    "year": yr,
-                    "value": fmt_val(val),
-                    "is_starred": "false",
-                    "reference": ref,
-                }
-            )
-        star_extras = [r for r in la if r[2]]
-        for yr, val, st, ref in star_extras:
-            bound_rows.append(
-                {
-                    "constant_id": cid,
-                    "year": yr,
-                    "value": fmt_val(val),
-                    "is_starred": "true",
-                    "reference": ref,
-                }
-            )
+        side_data = {}
+        for s in ("lower", "upper"):
+            lv, la, triv = extract_ladder(item["markdown"], s)
+            star_extras = [r for r in la if r[2]]
+            side_data[s] = (lv, la, star_extras, triv)
+
+            # Emit trivial/classical baseline if it adds a real floor/ceiling
+            # (either when there are no dated bounds on this side, or when the
+            # first dated bound is tighter than the trivial bound)
+            if triv is not None:
+                t_val, t_ref = triv
+                keep_triv = (
+                    not lv
+                    or (s == "upper" and t_val > lv[0][1])
+                    or (s == "lower" and t_val < lv[0][1])
+                )
+                if keep_triv:
+                    bound_rows.append(
+                        {
+                            "constant_id": cid,
+                            "side": s,
+                            "year": "",
+                            "value": fmt_val(t_val),
+                            "is_starred": "false",
+                            "is_trivial": "true",
+                            "reference": t_ref,
+                        }
+                    )
+
+            for yr, val, st, ref in lv:
+                bound_rows.append(
+                    {
+                        "constant_id": cid,
+                        "side": s,
+                        "year": yr,
+                        "value": fmt_val(val),
+                        "is_starred": "false",
+                        "is_trivial": "false",
+                        "reference": ref,
+                    }
+                )
+            for yr, val, st, ref in star_extras:
+                bound_rows.append(
+                    {
+                        "constant_id": cid,
+                        "side": s,
+                        "year": yr,
+                        "value": fmt_val(val),
+                        "is_starred": "true",
+                        "is_trivial": "false",
+                        "reference": ref,
+                    }
+                )
+
+        pri_lv, pri_la, pri_stars, _ = side_data[pri_side]
+        lo_lv, lo_la, lo_stars, lo_triv = side_data["lower"]
+        hi_lv, hi_la, hi_stars, hi_triv = side_data["upper"]
+
+        lo_ver = lo_lv[-1][1] if lo_lv else (lo_triv[0] if lo_triv else None)
+        hi_ver = hi_lv[-1][1] if hi_lv else (hi_triv[0] if hi_triv else None)
+        lo_all = lo_la[-1][1] if lo_la else (lo_triv[0] if lo_triv else None)
+        hi_all = hi_la[-1][1] if hi_la else (hi_triv[0] if hi_triv else None)
+
+        all_ver_years = [r[0] for r in lo_lv + hi_lv]
+        all_any_years = [r[0] for r in lo_la + hi_la]
+        total_stars = len(lo_stars) + len(hi_stars)
+
+        # Recommend log y-axis when both bounds are strictly positive and dynamic range > 15x
+        pos_vals = [
+            v
+            for v in ([r[1] for r in lo_lv + hi_lv] + ([lo_ver] if lo_ver is not None else []) + ([hi_ver] if hi_ver is not None else []))
+            if v is not None
+        ]
+        use_log_y = bool(pos_vals) and min(pos_vals) > 0 and (max(pos_vals) / min(pos_vals) > 15)
 
         meta_rows.append(
             {
                 "constant_id": cid,
                 "title": item["title"],
                 "subtitle": item["subtitle"],
-                "side": side,
+                "side": pri_side,
                 "better": better,
-                "n_verified": len(lv),
-                "n_starred": len(star_extras),
-                "first_year": lv[0][0] if lv else "",
-                "latest_verified_year": lv[-1][0] if lv else "",
-                "latest_verified_value": fmt_val(lv[-1][1]) if lv else "",
-                "latest_all_year": la[-1][0] if la else "",
-                "latest_all_value": fmt_val(la[-1][1]) if la else "",
+                "n_verified": len(pri_lv),
+                "n_lower_verified": len(lo_lv),
+                "n_upper_verified": len(hi_lv),
+                "n_starred": total_stars,
+                "first_year": pri_lv[0][0] if pri_lv else "",
+                "latest_verified_year": max(all_ver_years) if all_ver_years else "",
+                "latest_verified_value": fmt_val(pri_lv[-1][1]) if pri_lv else "",
+                "latest_all_year": max(all_any_years) if all_any_years else "",
+                "latest_all_value": fmt_val(pri_la[-1][1]) if pri_la else "",
+                "lower_verified": fmt_val(lo_ver) if lo_ver is not None else "",
+                "upper_verified": fmt_val(hi_ver) if hi_ver is not None else "",
+                "lower_all": fmt_val(lo_all) if lo_all is not None else "",
+                "upper_all": fmt_val(hi_all) if hi_all is not None else "",
+                "has_both_sides": "true" if (lo_ver is not None and hi_ver is not None) else "false",
+                "use_log_y": "true" if use_log_y else "false",
                 "tao_url": item["tao_url"],
             }
         )
@@ -278,12 +372,20 @@ def build(out_dir: Path) -> None:
                 "side",
                 "better",
                 "n_verified",
+                "n_lower_verified",
+                "n_upper_verified",
                 "n_starred",
                 "first_year",
                 "latest_verified_year",
                 "latest_verified_value",
                 "latest_all_year",
                 "latest_all_value",
+                "lower_verified",
+                "upper_verified",
+                "lower_all",
+                "upper_all",
+                "has_both_sides",
+                "use_log_y",
                 "tao_url",
             ],
         )
@@ -291,7 +393,10 @@ def build(out_dir: Path) -> None:
         w.writerows(meta_rows)
 
     with (out_dir / "bounds.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["constant_id", "year", "value", "is_starred", "reference"])
+        w = csv.DictWriter(
+            f,
+            fieldnames=["constant_id", "side", "year", "value", "is_starred", "is_trivial", "reference"],
+        )
         w.writeheader()
         w.writerows(bound_rows)
 
