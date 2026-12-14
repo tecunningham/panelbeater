@@ -46,7 +46,7 @@ Visual, editorial, and Observable Plot conventions for all dashboards in `panelb
   1. **Facet view** (default for most dashboards): responsive small-multiple grid surfacing the key series at a glance; clicking any card deep-links into its zoomed view.
   2. **Zoomed view**: full-width interactive plot with URL-synced controls (`replaceParams`) and hover tooltips (`Plot.tip`).
 - **Equal-magnitude geometry when comparing elasticities/ratios.** For log-log scaling plots (such as R&D vs. progress), enforce equal pixel-per-decade geometry (`1:1` square plot area so `45°` corresponds to elasticity `β = 1`), using a zoomed inset panel when outliers (e.g., Moore's Law) compress other series.
-- **Monotonic defaults for curve-bending.** Default real-world progress series to cumulative/monotonic quantities oriented so upward movement means more capability or improvement (inverting error/loss metrics when helpful, with clear axis wording).
+- **Monotonic defaults & cardinal metrics for curve-bending.** Default real-world progress series to monotonic quantities oriented so upward movement means more capability or tighter bounds (inverting error/loss/upper-bound metrics when helpful, with clear axis wording). Prefer **cardinal value metrics** (e.g., speedup factors, mathematical constant bounds, Elo, Brier/accuracy scores) or **closures from a fixed baseline problem set** over raw counts of contributions (such as arXiv paper counts or cumulative counts of record events), which can be inflated by smaller incremental contributions. Highlight `2026-onwards` consistently across curves.
 
 ---
 

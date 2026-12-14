@@ -65,6 +65,78 @@ async function loadForecastBench() {
   return cachedFb;
 }
 
+let cachedTaoBounds = null;
+async function loadTaoBoundsBundle() {
+  if (cachedTaoBounds) return cachedTaoBounds;
+  const [meta, seriesRows, boundRows] = await Promise.all([
+    getMeta("math-bounds-tao"),
+    loadCsv("math-bounds-tao", "series_meta.csv", (r) => ({
+      constant_id: r.constant_id,
+      title: r.title,
+      subtitle: r.subtitle,
+      side: r.side,
+      better: r.better,
+      n_verified: Number(r.n_verified),
+      n_starred: Number(r.n_starred),
+      first_year: Number(r.first_year),
+      latest_verified_year: Number(r.latest_verified_year),
+      latest_verified_value: Number(r.latest_verified_value),
+      latest_all_year: Number(r.latest_all_year),
+      latest_all_value: Number(r.latest_all_value),
+      tao_url: r.tao_url,
+    })),
+    loadCsv("math-bounds-tao", "bounds.csv", (r) => ({
+      constant_id: r.constant_id,
+      year: Number(r.year),
+      value: Number(r.value),
+      is_starred: r.is_starred === "true",
+      reference: r.reference || "",
+    })),
+  ]);
+  const byId = new Map();
+  for (const b of boundRows) {
+    if (!byId.has(b.constant_id)) byId.set(b.constant_id, []);
+    byId.get(b.constant_id).push(b);
+  }
+  const metaById = new Map(seriesRows.map((m) => [m.constant_id, m]));
+  cachedTaoBounds = { meta, seriesRows, metaById, byId };
+  return cachedTaoBounds;
+}
+
+function renderInclusionBox({ criteria, links = [] }) {
+  const linkNodes = [];
+  links.forEach((lnk, idx) => {
+    if (idx > 0) linkNodes.push(el("span", { style: { opacity: 0.45 } }, "·"));
+    if (lnk.hash) {
+      linkNodes.push(
+        el(
+          "a",
+          {
+            href: lnk.hash,
+            onclick: (e) => {
+              e.preventDefault();
+              window.location.hash = lnk.hash;
+            },
+          },
+          lnk.label
+        )
+      );
+    } else {
+      linkNodes.push(
+        el("a", { href: lnk.url, target: "_blank", rel: "noopener noreferrer" }, `${lnk.label} ↗`)
+      );
+    }
+  });
+  return el(
+    "div",
+    { class: "cb-inclusion-box" },
+    el("div", {}, el("strong", {}, "Inclusion criteria: "), criteria),
+    links.length
+      ? el("div", { class: "cb-inclusion-links" }, el("strong", {}, "External analyses:"), ...linkNodes)
+      : null
+  );
+}
+
 function fmtCompactVal(v) {
   if (!Number.isFinite(v)) return "—";
   const av = Math.abs(v);
@@ -73,7 +145,8 @@ function fmtCompactVal(v) {
   if (av >= 1e4) return `${Math.round(v / 1e3)}K`;
   if (av >= 1e3) return `${Number((v / 1e3).toFixed(1))}K`;
   if (av >= 10) return `${Number(v.toFixed(1))}`;
-  return `${Number(v.toFixed(3))}`;
+  if (av >= 0.1) return `${Number(v.toFixed(3))}`;
+  return `${Number(v.toFixed(5))}`;
 }
 
 const CUT_DATE_2026 = new Date("2026-01-01T00:00:00Z");
@@ -476,13 +549,180 @@ function renderDomainSection(title, tabId, cards) {
   return el("section", {}, header, grid);
 }
 
+function buildTaoLadder(rows, better, includeStarred) {
+  const filt = rows.filter((r) => includeStarred || !r.is_starred);
+  const byYr = new Map();
+  for (const r of filt) {
+    const prev = byYr.get(r.year);
+    if (!prev || (better === "down" ? r.value < prev.value : r.value > prev.value)) {
+      byYr.set(r.year, r);
+    }
+  }
+  const out = [];
+  let best = better === "down" ? Infinity : -Infinity;
+  for (const yr of Array.from(byYr.keys()).sort((a, b) => a - b)) {
+    const r = byYr.get(yr);
+    if (better === "down" ? r.value < best : r.value > best) {
+      best = r.value;
+      out.push(r);
+    }
+  }
+  return out;
+}
+
+function makeTaoBoundCard(cmeta, allRows, includeStarred = false) {
+  const isDown = cmeta.better === "down";
+  const ladder = buildTaoLadder(allRows, cmeta.better, includeStarred);
+  const last = ladder[ladder.length - 1];
+  const hasStarLatest = includeStarred && last && last.is_starred;
+  return renderFacetCard({
+    title: cmeta.title,
+    subtitle: cmeta.subtitle,
+    badge: last ? `${fmtCompactVal(last.value)}${hasStarLatest ? "*" : ""}${isDown ? " (↓=↑)" : ""}` : "live",
+    badgeTone: "live",
+    footerLeft: `C_${cmeta.constant_id} · ${ladder.length} records · ${cmeta.first_year}–${last ? last.year : cmeta.latest_verified_year}`,
+    footerRight: "Zoom →",
+    onClick: () =>
+      navigate("curve-bending", "math-bounds", {
+        constant: cmeta.constant_id,
+        ...(includeStarred ? { starred: "1" } : {}),
+      }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: ladder.map((r) => ({ x: r.year, y: r.value })),
+        isDate: false,
+        curveType: "step-after",
+        yReverse: isDown,
+      }),
+  });
+}
+
+function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
+  const isDown = cmeta.better === "down";
+  let invertDown = isDown;
+  let includeStarred = params.starred === "1";
+  let redraw = () => {};
+
+  const sync = () => {
+    replaceParams({
+      constant: cmeta.constant_id,
+      starred: includeStarred ? "1" : "",
+    });
+    redraw();
+  };
+
+  const controls = [];
+  if (isDown) {
+    controls.push(
+      checkboxControl("Orient tighter bound upward (invert Y)", invertDown, (c) => {
+        invertDown = c;
+        redraw();
+      })
+    );
+  }
+  if (cmeta.n_starred > 0) {
+    controls.push(
+      checkboxControl(`Include minimal-verification (*) bounds (${cmeta.n_starred})`, includeStarred, (c) => {
+        includeStarred = c;
+        sync();
+      })
+    );
+  }
+
+  const zoom = renderZoomFrame({
+    title: `${cmeta.title} (C_${cmeta.constant_id})`,
+    subtitle: `${cmeta.subtitle}. Verified standing-record ladder from teorth/optimizationproblems (${cmeta.first_year}–${cmeta.latest_verified_year}); minimal-verification (*) claims excluded by default.`,
+    datasetId: "math-bounds-tao",
+    primaryFile: "bounds.csv",
+    meta: taoMeta,
+    controls,
+    backAction: { label: "Math Bounds", onClick: () => navigate("curve-bending", "math-bounds", includeStarred ? { starred: "1" } : {}) },
+    footnote: `Source page: ${cmeta.tao_url}`,
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      const ladder = buildTaoLadder(allRows, cmeta.better, includeStarred);
+      const verifiedPts = ladder.filter((r) => !r.is_starred);
+      const starredPts = ladder.filter((r) => r.is_starred);
+      const bg2026 = build2026Marks(ladder.map((r) => ({ x: r.year, y: r.value })), false);
+
+      return Plot.plot({
+        width,
+        height: 410,
+        marginLeft: 66,
+        marginRight: 24,
+        marginTop: 18,
+        marginBottom: 40,
+        style: plotStyle(),
+        x: { label: "Year", labelAnchor: "center", tickFormat: (d) => String(Math.round(d)), grid: true },
+        y: {
+          reverse: invertDown,
+          tickFormat: fmtCompactVal,
+          label: `${cmeta.title} (${cmeta.side} bound${invertDown ? ", inverted: up = tighter" : ""})`,
+          labelAnchor: "center",
+          grid: true,
+        },
+        marks: [
+          ...bg2026,
+          Plot.line(verifiedPts, {
+            x: "year",
+            y: "value",
+            stroke: SERIES_COLORS.primary,
+            strokeWidth: 2.2,
+            curve: "step-after",
+          }),
+          includeStarred && starredPts.length && ladder.length > 1
+            ? Plot.line(ladder, {
+                x: "year",
+                y: "value",
+                stroke: SERIES_COLORS.aiAssisted,
+                strokeDasharray: "4,3",
+                strokeWidth: 1.8,
+                curve: "step-after",
+              })
+            : null,
+          Plot.dot(verifiedPts, {
+            x: "year",
+            y: "value",
+            fill: (d) => (d.year >= 2026 ? COLOR_2026 : SERIES_COLORS.primary),
+            stroke: theme.panel,
+            strokeWidth: 1,
+            r: 4.2,
+            tip: true,
+            title: (d) =>
+              `${cmeta.title} (C_${cmeta.constant_id})\nYear: ${d.year}\nBound: ${d.value}\nRef: ${d.reference || "—"}`,
+          }),
+          includeStarred && starredPts.length
+            ? Plot.dot(starredPts, {
+                x: "year",
+                y: "value",
+                symbol: "diamond",
+                fill: theme.panel,
+                stroke: SERIES_COLORS.aiAssisted,
+                strokeWidth: 2,
+                r: 5,
+                tip: true,
+                title: (d) =>
+                  `${cmeta.title} (C_${cmeta.constant_id}) — minimal verification (*)\nYear: ${d.year}\nBound: ${d.value}*\nRef: ${d.reference || "—"}`,
+              })
+            : null,
+        ].filter(Boolean),
+      });
+    },
+  });
+
+  redraw = zoom.redraw;
+  container.appendChild(zoom.element);
+}
+
 async function renderOverviewTab(container) {
-  const [curlRaw, erdosRows, nanoRaw, disc, fb] = await Promise.all([
+  const [curlRaw, erdosRows, nanoRaw, disc, fb, tao] = await Promise.all([
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
     loadCsv("math-erdos", "data.csv", parseErdosRow),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
     loadDiscoveryBundle(),
     loadForecastBench(),
+    loadTaoBoundsBundle(),
   ]);
 
   const curlCum = computeCurlCumulative(curlRaw);
@@ -502,6 +742,25 @@ async function renderOverviewTab(container) {
     return sm && pts.length ? makeDiscoveryFacetCard(sm, pts, tabId, opts) : null;
   };
 
+  const taoCard = (cid) => {
+    const cm = tao.metaById.get(cid);
+    const rows = tao.byId.get(cid) || [];
+    return cm && rows.length ? makeTaoBoundCard(cm, rows, false) : null;
+  };
+
+  container.appendChild(
+    renderInclusionBox({
+      criteria:
+        "3 prominent, high-signal series per domain prioritizing cardinal performance metrics (speedups, mathematical bounds, accuracy) or closures from a fixed problem set rather than raw counts of papers or record steps; excludes arXiv volume.",
+      links: [
+        { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
+        { label: "Tao Optimization Constants", url: "https://teorth.github.io/optimizationproblems/" },
+        { label: "Erdős Problems", url: "https://www.erdosproblems.com/" },
+        { label: "ForecastBench", url: "https://www.forecastbench.org/" },
+      ],
+    })
+  );
+
   // Compact top legend strip
   container.appendChild(
     el(
@@ -509,7 +768,7 @@ async function renderOverviewTab(container) {
       { class: "cb-overview-bar" },
       el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: SERIES_COLORS.primary } }), "Pre-2026"),
       el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 onwards (highlighted)"),
-      el("span", {}, "Organized by domain (3 prominent series each) · all curves oriented monotonically ↑ · click any card to zoom")
+      el("span", {}, "All curves oriented monotonically ↑ (higher = more progress / tighter bound) · click any card to zoom")
     )
   );
 
@@ -581,21 +840,8 @@ async function renderOverviewTab(container) {
     }),
   ].filter(Boolean);
 
-  // 3. MATH BOUNDS (3 cards — all extending into 2026)
-  const mathBoundCards = [
-    discCard("math-bounds", "matrix-omega", {
-      title: "Matrix-multiplication exponent ω",
-      subtitle: "Standing upper bound on ω (inverted: up = tighter)",
-    }),
-    discCard("math-bounds", "math-alphaevolve-records", {
-      title: "AlphaEvolve-adjacent construction records",
-      subtitle: "Cumulative standing-record improvements across domains",
-    }),
-    discCard("math-bounds", "math-optimization-constants", {
-      title: "Optimization constants (record steps)",
-      subtitle: "Cumulative record improvements in analytic constants",
-    }),
-  ].filter(Boolean);
+  // 3. MATH BOUNDS (3 prominent cardinal bounds from teorth/optimizationproblems — no step counts)
+  const mathBoundCards = [taoCard("15a"), taoCard("8a"), taoCard("4a")].filter(Boolean);
 
   // 4. OPTIMIZATION (3 cards)
   const optimizationCards = [
@@ -690,6 +936,18 @@ async function renderCyberTab(container, params) {
       return;
     }
   }
+  container.appendChild(
+    renderInclusionBox({
+      criteria:
+        "Public vulnerability disclosure ledgers for prominent software targets (curl, OpenSSL, Firefox, Microsoft) and curated catalogues (CISA KEV, NVD, OSS-Fuzz). Caveat: advisory counts can reflect submission/triage volume as well as capability.",
+      links: [
+        { label: "curl Security & AI Reports (Stenberg)", url: "https://daniel.haxx.se/blog/" },
+        { label: "CISA KEV Catalogue", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
+        { label: "Google Project Zero", url: "https://googleprojectzero.blogspot.com/" },
+        { label: "UK AISI Cyber Evals", url: "https://www.aisi.gov.uk/" },
+      ],
+    })
+  );
   const [meta, rawRows] = await Promise.all([
     getMeta("cyber-curl"),
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
@@ -914,6 +1172,18 @@ async function renderMathProblemsTab(container, params) {
     renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "math-problems", "Math Problems", disc.meta);
     return;
   }
+  container.appendChild(
+    renderInclusionBox({
+      criteria:
+        "Closures and formalizations from fixed, pre-specified open-problem lists (fixed N=992 Aug-2025 Erdős cohort; Epoch FrontierMath Open; classical Hilbert/Smale/Millennium lists) rather than expanding catalogues or raw paper volume.",
+      links: [
+        { label: "erdosproblems.com", url: "https://www.erdosproblems.com/" },
+        { label: "teorth/erdosproblems", url: "https://github.com/teorth/erdosproblems" },
+        { label: "Epoch FrontierMath Open", url: "https://epoch.ai/frontiermath/open-problems" },
+        { label: "Terence Tao's Blog", url: "https://terrytao.wordpress.com/" },
+      ],
+    })
+  );
   const [meta, rows] = await Promise.all([
     getMeta("math-erdos"),
     loadCsv("math-erdos", "data.csv", parseErdosRow),
@@ -1052,16 +1322,86 @@ async function renderMathProblemsTab(container, params) {
 }
 
 async function renderMathBoundsTab(container, params) {
-  const disc = await loadDiscoveryBundle();
+  const [tao, disc] = await Promise.all([loadTaoBoundsBundle(), loadDiscoveryBundle()]);
+
+  if (params && params.constant && tao.metaById.has(params.constant)) {
+    const cm = tao.metaById.get(params.constant);
+    renderTaoBoundZoom(container, cm, tao.byId.get(cm.constant_id) || [], tao.meta, params);
+    return;
+  }
   if (params && params.series && disc.metaBySlug.has(params.series)) {
     const sm = disc.metaBySlug.get(params.series);
     renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "math-bounds", "Math Bounds", disc.meta);
     return;
   }
-  const cards = disc.smetaRows
-    .filter((m) => m.category === "math-bounds")
-    .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "math-bounds"));
-  container.append(renderFacetGrid(cards), renderLineageDrawer(disc.meta, "curve-bending-series"));
+
+  const state = {
+    filter: params.filter === "2026" ? "2026" : "all",
+    starred: params.starred === "1",
+  };
+
+  container.appendChild(
+    renderInclusionBox({
+      criteria:
+        "Cardinal standing-record scalar bounds from teorth/optimizationproblems with ≥ 4 verified (unstarred) dated improvements and active recent progress (one primary tightening bound per constant). Excludes raw counts of record steps, RH-conditional results, and minimal-verification (*) claims by default.",
+      links: [
+        { label: "teorth/optimizationproblems", url: "https://teorth.github.io/optimizationproblems/" },
+        { label: "Tao Announcement Post", url: "https://terrytao.wordpress.com/2026/01/22/a-crowdsourced-repository-for-optimization-constants/" },
+        { label: "DeepMind AlphaEvolve Problems", url: "https://github.com/google-deepmind/alphaevolve_repository_of_problems" },
+        { label: "ExpDB (Tao & Trudgian)", url: "https://teorth.github.io/expdb/" },
+      ],
+    })
+  );
+
+  const n2026Verified = tao.seriesRows.filter((m) => m.latest_verified_year >= 2026).length;
+  const gridHost = el("div");
+
+  const redrawGrid = () => {
+    gridHost.innerHTML = "";
+    const filtered = tao.seriesRows.filter((m) => {
+      if (state.filter === "2026") {
+        const yr = state.starred ? m.latest_all_year : m.latest_verified_year;
+        return yr >= 2026;
+      }
+      return true;
+    });
+    const cards = filtered.map((m) => makeTaoBoundCard(m, tao.byId.get(m.constant_id) || [], state.starred));
+    gridHost.appendChild(el("div", { class: "facet-grid-3" }, ...cards));
+  };
+
+  const sync = () => {
+    replaceParams({
+      filter: state.filter === "all" ? "" : state.filter,
+      starred: state.starred ? "1" : "",
+    });
+    redrawGrid();
+  };
+
+  container.appendChild(
+    el(
+      "div",
+      { class: "cb-controls-bar" },
+      segmentedControl(
+        "Show",
+        [
+          { value: "all", label: `All curated (${tao.seriesRows.length})` },
+          { value: "2026", label: `2026 updates (${n2026Verified} verified)` },
+        ],
+        state.filter,
+        (v) => {
+          state.filter = v;
+          sync();
+        }
+      ),
+      checkboxControl("Include minimal-verification (*) bounds", state.starred, (v) => {
+        state.starred = v;
+        sync();
+      })
+    )
+  );
+
+  redrawGrid();
+  container.append(gridHost, renderLineageDrawer(tao.meta, "math-bounds-tao"));
 }
 
 async function renderOptimizationTab(container, params) {
@@ -1071,6 +1411,18 @@ async function renderOptimizationTab(container, params) {
     renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "optimization", "Optimization", disc.meta);
     return;
   }
+  container.appendChild(
+    renderInclusionBox({
+      criteria:
+        "Cardinal performance records on fixed computational benchmarks (training speedup, compressed bytes, Elo strength, MILP runtime/solutions) rather than commit or submission volume.",
+      links: [
+        { label: "modded-nanogpt Speedrun", url: "https://github.com/KellerJordan/modded-nanogpt" },
+        { label: "Hutter Prize (enwik9)", url: "http://prize.hutter1.net/" },
+        { label: "Stockfish Regression Tests", url: "https://tests.stockfishchess.org/" },
+        { label: "MIPLIB 2017", url: "https://miplib.zib.de/" },
+      ],
+    })
+  );
   const [meta, rawRows] = await Promise.all([
     getMeta("algorithms-nanogpt"),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
@@ -1218,6 +1570,17 @@ async function renderOptimizationTab(container, params) {
 }
 
 async function renderForecastsTab(container, params) {
+  container.appendChild(
+    renderInclusionBox({
+      criteria:
+        "Out-of-sample, proper-scoring forecasting benchmarks (difficulty-adjusted accuracy and Brier score) evaluating dated LLMs against human superforecaster and public medians on live market and dataset questions.",
+      links: [
+        { label: "ForecastBench (FRI)", url: "https://www.forecastbench.org/" },
+        { label: "Metaculus AI Benchmarking", url: "https://www.metaculus.com/aib/" },
+        { label: "Panelbeater Econ Forecasts", hash: "#econ-forecasts/timeline" },
+      ],
+    })
+  );
   const { meta, rows } = await loadForecastBench();
   const state = {
     metric: params.metric === "brier" ? "brier" : "acc",
@@ -1447,6 +1810,16 @@ async function renderOtherTab(container, params) {
     renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "other", "Other", disc.meta);
     return;
   }
+  container.appendChild(
+    renderInclusionBox({
+      criteria:
+        "Secondary reference series (including raw output volumes such as arXiv/Crossref/GitHub pushes and historical integer factorization) kept for completeness but excluded from the Overview in favor of cardinal value metrics.",
+      links: [
+        { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
+        { label: "Crossref Stats", url: "https://www.crossref.org/" },
+      ],
+    })
+  );
   const cards = disc.smetaRows
     .filter((m) => m.category === "other")
     .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "other"));

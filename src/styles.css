@@ -351,6 +351,45 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   border: 1px solid var(--line-soft);
   border-radius: 6px;
 }
+.cb-inclusion-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.cb-inclusion-box strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.cb-inclusion-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.cb-inclusion-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.cb-inclusion-links a:hover {
+  text-decoration: underline;
+}
+.cb-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 12px;
+}
 .cb-overview-bar .cb-key {
   display: inline-flex;
   align-items: center;

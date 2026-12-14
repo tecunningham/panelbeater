@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "teorth_optimizationproblems_selected.json",
+      "url": "https://github.com/teorth/optimizationproblems/tree/0738bcaf07",
+      "retrieved_at": "2026-12-14T02:42:52Z",
+      "sha256": "5124795cabe38e6f4932c2d2e41d29aa9ab13cd61de76693535479b3021fa026",
+      "bytes": 435906,
+      "content_type": "application/json",
+      "notes": "Archived verbatim markdown pages for 21 cardinal mathematical constants from Terence Tao's teorth/optimizationproblems repository at commit 0738bcaf07 (2026-12-13), selected for having >=4 verified (unstarred) dated standing-record improvements and active recent progress."
+    }
+  ]
+}
