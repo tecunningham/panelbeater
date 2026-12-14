@@ -1,0 +1,218 @@
+[
+  {
+    "filename": "downloads/dataverse_kilian_vega_7VO7SR/mms_all_final2.tab",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/2338938?format=original",
+    "retrieved_at": "2026-12-14T19:22:56Z",
+    "sha256": "aeb29d848af1d42dcf5ba178b1e1540dc0fa97b40d26bbe61aeab5caf7cbeb95",
+    "bytes": 2025648,
+    "notes": "Kilian & Vega (2011, REStat) replication, Harvard Dataverse doi:10.7910/DVN/7VO7SR, CC0 1.0. Stata .dta despite .tab name. MMS/Bloomberg median survey forecasts + actuals for 29 US announcements, 1980-2008 (dates only). Underlying MMS/Bloomberg survey data are proprietary in origin; the authors posted them under CC0."
+  },
+  {
+    "filename": "downloads/dataverse_kilian_vega_7VO7SR/readme.txt",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/2338890",
+    "retrieved_at": "2026-12-14T19:22:56Z",
+    "sha256": "7c614c957cb2d688bde3f5aafff136e0d2ed02830a40c10b259398a71ee3215f",
+    "bytes": 4174,
+    "notes": "Package readme with announcement code list (codes 17/18 swapped vs data; see NOTES)."
+  },
+  {
+    "filename": "downloads/dataverse_kilian_vega_7VO7SR/regress_all_announcements_on_wti.do",
+    "url": "https://dataverse.harvard.edu/api/access/datafile/2338931",
+    "retrieved_at": "2026-12-14T19:22:57Z",
+    "sha256": "4770e6a7a0c149ef659402a01487773483c2cd3e7313a350df0c349440b28747",
+    "bytes": 3431,
+    "notes": "Stata do-file from the package (reference only, not executed)."
+  },
+  {
+    "filename": "downloads/hf_forexfactory_ehsanrs2/forex_factory_cache.csv",
+    "url": "https://huggingface.co/datasets/Ehsanrs2/Forex_Factory_Calendar/resolve/main/forex_factory_cache.csv",
+    "retrieved_at": "2026-12-14T19:21:21Z",
+    "sha256": "f4e92bca4168cfe6e4598d3d2a69ac933dfd6c7c94550e056498a418e3efaf5e",
+    "bytes": 68231084,
+    "notes": "Community scrape of Forex Factory calendar 2007-01-01..2025-04-07, all currencies, Actual/Forecast/Previous. HF card says MIT but explicitly disclaims rights over Forex Factory content; redistribution rights unverified (forexfactory.com returned 403)."
+  },
+  {
+    "filename": "downloads/hf_forexfactory_ehsanrs2/README.md",
+    "url": "https://huggingface.co/datasets/Ehsanrs2/Forex_Factory_Calendar/raw/main/README.md",
+    "retrieved_at": "2026-12-14T19:21:21Z",
+    "sha256": "f3e3f5acb8ecab8c8a9a6ba71dc4bb4662195fdbbf523eaa31d03730bc54ad5e",
+    "bytes": 6170,
+    "notes": "Dataset card."
+  },
+  {
+    "filename": "downloads/github_ehsanrs2_forexfactory_scraper/high_impact_events_calendar.csv",
+    "url": "https://github.com/ehsanrs2/forexfactory-scraper (git clone --depth 1, commit 3fefefd14307df704629b4db85e23275c36c97e3)",
+    "retrieved_at": "2026-12-14T19:23:41Z",
+    "sha256": "a876bb0670c76dce795cb89bdf01afa536f67ccb84afe3ff696ca1c058199fa7",
+    "bytes": 392968,
+    "notes": "High-impact-only Forex Factory events 2020-01-02..2026-01-30, UTC timestamps. Repo GPL-3.0 (code); data rights unverified."
+  },
+  {
+    "filename": "downloads/github_ehsanrs2_forexfactory_scraper/README.md",
+    "url": "https://github.com/ehsanrs2/forexfactory-scraper",
+    "retrieved_at": "2026-12-14T19:23:41Z",
+    "sha256": "1f0fc755d54322f60519f8aa682a35caf8cfb035c9abfb8124958c57119ce21c",
+    "bytes": 10473,
+    "notes": "Repo README."
+  },
+  {
+    "filename": "downloads/github_ehsanrs2_forexfactory_scraper/LICENSE",
+    "url": "https://github.com/ehsanrs2/forexfactory-scraper",
+    "retrieved_at": "2026-12-14T19:23:41Z",
+    "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "bytes": 35149,
+    "notes": "GPL-3.0 license text (code)."
+  },
+  {
+    "filename": "downloads/github_ehsanrs2_forexfactory_scraper/COMMIT.txt",
+    "url": "https://github.com/ehsanrs2/forexfactory-scraper",
+    "retrieved_at": "2026-12-14T19:23:41Z",
+    "sha256": "2faebeb3076d1245ef9811c0bc7aa2b527f4d81348451243d4e40a95ae804c9b",
+    "bytes": 67,
+    "notes": "Commit hash/date cloned."
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/data/events/part-00000.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/data/events/part-00000.parquet",
+    "retrieved_at": "2026-12-14T19:22:01Z",
+    "sha256": "8a091be03aab827051c3c3cb75dc3b520daf26b55b583d28235e83e6d88d9c47",
+    "bytes": 258517,
+    "notes": "Apache-2.0. Official first-release values (BLS/BEA/Census/Fed) 2010-01..2026-09 with release timestamps; forecast column always null (no consensus). Used to validate first-release actuals."
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/data/releases/part-00000.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/data/releases/part-00000.parquet",
+    "retrieved_at": "2026-12-14T19:22:02Z",
+    "sha256": "6f196b6f86f660cff45497a3fa4a4c95b35864b1f4a0b2869fcd784dde1f4e6b",
+    "bytes": 197798,
+    "notes": "Apache-2.0. Release-level metadata."
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/data/observations/part-00000.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/data/observations/part-00000.parquet",
+    "retrieved_at": "2026-12-14T19:22:02Z",
+    "sha256": "257aabef7930b26c2edd0c2c02cf5a58f91b2185e52f111895b14ba8657ffa95",
+    "bytes": 301595,
+    "notes": "Apache-2.0. Vintage observations."
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/data/calendar/part-00000.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/data/calendar/part-00000.parquet",
+    "retrieved_at": "2026-12-14T19:22:03Z",
+    "sha256": "f99f2df73f45436cc61eac47f36b368aba8831d9ca4f25639e937d9911fd1b19",
+    "bytes": 17555,
+    "notes": "Apache-2.0."
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/data/pit/part-00000.parquet",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/data/pit/part-00000.parquet",
+    "retrieved_at": "2026-12-14T19:22:03Z",
+    "sha256": "5d5f25fb3ef817d4ae6fa478ebe473a30587c3ecec2cc4a064a155f6890713c8",
+    "bytes": 218168,
+    "notes": "Apache-2.0. Point-in-time view."
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/README.md",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/README.md",
+    "retrieved_at": "2026-12-14T19:22:00Z",
+    "sha256": "2b2671ae3b0bcc85ebd43fe1262d38955a7ac567a642506e483ed703d68739c6",
+    "bytes": 11430,
+    "notes": "Card."
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/LICENSE",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/LICENSE",
+    "retrieved_at": "2026-12-14T19:22:00Z",
+    "sha256": "5f1275f2b814b01c76c6cbdd3c94e7897d56ee9aa3afc8cebff8a4566f4ac4cf",
+    "bytes": 11337,
+    "notes": "Apache-2.0 text."
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/NOTICE",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/NOTICE",
+    "retrieved_at": "2026-12-14T19:22:00Z",
+    "sha256": "2cba453d60bcb1105e86932f046b52c159daecfb4c2769f5da56546fd51f147b",
+    "bytes": 775,
+    "notes": ""
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/PIPELINE.md",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/PIPELINE.md",
+    "retrieved_at": "2026-12-14T19:22:00Z",
+    "sha256": "0abd06950b358d66027dc1a8a6d224520c55f40763e701ebb298e4dd878ca4de",
+    "bytes": 15883,
+    "notes": ""
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/manifest.json",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/manifest.json",
+    "retrieved_at": "2026-12-14T19:22:01Z",
+    "sha256": "b5e438c6af5d5e84e9f01448cc166424398c739327ddd795c917193e6ec0a27a",
+    "bytes": 9780,
+    "notes": ""
+  },
+  {
+    "filename": "downloads/hf_ziplime_us_economic_events/config/indicators.yaml",
+    "url": "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/config/indicators.yaml",
+    "retrieved_at": "2026-12-14T19:22:01Z",
+    "sha256": "514d42d5b4f5fd155dc0a721b8ef1b0a1612d99869678ec896f260625cbef79a",
+    "bytes": 17646,
+    "notes": ""
+  },
+  {
+    "filename": "derived/econ_surprises_clean.csv",
+    "url": "generated by scripts/build_econ_surprises.py",
+    "retrieved_at": "2026-12-14T19:26:13Z",
+    "sha256": "2caf79cbd2306d49667fa59e876545c58b09a77b97fdc359afd9fa44cf4c1dfb",
+    "bytes": 19151783,
+    "notes": "Clean table: indicator, release date/datetime, consensus, first-release actual, units, naive baseline, standardized surprises. MMS rows <2007, Forex Factory rows 2007+."
+  },
+  {
+    "filename": "derived/econ_surprises_monthly_summary.csv",
+    "url": "generated by scripts/build_econ_surprises.py",
+    "retrieved_at": "2026-12-14T19:26:15Z",
+    "sha256": "9abe3c58f904f374075aa79ba7a028cbe858d7af75deac5a30b873d009b802fc",
+    "bytes": 116269,
+    "notes": "Monthly standardized |surprise| summary by scope (US_all, US_fixed_panel_2008_2024, all_currencies)."
+  },
+  {
+    "filename": "derived/econ_surprises_annual_summary.csv",
+    "url": "generated by scripts/build_econ_surprises.py",
+    "retrieved_at": "2026-12-14T19:26:15Z",
+    "sha256": "997d8c4c2bd629def87c2702bbea33acc2bd50a9f749800f1b7e64da4ac97e6b",
+    "bytes": 9910,
+    "notes": "Annual summary, same scopes."
+  },
+  {
+    "filename": "derived/indicator_sd_pre2023.csv",
+    "url": "generated by scripts/build_econ_surprises.py",
+    "retrieved_at": "2026-12-14T19:26:15Z",
+    "sha256": "ed9f8d07f260ecf7e7fe52ecf231a7b86b9ac69ff21a5c59d60cac09891e9526",
+    "bytes": 16178,
+    "notes": "Per-indicator SD of (actual-consensus) over releases before 2023-01-01."
+  },
+  {
+    "filename": "derived/us_fixed_panel_indicators.csv",
+    "url": "generated by scripts/build_econ_surprises.py",
+    "retrieved_at": "2026-12-14T19:26:15Z",
+    "sha256": "dc4c7ec0567ef203f603d43449c7619f04afedf9fc0d53b7570fcaa44012f1fd",
+    "bytes": 6836,
+    "notes": "US indicators observed in every year 2008-2024."
+  },
+  {
+    "filename": "derived/validation_mms_vs_forexfactory_overlap_2007_2008.csv",
+    "url": "generated by scripts/build_econ_surprises.py",
+    "retrieved_at": "2026-12-14T19:26:13Z",
+    "sha256": "21737fa151129be0595114400f7b9e155d8ff59af400ff74da512868a51861be",
+    "bytes": 985,
+    "notes": "Overlap check: actuals 100% match; consensus 59% exact match (different survey sources)."
+  },
+  {
+    "filename": "derived/validation_actuals_vs_ziplime_official_first_release.csv",
+    "url": "generated by scripts/validate_vs_ziplime.py",
+    "retrieved_at": "2026-12-14T19:26:43Z",
+    "sha256": "b4549f736165b4657bb6324916e08ad9e4a5279215bbac1f87c2f331dc82d50f",
+    "bytes": 658,
+    "notes": "Forex Factory actuals vs official first releases 2010-2026: 100% match for 8 indicators."
+  }
+]

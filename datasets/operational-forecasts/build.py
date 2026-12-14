@@ -16,17 +16,14 @@ GRIDS = "ISNE CISO ERCO MISO NYIS PJM SWPP".split()
 
 
 def demand():
+    # Full EIA-930 history for every grid (acquisition/eia930, pinned 2026-12-14 vintage).
     loads = defaultdict(dict)
-    with gzip.open(SRC / "eba_hourly_wide.csv.gz", "rt") as f:
-        for r in csv.DictReader(f):
-            if r["ba"] in GRIDS and r["ba"] != "ISNE":
-                loads[r["ba"]][datetime.fromisoformat(r["timestamp_utc"])] = (
-                    float(r["D"] or 0), float(r["DF"] or 0))
-    for path in sorted(SRC.glob("EIA930*.csv")):
-        with path.open() as f:
+    for path in sorted((ROOT / "acquisition" / "eia930" / "hourly").glob("eia930_demand_*.csv.gz")):
+        with gzip.open(path, "rt") as f:
             for r in csv.DictReader(f):
-                t = datetime.strptime(r["UTC Time at End of Hour"], "%m/%d/%Y %I:%M:%S %p")
-                loads["ISNE"][t] = (float(r["Demand (MW)"] or 0), float(r["Demand Forecast (MW)"] or 0))
+                if r["ba"] in GRIDS:
+                    loads[r["ba"]][datetime.strptime(r["utc_end"], "%Y-%m-%dT%H")] = (
+                        float(r["d_mw"] or 0), float(r["df_mw"] or 0))
 
     monthly = defaultdict(dict)
     for grid, data in loads.items():
@@ -52,8 +49,11 @@ def days(month):
 
 
 def solar():
-    with (SRC / "event_probabilities_with_classes_final.csv").open() as f:
-        records = {datetime.fromisoformat(r["Date"]): r for r in csv.DictReader(f)}
+    # Replication CSV through 2024, extended with SWPC RSGA/event-list parses for 2025-26
+    # (acquisition/solar-flares; validated 100% against the replication on 2023-24).
+    with (ROOT / "acquisition" / "solar-flares" / "data" / "daily_combined.csv").open() as f:
+        records = {datetime.fromisoformat(r["Date"]): r for r in csv.DictReader(f)
+                   if r["M_24"] and r["X_24"] and r["M_true"] != "" and r["X_true"] != ""}
     monthly = defaultdict(dict)
     for cls in ("M", "X"):
         outcomes = {t: float(r[cls+"_true"]) for t, r in records.items()}

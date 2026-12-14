@@ -1,0 +1,65 @@
+### NCEI raw (2023-2026) vs replication CSV
+overlap days: 731 (2023-01-01..2024-12-31)
+days in replication but not parsed: []
+days parsed (in range) but not in replication: []
+probabilities: shift +0 day: all-6 match 730/730 = 1.0000
+probabilities: shift -1 day: all-6 match 224/729 = 0.3073
+probabilities: shift +1 day: all-6 match 224/730 = 0.3068
+M_true (SWPC events only) shift +0: match 726/731 = 0.9932
+M_true (SWPC events only) shift -1: match 506/730 = 0.6932
+M_true (SWPC events only) shift +1: match 501/731 = 0.6854
+M: {('asr', True): 728, ('strict_vs_loose_same', True): 731, ('swpc', True): 3}
+M_true SWPC-only vs replication disagreements: 5; ours=1/repl=0: 1, ours=0/repl=1: 4
+    2023-05-26 ours 0 max C6.9 repl 1.0 ASR classes ['B', 'C', 'M']
+    2023-12-22 ours 0 max C8.1 repl 1.0 ASR classes ['C', 'M']
+    2024-02-21 ours 1 max X1.8 repl 0.0 ASR classes ['C', 'X']
+    2024-11-19 ours 0 max C9.0 repl 1.0 ASR classes ['C', 'M']
+    2024-12-15 ours 0 max C7.6 repl 1.0 ASR classes ['C', 'M']
+X_true (SWPC events only) shift +0: match 731/731 = 1.0000
+X_true (SWPC events only) shift -1: match 644/730 = 0.8822
+X_true (SWPC events only) shift +1: match 645/731 = 0.8824
+X: {('asr', True): 728, ('strict_vs_loose_same', True): 731, ('swpc', True): 3}
+X_true SWPC-only vs replication disagreements: 0; ours=1/repl=0: 0, ours=0/repl=1: 0
+
+### Zenodo data.zip raw RSGA/events (1996-2024) vs replication CSV
+overlap days: 10338 (1996-07-31..2024-12-31)
+days in replication but not parsed: []
+days parsed (in range) but not in replication: ['1996-08-16', '1996-08-17', '1996-08-18', '1996-08-30', '1996-09-10', '1996-12-05', '1997-03-18', '1997-04-11', '1997-06-19', '1999-04-12', '1999-05-01', '1999-08-07', '1999-10-17', '2000-05-20', '2013-08-27', '2014-05-19', '2014-12-13', '2015-02-25', '2015-04-13', '2016-07-22', '2017-01-06', '2018-12-31', '2019-01-08', '2019-01-09', '2019-01-10', '2019-01-11', '2019-01-12', '2019-01-13', '2019-01-14', '2019-01-15', '2019-01-16', '2019-01-17', '2019-01-19', '2019-01-20', '2019-01-21', '2019-07-30', '2019-12-16', '2019-12-18', '2019-12-30', '2020-01-17', '2020-12-31', '2022-06-29', '2022-12-16']
+probabilities: shift +0 day: all-6 match 10337/10338 = 0.9999
+probabilities: shift -1 day: all-6 match 5868/10313 = 0.5690
+probabilities: shift +1 day: all-6 match 5867/10312 = 0.5689
+  prob mismatch 2017-09-04 ['71', '71', '71', '25', '25', '25'] ['70', '70', '70', '25', '25', '25']
+M_true (SWPC events only) shift +0: match 9999/10323 = 0.9686
+M_true (SWPC events only) shift -1: match 8596/10320 = 0.8329
+M_true (SWPC events only) shift +1: match 8602/10320 = 0.8335
+M: {('swpc', True): 3637, ('strict_vs_loose_same', True): 10323, ('asr', True): 6686}
+M_true SWPC-only vs replication disagreements: 324; ours=1/repl=0: 26, ours=0/repl=1: 298
+    2002-01-08 ours 0 max C9.6 repl 1.0 ASR classes ['C', 'M']
+    2002-01-10 ours 0 max C7.0 repl 1.0 ASR classes ['C', 'M']
+    2002-01-24 ours 0 max C7.1 repl 1.0 ASR classes ['C', 'M']
+    2002-01-25 ours 0 max C7.5 repl 1.0 ASR classes ['C', 'M']
+    2002-01-28 ours 0 max C9.6 repl 1.0 ASR classes ['C', 'M']
+    2002-01-29 ours 0 max C7.3 repl 1.0 ASR classes ['C', 'M']
+    2002-01-30 ours 0 max C7.4 repl 1.0 ASR classes ['C', 'M']
+    2002-02-13 ours 0 max C7.8 repl 1.0 ASR classes ['C', 'M']
+    2002-02-22 ours 0 max C6.0 repl 1.0 ASR classes ['C', 'M']
+    2002-02-23 ours 0 max C7.0 repl 1.0 ASR classes ['C', 'M']
+    2002-02-24 ours 0 max C9.0 repl 1.0 ASR classes ['C', 'M']
+    2002-02-26 ours 0 max C9.6 repl 1.0 ASR classes ['C', 'M']
+X_true (SWPC events only) shift +0: match 10276/10323 = 0.9954
+X_true (SWPC events only) shift -1: match 9948/10320 = 0.9640
+X_true (SWPC events only) shift +1: match 9948/10320 = 0.9640
+X: {('swpc', True): 3637, ('strict_vs_loose_same', True): 10323, ('asr', True): 6686}
+X_true SWPC-only vs replication disagreements: 47; ours=1/repl=0: 1, ours=0/repl=1: 46
+    2002-01-09 ours 0 max M9.5 repl 1.0 ASR classes ['C', 'M', 'X']
+    2002-04-10 ours 0 max M8.2 repl 1.0 ASR classes ['C', 'M', 'X']
+    2002-07-17 ours 0 max M8.5 repl 1.0 ASR classes ['C', 'X']
+    2002-07-26 ours 0 max M8.7 repl 1.0 ASR classes ['C', 'M', 'X']
+    2002-11-18 ours 0 max M7.4 repl 1.0 ASR classes ['C', 'X']
+    2003-04-26 ours 0 max M7.0 repl 1.0 ASR classes ['B', 'C', 'M', 'X']
+    2003-05-31 ours 0 max M9.3 repl 1.0 ASR classes ['B', 'C', 'X']
+    2003-06-10 ours 1 max X1.3 repl 0.0 ASR classes ['C', 'M']
+    2003-06-12 ours 0 max M7.3 repl 1.0 ASR classes ['C', 'M', 'X']
+    2003-10-22 ours 0 max M9.9 repl 1.0 ASR classes ['C', 'M', 'X']
+    2003-10-24 ours 0 max M7.6 repl 1.0 ASR classes ['C', 'M', 'X']
+    2003-11-20 ours 0 max M9.6 repl 1.0 ASR classes ['B', 'C', 'M', 'X']

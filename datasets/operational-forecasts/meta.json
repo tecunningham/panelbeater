@@ -5,28 +5,67 @@
   "metric": "Monthly matched MAE or Brier score and loss relative to a fixed forecasting rule",
   "unit": "MW, % of load, Brier score or ratio",
   "cadence": "monthly",
-  "coverage": "ISO New England 2015–2026, seven US grids 2024–2025, NOAA flare verification through 2024",
-  "as_of": "2026-12-05",
-  "source_name": "EIA-930 and NOAA SWPC replication archives",
+  "coverage": "Seven major US grids (EIA-930) July 2015–November 2026; NOAA SWPC M/X flare forecasts 1996–2026 (replication through 2024, new SWPC parse 2025–26)",
+  "as_of": "2026-12-14",
+  "source_name": "U.S. EIA Form EIA-930; NOAA SWPC",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/operational-forecasts/sources",
-  "citation": "EIA Form 930 via Parstaz/isone-demand-forecast and aarshsharma2803-stack/eia930-grid-stress-data. NOAA SWPC via ML-Space-Weather/solar_flare_verification.",
+  "citation": "U.S. Energy Information Administration, Form EIA-930 six-month BALANCE files (retrieved 2026-12-14). NOAA SWPC RSGA reports and event lists via NCEI; 1996–2024 via ML-Space-Weather/solar_flare_verification (Zenodo 10.5281/zenodo.16620803, CC-BY-4.0).",
   "license": "US federal observations and forecasts. See individual upstream archives for compilation terms.",
   "description": [
-    "Grid operators publish next-day demand forecasts. Each scored hour has positive demand, forecast and demand at the same UTC hour seven days earlier. Percentage error divides monthly MAE by mean demand on those hours.",
+    "Grid operators publish next-day demand forecasts, reported to EIA on Form EIA-930. Each scored hour has positive demand, forecast and demand at the same UTC hour seven days earlier. Percentage error divides monthly MAE by mean demand on those hours. CISO (2022 onward) and SWPP (May 2025 onward) show level breaks consistent with definitional changes.",
     "NOAA issues probabilities for M and X flares. Each 24-hour probability is scored against the following calendar day. The comparison probability is the observed frequency in the 365 days before issue, requiring 350 recorded days."
   ],
   "method": "Require 90% matched coverage per UTC month. Average each metric across all seven operators with equal weights only in common months. Fit log error on calendar month before January 2023 or 2026 with at least 60 positive months. Approximate pointwise 95% prediction intervals use 1,000 circular 12-observation residual block resamples, refitted trends and a sampled residual for each future month. Aggregation precedes fitting so shared shocks are retained.",
   "limitations": [
     "Raw counts include dependent hours and days. Historical demand may be revised. UTC matching shifts local hours at daylight saving changes.",
     "Short grid histories cannot support extrapolation. Intervals assume stable residual behavior and are exploratory, especially around solar cycles and gaps. They are not simultaneous tests of acceleration.",
-    "Zero reference loss makes ratios undefined. Rare events can produce extreme ratios. Missing dates and incomplete months are omitted."
+    "Zero reference loss makes ratios undefined. Rare events can produce extreme ratios. Missing dates and incomplete months are omitted.",
+    "EIA rewrites the BALANCE files in place; the archived hourly extract pins the 2026-12-14 vintage (acquisition/eia930). 2025–26 flare outcomes use SWPC event lists only (the replication's ASR relabelling ends in 2024)."
   ],
-  "dashboards": ["curve-bending"],
-  "files": [{"path":"data.csv","role":"primary","description":"Matched counts, raw and reference losses, normalized demand MAE, mean loss ratios and out-of-sample trend projections."}],
-  "pipeline": {"build_script":"build.py","sources_manifest":"sources/sources.json","audit_artifacts":[]},
+  "dashboards": [
+    "curve-bending"
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "primary",
+      "description": "Matched counts, raw and reference losses, normalized demand MAE, mean loss ratios and out-of-sample trend projections."
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": [],
+    "inputs": [
+      "acquisition/eia930/hourly/eia930_demand_*.csv.gz",
+      "acquisition/solar-flares/data/daily_combined.csv"
+    ]
+  },
   "source_quotes": [
-    {"quote":"\"Demand Forecast (MW)\",\"Demand (MW)\"","location":"EIA-930 balance CSV header","source":"ISO New England extract","url":"https://github.com/Parstaz/isone-demand-forecast/tree/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk"},
-    {"quote":"ba,timestamp_utc,D,DF,NG,TI","location":"Hourly CSV header","source":"EIA-930 grid extract","url":"https://github.com/aarshsharma2803-stack/eia930-grid-stress-data"},
-    {"quote":"Date,M_24,M_48,M_72,X_24,X_48,X_72,M_true,X_true","location":"Replication CSV header","source":"SWPC flare verification","url":"https://github.com/ML-Space-Weather/solar_flare_verification"}
+    {
+      "quote": "\"Demand Forecast (MW)\",\"Demand (MW)\"",
+      "location": "EIA-930 balance CSV header",
+      "source": "ISO New England extract",
+      "url": "https://github.com/Parstaz/isone-demand-forecast/tree/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk"
+    },
+    {
+      "quote": "ba,timestamp_utc,D,DF,NG,TI",
+      "location": "Hourly CSV header",
+      "source": "EIA-930 grid extract",
+      "url": "https://github.com/aarshsharma2803-stack/eia930-grid-stress-data"
+    },
+    {
+      "quote": "Date,M_24,M_48,M_72,X_24,X_48,X_72,M_true,X_true",
+      "location": "Replication CSV header",
+      "source": "SWPC flare verification",
+      "url": "https://github.com/ML-Space-Weather/solar_flare_verification"
+    },
+    {
+      "quote": "Yesterday’s hourly day-ahead demand forecast for today",
+      "location": "Daily files, p. 2",
+      "source": "EIA-930 transmittal instructions",
+      "url": "https://www.eia.gov/survey/form/eia_930/instructions.pdf",
+      "archived_file": "acquisition/eia930/docs/EIA930_instructions.pdf"
+    }
   ]
 }

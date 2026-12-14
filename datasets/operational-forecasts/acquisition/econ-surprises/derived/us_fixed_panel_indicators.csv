@@ -1,0 +1,252 @@
+indicator_id
+FF:AUD:Building Approvals m/m
+FF:AUD:CPI q/q
+FF:AUD:Cash Rate
+FF:AUD:Company Operating Profits q/q
+FF:AUD:Construction Work Done q/q
+FF:AUD:Current Account
+FF:AUD:Employment Change
+FF:AUD:GDP q/q
+FF:AUD:Goods Trade Balance
+FF:AUD:Import Prices q/q
+FF:AUD:PPI q/q
+FF:AUD:Private Capital Expenditure q/q
+FF:AUD:Private Sector Credit m/m
+FF:AUD:Retail Sales m/m
+FF:AUD:Trimmed Mean CPI q/q
+FF:AUD:Unemployment Rate
+FF:AUD:Wage Price Index q/q
+FF:CAD:Building Permits m/m
+FF:CAD:CPI m/m
+FF:CAD:Capacity Utilization Rate
+FF:CAD:Core Retail Sales m/m
+FF:CAD:Current Account
+FF:CAD:Employment Change
+FF:CAD:Foreign Securities Purchases
+FF:CAD:GDP m/m
+FF:CAD:Housing Starts
+FF:CAD:IPPI m/m
+FF:CAD:Ivey PMI
+FF:CAD:Labor Productivity q/q
+FF:CAD:Manufacturing Sales m/m
+FF:CAD:NHPI m/m
+FF:CAD:Overnight Rate
+FF:CAD:RMPI m/m
+FF:CAD:Retail Sales m/m
+FF:CAD:Trade Balance
+FF:CAD:Unemployment Rate
+FF:CAD:Wholesale Sales m/m
+FF:CHF:CPI m/m
+FF:CHF:GDP q/q
+FF:CHF:KOF Economic Barometer
+FF:CHF:Manufacturing PMI
+FF:CHF:PPI m/m
+FF:CHF:Retail Sales y/y
+FF:CHF:SECO Consumer Climate
+FF:CHF:Trade Balance
+FF:CHF:Unemployment Rate
+FF:CNY:CPI y/y
+FF:CNY:Fixed Asset Investment ytd/y
+FF:CNY:GDP q/y
+FF:CNY:Industrial Production y/y
+FF:CNY:M2 Money Supply y/y
+FF:CNY:PPI y/y
+FF:CNY:Retail Sales y/y
+FF:CNY:USD-Denominated Trade Balance
+FF:EUR:Belgian NBB Business Climate
+FF:EUR:CPI Flash Estimate y/y
+FF:EUR:Consumer Confidence
+FF:EUR:Current Account
+FF:EUR:Final CPI y/y
+FF:EUR:Final Core CPI y/y
+FF:EUR:Final Manufacturing PMI
+FF:EUR:Final Services PMI
+FF:EUR:Flash GDP q/q
+FF:EUR:Flash Manufacturing PMI
+FF:EUR:Flash Services PMI
+FF:EUR:French Consumer Spending m/m
+FF:EUR:French Final CPI m/m
+FF:EUR:French Final Manufacturing PMI
+FF:EUR:French Final Private Payrolls q/q
+FF:EUR:French Final Services PMI
+FF:EUR:French Flash Manufacturing PMI
+FF:EUR:French Flash Services PMI
+FF:EUR:French Industrial Production m/m
+FF:EUR:French Prelim GDP q/q
+FF:EUR:French Prelim Private Payrolls q/q
+FF:EUR:French Trade Balance
+FF:EUR:German Factory Orders m/m
+FF:EUR:German Final CPI m/m
+FF:EUR:German Final GDP q/q
+FF:EUR:German Final Manufacturing PMI
+FF:EUR:German Final Services PMI
+FF:EUR:German Flash Manufacturing PMI
+FF:EUR:German Flash Services PMI
+FF:EUR:German GfK Consumer Climate
+FF:EUR:German Import Prices m/m
+FF:EUR:German Industrial Production m/m
+FF:EUR:German PPI m/m
+FF:EUR:German Prelim CPI m/m
+FF:EUR:German Prelim GDP q/q
+FF:EUR:German Retail Sales m/m
+FF:EUR:German Trade Balance
+FF:EUR:German Unemployment Change
+FF:EUR:German WPI m/m
+FF:EUR:German ZEW Economic Sentiment
+FF:EUR:German ifo Business Climate
+FF:EUR:Industrial Production m/m
+FF:EUR:Italian Industrial Production m/m
+FF:EUR:Italian Manufacturing PMI
+FF:EUR:Italian Prelim CPI m/m
+FF:EUR:Italian Prelim GDP q/q
+FF:EUR:Italian Quarterly Unemployment Rate
+FF:EUR:Italian Retail Sales m/m
+FF:EUR:Italian Services PMI
+FF:EUR:Italian Trade Balance
+FF:EUR:M3 Money Supply y/y
+FF:EUR:Main Refinancing Rate
+FF:EUR:PPI m/m
+FF:EUR:Private Loans y/y
+FF:EUR:Retail Sales m/m
+FF:EUR:Revised GDP q/q
+FF:EUR:Sentix Investor Confidence
+FF:EUR:Spanish Flash GDP q/q
+FF:EUR:Spanish Unemployment Rate
+FF:EUR:Trade Balance
+FF:EUR:Unemployment Rate
+FF:EUR:ZEW Economic Sentiment
+FF:GBP:Average Earnings Index 3m/y
+FF:GBP:CBI Industrial Order Expectations
+FF:GBP:CBI Realized Sales
+FF:GBP:CPI y/y
+FF:GBP:Claimant Count Change
+FF:GBP:Construction PMI
+FF:GBP:Core CPI y/y
+FF:GBP:Current Account
+FF:GBP:Final GDP q/q
+FF:GBP:Final Manufacturing PMI
+FF:GBP:Final Services PMI
+FF:GBP:GfK Consumer Confidence
+FF:GBP:Goods Trade Balance
+FF:GBP:Halifax HPI m/m
+FF:GBP:Housing Equity Withdrawal q/q
+FF:GBP:Index of Services 3m/3m
+FF:GBP:Industrial Production m/m
+FF:GBP:M4 Money Supply m/m
+FF:GBP:Manufacturing Production m/m
+FF:GBP:Mortgage Approvals
+FF:GBP:Nationwide HPI m/m
+FF:GBP:Net Lending to Individuals m/m
+FF:GBP:Official Bank Rate
+FF:GBP:PPI Input m/m
+FF:GBP:PPI Output m/m
+FF:GBP:Prelim Business Investment q/q
+FF:GBP:Prelim GDP q/q
+FF:GBP:Public Sector Net Borrowing
+FF:GBP:RICS House Price Balance
+FF:GBP:RPI y/y
+FF:GBP:Retail Sales m/m
+FF:GBP:Revised Business Investment q/q
+FF:GBP:Unemployment Rate
+FF:JPY:Average Cash Earnings y/y
+FF:JPY:BSI Manufacturing Index
+FF:JPY:Capital Spending q/y
+FF:JPY:Consumer Confidence
+FF:JPY:Core Machinery Orders m/m
+FF:JPY:Current Account
+FF:JPY:Economy Watchers Sentiment
+FF:JPY:Final GDP Price Index y/y
+FF:JPY:Final GDP q/q
+FF:JPY:Household Spending y/y
+FF:JPY:Housing Starts y/y
+FF:JPY:Leading Indicators
+FF:JPY:M2 Money Stock y/y
+FF:JPY:Monetary Base y/y
+FF:JPY:National Core CPI y/y
+FF:JPY:PPI y/y
+FF:JPY:Prelim GDP Price Index y/y
+FF:JPY:Prelim GDP q/q
+FF:JPY:Prelim Industrial Production m/m
+FF:JPY:Retail Sales y/y
+FF:JPY:Revised Industrial Production m/m
+FF:JPY:SPPI y/y
+FF:JPY:Tankan Manufacturing Index
+FF:JPY:Tankan Non-Manufacturing Index
+FF:JPY:Tertiary Industry Activity m/m
+FF:JPY:Tokyo Core CPI y/y
+FF:JPY:Trade Balance
+FF:JPY:Unemployment Rate
+FF:NZD:CPI q/q
+FF:NZD:Current Account
+FF:NZD:Employment Change q/q
+FF:NZD:GDP q/q
+FF:NZD:Labor Cost Index q/q
+FF:NZD:Official Cash Rate
+FF:NZD:Overseas Trade Index q/q
+FF:NZD:PPI Input q/q
+FF:NZD:PPI Output q/q
+FF:NZD:Retail Sales q/q
+FF:NZD:Trade Balance
+FF:NZD:Unemployment Rate
+FF:USD:ADP Non-Farm Employment Change
+FF:USD:Advance GDP Price Index q/q
+FF:USD:Average Hourly Earnings m/m
+FF:USD:Building Permits
+FF:USD:CPI y/y
+FF:USD:Chicago PMI
+FF:USD:Core Durable Goods Orders m/m
+FF:USD:Core PCE Price Index m/m
+FF:USD:Core Retail Sales m/m
+FF:USD:Crude Oil Inventories
+FF:USD:Current Account
+FF:USD:Empire State Manufacturing Index
+FF:USD:Employment Cost Index q/q
+FF:USD:Existing Home Sales
+FF:USD:Final GDP Price Index q/q
+FF:USD:Final Wholesale Inventories m/m
+FF:USD:HPI m/m
+FF:USD:ISM Manufacturing Prices
+FF:USD:ISM Services PMI
+FF:USD:Import Prices m/m
+FF:USD:NAHB Housing Market Index
+FF:USD:Natural Gas Storage
+FF:USD:Pending Home Sales m/m
+FF:USD:Philly Fed Manufacturing Index
+FF:USD:Prelim GDP Price Index q/q
+FF:USD:Prelim Nonfarm Productivity q/q
+FF:USD:Prelim Unit Labor Costs q/q
+FF:USD:RCM/TIPP Economic Optimism
+FF:USD:Revised Nonfarm Productivity q/q
+FF:USD:Revised Unit Labor Costs q/q
+FF:USD:Richmond Manufacturing Index
+FF:USD:S&P/CS Composite-20 HPI y/y
+FF:USD:TIC Long-Term Purchases
+US:BUSINESS_INVENTORIES_MM
+US:CAPACITY_UTILIZATION
+US:CB_CONSUMER_CONFIDENCE
+US:CONSTRUCTION_SPENDING_MM
+US:CONSUMER_CREDIT
+US:CORE_CPI_MM
+US:CORE_PPI_MM
+US:CPI_MM
+US:DURABLE_GOODS_MM
+US:FACTORY_ORDERS_MM
+US:FEDERAL_BUDGET
+US:GDP_ADVANCE
+US:GDP_FINAL
+US:GDP_PRELIM
+US:HOUSING_STARTS
+US:INDUSTRIAL_PRODUCTION_MM
+US:INITIAL_CLAIMS
+US:ISM_MANUFACTURING
+US:LEADING_INDEX_MM
+US:NEW_HOME_SALES
+US:NONFARM_PAYROLLS
+US:PERSONAL_INCOME_MM
+US:PERSONAL_SPENDING_MM
+US:PPI_MM
+US:RETAIL_SALES_MM
+US:TRADE_BALANCE
+US:UMICH_SENTIMENT_FINAL
+US:UMICH_SENTIMENT_PRELIM
+US:UNEMPLOYMENT_RATE
