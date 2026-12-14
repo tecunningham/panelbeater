@@ -257,9 +257,9 @@ function renderLabEciZoom(container, labName, meta, models, params) {
         marginLeft: 58,
         marginRight: 20,
         marginTop: 14,
-        marginBottom: 34,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Release date" },
+        x: { type: "utc", label: "Release date", labelAnchor: "center" },
         y: { label: "ECI score", labelAnchor: "center" },
         marks,
       });
@@ -342,9 +342,9 @@ function renderLabDomainsZoom(container, labName, meta, scores, params) {
         marginLeft: 62,
         marginRight: 20,
         marginTop: 14,
-        marginBottom: 34,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Release date" },
+        x: { type: "utc", label: "Release date", labelAnchor: "center" },
         y: yConfig,
         marks: [
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),

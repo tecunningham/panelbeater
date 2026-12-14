@@ -255,6 +255,9 @@ function runMetaPool(rows, { field, seField, rho = 0.5 }) {
 
   const kClusters = units.length;
   const kContrasts = usable.length;
+  const paperIds = Array.from(new Set(usable.map((r) => r.paper_id).filter(Boolean))).sort();
+  const nStudies = paperIds.length;
+  const nExperiments = new Set(usable.map((r) => r.experiment_id || `${r.paper_id}:${r.experiment || ""}`)).size;
   const wFE = units.map((u) => 1 / u.v);
   const sumW = d3.sum(wFE);
   const feEst = d3.sum(units, (u, i) => wFE[i] * u.y) / sumW;
@@ -264,6 +267,9 @@ function runMetaPool(rows, { field, seField, rho = 0.5 }) {
 
   if (kClusters === 1) {
     return {
+      nStudies,
+      nExperiments,
+      paperIds,
       kContrasts,
       kClusters,
       nDedup: totalN,
@@ -293,6 +299,9 @@ function runMetaPool(rows, { field, seField, rho = 0.5 }) {
   const reSe = Math.sqrt(1 / sumWRE);
 
   return {
+    nStudies,
+    nExperiments,
+    paperIds,
     kContrasts,
     kClusters,
     nDedup: totalN,
@@ -888,7 +897,7 @@ async function renderTimeSeriesView(container, params) {
       marginTop: 22,
       marginLeft: 62,
       marginRight: 20,
-      marginBottom: 42,
+      marginBottom: 52,
       style: plotStyle(false),
       grid: true,
       x: {
@@ -897,6 +906,7 @@ async function renderTimeSeriesView(container, params) {
           state.xaxis === "exp"
             ? "Experiment exposure date (never publication date; horizontal bars = fieldwork range)"
             : "Model release date",
+        labelAnchor: "center",
       },
       y: { label: yLabel, labelAnchor: "center", domain: [yMin - yPad, yMax + yPad], nice: true },
       marks,
@@ -1183,7 +1193,7 @@ async function renderModelComparisonView(container, params) {
       height: 440,
       marginLeft: 62,
       marginRight: 28,
-      marginBottom: 42,
+      marginBottom: 52,
       style: plotStyle(false),
       grid: true,
       x: {
@@ -1192,6 +1202,7 @@ async function renderModelComparisonView(container, params) {
           state.xmode === "release"
             ? "Model release date (lines connect ONLY models evaluated under the exact same protocol)"
             : "Epoch Capabilities Index (ECI; joined from /datasets/eci-frontier/models.csv)",
+        labelAnchor: "center",
       },
       y: {
         label:
@@ -1660,8 +1671,9 @@ async function renderAggregationsView(container, params) {
     for (const sec of sections.slice(0, 3)) {
       for (const it of sec.items) {
         if (it.pool) {
+          const studyTag = `${it.pool.nStudies} ${it.pool.nStudies === 1 ? "study" : "studies"}`;
           flatItems.push({
-            label: `${sec.title.startsWith("2.") ? "Neutral: " : sec.title.startsWith("3.") ? "Human: " : ""}${it.label}`,
+            label: `${sec.title.startsWith("2.") ? "Neutral: " : sec.title.startsWith("3.") ? "Human: " : ""}${it.label} · ${studyTag}`,
             comp: it.comp,
             ...it.pool,
           });
@@ -1675,7 +1687,7 @@ async function renderAggregationsView(container, params) {
     const dec = opts.unit === "SD" ? 3 : 2;
     for (const sec of sections) {
       if (!sec.items.length) continue;
-      tbody.appendChild(el("tr", { class: "group-row" }, el("td", { colspan: 8 }, sec.title)));
+      tbody.appendChild(el("tr", { class: "group-row" }, el("td", { colspan: 9 }, sec.title)));
       for (const it of sec.items) {
         const p = it.pool;
         if (!p) {
@@ -1684,6 +1696,7 @@ async function renderAggregationsView(container, params) {
               "tr",
               {},
               el("td", {}, it.label),
+              el("td", { class: "num" }, "0"),
               el("td", { class: "num" }, "0"),
               el("td", { class: "num" }, "—"),
               el("td", { class: "num" }, "—"),
@@ -1700,6 +1713,11 @@ async function renderAggregationsView(container, params) {
             "tr",
             { class: sec.title.startsWith("1.") ? "pool-row" : "" },
             el("td", {}, it.label),
+            el(
+              "td",
+              { class: "num", title: `${p.nStudies} ${p.nStudies === 1 ? "paper" : "papers"}, ${p.nExperiments} ${p.nExperiments === 1 ? "experiment" : "experiments"}: ${p.paperIds.join(", ")}` },
+              `${p.nStudies} (${p.nExperiments})`
+            ),
             el("td", { class: "num" }, `${p.kContrasts} / ${p.kClusters}`),
             el("td", { class: "num" }, fmtInt(p.nDedup)),
             el("td", { class: "num" }, `${fmtNum(p.fe, dec, true)} [${fmtNum(p.feLo, dec)}, ${fmtNum(p.feHi, dec)}]`),
@@ -1725,6 +1743,7 @@ async function renderAggregationsView(container, params) {
               "tr",
               {},
               el("th", {}, "Estimand / Stratum"),
+              el("th", { class: "num", title: "Distinct papers (studies) and distinct experiments contributing valid estimates (hover cell for paper list)" }, "Studies (exp)"),
               el("th", { class: "num", title: "Total contrasts / independent sample clusters after collapsing overlapping_sample_id" }, "k (rows/clust)"),
               el("th", { class: "num", title: "Deduplicated N (max N per overlapping_sample_id cluster)" }, "N (dedup)"),
               el("th", { class: "num" }, `Fixed-Effects (${opts.unit})`),
@@ -1746,12 +1765,12 @@ async function renderAggregationsView(container, params) {
     return Plot.plot({
       width,
       height: Math.max(240, flatItems.length * 25 + 64),
-      marginLeft: 270,
+      marginLeft: 325,
       marginRight: 30,
-      marginBottom: 38,
+      marginBottom: 40,
       style: plotStyle(false),
       grid: true,
-      x: { label: `DerSimonian-Laird Random-Effects pooled estimate (${opts.unit}, 95% CI)` },
+      x: { label: `DerSimonian-Laird Random-Effects pooled estimate (${opts.unit}, 95% CI)`, labelAnchor: "center" },
       y: { label: null, domain: flatItems.map((d) => d.label) },
       marks: [
         Plot.ruleX([0], { stroke: theme.ink, strokeOpacity: 0.45, strokeDasharray: "4,3" }),
@@ -1771,7 +1790,7 @@ async function renderAggregationsView(container, params) {
           r: 5.5,
           tip: true,
           title: (d) =>
-            `${d.label}\nRE: ${fmtNum(d.re, dec, true)} [${fmtNum(d.reLo, dec)}, ${fmtNum(d.reHi, dec)}] ${opts.unit}\nFE: ${fmtNum(d.fe, dec, true)} [${fmtNum(d.feLo, dec)}, ${fmtNum(d.feHi, dec)}]\nk=${d.kContrasts} (${d.kClusters} clusters), N=${fmtInt(d.nDedup)}, I²=${d.i2.toFixed(1)}%`,
+            `${d.label}\nRE: ${fmtNum(d.re, dec, true)} [${fmtNum(d.reLo, dec)}, ${fmtNum(d.reHi, dec)}] ${opts.unit}\nFE: ${fmtNum(d.fe, dec, true)} [${fmtNum(d.feLo, dec)}, ${fmtNum(d.feHi, dec)}]\nStudies: ${d.nStudies} ${d.nStudies === 1 ? "paper" : "papers"} (${d.nExperiments} exp.) — ${d.paperIds.join(", ")}\nk=${d.kContrasts} (${d.kClusters} clusters), N=${fmtInt(d.nDedup)}, I²=${d.i2.toFixed(1)}%`,
         }),
       ],
     });
@@ -1835,7 +1854,7 @@ async function renderAggregationsView(container, params) {
   });
 
   container.appendChild(frame.element);
-  container.appendChild(el("div", { class: "pers-subhead" }, "Full Stratified Meta-Analysis Table (k, deduplicated N, FE, RE, I², τ², Cochran Q)"));
+  container.appendChild(el("div", { class: "pers-subhead" }, "Full Stratified Meta-Analysis Table (Studies, k, deduplicated N, FE, RE, I², τ², Cochran Q)"));
   container.appendChild(tableHost);
 }
 
@@ -1961,6 +1980,7 @@ async function renderPersistenceView(container, params) {
         type: state.xscale === "sqrt" ? "sqrt" : "linear",
         domain: [0, 325],
         label: `Days elapsed since intervention (${state.xscale === "sqrt" ? "square-root scale" : "linear scale"})`,
+        labelAnchor: "center",
       },
       y: {
         label:

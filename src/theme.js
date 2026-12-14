@@ -118,7 +118,11 @@ export function plotStyle(compact = false) {
   };
 }
 
-/** Default y-axis orientation: rotated upward-reading label along the left axis (see STYLE.md). */
+/** Default axis label anchors: centered x-axis and upward-reading rotated y-axis (see STYLE.md). */
+export const X_AXIS_DEFAULTS = Object.freeze({
+  labelAnchor: "center",
+});
+
 export const Y_AXIS_DEFAULTS = Object.freeze({
   labelAnchor: "center",
 });

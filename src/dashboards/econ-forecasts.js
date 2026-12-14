@@ -427,7 +427,7 @@ function renderTimelineTab(bundle, params) {
     const marginLeft = 64;
     const marginRight = 24;
     const marginTop = 20;
-    const marginBottom = 42;
+    const marginBottom = 52;
 
     const minDate = state.include2017
       ? new Date(Date.UTC(2017, 0, 1))
@@ -655,6 +655,7 @@ function renderTimelineTab(bundle, params) {
         type: "utc",
         domain: [minDate, maxDate],
         label: "Publication date",
+        labelAnchor: "center",
         grid: true,
       },
       y: isLog
@@ -1111,6 +1112,7 @@ function renderBreakdownsTab(bundle, params) {
             ticks: [0.1, 0.3, 1, 3, 10, 30],
             tickFormat: (d) => `${d}%`,
             label: "Excess annual growth from AI (+pp/yr, log scale)",
+            labelAnchor: "center",
             grid: true,
           }
         : {
@@ -1118,6 +1120,7 @@ function renderBreakdownsTab(bundle, params) {
             domain: xDomain,
             tickFormat: (d) => `+${d}%`,
             label: "Excess annual growth from AI (+pp/yr)",
+            labelAnchor: "center",
             grid: true,
           },
       y: {

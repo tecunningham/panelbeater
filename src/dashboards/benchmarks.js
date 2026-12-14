@@ -302,9 +302,9 @@ async function renderEciTab(container, params) {
           marginLeft: 60,
           marginRight: 20,
           marginTop: 14,
-          marginBottom: 34,
+          marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", label: "Model release date" },
+          x: { type: "utc", label: "Model release date", labelAnchor: "center" },
           y: yAxis,
           marks: [
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
@@ -463,9 +463,9 @@ async function renderEciTab(container, params) {
         marginLeft: 62,
         marginRight: 62,
         marginTop: 14,
-        marginBottom: 34,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Model release date" },
+        x: { type: "utc", label: "Model release date", labelAnchor: "center" },
         y: { domain: yDomain, axis: null },
         marks,
       });
@@ -939,9 +939,9 @@ async function renderIndicesTab(container, params) {
         marginLeft: 60,
         marginRight: state.showPiecewise ? 188 : 148,
         marginTop: 18,
-        marginBottom: 40,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", domain: [minDate, new Date(maxDateMs + 42 * 86400e3)], label: "Model release / evaluation date" },
+        x: { type: "utc", domain: [minDate, new Date(maxDateMs + 42 * 86400e3)], label: "Model release / evaluation date", labelAnchor: "center" },
         y: {
           label: state.scale === "aligned" ? "Capability score (ECI-aligned scale)" : "Capability score (native ECI scale)",
           labelAnchor: "center",
@@ -1107,7 +1107,7 @@ async function renderIndicesTab(container, params) {
           marginBottom: 40,
           style: plotStyle(),
           fx: { domain: targets.map((t) => panelLabels[t]), label: null, padding: 0.08 },
-          x: { domain: [lo, hi], label: "Epoch ECI score", grid: true, ticks: 5 },
+          x: { domain: [lo, hi], label: "Epoch ECI score", labelAnchor: "center", grid: true, ticks: 5 },
           y: { domain: [lo, hi], label: "Comparison index (ECI-aligned)", labelAnchor: "center", grid: true, ticks: 5 },
           marks: [
             Plot.frame({ stroke: theme.lineSoft }),
@@ -1193,7 +1193,7 @@ async function renderIndicesTab(container, params) {
         marginTop: 18,
         marginBottom: 42,
         style: plotStyle(),
-        x: { domain: [lo, hi], label: `${INDEX_META[state.scatterX].label} (ECI-aligned)`, grid: true },
+        x: { domain: [lo, hi], label: `${INDEX_META[state.scatterX].label} (ECI-aligned)`, labelAnchor: "center", grid: true },
         y: { domain: [lo, hi], label: `${INDEX_META[state.scatterY].label} (ECI-aligned)`, labelAnchor: "center", grid: true },
         marks: [
           Plot.line(
@@ -1613,7 +1613,7 @@ async function renderIndicesTab(container, params) {
           marginTop: 14,
           marginBottom: 38,
           style: plotStyle(),
-          x: { domain: [0, Math.ceil(q1Max / 5) * 5 + 4], label: "Frontier pace (ECI-aligned pts/yr)", grid: true },
+          x: { domain: [0, Math.ceil(q1Max / 5) * 5 + 4], label: "Frontier pace (ECI-aligned pts/yr)", labelAnchor: "center", grid: true },
           y: { domain: yOrder1, label: null },
           marks: [
             Plot.ruleY(yOrder1, { stroke: theme.lineSoft }),
@@ -1676,7 +1676,7 @@ async function renderIndicesTab(container, params) {
           marginTop: 14,
           marginBottom: 38,
           style: plotStyle(),
-          x: { domain: [-q2Abs, q2Abs], label: `Mean (Index − ECI) in ECI pts (${useOls ? "OLS-aligned" : "native ECI-anchor"})`, grid: true },
+          x: { domain: [-q2Abs, q2Abs], label: `Mean (Index − ECI) in ECI pts (${useOls ? "OLS-aligned" : "native ECI-anchor"})`, labelAnchor: "center", grid: true },
           y: { domain: yOrder2, label: null },
           marks: [
             Plot.ruleX([0], { stroke: theme.ink, strokeWidth: 1.2, strokeOpacity: 0.7 }),
@@ -1804,10 +1804,10 @@ async function renderIndicesTab(container, params) {
           marginLeft: 58,
           marginRight: 18,
           marginTop: 32,
-          marginBottom: 42,
+          marginBottom: 52,
           style: plotStyle(),
           fx: { domain: q3Indices.map((i) => q3PanelNames[i]), label: null, padding: 0.08 },
-          x: { type: "utc", label: "Model release date", grid: true, ticks: 4 },
+          x: { type: "utc", label: "Model release date", labelAnchor: "center", grid: true, ticks: 4 },
           y: { domain: [-yMax3, yMax3], label: "Score diff: Index − ECI (pts)", labelAnchor: "center", grid: true },
           marks: [
             Plot.frame({ stroke: theme.lineSoft }),
@@ -2454,9 +2454,9 @@ async function renderTimeHorizonTab(container, params) {
           marginLeft: 66,
           marginRight: 165,
           marginTop: 18,
-          marginBottom: 44,
+          marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", label: "Model release / evaluation date" },
+          x: { type: "utc", label: "Model release / evaluation date", labelAnchor: "center" },
           y: isLog
             ? {
                 type: "log",
@@ -2679,7 +2679,7 @@ async function renderTimeHorizonTab(container, params) {
           marginTop: 10,
           marginBottom: 38,
           style: plotStyle(),
-          x: { domain: [0, maxMo], label: "Doubling time (months — shorter = faster progress)", grid: true },
+          x: { domain: [0, maxMo], label: "Doubling time (months — shorter = faster progress)", labelAnchor: "center", grid: true },
           y: { domain: yOrder, label: null },
           marks: [
             Plot.barX(barItems, {
@@ -2998,9 +2998,9 @@ async function renderPerplexityTab(container, params) {
           marginLeft: 56,
           marginRight: 88,
           marginTop: 14,
-          marginBottom: 38,
+          marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", domain: [new Date("2022-01-01T00:00:00Z"), new Date("2027-02-01T00:00:00Z")], label: "Release / evaluation date", grid: true },
+          x: { type: "utc", domain: [new Date("2022-01-01T00:00:00Z"), new Date("2027-02-01T00:00:00Z")], label: "Release / evaluation date", labelAnchor: "center", grid: true },
           y: {
             domain: [0.7, 1.01],
             reverse: state.invertY,
@@ -3090,9 +3090,9 @@ async function renderPerplexityTab(container, params) {
           marginLeft: 56,
           marginRight: 92,
           marginTop: 14,
-          marginBottom: 38,
+          marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", domain: [new Date("2023-01-01T00:00:00Z"), new Date("2027-02-01T00:00:00Z")], label: "Release / evaluation date", grid: true },
+          x: { type: "utc", domain: [new Date("2023-01-01T00:00:00Z"), new Date("2027-02-01T00:00:00Z")], label: "Release / evaluation date", labelAnchor: "center", grid: true },
           y: {
             domain: [0.218, 0.32],
             reverse: state.invertY,
@@ -3327,7 +3327,7 @@ async function renderPerplexityTab(container, params) {
           marginTop: 14,
           marginBottom: 42,
           style: plotStyle(),
-          x: { reverse: true, label: "OpenAI code log-perplexity (right = lower loss)", grid: true },
+          x: { reverse: true, label: "OpenAI code log-perplexity (right = lower loss)", labelAnchor: "center", grid: true },
           y: { label: "Epoch ECI score", labelAnchor: "center", grid: true },
           marks: [
             Plot.line(oaiMatched, { x: "ppl", y: "eci", stroke: getLabColor("OpenAI"), strokeWidth: 1.6, strokeOpacity: 0.45 }),
@@ -3376,7 +3376,7 @@ async function renderPerplexityTab(container, params) {
           marginTop: 14,
           marginBottom: 42,
           style: plotStyle(),
-          x: { reverse: true, label: "Anthropic codebase loss (right = lower loss)", grid: true },
+          x: { reverse: true, label: "Anthropic codebase loss (right = lower loss)", labelAnchor: "center", grid: true },
           y: { label: "Anthropic AECI score", labelAnchor: "center", grid: true },
           marks: [
             Plot.line(antMFr, { x: "loss", y: "aeci", stroke: antCol, strokeWidth: 1.6, strokeOpacity: 0.45 }),

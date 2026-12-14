@@ -314,9 +314,9 @@ async function renderRevenueTab(container, params) {
         marginLeft: 72,
         marginRight: 30,
         marginTop: 18,
-        marginBottom: 40,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Date", grid: true },
+        x: { type: "utc", label: "Date", labelAnchor: "center", grid: true },
         y: isLog
           ? { type: "log", domain: [0.5, Math.max(150, ...rows.map((r) => r.val)) * 1.4], ticks: [1, 3, 10, 30, 100, 300], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B, log)", labelAnchor: "center", grid: true }
           : { domain: [0, Math.max(...rows.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B)", labelAnchor: "center", grid: true },
@@ -433,9 +433,9 @@ async function renderCapexTab(container, params) {
           marginLeft: 66,
           marginRight: 30,
           marginTop: 18,
-          marginBottom: 40,
+          marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", label: "Date", grid: true },
+          x: { type: "utc", label: "Date", labelAnchor: "center", grid: true },
           y: { type: "log", ticks: [1, 3, 10, 30, 100, 300, 600], tickFormat: (d) => `$${d}B`, label: "Annualized rate ($B, log)", labelAnchor: "center", grid: true },
           marks: [
             Plot.line(topline, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.2 }),
@@ -505,9 +505,9 @@ async function renderCapexTab(container, params) {
         marginLeft: 66,
         marginRight: 28,
         marginTop: 18,
-        marginBottom: 40,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Quarter end", grid: true },
+        x: { type: "utc", label: "Quarter end", labelAnchor: "center", grid: true },
         y: { tickFormat: (d) => `$${d}B`, label: yLabel, labelAnchor: "center", grid: true },
         marks,
       });
@@ -566,9 +566,9 @@ async function renderValuationsTab(container, params) {
         marginLeft: 80,
         marginRight: 28,
         marginTop: 18,
-        marginBottom: 40,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Round / disclosure date", grid: true },
+        x: { type: "utc", label: "Round / disclosure date", labelAnchor: "center", grid: true },
         y: isLog
           ? { type: "log", domain: [0.5, Math.max(1000, ...valuations.map((r) => r.val)) * 1.5], ticks: [1, 3, 10, 30, 100, 300, 1000], tickFormat: (d) => `$${d}B`, label: "Post-money valuation ($B, log)", labelAnchor: "center", grid: true }
           : { domain: [0, Math.max(...valuations.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Post-money valuation ($B)", labelAnchor: "center", grid: true },
@@ -710,9 +710,9 @@ async function renderInferenceCostsTab(container, params) {
         marginLeft: 64,
         marginRight: 28,
         marginTop: 18,
-        marginBottom: 40,
+        marginBottom: 52,
         style: plotStyle(),
-        x: state.xMode === "eci" ? { label: "Epoch ECI score" } : { type: "utc", label: "Model release date" },
+        x: state.xMode === "eci" ? { label: "Epoch ECI score", labelAnchor: "center" } : { type: "utc", label: "Model release date", labelAnchor: "center" },
         y: { type: "log", label: "Relative benchmark-run cost index (log scale)", labelAnchor: "center" },
         marks,
       });

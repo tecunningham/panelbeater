@@ -178,7 +178,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         marginTop: 18,
         marginBottom: 40,
         style: plotStyle(),
-        x: { label: "Year", tickFormat: (d) => String(Math.round(d)), grid: true },
+        x: { label: "Year", labelAnchor: "center", tickFormat: (d) => String(Math.round(d)), grid: true },
         y: {
           type: useLog ? "log" : "linear",
           reverse: invertDown,
@@ -590,9 +590,9 @@ async function renderCyberTab(container, params) {
             marginLeft: 60,
             marginRight: 18,
             marginTop: 14,
-            marginBottom: 34,
+            marginBottom: 52,
             style: plotStyle(),
-            x: { type: "utc", label: "Quarter" },
+            x: { type: "utc", label: "Quarter", labelAnchor: "center" },
             y: { label: "Cumulative vulnerabilities disclosed", labelAnchor: "center" },
             marks: [
               Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
@@ -634,9 +634,9 @@ async function renderCyberTab(container, params) {
           marginLeft: 60,
           marginRight: 18,
           marginTop: 14,
-          marginBottom: 34,
+          marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", label: "Quarter" },
+          x: { type: "utc", label: "Quarter", labelAnchor: "center" },
           y: { label: "Cumulative vulnerabilities disclosed", labelAnchor: "center" },
           color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
           marks: [
@@ -675,9 +675,9 @@ async function renderCyberTab(container, params) {
           marginLeft: 58,
           marginRight: 18,
           marginTop: 14,
-          marginBottom: 34,
+          marginBottom: 52,
           style: plotStyle(),
-          x: { type: "utc", label: "Quarter" },
+          x: { type: "utc", label: "Quarter", labelAnchor: "center" },
           y: { label: "Vulnerabilities disclosed / quarter", labelAnchor: "center" },
           marks: [
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
@@ -704,9 +704,9 @@ async function renderCyberTab(container, params) {
         marginLeft: 58,
         marginRight: 18,
         marginTop: 14,
-        marginBottom: 34,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Quarter" },
+        x: { type: "utc", label: "Quarter", labelAnchor: "center" },
         y: { label: "Vulnerabilities disclosed / quarter", labelAnchor: "center" },
         color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
         marks: [
@@ -802,9 +802,9 @@ async function renderMathProblemsTab(container, params) {
         marginLeft: 62,
         marginRight: 20,
         marginTop: 16,
-        marginBottom: 36,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Snapshot date" },
+        x: { type: "utc", label: "Snapshot date", labelAnchor: "center" },
         y: {
           label: state.mode === "counts" ? "Problems (cumulative stock)" : "Share of catalogued problems (%)",
           labelAnchor: "center",
@@ -940,9 +940,9 @@ async function renderOptimizationTab(container, params) {
         marginLeft: 64,
         marginRight: 20,
         marginTop: 14,
-        marginBottom: 34,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Record date" },
+        x: { type: "utc", label: "Record date", labelAnchor: "center" },
         y: {
           type: state.scale,
           label:
@@ -1136,9 +1136,9 @@ async function renderForecastsTab(container, params) {
         marginLeft: 62,
         marginRight: 24,
         marginTop: 18,
-        marginBottom: 40,
+        marginBottom: 52,
         style: plotStyle(),
-        x: { type: "utc", label: "Model release date" },
+        x: { type: "utc", label: "Model release date", labelAnchor: "center" },
         y: {
           reverse: isBrier,
           label: isBrier

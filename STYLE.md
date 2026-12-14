@@ -8,6 +8,15 @@ Visual, editorial, and Observable Plot conventions for all dashboards in `panelb
 
 ## 1. Axes & Labels
 
+- **X-axis labels are centered below the axis by default.** Override Observable Plot's default right-aligned `"Label →"` placement with `labelAnchor: "center"`. Choose `marginBottom` to match tick height: `38–42px` for single-line numeric/categorical ticks, and **`50–52px` for `type: "utc"` date axes** whose two-line ticks (e.g. `Jan` / `2025`) otherwise collide with a centered label:
+  ```js
+  marginBottom: 52, // 50–52px for utc two-line ticks; 38–42px for single-line ticks
+  x: {
+    type: "utc",
+    label: "Model release date",
+    labelAnchor: "center",
+  }
+  ```
 - **Y-axis labels read upwards by default.** On standard vertical-y charts (time series, scatters, log-log plots, vertical bars), rotate the y-axis title `-90°` along the left axis using Observable Plot's centered anchor:
   ```js
   marginLeft: 62, // leave clearance between tick labels and rotated title (typically 56–68px)
@@ -17,10 +26,10 @@ Visual, editorial, and Observable Plot conventions for all dashboards in `panelb
     grid: true,
   }
   ```
-  - Choose `marginLeft` to fit both the widest y-axis tick label and the rotated axis title without collision (roughly `56–60px` for 2–3 character ticks like `0..100` or `1%..99%`; `62–68px` for wider ticks like `$600B`, `16 hr`, or `100K×`).
+  - Choose `marginLeft` to fit both the widest y-axis tick label and the rotated axis title without collision (roughly `56–60px` for 2–3 character ticks like `0..100` or `1%..99%`; `62–68px` for wider ticks like `$600B`, `16 hr`, or `100K×`; `72–80px` for 6-character ticks like `$1000B`).
   - **Sensible exceptions:**
     - Horizontal bar charts, dumbbell charts, and forest plots with categorical y-axes (`y: { label: null }`).
-    - Compact small-multiple facet sparklines that omit y-axis titles (`y: { label: null }`) because the card header already states the metric and units.
+    - Compact small-multiple facet sparklines that omit axis titles (`x: { label: null }`, `y: { label: null }`) because the card header already states the metric and units.
     - Dual-axis or custom-annotated panels where a horizontal top-left label or direct callout is clearer.
 - **Explicit measure names and units.** Both axes should state the concrete underlying quantity (e.g., `"Effective researchers (1971 = 1)"` rather than `"R&D"`, `"Human-equivalent task horizon (p50, log scale)"` rather than `"Score"`).
 - **Log-odds y-axes show percentages.** Never label log-odds ticks with raw logit values (`-2, 0, +2`); use `logitTicks()` and `fmtLogitPct()` from [`src/theme.js`](src/theme.js) so ticks read `1%, 10%, 50%, 90%, 99%`.
