@@ -469,6 +469,37 @@ def fmt_val(v: float) -> str:
     return f"{v:.10g}"
 
 
+DUAL_SUBTITLES = {
+    "15a": "Smallest exponent ω for O(n^ω+o(1)) matrix multiplication",
+    "8a": "Classical zero-free region constant R for ζ(s)",
+    "4a": "Asymptotic cap set capacity constant Λ in F₃ⁿ",
+    "1b": "Minimum overlap constant C_1b",
+    "7a": "Irrationality exponent μ(π)",
+    "94a": "Asymptotic competitive ratio for online bin packing",
+    "43a": "Euclidean Steiner ratio constant",
+    "86a": "Algebraic integer trace constant",
+    "55a": "Leading coefficient on max degree Δ",
+    "9a": "Shannon capacity Θ(C₇)",
+    "5a": "Asymptotic Sidon set size coefficient",
+    "50a": "Provable approximation ratio for Quantum Max Cut",
+    "78a": "Maximum edges / vertices ratio for thrackles",
+    "89a": "Asymptotic Ramsey multiplicity constant for K₄",
+    "11b": "Critical isoperimetric exponent on the Hamming cube",
+    "10c": "Six-standard-deviations discrepancy constant",
+    "1a": "First autocorrelation inequality constant C_1a",
+    "84b": "Real sum-product exponent",
+    "14a": "Smallest state count n with ZFC-independent BB(n)",
+    "19a": "Absolute constant in the Berry–Esseen CLT inequality",
+    "13a": "Infimal convex area covering every unit-length arc",
+}
+
+
+def clean_dual_subtitle(cid: str, raw_subtitle: str) -> str:
+    if cid in DUAL_SUBTITLES:
+        return DUAL_SUBTITLES[cid]
+    return re.sub(r"\s*\((?:lower|higher)\s*=\s*[^)]+\)\s*", " ", raw_subtitle, flags=re.I).strip()
+
+
 def build(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     src = json.loads((HERE / "sources/teorth_optimizationproblems_selected.json").read_text(encoding="utf-8"))
@@ -567,7 +598,7 @@ def build(out_dir: Path) -> None:
             {
                 "constant_id": cid,
                 "title": item["title"],
-                "subtitle": item["subtitle"],
+                "subtitle": clean_dual_subtitle(cid, item["subtitle"]),
                 "side": pri_side,
                 "better": better,
                 "n_verified": len(pri_lv),
