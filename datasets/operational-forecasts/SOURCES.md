@@ -1,6 +1,13 @@
 # Operational forecasting source tracker
 
-Updated 2026-12-14. Candidates came from the supplied shortlist before inspecting trends. Keep entries even if errors rise or stay flat. Only the scored series in data.csv appear in the operational view. See [the source manifest](sources/sources.json) for exact snapshot URLs and hashes.
+Updated 2026-12-14. Candidates came from the supplied shortlist before inspecting trends. Keep entries even if errors rise or stay flat.
+
+**Acquisition status (2026-12-14):** see [acquisition/MANIFEST.md](acquisition/MANIFEST.md), which lists all 54 candidates, including failures. Each source folder under `acquisition/` has a downloader, clean CSVs, error summaries and `NOTES.md`.
+On the dashboard: EIA-930 (seven grids, 2015–2026), GB wind (2016–2026) and NOAA flares (1996–2026).
+Acquired but not yet on the dashboard: all 58 EIA-930 balancing authorities, CDC FluSight, EIA STEO, USDA WASDE, CNRFC river forecasts, AirNow, ENTSO-E/OPSD load (2015–2020), economic surprises (two consensus sources, with a break at 2007) and EPS surprise aggregates.
+Blocked: PJM vintages (free API key), I/B/E/S, FactSet and Estimize (licence), Bloomberg and Econoday (subscription), ENTSO-E API (free token), WPC (GIF charts only).
+
+The table below is the original shortlist and is kept for history.
 
 ## Priority retrievals
 

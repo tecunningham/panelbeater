@@ -1,0 +1,434 @@
+[
+ {
+  "filename": "eia-steo (269 vintage workbooks, not committed)",
+  "url": "https://www.eia.gov/outlooks/steo/archives/<mon><yy>_base.xlsx",
+  "retrieved_at": "2026-12-14",
+  "sha256": null,
+  "bytes": 272887972,
+  "notes": "Per-file sha256 in eia-steo/raw/raw_manifest.csv.gz"
+ },
+ {
+  "filename": "steo outlook.php (archive link list)",
+  "url": "https://www.eia.gov/outlooks/steo/outlook.php",
+  "retrieved_at": "2026-12-14",
+  "sha256": "68da43e5a33699e2e4f9bae84da2f75396f9c5436d7b1f9fd5d3dc541aa98f07",
+  "bytes": 175592,
+  "notes": "Source of the 269 archive links"
+ },
+ {
+  "filename": "opsd time_series_60min_singleindex.csv (not committed)",
+  "url": "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv",
+  "retrieved_at": "2026-12-14",
+  "sha256": "6a7f2bc571314cbf9c321cc03437691cd4be95c3a6f075e60ff99e8035c704c8",
+  "bytes": 130339665,
+  "notes": "OPSD Time series v2020-10-06"
+ },
+ {
+  "filename": "FluSight-forecast-hub sparse checkout (not committed)",
+  "url": "https://github.com/cdcepi/FluSight-forecast-hub@6b60e9795e8a1a2d923ddfd05deb3b6c8c1fdb66",
+  "retrieved_at": "2026-12-14",
+  "sha256": null,
+  "bytes": 331078143,
+  "notes": "Per-file sha256 in flusight/raw/raw_manifest_hub.csv.gz"
+ },
+ {
+  "filename": "Flusight-forecast-data sparse checkout (not committed)",
+  "url": "https://github.com/cdcepi/Flusight-forecast-data@c42804d2507ac590b4d900c28143db289f7d5645",
+  "retrieved_at": "2026-12-14",
+  "sha256": null,
+  "bytes": 45360038,
+  "notes": "Per-file sha256 in flusight/raw/raw_manifest_old.csv.gz"
+ },
+ {
+  "filename": "WASDE .xls releases 2010-2016 (not committed)",
+  "url": "https://esmis.nal.usda.gov/sites/default/release-files/...",
+  "retrieved_at": "2026-12-14",
+  "sha256": null,
+  "bytes": 36636160,
+  "notes": "Per-file sha256 in usda-wasde/raw/raw_manifest_xls.csv.gz"
+ },
+ {
+  "filename": "airnow/scripts/download.sh",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "6dcf1572067ab877794c4d946ad8eb35b2ee172522b0d1f393bc6577415bdcea",
+  "bytes": 732,
+  "notes": "script"
+ },
+ {
+  "filename": "airnow/scripts/process.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "b15df5ec09f74a1e184368c28bd100bfc2f5806c7dead18fff1c61cc2fe9f615",
+  "bytes": 5933,
+  "notes": "script"
+ },
+ {
+  "filename": "airnow/raw/raw_manifest.csv.gz",
+  "url": "derived from https://files.airnowtech.org/airnow/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "34559dfd45e8ba87085f88c5a62c0183e3a557813130480b841ac18bd4076118",
+  "bytes": 276412,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "airnow/data/airnow_monthly_summary.csv",
+  "url": "derived from https://files.airnowtech.org/airnow/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "02cd2a5ce204a961c8c5995dae88cd760829d0558a3ff382bc174cfaf9cc7177",
+  "bytes": 36965,
+  "notes": "processed output"
+ },
+ {
+  "filename": "airnow/data/airnow_nextday_clean_subset.csv.gz",
+  "url": "derived from https://files.airnowtech.org/airnow/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "a12c21752f9d634fa829da3e7012879bca0d10bf120c81f39ff0408938f1bf7d",
+  "bytes": 1141151,
+  "notes": "processed output"
+ },
+ {
+  "filename": "cnrfc/scripts/download.sh",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "36c9ca2d961db8c0604f04f6f01126520d131f1b5d465233b0ac60d99b421d36",
+  "bytes": 663,
+  "notes": "script"
+ },
+ {
+  "filename": "cnrfc/scripts/process.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "892920815cfd29309bcaf4983cbc411f7f93fcf6d0e855224485c5f24e2ec54c",
+  "bytes": 3553,
+  "notes": "script"
+ },
+ {
+  "filename": "cnrfc/raw/raw_manifest.csv.gz",
+  "url": "derived from https://www.cnrfc.noaa.gov/csv/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "443ded0c3707b71cf3107361205c396a8f34978b004026c41fee8825f7098619",
+  "bytes": 255827,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "cnrfc/data/cnrfc_american_clean.csv.gz",
+  "url": "derived from https://www.cnrfc.noaa.gov/csv/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "11c63b0f73d825609024607eaa544b4e023d702318b1a4154c90d93bece0a29d",
+  "bytes": 1579578,
+  "notes": "processed output"
+ },
+ {
+  "filename": "cnrfc/data/cnrfc_monthly_summary.csv",
+  "url": "derived from https://www.cnrfc.noaa.gov/csv/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "6a62ce54d488d6f0c89f7d37183816ebae7d94d652a830a2bf840ad150d7c14f",
+  "bytes": 255393,
+  "notes": "processed output"
+ },
+ {
+  "filename": "cnrfc/data/cnrfc_wateryear_summary.csv",
+  "url": "derived from https://www.cnrfc.noaa.gov/csv/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "fee0e40edfbce4ae1eeef7f7127f4becc495cf4d8761756ceb8d2cc7eaad9311",
+  "bytes": 21896,
+  "notes": "processed output"
+ },
+ {
+  "filename": "eia-steo/scripts/build.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "386137cfae72b327a810f60b532e7fb0e7c2027a9984b33e60972003d4635d4a",
+  "bytes": 5078,
+  "notes": "script"
+ },
+ {
+  "filename": "eia-steo/scripts/download.sh",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "cbff7881e59c5a0e75d7d7a4688719ef1b13498de3c54aa2f6000c7a89a0e831",
+  "bytes": 588,
+  "notes": "script"
+ },
+ {
+  "filename": "eia-steo/scripts/extract.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "9e0ab1a029435d367c2070d22721413cb241c0d235221c62f92ff9c65ed08af1",
+  "bytes": 3835,
+  "notes": "script"
+ },
+ {
+  "filename": "eia-steo/raw/raw_manifest.csv.gz",
+  "url": "derived from https://www.eia.gov/outlooks/steo/archives/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "1bc9c65bec30c772c1a15d69a18576b1a69b55433a7f7155216d2eed97d16d57",
+  "bytes": 13868,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "eia-steo/data/steo_annual_pooled.csv",
+  "url": "derived from https://www.eia.gov/outlooks/steo/archives/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "fc9e7f2e516057645792ae5b1af6faa93e894ee47ef7e0783fd98db63056c04c",
+  "bytes": 3909,
+  "notes": "processed output"
+ },
+ {
+  "filename": "eia-steo/data/steo_annual_summary.csv",
+  "url": "derived from https://www.eia.gov/outlooks/steo/archives/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "f5f8536976f3ca5c0d15695280c29b9ad47f33668df1a950f8f26a074c12c371",
+  "bytes": 80456,
+  "notes": "processed output"
+ },
+ {
+  "filename": "eia-steo/data/steo_clean.csv.gz",
+  "url": "derived from https://www.eia.gov/outlooks/steo/archives/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "c0813ad6da264acdb6f5c8fd5add08fc90418597ee793b63ef78e39fa568bc48",
+  "bytes": 255174,
+  "notes": "processed output"
+ },
+ {
+  "filename": "eia-steo/data/steo_extracted_all_vintages.csv.gz",
+  "url": "derived from https://www.eia.gov/outlooks/steo/archives/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "f099561f126aeeac4f2d7f2ce3799525cfdb7bea869f98ff4d900b46886a811d",
+  "bytes": 1004429,
+  "notes": "processed output"
+ },
+ {
+  "filename": "eia-steo/data/steo_monthly_summary.csv",
+  "url": "derived from https://www.eia.gov/outlooks/steo/archives/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "236f55e06915c98082001e81acd4288509c561c5c6b299d4a4e24e83cf1d80b7",
+  "bytes": 918336,
+  "notes": "processed output"
+ },
+ {
+  "filename": "eia-steo/data/steo_vintage_alignment_check.csv",
+  "url": "derived from https://www.eia.gov/outlooks/steo/archives/",
+  "retrieved_at": "2026-12-14",
+  "sha256": "86583c46f005771f735ff58dfcf2a33813dff2b7642c68dadee578b93ff64458",
+  "bytes": 41106,
+  "notes": "processed output"
+ },
+ {
+  "filename": "flusight/scripts/download.sh",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "db52827997af1ea4b33b3247acf4c9482d5475bbf832cbb232f14469ffe6c84c",
+  "bytes": 901,
+  "notes": "script"
+ },
+ {
+  "filename": "flusight/scripts/process.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "3a09f47c68a5ffba2dc3253617471dce3ac1c534556819e4bdac0c7df39c6729",
+  "bytes": 5955,
+  "notes": "script"
+ },
+ {
+  "filename": "flusight/raw/raw_manifest_hub.csv.gz",
+  "url": "derived from cdcepi FluSight repos",
+  "retrieved_at": "2026-12-14",
+  "sha256": "6a4789be19a28b5b4e54322088d6fb0d8aa4a1505d8e1354a0c384490dfb9e96",
+  "bytes": 10379,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "flusight/raw/raw_manifest_old.csv.gz",
+  "url": "derived from cdcepi FluSight repos",
+  "retrieved_at": "2026-12-14",
+  "sha256": "a7d5f4708b16fc3cd26c825ab113224671979c19a58310e3439ea442b7a5df17",
+  "bytes": 6327,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "flusight/data/flusight_clean.csv.gz",
+  "url": "derived from cdcepi FluSight repos",
+  "retrieved_at": "2026-12-14",
+  "sha256": "150096ddd4dc7d0a925bbe02ef52b5844917c942b23b363979c92f0708fb050a",
+  "bytes": 1470276,
+  "notes": "processed output"
+ },
+ {
+  "filename": "flusight/data/flusight_monthly_summary.csv",
+  "url": "derived from cdcepi FluSight repos",
+  "retrieved_at": "2026-12-14",
+  "sha256": "c018b0021aabe2e0c9f3e337b419df596925da3a367f718d8a905809b3b1a593",
+  "bytes": 10854,
+  "notes": "processed output"
+ },
+ {
+  "filename": "flusight/data/flusight_season_summary.csv",
+  "url": "derived from cdcepi FluSight repos",
+  "retrieved_at": "2026-12-14",
+  "sha256": "7342d0c5f4572a617e81af6a569ea36ec9971a3c3715c07cdb9314c00897dd5b",
+  "bytes": 1241,
+  "notes": "processed output"
+ },
+ {
+  "filename": "flusight/data/flusight_weekly_summary.csv",
+  "url": "derived from cdcepi FluSight repos",
+  "retrieved_at": "2026-12-14",
+  "sha256": "45a6edd5df193a7b0696d254dc80a5f91d39fcc67306891b0c42b51c92ade03e",
+  "bytes": 42161,
+  "notes": "processed output"
+ },
+ {
+  "filename": "opsd-entsoe-load/scripts/download.sh",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "e3475b53a2fd3da2a901a98a9dc1a2581c5520a71637628dec3caa701cabd21e",
+  "bytes": 359,
+  "notes": "script"
+ },
+ {
+  "filename": "opsd-entsoe-load/scripts/process.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "3fd05d3e02e6c2a1c23444f7c040cb41785cbd1e9c8d090e20ba2dbc70b0fe2f",
+  "bytes": 3105,
+  "notes": "script"
+ },
+ {
+  "filename": "opsd-entsoe-load/raw/raw_manifest.csv.gz",
+  "url": "derived from OPSD time_series 2020-10-06",
+  "retrieved_at": "2026-12-14",
+  "sha256": "ee38cf39c035cc16237847e7aca0c713a170f9d6015587632c84bac063a9f13d",
+  "bytes": 225,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "opsd-entsoe-load/data/entsoe_load_annual_summary.csv",
+  "url": "derived from OPSD time_series 2020-10-06",
+  "retrieved_at": "2026-12-14",
+  "sha256": "9c9f57e9284c8304e95775732be90dfac9c28ce2854a60f5ba55987752059c45",
+  "bytes": 5612,
+  "notes": "processed output"
+ },
+ {
+  "filename": "opsd-entsoe-load/data/entsoe_load_clean_hourly_8zones.csv.gz",
+  "url": "derived from OPSD time_series 2020-10-06",
+  "retrieved_at": "2026-12-14",
+  "sha256": "2fe9372bcedc9ca2a96e211212ebf74cde5f7521c6233a3d94777071e0a20830",
+  "bytes": 5607251,
+  "notes": "processed output"
+ },
+ {
+  "filename": "opsd-entsoe-load/data/entsoe_load_daily_summary.csv.gz",
+  "url": "derived from OPSD time_series 2020-10-06",
+  "retrieved_at": "2026-12-14",
+  "sha256": "bfcdd3b23fa7f3dbebe46a3a8bda0145bc276f86be6dd62e58f15855a3d99dd1",
+  "bytes": 1107003,
+  "notes": "processed output"
+ },
+ {
+  "filename": "opsd-entsoe-load/data/entsoe_load_monthly_summary.csv",
+  "url": "derived from OPSD time_series 2020-10-06",
+  "retrieved_at": "2026-12-14",
+  "sha256": "42b13ccb4fbf8db2ae5515f82bd40fb244996d05d0433007c207cd46f47e8ec4",
+  "bytes": 113335,
+  "notes": "processed output"
+ },
+ {
+  "filename": "usda-wasde/scripts/build.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "6846e3f5ad26c66f99fa0c62dc285bf0e656ec1035f2492c93af2cc1d14b27c1",
+  "bytes": 3138,
+  "notes": "script"
+ },
+ {
+  "filename": "usda-wasde/scripts/download.sh",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "8b2971c6bb550f9883121dca7d64e016de8c5106c0b5b20298f5a688bc7b5177",
+  "bytes": 953,
+  "notes": "script"
+ },
+ {
+  "filename": "usda-wasde/scripts/parse.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "eb7b7d11e03c1aad371eb5caa83167620126ca2ba7a233b2e36438b3861c7ffc",
+  "bytes": 4406,
+  "notes": "script"
+ },
+ {
+  "filename": "usda-wasde/scripts/xls2txt.py",
+  "url": "authored in this session",
+  "retrieved_at": "2026-12-14",
+  "sha256": "9b920e71347be9c95a8e454c16f48c3d15ac77e91e2d4d9c7fe3bd88c796c663",
+  "bytes": 809,
+  "notes": "script"
+ },
+ {
+  "filename": "usda-wasde/raw/esmis_wasde_file_index.txt.gz",
+  "url": "derived from https://esmis.nal.usda.gov (WASDE releases)",
+  "retrieved_at": "2026-12-14",
+  "sha256": "8d0e95c86bf012b82b96352132c9db0590514275dae6cdebbd03ca9b4218c111",
+  "bytes": 18291,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "usda-wasde/raw/raw_manifest_txt.csv.gz",
+  "url": "derived from https://esmis.nal.usda.gov (WASDE releases)",
+  "retrieved_at": "2026-12-14",
+  "sha256": "2def7359e5ea079d90711eb1f49e5854efbcef22d9cbffd4f8441f9577f859ee",
+  "bytes": 22575,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "usda-wasde/raw/raw_manifest_xls.csv.gz",
+  "url": "derived from https://esmis.nal.usda.gov (WASDE releases)",
+  "retrieved_at": "2026-12-14",
+  "sha256": "06ce7e77df2a0461041415e510e250922baaf90b100ecbec516a0ce7c49070f1",
+  "bytes": 7739,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "usda-wasde/raw/wasde_txt_releases_1995-2026.tgz",
+  "url": "https://esmis.nal.usda.gov/sites/default/release-files/ (all WASDE .txt releases)",
+  "retrieved_at": "2026-12-14",
+  "sha256": "9d453e43a0686190f123604316a1cbd1d07e9fe0d09af9cd8a12b0c9c3c6d8fc",
+  "bytes": 9143635,
+  "notes": "raw original/manifest"
+ },
+ {
+  "filename": "usda-wasde/data/wasde_annual_summary.csv",
+  "url": "derived from https://esmis.nal.usda.gov (WASDE releases)",
+  "retrieved_at": "2026-12-14",
+  "sha256": "1e974d126c2e9dbfd6f19a9fb48b6b6e39bad03a5b9b68b3a8afaf9da7122828",
+  "bytes": 5074,
+  "notes": "processed output"
+ },
+ {
+  "filename": "usda-wasde/data/wasde_by_horizon_summary.csv",
+  "url": "derived from https://esmis.nal.usda.gov (WASDE releases)",
+  "retrieved_at": "2026-12-14",
+  "sha256": "9a75f72ef95997e5be463731b4cbde003bc0247be2636d187df01ef398690be8",
+  "bytes": 6978,
+  "notes": "processed output"
+ },
+ {
+  "filename": "usda-wasde/data/wasde_clean.csv",
+  "url": "derived from https://esmis.nal.usda.gov (WASDE releases)",
+  "retrieved_at": "2026-12-14",
+  "sha256": "cda97dfdd99c64310fa2a64c23b1feaa3c7a869cc1f2f2c7304cd6df7bf1547c",
+  "bytes": 174150,
+  "notes": "processed output"
+ },
+ {
+  "filename": "usda-wasde/data/wasde_parsed_releases.csv",
+  "url": "derived from https://esmis.nal.usda.gov (WASDE releases)",
+  "retrieved_at": "2026-12-14",
+  "sha256": "da7c9c73c2539af520eb1f528f77df0da37ba08e39d2464665891c19f423cc03",
+  "bytes": 226305,
+  "notes": "processed output"
+ }
+]

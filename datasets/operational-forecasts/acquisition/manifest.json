@@ -1,0 +1,944 @@
+{
+ "updated": "2026-12-14",
+ "entries": [
+  {
+   "folder": "eia930",
+   "candidate": "EIA-930 hourly day-ahead demand forecast vs actual, all balancing authorities",
+   "status": "success",
+   "urls_attempted": [
+    "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_{2015_Jul_Dec..2026_Jul_Dec}.csv (23 files, all HTTP 200)",
+    "https://www.eia.gov/survey/form/eia_930/instructions.pdf (200)",
+    "https://api.eia.gov/ (403 from proxy; not needed)"
+   ],
+   "coverage": "2015-07-01 to 2026-12-14 UTC (DF to 2026-12-15); 58 BAs; 6.38M BA-hours; 7,439 scored BA-months; 50 BAs with >=60 pre-2023 and >=12 2025-26 months at >=90% coverage",
+   "files": [
+    "eia930/hourly/eia930_demand_<year>.csv.gz",
+    "eia930/eia930_monthly_errors.csv",
+    "eia930/raw_manifest.json",
+    "eia930/download.py",
+    "eia930/extract.py",
+    "eia930/score.py",
+    "eia930/NOTES.md"
+   ],
+   "license": "US federal government data, public domain. Attribution: U.S. EIA, Form EIA-930.",
+   "access_requirements": "none",
+   "failure_reason": null,
+   "next_steps": "Investigate SWPP May-2025 and CISO 2022+ level breaks (likely definitional); integrate 50-BA panel into build.py; optionally archive raw files to external storage since EIA rewrites them in place."
+  },
+  {
+   "folder": "pjm",
+   "candidate": "PJM Data Miner 2 historical load forecast vintages (load_frcstd_hist, 2011+) and hrl_load_metered",
+   "status": "failed",
+   "urls_attempted": [
+    "https://api.pjm.com/api/v1/load_frcstd_hist?rowCount=1 (HTTP 401, subscription key required)",
+    "https://dataminer2.pjm.com/ (200, web UI only)",
+    "https://apiportal.pjm.com/ (200, registration)"
+   ],
+   "coverage": null,
+   "files": [
+    "pjm/download.py",
+    "pjm/NOTES.md"
+   ],
+   "license": "PJM Terms of Use for Data Miner (free account)",
+   "access_requirements": "Free pjm.com account + Data Miner 2 API subscription key (PJM_API_KEY)",
+   "failure_reason": "API requires a registered subscription key; the key embedded in the public web app was deliberately not used.",
+   "next_steps": "Register at https://apiportal.pjm.com/, then PJM_API_KEY=... python3 pjm/download.py --start 2011-01-01 --end 2026-12-01 --dest raw/. EIA-930 already supplies PJM day-ahead forecasts from 2015-07."
+  },
+  {
+   "folder": "uk-wind",
+   "candidate": "UK wind: NESO WINDFOR national wind generation forecast (Elexon BMRS) vs FUELHH WIND metered outturn",
+   "status": "success",
+   "urls_attempted": [
+    "https://data.elexon.co.uk/bmrs/api/v1/datasets/WINDFOR/stream?publishDateTimeFrom=YYYY-MM-01T00:00:00Z&publishDateTimeTo=YYYY-MM-ddT23:59:59Z (HTTP 200, 130 monthly chunks)",
+    "https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELHH/stream?settlementDateFrom=...&settlementDateTo=...&fuelType=WIND (HTTP 200)",
+    "https://data.elexon.co.uk/bmrs/api/v1/datasets/AGWS/stream?publishDateTimeFrom=...&publishDateTimeTo=... (HTTP 200)",
+    "https://data.elexon.co.uk/swagger/v1/swagger.json (HTTP 200)",
+    "https://data.elexon.co.uk/bmrs/api/v1/swagger/v1/swagger.json (HTTP 404)"
+   ],
+   "coverage": "WINDFOR every published run 2016-03-01 03:30Z to 2026-12-14 18:30Z (25,981 runs, 1.31M prospective hourly values, leads 0.5-64 h; 41 days with no run). FUELHH WIND 2016-01-01 to 2026-12-14 (100 missing hours). Scored months 2016-03..2026-11.",
+   "files": [
+    "data/windfor_runs_all.csv.gz",
+    "data/hourly_outturn.csv.gz",
+    "data/forecast_pairs.csv.gz",
+    "data/monthly_errors.csv",
+    "scripts/download.py",
+    "scripts/build.py",
+    "sources.json",
+    "NOTES.md"
+   ],
+   "license": "BMRS data licence (Elexon) - attribution: Contains BMRS data (c) Elexon Limited copyright and database right 2026",
+   "access_requirements": "None (no API key). Raw API responses (~16 MB gz) not committed; regenerate with scripts/download.py.",
+   "failure_reason": null,
+   "next_steps": "Rebuild pre-Apr-2018 wind curtailment from Elexon BOALF/BOAV for wind BMUs; find NESO documentation of WINDFOR model changes; decide target (metered outturn vs outturn+curtailment) before scoring."
+  },
+  {
+   "folder": "uk-wind",
+   "candidate": "ukenergydata.co.uk EL-WINDFOR skill.json (monthly MAE/bias/SD/n by lead band)",
+   "status": "success",
+   "urls_attempted": [
+    "https://ukenergydata.co.uk/ (HTTP 308 -> https://www.ukenergydata.co.uk/)",
+    "https://www.ukenergydata.co.uk/assets/index-BsVQEE4H.js (HTTP 200; reveals /data/series base path)",
+    "https://www.ukenergydata.co.uk/data/series/el-windfor/skill.json (HTTP 200)",
+    "https://www.ukenergydata.co.uk/data/v1/el-windfor/skill.json (HTTP 404)",
+    "https://www.ukenergydata.co.uk/data/el-windfor/skill.json (HTTP 404)",
+    "https://www.ukenergydata.co.uk/data/series/el-windfor/latest.json (HTTP 404)"
+   ],
+   "coverage": "2016-03 to 2026-12 (Dec partial), 7 lead bands; generated 2026-12-14T03:47Z",
+   "files": [
+    "raw/ukenergydata/skill.json",
+    "raw/ukenergydata/skill.headers",
+    "data/crosscheck_skill.csv"
+   ],
+   "license": "Derived from BMRS data (BMRS data licence, Elexon credited); no separate licence stated by site",
+   "access_requirements": "None",
+   "failure_reason": null,
+   "next_steps": "None needed: reproduced from Elexon raw within median 0.4 MW MAE; treat as secondary summary, not independent source."
+  },
+  {
+   "folder": "uk-wind",
+   "candidate": "NESO Historic Day Ahead Wind Forecasts (incentive forecast + transmission wind capacity)",
+   "status": "partial",
+   "urls_attempted": [
+    "https://api.neso.energy/api/3/action/package_show?id=day-ahead-wind-forecast (HTTP 200)",
+    "https://api.neso.energy/dataset/fbe3701d-1487-443e-abe9-47a6c01ecce2/resource/7524ec65-f782-4258-aaf8-5b926c17b966/download/7524ec65-f782-4258-aaf8-5b926c17b966-20261214084502.csv (HTTP 302 -> R2, 200)"
+   ],
+   "coverage": "Half-hourly 2018-04-16..2026-12-14, one vintage per target; 7,613 hourly rows have Forecast_Timestamp >= target (dropped). Capacity column appears stale 2020-mid 2023.",
+   "files": [
+    "data/forecast_pairs.csv.gz (horizon_definition=neso_da_incentive_forecast)",
+    "data/monthly_errors.csv",
+    "data/capacity_monthly.csv"
+   ],
+   "license": "NESO Open Data Licence",
+   "access_requirements": "None; raw CSV (9.9 MB) not committed, fetch with scripts/fetch_other.py",
+   "failure_reason": "Issue timestamps unreliable for parts of 2023, 2025 and 2026; single vintage only.",
+   "next_steps": "Ask NESO whether Forecast_Timestamp was overwritten on re-upload."
+  },
+  {
+   "folder": "uk-wind",
+   "candidate": "Wind capacity over time (DESNZ Energy Trends 6.1; NESO embedded wind capacity)",
+   "status": "partial",
+   "urls_attempted": [
+    "https://www.gov.uk/government/statistics/energy-trends-section-6-renewables (HTTP 200)",
+    "https://assets.publishing.service.gov.uk/media/6aba724dfceb6fb3a65012d2/ET_6.1_SEP_26.xlsx (HTTP 200)",
+    "https://api.neso.energy/api/3/action/package_show?id=historic-demand-data (HTTP 200) + 11 yearly demanddata CSVs 2016-2026 (HTTP 302 -> 200)"
+   ],
+   "coverage": "DESNZ quarterly UK & NI wind capacity to 2026 Q2; NESO embedded wind capacity half-hourly 2016-01..2026-11. Transmission-connected capacity is approximated as DESNZ GB minus NESO embedded.",
+   "files": [
+    "raw/desnz/ET_6.1_SEP_26.xlsx",
+    "data/capacity_monthly.csv",
+    "data/desnz_et61_quarterly_wind_capacity.csv"
+   ],
+   "license": "OGL v3 (DESNZ); NESO Open Data Licence",
+   "access_requirements": "None",
+   "failure_reason": "No official historical series of the exact WINDFOR/BM-metered fleet capacity; NESO embedded estimate updated infrequently.",
+   "next_steps": "Consider Elexon BMU registration history (generation capacity by BMU and effective date) for a fleet-matched capacity."
+  },
+  {
+   "folder": "uk-wind",
+   "candidate": "Wind curtailment (NESO Wind BOA Volumes)",
+   "status": "partial",
+   "urls_attempted": [
+    "https://api.neso.energy/api/3/action/package_show?id=wind-bmu-boa-volumes (HTTP 200) + 9 financial-year CSVs boa_data_2018_19..2026_27 (HTTP 302 -> 200)",
+    "https://api.neso.energy/api/3/action/package_show?id=constraint-breakdown (HTTP 200; not downloaded)"
+   ],
+   "coverage": "Per wind BMU per settlement period, 2018-04-01..2026 (current FY to date); aggregated to hourly national MW in data/hourly_outturn.csv.gz. Nothing before April 2018.",
+   "files": [
+    "data/hourly_outturn.csv.gz (boa_wind_mw)",
+    "data/monthly_errors.csv (mae/bias_vs_outturn_plus_curtailment_mw)"
+   ],
+   "license": "NESO Open Data Licence",
+   "access_requirements": "None; raw CSVs (55 MB) not committed, fetch with scripts/fetch_other.py",
+   "failure_reason": "Pre-2018-04 curtailment not available in this dataset.",
+   "next_steps": "Elexon BOALF/BOAV (/datasets/BOALF, /balancing/acceptances) for wind BMUs 2016-03..2018-03."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "LSEG I/B/E/S via WRDS (Summary History + Detail, EPS and Revenue 'SAL')",
+   "status": "failed",
+   "urls_attempted": [
+    "https://wrds-www.wharton.upenn.edu (200 homepage; data pages 301 to login)"
+   ],
+   "coverage": "Gold standard: US firm-quarter consensus snapshots monthly (statpers) since 1976 (EPS) / ~1990s (revenue), plus individual estimates with dates enabling exact 30/60/90-day consensus.",
+   "files": [],
+   "license": "Proprietary (LSEG via WRDS). Raw or firm-level derived values may not be committed or redistributed; aggregate statistics as in academic papers are normally publishable - confirm with WRDS/LSEG terms.",
+   "access_requirements": "Institutional WRDS subscription that includes I/B/E/S.",
+   "failure_reason": "Subscription/institutional login required.",
+   "next_steps": "In WRDS (verify table names in the web query/SAS library 'ibes'): (1) Actuals: ibes.act_epsus / ibes.actu_epsus and non-EPS ibes.act_xepsus (measure='SAL') -> anndats, actual, pends. (2) Consensus snapshots: ibes.statsum_epsus / statsumu_epsus and ibes.statsum_xepsus (measure='SAL'), fpi='6' (current quarter), keep statpers nearest to anndats-30/-60/-90 (statpers are monthly, ~3rd Thursday) -> medest, meanest, numest, stdev. (3) For exact horizons rebuild consensus from ibes.det_epsus / det_xepsus using anndats/revdats/actdats with latest-per-analyst-before-cutoff. Export only aggregated monthly/annual standardized error series (e.g. |actual-median|/price or /firm pre-2023 SD), not firm rows."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "FactSet Estimates / LSEG Workspace (Refinitiv) / Bloomberg BEst",
+   "status": "failed",
+   "urls_attempted": [],
+   "coverage": "Historical consensus snapshots incl. revenue.",
+   "files": [],
+   "license": "Proprietary",
+   "access_requirements": "Commercial or institutional subscription (FactSet Estimates also on WRDS for some institutions).",
+   "failure_reason": "Subscription only.",
+   "next_steps": "Same extraction design as I/B/E/S; publish aggregates only."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "Financial Modeling Prep (FMP) analyst-estimates / earnings / earnings-surprises",
+   "status": "failed",
+   "urls_attempted": [
+    "https://financialmodelingprep.com/stable/analyst-estimates?symbol=AAPL&period=annual&apikey=demo (401 Invalid API KEY)",
+    "https://financialmodelingprep.com/stable/earnings?symbol=AAPL&apikey=demo (401)",
+    "https://financialmodelingprep.com/api/v3/earnings-surprises/AAPL?apikey=demo (401)",
+    "https://site.financialmodelingprep.com/developer/docs/pricing (403 via CloudFront)"
+   ],
+   "coverage": "Per FMP docs (not verified here): earnings endpoint gives epsEstimated/revenueEstimated at report date; analyst-estimates gives CURRENT consensus by fiscal period (not historical snapshots) - so no fixed horizons.",
+   "files": [],
+   "license": "Commercial; ToS restrict redistribution.",
+   "access_requirements": "Free API key (limited calls/day, limited history) or paid plan.",
+   "failure_reason": "No key; 'demo' key rejected. Even with a key the data are at-announcement or current consensus, not 30/60/90-day snapshots.",
+   "next_steps": "Register at https://site.financialmodelingprep.com/register; test /stable/earnings?symbol=... for epsEstimated+revenueEstimated vs actual at announcement (horizon 0 only)."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "Alpha Vantage EARNINGS / EARNINGS_ESTIMATES / INCOME_STATEMENT",
+   "status": "partial",
+   "urls_attempted": [
+    "https://www.alphavantage.co/query?function=EARNINGS&symbol=IBM&apikey=demo (200)",
+    "https://www.alphavantage.co/query?function=EARNINGS_ESTIMATES&symbol=IBM&apikey=demo (200)",
+    "https://www.alphavantage.co/query?function=INCOME_STATEMENT&symbol=IBM&apikey=demo (200)"
+   ],
+   "coverage": "Demo key = IBM only. EARNINGS: 123 quarters 1996-2026 with consensus at report. EARNINGS_ESTIMATES: past quarters back to 2017 with EPS consensus and EPS consensus 7/30/60/90 days ago (anchor date undocumented; values look frozen near the report) and revenue consensus (final only, no days-ago). Revenue actuals from INCOME_STATEMENT (~20 years).",
+   "files": [
+    "downloads/alphavantage_demo_IBM/*.json",
+    "derived/alphavantage_IBM_sample_fixed_horizon.csv"
+   ],
+   "license": "Alpha Vantage ToS: not for redistribution; demo responses are for evaluation. Data vendor behind estimates not disclosed.",
+   "access_requirements": "Free key: 25 requests/day (~25 tickers/day for estimates). Premium key for bulk.",
+   "failure_reason": "Only one ticker without a key; horizon anchor and provenance undocumented; revenue lacks horizon snapshots.",
+   "next_steps": "Get a key at https://www.alphavantage.co/support/#api-key; loop EARNINGS_ESTIMATES + EARNINGS over e.g. S&P 500 (premium recommended); ask AV support what date the '_days_ago' fields are relative to for past quarters before relying on them."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "sovai/earnings_surprise (Hugging Face)",
+   "status": "partial",
+   "urls_attempted": [
+    "https://huggingface.co/datasets/sovai/earnings_surprise/resolve/main/earnings_surprise.parquet (200, 15,794,937 bytes)"
+   ],
+   "coverage": "111,989 ticker-announcements, 5,739 US tickers, Feb 2017-Apr 2024 (few 2016). EPS only, consensus at announcement only (constant across weeks), no revenue, no fixed horizons.",
+   "files": [
+    "downloads/hf_sovai_earnings_surprise/earnings_surprise.parquet",
+    "derived/sovai_eps_consensus_at_announcement.csv",
+    "derived/sovai_eps_surprise_annual_summary.csv",
+    "derived/sovai_eps_surprise_monthly_summary.csv"
+   ],
+   "license": "No license declared on the HF repo; card says 'academic research access with a 6-month data lag'; original estimates vendor undisclosed. Treat as research-only, do not commit row-level data.",
+   "access_requirements": "None to download.",
+   "failure_reason": "Not fixed-horizon; provenance and rights unclear; ends Apr 2024.",
+   "next_steps": "Usable only as a horizon-0 EPS surprise series 2017-2024. Contact sov.ai for terms if publishing."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "Open Source Asset Pricing (Chen & Zimmermann) IBES-derived signals",
+   "status": "partial",
+   "urls_attempted": [
+    "https://www.openassetpricing.com/data/ (200)",
+    "https://huggingface.co/api/datasets/OpenSourceAP/CrossSection (200; Firm Level Characteristics/Predictors.parquet 1,934,347,395 bytes)",
+    "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/SignalDoc.csv (200)"
+   ],
+   "coverage": "Firm-month signals derived from IBES: AnalystRevision, ForecastDispersion, FEPS, sfe, REV6, EarningsForecastDisparity, fgr5yrLag, ChNAnalyst, nanalyst, etc. No consensus-vs-actual pairs or forecast errors at fixed horizons.",
+   "files": [
+    "downloads/hf_opensourceap_signaldoc/SignalDoc.csv",
+    "downloads/hf_opensourceap_signaldoc/README.md"
+   ],
+   "license": "CC BY 4.0 (Price/Size/STreversal need WRDS).",
+   "access_requirements": "None (HF download).",
+   "failure_reason": "Signals are not forecast errors; 1.9 GB file not downloaded.",
+   "next_steps": "If dispersion/revision trends are wanted as auxiliary series: download Predictors.parquet and read the columns ForecastDispersion, AnalystRevision, FEPS (permno-yyyymm)."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "Estimize (ExtractAlpha) crowdsourced EPS/revenue (and 85 economic indicators) consensus",
+   "status": "failed",
+   "urls_attempted": [
+    "https://www.estimize.com/ (403 without browser UA; 200 with UA)",
+    "https://www.estimize.com/data_access_faq (200)",
+    "https://www.estimize.com/api_docs (302 to login)"
+   ],
+   "coverage": "Point-in-time consensus time series + individual estimates for US equity EPS/Revenue since ~2011, and economic indicators (per FAQ).",
+   "files": [],
+   "license": "Site terms: users agree not to redistribute. Per FAQ: 'Our full historical data set is available to academics to download and conduct research. If and when you choose to make your research public ... we require you to purchase an academic license.'",
+   "access_requirements": "Contact Estimize/ExtractAlpha for academic data access; academic license needed before publishing; also via FactSet (OpenFactset).",
+   "failure_reason": "Requires account/agreement.",
+   "next_steps": "Email Estimize via https://www.estimize.com/data_access_faq for the academic historical files (consensus time series give exact 30/60/90-day snapshots, revenue included)."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "Zacks consensus estimates (Nasdaq Data Link ZACKS/EE; zacks.com)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://data.nasdaq.com/api/v3/datatables/ZACKS/EE.json?ticker=AAPL (403 'valid API key required')",
+    "https://data.nasdaq.com/api/v3/datatables/ZACKS/EE/metadata.json (200; premium:true)",
+    "https://www.zacks.com/stock/research/AAPL/earnings-calendar (302 bot-check page)"
+   ],
+   "coverage": "Zacks consensus EPS/sales estimates; history depth per product.",
+   "files": [],
+   "license": "Proprietary premium dataset.",
+   "access_requirements": "Paid Nasdaq Data Link subscription to ZACKS datatables.",
+   "failure_reason": "Premium only.",
+   "next_steps": "Subscribe; Zacks EE gives current consensus; historical snapshots need Zacks 'Earnings Estimates History' product."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "Nasdaq.com earnings-surprise API; HF mirrors (jwigginton/earnings-surprise-sp500, chuyin0321/earnings-surprise-stocks)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://api.nasdaq.com/api/company/AAPL/earnings-surprise (200; last 4 quarters only)",
+    "https://huggingface.co/api/datasets/jwigginton/earnings-surprise-sp500 (200; 3,952 rows, no license)",
+    "https://huggingface.co/api/datasets/chuyin0321/earnings-surprise-stocks (200; 4,953 rows, no license)"
+   ],
+   "coverage": "Consensus at report (Zacks-sourced on Nasdaq), last 4 quarters per scrape date; HF mirrors are one-off 2023/2024 scrapes.",
+   "files": [],
+   "license": "Nasdaq ToS; no license on mirrors.",
+   "access_requirements": "n/a",
+   "failure_reason": "Too short/no horizons; rights unclear. Not downloaded.",
+   "next_steps": "None."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "Finnhub earnings surprises / revenue estimates",
+   "status": "failed",
+   "urls_attempted": [
+    "https://finnhub.io/api/v1/stock/earnings?symbol=AAPL (401 'Please use an API key')",
+    "https://finnhub.io/api/v1/stock/revenue-estimate?symbol=AAPL (401)"
+   ],
+   "coverage": "Per Finnhub docs (not verified): free tier earnings surprises (recent quarters); revenue/EPS estimates premium.",
+   "files": [],
+   "license": "Commercial ToS.",
+   "access_requirements": "Free key (limited) / premium for estimates.",
+   "failure_reason": "No key.",
+   "next_steps": "Register at https://finnhub.io/register if a horizon-0 cross-check is wanted."
+  },
+  {
+   "folder": "earnings",
+   "candidate": "Academic replication packages with analyst forecast errors (Dataverse/Zenodo/Figshare/Mendeley search)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://dataverse.harvard.edu/api/search?q=\"analyst forecast error\" (0)",
+    "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/IODRCA ('Noise in Expectations: Evidence from Analyst Forecasts', CC0: code only - SAS pulls from WRDS IBES, no data)",
+    "https://zenodo.org/api/records?q=\"analyst forecast error\"&type=dataset (0)",
+    "https://zenodo.org/api/records?q=\"earnings forecast errors\" (0)",
+    "https://zenodo.org/api/records?q=\"Estimize\" (0)",
+    "https://api.figshare.com/v2/articles/search (\"analyst forecast error\": only article records, no data)"
+   ],
+   "coverage": "None found: replication packages ship WRDS extraction code, not IBES-derived firm-level data (licence forbids it).",
+   "files": [],
+   "license": "n/a",
+   "access_requirements": "WRDS to run the posted code.",
+   "failure_reason": "No redistributable firm-quarter forecast-error dataset located.",
+   "next_steps": "Run e.g. DVN/IODRCA's 1_datacollection.sas on WRDS to reproduce consensus/actual panels."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "MDPI 2026 paper: 29,904 matched US consensus forecasts/outcomes, 231 announcement types, Oct 1996-Jun 2026",
+   "status": "failed",
+   "urls_attempted": [
+    "https://api.openalex.org/works?search=29,904 forecasts announcement (and 5 further keyword searches restricted to 2026, plus fulltext.search:\"231 announcement types\" -> 0 hits, fulltext.search:\"29,904\" -> 73 unrelated hits)",
+    "https://api.openalex.org/works?filter=primary_location.source.issn:{2571-9394 Forecasting,1911-8074 JRFM,2227-7072 IJFS,2225-1146 Econometrics,2227-7099 Economies,2227-9091 Risks},from_publication_date:2026-06-01 (all titles scanned)",
+    "https://api.crossref.org/works?query=...&filter=prefix:10.3390,from-pub-date:2026-01-01 (~12 queries incl. 'consensus forecasts announcements', 'macroeconomic surprises', 'median forecast actual release'; title regex announc|consensus|surpris|forecaster) -> no match; some calls HTTP 429",
+    "https://api.semanticscholar.org/graph/v1/paper/search and /snippet/search -> HTTP 429 (needs API key)",
+    "WebSearch: 'MDPI 2026 29,904 forecasts 231 announcement types consensus macroeconomic' and '\"29,904\" forecasts announcement surprises' -> no match",
+    "https://www.mdpi.com -> HTTP 403 via proxy"
+   ],
+   "coverage": "n/a",
+   "files": [],
+   "license": "unknown",
+   "access_requirements": "Need the DOI/title. MDPI pages blocked (403) from this environment.",
+   "failure_reason": "Paper could not be located in OpenAlex, Crossref (MDPI prefix 10.3390), or web search; full-text indexes have no '231 announcement types'. It may be very recent/not yet indexed, or the description (journal/year/numbers) may be inaccurate.",
+   "next_steps": "Ask the requester for DOI or title. Then: https://api.crossref.org/works/<DOI> for links; https://mdpi-res.com/d_attachment/<journal>/<article-id>/article_deploy/<file> for PDF/supplements (or PMC if indexed); read Data Availability Statement. Note such data are usually Bloomberg/Econoday-derived and may be 'available on request' only."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Kilian & Vega (2011, REStat) 'Do Energy Prices Respond to U.S. Macroeconomic News?' replication - MMS/Bloomberg survey medians + actuals",
+   "status": "success",
+   "urls_attempted": [
+    "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/7VO7SR (200)",
+    "https://dataverse.harvard.edu/api/access/datafile/2338938?format=original (200, 2,025,648 bytes)",
+    "https://dataverse.harvard.edu/api/access/datafile/2338890 (200, readme)"
+   ],
+   "coverage": "29 US announcements (Unemployment, NFP, CPI, core CPI, PPI, core PPI, retail sales, IP, capacity util., housing starts, initial claims, durable goods, new home sales, PCE, personal income, factory orders, business inventories, construction, trade balance, Conf. Board confidence, NAPM/ISM, leading index, consumer credit, budget, UMich prelim/final, GDP advance/prelim/final); 6,788 pairs used 1980-02-07..2006-12-28 (data run to 2008); release dates only (no times); no reference period field.",
+   "files": [
+    "downloads/dataverse_kilian_vega_7VO7SR/mms_all_final2.tab",
+    "downloads/dataverse_kilian_vega_7VO7SR/readme.txt",
+    "derived/econ_surprises_clean.csv (source=kilian_vega_2011_dataverse_7VO7SR)"
+   ],
+   "license": "CC0 1.0 as posted on Harvard Dataverse. Values originate from MMS International / Bloomberg surveys (proprietary origin); the authors chose to publish them.",
+   "access_requirements": "None (public download).",
+   "failure_reason": null,
+   "next_steps": "Readme codes 17/18 are swapped relative to the data (17 = new home sales level, 18 = PCE % m/m) - handled in script. Code 70 duplicates UMich and is dropped. Ends 2008 -> spliced with Forex Factory from 2007."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Forex Factory historical calendar snapshot on Hugging Face (Ehsanrs2/Forex_Factory_Calendar; ~10 identical mirrors)",
+   "status": "success",
+   "urls_attempted": [
+    "https://huggingface.co/api/datasets?search=forex-factory (200)",
+    "https://huggingface.co/datasets/Ehsanrs2/Forex_Factory_Calendar/resolve/main/forex_factory_cache.csv (200, 68,231,084 bytes)",
+    "https://www.forexfactory.com/notices (403)",
+    "https://www.forexfactory.com/calendar (403)"
+   ],
+   "coverage": "2007-01-01..2025-04-07, all currencies; 54,192 numeric consensus/actual pairs used (USD: 15,478 pairs, 73 event types). Actual = first print (validated 100% vs official first releases for 8 indicators 2010-2025 and 100% vs MMS actuals 2007-08). ~51% of USD rows carry an unreliable local time (00:00:00/23:59:59, a collection artefact) -> release_datetime_utc left blank, date only.",
+   "files": [
+    "downloads/hf_forexfactory_ehsanrs2/forex_factory_cache.csv",
+    "derived/econ_surprises_clean.csv (source=forexfactory_hf_ehsanrs2_2007_2025)"
+   ],
+   "license": "HF card says MIT but explicitly states this does not establish rights over Forex Factory content. Forex Factory terms could not be read (403). Treat as rights-unverified scraped data: do NOT commit/redistribute raw or row-level derived values without review.",
+   "access_requirements": "None to download.",
+   "failure_reason": null,
+   "next_steps": "Consensus is Forex Factory's 'Forecast' field, not a documented survey median; consensus agreed exactly with MMS/Bloomberg median for only 59% of overlapping 2007-08 releases (100% for CPI core, unemployment, housing starts; ~25-45% for NFP, claims, durable goods). Consider a Bloomberg/Econoday licence for a single consistent source."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "ehsanrs2/forexfactory-scraper GitHub repo high_impact_events_calendar.csv",
+   "status": "partial",
+   "urls_attempted": [
+    "gh api repos/ehsanrs2/forexfactory-scraper (403: GitHub API access not enabled for session)",
+    "git clone --depth 1 https://github.com/ehsanrs2/forexfactory-scraper.git (success, commit 3fefefd)"
+   ],
+   "coverage": "High-impact events only, 2020-01-02..2026-01-30, UTC timestamps; used only after 2025-04-07 (420 pairs, 63 events, through 2026-01-08).",
+   "files": [
+    "downloads/github_ehsanrs2_forexfactory_scraper/high_impact_events_calendar.csv"
+   ],
+   "license": "Repo GPL-3.0 (code); data rights unverified (same as above).",
+   "access_requirements": "None.",
+   "failure_reason": "Covers high-impact events only, so 2025-04..2026-01 coverage is thinner than earlier years; no data Feb-Jun 2026.",
+   "next_steps": "To fill 2025-2026 fully you would need a licensed consensus feed (Bloomberg ECO, Econoday, LSEG/Reuters polls) or running the scraper yourself, which may breach Forex Factory terms - check first."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "ZipLime/us-economic-events (Hugging Face) - official first-release values",
+   "status": "partial",
+   "urls_attempted": [
+    "https://huggingface.co/datasets/ZipLime/us-economic-events/resolve/main/data/*/part-00000.parquet (200)"
+   ],
+   "coverage": "2,994 official releases, 13,323 events, 12 release families, 2010-01-07..2026-09-10, embargo-lift timestamps; NO consensus (forecast column always null - card says consensus is licensed data).",
+   "files": [
+    "downloads/hf_ziplime_us_economic_events/",
+    "derived/validation_actuals_vs_ziplime_official_first_release.csv"
+   ],
+   "license": "Apache-2.0 (data from US government works, public domain).",
+   "access_requirements": "None.",
+   "failure_reason": "Outcomes only; no consensus.",
+   "next_steps": "Use as the authoritative first-release/timestamp source and to extend outcomes to 2026-09 if a consensus source is found."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Gurkaynak, Kisacikoglu & Wright (2020 AER) 'Missing Events in Event Studies' replication (openICPSR E119697)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.3886/E119697 (harvested metadata only; 'User :guest is not permitted')",
+    "https://www.openicpsr.org/openicpsr/project/119697/version/V1/view (403 via proxy)"
+   ],
+   "coverage": "Unknown (title indicates news-surprise data).",
+   "files": [],
+   "license": "openICPSR terms (free account required); underlying Bloomberg/MMS data may be excluded.",
+   "access_requirements": "Free openICPSR/ICPSR login; openicpsr.org blocked here.",
+   "failure_reason": "Login wall plus proxy 403.",
+   "next_steps": "From a browser: log in at openicpsr.org, download project 119697, check whether surprise series (consensus/actual) are included and their terms."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Bauer & Swanson (2023 AER 'Alternative Explanation for the Fed Information Effect'; 2023 NBER Macro Annual 'Reassessment')",
+   "status": "failed",
+   "urls_attempted": [
+    "https://www.michaeldbauer.com/research/ (200; links to aeaweb.org/articles?id=10.1257/aer.20201220 and openICPSR)",
+    "https://www.frbsf.org/research-and-insights/data-and-indicators/monetary-policy-surprises/ (200; monetary-policy-surprises-data.xlsx)",
+    "https://www.openicpsr.org/openicpsr/project/168221/version/V1/view (403)"
+   ],
+   "coverage": "FRBSF file has FOMC monetary-policy surprises only, not consensus/actual pairs for data releases.",
+   "files": [],
+   "license": "n/a",
+   "access_requirements": "openICPSR login for the AER package; macro-news regressors there come from Bloomberg and may be excluded.",
+   "failure_reason": "Public file is FOMC surprises only; full package needs login (blocked).",
+   "next_steps": "Download the AER replication package from openICPSR in a browser and check for Bloomberg macro-surprise series."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Kliesen & Schmid (ICPSR 01330 'Macroeconomic News and Real Interest Rates'; ICPSR 01301 'Monetary Policy Actions, Macroeconomic Data Releases, and Inflation Expectations')",
+   "status": "failed",
+   "urls_attempted": [
+    "https://dataverse.harvard.edu/api/search?q=\"announcement surprises\" (metadata found)",
+    "https://www.icpsr.umich.edu (403 via proxy)"
+   ],
+   "coverage": "St. Louis Fed Review data with MMS surprises (by description); exact contents unknown.",
+   "files": [],
+   "license": "ICPSR terms",
+   "access_requirements": "ICPSR site (blocked here); possibly free login.",
+   "failure_reason": "icpsr.umich.edu returns 403 via proxy.",
+   "next_steps": "Fetch https://doi.org/10.3886/ICPSR01330 in a browser."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Zenodo 22282617 'Intraday Reaction of Index Futures to US Macroeconomic Surprises' (B3)",
+   "status": "partial",
+   "urls_attempted": [
+    "https://zenodo.org/api/records/22282617 (200)",
+    "https://zenodo.org/api/records/22282617/files/Artigo_ARMA_GARCHX_INDICE.ipynb/content (200; inspected in scratch)"
+   ],
+   "coverage": "Notebook hard-codes a small set of NFP and CPI actual/median pairs; no standalone dataset.",
+   "files": [],
+   "license": "CC-BY-4.0",
+   "access_requirements": "None.",
+   "failure_reason": "Too small and already covered; not used.",
+   "next_steps": "None."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Scotti (2016) real-activity surprise index; Andersen-Bollerslev-Diebold-Vega (2003); Kuttner (2001); Gurkaynak-Sack-Swanson (2005)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://www.federalreserve.gov/econres/ifdp/surprise-and-uncertainty-indexes-real-time-aggregation-of-real-activity-macro-surprises.htm (via web search; paper only)"
+   ],
+   "coverage": "Scotti: aggregated index built on Bloomberg data, no public release-level pairs found. ABDV: MMS data not posted. Kuttner/GSS: monetary-policy (fed funds futures) surprises, not consensus vs data release.",
+   "files": [],
+   "license": "n/a",
+   "access_requirements": "Author contact / Bloomberg licence.",
+   "failure_reason": "No public consensus/actual data release-level file.",
+   "next_steps": "Ask the authors; or license Bloomberg ECO (ECO<GO> history) via an institution."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Trading Economics API calendar (consensus/actual/previous)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://api.tradingeconomics.com/calendar/country/united%20states/2026-01-01/2026-06-30?c=guest:guest (HTTP 410: guest account discontinued)",
+    "https://api.tradingeconomics.com/calendar/country/mexico/...?c=guest:guest (410)"
+   ],
+   "coverage": "n/a",
+   "files": [],
+   "license": "Commercial; ToS forbids redistribution.",
+   "access_requirements": "Paid API subscription (https://tradingeconomics.com/api/pricing.aspx).",
+   "failure_reason": "Guest key discontinued; paid only.",
+   "next_steps": "Buy a plan if needed; check redistribution terms before storing derived data."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Investing.com economic calendar",
+   "status": "failed",
+   "urls_attempted": [
+    "https://www.investing.com (HTTP 403)"
+   ],
+   "coverage": "n/a",
+   "files": [],
+   "license": "ToS prohibits scraping/redistribution.",
+   "access_requirements": "None legally available for bulk use.",
+   "failure_reason": "Blocked (403); ToS.",
+   "next_steps": "Do not scrape."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Econoday consensus archive",
+   "status": "failed",
+   "urls_attempted": [
+    "https://www.econoday.com (200, homepage only)"
+   ],
+   "coverage": "n/a",
+   "files": [],
+   "license": "Commercial",
+   "access_requirements": "Subscription (historical consensus archive).",
+   "failure_reason": "Paywalled; not scraped (ToS).",
+   "next_steps": "License via Econoday sales if a single documented consensus source is required."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Bloomberg ECO survey / LSEG (Reuters) polls",
+   "status": "failed",
+   "urls_attempted": [],
+   "coverage": "n/a",
+   "files": [],
+   "license": "Proprietary - may not be committed.",
+   "access_requirements": "Bloomberg Terminal (ECO, ECST) or LSEG Workspace/Datastream via institution.",
+   "failure_reason": "Subscription only.",
+   "next_steps": "If accessible, export only derived standardized-surprise aggregates (not raw consensus values) for the repo."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "FRED / ALFRED first-release vintages",
+   "status": "partial",
+   "urls_attempted": [
+    "https://alfred.stlouisfed.org (200)",
+    "https://api.stlouisfed.org (301; API needs a free key)"
+   ],
+   "coverage": "Outcome vintages only (no consensus). Not downloaded because ZipLime (Apache-2.0) already gives official first releases 2010-2026 and the consensus sources carry first-print actuals.",
+   "files": [],
+   "license": "FRED terms; mostly public-domain series",
+   "access_requirements": "Free API key (https://fredaccount.stlouisfed.org/apikey).",
+   "failure_reason": null,
+   "next_steps": "Use ALFRED vintages if first releases before 2010 need independent checks."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Philadelphia Fed SPF / Livingston Survey",
+   "status": "failed",
+   "urls_attempted": [],
+   "coverage": "Quarterly/semiannual macro surveys, not announcement-level consensus.",
+   "files": [],
+   "license": "Public",
+   "access_requirements": "None",
+   "failure_reason": "Out of scope (not announcement consensus). Noted only.",
+   "next_steps": "Could be a separate long-horizon forecast-accuracy series if wanted."
+  },
+  {
+   "folder": "econ-surprises",
+   "candidate": "Other Hugging Face calendars (XOOMAR/us-economic-release-calendar, TradingLookup/economic-calendar, forexuro/economic-calendar, cookiehive-data, apindex sample)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://huggingface.co/api/datasets?search=economic-calendar (200)"
+   ],
+   "coverage": "Release schedules only (dates/times), no consensus or actual values (or <1k rows).",
+   "files": [],
+   "license": "various (public-domain / CC-BY-4.0)",
+   "access_requirements": "None",
+   "failure_reason": "No forecast values.",
+   "next_steps": "None."
+  },
+  {
+   "folder": "solar-flares",
+   "candidate": "SWPC RSGA daily 'III. Event probabilities' (Class M/X, days 1-3) via NCEI/NGDC mirror",
+   "status": "acquired",
+   "urls_attempted": [
+    "https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/reports_solar_geophysical_activity/YYYY/MM/YYYYMMDDRSGA.txt"
+   ],
+   "coverage": "issue dates 2023-01-01..2026-12-13 (2025-01-01..2026-12-13 used as new data); missing 2024-06-01, 2025-11-13, 2025-12-30, 2025-12-31, 2026-04-25 (HTTP 404)",
+   "files": [
+    "raw/ncei_swpc_rsga_daily_2023-01-01_2026-12-13.tar.gz",
+    "raw/download_log.json",
+    "data/parsed_ncei_2023-2026.csv"
+   ],
+   "license": "US Government work (NOAA/USAF), public domain",
+   "access_requirements": "none (HTTPS)",
+   "failure_reason": null,
+   "next_steps": "fill 4 missing 2025-2026 days from ftp.swpc.noaa.gov/pub/warehouse/<year>/<year>_RSGA.tar.gz when reachable"
+  },
+  {
+   "folder": "solar-flares",
+   "candidate": "SWPC edited daily event lists YYYYMMDDevents.txt (XRA flare outcomes) via NCEI/NGDC mirror",
+   "status": "acquired",
+   "urls_attempted": [
+    "https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/solar_event_reports/YYYY/MM/YYYYMMDDevents.txt"
+   ],
+   "coverage": "2023-01-01..2026-12-13; missing 2025-12-30, 2025-12-31; preliminary (not final-edited) snapshots for 2023-12-29/30, 2024-07-28/29, 2025-12-29, 2026-12-12/13",
+   "files": [
+    "raw/ncei_swpc_events_daily_2023-01-01_2026-12-13.tar.gz",
+    "raw/download_log.json"
+   ],
+   "license": "US Government work (NOAA), public domain",
+   "access_requirements": "none (HTTPS)",
+   "failure_reason": null,
+   "next_steps": "re-download the last ~3 days and 2025-12-29..31 after finalisation / from SWPC warehouse"
+  },
+  {
+   "folder": "solar-flares",
+   "candidate": "Replication repo ML-Space-Weather/solar_flare_verification (README, preprocess_data.ipynb, analyze_SWPC_flare.ipynb, CSV)",
+   "status": "acquired (read; CSV already in repo sources/, byte-identical)",
+   "urls_attempted": [
+    "https://api.github.com/repos/ML-Space-Weather/solar_flare_verification (403: session GitHub API policy)",
+    "https://github.com/ML-Space-Weather/solar_flare_verification.git (git clone OK)"
+   ],
+   "coverage": "1996-07-31..2024-12-31 (10338 days, 43 missing days)",
+   "files": [
+    "../../sources/event_probabilities_with_classes_final.csv"
+   ],
+   "license": "none stated in GitHub repo; same files on Zenodo under CC-BY-4.0",
+   "access_requirements": "none",
+   "failure_reason": null,
+   "next_steps": null
+  },
+  {
+   "folder": "solar-flares",
+   "candidate": "Zenodo 10.5281/zenodo.16620803 (Camporeale 2025) data.zip: raw RSGA/events 1996-2024 + ASR f_2002_2024.csv",
+   "status": "acquired (scratch only; used for validation, not committed - 54 MB)",
+   "urls_attempted": [
+    "https://zenodo.org/api/records/16620803",
+    "https://zenodo.org/api/records/16620803/files/data.zip/content"
+   ],
+   "coverage": "1996-2024",
+   "files": [],
+   "license": "CC-BY-4.0",
+   "access_requirements": "none",
+   "failure_reason": null,
+   "next_steps": "commit or LFS-store data.zip if full 1996-2024 re-derivation must be reproducible offline"
+  },
+  {
+   "folder": "solar-flares",
+   "candidate": "ASR Archival Solar flaRes catalogue for 2025-2026 (to continue replication's ASR override)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://github.com/helio-unitov/ASR_cat.git (clone OK: code only; tags v1, v1.0.0, v1.1)",
+    "https://github.com/helio-unitov/ASR_cat/releases (HTTP 403 via proxy)",
+    "https://api.github.com/repos/helio-unitov/ASR_cat/releases (403 session policy)",
+    "https://zenodo.org/api/records?q=... (no ASR deposit found)"
+   ],
+   "coverage": "none after 2024-12-31",
+   "files": [],
+   "license": "GPL-3.0 (code, per LICENSE file)",
+   "access_requirements": "GitHub release assets; possibly a live daily bulletin (URL not given in paper)",
+   "failure_reason": "No ASR catalogue beyond 2024 found; releases page blocked. New outcomes therefore use the replication's SWPC-event-list fallback rule (agrees with ASR on 99.3% (M) / 100% (X) of 2023-2024 days)",
+   "next_steps": "check ASR_cat release assets from an unrestricted network or contact authors; or run asr code on GOES-18/19 XRS 1-min science data"
+  },
+  {
+   "folder": "solar-flares",
+   "candidate": "SWPC warehouse ftp.swpc.noaa.gov/pub/warehouse/<year>/ (YYYY_RSGA.tar.gz, YYYY_events.tar.gz)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://ftp.swpc.noaa.gov/pub/warehouse/",
+    "https://ftp.swpc.noaa.gov/pub/warehouse/2025/",
+    "https://ftp.swpc.noaa.gov/pub/warehouse/2026/"
+   ],
+   "coverage": "none",
+   "files": [],
+   "license": "public domain",
+   "access_requirements": "none",
+   "failure_reason": "TLS connection reset by peer / timeout on 5+ attempts on 2026-12-14",
+   "next_steps": "retry; would fill the 4 RSGA and 2 events gap days"
+  },
+  {
+   "folder": "solar-flares",
+   "candidate": "NCEI GOES-R XRS flare summaries xrsf-l2-flsum_science (goes16/18/19) as independent outcome cross-check",
+   "status": "not attempted (reachable)",
+   "urls_attempted": [
+    "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes16|goes18|goes19/l2/data/xrsf-l2-flsum_science/ (directory listings OK: g16 to 2025-04, g18/g19 to 2026-12)"
+   ],
+   "coverage": "g16 2017-2025-04; g18 2022-2026-12; g19 2024-2026-12 (daily netCDF)",
+   "files": [],
+   "license": "public domain",
+   "access_requirements": "netCDF4/HDF5 reader (not installed in this environment)",
+   "failure_reason": "not needed for replication convention (SWPC event lists); skipped for time",
+   "next_steps": "pip install h5py; compute daily max class from primary satellite and compare to SWPC-list flags, esp. around 2025-04-07 and 2025-05-19 satellite switches"
+  },
+  {
+   "folder": "solar-flares",
+   "candidate": "services.swpc.noaa.gov/text/sgarf.txt (current RSGA) and /json/",
+   "status": "not used",
+   "urls_attempted": [
+    "https://services.swpc.noaa.gov/text/"
+   ],
+   "coverage": "latest issue only",
+   "files": [],
+   "license": "public domain",
+   "access_requirements": "none",
+   "failure_reason": "only current product, no archive",
+   "next_steps": "could be polled daily for forward collection"
+  },
+  {
+   "folder": "other",
+   "candidate": "CDC FluSight ensemble: weekly influenza hospital admissions",
+   "status": "success",
+   "urls_attempted": [
+    "https://github.com/cdcepi/FluSight-forecast-hub.git",
+    "https://github.com/cdcepi/Flusight-forecast-data.git"
+   ],
+   "coverage": "Issues 2022-01-10..2026-12-12 (in-season weeks only; 2021/22 partial through 2026/27 partial), 53 locations, horizons 0-3 weeks; FluSight-ensemble + FluSight-baseline; about 6,400 ensemble pairs per season",
+   "files": [
+    "flusight/data/flusight_clean.csv.gz",
+    "flusight/data/flusight_weekly_summary.csv",
+    "flusight/data/flusight_monthly_summary.csv",
+    "flusight/data/flusight_season_summary.csv",
+    "flusight/scripts/download.sh",
+    "flusight/scripts/process.py",
+    "flusight/raw/raw_manifest_hub.csv.gz",
+    "flusight/raw/raw_manifest_old.csv.gz"
+   ],
+   "license": "Hub data are public (forecasts under each team's stated license, mostly CC-BY-4.0; CDC target data are public domain); see the repo READMEs",
+   "access_requirements": "None (public GitHub)",
+   "failure_reason": null,
+   "next_steps": "Optionally score against vintaged truth (target-data/time-series.csv) to avoid revision effects; add individual team models; only about 1.5 seasons before 2023 with this target"
+  },
+  {
+   "folder": "other",
+   "candidate": "EIA Short-Term Energy Outlook historical vintages",
+   "status": "success",
+   "urls_attempted": [
+    "https://www.eia.gov/outlooks/steo/outlook.php",
+    "https://www.eia.gov/outlooks/steo/archives/ (403 directory index)",
+    "https://www.eia.gov/outlooks/steo/archives/<mon><yy>_base.xls[x] (269 files, all 200)",
+    "api.eia.gov (blocked by proxy, 403; not needed)"
+   ],
+   "coverage": "Monthly vintages 2004-08..2026-12 (Nov and Dec 2007 dropped for misalignment); 8 series (WTI, Brent from 2012-07, Henry Hub from 2007-04, US crude production, petroleum consumption, dry gas production, gas consumption, working gas storage); horizons 0-6 months; 14,077 forecast rows",
+   "files": [
+    "eia-steo/data/steo_clean.csv.gz",
+    "eia-steo/data/steo_monthly_summary.csv",
+    "eia-steo/data/steo_annual_summary.csv",
+    "eia-steo/data/steo_annual_pooled.csv",
+    "eia-steo/data/steo_extracted_all_vintages.csv.gz",
+    "eia-steo/data/steo_vintage_alignment_check.csv",
+    "eia-steo/scripts/download.sh",
+    "eia-steo/scripts/extract.py",
+    "eia-steo/scripts/build.py",
+    "eia-steo/raw/raw_manifest.csv.gz"
+   ],
+   "license": "US government work (public domain)",
+   "access_requirements": "None",
+   "failure_reason": null,
+   "next_steps": "Fix the 2007-11 and 2007-12 table start year by hand; add more series (electricity, retail gasoline); 2004-2006 lacks Henry Hub"
+  },
+  {
+   "folder": "other",
+   "candidate": "USDA WASDE vintages (US corn, soybean and wheat production)",
+   "status": "success",
+   "urls_attempted": [
+    "https://usda.library.cornell.edu/concern/publications/3t945q76s (301 redirect to esmis.nal.usda.gov)",
+    "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates?page=0..70",
+    "https://esmis.nal.usda.gov/sites/default/release-files/... (.txt and .xls)",
+    "www.usda.gov (blocked by proxy, 403)"
+   ],
+   "coverage": "381 monthly releases 1995-01..2026-12 (2013-10, 2019-01 and 2025-10 not issued); marketing years 1994-2026; horizons 0-8 months; 730 forecast rows (about 24 per year)",
+   "files": [
+    "usda-wasde/data/wasde_clean.csv",
+    "usda-wasde/data/wasde_parsed_releases.csv",
+    "usda-wasde/data/wasde_annual_summary.csv",
+    "usda-wasde/data/wasde_by_horizon_summary.csv",
+    "usda-wasde/raw/wasde_txt_releases_1995-2026.tgz",
+    "usda-wasde/raw/esmis_wasde_file_index.txt.gz",
+    "usda-wasde/raw/raw_manifest_txt.csv.gz",
+    "usda-wasde/raw/raw_manifest_xls.csv.gz",
+    "usda-wasde/scripts/download.sh",
+    "usda-wasde/scripts/parse.py",
+    "usda-wasde/scripts/xls2txt.py",
+    "usda-wasde/scripts/build.py"
+   ],
+   "license": "US government work (public domain)",
+   "access_requirements": "None",
+   "failure_reason": null,
+   "next_steps": "Low realization count; could add ending stocks, world production and other countries/commodities to raise counts; yield parsing failed on old formats"
+  },
+  {
+   "folder": "other",
+   "candidate": "CNRFC river forecasts (NWS California-Nevada RFC)",
+   "status": "success",
+   "urls_attempted": [
+    "https://www.cnrfc.noaa.gov/",
+    "https://www.cnrfc.noaa.gov/arc_search.php",
+    "https://www.cnrfc.noaa.gov/deterministicHourlyProductCSV.php",
+    "https://www.cnrfc.noaa.gov/csv/<YYYYMMDDHH>_american_csv_export.zip (2013-2026; 2008/2012 404)"
+   ],
+   "coverage": "American River forecast group, daily 12Z issues 2013-01-04..2026-12-13 (5,079 issues; 19 days 404), 6 points, 24h-mean flow horizons 1-5 days; 152,370 rows (about 11,000 scored pairs per year)",
+   "files": [
+    "cnrfc/data/cnrfc_american_clean.csv.gz",
+    "cnrfc/data/cnrfc_monthly_summary.csv",
+    "cnrfc/data/cnrfc_wateryear_summary.csv",
+    "cnrfc/scripts/download.sh",
+    "cnrfc/scripts/process.py",
+    "cnrfc/raw/raw_manifest.csv.gz"
+   ],
+   "license": "US government work (public domain)",
+   "access_requirements": "None",
+   "failure_reason": null,
+   "next_steps": "Extend to other forecast groups (GROUP env var in download.sh); check whether the observed segment is final; HEFS ensemble archive is also available"
+  },
+  {
+   "folder": "other",
+   "candidate": "NOAA WPC QPF verification (annual Day-1/2/3 threat scores)",
+   "status": "failed",
+   "urls_attempted": [
+    "https://www.wpc.ncep.noaa.gov/html/hpcverif.shtml",
+    "https://www.wpc.ncep.noaa.gov/images/hpcvrf/",
+    "https://www.wpc.ncep.noaa.gov/html/QPFrecords.htm"
+   ],
+   "coverage": "Charts only (GIF/PNG), for example 1inQPFImpann.gif, d110.gif, wpc10yr.gif; no tabular series",
+   "files": [],
+   "license": "US government work",
+   "access_requirements": "None",
+   "failure_reason": "Verification series published only as images; no CSV or text found",
+   "next_steps": "Ask WPC for the underlying tables, or digitise charts (low precision; not recommended)"
+  },
+  {
+   "folder": "other",
+   "candidate": "ENTSO-E day-ahead load forecast vs actual (via Open Power System Data)",
+   "status": "partial",
+   "urls_attempted": [
+    "https://web-api.tp.entsoe.eu/api (401: security token required)",
+    "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv"
+   ],
+   "coverage": "35 zones, hourly, 2015-01-01..2020-09-30 (OPSD final release); no data after 2020",
+   "files": [
+    "opsd-entsoe-load/data/entsoe_load_clean_hourly_8zones.csv.gz",
+    "opsd-entsoe-load/data/entsoe_load_daily_summary.csv.gz",
+    "opsd-entsoe-load/data/entsoe_load_monthly_summary.csv",
+    "opsd-entsoe-load/data/entsoe_load_annual_summary.csv",
+    "opsd-entsoe-load/scripts/download.sh",
+    "opsd-entsoe-load/scripts/process.py",
+    "opsd-entsoe-load/raw/raw_manifest.csv.gz"
+   ],
+   "license": "OPSD time series: data from ENTSO-E Transparency, redistributed under OPSD terms (attribution required); ENTSO-E terms apply",
+   "access_requirements": "Free ENTSO-E Transparency account plus email request for a RESTful API token to extend past 2020",
+   "failure_reason": "No ENTSO-E API token; mirror ends 2020-09",
+   "next_steps": "Obtain a token and pull 6.1.B Day-ahead Total Load Forecast plus Actual Total Load 2015-2026; also day-ahead wind/solar forecasts (14.1.D)"
+  },
+  {
+   "folder": "other",
+   "candidate": "AirNow next-day AQI forecasts (state/local agency forecasters)",
+   "status": "success",
+   "urls_attempted": [
+    "https://files.airnowtech.org/airnow/<YYYY>/<YYYYMMDD>/reportingarea.dat (2012-2026; 2008-2011 404)"
+   ],
+   "coverage": "Daily snapshots 2012-01-01..2026-12-13 (9 days missing), about 350-490 reporting areas, OZONE/PM2.5/PM10 next-day forecasts; 150,000-260,000 scored pairs per year; full clean table 4.85M rows (reproducible, not committed); committed monthly summary plus 19-metro subset",
+   "files": [
+    "airnow/data/airnow_monthly_summary.csv",
+    "airnow/data/airnow_nextday_clean_subset.csv.gz",
+    "airnow/scripts/download.sh",
+    "airnow/scripts/process.py",
+    "airnow/raw/raw_manifest.csv.gz"
+   ],
+   "license": "AirNow data are public US EPA/partner data; EPA notes the data are preliminary and unverified",
+   "access_requirements": "None for the file archive (the AirNow API needs a free key, but was not needed)",
+   "failure_reason": null,
+   "next_steps": "Full clean table is reproducible (not committed due to size); consider the AQS-verified observations as truth instead of preliminary AirNow daily AQI"
+  },
+  {
+   "folder": "other",
+   "candidate": "NOAA National Water Model operational archives",
+   "status": "failed",
+   "urls_attempted": [
+    "https://noaa-nwm-pds.s3.amazonaws.com/?list-type=2&delimiter=/"
+   ],
+   "coverage": "AWS bucket listing starts at nwm.20250101 (rolling recent window); older operational output is on Google Cloud (not tested)",
+   "files": [],
+   "license": "US government work",
+   "access_requirements": "None, but multi-TB netCDF",
+   "failure_reason": "Not acquired: model-only output, huge volume, major version breaks (v2.0 to v3.0); pre-2025 history not on the reachable host",
+   "next_steps": "If wanted, sample a few gauges from the GCS national-water-model bucket and pair with USGS observations"
+  },
+  {
+   "folder": "other",
+   "candidate": "CAMELSH",
+   "status": "failed",
+   "urls_attempted": [],
+   "coverage": "n/a",
+   "files": [],
+   "license": "n/a",
+   "access_requirements": "n/a",
+   "failure_reason": "Observational hydrometeorology dataset, not operational forecasts; out of scope (not downloaded)",
+   "next_steps": "None"
+  },
+  {
+   "folder": "other",
+   "candidate": "OceanPredict Class-4 intercomparison",
+   "status": "failed",
+   "urls_attempted": [],
+   "coverage": "n/a",
+   "files": [],
+   "license": "unknown",
+   "access_requirements": "Registration with OceanPredict and partner centres (not verified in this session)",
+   "failure_reason": "Not attempted: registration-gated and host not on allowed list",
+   "next_steps": "Contact OceanPredict IV-TT for Class-4 files"
+  },
+  {
+   "folder": "other",
+   "candidate": "Betfair historical exchange data",
+   "status": "failed",
+   "urls_attempted": [],
+   "coverage": "n/a",
+   "files": [],
+   "license": "Betfair terms",
+   "access_requirements": "Betfair account; BASIC tier free but limited, PRO tiers paid (not verified in this session)",
+   "failure_reason": "Not attempted: account and payment required; market prices are not an operational forecasting enterprise",
+   "next_steps": "None unless an account is available"
+  }
+ ]
+}

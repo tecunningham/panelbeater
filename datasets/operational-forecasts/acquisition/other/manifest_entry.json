@@ -1,0 +1,123 @@
+[
+ {
+  "candidate": "CDC FluSight ensemble: weekly influenza hospital admissions",
+  "status": "success",
+  "urls_attempted": ["https://github.com/cdcepi/FluSight-forecast-hub.git", "https://github.com/cdcepi/Flusight-forecast-data.git"],
+  "coverage": "Issues 2022-01-10..2026-12-12 (in-season weeks only; 2021/22 partial through 2026/27 partial), 53 locations, horizons 0-3 weeks; FluSight-ensemble + FluSight-baseline; about 6,400 ensemble pairs per season",
+  "files": ["flusight/data/flusight_clean.csv.gz", "flusight/data/flusight_weekly_summary.csv", "flusight/data/flusight_monthly_summary.csv", "flusight/data/flusight_season_summary.csv", "flusight/scripts/download.sh", "flusight/scripts/process.py", "flusight/raw/raw_manifest_hub.csv.gz", "flusight/raw/raw_manifest_old.csv.gz"],
+  "license": "Hub data are public (forecasts under each team's stated license, mostly CC-BY-4.0; CDC target data are public domain); see the repo READMEs",
+  "access_requirements": "None (public GitHub)",
+  "failure_reason": null,
+  "next_steps": "Optionally score against vintaged truth (target-data/time-series.csv) to avoid revision effects; add individual team models; only about 1.5 seasons before 2023 with this target"
+ },
+ {
+  "candidate": "EIA Short-Term Energy Outlook historical vintages",
+  "status": "success",
+  "urls_attempted": ["https://www.eia.gov/outlooks/steo/outlook.php", "https://www.eia.gov/outlooks/steo/archives/ (403 directory index)", "https://www.eia.gov/outlooks/steo/archives/<mon><yy>_base.xls[x] (269 files, all 200)", "api.eia.gov (blocked by proxy, 403; not needed)"],
+  "coverage": "Monthly vintages 2004-08..2026-12 (Nov and Dec 2007 dropped for misalignment); 8 series (WTI, Brent from 2012-07, Henry Hub from 2007-04, US crude production, petroleum consumption, dry gas production, gas consumption, working gas storage); horizons 0-6 months; 14,077 forecast rows",
+  "files": ["eia-steo/data/steo_clean.csv.gz", "eia-steo/data/steo_monthly_summary.csv", "eia-steo/data/steo_annual_summary.csv", "eia-steo/data/steo_annual_pooled.csv", "eia-steo/data/steo_extracted_all_vintages.csv.gz", "eia-steo/data/steo_vintage_alignment_check.csv", "eia-steo/scripts/download.sh", "eia-steo/scripts/extract.py", "eia-steo/scripts/build.py", "eia-steo/raw/raw_manifest.csv.gz"],
+  "license": "US government work (public domain)",
+  "access_requirements": "None",
+  "failure_reason": null,
+  "next_steps": "Fix the 2007-11 and 2007-12 table start year by hand; add more series (electricity, retail gasoline); 2004-2006 lacks Henry Hub"
+ },
+ {
+  "candidate": "USDA WASDE vintages (US corn, soybean and wheat production)",
+  "status": "success",
+  "urls_attempted": ["https://usda.library.cornell.edu/concern/publications/3t945q76s (301 redirect to esmis.nal.usda.gov)", "https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates?page=0..70", "https://esmis.nal.usda.gov/sites/default/release-files/... (.txt and .xls)", "www.usda.gov (blocked by proxy, 403)"],
+  "coverage": "381 monthly releases 1995-01..2026-12 (2013-10, 2019-01 and 2025-10 not issued); marketing years 1994-2026; horizons 0-8 months; 730 forecast rows (about 24 per year)",
+  "files": ["usda-wasde/data/wasde_clean.csv", "usda-wasde/data/wasde_parsed_releases.csv", "usda-wasde/data/wasde_annual_summary.csv", "usda-wasde/data/wasde_by_horizon_summary.csv", "usda-wasde/raw/wasde_txt_releases_1995-2026.tgz", "usda-wasde/raw/esmis_wasde_file_index.txt.gz", "usda-wasde/raw/raw_manifest_txt.csv.gz", "usda-wasde/raw/raw_manifest_xls.csv.gz", "usda-wasde/scripts/download.sh", "usda-wasde/scripts/parse.py", "usda-wasde/scripts/xls2txt.py", "usda-wasde/scripts/build.py"],
+  "license": "US government work (public domain)",
+  "access_requirements": "None",
+  "failure_reason": null,
+  "next_steps": "Low realization count; could add ending stocks, world production and other countries/commodities to raise counts; yield parsing failed on old formats"
+ },
+ {
+  "candidate": "CNRFC river forecasts (NWS California-Nevada RFC)",
+  "status": "success",
+  "urls_attempted": ["https://www.cnrfc.noaa.gov/", "https://www.cnrfc.noaa.gov/arc_search.php", "https://www.cnrfc.noaa.gov/deterministicHourlyProductCSV.php", "https://www.cnrfc.noaa.gov/csv/<YYYYMMDDHH>_american_csv_export.zip (2013-2026; 2008/2012 404)"],
+  "coverage": "American River forecast group, daily 12Z issues 2013-01-04..2026-12-13 (5,079 issues; 19 days 404), 6 points, 24h-mean flow horizons 1-5 days; 152,370 rows (about 11,000 scored pairs per year)",
+  "files": ["cnrfc/data/cnrfc_american_clean.csv.gz", "cnrfc/data/cnrfc_monthly_summary.csv", "cnrfc/data/cnrfc_wateryear_summary.csv", "cnrfc/scripts/download.sh", "cnrfc/scripts/process.py", "cnrfc/raw/raw_manifest.csv.gz"],
+  "license": "US government work (public domain)",
+  "access_requirements": "None",
+  "failure_reason": null,
+  "next_steps": "Extend to other forecast groups (GROUP env var in download.sh); check whether the observed segment is final; HEFS ensemble archive is also available"
+ },
+ {
+  "candidate": "NOAA WPC QPF verification (annual Day-1/2/3 threat scores)",
+  "status": "failed",
+  "urls_attempted": ["https://www.wpc.ncep.noaa.gov/html/hpcverif.shtml", "https://www.wpc.ncep.noaa.gov/images/hpcvrf/", "https://www.wpc.ncep.noaa.gov/html/QPFrecords.htm"],
+  "coverage": "Charts only (GIF/PNG), for example 1inQPFImpann.gif, d110.gif, wpc10yr.gif; no tabular series",
+  "files": [],
+  "license": "US government work",
+  "access_requirements": "None",
+  "failure_reason": "Verification series published only as images; no CSV or text found",
+  "next_steps": "Ask WPC for the underlying tables, or digitise charts (low precision; not recommended)"
+ },
+ {
+  "candidate": "ENTSO-E day-ahead load forecast vs actual (via Open Power System Data)",
+  "status": "partial",
+  "urls_attempted": ["https://web-api.tp.entsoe.eu/api (401: security token required)", "https://data.open-power-system-data.org/time_series/2020-10-06/time_series_60min_singleindex.csv"],
+  "coverage": "35 zones, hourly, 2015-01-01..2020-09-30 (OPSD final release); no data after 2020",
+  "files": ["opsd-entsoe-load/data/entsoe_load_clean_hourly_8zones.csv.gz", "opsd-entsoe-load/data/entsoe_load_daily_summary.csv.gz", "opsd-entsoe-load/data/entsoe_load_monthly_summary.csv", "opsd-entsoe-load/data/entsoe_load_annual_summary.csv", "opsd-entsoe-load/scripts/download.sh", "opsd-entsoe-load/scripts/process.py", "opsd-entsoe-load/raw/raw_manifest.csv.gz"],
+  "license": "OPSD time series: data from ENTSO-E Transparency, redistributed under OPSD terms (attribution required); ENTSO-E terms apply",
+  "access_requirements": "Free ENTSO-E Transparency account plus email request for a RESTful API token to extend past 2020",
+  "failure_reason": "No ENTSO-E API token; mirror ends 2020-09",
+  "next_steps": "Obtain a token and pull 6.1.B Day-ahead Total Load Forecast plus Actual Total Load 2015-2026; also day-ahead wind/solar forecasts (14.1.D)"
+ },
+ {
+  "candidate": "AirNow next-day AQI forecasts (state/local agency forecasters)",
+  "status": "success",
+  "urls_attempted": ["https://files.airnowtech.org/airnow/<YYYY>/<YYYYMMDD>/reportingarea.dat (2012-2026; 2008-2011 404)"],
+  "coverage": "Daily snapshots 2012-01-01..2026-12-13 (9 days missing), about 350-490 reporting areas, OZONE/PM2.5/PM10 next-day forecasts; 150,000-260,000 scored pairs per year; full clean table 4.85M rows (reproducible, not committed); committed monthly summary plus 19-metro subset",
+  "files": ["airnow/data/airnow_monthly_summary.csv", "airnow/data/airnow_nextday_clean_subset.csv.gz", "airnow/scripts/download.sh", "airnow/scripts/process.py", "airnow/raw/raw_manifest.csv.gz"],
+  "license": "AirNow data are public US EPA/partner data; EPA notes the data are preliminary and unverified",
+  "access_requirements": "None for the file archive (the AirNow API needs a free key, but was not needed)",
+  "failure_reason": null,
+  "next_steps": "Full clean table is reproducible (not committed due to size); consider the AQS-verified observations as truth instead of preliminary AirNow daily AQI"
+ },
+ {
+  "candidate": "NOAA National Water Model operational archives",
+  "status": "failed",
+  "urls_attempted": ["https://noaa-nwm-pds.s3.amazonaws.com/?list-type=2&delimiter=/"],
+  "coverage": "AWS bucket listing starts at nwm.20250101 (rolling recent window); older operational output is on Google Cloud (not tested)",
+  "files": [],
+  "license": "US government work",
+  "access_requirements": "None, but multi-TB netCDF",
+  "failure_reason": "Not acquired: model-only output, huge volume, major version breaks (v2.0 to v3.0); pre-2025 history not on the reachable host",
+  "next_steps": "If wanted, sample a few gauges from the GCS national-water-model bucket and pair with USGS observations"
+ },
+ {
+  "candidate": "CAMELSH",
+  "status": "failed",
+  "urls_attempted": [],
+  "coverage": "n/a",
+  "files": [],
+  "license": "n/a",
+  "access_requirements": "n/a",
+  "failure_reason": "Observational hydrometeorology dataset, not operational forecasts; out of scope (not downloaded)",
+  "next_steps": "None"
+ },
+ {
+  "candidate": "OceanPredict Class-4 intercomparison",
+  "status": "failed",
+  "urls_attempted": [],
+  "coverage": "n/a",
+  "files": [],
+  "license": "unknown",
+  "access_requirements": "Registration with OceanPredict and partner centres (not verified in this session)",
+  "failure_reason": "Not attempted: registration-gated and host not on allowed list",
+  "next_steps": "Contact OceanPredict IV-TT for Class-4 files"
+ },
+ {
+  "candidate": "Betfair historical exchange data",
+  "status": "failed",
+  "urls_attempted": [],
+  "coverage": "n/a",
+  "files": [],
+  "license": "Betfair terms",
+  "access_requirements": "Betfair account; BASIC tier free but limited, PRO tiers paid (not verified in this session)",
+  "failure_reason": "Not attempted: account and payment required; market prices are not an operational forecasting enterprise",
+  "next_steps": "None unless an account is available"
+ }
+]
