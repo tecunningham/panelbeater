@@ -58,7 +58,19 @@ Visual, editorial, and Observable Plot conventions for all dashboards in `panelb
 
 ---
 
-## 4. Observable Plot Implementation Notes
+## 4. Annotations (Series Context, Breakpoints & Ranges)
+
+Important empirical caveats, regime shifts, definition changes, and structural breakpoints are tracked via structured per-dataset annotations (optional `annotations.json`; see [`datasets/SCHEMA.md`](datasets/SCHEMA.md)) rather than ad-hoc prose blocks above charts.
+
+- **Three annotation scopes:**
+  1. `series` — context about the series as a whole (e.g., cohort freeze, measurement convention, scope break). Rendered subtly as a muted `ⓘ` indicator or compact clinical note line below the plot.
+  2. `point` (`x`, optional `y`) — a specific date/year breakpoint or event (e.g., methodology change, Dennard scaling end). Rendered as a thin muted dotted vertical line (`#64748b`, `strokeOpacity: 0.5`, `strokeDasharray: "2,3"`) with a small muted label and hover detail.
+  3. `range` (`x1`, `x2`) — a specific time window (e.g., supply-chain shock, catalogue expansion period). Rendered as a very light neutral shaded band (`rgba(100,116,139,0.08)`) with a tiny top-edge muted label.
+- **Visual restraint:** Annotations must stay visually subordinate to the primary data curve (and to deliberate highlights such as the Curve-Bending `2026+` crimson band). Use muted neutral slate (`--muted`), 9.5–11px type, and collapsible/hover detail rather than loud callout boxes.
+
+---
+
+## 5. Observable Plot Implementation Notes
 
 - **Never pass accessor functions to `r`, `strokeWidth`, `dx`, or `dy`** in Observable Plot marks (Observable Plot treats functions on those channels unexpectedly or throws); split marks by group with constant scalar values instead.
 - **Never use `Plot.tickY` on continuous `utc` x-scales**; use `Plot.ruleY` or `Plot.dot` as appropriate.

@@ -586,3 +586,36 @@ export function checkboxControl(label, checked, onChange) {
   });
   return el("label", { class: "ctrl-check" }, inp, el("span", {}, label));
 }
+
+/**
+ * Subtle clinical annotation strip for series-level context, breakpoints, and ranges
+ * (see STYLE.md Section 4 and datasets/SCHEMA.md).
+ */
+export function renderAnnotationNotes(annotations = []) {
+  if (!annotations || !annotations.length) return null;
+  return el(
+    "div",
+    { class: "annot-strip" },
+    annotations.map((a) => {
+      const loc =
+        a.scope === "point" && a.x !== undefined
+          ? String(a.x)
+          : a.scope === "range" && a.x1 !== undefined && a.x2 !== undefined
+            ? `${a.x1}–${a.x2}`
+            : "Series note";
+      return el(
+        "div",
+        { class: "annot-item" },
+        el("span", { class: "annot-tag" }, loc),
+        el("strong", {}, a.label ? `${a.label}: ` : ""),
+        el("span", {}, a.note || ""),
+        a.source_url
+          ? [
+              " ",
+              el("a", { href: a.source_url, target: "_blank", rel: "noopener noreferrer" }, "source ↗"),
+            ]
+          : null
+      );
+    })
+  );
+}

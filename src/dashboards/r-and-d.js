@@ -423,32 +423,43 @@ function findBoxExit(pts, xDomain, yDomain) {
 /* ==========================================================================
    TAB 1: OVERVIEW (SQUARE 1:1 FACET VIEW)
    ========================================================================== */
-async function renderOverview(container, params) {
+async function renderLawTab(panelKey, container, params = {}) {
+  const isBloom = panelKey === "bloom";
+  const tabId = isBloom ? "investment" : "experience";
+  const tabLabel = isBloom ? "Investment (Jones)" : "Experience (Wright)";
+
+  // Deep-link into single-series zoom or all-9 overlay within the same tab
+  if (params.series || params.view === "overlay") {
+    return renderExplorer(container, { ...params, panel: panelKey });
+  }
+
   const { meta, bloom, wright, summary } = await loadRndData();
-  let mode = params.mode === "time" ? "time" : "loglog";
+  let mode = params.mode === "time" || params.view === "time" ? "time" : "loglog";
   let scaleMode = params.scale === "shared" ? "shared" : "series";
 
-  const bloomMap = new Map();
-  for (const r of bloom) {
-    if (!bloomMap.has(r.domain)) bloomMap.set(r.domain, []);
-    bloomMap.get(r.domain).push(r);
-  }
-  const wrightMap = new Map();
-  for (const r of wright) {
-    if (!wrightMap.has(r.technology)) wrightMap.set(r.technology, []);
-    wrightMap.get(r.technology).push(r);
+  const seriesMap = new Map();
+  if (isBloom) {
+    for (const r of bloom) {
+      if (!seriesMap.has(r.domain)) seriesMap.set(r.domain, []);
+      seriesMap.get(r.domain).push(r);
+    }
+  } else {
+    for (const r of wright) {
+      if (!seriesMap.has(r.technology)) seriesMap.set(r.technology, []);
+      seriesMap.get(r.technology).push(r);
+    }
   }
   const sumByKey = new Map(summary.map((s) => [`${s.panel}|${s.series}`, s]));
 
-  const bloomOrder = summary
-    .filter((s) => s.panel === "bloom")
-    .sort((a, b) => (a.beta || 99) - (b.beta || 99))
-    .map((s) => s.series);
-
-  const wrightOrder = summary
-    .filter((s) => s.panel === "wright")
-    .sort((a, b) => (b.learning_rate || 0) - (a.learning_rate || 0))
-    .map((s) => s.series);
+  const order = isBloom
+    ? summary
+        .filter((s) => s.panel === "bloom")
+        .sort((a, b) => (a.beta || 99) - (b.beta || 99))
+        .map((s) => s.series)
+    : summary
+        .filter((s) => s.panel === "wright")
+        .sort((a, b) => (b.learning_rate || 0) - (a.learning_rate || 0))
+        .map((s) => s.series);
 
   const host = el("div");
   const scaleHost = el("span", { style: { display: mode === "loglog" ? "inline-flex" : "none" } });
@@ -466,9 +477,9 @@ async function renderOverview(container, params) {
         width,
         height: 205,
         marginLeft: 50,
-        marginRight: 12,
+        marginRight: 18,
         marginTop: 10,
-        marginBottom: 34,
+        marginBottom: 36,
         style: plotStyle(true),
         x: { label: "Year", labelAnchor: "center", tickFormat: (d) => String(d), ticks: 4 },
         y: {
@@ -516,7 +527,6 @@ async function renderOverview(container, params) {
     const xTicks = niceLogTicks(xDomain, 4);
     const yTicks = niceLogTicks(yDomain, 4);
 
-    // Check if curve exceeds shared zoom box (e.g., Moore's law, Transistors, DRAM)
     const maxX = Math.max(...xs);
     const maxY = Math.max(...ys);
     const clippedNote =
@@ -594,112 +604,73 @@ async function renderOverview(container, params) {
     host.innerHTML = "";
     const isSharedZoom = scaleMode === "shared";
 
-    const bloomCards = bloomOrder.map((dom) => {
-      const seq = bloomMap.get(dom) || [];
-      const sm = sumByKey.get(`bloom|${dom}`);
-      const x0 = seq[0]?.cum_input || 1;
-      const y0 = seq[0]?.progress || 1;
-      const startYear = seq[0]?.year;
-      const endYear = seq[seq.length - 1]?.year;
-      const labels = getMeasureLabels(seq[0], true);
-      const idxSeq = seq.map((r) => ({
-        ...r,
-        xIdx: r.cum_input / x0,
-        yIdx: r.progress / y0,
-      }));
-      const decades = idxSeq.filter((r) => r.year % 10 === 0);
-      const maxX = Math.max(...idxSeq.map((r) => r.xIdx));
-      const maxY = Math.max(...idxSeq.map((r) => r.yIdx));
-
-      return renderFacetCard({
-        title: dom,
-        subtitle:
-          mode === "time"
-            ? `${startYear}–${endYear} · Solid: ${labels.yShort} · Dashed: ${labels.xShort}`
-            : `${startYear}–${endYear} · Input ${fmtMult(maxX)} → Outcome ${fmtMult(maxY)}`,
-        badge: sm && Number.isFinite(sm.beta) ? `β ≈ ${sm.beta.toFixed(1)}` : "—",
-        badgeTone: sm && sm.beta < 1 ? "live" : "",
-        footerLeft: sm ? `1/β=${sm.elasticity.toFixed(2)} · R²=${sm.r2.toFixed(2)}` : "",
-        footerRight: "Explore →",
-        onClick: () => navigate("r-and-d", "explorer", { panel: "bloom", series: dom, view: mode }),
-        renderPlot: (width) =>
-          makeFacetPlot({
-            idxSeq,
-            decades,
-            labels,
-            color: BLOOM_COLOR,
-            startYear,
-            isSharedZoom,
-            sharedHi: 85, // ~2.0 decades: fits all 8 non-Moore domains cleanly on 1:1 box
-            width,
-          }),
-      });
-    });
-
-    const wrightCards = wrightOrder.map((tech) => {
-      const seq = wrightMap.get(tech) || [];
-      const sm = sumByKey.get(`wright|${tech}`);
-      const x0 = seq[0]?.cum_production || 1;
-      const y0 = seq[0]?.inv_cost || 1;
+    const cards = order.map((name) => {
+      const seq = seriesMap.get(name) || [];
+      const sm = sumByKey.get(`${panelKey}|${name}`);
+      const x0 = isBloom ? seq[0]?.cum_input || 1 : seq[0]?.cum_production || 1;
+      const y0 = isBloom ? seq[0]?.progress || 1 : seq[0]?.inv_cost || 1;
       const startYear = Math.round(seq[0]?.year);
       const endYear = Math.round(seq[seq.length - 1]?.year);
-      const labels = getMeasureLabels(seq[0], false);
+      const labels = getMeasureLabels(seq[0], isBloom);
       const idxSeq = seq.map((r) => ({
         ...r,
-        xIdx: r.cum_production / x0,
-        yIdx: r.inv_cost / y0,
+        xIdx: (isBloom ? r.cum_input : r.cum_production) / x0,
+        yIdx: (isBloom ? r.progress : r.inv_cost) / y0,
       }));
       const decades = idxSeq.filter((r) => Math.round(r.year) % 10 === 0);
       const maxX = Math.max(...idxSeq.map((r) => r.xIdx));
       const maxY = Math.max(...idxSeq.map((r) => r.yIdx));
 
       return renderFacetCard({
-        title: tech,
+        title: name,
         subtitle:
           mode === "time"
             ? `${startYear}–${endYear} · Solid: ${labels.yShort} · Dashed: ${labels.xShort}`
-            : `${startYear}–${endYear} · ${sm ? `−${sm.learning_rate.toFixed(0)}%/2×` : ""} · ${fmtMult(maxX)} → ${fmtMult(maxY)}`,
+            : isBloom
+              ? `${startYear}–${endYear} · Input ${fmtMult(maxX)} → Outcome ${fmtMult(maxY)}`
+              : `${startYear}–${endYear} · ${sm ? `−${sm.learning_rate.toFixed(0)}%/2×` : ""} · ${fmtMult(maxX)} → ${fmtMult(maxY)}`,
         badge: sm && Number.isFinite(sm.beta) ? `β ≈ ${sm.beta.toFixed(1)}` : "—",
-        badgeTone: sm && sm.learning_rate >= 30 ? "live" : "",
-        footerLeft: sm ? `b=${sm.elasticity.toFixed(2)} · R²=${sm.r2.toFixed(2)}` : "",
-        footerRight: "Explore →",
-        onClick: () => navigate("r-and-d", "explorer", { panel: "wright", series: tech, view: mode }),
+        badgeTone: isBloom ? (sm && sm.beta < 1 ? "live" : "") : sm && sm.learning_rate >= 30 ? "live" : "",
+        footerLeft: sm
+          ? isBloom
+            ? `1/β=${sm.elasticity.toFixed(2)} · R²=${sm.r2.toFixed(2)}`
+            : `b=${sm.elasticity.toFixed(2)} · R²=${sm.r2.toFixed(2)}`
+          : "",
+        footerRight: "Zoom →",
+        onClick: () =>
+          navigate("r-and-d", tabId, {
+            series: name,
+            ...(mode === "time" ? { view: "time" } : {}),
+          }),
         renderPlot: (width) =>
           makeFacetPlot({
             idxSeq,
             decades,
             labels,
-            color: WRIGHT_COLOR,
+            color: isBloom ? BLOOM_COLOR : WRIGHT_COLOR,
             startYear,
             isSharedZoom,
-            sharedHi: 90000, // ~5.0 decades: fits all 7 non-Transistor/DRAM series cleanly
+            sharedHi: isBloom ? 85 : 90000,
             width,
           }),
       });
     });
 
+    const headingPrefix = isBloom
+      ? "Jones Law (Bloom, Jones, Van Reenen & Webb 2020) — Cum. Effective R&D vs Progress"
+      : "Wright's Law (Santa Fe PCDB) — Cum. Production vs Inverse Unit Cost";
     const scaleExplain =
       mode === "loglog"
         ? isSharedZoom
-          ? " — shared 1:1 square log-decade scale (zoomed to non-outlier box; solid 45° diagonal = β=1)"
-          : " — 1:1 equal-magnitude square log-log (1 decade X = 1 decade Y; solid 45° diagonal = β=1)"
-        : " — indexed to start year = 1 (log scale)";
+          ? isBloom
+            ? " — shared 1:1 square (1×–85× non-outlier box; 45° = β=1)"
+            : " — shared 1:1 square (1×–90K× box; 45° = β=1)"
+          : " — 1:1 equal-magnitude square (1 decade X = 1 decade Y; 45° = β=1)"
+        : " — time series indexed to start year = 1 (Outcome solid · Input dashed)";
 
     host.append(
-      el("div", { class: "facet-section-title" }, `Bloom, Jones, Van Reenen & Webb (2020)${scaleExplain}`),
-      renderFacetGrid(bloomCards),
-      el(
-        "div",
-        { class: "facet-section-title", style: { marginTop: "20px" } },
-        `Wright's Law (Santa Fe PCDB) — Cum. Production vs Inverse Unit Cost${
-          mode === "loglog"
-            ? isSharedZoom
-              ? " — shared 1:1 square (1×–90K× box)"
-              : " — 1:1 equal-magnitude square (45° = β=1)"
-            : " — indexed to start year = 1"
-        }`
-      ),
-      renderFacetGrid(wrightCards)
+      el("div", { class: "facet-section-title" }, `${headingPrefix}${scaleExplain}`),
+      el("div", { class: "facet-grid-3" }, ...cards)
     );
   };
 
@@ -713,7 +684,7 @@ async function renderOverview(container, params) {
       scaleMode,
       (v) => {
         scaleMode = v;
-        replaceParams({ mode: mode === "loglog" ? "" : mode, scale: v === "series" ? "" : v });
+        replaceParams({ view: mode === "loglog" ? "" : mode, scale: v === "series" ? "" : v });
         renderFacets();
       }
     )
@@ -726,20 +697,29 @@ async function renderOverview(container, params) {
       "div",
       { class: "zoom-chrome-left" },
       segmentedControl(
-        "Facet mode",
+        "View",
         [
-          { value: "loglog", label: "Cum. Input vs Outcome (1:1 square)" },
-          { value: "time", label: "Time-series (Outcome solid · Input dashed)" },
+          { value: "loglog", label: "Inputs vs Outputs (1:1)" },
+          { value: "time", label: "Time series" },
         ],
         mode,
         (v) => {
           mode = v;
           scaleHost.style.display = v === "loglog" ? "inline-flex" : "none";
-          replaceParams({ mode: v === "loglog" ? "" : v, scale: scaleMode === "series" ? "" : scaleMode });
+          replaceParams({ view: v === "loglog" ? "" : v, scale: scaleMode === "series" ? "" : scaleMode });
           renderFacets();
         }
       ),
-      scaleHost
+      scaleHost,
+      el(
+        "button",
+        {
+          type: "button",
+          class: "action-btn",
+          onclick: () => navigate("r-and-d", tabId, { view: "overlay" }),
+        },
+        `All-9 Overlay (${tabLabel}) →`
+      )
     )
   );
 
@@ -748,7 +728,7 @@ async function renderOverview(container, params) {
 }
 
 /* ==========================================================================
-   TAB 2: R&D VS PROGRESS EXPLORER (ZOOMED 1:1 SQUARE VIEW + OVERLAY ZOOM)
+   ZOOMED SINGLE-SERIES & ALL-9 OVERLAY EXPLORER (SCOPED TO ACTIVE LAW TAB)
    ========================================================================== */
 async function renderExplorer(container, params) {
   const { meta, bloom, wright, summary } = await loadRndData();
@@ -772,12 +752,14 @@ async function renderExplorer(container, params) {
     showRays: params.rays !== "0",
   };
 
+  const tabId = state.panel === "wright" ? "experience" : "investment";
+  const tabLabel = state.panel === "wright" ? "Experience (Wright)" : "Investment (Jones)";
+
   const syncUrl = () => {
     replaceParams({
       view: state.view === "loglog" ? "" : state.view,
-      panel: state.panel === "bloom" ? "" : state.panel,
       series: state.view === "overlay" ? "" : state.series,
-      stock: state.stockMode === "default" ? "" : state.stockMode,
+      stock: state.panel === "bloom" && state.stockMode !== "default" ? state.stockMode : "",
       zoom: state.view === "overlay" && state.zoomPreset !== "non-outlier" ? state.zoomPreset : "",
       rays: state.showRays ? "" : "0",
     });
@@ -1609,27 +1591,13 @@ async function renderExplorer(container, params) {
     segmentedControl(
       "View",
       [
-        { value: "loglog", label: "Log-log (1:1 square)" },
-        { value: "time", label: "Time-series" },
-        { value: "overlay", label: "All 9 overlay" },
+        { value: "loglog", label: "Inputs vs Outputs (1:1)" },
+        { value: "time", label: "Time series" },
+        { value: "overlay", label: "All-9 overlay" },
       ],
       state.view,
       (v) => {
         state.view = v;
-        rebuildDynamicControls();
-        syncUrl();
-        if (zoomHandle) zoomHandle.redraw();
-      }
-    ),
-    segmentedControl(
-      "Dataset",
-      [
-        { value: "bloom", label: "Bloom et al. (R&D)" },
-        { value: "wright", label: "Wright's Law (PCDB)" },
-      ],
-      state.panel,
-      (v) => {
-        state.panel = v;
         rebuildDynamicControls();
         syncUrl();
         if (zoomHandle) zoomHandle.redraw();
@@ -1645,16 +1613,20 @@ async function renderExplorer(container, params) {
     }),
   ];
 
+  const isBloomTab = state.panel === "bloom";
   zoomHandle = renderZoomFrame({
-    title: "Cumulative R&D Effort vs Technological Progress (Bloom et al. 2020 & Wright's Law)",
-    subtitle:
-      "Log-log plots use exact 1:1 equal-decade squares (1 decade X = 1 decade Y in pixels), so β = 1 is literally 45° and flatter curves directly reveal stronger diminishing returns (larger β = d ln R̄ / d ln A). Use 'All 9 overlay' for paired Full + Zoomed non-outlier squares.",
+    title: isBloomTab
+      ? "Investment (Jones): Cumulative R&D Effort vs Technological Progress"
+      : "Experience (Wright): Cumulative Production vs Inverse Unit Cost",
+    subtitle: isBloomTab
+      ? "Jones-law scaling (Bloom, Jones, Van Reenen & Webb 2020). Log-log plots use exact 1:1 equal-decade squares (45° = β=1); flatter curves indicate stronger diminishing returns to research effort."
+      : "Wright's Law learning curves (Santa Fe PCDB). Log-log plots use exact 1:1 equal-decade squares (45° = β=1); slope 1/β is the cost-reduction exponent with cumulative production.",
     datasetId: DATASET_ID,
-    primaryFile: "bloom_panel.csv",
+    primaryFile: isBloomTab ? "bloom_panel.csv" : "wright_panel.csv",
     meta,
     controls,
     renderPlot,
-    backAction: { label: "Overview", onClick: () => navigate("r-and-d", "overview") },
+    backAction: { label: tabLabel, onClick: () => navigate("r-and-d", tabId) },
   });
 
   // Lookup exact input/output measures per series for the summary table
@@ -1666,11 +1638,19 @@ async function renderExplorer(container, params) {
     if (!measureMap.has(`wright|${r.technology}`)) measureMap.set(`wright|${r.technology}`, getMeasureLabels(r, false));
   }
 
-  // Summary table of all 18 series with explicit R&D / input and outcome measures
+  const panelSummary = summary.filter((s) => s.panel === state.panel);
+
+  // Summary table of the 9 series in this law tab with explicit input/output measures
   const sumTable = el(
     "div",
     { style: { marginTop: "14px" } },
-    el("div", { class: "pers-subhead" }, "Measures, diminishing-returns β, and Wright learning rates across all 18 series (summary.csv)"),
+    el(
+      "div",
+      { class: "pers-subhead" },
+      isBloomTab
+        ? "Investment (Jones) — R&D measures and diminishing-returns β across all 9 domains (summary.csv)"
+        : "Experience (Wright) — production measures, β, and learning rates across all 9 technologies (summary.csv)"
+    ),
     el(
       "div",
       { class: "pers-table-wrap" },
@@ -1683,28 +1663,26 @@ async function renderExplorer(container, params) {
           el(
             "tr",
             {},
-            el("th", {}, "Panel"),
-            el("th", {}, "Domain / Technology"),
-            el("th", {}, "R&D / Input Measure"),
+            el("th", {}, isBloomTab ? "Domain" : "Technology"),
+            el("th", {}, isBloomTab ? "R&D Input Measure" : "Experience Input Measure"),
             el("th", {}, "Outcome Measure"),
             el("th", {}, "Span"),
             el("th", { class: "num" }, "β"),
             el("th", { class: "num" }, "1/β"),
-            el("th", { class: "num" }, "LR"),
+            !isBloomTab ? el("th", { class: "num" }, "Learning Rate") : null,
             el("th", { class: "num" }, "R²")
           )
         ),
         el(
           "tbody",
           {},
-          summary.map((s) => {
+          panelSummary.map((s) => {
             const m = measureMap.get(`${s.panel}|${s.series}`);
             return el(
               "tr",
               {
                 style: { cursor: "pointer" },
                 onclick: () => {
-                  state.panel = s.panel;
                   state.series = s.series;
                   if (state.view === "overlay") state.view = "loglog";
                   rebuildDynamicControls();
@@ -1713,14 +1691,13 @@ async function renderExplorer(container, params) {
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 },
               },
-              el("td", {}, el("span", { class: `pers-tag ${s.panel === "bloom" ? "verified" : ""}` }, s.panel)),
               el("td", {}, el("strong", {}, s.series)),
               el("td", { style: { fontSize: "11.5px", color: "var(--muted)" } }, m ? m.xShort : "—"),
               el("td", { style: { fontSize: "11.5px", color: "var(--muted)" } }, m ? m.yShort : "—"),
               el("td", { class: "mono" }, `${s.year_start}–${s.year_end}`),
               el("td", { class: "num" }, s.beta !== null ? s.beta.toFixed(2) : "—"),
               el("td", { class: "num" }, s.elasticity !== null ? s.elasticity.toFixed(2) : "—"),
-              el("td", { class: "num" }, s.learning_rate !== null ? `−${s.learning_rate.toFixed(0)}%/2×` : "—"),
+              !isBloomTab ? el("td", { class: "num" }, s.learning_rate !== null ? `−${s.learning_rate.toFixed(0)}%/2×` : "—") : null,
               el("td", { class: "num" }, s.r2 !== null ? s.r2.toFixed(2) : "—")
             );
           })
@@ -1739,10 +1716,10 @@ async function renderExplorer(container, params) {
 export const rndDashboard = {
   id: "r-and-d",
   label: "R&D",
-  description: "Cumulative R&D effort vs cumulative technological progress (Bloom et al. 2020 and Wright's Law).",
-  defaultTab: "overview",
+  description: "Investment (Jones) and Experience (Wright) scaling laws: cumulative inputs vs outputs and time series.",
+  defaultTab: "investment",
   tabs: [
-    { id: "overview", label: "Overview", kind: "facet", render: renderOverview },
-    { id: "explorer", label: "R&D vs Progress", kind: "zoom", render: renderExplorer },
+    { id: "investment", label: "Investment (Jones)", kind: "facet", render: (c, p) => renderLawTab("bloom", c, p) },
+    { id: "experience", label: "Experience (Wright)", kind: "facet", render: (c, p) => renderLawTab("wright", c, p) },
   ],
 };

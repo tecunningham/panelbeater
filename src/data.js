@@ -46,3 +46,22 @@ export async function loadCsv(id, filename = "data.csv", rowMapper = null) {
   const raw = await fetchCached(url, (t) => d3.csvParse(t));
   return rowMapper ? raw.map(rowMapper) : raw;
 }
+
+/**
+ * Load optional per-dataset annotations.json (see datasets/SCHEMA.md).
+ * Returns [] if the dataset has no annotations.json file.
+ */
+export async function loadAnnotations(id) {
+  const url = datasetFileUrl(id, "annotations.json");
+  if (!cache.has(url)) {
+    const p = fetch(url)
+      .then(async (res) => {
+        if (!res.ok) return [];
+        const parsed = JSON.parse(await res.text());
+        return Array.isArray(parsed?.annotations) ? parsed.annotations : [];
+      })
+      .catch(() => []);
+    cache.set(url, p);
+  }
+  return cache.get(url);
+}

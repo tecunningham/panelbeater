@@ -60,6 +60,43 @@ datasets/<id>/
 }
 ```
 
+## Optional `annotations.json` schema
+
+Datasets may include an optional `annotations.json` file to record structured empirical context about a series, a specific breakpoint, or a date/year range without cluttering chart code:
+
+```json
+{
+  "schema_version": 1,
+  "annotations": [
+    {
+      "id": "erdos-cohort-freeze",
+      "series": "math-erdos",
+      "scope": "series",
+      "label": "Fixed Aug-2025 cohort (N=992)",
+      "note": "Holds the initial 992 catalogued problems constant so newly transcribed already-solved problems do not inflate counts.",
+      "source_url": "https://github.com/teorth/erdosproblems"
+    },
+    {
+      "id": "dennard-scaling-end",
+      "series": "Moore's law",
+      "scope": "point",
+      "x": 2006,
+      "label": "End of Dennard scaling",
+      "note": "Single-thread clock-speed scaling plateaued around 2005–2006; transistor density continued via multicore."
+    },
+    {
+      "id": "supply-shock",
+      "series": "Solar PV",
+      "scope": "range",
+      "x1": 2004,
+      "x2": 2008,
+      "label": "Polysilicon shortage",
+      "note": "Temporary module price plateau during the 2004–2008 polysilicon bottleneck."
+    }
+  ]
+}
+```
+
 ## Fast validation vs async audits
 
 - **Fast validation (<1s, run after any dataset edit):**
