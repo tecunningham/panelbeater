@@ -1,0 +1,180 @@
+{
+  "dataset": "operational-forecasts",
+  "sources": [
+    {
+      "filename": "EIA930_BALANCE_2015_Jul_Dec.ISNE.lm-20261205T154011Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2015_Jul_Dec.ISNE.lm-20261205T154011Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 524100,
+      "sha256": "32839c32ec390838ae3abd247176b2e3390ef91eafb5763677374dad6cc5942b"
+    },
+    {
+      "filename": "EIA930_BALANCE_2016_Jan_Jun.ISNE.lm-20261205T154016Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2016_Jan_Jun.ISNE.lm-20261205T154016Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 516388,
+      "sha256": "722ab291bdf81bd112886aa83e64ef3b1690580dbf85e393f1325fb01ce8ae23"
+    },
+    {
+      "filename": "EIA930_BALANCE_2016_Jul_Dec.ISNE.lm-20261205T154020Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2016_Jul_Dec.ISNE.lm-20261205T154020Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 524053,
+      "sha256": "715347ba90b58524dcce9c5240c5732de0d627d213dd9c6431cf39c6bbcb0d28"
+    },
+    {
+      "filename": "EIA930_BALANCE_2017_Jan_Jun.ISNE.lm-20261205T154025Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2017_Jan_Jun.ISNE.lm-20261205T154025Z.csv",
+      "fetched_at": "2026-12-14T19:03:25Z",
+      "bytes": 514295,
+      "sha256": "4bd0205d3a591affd1eb0a7249febfbde830215e4c04b4fea8147c0820cf62ac"
+    },
+    {
+      "filename": "EIA930_BALANCE_2017_Jul_Dec.ISNE.lm-20261205T154030Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2017_Jul_Dec.ISNE.lm-20261205T154030Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 523483,
+      "sha256": "d3ca2be4565ab17dc7d25e979da97f239c0599a221691aaebfcfa51a6cf90689"
+    },
+    {
+      "filename": "EIA930_BALANCE_2018_Jan_Jun.ISNE.lm-20261205T154035Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2018_Jan_Jun.ISNE.lm-20261205T154035Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 514443,
+      "sha256": "1684aa30dbfedb4e5411e0435ff439a8302a7cb497a57185ae0b1530ac4cf28a"
+    },
+    {
+      "filename": "EIA930_BALANCE_2018_Jul_Dec.ISNE.lm-20261205T154041Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2018_Jul_Dec.ISNE.lm-20261205T154041Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 823958,
+      "sha256": "481414bd14873cd33af403b729eab4bfa708241878f358482fdea33c8d37fb55"
+    },
+    {
+      "filename": "EIA930_BALANCE_2019_Jan_Jun.ISNE.lm-20261205T154047Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2019_Jan_Jun.ISNE.lm-20261205T154047Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 809928,
+      "sha256": "a84d4ecfbcb1fb0f29578444e32b7fd639d9f7c30ce7519d981de52efb04f67b"
+    },
+    {
+      "filename": "EIA930_BALANCE_2019_Jul_Dec.ISNE.lm-20261205T154053Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2019_Jul_Dec.ISNE.lm-20261205T154053Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 821968,
+      "sha256": "6a31a0969d2a6fec1e66f91d7a35772fd722166b34e92f8230170866cbbd8ad1"
+    },
+    {
+      "filename": "EIA930_BALANCE_2020_Jan_Jun.ISNE.lm-20261205T154059Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2020_Jan_Jun.ISNE.lm-20261205T154059Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 810128,
+      "sha256": "f713da713fa69959461fb6d50c6c08d5cd97e0249531dc7c7eabf28183a058da"
+    },
+    {
+      "filename": "EIA930_BALANCE_2020_Jul_Dec.ISNE.lm-20261205T154105Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2020_Jul_Dec.ISNE.lm-20261205T154105Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 820415,
+      "sha256": "1913fb5de0ca4a749e842def7b0f76847187e4e6e58abac7767def854c541245"
+    },
+    {
+      "filename": "EIA930_BALANCE_2021_Jan_Jun.ISNE.lm-20261205T154111Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2021_Jan_Jun.ISNE.lm-20261205T154111Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 813517,
+      "sha256": "3c90f03dccf03fce7b46da4c3979ac7da4aa7bd2b65e27ee5f20fd0af6e364e8"
+    },
+    {
+      "filename": "EIA930_BALANCE_2021_Jul_Dec.ISNE.lm-20261205T154117Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2021_Jul_Dec.ISNE.lm-20261205T154117Z.csv",
+      "fetched_at": "2026-12-14T19:03:26Z",
+      "bytes": 820388,
+      "sha256": "28c9ef52823d469807a724fa4f79c922bed98f33ff1c10602094549699ee3222"
+    },
+    {
+      "filename": "EIA930_BALANCE_2022_Jan_Jun.ISNE.lm-20261205T154123Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2022_Jan_Jun.ISNE.lm-20261205T154123Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 815732,
+      "sha256": "03c73267d84f8eaba372ee6efc20f11fc93bb75418973b072a9b86835f4311fa"
+    },
+    {
+      "filename": "EIA930_BALANCE_2022_Jul_Dec.ISNE.lm-20261205T154129Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2022_Jul_Dec.ISNE.lm-20261205T154129Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 823139,
+      "sha256": "a607450913caa7d25a85aabca9e32fea69eb64271c41a190a915a966b9c6fbee"
+    },
+    {
+      "filename": "EIA930_BALANCE_2023_Jan_Jun.ISNE.lm-20261205T154135Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2023_Jan_Jun.ISNE.lm-20261205T154135Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 806931,
+      "sha256": "6cdb2b6ac429cd9ce95481f3eca6127f3cc7f455502dd4690dc8a3a0c7d618ac"
+    },
+    {
+      "filename": "EIA930_BALANCE_2023_Jul_Dec.ISNE.lm-20261205T154141Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2023_Jul_Dec.ISNE.lm-20261205T154141Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 819661,
+      "sha256": "b43b352570474b85b95a0e2d86129f134660356d16b2b376df6c1e1c9d1b776e"
+    },
+    {
+      "filename": "EIA930_BALANCE_2024_Jan_Jun.ISNE.lm-20261205T154147Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2024_Jan_Jun.ISNE.lm-20261205T154147Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 806601,
+      "sha256": "1e1b21c7e0b49f8fe40c11f7bfa9ded86fdeadeaed60a0376b838b158b1c12c9"
+    },
+    {
+      "filename": "EIA930_BALANCE_2024_Jul_Dec.ISNE.lm-20261205T154153Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2024_Jul_Dec.ISNE.lm-20261205T154153Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 920942,
+      "sha256": "44108d1d1748a258682ca8a18868718d95cbd0cda8299d6dc879482b091adbab"
+    },
+    {
+      "filename": "EIA930_BALANCE_2025_Jan_Jun.ISNE.lm-20261205T154159Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2025_Jan_Jun.ISNE.lm-20261205T154159Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 939659,
+      "sha256": "9224d6d95353345d95c0238f3d594f13a47098bb99aabe3bd66e889e6cb4c9a4"
+    },
+    {
+      "filename": "EIA930_BALANCE_2025_Jul_Dec.ISNE.lm-20261205T154206Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2025_Jul_Dec.ISNE.lm-20261205T154206Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 947823,
+      "sha256": "63b15860fd24cb6e87fc32d23be20225db9ecf778634bf734fa5f3723c08961d"
+    },
+    {
+      "filename": "EIA930_BALANCE_2026_Jan_Jun.ISNE.lm-20261205T154212Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2026_Jan_Jun.ISNE.lm-20261205T154212Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 937868,
+      "sha256": "bdbe3ca25739d1057848aa9310e1177bdf1532d4c469ac138213f9354001f71a"
+    },
+    {
+      "filename": "EIA930_BALANCE_2026_Jul_Dec.ISNE.lm-20261205T154218Z.csv",
+      "url": "https://raw.githubusercontent.com/Parstaz/isone-demand-forecast/f3579055182e5593780afdb20e25d57afbd86126/data/raw/bulk/EIA930_BALANCE_2026_Jul_Dec.ISNE.lm-20261205T154218Z.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 806161,
+      "sha256": "b009733ed6ee78a03cc0dfa3131239a5f7a995b1337a8dd81f37e74cab4cb159"
+    },
+    {
+      "filename": "event_probabilities_with_classes_final.csv",
+      "url": "https://raw.githubusercontent.com/ML-Space-Weather/solar_flare_verification/dabab9603ee01715daa1ec534808aec8aa6574a0/event_probabilities_with_classes_final.csv",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 533906,
+      "sha256": "88eb276a5f07f3835dddfa834990f9bd9344a192f07eb35d73018e19ef54f9c9"
+    },
+    {
+      "filename": "eba_hourly_wide.csv.gz",
+      "url": "https://raw.githubusercontent.com/aarshsharma2803-stack/eia930-grid-stress-data/262c0027f209e0e3904e51457fbd992632998be6/eba_hourly_wide.csv.gz",
+      "fetched_at": "2026-12-14T19:03:27Z",
+      "bytes": 8515898,
+      "sha256": "c947e2b309a2189b509e7ed83a7cdf3a5c59688c0931938b10830e78a365e926"
+    }
+  ]
+}

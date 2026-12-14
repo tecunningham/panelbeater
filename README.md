@@ -52,3 +52,5 @@ python3 scripts/audit.py              # offline: archive hashes + full build.py 
 python3 scripts/audit.py --online     # offline + check live upstream URLs for drift/availability
 ```
 
+
+The [operational forecast source tracker](datasets/operational-forecasts/SOURCES.md) records coverage, access gaps and pending data retrievals.

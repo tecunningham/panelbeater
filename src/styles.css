@@ -1471,3 +1471,10 @@ button:focus-visible, select:focus-visible, a:focus-visible {
     margin-top: 4px;
   }
 }
+
+.forecast-controls .seg {
+  flex-wrap: wrap;
+}
+.facet-grid-2 > .zoom-shell {
+  min-width: 0;
+}

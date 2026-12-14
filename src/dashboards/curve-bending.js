@@ -1,3 +1,4 @@
+import { operationalView } from "./operational-forecasts.js";
 import * as Plot from "@observablehq/plot";
 import {
   checkboxControl,
@@ -3746,14 +3747,15 @@ const FS_SHORT_HIGH_N_SLUGS = new Set([
 async function renderForecastErrorTab(container, params) {
   const fs = await loadForecastSkillBundle();
   const state = {
-    view: ["facets", "rates", "accel", "table"].includes(params?.view) ? params.view : "facets",
+    view: ["operational", "facets", "rates", "accel", "table"].includes(params?.view)
+      ? params.view : (params?.series || params?.scope || params?.domain || params?.ymode ? "facets" : "operational"),
     scope: ["short_high_n", "headline", "evolving", "all"].includes(params?.scope) ? params.scope : "headline",
     domain: params?.domain && FS_DOMAIN_META[params.domain] ? params.domain : "all",
     ymode: params?.ymode === "native" ? "native" : "rel",
   };
 
   const returnParams = {
-    ...(state.view !== "facets" ? { view: state.view } : {}),
+    view: state.view,
     ...(state.scope !== "headline" ? { scope: state.scope } : {}),
     ...(state.domain !== "all" ? { domain: state.domain } : {}),
     ...(state.ymode !== "rel" ? { ymode: state.ymode } : {}),
@@ -3765,8 +3767,7 @@ async function renderForecastErrorTab(container, params) {
     return;
   }
 
-  container.appendChild(
-    renderInclusionBox({
+  const inclusion = renderInclusionBox({
       criteria: [
         {
           title: "No outcome selection",
@@ -3796,11 +3797,11 @@ async function renderForecastErrorTab(container, params) {
         { label: "EA Forum: AI Forecasting in 2026 — What 11 Analyses Say", url: "https://forum.effectivealtruism.org/posts/Spyz3wESZu2eeqhDj/ai-forecasting-in-2026-what-11-analyses-say" },
         { label: "ECMWF: 2025 Forecast Evaluation (IFS vs AIFS)", url: "https://www.ecmwf.int/en/about/media-centre/news/2026/2025-forecast-evaluation" },
       ],
-    })
-  );
+    });
 
-  const controlsHost = el("div");
+  const controlsHost = el("div", { class: "forecast-controls" });
   const bodyHost = el("div");
+  let operational;
 
   function getSelectedSeries() {
     return fs.seriesRows.filter((s) => {
@@ -3821,7 +3822,7 @@ async function renderForecastErrorTab(container, params) {
 
   function syncUrl() {
     replaceParams({
-      view: state.view === "facets" ? "" : state.view,
+      view: state.view,
       scope: state.scope === "headline" ? "" : state.scope,
       domain: state.domain === "all" ? "" : state.domain,
       ymode: state.ymode === "rel" ? "" : state.ymode,
@@ -3846,6 +3847,7 @@ async function renderForecastErrorTab(container, params) {
       segmentedControl(
         "View",
         [
+          { value: "operational", label: "Operational" },
           { value: "facets", label: "Overview + Facets" },
           { value: "rates", label: "Rate Ranking" },
           { value: "accel", label: "Acceleration" },
@@ -3904,13 +3906,21 @@ async function renderForecastErrorTab(container, params) {
       );
     }
 
-    controlsHost.appendChild(el("div", { class: "cb-controls-bar" }, ...items));
+    controlsHost.appendChild(el("div", { class: "cb-controls-bar" }, ...(state.view === "operational" ? items.slice(0, 1) : items)));
   }
 
   function renderBody() {
     bodyHost.innerHTML = "";
+    inclusion.hidden = state.view === "operational";
+    if (inclusion.hidden) {
+      operational ??= operationalView(params || {});
+      operational.then(node => {
+        if (state.view === "operational") bodyHost.replaceChildren(node);
+      }).catch(error => { if (state.view === "operational") bodyHost.textContent = error.message; });
+      return;
+    }
     const curReturn = {
-      ...(state.view !== "facets" ? { view: state.view } : {}),
+      view: state.view,
       ...(state.scope !== "headline" ? { scope: state.scope } : {}),
       ...(state.domain !== "all" ? { domain: state.domain } : {}),
       ...(state.ymode !== "rel" ? { ymode: state.ymode } : {}),
@@ -3963,7 +3973,7 @@ async function renderForecastErrorTab(container, params) {
 
   renderControls();
   renderBody();
-  container.append(controlsHost, bodyHost);
+  container.append(controlsHost, inclusion, bodyHost);
 }
 
 async function renderOtherTab(container, params) {
