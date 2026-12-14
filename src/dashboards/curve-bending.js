@@ -1794,11 +1794,11 @@ async function renderOverviewTab(container) {
     }),
   ].filter(Boolean);
 
-  // 5. FORECAST ERROR (3 multi-decade flagship series across weather, macro, and elections)
+  // 5. FORECAST ERROR (3 short-horizon <=6mo, high-N independent-event flagship series)
   const forecastCards = [
     makeForecastOverviewCard(fs, "wx-nhc-track-48h", "NHC hurricane track error · 48h", "Atlantic official track error in nm (1970–2025, inverted ↑)"),
-    makeForecastOverviewCard(fs, "macro-spf-rgdp-1y", "SPF US real GDP error · 1 yr", "Annualized 4-quarter MAE in pp (1972–2024, inverted ↑)"),
-    makeForecastOverviewCard(fs, "elec-polling-error-world", "Election polling error · 45 countries", "Mean absolute polling error in pp (1942–2017, inverted ↑)"),
+    makeForecastOverviewCard(fs, "sport-football-odds-brier", "Football pre-match odds · Brier", "Hours–days before kick-off across thousands of matches (2002–2025, inverted ↑)"),
+    makeForecastOverviewCard(fs, "med-physionet2012-rerun-2026", "ICU 48h mortality · PhysioNet 2012", "1 − AUROC on 48h in-hospital mortality (2016–2026, inverted ↑)"),
   ].filter(Boolean);
 
   container.append(
@@ -3683,11 +3683,24 @@ function renderForecastSkillTable(seriesList, returnParams) {
   return el("div", {}, bar, host);
 }
 
+const FS_SHORT_HIGH_N_SLUGS = new Set([
+  "wx-ecmwf-acc-d3",
+  "wx-ecmwf-acc-d7",
+  "wx-nhc-intensity-48h",
+  "wx-nhc-track-48h",
+  "med-ehrshot-operational-all",
+  "med-mimic3-ihm-all",
+  "med-physionet2012-rerun-2026",
+  "sport-football-closing-brier",
+  "sport-football-odds-brier",
+  "elec-polling-error-world",
+]);
+
 async function renderForecastErrorTab(container, params) {
   const fs = await loadForecastSkillBundle();
   const state = {
     view: ["facets", "rates", "accel", "table"].includes(params?.view) ? params.view : "facets",
-    scope: ["headline", "evolving", "all"].includes(params?.scope) ? params.scope : "headline",
+    scope: ["short_high_n", "headline", "evolving", "all"].includes(params?.scope) ? params.scope : "headline",
     domain: params?.domain && FS_DOMAIN_META[params.domain] ? params.domain : "all",
     ymode: params?.ymode === "native" ? "native" : "rel",
   };
@@ -3713,16 +3726,20 @@ async function renderForecastErrorTab(container, params) {
           text: "Includes all domains with comparable public verification series regardless of whether forecast error has fallen, stayed flat, or worsened.",
         },
         {
+          title: "Maximum 6-month forecast horizon",
+          text: "Forecast lead time should be at most 6 months so near-term capability improvements can be observed promptly without multi-year verification lags (longer 1–10 yr macro and actuarial series are retained below as historical baselines only).",
+        },
+        {
+          title: "Sufficiently many independent events",
+          text: "Each period should aggregate over enough independent (or cross-sectionally diverse) events to detect skill changes above noise (e.g., daily weather grids, hundreds of matches, clinical cohorts, multi-country elections). Single national aggregates—such as US overall SPF inflation, unemployment, or GDP—provide too few independent realizations per year and are dominated by common macro shocks.",
+        },
+        {
           title: "Fixed lead time & population",
           text: "Tracks published operational verification statistics at a fixed lead time over a fixed population (110 series across 7 domains; lower = better).",
         },
         {
-          title: "Non-redundant headline scope",
-          text: "Default Headline view selects 22 flagship enterprises (1–2 per agency) to avoid agency double-counting; all 80 long-run evolving series and 30 short-span or fixed-formula controls (Elo, naive trend rules) remain toggleable.",
-        },
-        {
-          title: "Consistent rate estimation",
-          text: "Annualized improvement rates are OLS slopes on log₁₀(error) for log-scaled series or mean-normalized linear error.",
+          title: "Non-redundant headline scope & consistent rate estimation",
+          text: "Headline view selects 22 flagship enterprises (1–2 per agency; 10 meet the strict ≤6mo & high-N screen); all 80 long-run evolving series and 30 short-span / fixed-formula controls remain toggleable. Rates are OLS slopes on log₁₀(error) or mean-normalized linear error.",
         },
       ],
       links: [
@@ -3739,6 +3756,7 @@ async function renderForecastErrorTab(container, params) {
 
   function getSelectedSeries() {
     return fs.seriesRows.filter((s) => {
+      if (state.scope === "short_high_n" && !FS_SHORT_HIGH_N_SLUGS.has(s.slug)) return false;
       if (state.scope === "headline" && !s.is_headline) return false;
       if (state.scope === "evolving" && (s.forecaster === "fixed" || s.trend_quality === "short")) return false;
       if (state.domain !== "all" && s.domain !== state.domain) return false;
@@ -3747,6 +3765,7 @@ async function renderForecastErrorTab(container, params) {
   }
 
   function scopeLabel() {
+    if (state.scope === "short_high_n") return "≤6mo & high-N flagship series (10)";
     if (state.scope === "headline") return "Headline (22 flagship enterprises)";
     if (state.scope === "evolving") return "All evolving (80 long-run series)";
     return "All series incl. short & fixed controls (110)";
@@ -3765,7 +3784,11 @@ async function renderForecastErrorTab(container, params) {
     controlsHost.innerHTML = "";
     const domOptions = [
       { value: "all", label: "All domains" },
-      ...FS_DOMAIN_ORDER.filter((d) => state.scope === "all" || d !== "epidemiology").map((d) => ({
+      ...FS_DOMAIN_ORDER.filter((d) => {
+        if (state.scope === "all") return true;
+        if (state.scope === "short_high_n") return ["weather", "medicine", "sport", "elections"].includes(d);
+        return d !== "epidemiology";
+      }).map((d) => ({
         value: d,
         label: FS_DOMAIN_META[d].label,
       })),
@@ -3791,6 +3814,7 @@ async function renderForecastErrorTab(container, params) {
       segmentedControl(
         "Series",
         [
+          { value: "short_high_n", label: "≤6mo & high-N (10)" },
           { value: "headline", label: "Headline (22)" },
           { value: "evolving", label: "All evolving (80)" },
           { value: "all", label: "All + controls (110)" },
@@ -3799,6 +3823,9 @@ async function renderForecastErrorTab(container, params) {
         (v) => {
           state.scope = v;
           if (state.scope !== "all" && state.domain === "epidemiology") state.domain = "all";
+          if (state.scope === "short_high_n" && !["all", "weather", "medicine", "sport", "elections"].includes(state.domain)) {
+            state.domain = "all";
+          }
           syncUrl();
           renderControls();
           renderBody();
