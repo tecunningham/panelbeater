@@ -2557,12 +2557,19 @@ async function renderTimeHorizonTab(container, params) {
      ------------------------------------------------------------------------ */
   let windowMode = ["12m", "2024", "full"].includes(params.win) ? params.win : "12m";
   let groupFilter = ["all", "frontier", "cross_domain"].includes(params.grp) ? params.grp : "all";
+  let axesMode = ["shared", "shared_full", "free"].includes(params.axes) ? params.axes : "shared";
+
+  const SHARED_X_2022 = [new Date("2022-01-01T00:00:00Z"), new Date("2026-12-01T00:00:00Z")];
+  const SHARED_X_FULL = [new Date("2019-01-01T00:00:00Z"), new Date("2026-12-01T00:00:00Z")];
+  const SHARED_Y_DOM = [0.008, 12000];
+  const SHARED_Y_TICKS = [1 / 60, 1, 60, 1440, 10080];
 
   const host = el("div");
   const syncParams = () => {
     replaceParams({
       win: windowMode === "12m" ? "" : windowMode,
       grp: groupFilter === "all" ? "" : groupFilter,
+      axes: axesMode === "shared" ? "" : axesMode,
     });
   };
 
@@ -2639,20 +2646,27 @@ async function renderTimeHorizonTab(container, params) {
 
     const makeCard = (m) => {
       const dtStr = Number.isFinite(m.fit.doublingMo) ? `${m.fit.doublingMo.toFixed(1)} mo doubling` : "n/a";
+      const isShared = axesMode !== "free";
+      const xDom = axesMode === "shared" ? SHARED_X_2022 : axesMode === "shared_full" ? SHARED_X_FULL : null;
+      const preClipCount = xDom ? m.seq.filter((r) => r.date < xDom[0]).length : 0;
+
       return renderFacetCard({
         title: `${m.name} · ${dtStr}`,
         subtitle: `${m.domain} · ${m.startStr}..${m.endStr} · fit: ${m.fit.windowLabel}${m.fit.r2 !== null ? ` (R²=${m.fit.r2.toFixed(2)})` : ""}`,
         badge: `→ ${fmtMinutes(m.latestMin)}`,
         badgeTone: m.group === "frontier" ? "live" : "",
-        footerLeft: `${m.source_name} (n=${m.n})`,
+        footerLeft: `${m.source_name} (n=${m.n}${preClipCount ? ` · ${preClipCount} pre-2022` : ""})`,
         footerRight: "Zoom →",
         onClick: () => navigate("benchmarks", "time-horizon", { metric: m.id, win: windowMode === "12m" ? "" : windowMode }),
         renderPlot: (width) => {
           const fr = m.seq.filter((r) => r.is_frontier);
           const nonFr = m.seq.filter((r) => !r.is_frontier);
+          const frDots = xDom ? (fr.length ? fr : m.seq).filter((r) => r.date >= xDom[0]) : fr.length ? fr : m.seq;
+          const nonFrDots = xDom ? nonFr.filter((r) => r.date >= xDom[0]) : nonFr;
           const yMin = Math.min(...m.seq.map((r) => r.horizon_min));
           const yMax = Math.max(...m.seq.map((r) => r.horizon_min));
-          const ticks = horizonLogTicks(yMin, yMax, 4);
+          const yDom = isShared ? SHARED_Y_DOM : [Math.max(0.01, yMin * 0.65), yMax * 1.55];
+          const ticks = isShared ? SHARED_Y_TICKS : horizonLogTicks(yMin, yMax, 4);
           const lineCol = m.group === "frontier" ? "#2563eb" : "#0f766e";
 
           return Plot.plot({
@@ -2663,16 +2677,27 @@ async function renderTimeHorizonTab(container, params) {
             marginTop: 8,
             marginBottom: 34,
             style: plotStyle(true),
-            x: { type: "utc", label: null, ticks: 4, grid: true },
+            x: xDom
+              ? {
+                  type: "utc",
+                  domain: xDom,
+                  ticks:
+                    axesMode === "shared"
+                      ? [2022, 2023, 2024, 2025, 2026].map((y) => new Date(Date.UTC(y, 0, 1)))
+                      : [2019, 2021, 2023, 2025].map((y) => new Date(Date.UTC(y, 0, 1))),
+                  tickFormat: (d) => String(d.getUTCFullYear()),
+                  label: null,
+                  grid: true,
+                }
+              : { type: "utc", label: null, ticks: 4, grid: true },
             y: {
               type: "log",
-              domain: [Math.max(0.01, yMin * 0.65), yMax * 1.55],
-              ticks,
-              tickFormat: fmtMinutes,
-              label: null,
-              grid: true,
+              domain: yDom,
+              axis: null,
             },
             marks: [
+              Plot.gridY({ ticks }),
+              Plot.axisY({ ticks, text: fmtMinutes, label: null }),
               m.fit.curve.length
                 ? Plot.line(m.fit.curve, {
                     x: "date",
@@ -2681,17 +2706,19 @@ async function renderTimeHorizonTab(container, params) {
                     strokeDasharray: "3,3",
                     strokeWidth: 1.2,
                     strokeOpacity: 0.65,
+                    clip: true,
                   })
                 : null,
-              nonFr.length
-                ? Plot.dot(nonFr, {
+              nonFrDots.length
+                ? Plot.dot(nonFrDots, {
                     x: "date",
                     y: "horizon_min",
-                    r: 2.4,
+                    r: 2.3,
                     fill: theme.panel,
                     stroke: theme.muted,
                     strokeWidth: 1,
                     strokeOpacity: 0.72,
+                    clip: true,
                     tip: true,
                     title: (d) => `${d.model} (${d.lab})\nDate: ${d.dateStr}\n${m.name}: ${fmtMinutes(d.horizon_min)}`,
                   })
@@ -2701,14 +2728,16 @@ async function renderTimeHorizonTab(container, params) {
                 y: "horizon_min",
                 stroke: lineCol,
                 strokeWidth: 1.9,
+                clip: true,
               }),
-              Plot.dot(fr.length ? fr : m.seq, {
+              Plot.dot(frDots, {
                 x: "date",
                 y: "horizon_min",
-                r: 3.2,
+                r: 3.1,
                 fill: (d) => getLabColor(d.lab),
                 stroke: theme.panel,
                 strokeWidth: 0.8,
+                clip: true,
                 tip: true,
                 title: (d) => `${d.model} (${d.lab} · frontier)\nDate: ${d.dateStr}\n${m.name}: ${fmtMinutes(d.horizon_min)}`,
               }),
@@ -2720,13 +2749,19 @@ async function renderTimeHorizonTab(container, params) {
 
     const frontierList = visible.filter((m) => m.group === "frontier");
     const crossList = visible.filter((m) => m.group === "cross_domain");
+    const axisSubNote =
+      axesMode === "shared"
+        ? "shared axes (2022–2026 · 1s–7d log) for direct slope & level comparison"
+        : axesMode === "shared_full"
+          ? "shared full axes (2019–2026 · 1s–7d log)"
+          : "independent per-panel axes";
 
     host.appendChild(summaryCard);
     if (frontierList.length) {
       host.appendChild(
         renderFacetGroup({
           title: "Frontier Autonomous, R&D & Cyber Time Horizons (2024–2026)",
-          subtitle: `${frontierList.length} suites · click any panel to zoom`,
+          subtitle: `${frontierList.length} suites · ${axisSubNote} · click any panel to zoom`,
           gridClass: "facet-grid",
           items: frontierList.map(makeCard),
         })
@@ -2736,7 +2771,7 @@ async function renderTimeHorizonTab(container, params) {
       host.appendChild(
         renderFacetGroup({
           title: "Cross-Domain Time Horizons (METR Cross-Domain Suite)",
-          subtitle: `${crossList.length} domains · Coding, Math, Science, GUI, Robotics & Driving`,
+          subtitle: `${crossList.length} domains · ${axisSubNote}`,
           gridClass: "facet-grid",
           items: crossList.map(makeCard),
         })
@@ -2790,6 +2825,20 @@ async function renderTimeHorizonTab(container, params) {
     el(
       "div",
       { class: "zoom-chrome-left" },
+      segmentedControl(
+        "Axes",
+        [
+          { value: "shared", label: "Shared (2022–26)" },
+          { value: "shared_full", label: "Shared (2019–26)" },
+          { value: "free", label: "Free per panel" },
+        ],
+        axesMode,
+        (v) => {
+          axesMode = v;
+          syncParams();
+          renderPanelView();
+        }
+      ),
       segmentedControl(
         "Doubling window",
         [
