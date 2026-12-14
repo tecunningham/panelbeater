@@ -240,6 +240,15 @@ function yearDecToDate(y) {
   return new Date(start + (y - yr) * (end - start));
 }
 
+function fmtYearDecLabel(y) {
+  if (!Number.isFinite(y)) return "—";
+  const yr = Math.floor(y);
+  const frac = y - yr;
+  if (frac < 0.01) return String(yr);
+  const mo = Math.min(12, Math.max(1, Math.round(frac * 12) + 1));
+  return `${yr}-${String(mo).padStart(2, "0")}`;
+}
+
 function renderUnifiedFacetPlot({
   width,
   points,
@@ -276,6 +285,12 @@ function renderUnifiedFacetPlot({
     grid: true,
   };
   if (yDomain) yCfg.domain = yDomain;
+
+  const isPostPt = (d) => (useDate ? d.x >= CUT_DATE_2026 : d.x >= CUT_YEAR_2026);
+  const defaultTip = (d) => {
+    const xLabel = useDate && d.x instanceof Date ? d.x.toISOString().slice(0, 10) : fmtYearDecLabel(d.x);
+    return `Date: ${xLabel}\nValue: ${yTickFormat ? yTickFormat(d.y) : fmtCompactVal(d.y)}`;
+  };
 
   return Plot.plot({
     width,
@@ -321,6 +336,29 @@ function renderUnifiedFacetPlot({
       lastPostDot.length
         ? Plot.dot(lastPostDot, { x: "x", y: "y", fill: COLOR_2026, r: 2.8 })
         : null,
+      sorted.length
+        ? Plot.dot(
+            sorted,
+            Plot.pointerX({
+              x: "x",
+              y: "y",
+              r: 4.3,
+              fill: theme.panel,
+              stroke: (d) => (isPostPt(d) ? COLOR_2026 : SERIES_COLORS.primary),
+              strokeWidth: 1.8,
+            })
+          )
+        : null,
+      sorted.length
+        ? Plot.tip(
+            sorted,
+            Plot.pointerX({
+              x: "x",
+              y: "y",
+              title: (d) => d.tip || defaultTip(d),
+            })
+          )
+        : null,
     ].filter(Boolean),
   });
 }
@@ -331,8 +369,9 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   const primary = pts.filter((p) => p.subseries === primarySub);
   const last = primary[primary.length - 1];
   const curveType = smeta.kind === "staircase" ? "step-after" : "linear";
+  const cardTitle = opts.title || smeta.title;
   return renderFacetCard({
-    title: opts.title || smeta.title,
+    title: cardTitle,
     subtitle: opts.subtitle || smeta.subtitle || `${smeta.source_label}`,
     badge: last ? `${fmtCompactVal(last.value)}${isDown ? " (↓=↑)" : ""}` : "live",
     badgeTone: "live",
@@ -342,7 +381,11 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
     renderPlot: (width) =>
       renderUnifiedFacetPlot({
         width,
-        points: primary.map((p) => ({ x: p.year, y: p.value })),
+        points: primary.map((p) => ({
+          x: p.year,
+          y: p.value,
+          tip: `${cardTitle}\nDate: ${fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`,
+        })),
         isDate: false,
         curveType,
         yReverse: isDown,
@@ -590,7 +633,11 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = false) {
     renderPlot: (width) =>
       renderUnifiedFacetPlot({
         width,
-        points: ladder.map((r) => ({ x: r.year, y: r.value })),
+        points: ladder.map((r) => ({
+          x: r.year,
+          y: r.value,
+          tip: `${cmeta.title} (C_${cmeta.constant_id})\nYear: ${r.year}\nBound: ${r.value}${r.is_starred ? "*" : ""}\nRef: ${r.reference || "—"}`,
+        })),
         isDate: false,
         curveType: "step-after",
         yReverse: isDown,
@@ -715,9 +762,152 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
   container.appendChild(zoom.element);
 }
 
+function makeCurlFacetCard(curlCum) {
+  const curlRecent = curlCum.filter((d) => d.date.getUTCFullYear() >= 2014);
+  const latestCurl = curlCum[curlCum.length - 1];
+  return renderFacetCard({
+    title: "curl vulnerabilities (cumulative)",
+    subtitle: "Cumulative disclosed curl advisories since 2014",
+    badge: `${latestCurl.cum_total} total`,
+    badgeTone: "live",
+    footerLeft: "cyber-curl · 2026-10",
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", "cyber", { series: "curl" }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: curlRecent.map((d) => ({
+          x: d.date,
+          y: d.cum_total,
+          tip: `curl advisories (${d.quarter})\nCumulative: ${d.cum_total} (+${d.total} in qtr · AI: ${d.ai})`,
+        })),
+        isDate: true,
+        curveType: "linear",
+      }),
+  });
+}
+
+function makeErdosSolvedCard(erdosRows) {
+  const latestErdos = erdosRows[erdosRows.length - 1];
+  return renderFacetCard({
+    title: "Erdős problems solved (fixed N=992)",
+    subtitle: "Resolved out of the fixed 992-problem Aug 2025 cohort",
+    badge: `${latestErdos.fixed_solved} / ${latestErdos.fixed_cohort_total}`,
+    badgeTone: "live",
+    footerLeft: `+${latestErdos.fixed_newly_solved} since Aug 2025`,
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", "math-problems", { series: "erdos" }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: erdosRows.map((d) => ({
+          x: d.date,
+          y: d.fixed_solved,
+          tip: `Erdős fixed N=992 (${d.dateStr})\nSolved: ${d.fixed_solved} / ${d.fixed_cohort_total} (+${d.fixed_newly_solved})\nCommit: ${d.commit_sha || "—"}`,
+        })),
+        isDate: true,
+        curveType: "linear",
+      }),
+  });
+}
+
+function makeErdosLeanCard(erdosRows) {
+  const latestErdos = erdosRows[erdosRows.length - 1];
+  return renderFacetCard({
+    title: "Erdős Lean formalizations (fixed N=992)",
+    subtitle: "Lean-formalized statements in the fixed 992-problem cohort",
+    badge: `${latestErdos.fixed_lean_formalized} (${Math.round((100 * latestErdos.fixed_lean_formalized) / latestErdos.fixed_cohort_total)}%)`,
+    badgeTone: "live",
+    footerLeft: "math-erdos · 2026-12",
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", "math-problems", { series: "erdos" }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: erdosRows.map((d) => ({
+          x: d.date,
+          y: d.fixed_lean_formalized,
+          tip: `Erdős Lean formalizations (${d.dateStr})\nFormalized: ${d.fixed_lean_formalized} / ${d.fixed_cohort_total} (${((100 * d.fixed_lean_formalized) / d.fixed_cohort_total).toFixed(1)}%)\nCommit: ${d.commit_sha || "—"}`,
+        })),
+        isDate: true,
+        curveType: "linear",
+      }),
+  });
+}
+
+function makeNanogptFacetCard(nanoAccepted) {
+  const latestNano = nanoAccepted[nanoAccepted.length - 1];
+  return renderFacetCard({
+    title: "modded-nanogpt speedup (×)",
+    subtitle: "Training speedup vs May 2024 baseline on 8×H100 (log ↑)",
+    badge: `${latestNano.speedup.toFixed(1)}×`,
+    badgeTone: "live",
+    footerLeft: "algorithms-nanogpt · 2026-12",
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", "optimization", { series: "nanogpt" }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: nanoAccepted.map((d) => ({
+          x: d.date,
+          y: d.speedup,
+          tip: `modded-nanogpt #${d.record || "PR"} (${d.dateStr})\nSpeedup: ${d.speedup.toFixed(2)}× (${d.minutes} min)\nBy: ${d.agent}${d.ai_system ? ` (${d.ai_system})` : ""}`,
+        })),
+        isDate: true,
+        curveType: "step-after",
+        yType: "log",
+        yTickFormat: (v) => `${v}×`,
+      }),
+  });
+}
+
+function makeForecastBenchFacetCard(fb, splitKey, title, subtitle) {
+  const fbDated = fb.rows
+    .filter((r) => r.board === "baseline" && r.date && Number.isFinite(r.overall))
+    .sort((a, b) => a.date - b.date);
+  const fbSuper = fb.rows.find((r) => r.board === "baseline" && r.model.toLowerCase().includes("superforecaster"));
+  const fbTop = fb.rows.filter((r) => r.board === "tournament" && !r.is_human)[0];
+  const valid = fbDated.filter((r) => Number.isFinite(r[splitKey]));
+  const fr = computeMonotonicFrontier(valid, splitKey);
+  const frExt = [...fr];
+  if (frExt.length && valid.length && valid[valid.length - 1].date > frExt[frExt.length - 1].date) {
+    const lastFr = frExt[frExt.length - 1];
+    frExt.push({
+      ...lastFr,
+      date: valid[valid.length - 1].date,
+      dateStr: valid[valid.length - 1].dateStr,
+      isCarried: true,
+    });
+  }
+  const superVal = fbSuper && Number.isFinite(fbSuper[splitKey]) ? fbSuper[splitKey] : null;
+  const topVal = fbTop && Number.isFinite(fbTop[splitKey]) ? fbTop[splitKey] : fr[fr.length - 1]?.[splitKey];
+  return renderFacetCard({
+    title,
+    subtitle: `${subtitle}${superVal ? ` · dashed = Super (${superVal.toFixed(1)}%)` : ""}`,
+    badge: Number.isFinite(topVal) ? `AI ${topVal.toFixed(1)}%` : "live",
+    badgeTone: "live",
+    footerLeft: "forecastbench-error",
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", "forecasts", { split: splitKey }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: frExt.map((d) => ({
+          x: d.date,
+          y: d[splitKey],
+          tip: `${d.model} (${d.rawOrg || d.org})\nDate: ${d.dateStr}${d.isCarried ? " (standing frontier)" : ""}\n${title.replace("ForecastBench: ", "")}: ${d[splitKey].toFixed(1)}%${Number.isFinite(d.brier) ? ` · Brier ${d.brier.toFixed(3)}` : ""}`,
+        })),
+        isDate: true,
+        curveType: "step-after",
+        yDomain: [42, 74],
+        yTickFormat: (v) => `${Math.round(v)}%`,
+        refLine: superVal,
+      }),
+  });
+}
+
 async function renderOverviewTab(container) {
-  const [curlRaw, erdosRows, nanoRaw, disc, fb, tao] = await Promise.all([
-    loadCsv("cyber-curl", "data.csv", parseCurlRow),
+  const [erdosRows, nanoRaw, disc, fb, tao] = await Promise.all([
     loadCsv("math-erdos", "data.csv", parseErdosRow),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
     loadDiscoveryBundle(),
@@ -725,16 +915,11 @@ async function renderOverviewTab(container) {
     loadTaoBoundsBundle(),
   ]);
 
-  const curlCum = computeCurlCumulative(curlRaw);
-  const curlRecent = curlCum.filter((d) => d.date.getUTCFullYear() >= 2014);
   const nanoAll = addNanogptSpeedup(nanoRaw);
   const nanoAccepted = computeMonotonicFrontier(
     nanoAll.filter((d) => d.kind === "record"),
     "speedup"
   );
-  const latestCurl = curlCum[curlCum.length - 1];
-  const latestNano = nanoAccepted[nanoAccepted.length - 1];
-  const latestErdos = erdosRows[erdosRows.length - 1];
 
   const discCard = (tabId, slug, opts = {}) => {
     const sm = disc.metaBySlug.get(slug);
@@ -751,7 +936,7 @@ async function renderOverviewTab(container) {
   container.appendChild(
     renderInclusionBox({
       criteria:
-        "Requires pre-AI baseline / pre-trend data so any inflection can be judged against the historical trajectory (excluding AI-era-only series such as FrontierMath Open Problems). Shows 3 prominent series per domain prioritizing cardinal performance metrics (speedups, mathematical bounds, accuracy) or closures from a fixed problem set rather than raw paper or step counts; excludes arXiv volume.",
+        "Requires pre-AI baseline / pre-trend data so any inflection can be judged against the historical trajectory (excluding AI-era-only series such as FrontierMath Open Problems). Shows 3 prominent series per domain prioritizing general-purpose ledgers, cardinal performance metrics (speedups, mathematical bounds, accuracy), or closures from a fixed problem set rather than raw paper or step counts; excludes arXiv volume.",
       links: [
         { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
         { label: "Tao Optimization Constants", url: "https://teorth.github.io/optimizationproblems/" },
@@ -768,72 +953,30 @@ async function renderOverviewTab(container) {
       { class: "cb-overview-bar" },
       el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: SERIES_COLORS.primary } }), "Pre-2026"),
       el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 onwards (highlighted)"),
-      el("span", {}, "All curves oriented monotonically ↑ (higher = more progress / tighter bound) · click any card to zoom")
+      el("span", {}, "All curves oriented monotonically ↑ (higher = more progress / tighter bound) · hover points for details · click any card to zoom")
     )
   );
 
-  // 1. CYBER (3 cards — unified line + dots visual, NO area fill under curl)
+  // 1. CYBER (3 general-purpose vulnerability ledgers — curl sits with target-specific ledgers on Cyber tab)
   const cyberCards = [
-    renderFacetCard({
-      title: "curl vulnerabilities (cumulative)",
-      subtitle: "Cumulative disclosed curl advisories since 2014",
-      badge: `${latestCurl.cum_total} total`,
-      badgeTone: "live",
-      footerLeft: "cyber-curl · 2026-10",
-      footerRight: "Zoom →",
-      onClick: () => navigate("curve-bending", "cyber"),
-      renderPlot: (width) =>
-        renderUnifiedFacetPlot({
-          width,
-          points: curlRecent.map((d) => ({ x: d.date, y: d.cum_total })),
-          isDate: true,
-          curveType: "linear",
-        }),
+    discCard("cyber", "cyber-nvd-disclosed", {
+      title: "NVD-published CVEs (cumulative)",
+      subtitle: "Cumulative disclosed CVEs across all software in NIST NVD",
     }),
     discCard("cyber", "cyber-kev-exploited", {
       title: "CISA Known Exploited Vulnerabilities",
       subtitle: "Cumulative additions to CISA KEV catalogue",
     }),
-    discCard("cyber", "cyber-nvd-disclosed", {
-      title: "NVD-published CVEs (cumulative)",
-      subtitle: "Cumulative disclosed CVEs in NIST NVD",
+    discCard("cyber", "cyber-oss-fuzz", {
+      title: "OSS-Fuzz vulnerability records",
+      subtitle: "Cumulative vulnerabilities found across open-source projects",
     }),
   ].filter(Boolean);
 
   // 2. MATH PROBLEMS (3 cards with pre-trend — fixed N=992 Erdős cohort + Smale's 1998 problem list)
   const mathProblemCards = [
-    renderFacetCard({
-      title: "Erdős problems solved (fixed N=992)",
-      subtitle: "Resolved out of the fixed 992-problem Aug 2025 cohort",
-      badge: `${latestErdos.fixed_solved} / ${latestErdos.fixed_cohort_total}`,
-      badgeTone: "live",
-      footerLeft: `+${latestErdos.fixed_newly_solved} since Aug 2025`,
-      footerRight: "Zoom →",
-      onClick: () => navigate("curve-bending", "math-problems"),
-      renderPlot: (width) =>
-        renderUnifiedFacetPlot({
-          width,
-          points: erdosRows.map((d) => ({ x: d.date, y: d.fixed_solved })),
-          isDate: true,
-          curveType: "linear",
-        }),
-    }),
-    renderFacetCard({
-      title: "Erdős Lean formalizations (fixed N=992)",
-      subtitle: "Lean-formalized statements in the fixed 992-problem cohort",
-      badge: `${latestErdos.fixed_lean_formalized} (${Math.round((100 * latestErdos.fixed_lean_formalized) / latestErdos.fixed_cohort_total)}%)`,
-      badgeTone: "live",
-      footerLeft: "math-erdos · 2026-12",
-      footerRight: "Zoom →",
-      onClick: () => navigate("curve-bending", "math-problems"),
-      renderPlot: (width) =>
-        renderUnifiedFacetPlot({
-          width,
-          points: erdosRows.map((d) => ({ x: d.date, y: d.fixed_lean_formalized })),
-          isDate: true,
-          curveType: "linear",
-        }),
-    }),
+    makeErdosSolvedCard(erdosRows),
+    makeErdosLeanCard(erdosRows),
     discCard("math-problems", "math-smale", {
       title: "Smale's problems (1998 list)",
       subtitle: "Unresolved out of 19 problems (1998–2026, inverted ↑)",
@@ -845,24 +988,7 @@ async function renderOverviewTab(container) {
 
   // 4. OPTIMIZATION (3 cards)
   const optimizationCards = [
-    renderFacetCard({
-      title: "modded-nanogpt speedup (×)",
-      subtitle: "Training speedup vs May 2024 baseline on 8×H100 (log ↑)",
-      badge: `${latestNano.speedup.toFixed(1)}×`,
-      badgeTone: "live",
-      footerLeft: "algorithms-nanogpt · 2026-12",
-      footerRight: "Zoom →",
-      onClick: () => navigate("curve-bending", "optimization"),
-      renderPlot: (width) =>
-        renderUnifiedFacetPlot({
-          width,
-          points: nanoAccepted.map((d) => ({ x: d.date, y: d.speedup })),
-          isDate: true,
-          curveType: "step-after",
-          yType: "log",
-          yTickFormat: (v) => `${v}×`,
-        }),
-    }),
+    makeNanogptFacetCard(nanoAccepted),
     discCard("optimization", "algorithms-enwik9", {
       title: "Hutter Prize enwik9 compression",
       subtitle: "Standing compressed size record in MB (inverted ↑)",
@@ -874,47 +1000,12 @@ async function renderOverviewTab(container) {
   ].filter(Boolean);
 
   // 5. FORECASTS (3 cards from ForecastBench: Overall, Market, Dataset)
-  const fbDated = fb.rows
-    .filter((r) => r.board === "baseline" && r.date && Number.isFinite(r.overall))
-    .sort((a, b) => a.date - b.date);
-  const fbSuper = fb.rows.find((r) => r.board === "baseline" && r.model.toLowerCase().includes("superforecaster"));
-  const fbTop = fb.rows.filter((r) => r.board === "tournament" && !r.is_human)[0];
-
-  const makeFbCard = (splitKey, title, subtitle) => {
-    const valid = fbDated.filter((r) => Number.isFinite(r[splitKey]));
-    const fr = computeMonotonicFrontier(valid, splitKey);
-    const frExt = [...fr];
-    if (frExt.length && valid.length && valid[valid.length - 1].date > frExt[frExt.length - 1].date) {
-      frExt.push({ date: valid[valid.length - 1].date, [splitKey]: frExt[frExt.length - 1][splitKey] });
-    }
-    const superVal = fbSuper && Number.isFinite(fbSuper[splitKey]) ? fbSuper[splitKey] : null;
-    const topVal = fbTop && Number.isFinite(fbTop[splitKey]) ? fbTop[splitKey] : fr[fr.length - 1]?.[splitKey];
-    return renderFacetCard({
-      title,
-      subtitle: `${subtitle}${superVal ? ` · dashed = Super (${superVal.toFixed(1)}%)` : ""}`,
-      badge: Number.isFinite(topVal) ? `AI ${topVal.toFixed(1)}%` : "live",
-      badgeTone: "live",
-      footerLeft: "forecastbench-error",
-      footerRight: "Zoom →",
-      onClick: () => navigate("curve-bending", "forecasts", splitKey === "overall" ? {} : { split: splitKey }),
-      renderPlot: (width) =>
-        renderUnifiedFacetPlot({
-          width,
-          points: frExt.map((d) => ({ x: d.date, y: d[splitKey] })),
-          isDate: true,
-          curveType: "step-after",
-          yDomain: [42, 74],
-          yTickFormat: (v) => `${Math.round(v)}%`,
-          refLine: superVal,
-        }),
-    });
-  };
-
-  const forecastCards = fbDated.length
+  const hasFb = fb.rows.some((r) => r.board === "baseline" && r.date && Number.isFinite(r.overall));
+  const forecastCards = hasFb
     ? [
-        makeFbCard("overall", "ForecastBench: Overall accuracy", "Frontier baseline LLMs"),
-        makeFbCard("market", "ForecastBench: Market questions", "Live prediction-market questions"),
-        makeFbCard("dataset", "ForecastBench: Dataset questions", "FRED, ACLED & statistical series"),
+        makeForecastBenchFacetCard(fb, "overall", "ForecastBench: Overall accuracy", "Frontier baseline LLMs"),
+        makeForecastBenchFacetCard(fb, "market", "ForecastBench: Market questions", "Live prediction-market questions"),
+        makeForecastBenchFacetCard(fb, "dataset", "ForecastBench: Dataset questions", "FRED, ACLED & statistical series"),
       ]
     : [];
 
@@ -928,31 +1019,60 @@ async function renderOverviewTab(container) {
 }
 
 async function renderCyberTab(container, params) {
-  if (params && params.series) {
-    const disc = await loadDiscoveryBundle();
-    const sm = disc.metaBySlug.get(params.series);
-    if (sm) {
-      renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "cyber", "Cyber", disc.meta);
-      return;
-    }
-  }
-  container.appendChild(
-    renderInclusionBox({
-      criteria:
-        "Public vulnerability disclosure ledgers with multi-year pre-AI baselines for prominent software targets (curl, OpenSSL, Firefox, Microsoft) and curated catalogues (CISA KEV, NVD, OSS-Fuzz). Caveat: advisory counts can reflect submission/triage volume as well as capability.",
-      links: [
-        { label: "curl Security & AI Reports (Stenberg)", url: "https://daniel.haxx.se/blog/" },
-        { label: "CISA KEV Catalogue", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
-        { label: "Google Project Zero", url: "https://googleprojectzero.blogspot.com/" },
-        { label: "UK AISI Cyber Evals", url: "https://www.aisi.gov.uk/" },
-      ],
-    })
-  );
-  const [meta, rawRows] = await Promise.all([
+  const [disc, meta, rawRows] = await Promise.all([
+    loadDiscoveryBundle(),
     getMeta("cyber-curl"),
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
   ]);
   const rows = computeCurlCumulative(rawRows);
+
+  if (params && params.series && params.series !== "curl" && disc.metaBySlug.has(params.series)) {
+    const sm = disc.metaBySlug.get(params.series);
+    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "cyber", "Cyber", disc.meta);
+    return;
+  }
+
+  if (!params || params.series !== "curl") {
+    container.appendChild(
+      renderInclusionBox({
+        criteria:
+          "Public vulnerability disclosure ledgers with multi-year pre-AI baselines, prioritizing general-purpose catalogues (NVD, CISA KEV, OSS-Fuzz) alongside major software targets (Microsoft, Firefox, OpenSSL, curl). Caveat: advisory counts can reflect submission/triage volume as well as capability.",
+        links: [
+          { label: "NIST NVD", url: "https://nvd.nist.gov/" },
+          { label: "CISA KEV Catalogue", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },
+          { label: "Google Project Zero", url: "https://googleprojectzero.blogspot.com/" },
+          { label: "UK AISI Cyber Evals", url: "https://www.aisi.gov.uk/" },
+          { label: "curl Security & AI Reports", url: "https://daniel.haxx.se/blog/" },
+        ],
+      })
+    );
+
+    const makeDisc = (slug) => {
+      const sm = disc.metaBySlug.get(slug);
+      return sm ? makeDiscoveryFacetCard(sm, disc.bySlug.get(slug) || [], "cyber") : null;
+    };
+    const generalSlugs = ["cyber-nvd-disclosed", "cyber-kev-exploited", "cyber-oss-fuzz"];
+    const targetSlugs = ["cyber-microsoft", "cyber-firefox", "cyber-openssl"];
+    const generalCards = generalSlugs.map(makeDisc).filter(Boolean);
+    const targetCards = [...targetSlugs.map(makeDisc).filter(Boolean), makeCurlFacetCard(rows)];
+
+    container.append(
+      renderFacetGroup({
+        title: "General-purpose vulnerability ledgers",
+        subtitle: `${generalCards.length} cross-ecosystem catalogues · hover points for details · click to zoom`,
+        gridClass: "facet-grid-3",
+        items: generalCards,
+      }),
+      renderFacetGroup({
+        title: "Target-specific disclosure ledgers",
+        subtitle: `${targetCards.length} individual software targets`,
+        gridClass: "facet-grid-3",
+        items: targetCards,
+      }),
+      renderLineageDrawer(disc.meta, "curve-bending-series")
+    );
+    return;
+  }
 
   const state = {
     view: params.view === "flow" ? "flow" : "cumulative",
@@ -963,6 +1083,7 @@ async function renderCyberTab(container, params) {
   let redrawFn = () => {};
   const sync = () => {
     replaceParams({
+      series: "curl",
       view: state.view === "cumulative" ? "" : state.view,
       from: state.from === "2014" ? "" : state.from,
       split: state.split ? "" : "0",
@@ -985,7 +1106,7 @@ async function renderCyberTab(container, params) {
     primaryFile: "data.csv",
     meta,
     legendNode,
-    backAction: { label: "Overview", onClick: () => navigate("curve-bending", "overview") },
+    backAction: { label: "Cyber", onClick: () => navigate("curve-bending", "cyber") },
     controls: [
       segmentedControl(
         "Series",
@@ -1157,43 +1278,70 @@ async function renderCyberTab(container, params) {
 
   redrawFn = zoom.redraw;
   container.appendChild(zoom.element);
-  const disc = await loadDiscoveryBundle();
-  const cyberCards = disc.smetaRows
-    .filter((m) => m.category === "cyber")
-    .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "cyber"));
-  container.appendChild(
-    renderFacetGroup({
-      title: "Additional cumulative cyber series",
-      subtitle: `${cyberCards.length} series (ai-discovery-data)`,
-      gridClass: "facet-grid",
-      items: cyberCards,
-    })
-  );
 }
 
 async function renderMathProblemsTab(container, params) {
-  const disc = await loadDiscoveryBundle();
-  if (params && params.series && disc.metaBySlug.has(params.series)) {
+  const [disc, meta, rows] = await Promise.all([
+    loadDiscoveryBundle(),
+    getMeta("math-erdos"),
+    loadCsv("math-erdos", "data.csv", parseErdosRow),
+  ]);
+
+  if (params && params.series && params.series !== "erdos" && disc.metaBySlug.has(params.series)) {
     const sm = disc.metaBySlug.get(params.series);
     renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "math-problems", "Math Problems", disc.meta);
     return;
   }
-  container.appendChild(
-    renderInclusionBox({
-      criteria:
-        "Closures and formalizations from fixed, pre-specified open-problem lists with pre-AI / pre-trend baseline data (fixed N=992 Aug-2025 Erdős cohort; Smale, Hilbert, Millennium & Landau lists). AI-era-only lists without a pre-trend baseline (such as FrontierMath Open Problems, launched Mar 2026) fail the curve-bending criterion and are excluded from Overview.",
-      links: [
-        { label: "erdosproblems.com", url: "https://www.erdosproblems.com/" },
-        { label: "teorth/erdosproblems", url: "https://github.com/teorth/erdosproblems" },
-        { label: "Epoch FrontierMath Open", url: "https://epoch.ai/frontiermath/open-problems" },
-        { label: "Terence Tao's Blog", url: "https://terrytao.wordpress.com/" },
-      ],
-    })
-  );
-  const [meta, rows] = await Promise.all([
-    getMeta("math-erdos"),
-    loadCsv("math-erdos", "data.csv", parseErdosRow),
-  ]);
+
+  if (!params || params.series !== "erdos") {
+    container.appendChild(
+      renderInclusionBox({
+        criteria:
+          "Closures and formalizations from fixed, pre-specified open-problem lists with pre-AI / pre-trend baseline data (fixed N=992 Aug-2025 Erdős cohort; Smale, Hilbert, Millennium & Landau lists). AI-era-only lists without a pre-trend baseline (such as FrontierMath Open Problems, launched Mar 2026) fail the curve-bending criterion and are excluded from Overview.",
+        links: [
+          { label: "erdosproblems.com", url: "https://www.erdosproblems.com/" },
+          { label: "teorth/erdosproblems", url: "https://github.com/teorth/erdosproblems" },
+          { label: "Epoch FrontierMath Open", url: "https://epoch.ai/frontiermath/open-problems" },
+          { label: "Terence Tao's Blog", url: "https://terrytao.wordpress.com/" },
+        ],
+      })
+    );
+
+    const mathMeta = disc.smetaRows.filter((m) => m.category === "math-problems");
+    const histOrder = ["math-smale", "math-hilbert", "math-millennium", "math-landau"];
+    const histMeta = histOrder
+      .map((slug) => disc.metaBySlug.get(slug))
+      .filter(Boolean);
+    const historicalMath = [
+      makeErdosSolvedCard(rows),
+      makeErdosLeanCard(rows),
+      ...histMeta.map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "math-problems")),
+    ];
+    const noPretrendMath = mathMeta
+      .filter((m) => m.slug === "math-frontiermath-open")
+      .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "math-problems"));
+
+    container.appendChild(
+      renderFacetGroup({
+        title: "Fixed open-problem lists with pre-AI baseline",
+        subtitle: `${historicalMath.length} panels · hover points for details · click to zoom`,
+        gridClass: "facet-grid-3",
+        items: historicalMath,
+      })
+    );
+    if (noPretrendMath.length) {
+      container.appendChild(
+        renderFacetGroup({
+          title: "AI-era only (no pre-trend · excluded from Overview)",
+          subtitle: "Launched in 2026 with no pre-AI baseline; kept for reference only",
+          gridClass: "facet-grid-3",
+          items: noPretrendMath,
+        })
+      );
+    }
+    container.appendChild(renderLineageDrawer(meta, "math-erdos"));
+    return;
+  }
 
   const state = {
     cohort: params.cohort === "all" ? "all" : "fixed",
@@ -1202,6 +1350,7 @@ async function renderMathProblemsTab(container, params) {
   let redrawFn = () => {};
   const sync = () => {
     replaceParams({
+      series: "erdos",
       cohort: state.cohort === "fixed" ? "" : state.cohort,
       mode: state.mode === "counts" ? "" : state.mode,
     });
@@ -1224,7 +1373,7 @@ async function renderMathProblemsTab(container, params) {
     primaryFile: "data.csv",
     meta,
     legendNode,
-    backAction: { label: "Overview", onClick: () => navigate("curve-bending", "overview") },
+    backAction: { label: "Math Problems", onClick: () => navigate("curve-bending", "math-problems") },
     controls: [
       segmentedControl(
         "Problem set",
@@ -1320,32 +1469,6 @@ async function renderMathProblemsTab(container, params) {
 
   redrawFn = zoom.redraw;
   container.appendChild(zoom.element);
-  const mathMeta = disc.smetaRows.filter((m) => m.category === "math-problems");
-  const historicalMath = mathMeta
-    .filter((m) => m.slug !== "math-frontiermath-open")
-    .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "math-problems"));
-  const noPretrendMath = mathMeta
-    .filter((m) => m.slug === "math-frontiermath-open")
-    .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "math-problems"));
-
-  container.appendChild(
-    renderFacetGroup({
-      title: "Historical open-problem lists with pre-AI baseline",
-      subtitle: `${historicalMath.length} fixed lists (ai-discovery-data)`,
-      gridClass: "facet-grid",
-      items: historicalMath,
-    })
-  );
-  if (noPretrendMath.length) {
-    container.appendChild(
-      renderFacetGroup({
-        title: "AI-era only (no pre-trend · excluded from Overview)",
-        subtitle: "Launched in 2026 with no pre-AI baseline; kept for reference only",
-        gridClass: "facet-grid",
-        items: noPretrendMath,
-      })
-    );
-  }
 }
 
 async function renderMathBoundsTab(container, params) {
@@ -1432,29 +1555,55 @@ async function renderMathBoundsTab(container, params) {
 }
 
 async function renderOptimizationTab(container, params) {
-  const disc = await loadDiscoveryBundle();
-  if (params && params.series && disc.metaBySlug.has(params.series)) {
-    const sm = disc.metaBySlug.get(params.series);
-    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "optimization", "Optimization", disc.meta);
-    return;
-  }
-  container.appendChild(
-    renderInclusionBox({
-      criteria:
-        "Cardinal performance records with human / pre-AI baseline history on fixed computational benchmarks (training speedup, compressed bytes, Elo strength, MILP runtime/solutions) rather than commit or submission volume.",
-      links: [
-        { label: "modded-nanogpt Speedrun", url: "https://github.com/KellerJordan/modded-nanogpt" },
-        { label: "Hutter Prize (enwik9)", url: "http://prize.hutter1.net/" },
-        { label: "Stockfish Regression Tests", url: "https://tests.stockfishchess.org/" },
-        { label: "MIPLIB 2017", url: "https://miplib.zib.de/" },
-      ],
-    })
-  );
-  const [meta, rawRows] = await Promise.all([
+  const [disc, meta, rawRows] = await Promise.all([
+    loadDiscoveryBundle(),
     getMeta("algorithms-nanogpt"),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
   ]);
   const rows = addNanogptSpeedup(rawRows);
+
+  if (params && params.series && params.series !== "nanogpt" && disc.metaBySlug.has(params.series)) {
+    const sm = disc.metaBySlug.get(params.series);
+    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "optimization", "Optimization", disc.meta);
+    return;
+  }
+
+  if (!params || params.series !== "nanogpt") {
+    container.appendChild(
+      renderInclusionBox({
+        criteria:
+          "Cardinal performance records with human / pre-AI baseline history on fixed computational benchmarks (training speedup, compressed bytes, Elo strength, MILP runtime/solutions) rather than commit or submission volume.",
+        links: [
+          { label: "modded-nanogpt Speedrun", url: "https://github.com/KellerJordan/modded-nanogpt" },
+          { label: "Hutter Prize (enwik9)", url: "http://prize.hutter1.net/" },
+          { label: "Stockfish Regression Tests", url: "https://tests.stockfishchess.org/" },
+          { label: "MIPLIB 2017", url: "https://miplib.zib.de/" },
+        ],
+      })
+    );
+
+    const nanoAccepted = computeMonotonicFrontier(
+      rows.filter((d) => d.kind === "record"),
+      "speedup"
+    );
+    const optCards = [
+      makeNanogptFacetCard(nanoAccepted),
+      ...disc.smetaRows
+        .filter((m) => m.category === "optimization")
+        .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "optimization")),
+    ];
+
+    container.append(
+      renderFacetGroup({
+        title: "Algorithmic & optimization frontiers",
+        subtitle: `${optCards.length} fixed computational benchmarks · hover points for details · click to zoom`,
+        gridClass: "facet-grid-3",
+        items: optCards,
+      }),
+      renderLineageDrawer(disc.meta, "curve-bending-series")
+    );
+    return;
+  }
 
   const state = {
     metric: params.metric === "minutes" ? "minutes" : "speedup",
@@ -1464,6 +1613,7 @@ async function renderOptimizationTab(container, params) {
   let redrawFn = () => {};
   const sync = () => {
     replaceParams({
+      series: "nanogpt",
       metric: state.metric === "speedup" ? "" : state.metric,
       scale: state.scale === "log" ? "" : state.scale,
       all: state.acceptedOnly ? "" : "1",
@@ -1486,7 +1636,7 @@ async function renderOptimizationTab(container, params) {
     primaryFile: "data.csv",
     meta,
     legendNode,
-    backAction: { label: "Overview", onClick: () => navigate("curve-bending", "overview") },
+    backAction: { label: "Optimization", onClick: () => navigate("curve-bending", "optimization") },
     controls: [
       segmentedControl(
         "Metric",
@@ -1589,32 +1739,49 @@ async function renderOptimizationTab(container, params) {
 
   redrawFn = zoom.redraw;
   container.appendChild(zoom.element);
-  const optCards = disc.smetaRows
-    .filter((m) => m.category === "optimization")
-    .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "optimization"));
-  container.appendChild(
-    renderFacetGroup({
-      title: "Additional algorithmic & optimization frontiers",
-      subtitle: `${optCards.length} series (ai-discovery-data)`,
-      gridClass: "facet-grid",
-      items: optCards,
-    })
-  );
 }
 
 async function renderForecastsTab(container, params) {
-  container.appendChild(
-    renderInclusionBox({
-      criteria:
-        "Out-of-sample, proper-scoring forecasting benchmarks (difficulty-adjusted accuracy and Brier score) evaluating dated LLMs against human superforecaster and public medians on live market and dataset questions.",
-      links: [
-        { label: "ForecastBench (FRI)", url: "https://www.forecastbench.org/" },
-        { label: "Metaculus AI Benchmarking", url: "https://www.metaculus.com/aib/" },
-        { label: "Panelbeater Econ Forecasts", hash: "#econ-forecasts/timeline" },
-      ],
-    })
-  );
-  const { meta, rows } = await loadForecastBench();
+  const fb = await loadForecastBench();
+  const { meta, rows } = fb;
+  const isZoomed = Boolean(params && (params.split || params.metric || params.zoom));
+
+  if (!isZoomed) {
+    container.appendChild(
+      renderInclusionBox({
+        criteria:
+          "Out-of-sample, proper-scoring forecasting benchmarks (difficulty-adjusted accuracy and Brier score) evaluating dated LLMs against human superforecaster and public medians on live market and dataset questions.",
+        links: [
+          { label: "ForecastBench (FRI)", url: "https://www.forecastbench.org/" },
+          { label: "Metaculus AI Benchmarking", url: "https://www.metaculus.com/aib/" },
+          { label: "Panelbeater Econ Forecasts", hash: "#econ-forecasts/timeline" },
+        ],
+      })
+    );
+
+    const cards = [
+      makeForecastBenchFacetCard(fb, "overall", "ForecastBench: Overall accuracy", "Frontier baseline LLMs"),
+      makeForecastBenchFacetCard(fb, "market", "ForecastBench: Market questions", "Live prediction-market questions"),
+      makeForecastBenchFacetCard(fb, "dataset", "ForecastBench: Dataset questions", "FRED, ACLED & statistical series"),
+    ];
+
+    container.append(
+      renderFacetGroup({
+        title: "ForecastBench accuracy frontiers",
+        subtitle: "3 question splits · hover points for model & Brier details · click any panel to zoom & view leaderboard",
+        action: el(
+          "button",
+          { type: "button", class: "cb-domain-link", onclick: () => navigate("econ-forecasts", "timeline") },
+          "Open Econ Forecasts panel →"
+        ),
+        gridClass: "facet-grid-3",
+        items: cards,
+      }),
+      renderLineageDrawer(meta, "forecastbench-error")
+    );
+    return;
+  }
+
   const state = {
     metric: params.metric === "brier" ? "brier" : "acc",
     split: ["overall", "dataset", "market"].includes(params.split) ? params.split : "overall",
@@ -1653,7 +1820,7 @@ async function renderForecastsTab(container, params) {
     primaryFile: "data.csv",
     meta,
     legendNode: legend,
-    backAction: { label: "Overview", onClick: () => navigate("curve-bending", "overview") },
+    backAction: { label: "Forecasts", onClick: () => navigate("curve-bending", "forecasts") },
     controls: [
       segmentedControl(
         "Metric",
@@ -1664,7 +1831,7 @@ async function renderForecastsTab(container, params) {
         state.metric,
         (v) => {
           state.metric = v;
-          replaceParams({ metric: v === "acc" ? "" : v, split: state.split === "overall" ? "" : state.split });
+          replaceParams({ metric: v === "acc" ? "" : v, split: state.split });
           redraw();
         }
       ),
@@ -1678,7 +1845,7 @@ async function renderForecastsTab(container, params) {
         state.split,
         (v) => {
           state.split = v;
-          replaceParams({ metric: state.metric === "acc" ? "" : state.metric, split: v === "overall" ? "" : v });
+          replaceParams({ metric: state.metric === "acc" ? "" : state.metric, split: v });
           redraw();
         }
       ),
@@ -1856,7 +2023,15 @@ async function renderOtherTab(container, params) {
   const cards = disc.smetaRows
     .filter((m) => m.category === "other")
     .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "other"));
-  container.append(renderFacetGrid(cards), renderLineageDrawer(disc.meta, "curve-bending-series"));
+  container.append(
+    renderFacetGroup({
+      title: "Secondary reference series",
+      subtitle: `${cards.length} series (ai-discovery-data) · excluded from Overview`,
+      gridClass: "facet-grid-3",
+      items: cards,
+    }),
+    renderLineageDrawer(disc.meta, "curve-bending-series")
+  );
 }
 
 export const curveBendingDashboard = {
@@ -1866,11 +2041,11 @@ export const curveBendingDashboard = {
   defaultTab: "overview",
   tabs: [
     { id: "overview", label: "Overview", kind: "facet", render: renderOverviewTab },
-    { id: "cyber", label: "Cyber", kind: "zoom", render: renderCyberTab },
-    { id: "math-problems", label: "Math Problems", kind: "zoom", render: renderMathProblemsTab },
+    { id: "cyber", label: "Cyber", kind: "facet", render: renderCyberTab },
+    { id: "math-problems", label: "Math Problems", kind: "facet", render: renderMathProblemsTab },
     { id: "math-bounds", label: "Math Bounds", kind: "facet", render: renderMathBoundsTab },
-    { id: "optimization", label: "Optimization", kind: "zoom", render: renderOptimizationTab },
-    { id: "forecasts", label: "Forecasts", kind: "zoom", render: renderForecastsTab },
+    { id: "optimization", label: "Optimization", kind: "facet", render: renderOptimizationTab },
+    { id: "forecasts", label: "Forecasts", kind: "facet", render: renderForecastsTab },
     { id: "other", label: "Other", kind: "facet", render: renderOtherTab },
   ],
 };

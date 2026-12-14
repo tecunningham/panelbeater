@@ -126,8 +126,10 @@ async function renderLabsOverview(container) {
               x: "date",
               y: "eci",
               fill: color,
-              r: 2.6,
-              fillOpacity: 0.78,
+              r: 2.8,
+              fillOpacity: 0.82,
+              tip: true,
+              title: (d) => `${d.model} (${lab})\nDate: ${d.dateStr}\nECI: ${d.eci.toFixed(1)}`,
             }),
           ],
         });
@@ -514,9 +516,27 @@ function makeLabTabRenderer(labName) {
                 marks: [
                   Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
                   Plot.line(fr, { x: "date", y: "score", stroke: color, strokeWidth: 2 }),
-                  Plot.dot(pub, { x: "date", y: "score", fill: color, r: 2.8, fillOpacity: 0.85 }),
+                  Plot.dot(pub, {
+                    x: "date",
+                    y: "score",
+                    fill: color,
+                    r: 2.9,
+                    fillOpacity: 0.85,
+                    tip: true,
+                    title: (d) => `${d.model} (${labName})\nDate: ${d.dateStr}\n${labIdxKey}: ${d.score.toFixed(1)}`,
+                  }),
                   intl.length
-                    ? Plot.dot(intl, { x: "date", y: "score", symbol: "diamond", fill: theme.bg, stroke: color, strokeWidth: 1.6, r: 3.6 })
+                    ? Plot.dot(intl, {
+                        x: "date",
+                        y: "score",
+                        fill: theme.bg,
+                        stroke: color,
+                        strokeWidth: 1.7,
+                        strokeDasharray: "2.2,1.6",
+                        r: 3.6,
+                        tip: true,
+                        title: (d) => `${d.model} (unreleased internal)\nDate: ${d.dateStr}\n${labIdxKey}: ${d.score.toFixed(1)}`,
+                      })
                     : null,
                 ].filter(Boolean),
               });
@@ -574,8 +594,10 @@ function makeLabTabRenderer(labName) {
                 x: "date",
                 y: "eci",
                 fill: color,
-                r: 2.6,
-                fillOpacity: 0.78,
+                r: 2.8,
+                fillOpacity: 0.82,
+                tip: true,
+                title: (d) => `${d.model} (${labName})\nDate: ${d.dateStr}\nECI: ${d.eci.toFixed(1)}`,
               }),
             ],
           });
@@ -619,6 +641,15 @@ function makeLabTabRenderer(labName) {
                 stroke: color,
                 strokeWidth: 2.6,
               }),
+              Plot.dot(benchLines, Plot.pointer({ x: "date", y: "yLogit", r: 3.8, fill: (d) => AREA_COLORS[d.area] || color, stroke: theme.panel, strokeWidth: 1.2 })),
+              Plot.tip(
+                benchLines,
+                Plot.pointer({
+                  x: "date",
+                  y: "yLogit",
+                  title: (d) => `${d.benchmark} (${d.area})\nModel: ${d.model}\nDate: ${d.dateStr}\nScore: ${(d.score * 100).toFixed(1)}%`,
+                })
+              ),
             ],
           });
         },
@@ -651,8 +682,10 @@ function makeLabTabRenderer(labName) {
                 x: "date",
                 y: "meanScore",
                 fill: (d) => AREA_COLORS[d.area] || "#6b7280",
-                r: 2.8,
-                fillOpacity: 0.8,
+                r: 3.0,
+                fillOpacity: 0.85,
+                tip: true,
+                title: (d) => `${d.area} (${labName})\nDate: ${d.date.toISOString().slice(0, 10)}\nMean accuracy: ${(d.meanScore * 100).toFixed(1)}%`,
               }),
             ],
           });
@@ -666,6 +699,7 @@ function makeLabTabRenderer(labName) {
       (() => {
         const labTh = thRows.filter((r) => r.lab === labName && Number.isFinite(r.p50) && r.p50 > 0).sort((a, b) => a.date - b.date);
         const sotaTh = thRows.filter((r) => r.is_sota && Number.isFinite(r.p50) && r.p50 > 0 && r.date >= new Date("2023-01-01T00:00:00Z")).sort((a, b) => a.date - b.date);
+        const fmtTh = (m) => (m >= 60 ? `${(m / 60).toFixed(1)} hr` : `${Math.round(m)} min`);
         if (!labTh.length) {
           return renderFacetCard({
             title: `${labName} — METR time horizon`,
@@ -687,7 +721,17 @@ function makeLabTabRenderer(labName) {
                 style: plotStyle(true),
                 x: { type: "utc", label: null, ticks: 4 },
                 y: { type: "log", label: null, ticks: [1, 15, 60, 240, 960], tickFormat: (m) => (m >= 60 ? `${m / 60}h` : `${m}m`), grid: true },
-                marks: [Plot.line(sotaTh, { x: "date", y: "p50", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.5 })],
+                marks: [
+                  Plot.line(sotaTh, { x: "date", y: "p50", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.5 }),
+                  Plot.dot(sotaTh, {
+                    x: "date",
+                    y: "p50",
+                    fill: theme.muted,
+                    r: 2.5,
+                    tip: true,
+                    title: (d) => `${d.model} (Global SOTA · ${d.lab})\nDate: ${d.dateStr}\n50% horizon: ${fmtTh(d.p50)}`,
+                  }),
+                ],
               });
             },
           });
@@ -717,7 +761,14 @@ function makeLabTabRenderer(labName) {
               marks: [
                 Plot.line(sotaTh, { x: "date", y: "p50", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.2 }),
                 Plot.line(labTh, { x: "date", y: "p50", stroke: color, strokeWidth: 2 }),
-                Plot.dot(labTh, { x: "date", y: "p50", fill: color, r: 3 }),
+                Plot.dot(labTh, {
+                  x: "date",
+                  y: "p50",
+                  fill: color,
+                  r: 3.1,
+                  tip: true,
+                  title: (d) => `${d.model} (${labName})\nDate: ${d.dateStr}\n50% horizon: ${fmtTh(d.p50)}`,
+                }),
               ],
             });
           },
@@ -753,8 +804,29 @@ function makeLabTabRenderer(labName) {
               y: { domain: [0.7, 1.0], label: null, ticks: 4, grid: true },
               marks: [
                 Plot.line(oaiRef, { x: "date", y: "ppl", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.2 }),
+                !labPpl.length
+                  ? Plot.dot(oaiRef, {
+                      x: "date",
+                      y: "ppl",
+                      fill: theme.muted,
+                      r: 2.5,
+                      tip: true,
+                      title: (d) => `${d.model} (OpenAI ref)\nDate: ${d.dateStr}\nLog-perplexity: ${d.ppl.toFixed(3)}`,
+                    })
+                  : null,
                 labPpl.length ? Plot.line(labPpl, { x: "date", y: "ppl", stroke: color, strokeWidth: 2 }) : null,
-                labPpl.length ? Plot.dot(labPpl, { x: "date", y: "ppl", fill: (d) => (d.is_est ? theme.panel : color), stroke: color, strokeWidth: 1.5, r: 3 }) : null,
+                labPpl.length
+                  ? Plot.dot(labPpl, {
+                      x: "date",
+                      y: "ppl",
+                      fill: (d) => (d.is_est ? theme.panel : color),
+                      stroke: color,
+                      strokeWidth: 1.5,
+                      r: 3.1,
+                      tip: true,
+                      title: (d) => `${d.model} (${labName}${d.is_est ? " · proxy" : ""})\nDate: ${d.dateStr}\nLog-perplexity: ${d.ppl.toFixed(3)}`,
+                    })
+                  : null,
               ].filter(Boolean),
             });
           },
@@ -786,7 +858,15 @@ function makeLabTabRenderer(labName) {
                 x: { type: "utc", label: null, ticks: 4 },
                 y: { type: "log", domain: [1, 10], label: null, ticks: [1, 2, 5, 10], tickFormat: (d) => `${d}×`, grid: true },
                 marks: [
-                  Plot.dot(upAnt, { x: "date", y: "val", fill: color, r: 3.2, fillOpacity: 0.85 }),
+                  Plot.dot(upAnt, {
+                    x: "date",
+                    y: "val",
+                    fill: color,
+                    r: 3.3,
+                    fillOpacity: 0.85,
+                    tip: true,
+                    title: (d) => `Anthropic staff uplift${d.metric ? ` (${d.metric})` : ""}\nDate: ${d.dateStr || d.date.toISOString().slice(0, 10)}\nMultiplier: ${d.val.toFixed(2)}×`,
+                  }),
                 ],
               }),
           });
@@ -814,7 +894,17 @@ function makeLabTabRenderer(labName) {
                 style: plotStyle(true),
                 x: { type: "utc", label: null, ticks: 4 },
                 y: { label: null, tickFormat: (d) => `$${d}B`, ticks: 4, grid: true },
-                marks: [Plot.line(cSeq, { x: "date", y: "val", stroke: color, strokeWidth: 2 }), Plot.dot(cSeq, { x: "date", y: "val", fill: color, r: 2.5 })],
+                marks: [
+                  Plot.line(cSeq, { x: "date", y: "val", stroke: color, strokeWidth: 2 }),
+                  Plot.dot(cSeq, {
+                    x: "date",
+                    y: "val",
+                    fill: color,
+                    r: 2.7,
+                    tip: true,
+                    title: (d) => `${capCo} quarterly capex\nDate: ${d.dateStr || d.date.toISOString().slice(0, 10)}\nCapex: $${d.val.toFixed(1)}B`,
+                  }),
+                ],
               }),
           });
         }
@@ -838,7 +928,17 @@ function makeLabTabRenderer(labName) {
               style: plotStyle(true),
               x: { type: "utc", label: null, ticks: 4 },
               y: { type: "log", label: null, ticks: 4, grid: true },
-              marks: [Plot.dot(labCosts, { x: "date", y: "cost", fill: color, r: 3, fillOpacity: 0.8 })],
+              marks: [
+                Plot.dot(labCosts, {
+                  x: "date",
+                  y: "cost",
+                  fill: color,
+                  r: 3.1,
+                  fillOpacity: 0.85,
+                  tip: true,
+                  title: (d) => `${d.model} (${labName})\nDate: ${d.dateStr || d.date.toISOString().slice(0, 10)}\nRelative cost index: ${d.cost.toFixed(2)}`,
+                }),
+              ],
             }),
         });
       })(),
@@ -876,9 +976,40 @@ function makeLabTabRenderer(labName) {
                 y: { type: "log", label: null, ticks: [1, 10, 100, 1000], tickFormat: (d) => `$${d}B`, grid: true },
                 marks: [
                   lVal.length ? Plot.line(lVal, { x: "date", y: "val", stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.6 }) : null,
+                  lVal.length
+                    ? Plot.dot(lVal, {
+                        x: "date",
+                        y: "val",
+                        fill: theme.panel,
+                        stroke: theme.muted,
+                        strokeWidth: 1.4,
+                        r: 2.8,
+                        tip: true,
+                        title: (d) => `${labName} Valuation\nDate: ${d.dateStr || d.date.toISOString().slice(0, 10)}\n$${d.val}B`,
+                      })
+                    : null,
                   lRd.length ? Plot.line(lRd, { x: "date", y: "val", stroke: "#7c3aed", strokeWidth: 1.7 }) : null,
+                  lRd.length
+                    ? Plot.dot(lRd, {
+                        x: "date",
+                        y: "val",
+                        fill: "#7c3aed",
+                        r: 2.8,
+                        tip: true,
+                        title: (d) => `${labName} R&D run-rate\nDate: ${d.dateStr || d.date.toISOString().slice(0, 10)}\n$${d.val}B/yr`,
+                      })
+                    : null,
                   lRev.length ? Plot.line(lRev, { x: "date", y: "val", stroke: color, strokeWidth: 2.2 }) : null,
-                  lRev.length ? Plot.dot(lRev, { x: "date", y: "val", fill: color, r: 2.8 }) : null,
+                  lRev.length
+                    ? Plot.dot(lRev, {
+                        x: "date",
+                        y: "val",
+                        fill: color,
+                        r: 3.0,
+                        tip: true,
+                        title: (d) => `${labName} ARR\nDate: ${d.dateStr || d.date.toISOString().slice(0, 10)}\n$${d.val}B/yr`,
+                      })
+                    : null,
                 ].filter(Boolean),
               });
             },
@@ -904,7 +1035,17 @@ function makeLabTabRenderer(labName) {
               style: plotStyle(true),
               x: { type: "utc", label: null, ticks: 4 },
               y: { type: "log", label: null, ticks: 4, grid: true },
-              marks: [Plot.dot(labCosts, { x: "date", y: "cost", fill: color, r: 3, fillOpacity: 0.8 })],
+              marks: [
+                Plot.dot(labCosts, {
+                  x: "date",
+                  y: "cost",
+                  fill: color,
+                  r: 3.1,
+                  fillOpacity: 0.85,
+                  tip: true,
+                  title: (d) => `${d.model} (${labName})\nDate: ${d.dateStr || d.date.toISOString().slice(0, 10)}\nRelative cost index: ${d.cost.toFixed(2)}`,
+                }),
+              ],
             }),
         });
       })(),

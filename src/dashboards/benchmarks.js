@@ -1961,8 +1961,11 @@ async function renderIndicesTab(container, params) {
               fill: (d) => (d.is_internal ? theme.bg : getLabColor(d.lab)),
               stroke: (d) => (d.is_internal ? color : "none"),
               strokeWidth: 1.3,
-              r: 2.5,
-              fillOpacity: 0.8,
+              r: 2.6,
+              fillOpacity: 0.82,
+              tip: true,
+              title: (d) =>
+                `${d.model} (${d.lab}${d.is_internal ? " · unreleased" : ""})\nDate: ${d.dateStr}\n${INDEX_META[idx].label}: ${d.score.toFixed(1)}`,
             }),
           ],
         });
@@ -2074,8 +2077,10 @@ async function renderBenchmarkFacets(container, params) {
               x: "date",
               y: "yVal",
               fill: (d) => getLabColor(d.lab),
-              r: 2.3,
-              fillOpacity: 0.65,
+              r: 2.5,
+              fillOpacity: 0.72,
+              tip: true,
+              title: (d) => `${d.model} (${d.lab})\nDate: ${d.dateStr}\n${bname}: ${fmtPct(d.score, 1)}`,
             }),
           ].filter(Boolean),
         });
@@ -2682,11 +2687,13 @@ async function renderTimeHorizonTab(container, params) {
                 ? Plot.dot(nonFr, {
                     x: "date",
                     y: "horizon_min",
-                    r: 2.2,
+                    r: 2.4,
                     fill: theme.panel,
                     stroke: theme.muted,
                     strokeWidth: 1,
-                    strokeOpacity: 0.65,
+                    strokeOpacity: 0.72,
+                    tip: true,
+                    title: (d) => `${d.model} (${d.lab})\nDate: ${d.dateStr}\n${m.name}: ${fmtMinutes(d.horizon_min)}`,
                   })
                 : null,
               Plot.line(fr.length ? fr : m.seq, {
@@ -2698,10 +2705,12 @@ async function renderTimeHorizonTab(container, params) {
               Plot.dot(fr.length ? fr : m.seq, {
                 x: "date",
                 y: "horizon_min",
-                r: 3.1,
+                r: 3.2,
                 fill: (d) => getLabColor(d.lab),
                 stroke: theme.panel,
                 strokeWidth: 0.8,
+                tip: true,
+                title: (d) => `${d.model} (${d.lab} · frontier)\nDate: ${d.dateStr}\n${m.name}: ${fmtMinutes(d.horizon_min)}`,
               }),
             ].filter(Boolean),
           });

@@ -73,11 +73,18 @@ export function renderFacetCard({
   const plotHost = el("div", { class: "facet-plot" });
 
   const card = el(
-    "button",
+    "article",
     {
-      type: "button",
+      role: "button",
+      tabindex: "0",
       class: "facet-card",
       onclick: onClick,
+      onkeydown: (e) => {
+        if ((e.key === "Enter" || e.key === " ") && onClick) {
+          e.preventDefault();
+          onClick(e);
+        }
+      },
     },
     el(
       "div",

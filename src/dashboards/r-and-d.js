@@ -506,6 +506,16 @@ async function renderLawTab(panelKey, container, params = {}) {
             stroke: color,
             strokeWidth: 2.1,
           }),
+          Plot.dot(idxSeq, Plot.pointerX({ x: "year", y: "yIdx", r: 4, fill: theme.panel, stroke: color, strokeWidth: 1.8 })),
+          Plot.tip(
+            idxSeq,
+            Plot.pointerX({
+              x: "year",
+              y: "yIdx",
+              title: (d) =>
+                `${d.series || labels.yShort} (${Math.round(d.year)})\n${labels.yShort}: ${fmtMult(d.yIdx)} (vs ${startYear})\n${labels.xShort}: ${fmtMult(d.xIdx)}`,
+            })
+          ),
         ],
       });
     }
@@ -534,6 +544,10 @@ async function renderLawTab(panelKey, container, params = {}) {
       isSharedZoom && (maxX > sharedHi || maxY > sharedHi)
         ? `↗ extends to ${fmtMult(maxX)} in · ${fmtMult(maxY)} out`
         : null;
+
+    const visibleSeq = isSharedZoom
+      ? idxSeq.filter((r) => r.xIdx <= sharedHi && r.yIdx <= sharedHi)
+      : idxSeq;
 
     return Plot.plot({
       width: boxSize + mL + mR,
@@ -584,6 +598,16 @@ async function renderLawTab(panelKey, container, params = {}) {
         }),
         Plot.line(idxSeq, { x: "xIdx", y: "yIdx", stroke: color, strokeWidth: 2.2, clip: true }),
         Plot.dot(decades, { x: "xIdx", y: "yIdx", fill: color, r: 2.4, clip: true }),
+        Plot.dot(visibleSeq, Plot.pointer({ x: "xIdx", y: "yIdx", r: 4.2, fill: theme.panel, stroke: color, strokeWidth: 1.8 })),
+        Plot.tip(
+          visibleSeq,
+          Plot.pointer({
+            x: "xIdx",
+            y: "yIdx",
+            title: (d) =>
+              `${d.series || labels.yShort} · ${Math.round(d.year)}\n${labels.xShort}: ${fmtMult(d.xIdx)}\n${labels.yShort}: ${fmtMult(d.yIdx)}`,
+          })
+        ),
         clippedNote
           ? Plot.text([clippedNote], {
               frameAnchor: "top-right",

@@ -142,7 +142,14 @@ async function renderOverview(container) {
           y: { type: "log", label: null, tickFormat: (d) => `$${d}B`, ticks: [1, 10, 100], grid: true },
           marks: [
             Plot.line(revMain, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2 }),
-            Plot.dot(revMain, { x: "date", y: "val", fill: (d) => seriesColor(d.series), r: 2.6 }),
+            Plot.dot(revMain, {
+              x: "date",
+              y: "val",
+              fill: (d) => seriesColor(d.series),
+              r: 2.8,
+              tip: true,
+              title: (d) => `${d.series}\nDate: ${d.dateStr}\nARR: ${fmtUsdB(d.val)}${d.note ? `\n${d.note}` : ""}`,
+            }),
           ],
         });
       },
@@ -156,8 +163,9 @@ async function renderOverview(container) {
       footerLeft: "capex.csv",
       footerRight: "Zoom →",
       onClick: () => navigate("financials", "capex"),
-      renderPlot: (width) =>
-        Plot.plot({
+      renderPlot: (width) => {
+        const theme = getPlotTheme();
+        return Plot.plot({
           width,
           height: 165,
           marginLeft: 44,
@@ -169,8 +177,15 @@ async function renderOverview(container) {
           y: { label: null, tickFormat: (d) => `$${d}B`, ticks: 4, grid: true },
           marks: [
             Plot.line(capex, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 1.8 }),
+            Plot.dot(capex, Plot.pointer({ x: "date", y: "val", r: 4, fill: (d) => seriesColor(d.series), stroke: theme.panel, strokeWidth: 1.2 })),
+            Plot.tip(capex, Plot.pointer({
+              x: "date",
+              y: "val",
+              title: (d) => `${d.series}\nDate: ${d.dateStr}\nQuarterly capex: ${fmtUsdB(d.val)}`,
+            })),
           ],
-        }),
+        });
+      },
     }),
 
     renderFacetCard({
@@ -181,8 +196,9 @@ async function renderOverview(container) {
       footerLeft: "topline.csv",
       footerRight: "Zoom →",
       onClick: () => navigate("financials", "capex", { view: "topline" }),
-      renderPlot: (width) =>
-        Plot.plot({
+      renderPlot: (width) => {
+        const theme = getPlotTheme();
+        return Plot.plot({
           width,
           height: 165,
           marginLeft: 44,
@@ -194,8 +210,15 @@ async function renderOverview(container) {
           y: { type: "log", label: null, tickFormat: (d) => `$${d}B`, ticks: [1, 10, 100, 300], grid: true },
           marks: [
             Plot.line(topline, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 1.9 }),
+            Plot.dot(topline, Plot.pointer({ x: "date", y: "val", r: 4, fill: (d) => seriesColor(d.series), stroke: theme.panel, strokeWidth: 1.2 })),
+            Plot.tip(topline, Plot.pointer({
+              x: "date",
+              y: "val",
+              title: (d) => `${d.series}\nDate: ${d.dateStr}\nAnnualized: ${fmtUsdB(d.val)}`,
+            })),
           ],
-        }),
+        });
+      },
     }),
 
     renderFacetCard({
@@ -219,7 +242,14 @@ async function renderOverview(container) {
           y: { type: "log", label: null, tickFormat: (d) => `$${d}B`, ticks: [1, 10, 100, 1000], grid: true },
           marks: [
             Plot.line(valuations, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2 }),
-            Plot.dot(valuations, { x: "date", y: "val", fill: (d) => seriesColor(d.series), r: 2.8 }),
+            Plot.dot(valuations, {
+              x: "date",
+              y: "val",
+              fill: (d) => seriesColor(d.series),
+              r: 2.8,
+              tip: true,
+              title: (d) => `${d.series}\nDate: ${d.dateStr}\nPost-money valuation: ${fmtUsdB(d.val)}${d.note ? `\n${d.note}` : ""}`,
+            }),
           ],
         }),
     }),
@@ -245,7 +275,15 @@ async function renderOverview(container) {
           x: { label: null, ticks: 4 },
           y: { type: "log", label: null, ticks: 4, grid: true },
           marks: [
-            Plot.dot(sub, { x: "eci", y: "cost", fill: (d) => getLabColor(d.lab), r: 2.4, fillOpacity: 0.72 }),
+            Plot.dot(sub, {
+              x: "eci",
+              y: "cost",
+              fill: (d) => getLabColor(d.lab),
+              r: 2.6,
+              fillOpacity: 0.78,
+              tip: true,
+              title: (d) => `${d.model} (${d.lab})\nDate: ${d.dateStr || "—"}\nECI: ${d.eci.toFixed(1)} · Cost index: ${d.cost.toFixed(2)}`,
+            }),
           ],
         });
       },
