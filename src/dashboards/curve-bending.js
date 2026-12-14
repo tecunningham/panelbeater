@@ -76,51 +76,203 @@ function fmtCompactVal(v) {
   return `${Number(v.toFixed(3))}`;
 }
 
-function makeDiscoveryFacetCard(smeta, pts, tabId) {
+const CUT_DATE_2026 = new Date("2026-01-01T00:00:00Z");
+const CUT_YEAR_2026 = 2026;
+const COLOR_2026 = SERIES_COLORS.ai; // #dc2626
+
+/**
+ * Split a sorted {x, y} series at the 2026 boundary so pre-2026 renders in
+ * primary blue and 2026-onwards renders in highlighted crimson with no gap.
+ */
+function splitSeriesAt2026(points, isDate, curveType = "linear") {
+  const cut = isDate ? CUT_DATE_2026.getTime() : CUT_YEAR_2026;
+  const xNum = (p) => (isDate ? p.x.getTime() : p.x);
+  const sorted = [...points]
+    .filter((p) => p.x != null && Number.isFinite(p.y))
+    .sort((a, b) => xNum(a) - xNum(b));
+
+  const pre = [];
+  const post = [];
+  for (const p of sorted) {
+    if (xNum(p) < cut) pre.push(p);
+    else post.push(p);
+  }
+
+  let preLine = pre;
+  let postLine = post;
+  if (pre.length && post.length) {
+    const p0 = pre[pre.length - 1];
+    const p1 = post[0];
+    const x0 = xNum(p0);
+    const x1 = xNum(p1);
+    let yBridge = p0.y;
+    if (curveType !== "step-after" && x1 > x0) {
+      const t = (cut - x0) / (x1 - x0);
+      yBridge = p0.y + t * (p1.y - p0.y);
+    }
+    const bridge = { x: isDate ? CUT_DATE_2026 : CUT_YEAR_2026, y: yBridge };
+    preLine = [...pre, bridge];
+    postLine = [bridge, ...post];
+  }
+  return { sorted, pre, post, preLine, postLine };
+}
+
+/**
+ * Shared 2026-onwards background highlight band + dashed boundary rule for
+ * both compact facet cards and full zoomed Curve-Bending plots.
+ */
+function build2026Marks(points, isDate) {
+  if (!points.length) return [];
+  const cut = isDate ? CUT_DATE_2026.getTime() : CUT_YEAR_2026;
+  const xs = points.map((p) => (isDate ? p.x.getTime() : p.x));
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  if (maxX < cut) return [];
+  const xStart = minX >= cut ? (isDate ? new Date(minX) : minX) : isDate ? CUT_DATE_2026 : CUT_YEAR_2026;
+  const xEnd = isDate ? new Date(maxX) : maxX;
+  const marks = [];
+  if (maxX > (isDate ? xStart.getTime() : xStart)) {
+    marks.push(
+      Plot.rectX([{ x1: xStart, x2: xEnd }], {
+        x1: "x1",
+        x2: "x2",
+        fill: COLOR_2026,
+        fillOpacity: 0.085,
+      })
+    );
+  }
+  if (minX < cut) {
+    marks.push(
+      Plot.ruleX([isDate ? CUT_DATE_2026 : CUT_YEAR_2026], {
+        stroke: COLOR_2026,
+        strokeOpacity: 0.45,
+        strokeDasharray: "3,3",
+        strokeWidth: 1.1,
+      })
+    );
+  }
+  return marks;
+}
+
+/**
+ * Exact unified small-multiple visual used across every Curve-Bending overview
+ * card (and discovery facet cards): clean line + dots (no area fill), pre-2026
+ * blue, 2026-onwards shaded band + crimson highlight.
+ */
+function yearDecToDate(y) {
+  const yr = Math.floor(y);
+  const start = Date.UTC(yr, 0, 1);
+  const end = Date.UTC(yr + 1, 0, 1);
+  return new Date(start + (y - yr) * (end - start));
+}
+
+function renderUnifiedFacetPlot({
+  width,
+  points,
+  isDate = false,
+  curveType = "linear",
+  yType = "linear",
+  yReverse = false,
+  yDomain = undefined,
+  yTickFormat = fmtCompactVal,
+  refLine = null,
+}) {
+  const theme = getPlotTheme();
+  let useDate = isDate;
+  let normPts = points;
+  if (!isDate && points.length) {
+    const xs = points.map((p) => p.x).filter(Number.isFinite);
+    if (xs.length && Math.max(...xs) - Math.min(...xs) < 2) {
+      useDate = true;
+      normPts = points.map((p) => ({ ...p, x: yearDecToDate(p.x) }));
+    }
+  }
+  const { sorted, pre, post, preLine, postLine } = splitSeriesAt2026(normPts, useDate, curveType);
+  const bg2026 = build2026Marks(sorted, useDate);
+  const showPreDots = sorted.length <= 45 && pre.length > 0;
+  const showPostDots = post.length > 0 && post.length <= 30;
+  const lastPostDot = post.length > 30 ? [post[post.length - 1]] : [];
+
+  const yCfg = {
+    type: yType,
+    reverse: yReverse,
+    label: null,
+    ticks: 4,
+    tickFormat: yTickFormat,
+    grid: true,
+  };
+  if (yDomain) yCfg.domain = yDomain;
+
+  return Plot.plot({
+    width,
+    height: 155,
+    marginLeft: 44,
+    marginRight: 10,
+    marginTop: 10,
+    marginBottom: 26,
+    style: plotStyle(true),
+    x: useDate
+      ? { type: "utc", label: null, ticks: 4 }
+      : { label: null, tickFormat: (d) => String(Math.round(d)), ticks: 4 },
+    y: yCfg,
+    marks: [
+      ...bg2026,
+      refLine !== null
+        ? Plot.ruleY([refLine], { stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.25 })
+        : null,
+      preLine.length > 1
+        ? Plot.line(preLine, {
+            x: "x",
+            y: "y",
+            stroke: SERIES_COLORS.primary,
+            strokeWidth: 1.85,
+            curve: curveType,
+          })
+        : null,
+      postLine.length > 1
+        ? Plot.line(postLine, {
+            x: "x",
+            y: "y",
+            stroke: COLOR_2026,
+            strokeWidth: 2.35,
+            curve: curveType,
+          })
+        : null,
+      showPreDots
+        ? Plot.dot(pre, { x: "x", y: "y", fill: SERIES_COLORS.primary, r: 2.1 })
+        : null,
+      showPostDots
+        ? Plot.dot(post, { x: "x", y: "y", fill: COLOR_2026, r: 2.6 })
+        : null,
+      lastPostDot.length
+        ? Plot.dot(lastPostDot, { x: "x", y: "y", fill: COLOR_2026, r: 2.8 })
+        : null,
+    ].filter(Boolean),
+  });
+}
+
+function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   const isDown = smeta.better === "down";
-  const primary = pts.filter((p) => p.subseries === (pts[0]?.subseries || "primary"));
+  const primarySub = pts[0]?.subseries || "primary";
+  const primary = pts.filter((p) => p.subseries === primarySub);
   const last = primary[primary.length - 1];
   const curveType = smeta.kind === "staircase" ? "step-after" : "linear";
   return renderFacetCard({
-    title: smeta.title,
-    subtitle: smeta.subtitle || `${smeta.source_label}`,
+    title: opts.title || smeta.title,
+    subtitle: opts.subtitle || smeta.subtitle || `${smeta.source_label}`,
     badge: last ? `${fmtCompactVal(last.value)}${isDown ? " (↓=↑)" : ""}` : "live",
     badgeTone: "live",
-    footerLeft: isDown ? "inverted ↑ (better)" : "cumulative ↑",
+    footerLeft: isDown ? "inverted ↑ (better)" : "monotonic ↑",
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", tabId, { series: smeta.slug }),
-    renderPlot: (width) => {
-      const theme = getPlotTheme();
-      const subs = Array.from(new Set(pts.map((p) => p.subseries)));
-      return Plot.plot({
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
         width,
-        height: 155,
-        marginLeft: 44,
-        marginRight: 10,
-        marginTop: 10,
-        marginBottom: 26,
-        style: plotStyle(true),
-        x: { label: null, tickFormat: (d) => String(Math.round(d)), ticks: 4 },
-        y: { label: null, reverse: isDown, tickFormat: fmtCompactVal, ticks: 4, grid: true },
-        marks: [
-          ...subs.map((sub, i) =>
-            Plot.line(
-              pts.filter((p) => p.subseries === sub),
-              {
-                x: "year",
-                y: "value",
-                stroke: i === 0 ? SERIES_COLORS.primary : SERIES_COLORS.secondary,
-                strokeWidth: 1.9,
-                curve: curveType,
-              }
-            )
-          ),
-          pts.length <= 45
-            ? Plot.dot(primary, { x: "year", y: "value", fill: SERIES_COLORS.primary, r: 2.3 })
-            : null,
-        ].filter(Boolean),
-      });
-    },
+        points: primary.map((p) => ({ x: p.year, y: p.value })),
+        isDate: false,
+        curveType,
+        yReverse: isDown,
+      }),
   });
 }
 
@@ -169,7 +321,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId) },
     footnote: smeta.source_url ? `Upstream: ${smeta.source_url}` : "",
     renderPlot: (width) => {
-      const theme = getPlotTheme();
+      const bg2026 = build2026Marks(pts.map((p) => ({ x: p.year, y: p.value })), false);
       return Plot.plot({
         width,
         height: 410,
@@ -188,6 +340,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           grid: true,
         },
         marks: [
+          ...bg2026,
           ...subs.map((sub, i) =>
             Plot.line(
               pts.filter((p) => p.subseries === sub),
@@ -203,7 +356,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           Plot.dot(pts, {
             x: "year",
             y: "value",
-            fill: (d) => (d.subseries === subs[0] ? SERIES_COLORS.primary : SERIES_COLORS.secondary),
+            fill: (d) => (d.year >= 2026 ? COLOR_2026 : d.subseries === subs[0] ? SERIES_COLORS.primary : SERIES_COLORS.secondary),
             r: pts.length <= 60 ? 3.8 : 2.3,
             tip: true,
             title: (d) => `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nYear: ${d.year.toFixed(2)}\nValue: ${fmtCompactVal(d.value)}`,
@@ -231,9 +384,14 @@ function parseErdosRow(r) {
     month: r.month,
     date: new Date(r.date + "T00:00:00Z"),
     dateStr: r.date,
+    fixed_cohort_total: Number(r.fixed_cohort_total),
+    fixed_solved: Number(r.fixed_solved),
+    fixed_lean_formalized: Number(r.fixed_lean_formalized),
+    fixed_newly_solved: Number(r.fixed_newly_solved),
     total_problems: Number(r.total_problems),
     total_solved: Number(r.total_solved),
     lean_formalized: Number(r.lean_formalized),
+    commit_sha: r.commit_sha || "",
   };
 }
 
@@ -299,11 +457,32 @@ function computeMonotonicFrontier(rows, yKey) {
   return out;
 }
 
+function renderDomainSection(title, tabId, cards) {
+  const header = el(
+    "div",
+    { class: "cb-domain-header" },
+    el("span", { class: "cb-domain-title" }, title),
+    el(
+      "button",
+      {
+        type: "button",
+        class: "cb-domain-link",
+        onclick: () => navigate("curve-bending", tabId),
+      },
+      `Open ${title} tab →`
+    )
+  );
+  const grid = el("div", { class: "facet-grid-3" }, ...cards);
+  return el("section", {}, header, grid);
+}
+
 async function renderOverviewTab(container) {
-  const [curlRaw, erdosRows, nanoRaw] = await Promise.all([
+  const [curlRaw, erdosRows, nanoRaw, disc, fb] = await Promise.all([
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
     loadCsv("math-erdos", "data.csv", parseErdosRow),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
+    loadDiscoveryBundle(),
+    loadForecastBench(),
   ]);
 
   const curlCum = computeCurlCumulative(curlRaw);
@@ -317,187 +496,189 @@ async function renderOverviewTab(container) {
   const latestNano = nanoAccepted[nanoAccepted.length - 1];
   const latestErdos = erdosRows[erdosRows.length - 1];
 
-  const liveCards = [
+  const discCard = (tabId, slug, opts = {}) => {
+    const sm = disc.metaBySlug.get(slug);
+    const pts = disc.bySlug.get(slug) || [];
+    return sm && pts.length ? makeDiscoveryFacetCard(sm, pts, tabId, opts) : null;
+  };
+
+  // Compact top legend strip
+  container.appendChild(
+    el(
+      "div",
+      { class: "cb-overview-bar" },
+      el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: SERIES_COLORS.primary } }), "Pre-2026"),
+      el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 onwards (highlighted)"),
+      el("span", {}, "Organized by domain (3 prominent series each) · all curves oriented monotonically ↑ · click any card to zoom")
+    )
+  );
+
+  // 1. CYBER (3 cards — unified line + dots visual, NO area fill under curl)
+  const cyberCards = [
     renderFacetCard({
       title: "curl vulnerabilities (cumulative)",
-      subtitle: "Cyber · cumulative disclosed advisories (monotonic ↑)",
+      subtitle: "Cumulative disclosed curl advisories since 2014",
       badge: `${latestCurl.cum_total} total`,
       badgeTone: "live",
-      footerLeft: "cyber-curl · 2026-10-14",
+      footerLeft: "cyber-curl · 2026-10",
+      footerRight: "Zoom →",
       onClick: () => navigate("curve-bending", "cyber"),
-      renderPlot: (width) => {
-        const theme = getPlotTheme();
-        const stacked = curlRecent.flatMap((d) => [
-          { date: d.date, count: d.cum_other, kind: "Other" },
-          { date: d.date, count: d.cum_ai, kind: "AI-attributed" },
-        ]);
-        return Plot.plot({
+      renderPlot: (width) =>
+        renderUnifiedFacetPlot({
           width,
-          height: 160,
-          marginLeft: 42,
-          marginRight: 10,
-          marginTop: 10,
-          marginBottom: 26,
-          style: plotStyle(true),
-          x: { type: "utc", label: null, ticks: 5 },
-          y: { label: null, ticks: 4 },
-          color: { domain: ["Other", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
-          marks: [
-            Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
-            Plot.areaY(stacked, {
-              x: "date",
-              y: "count",
-              fill: "kind",
-              fillOpacity: 0.72,
-              curve: "step-after",
-            }),
-            Plot.line(curlRecent, {
-              x: "date",
-              y: "cum_total",
-              stroke: theme.ink,
-              strokeWidth: 1.4,
-              curve: "step-after",
-            }),
-          ],
-        });
-      },
+          points: curlRecent.map((d) => ({ x: d.date, y: d.cum_total })),
+          isDate: true,
+          curveType: "linear",
+        }),
     }),
+    discCard("cyber", "cyber-kev-exploited", {
+      title: "CISA Known Exploited Vulnerabilities",
+      subtitle: "Cumulative additions to CISA KEV catalogue",
+    }),
+    discCard("cyber", "cyber-nvd-disclosed", {
+      title: "NVD-published CVEs (cumulative)",
+      subtitle: "Cumulative disclosed CVEs in NIST NVD",
+    }),
+  ].filter(Boolean);
 
+  // 2. MATH PROBLEMS (3 cards — fixed N=992 Erdős cohort + FrontierMath Open)
+  const mathProblemCards = [
     renderFacetCard({
-      title: "Erdős problems solved (cumulative)",
-      subtitle: "Math problems · solved & Lean-formalized stocks (↑)",
-      badge: `${latestErdos.total_solved} solved`,
+      title: "Erdős problems solved (fixed N=992)",
+      subtitle: "Resolved out of the fixed 992-problem Aug 2025 cohort",
+      badge: `${latestErdos.fixed_solved} / ${latestErdos.fixed_cohort_total}`,
       badgeTone: "live",
-      footerLeft: "math-erdos · 2026-12-05",
+      footerLeft: `+${latestErdos.fixed_newly_solved} since Aug 2025`,
+      footerRight: "Zoom →",
       onClick: () => navigate("curve-bending", "math-problems"),
-      renderPlot: (width) => {
-        const theme = getPlotTheme();
-        const long = erdosRows.flatMap((d) => [
-          { date: d.date, value: d.total_solved, series: "Solved" },
-          { date: d.date, value: d.lean_formalized, series: "Lean formalized" },
-        ]);
-        return Plot.plot({
+      renderPlot: (width) =>
+        renderUnifiedFacetPlot({
           width,
-          height: 160,
-          marginLeft: 42,
-          marginRight: 10,
-          marginTop: 10,
-          marginBottom: 26,
-          style: plotStyle(true),
-          x: { type: "utc", label: null, ticks: 4 },
-          y: { label: null, ticks: 4 },
-          color: { domain: ["Solved", "Lean formalized"], range: [SERIES_COLORS.primary, SERIES_COLORS.secondary] },
-          marks: [
-            Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
-            Plot.line(long, { x: "date", y: "value", stroke: "series", strokeWidth: 1.8 }),
-            Plot.dot(long, { x: "date", y: "value", fill: "series", r: 2.2 }),
-          ],
-        });
-      },
+          points: erdosRows.map((d) => ({ x: d.date, y: d.fixed_solved })),
+          isDate: true,
+          curveType: "linear",
+        }),
     }),
+    renderFacetCard({
+      title: "Erdős Lean formalizations (fixed N=992)",
+      subtitle: "Lean-formalized statements in the fixed 992-problem cohort",
+      badge: `${latestErdos.fixed_lean_formalized} (${Math.round((100 * latestErdos.fixed_lean_formalized) / latestErdos.fixed_cohort_total)}%)`,
+      badgeTone: "live",
+      footerLeft: "math-erdos · 2026-12",
+      footerRight: "Zoom →",
+      onClick: () => navigate("curve-bending", "math-problems"),
+      renderPlot: (width) =>
+        renderUnifiedFacetPlot({
+          width,
+          points: erdosRows.map((d) => ({ x: d.date, y: d.fixed_lean_formalized })),
+          isDate: true,
+          curveType: "linear",
+        }),
+    }),
+    discCard("math-problems", "math-frontiermath-open", {
+      title: "FrontierMath Open Problems",
+      subtitle: "Cumulative open research problems solved (Epoch AI)",
+    }),
+  ].filter(Boolean);
 
+  // 3. MATH BOUNDS (3 cards — all extending into 2026)
+  const mathBoundCards = [
+    discCard("math-bounds", "matrix-omega", {
+      title: "Matrix-multiplication exponent ω",
+      subtitle: "Standing upper bound on ω (inverted: up = tighter)",
+    }),
+    discCard("math-bounds", "math-alphaevolve-records", {
+      title: "AlphaEvolve-adjacent construction records",
+      subtitle: "Cumulative standing-record improvements across domains",
+    }),
+    discCard("math-bounds", "math-optimization-constants", {
+      title: "Optimization constants (record steps)",
+      subtitle: "Cumulative record improvements in analytic constants",
+    }),
+  ].filter(Boolean);
+
+  // 4. OPTIMIZATION (3 cards)
+  const optimizationCards = [
     renderFacetCard({
       title: "modded-nanogpt speedup (×)",
-      subtitle: "Optimization · training speedup vs May 2024 baseline (log, ↑)",
+      subtitle: "Training speedup vs May 2024 baseline on 8×H100 (log ↑)",
       badge: `${latestNano.speedup.toFixed(1)}×`,
       badgeTone: "live",
-      footerLeft: "algorithms-nanogpt · 2026-12-05",
+      footerLeft: "algorithms-nanogpt · 2026-12",
+      footerRight: "Zoom →",
       onClick: () => navigate("curve-bending", "optimization"),
-      renderPlot: (width) => {
-        const theme = getPlotTheme();
-        return Plot.plot({
+      renderPlot: (width) =>
+        renderUnifiedFacetPlot({
           width,
-          height: 160,
-          marginLeft: 42,
-          marginRight: 10,
-          marginTop: 10,
-          marginBottom: 26,
-          style: plotStyle(true),
-          x: { type: "utc", label: null, ticks: 4 },
-          y: { type: "log", label: null, ticks: 4, tickFormat: (v) => `${v}×` },
-          marks: [
-            Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
-            Plot.line(nanoAccepted, {
-              x: "date",
-              y: "speedup",
-              stroke: theme.muted,
-              strokeWidth: 1.5,
-              curve: "step-after",
-            }),
-            Plot.dot(nanoAccepted, {
-              x: "date",
-              y: "speedup",
-              fill: (d) => agentColor(d.agent),
-              r: 2.6,
-            }),
-          ],
-        });
-      },
+          points: nanoAccepted.map((d) => ({ x: d.date, y: d.speedup })),
+          isDate: true,
+          curveType: "step-after",
+          yType: "log",
+          yTickFormat: (v) => `${v}×`,
+        }),
     }),
-  ];
+    discCard("optimization", "algorithms-enwik9", {
+      title: "Hutter Prize enwik9 compression",
+      subtitle: "Standing compressed size record in MB (inverted ↑)",
+    }),
+    discCard("optimization", "algorithms-stockfish", {
+      title: "Stockfish dev builds (Elo gain)",
+      subtitle: "Measured strength gain over baseline engine",
+    }),
+  ].filter(Boolean);
 
-  const [disc, fb] = await Promise.all([loadDiscoveryBundle(), loadForecastBench()]);
-
-  const featuredSlugs = [
-    ["cyber", "cyber-kev-exploited"],
-    ["cyber", "cyber-nvd-disclosed"],
-    ["math-bounds", "matrix-omega"],
-    ["math-bounds", "math-sphere-packing"],
-    ["math-problems", "math-frontiermath-open"],
-    ["optimization", "algorithms-enwik9"],
-    ["optimization", "algorithms-stockfish"],
-    ["other", "output-arxiv"],
-  ];
-
-  const extraLiveCards = featuredSlugs
-    .map(([tabId, slug]) => {
-      const sm = disc.metaBySlug.get(slug);
-      const pts = disc.bySlug.get(slug) || [];
-      return sm && pts.length ? makeDiscoveryFacetCard(sm, pts, tabId) : null;
-    })
-    .filter(Boolean);
-
-  // Live ForecastBench card in Overview
-  const fbDated = fb.rows.filter((r) => r.board === "baseline" && r.date && Number.isFinite(r.overall)).sort((a, b) => a.date - b.date);
+  // 5. FORECASTS (3 cards from ForecastBench: Overall, Market, Dataset)
+  const fbDated = fb.rows
+    .filter((r) => r.board === "baseline" && r.date && Number.isFinite(r.overall))
+    .sort((a, b) => a.date - b.date);
   const fbSuper = fb.rows.find((r) => r.board === "baseline" && r.model.toLowerCase().includes("superforecaster"));
   const fbTop = fb.rows.filter((r) => r.board === "tournament" && !r.is_human)[0];
-  if (fbDated.length) {
-    extraLiveCards.splice(
-      3,
-      0,
-      renderFacetCard({
-        title: "ForecastBench accuracy vs Superforecasters",
-        subtitle: `Baseline LLMs over time · top tournament AI ${fbTop ? fbTop.overall.toFixed(1) : "—"} vs Super ${fbSuper ? fbSuper.overall.toFixed(1) : "—"}`,
-        badge: fbTop ? `AI ${fbTop.overall.toFixed(1)}%` : "live",
-        badgeTone: "live",
-        footerLeft: "forecastbench-error",
-        footerRight: "Zoom →",
-        onClick: () => navigate("curve-bending", "forecasts"),
-        renderPlot: (width) => {
-          const theme = getPlotTheme();
-          const fr = computeMonotonicFrontier(fbDated, "overall");
-          return Plot.plot({
-            width,
-            height: 155,
-            marginLeft: 40,
-            marginRight: 10,
-            marginTop: 10,
-            marginBottom: 26,
-            style: plotStyle(true),
-            x: { type: "utc", label: null, ticks: 4 },
-            y: { domain: [42, 72], label: null, ticks: 4, grid: true },
-            marks: [
-              fbSuper ? Plot.ruleY([fbSuper.overall], { stroke: SERIES_COLORS.ai, strokeDasharray: "3,3", strokeWidth: 1.4 }) : null,
-              Plot.line(fr, { x: "date", y: "overall", stroke: SERIES_COLORS.primary, strokeWidth: 2, curve: "step-after" }),
-              Plot.dot(fbDated, { x: "date", y: "overall", fill: (d) => getLabColor(d.org), r: 2.3, fillOpacity: 0.75 }),
-            ].filter(Boolean),
-          });
-        },
-      })
-    );
-  }
 
-  container.appendChild(renderFacetGrid([...liveCards, ...extraLiveCards]));
+  const makeFbCard = (splitKey, title, subtitle) => {
+    const valid = fbDated.filter((r) => Number.isFinite(r[splitKey]));
+    const fr = computeMonotonicFrontier(valid, splitKey);
+    const frExt = [...fr];
+    if (frExt.length && valid.length && valid[valid.length - 1].date > frExt[frExt.length - 1].date) {
+      frExt.push({ date: valid[valid.length - 1].date, [splitKey]: frExt[frExt.length - 1][splitKey] });
+    }
+    const superVal = fbSuper && Number.isFinite(fbSuper[splitKey]) ? fbSuper[splitKey] : null;
+    const topVal = fbTop && Number.isFinite(fbTop[splitKey]) ? fbTop[splitKey] : fr[fr.length - 1]?.[splitKey];
+    return renderFacetCard({
+      title,
+      subtitle: `${subtitle}${superVal ? ` · dashed = Super (${superVal.toFixed(1)}%)` : ""}`,
+      badge: Number.isFinite(topVal) ? `AI ${topVal.toFixed(1)}%` : "live",
+      badgeTone: "live",
+      footerLeft: "forecastbench-error",
+      footerRight: "Zoom →",
+      onClick: () => navigate("curve-bending", "forecasts", splitKey === "overall" ? {} : { split: splitKey }),
+      renderPlot: (width) =>
+        renderUnifiedFacetPlot({
+          width,
+          points: frExt.map((d) => ({ x: d.date, y: d[splitKey] })),
+          isDate: true,
+          curveType: "step-after",
+          yDomain: [42, 74],
+          yTickFormat: (v) => `${Math.round(v)}%`,
+          refLine: superVal,
+        }),
+    });
+  };
+
+  const forecastCards = fbDated.length
+    ? [
+        makeFbCard("overall", "ForecastBench: Overall accuracy", "Frontier baseline LLMs"),
+        makeFbCard("market", "ForecastBench: Market questions", "Live prediction-market questions"),
+        makeFbCard("dataset", "ForecastBench: Dataset questions", "FRED, ACLED & statistical series"),
+      ]
+    : [];
+
+  container.append(
+    renderDomainSection("Cyber", "cyber", cyberCards),
+    renderDomainSection("Math Problems", "math-problems", mathProblemCards),
+    renderDomainSection("Math Bounds", "math-bounds", mathBoundCards),
+    renderDomainSection("Optimization", "optimization", optimizationCards),
+    ...(forecastCards.length ? [renderDomainSection("Forecasts", "forecasts", forecastCards)] : [])
+  );
 }
 
 async function renderCyberTab(container, params) {
@@ -534,6 +715,7 @@ async function renderCyberTab(container, params) {
   const legendNode = el(
     "div",
     { class: "legend-row" },
+    el("span", { class: "legend-pill is-static" }, el("span", { class: "swatch", style: { background: SERIES_COLORS.primary } }), "Total cumulative"),
     el("span", { class: "legend-pill is-static" }, el("span", { class: "swatch", style: { background: SERIES_COLORS.ai } }), "AI-attributed"),
     el("span", { class: "legend-pill is-static" }, el("span", { class: "swatch", style: { background: SERIES_COLORS.human } }), "Other-attributed")
   );
@@ -582,6 +764,8 @@ async function renderCyberTab(container, params) {
       const minYear = Number(state.from);
       const filtered = rows.filter((d) => d.date.getUTCFullYear() >= minYear);
 
+      const bg2026 = build2026Marks(filtered.map((d) => ({ x: d.date, y: d.cum_total })), true);
+
       if (state.view === "cumulative") {
         if (!state.split) {
           return Plot.plot({
@@ -595,26 +779,19 @@ async function renderCyberTab(container, params) {
             x: { type: "utc", label: "Quarter", labelAnchor: "center" },
             y: { label: "Cumulative vulnerabilities disclosed", labelAnchor: "center" },
             marks: [
+              ...bg2026,
               Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
-              Plot.areaY(filtered, {
-                x: "date",
-                y: "cum_total",
-                fill: SERIES_COLORS.primary,
-                fillOpacity: 0.14,
-                curve: "step-after",
-              }),
               Plot.line(filtered, {
                 x: "date",
                 y: "cum_total",
                 stroke: SERIES_COLORS.primary,
-                strokeWidth: 2,
-                curve: "step-after",
+                strokeWidth: 2.1,
               }),
               Plot.dot(filtered, {
                 x: "date",
                 y: "cum_total",
-                fill: SERIES_COLORS.primary,
-                r: 2.8,
+                fill: (d) => (d.date >= CUT_DATE_2026 ? COLOR_2026 : SERIES_COLORS.primary),
+                r: 3.0,
                 tip: true,
                 title: (d) =>
                   `${d.quarter}\nCumulative total: ${d.cum_total} (+${d.total} in qtr)\nCumulative AI: ${d.cum_ai} (+${d.ai_attributed})`,
@@ -623,9 +800,10 @@ async function renderCyberTab(container, params) {
           });
         }
 
-        const stackedCum = filtered.flatMap((d) => [
-          { date: d.date, quarter: d.quarter, count: d.cum_other, kind: "Other-attributed", cumTotal: d.cum_total, cumAi: d.cum_ai, qTotal: d.total, qAi: d.ai_attributed },
-          { date: d.date, quarter: d.quarter, count: d.cum_ai, kind: "AI-attributed", cumTotal: d.cum_total, cumAi: d.cum_ai, qTotal: d.total, qAi: d.ai_attributed },
+        const lineCum = filtered.flatMap((d) => [
+          { date: d.date, quarter: d.quarter, count: d.cum_total, kind: "Total cumulative", cumTotal: d.cum_total, cumAi: d.cum_ai, cumOther: d.cum_other, qTotal: d.total, qAi: d.ai_attributed },
+          { date: d.date, quarter: d.quarter, count: d.cum_other, kind: "Other-attributed", cumTotal: d.cum_total, cumAi: d.cum_ai, cumOther: d.cum_other, qTotal: d.total, qAi: d.ai_attributed },
+          { date: d.date, quarter: d.quarter, count: d.cum_ai, kind: "AI-attributed", cumTotal: d.cum_total, cumAi: d.cum_ai, cumOther: d.cum_other, qTotal: d.total, qAi: d.ai_attributed },
         ]);
 
         return Plot.plot({
@@ -638,31 +816,24 @@ async function renderCyberTab(container, params) {
           style: plotStyle(),
           x: { type: "utc", label: "Quarter", labelAnchor: "center" },
           y: { label: "Cumulative vulnerabilities disclosed", labelAnchor: "center" },
-          color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
+          color: { domain: ["Total cumulative", "Other-attributed", "AI-attributed"], range: [SERIES_COLORS.primary, SERIES_COLORS.human, SERIES_COLORS.ai] },
           marks: [
+            ...bg2026,
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
-            Plot.areaY(stackedCum, {
+            Plot.line(lineCum, {
+              x: "date",
+              y: "count",
+              stroke: "kind",
+              strokeWidth: 2,
+            }),
+            Plot.dot(lineCum, {
               x: "date",
               y: "count",
               fill: "kind",
-              fillOpacity: 0.72,
-              curve: "step-after",
-            }),
-            Plot.line(filtered, {
-              x: "date",
-              y: "cum_total",
-              stroke: theme.ink,
-              strokeWidth: 1.5,
-              curve: "step-after",
-            }),
-            Plot.dot(filtered, {
-              x: "date",
-              y: "cum_total",
-              fill: theme.ink,
-              r: 2.5,
+              r: 2.6,
               tip: true,
               title: (d) =>
-                `${d.quarter}\nCumulative total: ${d.cum_total} (+${d.total})\nCumulative AI-attributed: ${d.cum_ai} (+${d.ai_attributed})\nCumulative other: ${d.cum_other}`,
+                `${d.quarter} · ${d.kind}\nCount: ${d.count}\nCumulative total: ${d.cumTotal} (AI: ${d.cumAi}, Other: ${d.cumOther})`,
             }),
           ],
         });
@@ -680,6 +851,7 @@ async function renderCyberTab(container, params) {
           x: { type: "utc", label: "Quarter", labelAnchor: "center" },
           y: { label: "Vulnerabilities disclosed / quarter", labelAnchor: "center" },
           marks: [
+            ...bg2026,
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
             Plot.rectY(filtered, {
               x: "date",
@@ -710,6 +882,7 @@ async function renderCyberTab(container, params) {
         y: { label: "Vulnerabilities disclosed / quarter", labelAnchor: "center" },
         color: { domain: ["Other-attributed", "AI-attributed"], range: [SERIES_COLORS.human, SERIES_COLORS.ai] },
         marks: [
+          ...bg2026,
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
           Plot.rectY(stacked, {
             x: "date",
@@ -747,21 +920,30 @@ async function renderMathProblemsTab(container, params) {
   ]);
 
   const state = {
+    cohort: params.cohort === "all" ? "all" : "fixed",
     mode: params.mode === "pct" ? "pct" : "counts",
   };
   let redrawFn = () => {};
+  const sync = () => {
+    replaceParams({
+      cohort: state.cohort === "fixed" ? "" : state.cohort,
+      mode: state.mode === "counts" ? "" : state.mode,
+    });
+    redrawFn();
+  };
 
   const legendNode = el(
     "div",
     { class: "legend-row" },
-    el("span", { class: "legend-pill is-static" }, el("span", { class: "swatch", style: { background: SERIES_COLORS.human } }), "Catalogued"),
+    el("span", { class: "legend-pill is-static" }, el("span", { class: "swatch", style: { background: SERIES_COLORS.human } }), "Cohort size"),
     el("span", { class: "legend-pill is-static" }, el("span", { class: "swatch", style: { background: SERIES_COLORS.primary } }), "Marked solved"),
     el("span", { class: "legend-pill is-static" }, el("span", { class: "swatch", style: { background: SERIES_COLORS.secondary } }), "Lean formalized")
   );
 
   const zoom = renderZoomFrame({
-    title: "Erdős Problems Catalogue: Solved & Formalized Stocks",
-    subtitle: "Monthly snapshots from teorth/erdosproblems tracking total problems catalogued, statuses marked solved, and statements formalized in Lean.",
+    title: "Erdős Problems: Fixed Baseline Cohort (N=992) vs Full Catalogue",
+    subtitle:
+      "Monthly snapshots from teorth/erdosproblems (data/problems.yaml). Default holds the initial 992 problems present on 2025-08-31 fixed so newly transcribed already-solved problems do not inflate solved counts.",
     datasetId: "math-erdos",
     primaryFile: "data.csv",
     meta,
@@ -769,32 +951,51 @@ async function renderMathProblemsTab(container, params) {
     backAction: { label: "Overview", onClick: () => navigate("curve-bending", "overview") },
     controls: [
       segmentedControl(
+        "Problem set",
+        [
+          { value: "fixed", label: "Fixed cohort (N=992)" },
+          { value: "all", label: "Full catalogue (992→1,221)" },
+        ],
+        state.cohort,
+        (v) => {
+          state.cohort = v;
+          sync();
+        }
+      ),
+      segmentedControl(
         "Display",
         [
           { value: "counts", label: "Problem counts" },
-          { value: "pct", label: "% of catalogue" },
+          { value: "pct", label: "% of cohort" },
         ],
         state.mode,
         (v) => {
           state.mode = v;
-          replaceParams({ mode: v === "counts" ? "" : v });
-          redrawFn();
+          sync();
         }
       ),
     ],
     renderPlot: (width) => {
       const theme = getPlotTheme();
+      const isFixed = state.cohort === "fixed";
+      const bg2026 = build2026Marks(rows.map((d) => ({ x: d.date, y: d.fixed_solved })), true);
+      const getTot = (d) => (isFixed ? d.fixed_cohort_total : d.total_problems);
+      const getSol = (d) => (isFixed ? d.fixed_solved : d.total_solved);
+      const getLean = (d) => (isFixed ? d.fixed_lean_formalized : d.lean_formalized);
+
       const series =
         state.mode === "counts"
           ? rows.flatMap((d) => [
-              { date: d.date, dateStr: d.dateStr, value: d.total_problems, series: "Catalogued" },
-              { date: d.date, dateStr: d.dateStr, value: d.total_solved, series: "Marked solved" },
-              { date: d.date, dateStr: d.dateStr, value: d.lean_formalized, series: "Lean formalized" },
+              { date: d.date, dateStr: d.dateStr, value: getTot(d), series: "Cohort size", sha: d.commit_sha },
+              { date: d.date, dateStr: d.dateStr, value: getSol(d), series: "Marked solved", sha: d.commit_sha },
+              { date: d.date, dateStr: d.dateStr, value: getLean(d), series: "Lean formalized", sha: d.commit_sha },
             ])
           : rows.flatMap((d) => [
-              { date: d.date, dateStr: d.dateStr, value: (d.total_solved / d.total_problems) * 100, series: "Marked solved" },
-              { date: d.date, dateStr: d.dateStr, value: (d.lean_formalized / d.total_problems) * 100, series: "Lean formalized" },
+              { date: d.date, dateStr: d.dateStr, value: (getSol(d) / getTot(d)) * 100, series: "Marked solved", sha: d.commit_sha },
+              { date: d.date, dateStr: d.dateStr, value: (getLean(d) / getTot(d)) * 100, series: "Lean formalized", sha: d.commit_sha },
             ]);
+
+      const maxTot = Math.max(...rows.map(getTot));
 
       return Plot.plot({
         width,
@@ -806,15 +1007,23 @@ async function renderMathProblemsTab(container, params) {
         style: plotStyle(),
         x: { type: "utc", label: "Snapshot date", labelAnchor: "center" },
         y: {
-          label: state.mode === "counts" ? "Problems (cumulative stock)" : "Share of catalogued problems (%)",
+          label:
+            state.mode === "counts"
+              ? isFixed
+                ? "Problems in fixed Aug-2025 cohort (N=992)"
+                : "Problems in full catalogue (expanding)"
+              : isFixed
+                ? "Share of fixed N=992 cohort (%)"
+                : "Share of full catalogue (%)",
           labelAnchor: "center",
-          domain: state.mode === "pct" ? [0, 100] : [0, Math.max(...rows.map((r) => r.total_problems)) * 1.06],
+          domain: state.mode === "pct" ? [0, 100] : [0, maxTot * 1.06],
         },
         color: {
-          domain: ["Catalogued", "Marked solved", "Lean formalized"],
+          domain: ["Cohort size", "Marked solved", "Lean formalized"],
           range: [SERIES_COLORS.human, SERIES_COLORS.primary, SERIES_COLORS.secondary],
         },
         marks: [
+          ...bg2026,
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
           Plot.line(series, { x: "date", y: "value", stroke: "series", strokeWidth: 2 }),
           Plot.dot(series, {
@@ -824,7 +1033,9 @@ async function renderMathProblemsTab(container, params) {
             r: 3.5,
             tip: true,
             title: (d) =>
-              `${d.series}\nDate: ${d.dateStr}\n${state.mode === "counts" ? `${d.value} problems` : `${d.value.toFixed(1)}% of catalogue`}`,
+              `${d.series} (${isFixed ? "Fixed N=992" : "Full catalogue"})\nDate: ${d.dateStr}${d.sha ? ` · commit ${d.sha}` : ""}\n${
+                state.mode === "counts" ? `${d.value} problems` : `${d.value.toFixed(1)}%`
+              }`,
           }),
         ],
       });
@@ -934,6 +1145,10 @@ async function renderOptimizationTab(container, params) {
       const yKey = state.metric;
       const frontier = state.metric === "speedup" ? computeMonotonicFrontier(accepted, "speedup") : accepted;
 
+      const bg2026 = build2026Marks(filtered.map((d) => ({ x: d.date, y: d[yKey] })), true);
+      const recPts = filtered.filter((d) => d.kind === "record");
+      const prPts = filtered.filter((d) => d.kind !== "record");
+
       return Plot.plot({
         width,
         height: 400,
@@ -953,6 +1168,7 @@ async function renderOptimizationTab(container, params) {
           tickFormat: state.metric === "speedup" ? (v) => `${v}×` : undefined,
         },
         marks: [
+          ...bg2026,
           Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
           Plot.line(frontier, {
             x: "date",
@@ -961,19 +1177,33 @@ async function renderOptimizationTab(container, params) {
             strokeWidth: 1.5,
             curve: "step-after",
           }),
-          Plot.dot(filtered, {
+          prPts.length
+            ? Plot.dot(prPts, {
+                x: "date",
+                y: yKey,
+                fill: (d) => agentColor(d.agent),
+                stroke: theme.bg,
+                strokeWidth: 0.8,
+                r: 3.2,
+                fillOpacity: 0.45,
+                tip: true,
+                title: (d) =>
+                  `Record #${d.record || "PR"} (${d.kind})\nDate: ${d.dateStr}\nSpeedup: ${d.speedup.toFixed(2)}× (${d.minutes} min)\nAttribution: ${d.agent}${d.ai_system ? ` (${d.ai_system})` : ""}${d.note ? `\nNote: ${d.note}` : ""}`,
+              })
+            : null,
+          Plot.dot(recPts, {
             x: "date",
             y: yKey,
             fill: (d) => agentColor(d.agent),
             stroke: theme.bg,
             strokeWidth: 0.8,
-            r: (d) => (d.kind === "record" ? 4.2 : 3.2),
-            fillOpacity: (d) => (d.kind === "record" ? 0.92 : 0.45),
+            r: 4.2,
+            fillOpacity: 0.92,
             tip: true,
             title: (d) =>
               `Record #${d.record || "PR"} (${d.kind})\nDate: ${d.dateStr}\nSpeedup: ${d.speedup.toFixed(2)}× (${d.minutes} min)\nAttribution: ${d.agent}${d.ai_system ? ` (${d.ai_system})` : ""}${d.note ? `\nNote: ${d.note}` : ""}`,
           }),
-        ],
+        ].filter(Boolean),
       });
     },
   });
@@ -1078,8 +1308,10 @@ async function renderForecastsTab(container, params) {
       const pubY = pubBase ? getY(pubBase) : null;
       const tourneyY = bestTourneyAi ? getY(bestTourneyAi) : null;
       const maxDate = pts.length ? pts[pts.length - 1].date : new Date();
+      const bg2026 = build2026Marks(pts.map((p) => ({ x: p.date, y: p.yVal })), true);
 
       const marks = [
+        ...bg2026,
         Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
         Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 }),
         pubY !== null ? Plot.ruleY([pubY], { stroke: theme.muted, strokeDasharray: "4,3", strokeWidth: 1.4 }) : null,

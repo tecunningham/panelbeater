@@ -2,13 +2,22 @@
   "schema_version": 1,
   "sources": [
     {
+      "filename": "teorth_erdosproblems_monthly.json",
+      "url": "https://github.com/teorth/erdosproblems/commits/main/data/problems.yaml",
+      "retrieved_at": "2026-12-14T02:32:50Z",
+      "sha256": "935e8d64b40fde3e521e5c262116089de354f2d847d3b34000b2d82dce6f838a",
+      "bytes": 460813,
+      "content_type": "application/json",
+      "notes": "17 end-of-month snapshots (2025-08-31 to 2026-12-13) extracted directly from teorth/erdosproblems git commit history of data/problems.yaml, storing per-problem [number, status.state, formalized.state] plus commit SHA to enable exact fixed-cohort (N=992) tracking."
+    },
+    {
       "filename": "erdos-database-history.csv",
       "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-erdos/erdos-database-history.csv",
       "retrieved_at": "2026-12-13T16:46:00Z",
       "sha256": "1c27d36e4bd6fd53c94396c3067ad769a53b26bb04f77998513cf6014f3ae514",
       "bytes": 681,
       "content_type": "text/csv",
-      "notes": "Monthly Erd\u0151s catalogue snapshot history vendored via tecunningham/ai-discovery-data (upstream: teorth/erdosproblems)."
+      "notes": "Original expanding-catalogue monthly history vendored via tecunningham/ai-discovery-data (retained for cross-check against full-catalogue totals)."
     }
   ]
 }

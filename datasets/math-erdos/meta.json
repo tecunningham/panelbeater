@@ -1,34 +1,38 @@
 {
   "id": "math-erdos",
-  "title": "Erdős Problems Catalogue History",
+  "title": "Erdős Problems Catalogue History (Fixed N=992 Cohort & Full Catalogue)",
   "short_title": "Erdős problems",
-  "metric": "Monthly catalogue counts of Erdős problems listed, statuses marked solved, and statements formalized in Lean.",
+  "metric": "Monthly stocks of solved and Lean-formalized Erdős problems on the fixed baseline cohort (N=992 problems catalogued on 2025-08-31), alongside full expanding-catalogue totals.",
   "unit": "problems (cumulative stock)",
   "cadence": "monthly",
-  "coverage": "2025-08-31 to 2026-12-05 (17 monthly snapshots)",
-  "as_of": "2026-12-05",
+  "coverage": "2025-08-31 to 2026-12-13 (17 monthly snapshots)",
+  "as_of": "2026-12-13",
   "source_name": "erdosproblems.com / teorth/erdosproblems",
-  "source_url": "https://www.erdosproblems.com/",
-  "upstream_repo": "https://github.com/tecunningham/ai-discovery-data/tree/main/problems/math-erdos",
-  "citation": "Bloom, T. & Tao, T. et al. (2026). Erdős Problems Catalogue git snapshot history. Vendored via tecunningham/ai-discovery-data.",
+  "source_url": "https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml",
+  "upstream_repo": "https://github.com/teorth/erdosproblems",
+  "citation": "Bloom, T. & Tao, T. et al. (2026). Erdős Problems Catalogue git snapshot history (data/problems.yaml, teorth/erdosproblems).",
   "license": "Public repository data (teorth/erdosproblems)",
-  "method": "Vendored verbatim from problems/math-erdos/erdos-database-history.csv in tecunningham/ai-discovery-data. Derived from monthly commit snapshots of the catalogue metadata.",
+  "method": "Extracted end-of-month commits of data/problems.yaml from teorth/erdosproblems (2025-08-31 through 2026-12-13). Fixed-cohort columns hold the initial 992 problem numbers present at 2025-08-31 constant across all snapshots so newly transcribed already-solved problems do not inflate solved counts. Statuses counted as solved match teorth/erdosproblems resolved categories (proved, disproved, solved, proven, independent).",
   "limitations": [
-    "Increases in solved counts reflect both newly solved problems and previously published solutions newly linked in the catalogue.",
-    "Catalogue size expanded during the observation window as additional problems were transcribed."
+    "Even within the fixed N=992 baseline cohort, some status changes from open to solved reflect previously published literature solutions newly linked in the catalogue rather than newly discovered proofs.",
+    "Lean formalization tracks statement formalization (formalized.state == yes), not necessarily a full formal proof."
   ],
   "files": [
     {
       "path": "data.csv",
       "role": "primary",
-      "description": "Monthly stocks of total catalogued problems, solved problems, and Lean-formalized statements.",
+      "description": "Monthly stocks for the fixed N=992 baseline cohort and full expanding catalogue.",
       "columns": [
         "month",
         "date",
+        "fixed_cohort_total",
+        "fixed_solved",
+        "fixed_lean_formalized",
+        "fixed_newly_solved",
         "total_problems",
         "total_solved",
         "lean_formalized",
-        "catalogue_count_unchanged"
+        "commit_sha"
       ]
     }
   ],
