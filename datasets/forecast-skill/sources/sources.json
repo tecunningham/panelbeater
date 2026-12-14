@@ -1,0 +1,13 @@
+{
+  "dataset": "forecast-skill",
+  "sources": [
+    {
+      "filename": "forecast_skill.html",
+      "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
+      "fetched_at": "2026-12-14T14:33:00Z",
+      "bytes": 922986,
+      "sha256": "4cdbfe418dd4a01574bf7529df9f06765de03877d30f247edc6c77a91e31456c",
+      "notes": "Archived verbatim HTML + embedded DATA JSON from tecunningham/ai-discovery-data (asOf 2026-12-04; 110 annual/cycle forecast-error verification series across 7 domains)."
+    }
+  ]
+}

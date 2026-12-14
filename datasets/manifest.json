@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_count": 15,
+  "dataset_count": 16,
   "by_dashboard": {
     "benchmarks": [
       "capability-indices",
@@ -12,6 +12,7 @@
       "algorithms-nanogpt",
       "curve-bending-series",
       "cyber-curl",
+      "forecast-skill",
       "forecastbench-error",
       "math-bounds-tao",
       "math-erdos"
@@ -1197,6 +1198,134 @@
           "location": "catalog.json quantitative entry",
           "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
           "archived_file": "sources/cunningham_2025_seed_post.html"
+        }
+      ]
+    },
+    {
+      "id": "forecast-skill",
+      "title": "Long-Run Forecast Error Verification Series Across Domains (ai-discovery-data)",
+      "short_title": "Forecast Error Trends",
+      "metric": "Published forecast error at fixed lead times (lower = better), annualized % error change (OLS on log10 or mean-normalized error), and midpoint acceleration",
+      "unit": "native error units, × series median, and %/year",
+      "cadence": "annual / election-cycle / vintage",
+      "coverage": "1920–2026 (110 verification series across 7 domains: Weather, Macroeconomics, Elections, Actuarial, Medicine, Sport, Epidemiology; 80 evolving regular-span series; 22 curated headline enterprises; 1,722 observations)",
+      "as_of": "2026-12-04",
+      "source_name": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
+      "source_url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
+      "citation": "Cunningham, T. (2026), Has forecast error fallen? ai-discovery-data, https://tecunningham.github.io/ai-discovery-data/forecast-skill.html.",
+      "license": "CC-BY / Public research compilation (upstream verification records from NHC, ECMWF, Philadelphia Fed SPF, IMF WEO, UN WPP, UK ONS, SSA Trustees, MIMIC-III/PhysioNet/EHRSHOT, and election polling archives)",
+      "method": "Deterministic offline parse of the archived forecast-skill.html DATA payload (as of 2026-12-04). Recomputes exact OLS slopes on log10(error) for log-scaled series (or mean-normalized linear error for linear-scaled series) to produce comparable annualized percentage change rates (%/yr ± 1 SE), R², and first-half vs. second-half acceleration splits for series with >=12 observations and >=5 points per half. Curates 22 non-redundant headline series (one primary representative per forecasting enterprise/group) while preserving all 110 series including short-span series and fixed-formula controls (Elo and naive trend rules).",
+      "limitations": [
+        "Realised forecast error conflates forecaster skill with how predictable the world happened to be (e.g., 2008 and 2020 macro shocks); only naive-rule skill ratios and cross-sectional rankings separate the two.",
+        "Standard errors assume independent annual residuals, which understates uncertainty when shocks affect an entire domain or election cycle simultaneously.",
+        "Published operational verification series exist only in domains that score themselves publicly; ML weather models (GraphCast, AIFS, GenCast) lack a multi-year annual operational verification archive prior to 2025.",
+        "Short-span series (trend_quality=short) and fixed-formula controls (forecaster=fixed, such as NBA/NFL Elo or naive trend extrapolations) are excluded from default trend summaries."
+      ],
+      "dashboards": [
+        "curve-bending"
+      ],
+      "files": [
+        {
+          "path": "series_meta.csv",
+          "role": "primary",
+          "description": "Metadata, curation flags (is_headline, forecaster, trend_quality), fitted OLS error change rates (%/yr ± 1 SE), R², midpoint acceleration splits, and caveats for all 110 forecast-error series.",
+          "columns": [
+            "slug",
+            "domain",
+            "group",
+            "short",
+            "title",
+            "subtitle",
+            "unit",
+            "lead",
+            "frequency",
+            "scale",
+            "forecaster",
+            "trend_quality",
+            "is_headline",
+            "n_points",
+            "n_fitted",
+            "t_first",
+            "t_last",
+            "y_first",
+            "y_last",
+            "median_y",
+            "mean_y",
+            "rate_pct_yr",
+            "rate_se",
+            "significant",
+            "r2",
+            "ols_slope",
+            "ols_intercept",
+            "rate_early",
+            "rate_late",
+            "split_year",
+            "pre_trend",
+            "bend",
+            "ai_exposure",
+            "forecaster_note",
+            "caveats_json",
+            "upstream_url",
+            "upstream_json"
+          ],
+          "rows": 110,
+          "bytes": 536914
+        },
+        {
+          "path": "points.csv",
+          "role": "supporting",
+          "description": "All 1,722 dated forecast-error observations (t, y, fitted flag, attribution credit, period label, upstream URL) across the 110 series.",
+          "columns": [
+            "slug",
+            "t",
+            "y",
+            "fitted",
+            "credit",
+            "label",
+            "url"
+          ],
+          "rows": 1722,
+          "bytes": 277242
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "forecast_skill.html",
+            "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
+            "retrieved_at": "",
+            "bytes": 922986,
+            "sha256_short": "4cdbfe418dd4",
+            "content_type": ""
+          }
+        ],
+        "audit_artifacts": []
+      },
+      "description": [
+        "Tracks whether whole forecasting enterprises have reduced their prediction error over decades, assembling 110 published fixed-lead verification series across seven domains (weather, macroeconomics, elections, actuarial/demography, clinical risk prediction, sport, and epidemiology) from Tom Cunningham's ai-discovery-data project.",
+        "The core empirical finding is stark asymmetry across domains: steady multi-decade improvement is the exception, and the exception is weather (all 12 long weather series improve at a median of ~2%/yr; NHC 48-hour hurricane track error falls 3.4%/yr over 56 years from 186 nm to 53 nm, R² = 0.89). By contrast, macroeconomic forecasts (SPF GDP/CPI/unemployment, IMF WEO), national election polls across 45 countries, European football closing odds, and national population projections show near-zero or slightly worsening long-run error trends.",
+        "Where cross-sectional or naive-rule controls are available (IMF country-level skill ratios, UN WPP life expectancy vs. trend rules) and in clinical risk prediction benchmarks (MIMIC-III, PhysioNet 2012, EHRSHOT), the database separates forecaster skill from macro shocks and highlights where ML produced a one-time step followed by a plateau rather than ongoing acceleration."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Over decades, steady improvement is the exception, and the exception is weather. All twelve long weather series improve, at a median of 2% a year; the hurricane centre's 48-hour track error has fallen 3.4% a year for fifty-six years.",
+          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
+          "location": "Main findings",
+          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
+        },
+        {
+          "quote": "Each series is one published verification statistic, at one fixed lead time, over one fixed population, one row per year or season. Lead time is held fixed within a series because it dominates everything else",
+          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
+          "location": "Method",
+          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
+        },
+        {
+          "quote": "Realised error measures how predictable the world was as much as how good the forecaster is. The single most important caveat, and it cuts both ways: an improving series may be facing an easier world, and a flat one may be holding its own against a harder one.",
+          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
+          "location": "What this cannot tell you",
+          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
         }
       ]
     },

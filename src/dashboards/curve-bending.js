@@ -8,10 +8,87 @@ import {
   renderLineageDrawer,
   renderZoomFrame,
   segmentedControl,
+  selectControl,
 } from "../components.js";
 import { getMeta, loadCsv } from "../data.js";
 import { navigate, replaceParams } from "../router.js";
 import { SERIES_COLORS, getLabColor, getPlotTheme, normalizeLab, parseQuarterToDate, plotStyle } from "../theme.js";
+
+const FS_DOMAIN_META = Object.freeze({
+  weather: { label: "Weather", color: "#0284c7" },
+  macroeconomics: { label: "Macroeconomics", color: "#b45309" },
+  elections: { label: "Elections", color: "#7c3aed" },
+  actuarial: { label: "Actuarial & Demography", color: "#0f766e" },
+  medicine: { label: "Medicine (Clinical Risk)", color: "#dc2626" },
+  sport: { label: "Sport", color: "#475569" },
+  epidemiology: { label: "Epidemiology", color: "#db2777" },
+});
+const FS_DOMAIN_ORDER = ["weather", "macroeconomics", "elections", "actuarial", "medicine", "sport", "epidemiology"];
+
+let cachedForecastSkill = null;
+async function loadForecastSkillBundle() {
+  if (cachedForecastSkill) return cachedForecastSkill;
+  const numOpt = (v) => (v === "" || v === null || v === undefined ? NaN : Number(v));
+  const [meta, seriesRows, ptRows] = await Promise.all([
+    getMeta("forecast-skill"),
+    loadCsv("forecast-skill", "series_meta.csv", (r) => ({
+      slug: r.slug,
+      domain: r.domain,
+      group: r.group,
+      short: r.short,
+      title: r.title,
+      subtitle: r.subtitle,
+      unit: r.unit,
+      lead: r.lead,
+      frequency: r.frequency,
+      scale: r.scale,
+      forecaster: r.forecaster,
+      trend_quality: r.trend_quality,
+      is_headline: r.is_headline === "true",
+      n_points: Number(r.n_points),
+      n_fitted: Number(r.n_fitted),
+      t_first: numOpt(r.t_first),
+      t_last: numOpt(r.t_last),
+      y_first: numOpt(r.y_first),
+      y_last: numOpt(r.y_last),
+      median_y: numOpt(r.median_y),
+      mean_y: numOpt(r.mean_y),
+      rate_pct_yr: numOpt(r.rate_pct_yr),
+      rate_se: numOpt(r.rate_se),
+      significant: r.significant === "true",
+      r2: numOpt(r.r2),
+      ols_slope: numOpt(r.ols_slope),
+      ols_intercept: numOpt(r.ols_intercept),
+      rate_early: numOpt(r.rate_early),
+      rate_late: numOpt(r.rate_late),
+      split_year: numOpt(r.split_year),
+      pre_trend: r.pre_trend,
+      bend: r.bend,
+      ai_exposure: r.ai_exposure,
+      forecaster_note: r.forecaster_note,
+      caveats: r.caveats_json ? JSON.parse(r.caveats_json) : [],
+      upstream_url: r.upstream_url,
+      upstream: r.upstream_json ? JSON.parse(r.upstream_json) : [],
+    })),
+    loadCsv("forecast-skill", "points.csv", (r) => ({
+      slug: r.slug,
+      t: Number(r.t),
+      y: Number(r.y),
+      fitted: r.fitted === "true",
+      credit: r.credit || "human",
+      label: r.label || "",
+      url: r.url || "",
+    })),
+  ]);
+  const bySlug = new Map();
+  for (const p of ptRows) {
+    if (!bySlug.has(p.slug)) bySlug.set(p.slug, []);
+    bySlug.get(p.slug).push(p);
+  }
+  const metaBySlug = new Map(seriesRows.map((s) => [s.slug, s]));
+  cachedForecastSkill = { meta, seriesRows, metaBySlug, bySlug };
+  return cachedForecastSkill;
+}
 
 let cachedDiscovery = null;
 async function loadDiscoveryBundle() {
@@ -35,35 +112,6 @@ async function loadDiscoveryBundle() {
   const metaBySlug = new Map(smetaRows.map((m) => [m.slug, m]));
   cachedDiscovery = { meta, smetaRows, metaBySlug, bySlug };
   return cachedDiscovery;
-}
-
-let cachedFb = null;
-async function loadForecastBench() {
-  if (cachedFb) return cachedFb;
-  const [meta, rows] = await Promise.all([
-    getMeta("forecastbench-error"),
-    loadCsv("forecastbench-error", "data.csv", (r) => ({
-      board: r.board,
-      rank: r.rank ? Number(r.rank) : null,
-      org: normalizeLab(r.org),
-      rawOrg: r.org,
-      model: r.model,
-      date: r.date ? new Date(r.date + "T00:00:00Z") : null,
-      dateStr: r.date,
-      is_human: r.is_human === "true",
-      overall: Number(r.overall_acc),
-      overall_lo: r.overall_lo ? Number(r.overall_lo) : NaN,
-      overall_hi: r.overall_hi ? Number(r.overall_hi) : NaN,
-      dataset: r.dataset_acc ? Number(r.dataset_acc) : NaN,
-      market: r.market_acc ? Number(r.market_acc) : NaN,
-      brier: r.brier_overall ? Number(r.brier_overall) : NaN,
-      brier_dataset: r.brier_dataset ? Number(r.brier_dataset) : NaN,
-      brier_market: r.brier_market ? Number(r.brier_market) : NaN,
-      n: r.n_questions ? Number(r.n_questions) : null,
-    })),
-  ]);
-  cachedFb = { meta, rows };
-  return cachedFb;
 }
 
 let cachedTaoBounds = null;
@@ -861,57 +909,47 @@ function makeNanogptFacetCard(nanoAccepted) {
   });
 }
 
-function makeForecastBenchFacetCard(fb, splitKey, title, subtitle) {
-  const fbDated = fb.rows
-    .filter((r) => r.board === "baseline" && r.date && Number.isFinite(r.overall))
-    .sort((a, b) => a.date - b.date);
-  const fbSuper = fb.rows.find((r) => r.board === "baseline" && r.model.toLowerCase().includes("superforecaster"));
-  const fbTop = fb.rows.filter((r) => r.board === "tournament" && !r.is_human)[0];
-  const valid = fbDated.filter((r) => Number.isFinite(r[splitKey]));
-  const fr = computeMonotonicFrontier(valid, splitKey);
-  const frExt = [...fr];
-  if (frExt.length && valid.length && valid[valid.length - 1].date > frExt[frExt.length - 1].date) {
-    const lastFr = frExt[frExt.length - 1];
-    frExt.push({
-      ...lastFr,
-      date: valid[valid.length - 1].date,
-      dateStr: valid[valid.length - 1].dateStr,
-      isCarried: true,
-    });
-  }
-  const superVal = fbSuper && Number.isFinite(fbSuper[splitKey]) ? fbSuper[splitKey] : null;
-  const topVal = fbTop && Number.isFinite(fbTop[splitKey]) ? fbTop[splitKey] : fr[fr.length - 1]?.[splitKey];
+function fmtRateBadge(rate, sig) {
+  if (!Number.isFinite(rate)) return "—";
+  const sign = rate > 0.05 ? "+" : rate < -0.05 ? "−" : "";
+  return `${sign}${Math.abs(rate).toFixed(1)}%/yr`;
+}
+
+function makeForecastOverviewCard(fs, slug, title, subtitle) {
+  const sm = fs.metaBySlug.get(slug);
+  const pts = (fs.bySlug.get(slug) || []).filter((p) => p.fitted && Number.isFinite(p.y));
+  if (!sm || !pts.length) return null;
+  const badgeTone = sm.significant ? (sm.rate_pct_yr < 0 ? "live" : "warn") : "";
   return renderFacetCard({
-    title,
-    subtitle: `${subtitle}${superVal ? ` · dashed = Super (${superVal.toFixed(1)}%)` : ""}`,
-    badge: Number.isFinite(topVal) ? `AI ${topVal.toFixed(1)}%` : "live",
-    badgeTone: "live",
-    footerLeft: "forecastbench-error",
+    title: title || sm.short,
+    subtitle: subtitle || `${sm.lead ? `${sm.lead} · ` : ""}${Math.round(sm.t_first)}–${Math.round(sm.t_last)} (inverted ↑)`,
+    badge: fmtRateBadge(sm.rate_pct_yr, sm.significant),
+    badgeTone,
+    footerLeft: `${sm.significant ? "sig. trend" : "flat / noisy"} · inverted ↑`,
     footerRight: "Zoom →",
-    onClick: () => navigate("curve-bending", "forecasts", { split: splitKey }),
+    onClick: () => navigate("curve-bending", "forecast-error", { series: slug }),
     renderPlot: (width) =>
       renderUnifiedFacetPlot({
         width,
-        points: frExt.map((d) => ({
-          x: d.date,
-          y: d[splitKey],
-          tip: `${d.model} (${d.rawOrg || d.org})\nDate: ${d.dateStr}${d.isCarried ? " (standing frontier)" : ""}\n${title.replace("ForecastBench: ", "")}: ${d[splitKey].toFixed(1)}%${Number.isFinite(d.brier) ? ` · Brier ${d.brier.toFixed(3)}` : ""}`,
+        points: pts.map((p) => ({
+          x: p.t,
+          y: p.y,
+          tip: `${title || sm.short}\nPeriod: ${p.label || Math.round(p.t)}\nError: ${fmtCompactVal(p.y)} (${sm.unit})\nTrend: ${fmtRateBadge(sm.rate_pct_yr, sm.significant)} ± ${Number.isFinite(sm.rate_se) ? sm.rate_se.toFixed(1) : "—"}`,
         })),
-        isDate: true,
-        curveType: "step-after",
-        yDomain: [42, 74],
-        yTickFormat: (v) => `${Math.round(v)}%`,
-        refLine: superVal,
+        isDate: false,
+        curveType: "linear",
+        yType: sm.scale === "log" && pts.every((p) => p.y > 0) ? "log" : "linear",
+        yReverse: true,
       }),
   });
 }
 
 async function renderOverviewTab(container) {
-  const [erdosRows, nanoRaw, disc, fb, tao] = await Promise.all([
+  const [erdosRows, nanoRaw, disc, fs, tao] = await Promise.all([
     loadCsv("math-erdos", "data.csv", parseErdosRow),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
     loadDiscoveryBundle(),
-    loadForecastBench(),
+    loadForecastSkillBundle(),
     loadTaoBoundsBundle(),
   ]);
 
@@ -936,12 +974,12 @@ async function renderOverviewTab(container) {
   container.appendChild(
     renderInclusionBox({
       criteria:
-        "Requires pre-AI baseline / pre-trend data so any inflection can be judged against the historical trajectory (excluding AI-era-only series such as FrontierMath Open Problems). Shows 3 prominent series per domain prioritizing general-purpose ledgers, cardinal performance metrics (speedups, mathematical bounds, accuracy), or closures from a fixed problem set rather than raw paper or step counts; excludes arXiv volume.",
+        "Requires pre-AI baseline / pre-trend data so any inflection can be judged against the historical trajectory (excluding AI-era-only series such as FrontierMath Open Problems). Shows 3 prominent series per domain prioritizing general-purpose ledgers, cardinal performance metrics (speedups, mathematical bounds, forecast error), or closures from a fixed problem set rather than raw paper or step counts; excludes arXiv volume.",
       links: [
         { label: "ai-discovery-data", url: "https://tecunningham.github.io/ai-discovery-data/" },
+        { label: "Has forecast error fallen?", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
         { label: "Tao Optimization Constants", url: "https://teorth.github.io/optimizationproblems/" },
         { label: "Erdős Problems", url: "https://www.erdosproblems.com/" },
-        { label: "ForecastBench", url: "https://www.forecastbench.org/" },
       ],
     })
   );
@@ -953,7 +991,7 @@ async function renderOverviewTab(container) {
       { class: "cb-overview-bar" },
       el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: SERIES_COLORS.primary } }), "Pre-2026"),
       el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 onwards (highlighted)"),
-      el("span", {}, "All curves oriented monotonically ↑ (higher = more progress / tighter bound) · hover points for details · click any card to zoom")
+      el("span", {}, "All curves oriented monotonically ↑ (higher = more progress / tighter bound / lower error) · hover points for details · click any card to zoom")
     )
   );
 
@@ -999,22 +1037,19 @@ async function renderOverviewTab(container) {
     }),
   ].filter(Boolean);
 
-  // 5. FORECASTS (3 cards from ForecastBench: Overall, Market, Dataset)
-  const hasFb = fb.rows.some((r) => r.board === "baseline" && r.date && Number.isFinite(r.overall));
-  const forecastCards = hasFb
-    ? [
-        makeForecastBenchFacetCard(fb, "overall", "ForecastBench: Overall accuracy", "Frontier baseline LLMs"),
-        makeForecastBenchFacetCard(fb, "market", "ForecastBench: Market questions", "Live prediction-market questions"),
-        makeForecastBenchFacetCard(fb, "dataset", "ForecastBench: Dataset questions", "FRED, ACLED & statistical series"),
-      ]
-    : [];
+  // 5. FORECAST ERROR (3 multi-decade flagship series across weather, macro, and elections)
+  const forecastCards = [
+    makeForecastOverviewCard(fs, "wx-nhc-track-48h", "NHC hurricane track error · 48h", "Atlantic official track error in nm (1970–2025, inverted ↑)"),
+    makeForecastOverviewCard(fs, "macro-spf-rgdp-1y", "SPF US real GDP error · 1 yr", "Annualized 4-quarter MAE in pp (1972–2024, inverted ↑)"),
+    makeForecastOverviewCard(fs, "elec-polling-error-world", "Election polling error · 45 countries", "Mean absolute polling error in pp (1942–2017, inverted ↑)"),
+  ].filter(Boolean);
 
   container.append(
     renderDomainSection("Cyber", "cyber", cyberCards),
     renderDomainSection("Math Problems", "math-problems", mathProblemCards),
     renderDomainSection("Math Bounds", "math-bounds", mathBoundCards),
     renderDomainSection("Optimization", "optimization", optimizationCards),
-    ...(forecastCards.length ? [renderDomainSection("Forecasts", "forecasts", forecastCards)] : [])
+    ...(forecastCards.length ? [renderDomainSection("Forecast Error", "forecast-error", forecastCards)] : [])
   );
 }
 
@@ -1741,266 +1776,1253 @@ async function renderOptimizationTab(container, params) {
   container.appendChild(zoom.element);
 }
 
-async function renderForecastsTab(container, params) {
-  const fb = await loadForecastBench();
-  const { meta, rows } = fb;
-  const isZoomed = Boolean(params && (params.split || params.metric || params.zoom));
+function fsMedian(vals) {
+  const s = vals.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!s.length) return NaN;
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : 0.5 * (s[m - 1] + s[m]);
+}
 
-  if (!isZoomed) {
-    container.appendChild(
-      renderInclusionBox({
-        criteria:
-          "Out-of-sample, proper-scoring forecasting benchmarks (difficulty-adjusted accuracy and Brier score) evaluating dated LLMs against human superforecaster and public medians on live market and dataset questions.",
-        links: [
-          { label: "ForecastBench (FRI)", url: "https://www.forecastbench.org/" },
-          { label: "Metaculus AI Benchmarking", url: "https://www.metaculus.com/aib/" },
-          { label: "Panelbeater Econ Forecasts", hash: "#econ-forecasts/timeline" },
-        ],
-      })
-    );
+function fsQuantile(vals, q) {
+  const s = vals.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!s.length) return NaN;
+  const pos = (s.length - 1) * q;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  return lo === hi ? s[lo] : s[lo] + (s[hi] - s[lo]) * (pos - lo);
+}
 
-    const cards = [
-      makeForecastBenchFacetCard(fb, "overall", "ForecastBench: Overall accuracy", "Frontier baseline LLMs"),
-      makeForecastBenchFacetCard(fb, "market", "ForecastBench: Market questions", "Live prediction-market questions"),
-      makeForecastBenchFacetCard(fb, "dataset", "ForecastBench: Dataset questions", "FRED, ACLED & statistical series"),
-    ];
-
-    container.append(
-      renderFacetGroup({
-        title: "ForecastBench accuracy frontiers",
-        subtitle: "3 question splits · hover points for model & Brier details · click any panel to zoom & view leaderboard",
-        action: el(
-          "button",
-          { type: "button", class: "cb-domain-link", onclick: () => navigate("econ-forecasts", "timeline") },
-          "Open Econ Forecasts panel →"
-        ),
-        gridClass: "facet-grid-3",
-        items: cards,
-      }),
-      renderLineageDrawer(meta, "forecastbench-error")
-    );
-    return;
-  }
-
-  const state = {
-    metric: params.metric === "brier" ? "brier" : "acc",
-    split: ["overall", "dataset", "market"].includes(params.split) ? params.split : "overall",
-  };
-  let redraw = () => {};
-
-  const baselineDated = rows
-    .filter((r) => r.board === "baseline" && r.date && Number.isFinite(r.overall))
-    .sort((a, b) => a.date - b.date);
-  const superBase = rows.find((r) => r.board === "baseline" && r.model.toLowerCase().includes("superforecaster"));
-  const pubBase = rows.find((r) => r.board === "baseline" && r.model.toLowerCase().includes("public median"));
-  const topTourney = rows.filter((r) => r.board === "tournament").slice(0, 15);
-  const bestTourneyAi = topTourney.find((r) => !r.is_human);
-
-  const getY = (r) => {
-    if (state.metric === "brier") {
-      return state.split === "dataset" ? r.brier_dataset : state.split === "market" ? r.brier_market : r.brier;
+function buildFsTrendLine(sm, pts, relativeMode) {
+  if (!Number.isFinite(sm.ols_slope) || !Number.isFinite(sm.ols_intercept) || !pts.length) return [];
+  const t0 = Math.min(...pts.map((p) => p.t));
+  const t1 = Math.max(...pts.map((p) => p.t));
+  if (!(t1 > t0)) return [];
+  const med = sm.median_y;
+  const out = [];
+  for (let i = 0; i <= 36; i++) {
+    const t = t0 + ((t1 - t0) * i) / 36;
+    const z = sm.ols_intercept + sm.ols_slope * t;
+    const yRaw = sm.scale === "log" ? Math.pow(10, z) : z;
+    const y = relativeMode ? (med > 0 ? yRaw / med : NaN) : yRaw;
+    if (Number.isFinite(y) && (!relativeMode || (y >= 0.08 && y <= 12))) {
+      out.push({ t, y });
     }
-    return state.split === "dataset" ? r.dataset : state.split === "market" ? r.market : r.overall;
-  };
+  }
+  return out;
+}
 
-  const legend = el(
-    "div",
-    { class: "pers-legend" },
-    ...["Anthropic", "OpenAI", "Google DeepMind", "DeepSeek", "Alibaba", "xAI"].map((lab) =>
-      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor(lab) } }), lab)
-    ),
-    el("span", { class: "pers-legend-item", style: { borderLeft: "1px solid var(--line)", paddingLeft: "12px" } }, "Red dashed = Superforecaster median · Grey dashed = Public median")
-  );
+function makeForecastSkillFacetCard(sm, rawPts, yMode, returnParams) {
+  const dom = FS_DOMAIN_META[sm.domain] || { label: sm.domain, color: SERIES_COLORS.primary };
+  const fittedPts = rawPts.filter((p) => p.fitted && Number.isFinite(p.y));
+  const heldPts = rawPts.filter((p) => !p.fitted && Number.isFinite(p.y));
+  const isRel = yMode === "rel" && Number.isFinite(sm.median_y) && sm.median_y > 0;
+  const drawable = isRel ? fittedPts.filter((p) => p.y > 0) : fittedPts;
+  const heldDraw = isRel ? heldPts.filter((p) => p.y > 0) : heldPts;
+  const isScatter = new Set(drawable.map((p) => p.t)).size < drawable.length;
+  const trendPts = buildFsTrendLine(sm, drawable, isRel);
 
-  const zoom = renderZoomFrame({
-    title: "ForecastBench: LLM Forecasting Accuracy & Brier Error vs Human Superforecasters",
-    subtitle:
-      "Difficulty-adjusted forecasting accuracy (higher = better) or Brier score (inverted so up = lower error) across 54 dated baseline LLMs over release date, anchored against ForecastBench's Public median, Superforecaster median, and top tournament AI ensembles. For economic growth forecasts, see the dedicated Econ Forecasts panel.",
-    datasetId: "forecastbench-error",
-    primaryFile: "data.csv",
-    meta,
-    legendNode: legend,
-    backAction: { label: "Forecasts", onClick: () => navigate("curve-bending", "forecasts") },
-    controls: [
-      segmentedControl(
-        "Metric",
-        [
-          { value: "acc", label: "Difficulty-adj. accuracy (↑)" },
-          { value: "brier", label: "Brier score (inverted ↑)" },
-        ],
-        state.metric,
-        (v) => {
-          state.metric = v;
-          replaceParams({ metric: v === "acc" ? "" : v, split: state.split });
-          redraw();
-        }
-      ),
-      segmentedControl(
-        "Question set",
-        [
-          { value: "overall", label: "Overall" },
-          { value: "dataset", label: "Dataset" },
-          { value: "market", label: "Market" },
-        ],
-        state.split,
-        (v) => {
-          state.split = v;
-          replaceParams({ metric: state.metric === "acc" ? "" : state.metric, split: v });
-          redraw();
-        }
-      ),
-      el(
-        "button",
-        { type: "button", class: "action-btn", onclick: () => navigate("econ-forecasts", "timeline") },
-        "Open Econ Forecasts panel →"
-      ),
-    ],
+  const badgeTone = sm.significant ? (sm.rate_pct_yr < 0 ? "live" : "warn") : "";
+  const rateText = Number.isFinite(sm.rate_pct_yr)
+    ? `${fmtRateBadge(sm.rate_pct_yr, sm.significant)}${Number.isFinite(sm.rate_se) ? ` ± ${sm.rate_se.toFixed(1)}` : ""}`
+    : "—";
+
+  const spanStr =
+    Number.isFinite(sm.t_first) && Number.isFinite(sm.t_last)
+      ? `${Math.round(sm.t_first)}–${Math.round(sm.t_last)}`
+      : "";
+  const tagBits = [
+    sm.lead || null,
+    spanStr || null,
+    sm.forecaster === "fixed" ? "fixed control" : null,
+    sm.trend_quality === "short" ? "short span" : null,
+  ].filter(Boolean);
+
+  return renderFacetCard({
+    title: sm.short,
+    subtitle: tagBits.join(" · "),
+    badge: fmtRateBadge(sm.rate_pct_yr, sm.significant),
+    badgeTone,
+    footerLeft: `${rateText} · n=${sm.n_fitted}`,
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", "forecast-error", { ...returnParams, series: sm.slug }),
     renderPlot: (width) => {
       const theme = getPlotTheme();
-      const isBrier = state.metric === "brier";
-      const pts = baselineDated.map((r) => ({ ...r, yVal: getY(r) })).filter((r) => Number.isFinite(r.yVal));
-      const frontier = [];
-      let best = isBrier ? Infinity : -Infinity;
-      for (const p of pts) {
-        if ((isBrier && p.yVal < best) || (!isBrier && p.yVal > best)) {
-          best = p.yVal;
-          frontier.push(p);
-        }
-      }
-      const superY = superBase ? getY(superBase) : null;
-      const pubY = pubBase ? getY(pubBase) : null;
-      const tourneyY = bestTourneyAi ? getY(bestTourneyAi) : null;
-      const maxDate = pts.length ? pts[pts.length - 1].date : new Date();
-      const bg2026 = build2026Marks(pts.map((p) => ({ x: p.date, y: p.yVal })), true);
+      const mapY = (y) => (isRel ? Math.max(0.1, Math.min(10, y / sm.median_y)) : y);
+      const pts = drawable.map((p) => ({
+        t: p.t,
+        y: mapY(p.y),
+        rawY: p.y,
+        rel: sm.median_y > 0 ? p.y / sm.median_y : NaN,
+        label: p.label || fmtYearDecLabel(p.t),
+        credit: p.credit,
+      }));
+      const held = heldDraw.map((p) => ({
+        t: p.t,
+        y: mapY(p.y),
+        rawY: p.y,
+        rel: sm.median_y > 0 ? p.y / sm.median_y : NaN,
+        label: p.label || fmtYearDecLabel(p.t),
+      }));
+      const aiPts = pts.filter((p) => p.credit === "ai");
+      const otherPts = pts.filter((p) => p.credit !== "ai");
+      const bg2026 = build2026Marks(pts.map((p) => ({ x: p.t, y: p.y })), false);
 
-      const marks = [
-        ...bg2026,
-        Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
-        Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 }),
-        pubY !== null ? Plot.ruleY([pubY], { stroke: theme.muted, strokeDasharray: "4,3", strokeWidth: 1.4 }) : null,
-        superY !== null ? Plot.ruleY([superY], { stroke: SERIES_COLORS.ai, strokeDasharray: "5,3", strokeWidth: 1.8 }) : null,
-        tourneyY !== null ? Plot.ruleY([tourneyY], { stroke: "#0f766e", strokeDasharray: "2,3", strokeWidth: 1.5 }) : null,
-        superY !== null
-          ? Plot.text([{ date: maxDate, y: superY }], {
-              x: "date",
-              y: "y",
-              text: () => `Superforecaster median (${superY.toFixed(isBrier ? 3 : 1)})`,
-              dx: -4,
-              dy: -8,
-              textAnchor: "end",
-              fontSize: 10.5,
-              fontWeight: 600,
-              fill: SERIES_COLORS.ai,
-              stroke: theme.panel,
-              strokeWidth: 3,
-              paintOrder: "stroke",
-            })
-          : null,
-        pubY !== null
-          ? Plot.text([{ date: maxDate, y: pubY }], {
-              x: "date",
-              y: "y",
-              text: () => `Public median (${pubY.toFixed(isBrier ? 3 : 1)})`,
-              dx: -4,
-              dy: 11,
-              textAnchor: "end",
-              fontSize: 10,
-              fill: theme.muted,
-              stroke: theme.panel,
-              strokeWidth: 3,
-              paintOrder: "stroke",
-            })
-          : null,
-        Plot.line(frontier, { x: "date", y: "yVal", stroke: theme.ink, strokeWidth: 1.9, curve: "step-after" }),
-        Plot.dot(pts, {
-          x: "date",
-          y: "yVal",
-          r: 4.4,
-          fill: (d) => getLabColor(d.org),
-          stroke: theme.panel,
-          strokeWidth: 1,
-          tip: true,
-          title: (d) =>
-            `${d.model} (${d.rawOrg})\nDate: ${d.dateStr}\nOverall acc: ${d.overall.toFixed(1)} | Brier: ${d.brier.toFixed(3)} (N=${d.n})`,
-        }),
-      ].filter(Boolean);
+      const yCfg = isRel
+        ? {
+            type: "log",
+            domain: [0.1, 10],
+            ticks: [0.1, 0.3, 1, 3, 10],
+            tickFormat: (v) => `${v}×`,
+            label: null,
+            grid: true,
+          }
+        : {
+            type: sm.scale === "log" && drawable.every((p) => p.y > 0) ? "log" : "linear",
+            label: null,
+            ticks: 4,
+            tickFormat: fmtCompactVal,
+            grid: true,
+          };
 
       return Plot.plot({
         width,
-        height: 410,
-        marginLeft: 62,
+        height: 155,
+        marginLeft: 42,
+        marginRight: 10,
+        marginTop: 10,
+        marginBottom: 26,
+        style: plotStyle(true),
+        x: { label: null, ticks: 4, tickFormat: (d) => String(Math.round(d)) },
+        y: yCfg,
+        marks: [
+          ...bg2026,
+          isRel ? Plot.ruleY([1], { stroke: theme.muted, strokeDasharray: "3,3", strokeOpacity: 0.6 }) : null,
+          !isScatter && pts.length > 1
+            ? Plot.line(pts, { x: "t", y: "y", stroke: dom.color, strokeWidth: 1.5, strokeOpacity: 0.85 })
+            : null,
+          trendPts.length > 1
+            ? Plot.line(
+                trendPts.map((p) => ({ t: p.t, y: isRel ? Math.max(0.1, Math.min(10, p.y)) : p.y })),
+                {
+                  x: "t",
+                  y: "y",
+                  stroke: theme.ink,
+                  strokeWidth: 1.85,
+                  strokeDasharray: sm.significant ? null : "4,3",
+                  strokeOpacity: sm.significant ? 0.9 : 0.6,
+                }
+              )
+            : null,
+          otherPts.length
+            ? Plot.dot(otherPts, {
+                x: "t",
+                y: "y",
+                fill: dom.color,
+                r: pts.length <= 30 ? 2.4 : 1.8,
+                fillOpacity: 0.9,
+              })
+            : null,
+          aiPts.length
+            ? Plot.dot(aiPts, {
+                x: "t",
+                y: "y",
+                symbol: "diamond",
+                fill: COLOR_2026,
+                stroke: theme.panel,
+                strokeWidth: 0.7,
+                r: 3.1,
+              })
+            : null,
+          held.length
+            ? Plot.dot(held, {
+                x: "t",
+                y: "y",
+                fill: theme.panel,
+                stroke: dom.color,
+                strokeWidth: 1.3,
+                r: 3.2,
+              })
+            : null,
+          pts.length
+            ? Plot.dot(
+                pts,
+                Plot.pointerX({
+                  x: "t",
+                  y: "y",
+                  r: 4.3,
+                  fill: theme.panel,
+                  stroke: dom.color,
+                  strokeWidth: 1.8,
+                })
+              )
+            : null,
+          pts.length
+            ? Plot.tip(
+                pts,
+                Plot.pointerX({
+                  x: "t",
+                  y: "y",
+                  title: (d) =>
+                    `${sm.short}\nPeriod: ${d.label}\nError: ${fmtCompactVal(d.rawY)} (${sm.unit})${Number.isFinite(d.rel) ? `\nRelative: ${d.rel.toFixed(2)}× median` : ""}${d.credit === "ai" ? "\nCredit: AI / ML method" : ""}`,
+                })
+              )
+            : null,
+        ].filter(Boolean),
+      });
+    },
+  });
+}
+
+function renderForecastSkillZoom(container, sm, rawPts, meta, backParams) {
+  const dom = FS_DOMAIN_META[sm.domain] || { label: sm.domain, color: SERIES_COLORS.primary };
+  const canLog = rawPts.every((p) => p.y > 0);
+  const state = {
+    scale: sm.scale === "log" && canLog ? "log" : "linear",
+    invert: false,
+  };
+  let redraw = () => {};
+
+  const fittedPts = rawPts.filter((p) => p.fitted && Number.isFinite(p.y));
+  const heldPts = rawPts.filter((p) => !p.fitted && Number.isFinite(p.y));
+  const isScatter = new Set(fittedPts.map((p) => p.t)).size < fittedPts.length;
+  const trendPts = buildFsTrendLine(sm, fittedPts, false);
+
+  const legendItems = [
+    el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: dom.color } }), "Observed error (fitted)"),
+    el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: "var(--ink)" } }), sm.significant ? "OLS trend (|rate| > 2 SE)" : "OLS trend (dashed: n.s.)"),
+  ];
+  if (rawPts.some((p) => p.credit === "ai")) {
+    legendItems.push(
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch diamond", style: { background: COLOR_2026 } }), "AI / ML method")
+    );
+  }
+  if (rawPts.some((p) => p.credit === "unknown")) {
+    legendItems.push(
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: "#d97706" } }), "Hybrid / operational AI guidance")
+    );
+  }
+  if (heldPts.length) {
+    legendItems.push(el("span", { class: "pers-legend-item" }, "Hollow circle = held out of OLS fit"));
+  }
+
+  const controls = [];
+  if (canLog) {
+    controls.push(
+      segmentedControl(
+        "Y-scale",
+        [
+          { value: "linear", label: "Linear" },
+          { value: "log", label: "Log" },
+        ],
+        state.scale,
+        (v) => {
+          state.scale = v;
+          redraw();
+        }
+      )
+    );
+  }
+  controls.push(
+    checkboxControl("Invert Y (up = lower error)", state.invert, (c) => {
+      state.invert = c;
+      redraw();
+    })
+  );
+
+  const zoom = renderZoomFrame({
+    title: sm.title,
+    subtitle: sm.subtitle,
+    datasetId: "forecast-skill",
+    primaryFile: "points.csv",
+    meta,
+    legendNode: el("div", { class: "pers-legend" }, ...legendItems),
+    controls,
+    backAction: {
+      label: "Forecast Error",
+      onClick: () => navigate("curve-bending", "forecast-error", backParams),
+    },
+    footnote: `Domain: ${dom.label} · Forecaster: ${sm.forecaster} · Lower error is better${sm.upstream_url ? ` · Upstream: ${sm.upstream_url}` : ""}`,
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      const bg2026 = build2026Marks(rawPts.map((p) => ({ x: p.t, y: p.y })), false);
+      const humanPts = fittedPts.filter((p) => p.credit === "human");
+      const aiPts = fittedPts.filter((p) => p.credit === "ai");
+      const unkPts = fittedPts.filter((p) => p.credit !== "human" && p.credit !== "ai");
+
+      return Plot.plot({
+        width,
+        height: 400,
+        marginLeft: 66,
         marginRight: 24,
         marginTop: 18,
-        marginBottom: 52,
+        marginBottom: 46,
         style: plotStyle(),
-        x: { type: "utc", label: "Model release date", labelAnchor: "center" },
+        x: { label: "Year / vintage", labelAnchor: "center", tickFormat: (d) => String(Math.round(d)), grid: true },
         y: {
-          reverse: isBrier,
-          label: isBrier
-            ? `Brier score — ${state.split} (inverted: up = lower error)`
-            : `Difficulty-adjusted accuracy — ${state.split} (higher = better)`,
+          type: state.scale,
+          reverse: state.invert,
+          tickFormat: fmtCompactVal,
+          label: `${sm.unit || "Forecast error"}${state.invert ? " (inverted: up = better)" : " (lower = better)"}`,
           labelAnchor: "center",
+          grid: true,
         },
-        marks,
+        marks: [
+          ...bg2026,
+          !isScatter && fittedPts.length > 1
+            ? Plot.line(fittedPts, { x: "t", y: "y", stroke: dom.color, strokeWidth: 1.9, strokeOpacity: 0.8 })
+            : null,
+          trendPts.length > 1
+            ? Plot.line(trendPts, {
+                x: "t",
+                y: "y",
+                stroke: theme.ink,
+                strokeWidth: 2,
+                strokeDasharray: sm.significant ? null : "5,4",
+              })
+            : null,
+          humanPts.length
+            ? Plot.dot(humanPts, {
+                x: "t",
+                y: "y",
+                fill: dom.color,
+                stroke: theme.panel,
+                strokeWidth: 0.9,
+                r: 4.1,
+                tip: true,
+                title: (d) => `${sm.short}\nPeriod: ${d.label || d.t}\nError: ${fmtCompactVal(d.y)} (${sm.unit})\nCredit: ${d.credit}`,
+              })
+            : null,
+          unkPts.length
+            ? Plot.dot(unkPts, {
+                x: "t",
+                y: "y",
+                symbol: "square",
+                fill: "#d97706",
+                stroke: theme.panel,
+                strokeWidth: 0.9,
+                r: 4.4,
+                tip: true,
+                title: (d) => `${sm.short}\nPeriod: ${d.label || d.t}\nError: ${fmtCompactVal(d.y)} (${sm.unit})\nCredit: ${d.credit}`,
+              })
+            : null,
+          aiPts.length
+            ? Plot.dot(aiPts, {
+                x: "t",
+                y: "y",
+                symbol: "diamond",
+                fill: COLOR_2026,
+                stroke: theme.panel,
+                strokeWidth: 0.9,
+                r: 4.8,
+                tip: true,
+                title: (d) => `${sm.short}\nPeriod: ${d.label || d.t}\nError: ${fmtCompactVal(d.y)} (${sm.unit})\nCredit: AI / ML`,
+              })
+            : null,
+          heldPts.length
+            ? Plot.dot(heldPts, {
+                x: "t",
+                y: "y",
+                fill: theme.panel,
+                stroke: dom.color,
+                strokeWidth: 1.6,
+                r: 4.6,
+                tip: true,
+                title: (d) => `${sm.short} (held out of OLS fit)\nPeriod: ${d.label || d.t}\nError: ${fmtCompactVal(d.y)} (${sm.unit})`,
+              })
+            : null,
+        ].filter(Boolean),
       });
     },
   });
 
   redraw = zoom.redraw;
 
-  const tourneyTable = el(
+  // Clinical metadata & caveats block below plot
+  const statsCells = [
+    ["Span", `${Math.round(sm.t_first)}–${Math.round(sm.t_last)} (n = ${sm.n_fitted})`],
+    ["Lead time", sm.lead || "—"],
+    [
+      "Trend (%/yr)",
+      Number.isFinite(sm.rate_pct_yr)
+        ? `${fmtRateBadge(sm.rate_pct_yr, sm.significant)} ± ${Number.isFinite(sm.rate_se) ? sm.rate_se.toFixed(2) : "—"} (R² = ${Number.isFinite(sm.r2) ? sm.r2.toFixed(2) : "—"})`
+        : "—",
+    ],
+    [
+      "First → Last",
+      `${fmtCompactVal(sm.y_first)} → ${fmtCompactVal(sm.y_last)}`,
+    ],
+    [
+      "Midpoint split",
+      Number.isFinite(sm.rate_early) && Number.isFinite(sm.rate_late)
+        ? `${fmtRateBadge(sm.rate_early)} → ${fmtRateBadge(sm.rate_late)} (split ${sm.split_year})`
+        : "n < 12",
+    ],
+  ];
+
+  const metaBox = el(
     "div",
-    { style: { marginTop: "14px" } },
-    el("div", { class: "pers-subhead" }, "ForecastBench Tournament Leaderboard — Top 15 (AI Systems vs Superforecaster Median)"),
+    { class: "pers-table-wrap", style: { marginTop: "12px", padding: "12px 14px", background: "var(--panel)" } },
     el(
       "div",
-      { class: "pers-table-wrap" },
-      el(
-        "table",
-        { class: "pers-table" },
-        el(
-          "thead",
-          {},
+      { style: { display: "flex", flexWrap: "wrap", gap: "18px", fontSize: "12px", marginBottom: "10px", borderBottom: "1px solid var(--line)", paddingBottom: "8px" } },
+      ...statsCells.map(([k, v]) => el("div", {}, el("strong", { style: { color: "var(--muted)", fontWeight: 600 } }, `${k}: `), el("span", { style: { fontFamily: "var(--font-mono)" } }, v)))
+    ),
+    sm.pre_trend ? el("p", { style: { margin: "0 0 6px", fontSize: "12.5px", lineHeight: "1.45" } }, el("strong", {}, "Pre-trend: "), sm.pre_trend) : null,
+    sm.bend ? el("p", { style: { margin: "0 0 6px", fontSize: "12.5px", lineHeight: "1.45" } }, el("strong", {}, "Recent / bend: "), sm.bend) : null,
+    sm.ai_exposure ? el("p", { style: { margin: "0 0 6px", fontSize: "12.5px", lineHeight: "1.45" } }, el("strong", {}, "AI exposure: "), sm.ai_exposure) : null,
+    sm.forecaster_note ? el("p", { style: { margin: "0 0 6px", fontSize: "12.5px", lineHeight: "1.45" } }, el("strong", {}, "Forecaster: "), sm.forecaster_note) : null,
+    sm.caveats.length
+      ? el(
+          "details",
+          { style: { marginTop: "6px", fontSize: "12px" } },
+          el("summary", { style: { cursor: "pointer", fontWeight: 600, color: "var(--muted)" } }, `Caveats & construction notes (${sm.caveats.length})`),
           el(
-            "tr",
-            {},
-            el("th", { class: "num" }, "Rank"),
-            el("th", {}, "Organization"),
-            el("th", {}, "System / Forecaster"),
-            el("th", { class: "num" }, "Overall Acc"),
-            el("th", { class: "num" }, "Dataset"),
-            el("th", { class: "num" }, "Market"),
-            el("th", { class: "num" }, "Brier Overall"),
-            el("th", { class: "num" }, "N")
-          )
-        ),
-        el(
-          "tbody",
-          {},
-          topTourney.map((r) =>
-            el(
-              "tr",
-              { class: r.is_human ? "pool-row" : "" },
-              el("td", { class: "num" }, r.rank ? String(r.rank) : "—"),
-              el("td", {}, r.rawOrg),
-              el("td", {}, el("strong", {}, r.model), r.is_human ? el("span", { class: "pers-tag verified", style: { marginLeft: "6px" } }, "human") : null),
-              el("td", { class: "num" }, r.overall.toFixed(1)),
-              el("td", { class: "num" }, Number.isFinite(r.dataset) ? r.dataset.toFixed(1) : "—"),
-              el("td", { class: "num" }, Number.isFinite(r.market) ? r.market.toFixed(1) : "—"),
-              el("td", { class: "num" }, Number.isFinite(r.brier) ? r.brier.toFixed(3) : "—"),
-              el("td", { class: "num" }, r.n ? String(r.n) : "—")
-            )
+            "ul",
+            { style: { margin: "6px 0 0 18px", padding: 0, lineHeight: "1.45" } },
+            ...sm.caveats.map((c) => el("li", { style: { marginBottom: "4px" } }, c))
           )
         )
+      : null,
+    sm.upstream.length
+      ? el(
+          "div",
+          { style: { marginTop: "8px", fontSize: "11.5px", color: "var(--muted)", display: "flex", flexWrap: "wrap", gap: "10px" } },
+          el("strong", {}, "Upstream sources:"),
+          ...sm.upstream.map((u, idx) =>
+            el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, `Source ${idx + 1} ↗`)
+          )
+        )
+      : null
+  );
+
+  const lineage = zoom.element.querySelector(".lineage-drawer");
+  if (lineage) zoom.element.insertBefore(metaBox, lineage);
+  else zoom.element.appendChild(metaBox);
+
+  container.appendChild(zoom.element);
+}
+
+function renderForecastSkillDomainSummary(seriesList, scopeLabel) {
+  const valid = seriesList.filter((s) => Number.isFinite(s.rate_pct_yr));
+  if (!valid.length) return null;
+
+  const domRows = [];
+  for (const dKey of FS_DOMAIN_ORDER) {
+    const members = valid.filter((s) => s.domain === dKey);
+    if (!members.length) continue;
+    const rates = members.map((s) => s.rate_pct_yr);
+    const med = fsMedian(rates);
+    const q25 = fsQuantile(rates, 0.25);
+    const q75 = fsQuantile(rates, 0.75);
+    const nImp = members.filter((s) => s.significant && s.rate_pct_yr < 0).length;
+    const nWorse = members.filter((s) => s.significant && s.rate_pct_yr > 0).length;
+    domRows.push({
+      domain: dKey,
+      label: FS_DOMAIN_META[dKey]?.label || dKey,
+      color: FS_DOMAIN_META[dKey]?.color || SERIES_COLORS.primary,
+      n: members.length,
+      med,
+      q25,
+      q75,
+      nImp,
+      nWorse,
+      summaryText: `${fmtRateBadge(med)}  (n=${members.length})`,
+    });
+  }
+  domRows.sort((a, b) => a.med - b.med);
+
+  const X_LO = -10;
+  const X_HI = 12;
+  const clipped = valid.filter((s) => s.rate_pct_yr < X_LO || s.rate_pct_yr > X_HI);
+  const overallMed = fsMedian(valid.map((s) => s.rate_pct_yr));
+  const totalSigImp = valid.filter((s) => s.significant && s.rate_pct_yr < 0).length;
+  const totalSigWorse = valid.filter((s) => s.significant && s.rate_pct_yr > 0).length;
+
+  const plotHost = el("div", { class: "figure-canvas" });
+  const draw = (w) => {
+    const theme = getPlotTheme();
+    const width = Math.max(480, w || 920);
+    const domOrder = domRows.map((d) => d.label);
+    const pts = valid.map((s) => ({
+      ...s,
+      domLabel: FS_DOMAIN_META[s.domain]?.label || s.domain,
+      domColor: FS_DOMAIN_META[s.domain]?.color || SERIES_COLORS.primary,
+      xPlot: Math.max(X_LO, Math.min(X_HI, s.rate_pct_yr)),
+      isClipped: s.rate_pct_yr < X_LO || s.rate_pct_yr > X_HI,
+    }));
+
+    plotHost.innerHTML = "";
+    plotHost.appendChild(
+      Plot.plot({
+        width,
+        height: Math.max(195, domRows.length * 34 + 62),
+        marginLeft: 175,
+        marginRight: 135,
+        marginTop: 14,
+        marginBottom: 42,
+        style: plotStyle(false),
+        x: {
+          domain: [X_LO, X_HI],
+          label: "Annual change in forecast error (%/yr · negative = improvement)",
+          labelAnchor: "center",
+          tickFormat: (v) => (v > 0 ? `+${v}%` : `${v}%`),
+          grid: true,
+        },
+        y: {
+          domain: domOrder,
+          label: null,
+        },
+        marks: [
+          Plot.ruleX([0], { stroke: theme.ink, strokeOpacity: 0.55, strokeDasharray: "4,3", strokeWidth: 1.2 }),
+          Plot.link(domRows, {
+            y1: "label",
+            y2: "label",
+            x1: (d) => Math.max(X_LO, Math.min(X_HI, d.q25)),
+            x2: (d) => Math.max(X_LO, Math.min(X_HI, d.q75)),
+            stroke: "color",
+            strokeWidth: 4.5,
+            strokeOpacity: 0.3,
+            strokeLinecap: "round",
+          }),
+          Plot.dot(pts, {
+            x: "xPlot",
+            y: "domLabel",
+            fill: "domColor",
+            fillOpacity: (d) => (d.significant ? 0.65 : 0.35),
+            stroke: (d) => (d.isClipped ? theme.ink : "none"),
+            strokeWidth: 1,
+            r: 4,
+            tip: true,
+            title: (d) =>
+              `${d.short} (${d.domLabel})\nSpan: ${Math.round(d.t_first)}–${Math.round(d.t_last)} (n=${d.n_fitted})\nRate: ${fmtRateBadge(d.rate_pct_yr, d.significant)} ± ${Number.isFinite(d.rate_se) ? d.rate_se.toFixed(2) : "—"}%/yr\nR²: ${Number.isFinite(d.r2) ? d.r2.toFixed(2) : "—"}`,
+          }),
+          Plot.dot(domRows, {
+            x: (d) => Math.max(X_LO, Math.min(X_HI, d.med)),
+            y: "label",
+            symbol: "diamond",
+            fill: "color",
+            stroke: theme.panel,
+            strokeWidth: 1.4,
+            r: 6.8,
+            tip: true,
+            title: (d) =>
+              `${d.label} (n=${d.n} series)\nMedian: ${fmtRateBadge(d.med)} (IQR: ${fmtRateBadge(d.q25)} to ${fmtRateBadge(d.q75)})\nSig. improving: ${d.nImp} · Sig. worse: ${d.nWorse}`,
+          }),
+          Plot.text(domRows, {
+            x: () => X_HI,
+            y: "label",
+            text: "summaryText",
+            dx: 10,
+            textAnchor: "start",
+            fontSize: 11,
+            fontWeight: 600,
+            fill: "color",
+          }),
+        ],
+      })
+    );
+  };
+
+  const frame = el(
+    "section",
+    { class: "figure-frame", style: { marginBottom: "16px" } },
+    el(
+      "div",
+      { class: "figure-head" },
+      el(
+        "div",
+        {},
+        el("h3", { class: "figure-title" }, `Rate of Forecast Error Change by Domain — ${scopeLabel}`),
+        el(
+          "div",
+          { class: "figure-subtitle" },
+          `Diamonds = domain median; bands = IQR; dots = individual series (darker = |rate| > 2 SE). Across ${valid.length} series: median ${fmtRateBadge(overallMed)}, ${totalSigImp} significantly improving, ${totalSigWorse} worsening.`
+        )
+      )
+    ),
+    plotHost,
+    clipped.length
+      ? el(
+          "div",
+          { class: "figure-foot", style: { fontSize: "11px", color: "var(--muted)", paddingTop: "4px" } },
+          `Clamped to [${X_LO}%, +${X_HI}%]/yr: ${clipped.map((s) => `${s.short} (${fmtRateBadge(s.rate_pct_yr)})`).join("; ")}.`
+        )
+      : null
+  );
+
+  // Measure on mount + resize
+  requestAnimationFrame(() => draw(plotHost.clientWidth || 920));
+  if (typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(() => draw(plotHost.clientWidth || 920));
+    ro.observe(plotHost);
+  }
+  return frame;
+}
+
+function renderForecastSkillRateRanking(seriesList, meta, scopeLabel, returnParams) {
+  const valid = seriesList
+    .filter((s) => Number.isFinite(s.rate_pct_yr))
+    .sort((a, b) => a.rate_pct_yr - b.rate_pct_yr);
+
+  const legend = el(
+    "div",
+    { class: "pers-legend" },
+    ...FS_DOMAIN_ORDER.filter((d) => valid.some((s) => s.domain === d)).map((d) =>
+      el(
+        "span",
+        { class: "pers-legend-item" },
+        el("span", { class: "pers-swatch", style: { background: FS_DOMAIN_META[d].color } }),
+        FS_DOMAIN_META[d].label
       )
     )
   );
 
-  const lineage = zoom.element.querySelector(".lineage-drawer");
-  if (lineage) zoom.element.insertBefore(tourneyTable, lineage);
-  else zoom.element.appendChild(tourneyTable);
+  return renderZoomFrame({
+    title: `Forecast Error Improvement Ranking (${valid.length} series — ${scopeLabel})`,
+    subtitle:
+      "OLS annualized percentage change in forecast error (negative = improvement). Whiskers show ±1 standard error of the slope; series whose whisker crosses 0% have no statistically distinguishable trend. Click any row in Overview + Facets or Data Table to inspect full series.",
+    datasetId: "forecast-skill",
+    primaryFile: "series_meta.csv",
+    meta,
+    legendNode: legend,
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      if (!valid.length) {
+        return el("div", { style: { padding: "24px", color: "var(--muted)" } }, "No series match current filter.");
+      }
+      const rows = valid.map((s, idx) => ({
+        ...s,
+        yLabel: `${s.short}${s.forecaster === "fixed" ? " [ctrl]" : ""}`,
+        color: FS_DOMAIN_META[s.domain]?.color || SERIES_COLORS.primary,
+        lo: Number.isFinite(s.rate_se) ? s.rate_pct_yr - s.rate_se : s.rate_pct_yr,
+        hi: Number.isFinite(s.rate_se) ? s.rate_pct_yr + s.rate_se : s.rate_pct_yr,
+        ord: idx,
+      }));
+      // Ensure unique y labels in case two slugs share a short label
+      const seen = new Map();
+      for (const r of rows) {
+        const cnt = seen.get(r.yLabel) || 0;
+        seen.set(r.yLabel, cnt + 1);
+        if (cnt > 0) r.yLabel = `${r.yLabel} (${r.lead || cnt + 1})`;
+      }
 
-  container.appendChild(zoom.element);
+      return Plot.plot({
+        width,
+        height: Math.max(240, rows.length * 22 + 64),
+        marginLeft: 265,
+        marginRight: 30,
+        marginTop: 12,
+        marginBottom: 42,
+        style: plotStyle(false),
+        grid: true,
+        x: {
+          label: "Change in forecast error, %/year (negative = improvement)",
+          labelAnchor: "center",
+          tickFormat: (v) => (v > 0 ? `+${v}%` : `${v}%`),
+        },
+        y: {
+          domain: rows.map((r) => r.yLabel),
+          label: null,
+        },
+        marks: [
+          Plot.ruleX([0], { stroke: theme.ink, strokeOpacity: 0.6, strokeWidth: 1.2 }),
+          Plot.barX(rows, {
+            x: "rate_pct_yr",
+            y: "yLabel",
+            fill: "color",
+            fillOpacity: (d) => (d.significant ? 0.88 : 0.42),
+            rx: 2,
+            tip: true,
+            title: (d) =>
+              `${d.title}\nDomain: ${FS_DOMAIN_META[d.domain]?.label || d.domain} · Lead: ${d.lead || "—"}\nSpan: ${Math.round(d.t_first)}–${Math.round(d.t_last)} (n=${d.n_fitted})\nRate: ${fmtRateBadge(d.rate_pct_yr, d.significant)} ± ${Number.isFinite(d.rate_se) ? d.rate_se.toFixed(2) : "—"}%/yr\nR²: ${Number.isFinite(d.r2) ? d.r2.toFixed(3) : "—"}`,
+          }),
+          Plot.link(rows, {
+            y1: "yLabel",
+            y2: "yLabel",
+            x1: "lo",
+            x2: "hi",
+            stroke: theme.ink,
+            strokeWidth: 1.3,
+            strokeOpacity: 0.65,
+          }),
+        ],
+      });
+    },
+  }).element;
+}
+
+function renderForecastSkillAcceleration(seriesList, meta, scopeLabel) {
+  const allEligible = seriesList.filter(
+    (s) => Number.isFinite(s.rate_early) && Number.isFinite(s.rate_late)
+  );
+  const CORE_LIMIT = 8;
+  const extremeOutliers = allEligible.filter(
+    (s) => Math.abs(s.rate_early) > CORE_LIMIT || Math.abs(s.rate_late) > CORE_LIMIT
+  );
+  let showOutliers = extremeOutliers.length === 0;
+  let redraw = () => {};
+
+  const prioritySlugs = [
+    "wx-nhc-track-48h",
+    "wx-nhc-intensity-48h",
+    "wx-ecmwf-acc-d3",
+    "macro-spf-rgdp-1y",
+    "macro-spf-unemployment-1y",
+    "macro-imf-country-skill-1y",
+    "elec-polling-error-world",
+    "act-wpp-e0-skill-10y",
+    "act-population-onsuk-10y",
+    "act-ssa-cost-4y",
+    "sport-football-odds-brier",
+    "med-mimic3-ihm-all",
+  ];
+
+  const legend = el(
+    "div",
+    { class: "pers-legend" },
+    ...FS_DOMAIN_ORDER.filter((d) => allEligible.some((s) => s.domain === d)).map((d) =>
+      el(
+        "span",
+        { class: "pers-legend-item" },
+        el("span", { class: "pers-swatch", style: { background: FS_DOMAIN_META[d].color } }),
+        FS_DOMAIN_META[d].label
+      )
+    )
+  );
+
+  const controls = extremeOutliers.length
+    ? [
+        checkboxControl(`Include extreme outliers (> ±${CORE_LIMIT}%/yr, n=${extremeOutliers.length})`, showOutliers, (c) => {
+          showOutliers = c;
+          redraw();
+        }),
+      ]
+    : [];
+
+  const frame = renderZoomFrame({
+    title: `Is Forecast Improvement Speeding Up or Slowing Down? (${allEligible.length} series — ${scopeLabel})`,
+    subtitle:
+      "Each series with ≥12 observations and ≥5 points per half is split at its midpoint and fitted twice. Series on the diagonal improved at a constant %/yr rate; above the diagonal the rate slowed (less negative / more positive in second half); below the diagonal improvement accelerated.",
+    datasetId: "forecast-skill",
+    primaryFile: "series_meta.csv",
+    meta,
+    legendNode: legend,
+    controls,
+    footnote: extremeOutliers.length
+      ? `Core view focuses on [−${CORE_LIMIT}%, +${CORE_LIMIT}%]/yr. Outliers (> ±${CORE_LIMIT}%/yr): ${extremeOutliers.map((s) => `${s.short} (${fmtRateBadge(s.rate_early)} → ${fmtRateBadge(s.rate_late)})`).join("; ")}.`
+      : "",
+    renderPlot: (width) => {
+      const theme = getPlotTheme();
+      const eligible = showOutliers
+        ? allEligible
+        : allEligible.filter((s) => Math.abs(s.rate_early) <= CORE_LIMIT && Math.abs(s.rate_late) <= CORE_LIMIT);
+
+      if (!eligible.length) {
+        return el("div", { style: { padding: "24px", color: "var(--muted)" } }, "No series have ≥12 observations with ≥5 points per half under this filter.");
+      }
+      const vals = eligible.flatMap((s) => [s.rate_early, s.rate_late]);
+      const lo = showOutliers ? Math.min(-6, ...vals) : Math.min(-6, ...vals);
+      const hi = showOutliers ? Math.max(6, ...vals) : Math.max(6, ...vals);
+      const pad = Math.max(0.7, (hi - lo) * 0.1);
+      const dLo = lo - pad;
+      const dHi = hi + pad;
+      const plotW = Math.min(width, 620);
+      const plotH = Math.min(540, Math.round(plotW * 0.88));
+      const mL = 62;
+      const mR = 28;
+      const mT = 22;
+      const mB = 46;
+
+      const xPx = (v) => mL + ((v - dLo) / (dHi - dLo)) * (plotW - mL - mR);
+      const yPx = (v) => plotH - mB - ((v - dLo) / (dHi - dLo)) * (plotH - mT - mB);
+
+      const pts = eligible.map((s) => ({
+        ...s,
+        color: FS_DOMAIN_META[s.domain]?.color || SERIES_COLORS.primary,
+      }));
+
+      // Greedy collision-free direct label placement for priority headline series
+      const placedBoxes = [];
+      const placedLabels = [];
+      const candidates = [...pts]
+        .filter((s) => prioritySlugs.includes(s.slug))
+        .sort((a, b) => prioritySlugs.indexOf(a.slug) - prioritySlugs.indexOf(b.slug));
+
+      for (const s of candidates) {
+        const px = xPx(s.rate_early);
+        const py = yPx(s.rate_late);
+        const w = s.short.length * 5.7 + 8;
+        const h = 13;
+        const offsets = [
+          { dx: 8, dy: -4, anchor: "start", x0: px + 8, y0: py - 10 },
+          { dx: 8, dy: 10, anchor: "start", x0: px + 8, y0: py + 3 },
+          { dx: -8, dy: -4, anchor: "end", x0: px - 8 - w, y0: py - 10 },
+          { dx: -8, dy: 10, anchor: "end", x0: px - 8 - w, y0: py + 3 },
+          { dx: 0, dy: -11, anchor: "middle", x0: px - w / 2, y0: py - 18 },
+          { dx: 0, dy: 15, anchor: "middle", x0: px - w / 2, y0: py + 8 },
+        ];
+        for (const opt of offsets) {
+          const box = { x1: opt.x0, x2: opt.x0 + w, y1: opt.y0, y2: opt.y0 + h };
+          if (box.x1 < mL + 4 || box.x2 > plotW - mR - 4 || box.y1 < mT + 14 || box.y2 > plotH - mB - 14) continue;
+          const hit = placedBoxes.some(
+            (b) => box.x1 < b.x2 + 4 && box.x2 + 4 > b.x1 && box.y1 < b.y2 + 3 && box.y2 + 3 > b.y1
+          );
+          if (!hit) {
+            placedBoxes.push(box);
+            placedLabels.push({ ...s, dx: opt.dx, dy: opt.dy, anchor: opt.anchor });
+            break;
+          }
+        }
+      }
+
+      const svg = Plot.plot({
+        width: plotW,
+        height: plotH,
+        marginLeft: mL,
+        marginRight: mR,
+        marginTop: mT,
+        marginBottom: mB,
+        style: { ...plotStyle(false), display: "block", margin: "0 auto" },
+        grid: true,
+        x: {
+          domain: [dLo, dHi],
+          label: "First-half error change (%/yr · negative = improving)",
+          labelAnchor: "center",
+          tickFormat: (v) => `${v > 0 ? "+" : ""}${v}%`,
+        },
+        y: {
+          domain: [dLo, dHi],
+          label: "Second-half error change (%/yr)",
+          labelAnchor: "center",
+          tickFormat: (v) => `${v > 0 ? "+" : ""}${v}%`,
+        },
+        marks: [
+          Plot.ruleX([0], { stroke: theme.grid, strokeWidth: 1.2 }),
+          Plot.ruleY([0], { stroke: theme.grid, strokeWidth: 1.2 }),
+          Plot.line(
+            [
+              { x: dLo, y: dLo },
+              { x: dHi, y: dHi },
+            ],
+            { x: "x", y: "y", stroke: theme.muted, strokeDasharray: "5,4", strokeWidth: 1.3 }
+          ),
+          Plot.text([{ x: dLo + (dHi - dLo) * 0.04, y: dHi - (dHi - dLo) * 0.05, txt: "↑ Slowing down / worsening" }], {
+            x: "x",
+            y: "y",
+            text: "txt",
+            textAnchor: "start",
+            fontSize: 10.5,
+            fill: theme.muted,
+          }),
+          Plot.text([{ x: dHi - (dHi - dLo) * 0.04, y: dLo + (dHi - dLo) * 0.05, txt: "↓ Speeding up (more improvement)" }], {
+            x: "x",
+            y: "y",
+            text: "txt",
+            textAnchor: "end",
+            fontSize: 10.5,
+            fill: theme.muted,
+          }),
+          Plot.dot(pts, {
+            x: "rate_early",
+            y: "rate_late",
+            fill: "color",
+            stroke: theme.panel,
+            strokeWidth: 1.1,
+            r: 5.5,
+            fillOpacity: 0.9,
+            tip: true,
+            title: (d) =>
+              `${d.short} (${FS_DOMAIN_META[d.domain]?.label || d.domain})\nSplit at ${d.split_year} (n=${d.n_fitted})\nFirst half: ${fmtRateBadge(d.rate_early)}\nSecond half: ${fmtRateBadge(d.rate_late)}`,
+          }),
+          ...Array.from(
+            placedLabels.reduce((map, d) => {
+              const key = `${d.anchor}|${d.dx}|${d.dy}`;
+              if (!map.has(key)) map.set(key, { anchor: d.anchor, dx: d.dx, dy: d.dy, rows: [] });
+              map.get(key).rows.push(d);
+              return map;
+            }, new Map()).values()
+          ).map((grp) =>
+            Plot.text(grp.rows, {
+              x: "rate_early",
+              y: "rate_late",
+              text: "short",
+              dx: grp.dx,
+              dy: grp.dy,
+              textAnchor: grp.anchor,
+              fontSize: 9.8,
+              fontWeight: 500,
+              fill: "color",
+              stroke: theme.panel,
+              strokeWidth: 3.2,
+              paintOrder: "stroke",
+            })
+          ),
+        ].filter(Boolean),
+      });
+      return svg;
+    },
+  });
+  redraw = frame.redraw;
+  return frame.element;
+}
+
+function renderForecastSkillTable(seriesList, returnParams) {
+  const sortState = { col: "rate_pct_yr", dir: "asc", q: "" };
+  const host = el("div");
+  const countBadge = el("span", { class: "badge" });
+
+  const COLS = [
+    { key: "domain", label: "Domain" },
+    { key: "short", label: "Series (click to zoom)" },
+    { key: "lead", label: "Lead" },
+    { key: "t_first", label: "Span", num: true },
+    { key: "n_fitted", label: "n", num: true },
+    { key: "rate_pct_yr", label: "Rate (%/yr ± SE)", num: true },
+    { key: "r2", label: "R²", num: true },
+    { key: "y_last", label: "First → Last", num: true },
+    { key: "forecaster", label: "Type" },
+  ];
+
+  function getFiltered() {
+    const q = sortState.q.trim().toLowerCase();
+    const list = seriesList.filter((s) => {
+      if (!q) return true;
+      return `${s.short} ${s.title} ${s.domain} ${s.group} ${s.unit} ${s.lead}`.toLowerCase().includes(q);
+    });
+    const dir = sortState.dir === "asc" ? 1 : -1;
+    const col = sortState.col;
+    list.sort((a, b) => {
+      const av = a[col];
+      const bv = b[col];
+      const aBad = av === null || av === undefined || av === "" || (typeof av === "number" && !Number.isFinite(av));
+      const bBad = bv === null || bv === undefined || bv === "" || (typeof bv === "number" && !Number.isFinite(bv));
+      if (aBad && bBad) return 0;
+      if (aBad) return 1;
+      if (bBad) return -1;
+      if (typeof av === "number" && typeof bv === "number") return (av - bv) * dir;
+      return String(av).localeCompare(String(bv)) * dir;
+    });
+    return list;
+  }
+
+  function downloadCsv() {
+    const rows = getFiltered();
+    const cols = [
+      "slug", "domain", "group", "short", "title", "lead", "unit", "scale",
+      "forecaster", "trend_quality", "is_headline", "n_fitted", "t_first", "t_last",
+      "y_first", "y_last", "rate_pct_yr", "rate_se", "significant", "r2",
+      "rate_early", "rate_late", "split_year", "upstream_url",
+    ];
+    const esc = (v) => {
+      const s = v === null || v === undefined || (typeof v === "number" && !Number.isFinite(v)) ? "" : String(v);
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `forecast-error-series-${rows.length}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function redraw() {
+    const rows = getFiltered();
+    countBadge.textContent = `${rows.length} / ${seriesList.length} series`;
+    const thead = el(
+      "thead",
+      {},
+      el(
+        "tr",
+        {},
+        ...COLS.map((c) =>
+          el(
+            "th",
+            {
+              class: `sortable${c.num ? " num" : ""}`,
+              onclick: () => {
+                if (sortState.col === c.key) sortState.dir = sortState.dir === "asc" ? "desc" : "asc";
+                else {
+                  sortState.col = c.key;
+                  sortState.dir = c.num ? "asc" : "asc";
+                }
+                redraw();
+              },
+            },
+            `${c.label}${sortState.col === c.key ? (sortState.dir === "asc" ? " ▲" : " ▼") : ""}`
+          )
+        )
+      )
+    );
+    const tbody = el(
+      "tbody",
+      {},
+      ...rows.map((s) => {
+        const dom = FS_DOMAIN_META[s.domain] || { label: s.domain, color: SERIES_COLORS.primary };
+        const rateStr = Number.isFinite(s.rate_pct_yr)
+          ? `${fmtRateBadge(s.rate_pct_yr, s.significant)} ± ${Number.isFinite(s.rate_se) ? s.rate_se.toFixed(1) : "—"}`
+          : "—";
+        const tags = [];
+        if (s.is_headline) tags.push(el("span", { class: "pers-tag verified" }, "headline"));
+        if (s.forecaster === "fixed") tags.push(el("span", { class: "pers-tag" }, "fixed ctrl"));
+        if (s.trend_quality === "short") tags.push(el("span", { class: "pers-tag preprint" }, "short"));
+        if (s.significant && s.rate_pct_yr < 0) tags.push(el("span", { class: "pers-tag verified" }, "sig ↓"));
+        else if (s.significant && s.rate_pct_yr > 0) tags.push(el("span", { class: "pers-tag erratum" }, "sig ↑"));
+        return el(
+          "tr",
+          {},
+          el(
+            "td",
+            {},
+            el("span", {
+              class: "pers-swatch",
+              style: { background: dom.color, display: "inline-block", marginRight: "6px", verticalAlign: "middle" },
+            }),
+            dom.label
+          ),
+          el(
+            "td",
+            {},
+            el(
+              "a",
+              {
+                href: `#curve-bending/forecast-error?series=${encodeURIComponent(s.slug)}`,
+                onclick: (e) => {
+                  e.preventDefault();
+                  navigate("curve-bending", "forecast-error", { ...returnParams, series: s.slug });
+                },
+              },
+              s.short
+            ),
+            el("div", { style: { fontSize: "10.5px", color: "var(--muted)" } }, s.unit)
+          ),
+          el("td", {}, s.lead || "—"),
+          el("td", { class: "num" }, `${Math.round(s.t_first)}–${Math.round(s.t_last)}`),
+          el("td", { class: "num" }, String(s.n_fitted)),
+          el("td", { class: "num", style: { fontWeight: s.significant ? 600 : 400 } }, rateStr),
+          el("td", { class: "num" }, Number.isFinite(s.r2) ? s.r2.toFixed(2) : "—"),
+          el("td", { class: "num" }, `${fmtCompactVal(s.y_first)} → ${fmtCompactVal(s.y_last)}`),
+          el("td", { style: { display: "flex", gap: "4px", flexWrap: "wrap" } }, ...tags)
+        );
+      })
+    );
+    host.innerHTML = "";
+    host.appendChild(
+      el("div", { class: "pers-table-wrap", style: { maxHeight: "640px", overflowY: "auto" } }, el("table", { class: "pers-table" }, thead, tbody))
+    );
+  }
+
+  const bar = el(
+    "div",
+    { class: "cb-controls-bar", style: { marginTop: "0", marginBottom: "10px" } },
+    el("input", {
+      type: "search",
+      class: "pers-search",
+      placeholder: "Filter series, domain, unit…",
+      oninput: (e) => {
+        sortState.q = e.target.value;
+        redraw();
+      },
+    }),
+    countBadge,
+    el("button", { type: "button", class: "action-btn", onclick: downloadCsv }, "Download filtered CSV")
+  );
+
+  redraw();
+  return el("div", {}, bar, host);
+}
+
+async function renderForecastErrorTab(container, params) {
+  const fs = await loadForecastSkillBundle();
+  const state = {
+    view: ["facets", "rates", "accel", "table"].includes(params?.view) ? params.view : "facets",
+    scope: ["headline", "evolving", "all"].includes(params?.scope) ? params.scope : "headline",
+    domain: params?.domain && FS_DOMAIN_META[params.domain] ? params.domain : "all",
+    ymode: params?.ymode === "native" ? "native" : "rel",
+  };
+
+  const returnParams = {
+    ...(state.view !== "facets" ? { view: state.view } : {}),
+    ...(state.scope !== "headline" ? { scope: state.scope } : {}),
+    ...(state.domain !== "all" ? { domain: state.domain } : {}),
+    ...(state.ymode !== "rel" ? { ymode: state.ymode } : {}),
+  };
+
+  if (params && params.series && fs.metaBySlug.has(params.series)) {
+    const sm = fs.metaBySlug.get(params.series);
+    renderForecastSkillZoom(container, sm, fs.bySlug.get(sm.slug) || [], fs.meta, returnParams);
+    return;
+  }
+
+  container.appendChild(
+    renderInclusionBox({
+      criteria:
+        "Published operational verification statistics at fixed lead times over fixed populations (110 series across 7 domains; lower = better). Annualized rates are OLS slopes on log₁₀(error) or mean-normalized linear error. Default Headline view selects 22 non-redundant flagship enterprises to avoid agency double-counting; short-span series and fixed-formula controls (Elo, naive trend rules) are toggleable.",
+      links: [
+        { label: "Has forecast error fallen? (ai-discovery-data)", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
+        { label: "2026 Sub-Annual Tracker", url: "https://tecunningham.github.io/ai-discovery-data/forecast-2026.html" },
+        { label: "ForecastBench (FRI)", url: "https://www.forecastbench.org/" },
+        { label: "Panelbeater Econ Forecasts", hash: "#econ-forecasts/timeline" },
+      ],
+    })
+  );
+
+  const controlsHost = el("div");
+  const bodyHost = el("div");
+
+  function getSelectedSeries() {
+    return fs.seriesRows.filter((s) => {
+      if (state.scope === "headline" && !s.is_headline) return false;
+      if (state.scope === "evolving" && (s.forecaster === "fixed" || s.trend_quality === "short")) return false;
+      if (state.domain !== "all" && s.domain !== state.domain) return false;
+      return true;
+    });
+  }
+
+  function scopeLabel() {
+    if (state.scope === "headline") return "Headline (22 flagship enterprises)";
+    if (state.scope === "evolving") return "All evolving (80 long-run series)";
+    return "All series incl. short & fixed controls (110)";
+  }
+
+  function syncUrl() {
+    replaceParams({
+      view: state.view === "facets" ? "" : state.view,
+      scope: state.scope === "headline" ? "" : state.scope,
+      domain: state.domain === "all" ? "" : state.domain,
+      ymode: state.ymode === "rel" ? "" : state.ymode,
+    });
+  }
+
+  function renderControls() {
+    controlsHost.innerHTML = "";
+    const domOptions = [
+      { value: "all", label: "All domains" },
+      ...FS_DOMAIN_ORDER.filter((d) => state.scope === "all" || d !== "epidemiology").map((d) => ({
+        value: d,
+        label: FS_DOMAIN_META[d].label,
+      })),
+    ];
+
+    const items = [
+      segmentedControl(
+        "View",
+        [
+          { value: "facets", label: "Overview + Facets" },
+          { value: "rates", label: "Rate Ranking" },
+          { value: "accel", label: "Acceleration" },
+          { value: "table", label: "Data Table" },
+        ],
+        state.view,
+        (v) => {
+          state.view = v;
+          syncUrl();
+          renderControls();
+          renderBody();
+        }
+      ),
+      segmentedControl(
+        "Series",
+        [
+          { value: "headline", label: "Headline (22)" },
+          { value: "evolving", label: "All evolving (80)" },
+          { value: "all", label: "All + controls (110)" },
+        ],
+        state.scope,
+        (v) => {
+          state.scope = v;
+          if (state.scope !== "all" && state.domain === "epidemiology") state.domain = "all";
+          syncUrl();
+          renderControls();
+          renderBody();
+        }
+      ),
+      selectControl("Domain", domOptions, state.domain, (v) => {
+        state.domain = v;
+        syncUrl();
+        renderBody();
+      }),
+    ];
+
+    if (state.view === "facets") {
+      items.push(
+        segmentedControl(
+          "Facet Y",
+          [
+            { value: "rel", label: "× Median (log)" },
+            { value: "native", label: "Native units" },
+          ],
+          state.ymode,
+          (v) => {
+            state.ymode = v;
+            syncUrl();
+            renderBody();
+          }
+        )
+      );
+    }
+
+    controlsHost.appendChild(el("div", { class: "cb-controls-bar" }, ...items));
+  }
+
+  function renderBody() {
+    bodyHost.innerHTML = "";
+    const curReturn = {
+      ...(state.view !== "facets" ? { view: state.view } : {}),
+      ...(state.scope !== "headline" ? { scope: state.scope } : {}),
+      ...(state.domain !== "all" ? { domain: state.domain } : {}),
+      ...(state.ymode !== "rel" ? { ymode: state.ymode } : {}),
+    };
+    const selected = getSelectedSeries();
+
+    if (state.view === "rates") {
+      bodyHost.appendChild(renderForecastSkillRateRanking(selected, fs.meta, scopeLabel(), curReturn));
+      return;
+    }
+
+    if (state.view === "accel") {
+      bodyHost.appendChild(renderForecastSkillAcceleration(selected, fs.meta, scopeLabel()));
+      return;
+    }
+
+    if (state.view === "table") {
+      bodyHost.append(
+        renderForecastSkillTable(selected, curReturn),
+        renderLineageDrawer(fs.meta, "forecast-skill")
+      );
+      return;
+    }
+
+    // Default: Overview + Domain-Grouped Facets
+    const summaryFrame = renderForecastSkillDomainSummary(selected, scopeLabel());
+    if (summaryFrame) bodyHost.appendChild(summaryFrame);
+
+    for (const dKey of FS_DOMAIN_ORDER) {
+      const members = selected.filter((s) => s.domain === dKey);
+      if (!members.length) continue;
+      const dom = FS_DOMAIN_META[dKey] || { label: dKey, color: SERIES_COLORS.primary };
+      const med = fsMedian(members.map((s) => s.rate_pct_yr));
+      const nSig = members.filter((s) => s.significant && s.rate_pct_yr < 0).length;
+      const cards = members.map((s) =>
+        makeForecastSkillFacetCard(s, fs.bySlug.get(s.slug) || [], state.ymode, curReturn)
+      );
+      bodyHost.appendChild(
+        renderFacetGroup({
+          title: dom.label,
+          subtitle: `${members.length} ${members.length === 1 ? "series" : "series"} · median ${fmtRateBadge(med)} · ${nSig} sig. improving · solid fit = |rate| > 2 SE · lower = better`,
+          gridClass: "facet-grid-3",
+          items: cards,
+        })
+      );
+    }
+
+    bodyHost.appendChild(renderLineageDrawer(fs.meta, "forecast-skill"));
+  }
+
+  renderControls();
+  renderBody();
+  container.append(controlsHost, bodyHost);
 }
 
 async function renderOtherTab(container, params) {
@@ -2037,7 +3059,7 @@ async function renderOtherTab(container, params) {
 export const curveBendingDashboard = {
   id: "curve-bending",
   label: "Curve-Bending",
-  description: "Real-world discovery, security, mathematical, algorithmic, and forecasting time-series.",
+  description: "Real-world discovery, security, mathematical, algorithmic, and forecast-error time-series.",
   defaultTab: "overview",
   tabs: [
     { id: "overview", label: "Overview", kind: "facet", render: renderOverviewTab },
@@ -2045,7 +3067,7 @@ export const curveBendingDashboard = {
     { id: "math-problems", label: "Math Problems", kind: "facet", render: renderMathProblemsTab },
     { id: "math-bounds", label: "Math Bounds", kind: "facet", render: renderMathBoundsTab },
     { id: "optimization", label: "Optimization", kind: "facet", render: renderOptimizationTab },
-    { id: "forecasts", label: "Forecasts", kind: "facet", render: renderForecastsTab },
+    { id: "forecast-error", aliases: ["forecasts"], label: "Forecast Error", kind: "facet", render: renderForecastErrorTab },
     { id: "other", label: "Other", kind: "facet", render: renderOtherTab },
   ],
 };

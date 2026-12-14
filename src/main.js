@@ -175,7 +175,10 @@ async function renderApp(route) {
   }
 
   const dashboard = findDashboard(route.dashboard) || findDashboard(DEFAULT_DASHBOARD_ID);
-  const tab = dashboard.tabs.find((t) => t.id === route.tab) || dashboard.tabs.find((t) => t.id === dashboard.defaultTab) || dashboard.tabs[0];
+  const tab =
+    dashboard.tabs.find((t) => t.id === route.tab || (Array.isArray(t.aliases) && t.aliases.includes(route.tab))) ||
+    dashboard.tabs.find((t) => t.id === dashboard.defaultTab) ||
+    dashboard.tabs[0];
 
   document.title = `${tab.label} · ${dashboard.label} · panelbeater`;
   appEl.innerHTML = "";
