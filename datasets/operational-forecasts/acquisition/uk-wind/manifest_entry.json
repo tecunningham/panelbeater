@@ -1,0 +1,80 @@
+[
+ {
+  "candidate": "UK wind: NESO WINDFOR national wind generation forecast (Elexon BMRS) vs FUELHH WIND metered outturn",
+  "status": "success",
+  "urls_attempted": [
+   "https://data.elexon.co.uk/bmrs/api/v1/datasets/WINDFOR/stream?publishDateTimeFrom=YYYY-MM-01T00:00:00Z&publishDateTimeTo=YYYY-MM-ddT23:59:59Z (HTTP 200, 130 monthly chunks)",
+   "https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELHH/stream?settlementDateFrom=...&settlementDateTo=...&fuelType=WIND (HTTP 200)",
+   "https://data.elexon.co.uk/bmrs/api/v1/datasets/AGWS/stream?publishDateTimeFrom=...&publishDateTimeTo=... (HTTP 200)",
+   "https://data.elexon.co.uk/swagger/v1/swagger.json (HTTP 200)",
+   "https://data.elexon.co.uk/bmrs/api/v1/swagger/v1/swagger.json (HTTP 404)"
+  ],
+  "coverage": "WINDFOR every published run 2016-03-01 03:30Z to 2026-12-14 18:30Z (25,981 runs, 1.31M prospective hourly values, leads 0.5-64 h; 41 days with no run). FUELHH WIND 2016-01-01 to 2026-12-14 (100 missing hours). Scored months 2016-03..2026-11.",
+  "files": ["data/windfor_runs_all.csv.gz", "data/hourly_outturn.csv.gz", "data/forecast_pairs.csv.gz", "data/monthly_errors.csv", "scripts/download.py", "scripts/build.py", "sources.json", "NOTES.md"],
+  "license": "BMRS data licence (Elexon) - attribution: Contains BMRS data (c) Elexon Limited copyright and database right 2026",
+  "access_requirements": "None (no API key). Raw API responses (~16 MB gz) not committed; regenerate with scripts/download.py.",
+  "failure_reason": null,
+  "next_steps": "Rebuild pre-Apr-2018 wind curtailment from Elexon BOALF/BOAV for wind BMUs; find NESO documentation of WINDFOR model changes; decide target (metered outturn vs outturn+curtailment) before scoring."
+ },
+ {
+  "candidate": "ukenergydata.co.uk EL-WINDFOR skill.json (monthly MAE/bias/SD/n by lead band)",
+  "status": "success",
+  "urls_attempted": [
+   "https://ukenergydata.co.uk/ (HTTP 308 -> https://www.ukenergydata.co.uk/)",
+   "https://www.ukenergydata.co.uk/assets/index-BsVQEE4H.js (HTTP 200; reveals /data/series base path)",
+   "https://www.ukenergydata.co.uk/data/series/el-windfor/skill.json (HTTP 200)",
+   "https://www.ukenergydata.co.uk/data/v1/el-windfor/skill.json (HTTP 404)",
+   "https://www.ukenergydata.co.uk/data/el-windfor/skill.json (HTTP 404)",
+   "https://www.ukenergydata.co.uk/data/series/el-windfor/latest.json (HTTP 404)"
+  ],
+  "coverage": "2016-03 to 2026-12 (Dec partial), 7 lead bands; generated 2026-12-14T03:47Z",
+  "files": ["raw/ukenergydata/skill.json", "raw/ukenergydata/skill.headers", "data/crosscheck_skill.csv"],
+  "license": "Derived from BMRS data (BMRS data licence, Elexon credited); no separate licence stated by site",
+  "access_requirements": "None",
+  "failure_reason": null,
+  "next_steps": "None needed: reproduced from Elexon raw within median 0.4 MW MAE; treat as secondary summary, not independent source."
+ },
+ {
+  "candidate": "NESO Historic Day Ahead Wind Forecasts (incentive forecast + transmission wind capacity)",
+  "status": "partial",
+  "urls_attempted": [
+   "https://api.neso.energy/api/3/action/package_show?id=day-ahead-wind-forecast (HTTP 200)",
+   "https://api.neso.energy/dataset/fbe3701d-1487-443e-abe9-47a6c01ecce2/resource/7524ec65-f782-4258-aaf8-5b926c17b966/download/7524ec65-f782-4258-aaf8-5b926c17b966-20261214084502.csv (HTTP 302 -> R2, 200)"
+  ],
+  "coverage": "Half-hourly 2018-04-16..2026-12-14, one vintage per target; 7,613 hourly rows have Forecast_Timestamp >= target (dropped). Capacity column appears stale 2020-mid 2023.",
+  "files": ["data/forecast_pairs.csv.gz (horizon_definition=neso_da_incentive_forecast)", "data/monthly_errors.csv", "data/capacity_monthly.csv"],
+  "license": "NESO Open Data Licence",
+  "access_requirements": "None; raw CSV (9.9 MB) not committed, fetch with scripts/fetch_other.py",
+  "failure_reason": "Issue timestamps unreliable for parts of 2023, 2025 and 2026; single vintage only.",
+  "next_steps": "Ask NESO whether Forecast_Timestamp was overwritten on re-upload."
+ },
+ {
+  "candidate": "Wind capacity over time (DESNZ Energy Trends 6.1; NESO embedded wind capacity)",
+  "status": "partial",
+  "urls_attempted": [
+   "https://www.gov.uk/government/statistics/energy-trends-section-6-renewables (HTTP 200)",
+   "https://assets.publishing.service.gov.uk/media/6aba724dfceb6fb3a65012d2/ET_6.1_SEP_26.xlsx (HTTP 200)",
+   "https://api.neso.energy/api/3/action/package_show?id=historic-demand-data (HTTP 200) + 11 yearly demanddata CSVs 2016-2026 (HTTP 302 -> 200)"
+  ],
+  "coverage": "DESNZ quarterly UK & NI wind capacity to 2026 Q2; NESO embedded wind capacity half-hourly 2016-01..2026-11. Transmission-connected capacity is approximated as DESNZ GB minus NESO embedded.",
+  "files": ["raw/desnz/ET_6.1_SEP_26.xlsx", "data/capacity_monthly.csv", "data/desnz_et61_quarterly_wind_capacity.csv"],
+  "license": "OGL v3 (DESNZ); NESO Open Data Licence",
+  "access_requirements": "None",
+  "failure_reason": "No official historical series of the exact WINDFOR/BM-metered fleet capacity; NESO embedded estimate updated infrequently.",
+  "next_steps": "Consider Elexon BMU registration history (generation capacity by BMU and effective date) for a fleet-matched capacity."
+ },
+ {
+  "candidate": "Wind curtailment (NESO Wind BOA Volumes)",
+  "status": "partial",
+  "urls_attempted": [
+   "https://api.neso.energy/api/3/action/package_show?id=wind-bmu-boa-volumes (HTTP 200) + 9 financial-year CSVs boa_data_2018_19..2026_27 (HTTP 302 -> 200)",
+   "https://api.neso.energy/api/3/action/package_show?id=constraint-breakdown (HTTP 200; not downloaded)"
+  ],
+  "coverage": "Per wind BMU per settlement period, 2018-04-01..2026 (current FY to date); aggregated to hourly national MW in data/hourly_outturn.csv.gz. Nothing before April 2018.",
+  "files": ["data/hourly_outturn.csv.gz (boa_wind_mw)", "data/monthly_errors.csv (mae/bias_vs_outturn_plus_curtailment_mw)"],
+  "license": "NESO Open Data Licence",
+  "access_requirements": "None; raw CSVs (55 MB) not committed, fetch with scripts/fetch_other.py",
+  "failure_reason": "Pre-2018-04 curtailment not available in this dataset.",
+  "next_steps": "Elexon BOALF/BOAV (/datasets/BOALF, /balancing/acceptances) for wind BMUs 2016-03..2018-03."
+ }
+]

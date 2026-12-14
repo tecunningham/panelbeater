@@ -1,0 +1,25 @@
+HTTP/1.1 200 Connection Established
+
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-methods: GET, HEAD, OPTIONS
+access-control-allow-origin: *
+age: 5
+cache-control: public, max-age=3600, must-revalidate
+content-disposition: inline; filename="skill.json"
+content-security-policy-report-only: default-src 'self'; script-src 'self' 'sha256-qYK5VN2F3mDC0nrkG37xXOzVZQsW2IVC9QpueUars6A=' 'sha256-MjigYIcVdyVzQAOnyL0MK+0L6pgT9F8VjqSPUQcI0Tk='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.carbonintensity.org.uk https://data.elexon.co.uk https://api.neso.energy https://api.octopus.energy https://formspree.io; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'self'; report-uri /api/csp-report
+content-type: application/json; charset=utf-8
+cross-origin-opener-policy: same-origin
+date: Mon, 14 Dec 2026 19:19:28 GMT
+etag: "6d17aad07c37c1eba4728d05f57018e4"
+last-modified: Mon, 14 Dec 2026 19:19:22 GMT
+permissions-policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-vercel-cache: HIT
+x-vercel-id: iad1::lqlw6-1797275968548-02fc8e6addcc
+content-length: 26419
+

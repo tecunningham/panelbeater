@@ -8,7 +8,8 @@ const id = "operational-forecasts";
 const names = {
   ISNE: "ISO New England", US7: "Seven grids · equal weights", CISO: "California ISO",
   ERCO: "ERCOT", MISO: "Midcontinent ISO", NYIS: "New York ISO", PJM: "PJM",
-  SWPP: "Southwest Power Pool", M: "NOAA · M-class flares", X: "NOAA · X-class flares",
+  SWPP: "Southwest Power Pool", WIND: "GB wind · vs metered output",
+  WIND_C: "GB wind · vs output + curtailment", M: "NOAA · M-class flares", X: "NOAA · X-class flares",
 };
 
 const fmt = n => Number(n.toPrecision(3)).toLocaleString("en-US", { maximumSignificantDigits: 3 });
@@ -22,6 +23,12 @@ const domains = [
     unit: "MAE, % of mean load",
   },
   {
+    title: "Renewable generation · day-ahead wind forecasts",
+    subtitle: "NESO WINDFOR run published before 12:00 London the day before, vs. Elexon metered GB wind, March 2016 – 2026",
+    series: ["WIND", "WIND_C"],
+    unit: "MAE, % of transmission-metered wind capacity",
+  },
+  {
     title: "Space weather · next-day solar flare probabilities",
     subtitle: "NOAA SWPC 24-hour M- and X-class flare probabilities vs. observed flares, 1996 – 2026",
     series: ["M", "X"],
@@ -29,8 +36,10 @@ const domains = [
   },
 ];
 
-// Known definitional breaks shown directly on the cards (see acquisition/eia930/NOTES.md).
+// Known definitional breaks and target choices shown directly on the cards (see acquisition/eia930/NOTES.md).
 const notes = {
+  WIND: "Curtailment growth since 2022 adds error the forecast does not target (bias up to +1.5 GW)",
+  WIND_C: "Curtailment data start April 2018: too short for a pre-2023 trend; no persistence baseline",
   US7: "Average includes the CISO and SWPP definitional breaks below",
   CISO: "Forecast increasingly below reported demand since 2022, possibly a storage/definition mismatch",
   SWPP: "Level break May 2025 (bias +2–6 GW), likely a reporting or footprint change",
@@ -109,7 +118,7 @@ function overview(data, meta, metric, onPick, onMetric) {
   const groups = domains.map(d => renderFacetGroup({
     title: d.title,
     subtitle: d.subtitle + " · " + (metric === "ratio" ? "error ÷ baseline" : d.unit),
-    items: d.series.filter(s => data.some(r => r.series === s)).map(s => {
+    items: d.series.filter(s => data.some(r => r.series === s && (metric !== "ratio" || r.ratio))).map(s => {
       const rows = data.filter(r => r.series === s);
       const solar = s === "M" || s === "X";
       const key = metric === "ratio" ? "ratio" : solar ? "raw" : "percent";
@@ -117,7 +126,7 @@ function overview(data, meta, metric, onPick, onMetric) {
       return renderFacetCard({
         title: names[s],
         subtitle: notes[s] || "",
-        badge: notes[s] && s !== "US7" ? "break" : "",
+        badge: notes[s] && ["CISO", "SWPP"].includes(s) ? "break" : "",
         badgeTone: "warn",
         footerLeft: rows[0].month + " – " + rows.at(-1).month + " · " + n.toLocaleString() + (solar ? " days" : " hours"),
         onClick: () => onPick(s),
@@ -194,10 +203,12 @@ export async function operationalView(params) {
     }
     const rows = data.filter(r => r.series === series);
     const solar = series === "M" || series === "X";
+    const wind = series.startsWith("WIND");
+    const hasRatio = rows.some(r => r.ratio);
     const fit = rows.some(r => r.raw_2023_trend);
     const cutoff = solar ? "2023" : year;
     const key = solar || units === "mw" ? "raw" : "percent";
-    const label = solar ? "Brier score" : units === "mw" ? "MAE (MW)" : "MAE (% of mean load)";
+    const label = solar ? "Brier score" : units === "mw" ? "MAE (MW)" : wind ? "MAE (% of wind capacity)" : "MAE (% of mean load)";
     const update = () => {
       replaceParams({ grid: series, cutoff: year, units, show: null });
       draw();
@@ -206,7 +217,7 @@ export async function operationalView(params) {
       el("button", { class: "cb-domain-link", type: "button", onclick: () => { series = null; draw(); } }, "← All series"),
       selectControl("Day ahead", Object.entries(names).map(([value, label]) => ({ value, label })),
         series, v => { series = v; update(); }),
-      !solar && segmentedControl("MAE", [{ value: "pct", label: "% of load" }, { value: "mw", label: "MW" }],
+      !solar && segmentedControl("MAE", [{ value: "pct", label: wind ? "% of capacity" : "% of load" }, { value: "mw", label: "MW" }],
         units, v => { units = v; update(); }),
       !solar && segmentedControl("Fit before", ["2023", "2026"], year, v => { year = v; update(); })
     );
@@ -216,7 +227,9 @@ export async function operationalView(params) {
     }).element;
     const baseline = solar
       ? "The reference probability uses the previous year’s flare frequency. Brier skill equals 1 minus the ratio. Months with zero reference loss have no ratio."
-      : "The baseline repeats demand at the same UTC hour one week earlier. Both errors use the same hours.";
+      : wind
+        ? "The baseline persists metered wind output from the last whole hour before the forecast was issued. Both errors use the same hours."
+        : "The baseline repeats demand at the same UTC hour one week earlier. Both errors use the same hours.";
     const last = rows.at(-1);
     const skill = solar && last.ratio ? " Latest Brier skill (" + last.month + ") is " + fmt(1 - last.ratio) + "." : "";
     const period = rows[0].month + " – " + rows.at(-1).month;
@@ -225,7 +238,7 @@ export async function operationalView(params) {
     host.replaceChildren(controls,
       notes[series] ? el("p", { class: "figure-caption" }, el("strong", {}, "Caution: "), notes[series] + ".") : null,
       el("p", { class: "figure-caption" },
-        el("strong", {}, period + " · " + n + (solar ? " matched days" : " matched grid hours")),
+        el("strong", {}, period + " · " + n + (solar ? " matched days" : wind ? " matched hours" : " matched grid hours")),
         " · Counts include dependent observations. Lower is better on both charts. ",
         fit ? "The dashed trend and shaded 95% prediction interval use only months before " + cutoff +
           ". A 12-observation block bootstrap accounts for serial dependence. Individual excursions don’t establish acceleration."
@@ -234,8 +247,10 @@ export async function operationalView(params) {
       el("div", { class: "facet-grid-2" },
         frame(key, label, "Monthly error", solar
           ? "Next-day probabilities scored against observed events. Both charts use logarithmic error scales because flare activity varies with the solar cycle."
-          : "Mean absolute difference between day-ahead demand forecasts and actual demand. Percentage MAE divides by that month’s mean demand."),
-        frame("ratio", "Error / baseline", "Relative error", "Below 1 beats the baseline. " + baseline + skill)
+          : wind
+            ? "Mean absolute difference between the day-ahead NESO wind forecast and " + (series === "WIND_C" ? "metered output plus curtailed wind." : "metered output.") + " Percentage MAE divides by transmission-metered wind capacity (DESNZ total minus NESO embedded estimate)."
+            : "Mean absolute difference between day-ahead demand forecasts and actual demand. Percentage MAE divides by that month’s mean demand."),
+        hasRatio && frame("ratio", "Error / baseline", "Relative error", "Below 1 beats the baseline. " + baseline + skill)
       )
     );
   }

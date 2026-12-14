@@ -44,6 +44,25 @@ def demand():
     return monthly
 
 
+def wind():
+    """NESO WINDFOR day-ahead (latest run before 12:00 London on D-1) vs Elexon metered wind
+    (acquisition/uk-wind). WIND scores metered outturn; WIND_C scores outturn plus NESO wind
+    curtailment (BOA volumes, from 2018-04), the unconstrained quantity the forecast targets."""
+    monthly = defaultdict(dict)
+    with (ROOT / "acquisition" / "uk-wind" / "data" / "monthly_errors.csv").open() as f:
+        for r in csv.DictReader(f):
+            if r["horizon"] != "day_ahead_noon_gate_london" or int(r["n"]) < 0.9 * 24 * days(r["month"]):
+                continue
+            cap = float(r["capacity_mw"])
+            mae = float(r["mae_mw"])
+            monthly["WIND"][r["month"]] = (int(r["n"]), mae, float(r["persistence_mae_mw"]),
+                                           100 * mae / cap, float(r["ratio_mae_to_persistence"]))
+            if r["mae_vs_outturn_plus_curtailment_mw"] and int(r["n_curtail_adj"] or 0) >= 0.9 * 24 * days(r["month"]):
+                adj = float(r["mae_vs_outturn_plus_curtailment_mw"])
+                monthly["WIND_C"][r["month"]] = (int(r["n_curtail_adj"]), adj, None, 100 * adj / cap, None)
+    return monthly
+
+
 def days(month):
     return calendar.monthrange(*map(int, month.split("-")))[1]
 
@@ -115,7 +134,7 @@ def build(out_dir):
         writer.writerow(["series", "month", "n", "raw", "baseline", "percent", "ratio"] +
                         [f"{metric}_{year}_{stat}" for metric in ("raw", "percent", "ratio")
                          for year in (2023, 2026) for stat in ("trend", "low", "high")])
-        for name, records in sorted({**demand(), **solar()}.items()):
+        for name, records in sorted({**demand(), **solar(), **wind()}.items()):
             months = sorted(records)
             times = [12*int(m[:4])+int(m[5:])-1 for m in months]
             fits = [interval([(x, records[m][i]) for x, m in zip(times, months)], year*12)

@@ -2269,19 +2269,20 @@
     },
     {
       "id": "operational-forecasts",
-      "title": "Day-ahead US electricity demand and solar flare verification",
+      "title": "Day-ahead US electricity demand, GB wind generation and solar flare verification",
       "short_title": "Operational forecasts",
       "metric": "Monthly matched MAE or Brier score and loss relative to a fixed forecasting rule",
-      "unit": "MW, % of load, Brier score or ratio",
+      "unit": "MW, % of load or wind capacity, Brier score or ratio",
       "cadence": "monthly",
-      "coverage": "Seven major US grids (EIA-930) July 2015–November 2026; NOAA SWPC M/X flare forecasts 1996–2026 (replication through 2024, new SWPC parse 2025–26)",
+      "coverage": "Seven major US grids (EIA-930) July 2015–November 2026; GB day-ahead wind (NESO WINDFOR via Elexon) March 2016–November 2026; NOAA SWPC M/X flare forecasts 1996–2026 (replication through 2024, new SWPC parse 2025–26)",
       "as_of": "2026-12-14",
-      "source_name": "U.S. EIA Form EIA-930; NOAA SWPC",
+      "source_name": "U.S. EIA Form EIA-930; NESO/Elexon BMRS; NOAA SWPC",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/operational-forecasts/sources",
-      "citation": "U.S. Energy Information Administration, Form EIA-930 six-month BALANCE files (retrieved 2026-12-14). NOAA SWPC RSGA reports and event lists via NCEI; 1996–2024 via ML-Space-Weather/solar_flare_verification (Zenodo 10.5281/zenodo.16620803, CC-BY-4.0).",
-      "license": "US federal observations and forecasts. See individual upstream archives for compilation terms.",
+      "citation": "U.S. Energy Information Administration, Form EIA-930 six-month BALANCE files (retrieved 2026-12-14). NOAA SWPC RSGA reports and event lists via NCEI; 1996–2024 via ML-Space-Weather/solar_flare_verification (Zenodo 10.5281/zenodo.16620803, CC-BY-4.0). NESO WINDFOR and FUELHH via Elexon Insights API (BMRS), DESNZ Energy Trends 6.1, NESO wind BOA volumes (retrieved 2026-12-14).",
+      "license": "US federal observations and forecasts. See individual upstream archives for compilation terms. Elexon BMRS data under the Elexon BMRS Data License; NESO data under the NESO Open Data Licence; DESNZ under OGL v3.",
       "description": [
         "Grid operators publish next-day demand forecasts, reported to EIA on Form EIA-930. Each scored hour has positive demand, forecast and demand at the same UTC hour seven days earlier. Percentage error divides monthly MAE by mean demand on those hours. CISO (2022 onward) and SWPP (May 2025 onward) show level breaks consistent with definitional changes.",
+        "NESO publishes GB wind generation forecasts (WINDFOR) several times a day. The day-ahead series takes the latest run published before 12:00 London time on the previous day and scores it against Elexon metered wind output, or against output plus NESO-reported curtailment, which is closer to the unconstrained quantity being forecast. Percentage MAE divides by transmission-metered wind capacity.",
         "NOAA issues probabilities for M and X flares. Each 24-hour probability is scored against the following calendar day. The comparison probability is the observed frequency in the 365 days before issue, requiring 350 recorded days."
       ],
       "method": "Require 90% matched coverage per UTC month. Average each metric across all seven operators with equal weights only in common months. Fit log error on calendar month before January 2023 or 2026 with at least 60 positive months. Approximate pointwise 95% prediction intervals use 1,000 circular 12-observation residual block resamples, refitted trends and a sampled residual for each future month. Aggregation precedes fitting so shared shocks are retained.",
@@ -2326,8 +2327,8 @@
             "ratio_2026_low",
             "ratio_2026_high"
           ],
-          "rows": 1757,
-          "bytes": 190046
+          "rows": 1985,
+          "bytes": 210472
         }
       ],
       "pipeline": {
