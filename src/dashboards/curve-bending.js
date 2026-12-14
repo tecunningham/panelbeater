@@ -100,6 +100,7 @@ async function loadDiscoveryBundle() {
       slug: r.slug,
       category: r.category,
       subseries: r.subseries,
+      date: r.date || "",
       year: Number(r.year_dec),
       value: Number(r.value),
       status: r.status || "confirmed",
@@ -145,15 +146,21 @@ async function loadTaoBoundsBundle() {
       use_log_y: r.use_log_y === "true",
       tao_url: r.tao_url,
     })),
-    loadCsv("math-bounds-tao", "bounds.csv", (r) => ({
-      constant_id: r.constant_id,
-      side: r.side || "upper",
-      year: r.year === "" ? NaN : Number(r.year),
-      value: Number(r.value),
-      is_starred: r.is_starred === "true",
-      is_trivial: r.is_trivial === "true",
-      reference: r.reference || "",
-    })),
+    loadCsv("math-bounds-tao", "bounds.csv", (r) => {
+      const intYear = r.year === "" ? NaN : Number(r.year);
+      const ydec = r.year_dec === "" || r.year_dec === undefined ? intYear : Number(r.year_dec);
+      return {
+        constant_id: r.constant_id,
+        side: r.side || "upper",
+        year: ydec,
+        int_year: intYear,
+        date: r.date || (r.year ? String(r.year) : ""),
+        value: Number(r.value),
+        is_starred: r.is_starred === "true",
+        is_trivial: r.is_trivial === "true",
+        reference: r.reference || "",
+      };
+    }),
   ]);
   const byId = new Map();
   for (const b of boundRows) {
@@ -363,9 +370,8 @@ function fmtYearDecLabel(y) {
   if (!Number.isFinite(y)) return "—";
   const yr = Math.floor(y);
   const frac = y - yr;
-  if (frac < 0.01) return String(yr);
-  const mo = Math.min(12, Math.max(1, Math.floor(frac * 12) + 1));
-  return `${yr}-${String(mo).padStart(2, "0")}`;
+  if (frac < 0.002) return String(yr);
+  return yearDecToDate(y).toISOString().slice(0, 10);
 }
 
 function renderUnifiedFacetPlot({
@@ -597,13 +603,13 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
         points: confirmed.map((p) => ({
           x: p.year,
           y: p.value,
-          tip: `${cardTitle}\nDate: ${fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`,
+          tip: `${cardTitle}\nDate: ${p.date || fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`,
         })),
         unconfirmedPoints: unconfirmed.map((p) => ({
           x: p.year,
           y: p.value,
           unconfirmed: true,
-          tip: `${cardTitle} (unconfirmed*)\nDate: ${fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}*${p.note ? `\n${p.note}` : ""}`,
+          tip: `${cardTitle} (unconfirmed*)\nDate: ${p.date || fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}*${p.note ? `\n${p.note}` : ""}`,
         })),
         isDate: false,
         curveType,
@@ -788,7 +794,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
             fill: (d) => (d.year >= 2026 ? COLOR_2026 : d.subseries === subs[0] ? SERIES_COLORS.primary : SERIES_COLORS.secondary),
             r: confirmedPts.length <= 60 ? 3.8 : 2.3,
             tip: true,
-            title: (d) => `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nYear: ${fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}`,
+            title: (d) => `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}`,
           }),
           activeUnconf.length
             ? Plot.dot(activeUnconf, {
@@ -800,7 +806,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
                 r: 5.0,
                 tip: true,
                 title: (d) =>
-                  `${smeta.title} — Unconfirmed (serious*)\nDate: ${fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}*${d.note ? `\n${d.note}` : ""}`,
+                  `${smeta.title} — Unconfirmed (serious*)\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}*${d.note ? `\n${d.note}` : ""}`,
               })
             : null,
         ].filter(Boolean),
@@ -819,7 +825,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           el(
             "div",
             { class: "annot-item" },
-            el("strong", {}, `${fmtYearDecLabel(u.year)} → ${fmtCompactVal(u.value)}* (unconfirmed):`),
+            el("strong", {}, `${u.date || fmtYearDecLabel(u.year)} → ${fmtCompactVal(u.value)}* (unconfirmed):`),
             el("span", {}, u.note || "Pending formal verification / ratification.")
           )
         )
@@ -940,17 +946,18 @@ function buildTaoSideLadder(rows, side, includeStarred) {
   const trivRow = sideRows.find((r) => r.is_trivial) || null;
   const dated = sideRows.filter((r) => !r.is_trivial && Number.isFinite(r.year) && (includeStarred || !r.is_starred));
 
-  const byYr = new Map();
+  const byT = new Map();
   for (const r of dated) {
-    const prev = byYr.get(r.year);
+    const tkey = Math.round(r.year * 1e6);
+    const prev = byT.get(tkey);
     if (!prev || (dir === "down" ? r.value < prev.value : r.value > prev.value)) {
-      byYr.set(r.year, r);
+      byT.set(tkey, r);
     }
   }
   const ladder = [];
   let best = dir === "down" ? Infinity : -Infinity;
-  for (const yr of Array.from(byYr.keys()).sort((a, b) => a - b)) {
-    const r = byYr.get(yr);
+  for (const tkey of Array.from(byT.keys()).sort((a, b) => a - b)) {
+    const r = byT.get(tkey);
     if (dir === "down" ? r.value < best : r.value > best) {
       best = r.value;
       ladder.push(r);
@@ -980,7 +987,7 @@ function buildTaoDualData(cmeta, allRows, includeStarred) {
       pts.push({ year: xStart, value: startVal, synthetic: pre.length === 0 });
     }
     for (const r of inWin) {
-      pts.push({ year: r.year, value: r.value, ref: r.reference, is_starred: r.is_starred, synthetic: false });
+      pts.push({ year: r.year, date: r.date, value: r.value, ref: r.reference, is_starred: r.is_starred, synthetic: false });
     }
     if (pts.length) {
       const last = pts[pts.length - 1];
@@ -994,7 +1001,8 @@ function buildTaoDualData(cmeta, allRows, includeStarred) {
     const isConstantOnly = dots.length === 0 && startVal !== null;
     const latestVal = pts.length ? pts[pts.length - 1].value : null;
     const latestYear = ladder.length ? ladder[ladder.length - 1].year : null;
-    return { pts, dots, has2026Update, isConstantOnly, latestVal, latestYear, trivRow };
+    const latestDate = ladder.length ? ladder[ladder.length - 1].date || fmtYearDecLabel(ladder[ladder.length - 1].year) : null;
+    return { pts, dots, has2026Update, isConstantOnly, latestVal, latestYear, latestDate, trivRow };
   }
 
   const upPath = buildPath(up.ladder, up.trivRow);
@@ -1093,13 +1101,17 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = true) {
   const nUp = dual.up.dots.length;
   const nLo = dual.lo.dots.length;
   const latestYr = Math.max(dual.up.latestYear || 0, dual.lo.latestYear || 0) || cmeta.latest_verified_year;
+  const latestDateStr =
+    (dual.up.latestYear || 0) >= (dual.lo.latestYear || 0)
+      ? dual.up.latestDate || String(Math.floor(latestYr))
+      : dual.lo.latestDate || String(Math.floor(latestYr));
 
   return renderFacetCard({
     title: cmeta.title,
     subtitle: `${cmeta.subtitle}${useLog ? " (log Y)" : ""}`,
     badge: fmtTaoBracketBadge(dual.lo.latestVal, dual.up.latestVal, hasStarLatest),
     badgeTone: latestYr >= 2026 ? "live" : "",
-    footerLeft: `C_${cmeta.constant_id} · ↓${nUp} / ↑${nLo} records · ${cmeta.first_year}–${latestYr}${hasStarLatest ? " (*unconf.)" : ""}`,
+    footerLeft: `C_${cmeta.constant_id} · ↓${nUp} / ↑${nLo} · ${cmeta.first_year}–${latestDateStr}${hasStarLatest ? " (*)" : ""}`,
     footerRight: "Zoom →",
     onClick: () =>
       navigate("curve-bending", "math-bounds", {
@@ -1118,14 +1130,14 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = true) {
           value: r.value,
           sideLabel: "Upper bound",
           col: r.year >= 2026 || r.is_starred ? COLOR_2026 : COLOR_UPPER_BOUND,
-          tip: `${cmeta.title} (C_${cmeta.constant_id})\nUpper bound (${r.year}): ${r.value}${r.is_starred ? "* (unconfirmed / minimal verification)" : ""}\nRef: ${r.reference || "—"}`,
+          tip: `${cmeta.title} (C_${cmeta.constant_id})\nUpper bound (${r.date || fmtYearDecLabel(r.year)}): ${r.value}${r.is_starred ? "* (unconfirmed / minimal verification)" : ""}\nRef: ${r.reference || "—"}`,
         })),
         ...dual.lo.dots.map((r) => ({
           year: r.year,
           value: r.value,
           sideLabel: "Lower bound",
           col: r.year >= 2026 || r.is_starred ? COLOR_2026 : COLOR_LOWER_BOUND,
-          tip: `${cmeta.title} (C_${cmeta.constant_id})\nLower bound (${r.year}): ${r.value}${r.is_starred ? "* (unconfirmed / minimal verification)" : ""}\nRef: ${r.reference || "—"}`,
+          tip: `${cmeta.title} (C_${cmeta.constant_id})\nLower bound (${r.date || fmtYearDecLabel(r.year)}): ${r.value}${r.is_starred ? "* (unconfirmed / minimal verification)" : ""}\nRef: ${r.reference || "—"}`,
         })),
       ];
 
@@ -1308,6 +1320,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
   const initialDual = buildTaoDualData(cmeta, allRows, includeStarred);
   let useLog = params.scale ? params.scale === "log" && initialDual.canLog : cmeta.use_log_y && initialDual.canLog;
   let redraw = () => {};
+  let updateRecentStrip = () => {};
 
   const sync = () => {
     replaceParams({
@@ -1316,6 +1329,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
       scale: useLog === (cmeta.use_log_y && initialDual.canLog) ? "" : useLog ? "log" : "linear",
     });
     redraw();
+    updateRecentStrip();
   };
 
   const controls = [];
@@ -1388,17 +1402,22 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
       const upStarTail = buildTaoStarredTail(dual.upVer.pts, dual.up.pts, upStarDots);
       const loStarTail = buildTaoStarredTail(dual.loVer.pts, dual.lo.pts, loStarDots);
 
+      const converged =
+        Number.isFinite(dual.up.latestVal) &&
+        Number.isFinite(dual.lo.latestVal) &&
+        Math.abs(dual.up.latestVal - dual.lo.latestVal) <= 1e-9;
       const endLabels = [];
       if (Number.isFinite(dual.up.latestVal)) {
+        const star = upStarDots.length || (converged && loStarDots.length) ? "*" : "";
         endLabels.push({
           year: dual.xEnd,
           value: dual.up.latestVal,
-          txt: `Upper: ${fmtCompactVal(dual.up.latestVal)}${upStarDots.length ? "*" : ""}`,
-          col: dual.up.has2026Update || upStarDots.length ? COLOR_2026 : COLOR_UPPER_BOUND,
+          txt: converged ? `= ${fmtCompactVal(dual.up.latestVal)}${star}` : `Upper: ${fmtCompactVal(dual.up.latestVal)}${star}`,
+          col: dual.up.has2026Update || upStarDots.length || (converged && loStarDots.length) ? COLOR_2026 : COLOR_UPPER_BOUND,
           dy: -9,
         });
       }
-      if (Number.isFinite(dual.lo.latestVal) && Math.abs((dual.up.latestVal ?? NaN) - dual.lo.latestVal) > 1e-9) {
+      if (Number.isFinite(dual.lo.latestVal) && !converged) {
         endLabels.push({
           year: dual.xEnd,
           value: dual.lo.latestVal,
@@ -1492,7 +1511,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
             r: 4.3,
             tip: true,
             title: (d) =>
-              `${cmeta.title} (C_${cmeta.constant_id}) — Upper bound\nYear: ${d.year}\nBound: ${d.value}\nRef: ${d.reference || "—"}`,
+              `${cmeta.title} (C_${cmeta.constant_id}) — Upper bound\nDate: ${d.date || fmtYearDecLabel(d.year)}\nBound: ${d.value}\nRef: ${d.reference || "—"}`,
           }),
           Plot.dot(loVerDots, {
             x: "year",
@@ -1503,7 +1522,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
             r: 4.3,
             tip: true,
             title: (d) =>
-              `${cmeta.title} (C_${cmeta.constant_id}) — Lower bound\nYear: ${d.year}\nBound: ${d.value}\nRef: ${d.reference || "—"}`,
+              `${cmeta.title} (C_${cmeta.constant_id}) — Lower bound\nDate: ${d.date || fmtYearDecLabel(d.year)}\nBound: ${d.value}\nRef: ${d.reference || "—"}`,
           }),
           upStarDots.length || loStarDots.length
             ? Plot.dot([...upStarDots, ...loStarDots], {
@@ -1515,7 +1534,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
                 r: 4.8,
                 tip: true,
                 title: (d) =>
-                  `${cmeta.title} (C_${cmeta.constant_id}) — ${d.side === "upper" ? "Upper" : "Lower"} bound (* unconfirmed / minimal verification)\nYear: ${d.year}\nBound: ${d.value}*\nRef: ${d.reference || "—"}`,
+                  `${cmeta.title} (C_${cmeta.constant_id}) — ${d.side === "upper" ? "Upper" : "Lower"} bound (* unconfirmed / minimal verification)\nDate: ${d.date || fmtYearDecLabel(d.year)}\nBound: ${d.value}*\nRef: ${d.reference || "—"}`,
               })
             : null,
           ...endLabels.map((lbl) =>
@@ -1523,7 +1542,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
               x: "year",
               y: "value",
               text: "txt",
-              dx: -4,
+              dx: -10,
               dy: lbl.dy,
               textAnchor: "end",
               fontSize: 10.5,
@@ -1541,6 +1560,37 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
 
   redraw = zoom.redraw;
   container.appendChild(zoom.element);
+
+  const recentStripEl = el("div", { class: "annot-strip", style: { marginTop: "10px" } });
+  container.appendChild(recentStripEl);
+  updateRecentStrip = () => {
+    const curDual = buildTaoDualData(cmeta, allRows, includeStarred);
+    const recent2026 = [...curDual.up.dots, ...curDual.lo.dots]
+      .filter((d) => d.year >= CUT_YEAR_2026)
+      .sort((a, b) => a.year - b.year);
+    recentStripEl.innerHTML = "";
+    if (!recent2026.length) {
+      recentStripEl.style.display = "none";
+      return;
+    }
+    recentStripEl.style.display = "";
+    const shown = recent2026.length > 10 ? recent2026.slice(-10) : recent2026;
+    for (const d of shown) {
+      recentStripEl.appendChild(
+        el(
+          "div",
+          { class: "annot-item" },
+          el(
+            "strong",
+            {},
+            `${d.date || fmtYearDecLabel(d.year)} · ${d.side === "upper" ? "Upper ≤" : "Lower ≥"} ${d.value}${d.is_starred ? "* (unconfirmed)" : ""}:`
+          ),
+          el("span", {}, d.reference || "—")
+        )
+      );
+    }
+  };
+  updateRecentStrip();
 }
 
 function makeCurlFacetCard(curlCum) {
@@ -1551,7 +1601,7 @@ function makeCurlFacetCard(curlCum) {
     subtitle: "Cumulative disclosed curl advisories since 2014",
     badge: `${latestCurl.cum_total} total`,
     badgeTone: "live",
-    footerLeft: "cyber-curl · 2026-10",
+    footerLeft: `cyber-curl · ${latestCurl.quarter}`,
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", "cyber", { series: "curl" }),
     renderPlot: (width) =>
@@ -1560,7 +1610,7 @@ function makeCurlFacetCard(curlCum) {
         points: curlRecent.map((d) => ({
           x: d.date,
           y: d.cum_total,
-          tip: `curl advisories (${d.quarter})\nCumulative: ${d.cum_total} (+${d.total} in qtr · AI: ${d.ai})`,
+          tip: `curl advisories (${d.quarter})\nCumulative: ${d.cum_total} (+${d.total} in qtr · AI: ${d.ai_attributed})`,
         })),
         isDate: true,
         curveType: "linear",
@@ -1575,7 +1625,7 @@ function makeErdosSolvedCard(erdosRows) {
     subtitle: "Resolved out of the fixed 992-problem Aug 2025 cohort",
     badge: `${latestErdos.fixed_solved} / ${latestErdos.fixed_cohort_total}`,
     badgeTone: "live",
-    footerLeft: `+${latestErdos.fixed_newly_solved} since Aug 2025`,
+    footerLeft: `+${latestErdos.fixed_newly_solved} since Aug 2025 · ${latestErdos.dateStr}`,
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", "math-problems", { series: "erdos" }),
     renderPlot: (width) =>
@@ -1599,7 +1649,7 @@ function makeErdosLeanCard(erdosRows) {
     subtitle: "Lean-formalized statements in the fixed 992-problem cohort",
     badge: `${latestErdos.fixed_lean_formalized} (${Math.round((100 * latestErdos.fixed_lean_formalized) / latestErdos.fixed_cohort_total)}%)`,
     badgeTone: "live",
-    footerLeft: "math-erdos · 2026-12",
+    footerLeft: `math-erdos · ${latestErdos.dateStr}`,
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", "math-problems", { series: "erdos" }),
     renderPlot: (width) =>
@@ -1623,7 +1673,7 @@ function makeNanogptFacetCard(nanoAccepted) {
     subtitle: "Training speedup vs May 2024 baseline on 8×H100 (log ↑)",
     badge: `${latestNano.speedup.toFixed(1)}×`,
     badgeTone: "live",
-    footerLeft: "algorithms-nanogpt · 2026-12",
+    footerLeft: `algorithms-nanogpt · ${latestNano.dateStr}`,
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", "optimization", { series: "nanogpt" }),
     renderPlot: (width) =>
@@ -1667,7 +1717,7 @@ function makeForecastOverviewCard(fs, slug, title, subtitle) {
         points: pts.map((p) => ({
           x: p.t,
           y: p.y,
-          tip: `${title || sm.short}\nPeriod: ${p.label || Math.round(p.t)}\nError: ${fmtCompactVal(p.y)} (${sm.unit})\nTrend: ${fmtRateBadge(sm.rate_pct_yr, sm.significant)} ± ${Number.isFinite(sm.rate_se) ? sm.rate_se.toFixed(1) : "—"}`,
+          tip: `${title || sm.short}\nPeriod: ${p.label || fmtYearDecLabel(p.t)}\nError: ${fmtCompactVal(p.y)} (${sm.unit})\nTrend: ${fmtRateBadge(sm.rate_pct_yr, sm.significant)} ± ${Number.isFinite(sm.rate_se) ? sm.rate_se.toFixed(1) : "—"}`,
         })),
         isDate: false,
         curveType: "linear",

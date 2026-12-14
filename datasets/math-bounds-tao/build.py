@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from datetime import datetime, timezone
 import json
 import math
 import re
@@ -21,6 +22,31 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+MONTH_MAP = {
+    "jan": 1, "january": 1,
+    "feb": 2, "february": 2,
+    "mar": 3, "march": 3,
+    "apr": 4, "april": 4,
+    "may": 5,
+    "jun": 6, "june": 6,
+    "jul": 7, "july": 7,
+    "aug": 8, "august": 8,
+    "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10,
+    "nov": 11, "november": 11,
+    "dec": 12, "december": 12,
+}
+_MONTH_PAT = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+_RE_ISO_YMD = re.compile(r"(?<!\d)(1[789]\d{2}|20[0-2]\d)-(\d{2})-(\d{2})(?!\d)")
+_RE_SLASH_YMD = re.compile(r"(?<!\d)(1[789]\d{2}|20[0-2]\d)/(\d{2})/(\d{2})(?!\d)")
+_RE_DMY = re.compile(rf"(?<!\d)(\d{{1,2}})\s+({_MONTH_PAT})\.?,?\s+(1[789]\d{{2}}|20[0-2]\d)(?!\d)", re.I)
+_RE_MDY = re.compile(rf"\b({_MONTH_PAT})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(1[789]\d{{2}}|20[0-2]\d)(?!\d)", re.I)
+_RE_MDY_DASH = re.compile(rf"\b({_MONTH_PAT})-(\d{{1,2}})-(1[789]\d{{2}}|20[0-2]\d)(?!\d)", re.I)
+_RE_ARXIV_NEW = re.compile(r"(?:arXiv[:\s]+|arxiv\.org/(?:abs|pdf|html)/)(\d{2})(\d{2})\.\d{4,5}", re.I)
+_RE_ARXIV_OLD = re.compile(r"(?:arXiv[:\s]+|arxiv\.org/(?:abs|pdf|html)/)[a-z\-]+/(\d{2})(\d{2})\d{3}", re.I)
+_RE_MY = re.compile(rf"\b({_MONTH_PAT})\.?,?\s+(1[789]\d{{2}}|20[0-2]\d)(?!\d)", re.I)
+_RE_ISO_YM = re.compile(r"(?<!\d)(1[789]\d{2}|20[0-2]\d)-(\d{2})(?![-\d])")
 
 EXCLUDED_ROW = re.compile(
     r"(?<!un)\bconditional\s+(?:on|upon)\b"
@@ -142,6 +168,159 @@ def parse_bound_value(expr: str) -> Decimal | None:
     return paren_val
 
 
+def parse_ref_section(md_text: str) -> dict[str, str]:
+    """Map bibliography citation keys to their reference bullet text.
+
+    Restricts scanning to the `## References` / `## Bibliography` section (stopping
+    at any subsequent `## ` heading such as AI-disclosure notes) and anchors keys to
+    the start of list items so downstream footnotes never overwrite citation entries.
+    """
+    m = re.search(r"^##\s+(?:References|Bibliography)\b.*$", md_text, flags=re.M | re.I)
+    if not m:
+        return {}
+    tail = md_text[m.end():]
+    next_h = re.search(r"^##\s+", tail, flags=re.M)
+    sec = tail[: next_h.start()] if next_h else tail
+
+    refs: dict[str, str] = {}
+    cur_key: str | None = None
+    bullet_re = re.compile(r"^\s*[-*]\s*(?:<a[^>]*></a>\s*)?(?:\*\*)?\[([A-Za-z0-9_\-]+)\](?:\*\*)?")
+    linkdef_re = re.compile(r"^\s*\[([A-Za-z0-9_\-]+)\]:\s*")
+    for line in sec.splitlines():
+        bm = bullet_re.match(line) or linkdef_re.match(line)
+        if bm:
+            cur_key = bm.group(1)
+            if cur_key not in refs:
+                refs[cur_key] = line.strip()
+        elif cur_key and line.strip() and not line.lstrip().startswith("#"):
+            refs[cur_key] = refs[cur_key] + " " + line.strip()
+    return refs
+
+
+def _valid_ymd(y: int, m: int, d: int) -> bool:
+    if not (1 <= m <= 12 and 1 <= d <= 31):
+        return False
+    try:
+        datetime(y, m, d, tzinfo=timezone.utc)
+        return True
+    except ValueError:
+        return False
+
+
+def extract_date_from_text(text: str, expected_year: int) -> tuple[str, int] | None:
+    """Extract the most precise date matching `expected_year` from `text`.
+
+    Returns `(date_str, precision)` where precision is 3 for YYYY-MM-DD and 2 for YYYY-MM,
+    or None if no month/day-level date matching `expected_year` is present.
+    """
+    if not text:
+        return None
+
+    # Precision 3: exact YYYY-MM-DD
+    for pat in (_RE_ISO_YMD, _RE_SLASH_YMD):
+        for m in pat.finditer(text):
+            y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            if y == expected_year and _valid_ymd(y, mo, d):
+                return f"{y:04d}-{mo:02d}-{d:02d}", 3
+
+    for m in _RE_DMY.finditer(text):
+        d, mo_s, y = int(m.group(1)), m.group(2).lower(), int(m.group(3))
+        mo = MONTH_MAP.get(mo_s)
+        if mo and y == expected_year and _valid_ymd(y, mo, d):
+            return f"{y:04d}-{mo:02d}-{d:02d}", 3
+
+    for pat in (_RE_MDY, _RE_MDY_DASH):
+        for m in pat.finditer(text):
+            mo_s, d, y = m.group(1).lower(), int(m.group(2)), int(m.group(3))
+            mo = MONTH_MAP.get(mo_s)
+            if mo and y == expected_year and _valid_ymd(y, mo, d):
+                return f"{y:04d}-{mo:02d}-{d:02d}", 3
+
+    # Precision 2: YYYY-MM (arXiv IDs or Month YYYY)
+    for m in _RE_ARXIV_NEW.finditer(text):
+        yy, mo = int(m.group(1)), int(m.group(2))
+        y = 2000 + yy
+        if y == expected_year and 1 <= mo <= 12:
+            return f"{y:04d}-{mo:02d}", 2
+
+    for m in _RE_ARXIV_OLD.finditer(text):
+        yy, mo = int(m.group(1)), int(m.group(2))
+        y = 1900 + yy if yy >= 90 else 2000 + yy
+        if y == expected_year and 1 <= mo <= 12:
+            return f"{y:04d}-{mo:02d}", 2
+
+    for m in _RE_MY.finditer(text):
+        mo_s, y = m.group(1).lower(), int(m.group(2))
+        mo = MONTH_MAP.get(mo_s)
+        if mo and y == expected_year:
+            return f"{y:04d}-{mo:02d}", 2
+
+    for m in _RE_ISO_YM.finditer(text):
+        y, mo = int(m.group(1)), int(m.group(2))
+        if y == expected_year and 1 <= mo <= 12:
+            return f"{y:04d}-{mo:02d}", 2
+
+    return None
+
+
+def date_str_to_year_dec(date_str: str) -> float:
+    parts = date_str.split("-")
+    y = int(parts[0])
+    if len(parts) == 3:
+        m, d = int(parts[1]), int(parts[2])
+        start = datetime(y, 1, 1, tzinfo=timezone.utc)
+        end = datetime(y + 1, 1, 1, tzinfo=timezone.utc)
+        dt = datetime(y, m, d, tzinfo=timezone.utc)
+        return y + (dt - start).total_seconds() / (end - start).total_seconds()
+    if len(parts) == 2:
+        m = int(parts[1])
+        return y + (m - 0.5) / 12.0
+    return float(y)
+
+
+def fmt_year_dec(v: float) -> str:
+    s = f"{float(v):.6f}".rstrip("0").rstrip(".")
+    return s or "0"
+
+
+def load_exact_date_overrides() -> list[dict]:
+    p = HERE / "sources/exact_dates.json"
+    if not p.is_file():
+        return []
+    return json.loads(p.read_text(encoding="utf-8")).get("overrides", [])
+
+
+def resolve_row_date(
+    cid: str,
+    side: str,
+    yr: int,
+    rcell: str,
+    ccell: str,
+    ref_clean: str,
+    ref_map: dict[str, str],
+    overrides: list[dict],
+) -> str:
+    for ov in overrides:
+        if ov.get("constant_id") == cid and ov.get("side") == side:
+            sub = ov.get("ref_substring", "")
+            if sub and (sub in ref_clean or sub in rcell):
+                return str(ov["date"])
+
+    candidates: list[str] = [rcell, ccell]
+    for k in re.findall(r"\[([A-Za-z0-9_\-]+)\]", rcell):
+        if k in ref_map:
+            candidates.append(ref_map[k])
+
+    best: tuple[str, int] | None = None
+    for cand in candidates:
+        found = extract_date_from_text(cand, yr)
+        if found is not None and (best is None or found[1] > best[1]):
+            best = found
+            if best[1] == 3:
+                break
+    return best[0] if best is not None else f"{yr:04d}"
+
+
 def parse_year_from_ref(rcell: str, ccell: str, full_text: str) -> int | None:
     rc_low = clean_ref(rcell).lower()
     if rc_low in ("", "-", "trivial", "classical", "folklore", "elementary"):
@@ -174,11 +353,15 @@ def clean_ref(ref_cell: str) -> str:
     return s
 
 
+LadderRow = tuple[int, float, str, float, bool, str]
+
+
 def extract_ladder(
-    md_text: str, side: str
-) -> tuple[list[tuple[int, float, bool, str]], list[tuple[int, float, bool, str]], tuple[float, str] | None]:
+    md_text: str, side: str, cid: str, overrides: list[dict]
+) -> tuple[list[LadderRow], list[LadderRow], tuple[float, str] | None]:
+    ref_map = parse_ref_section(md_text)
     sections = re.split(r"^##\s+", md_text, flags=re.M)
-    raw_rows = []
+    raw_rows: list[LadderRow] = []
     trivial_candidates: list[tuple[float, str]] = []
     for sec in sections[1:]:
         hdr = sec.splitlines()[0].strip().lower()
@@ -209,7 +392,9 @@ def extract_ladder(
             yr = parse_year_from_ref(rcell, ccell, md_text)
             ref_clean = clean_ref(rcell) or "Classical / trivial"
             if yr is not None:
-                raw_rows.append((yr, float(v), star, ref_clean))
+                date_str = resolve_row_date(cid, side, yr, rcell, ccell, ref_clean, ref_map, overrides)
+                ydec = date_str_to_year_dec(date_str)
+                raw_rows.append((yr, ydec, date_str, float(v), star, ref_clean))
             elif not star:
                 trivial_candidates.append((float(v), ref_clean))
 
@@ -222,24 +407,59 @@ def extract_ladder(
             else max(trivial_candidates, key=lambda x: x[0])
         )
 
-    def build_ladder(include_star: bool) -> list[tuple[int, float, bool, str]]:
-        by_yr: dict[int, tuple[float, bool, str]] = {}
-        for yr, val, st, ref in raw_rows:
+    # When a year contains both month/day-dated bounds and year-only ("YYYY") bounds,
+    # avoid placing a tighter year-only bound on Jan 1 ahead of an earlier looser dated
+    # bound from the same year. Interpolate only the plotting coordinate `ydec` between
+    # dated neighbors in tightening order while keeping `date_str` strictly "YYYY".
+    by_year_idx: dict[int, list[int]] = {}
+    for idx, row in enumerate(raw_rows):
+        by_year_idx.setdefault(row[0], []).append(idx)
+    for yr, idxs in by_year_idx.items():
+        has_fine = any(len(raw_rows[i][2]) > 4 for i in idxs)
+        has_coarse = any(len(raw_rows[i][2]) == 4 for i in idxs)
+        if not (has_fine and has_coarse):
+            continue
+        ordered = sorted(
+            idxs,
+            key=lambda i: (-raw_rows[i][3] if direction == "down" else raw_rows[i][3], raw_rows[i][1]),
+        )
+        for pos, i in enumerate(ordered):
+            r = raw_rows[i]
+            if len(r[2]) != 4:
+                continue
+            prev_dates = [raw_rows[j][1] for j in ordered[:pos] if len(raw_rows[j][2]) > 4]
+            next_dates = [raw_rows[j][1] for j in ordered[pos + 1 :] if len(raw_rows[j][2]) > 4]
+            prev_t = max(prev_dates) if prev_dates else None
+            next_t = min(next_dates) if next_dates else None
+            if prev_t is not None and next_t is not None and prev_t < next_t:
+                new_ydec = (prev_t + next_t) / 2.0
+            elif prev_t is not None:
+                new_ydec = min(yr + 0.95, prev_t + 0.015)
+            else:
+                new_ydec = r[1]
+            raw_rows[i] = (r[0], new_ydec, r[2], r[3], r[4], r[5])
+
+    def build_ladder(include_star: bool) -> list[LadderRow]:
+        by_t: dict[float, LadderRow] = {}
+        for row in raw_rows:
+            yr, ydec, date_str, val, st, ref = row
             if not include_star and st:
                 continue
-            if yr not in by_yr:
-                by_yr[yr] = (val, st, ref)
+            tkey = round(ydec, 6)
+            if tkey not in by_t:
+                by_t[tkey] = row
             else:
-                prev = by_yr[yr][0]
+                prev = by_t[tkey][3]
                 if (direction == "down" and val < prev) or (direction == "up" and val > prev):
-                    by_yr[yr] = (val, st, ref)
-        ladder = []
+                    by_t[tkey] = row
+        ladder: list[LadderRow] = []
         best = float("inf") if direction == "down" else float("-inf")
-        for yr in sorted(by_yr):
-            val, st, ref = by_yr[yr]
+        for tkey in sorted(by_t):
+            row = by_t[tkey]
+            val = row[3]
             if (direction == "down" and val < best) or (direction == "up" and val > best):
                 best = val
-                ladder.append((yr, val, st, ref))
+                ladder.append(row)
         return ladder
 
     return build_ladder(False), build_ladder(True), trivial_best
@@ -252,6 +472,7 @@ def fmt_val(v: float) -> str:
 def build(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     src = json.loads((HERE / "sources/teorth_optimizationproblems_selected.json").read_text(encoding="utf-8"))
+    overrides = load_exact_date_overrides()
 
     meta_rows = []
     bound_rows = []
@@ -263,8 +484,8 @@ def build(out_dir: Path) -> None:
 
         side_data = {}
         for s in ("lower", "upper"):
-            lv, la, triv = extract_ladder(item["markdown"], s)
-            star_extras = [r for r in la if r[2]]
+            lv, la, triv = extract_ladder(item["markdown"], s, cid, overrides)
+            star_extras = [r for r in la if r[4]]
             side_data[s] = (lv, la, star_extras, triv)
 
             # Emit trivial/classical baseline if it adds a real floor/ceiling
@@ -274,8 +495,8 @@ def build(out_dir: Path) -> None:
                 t_val, t_ref = triv
                 keep_triv = (
                     not lv
-                    or (s == "upper" and t_val > lv[0][1])
-                    or (s == "lower" and t_val < lv[0][1])
+                    or (s == "upper" and t_val > lv[0][3])
+                    or (s == "lower" and t_val < lv[0][3])
                 )
                 if keep_triv:
                     bound_rows.append(
@@ -283,6 +504,8 @@ def build(out_dir: Path) -> None:
                             "constant_id": cid,
                             "side": s,
                             "year": "",
+                            "date": "",
+                            "year_dec": "",
                             "value": fmt_val(t_val),
                             "is_starred": "false",
                             "is_trivial": "true",
@@ -290,24 +513,28 @@ def build(out_dir: Path) -> None:
                         }
                     )
 
-            for yr, val, st, ref in lv:
+            for yr, ydec, date_str, val, st, ref in lv:
                 bound_rows.append(
                     {
                         "constant_id": cid,
                         "side": s,
                         "year": yr,
+                        "date": date_str,
+                        "year_dec": fmt_year_dec(ydec),
                         "value": fmt_val(val),
                         "is_starred": "false",
                         "is_trivial": "false",
                         "reference": ref,
                     }
                 )
-            for yr, val, st, ref in star_extras:
+            for yr, ydec, date_str, val, st, ref in star_extras:
                 bound_rows.append(
                     {
                         "constant_id": cid,
                         "side": s,
                         "year": yr,
+                        "date": date_str,
+                        "year_dec": fmt_year_dec(ydec),
                         "value": fmt_val(val),
                         "is_starred": "true",
                         "is_trivial": "false",
@@ -319,10 +546,10 @@ def build(out_dir: Path) -> None:
         lo_lv, lo_la, lo_stars, lo_triv = side_data["lower"]
         hi_lv, hi_la, hi_stars, hi_triv = side_data["upper"]
 
-        lo_ver = lo_lv[-1][1] if lo_lv else (lo_triv[0] if lo_triv else None)
-        hi_ver = hi_lv[-1][1] if hi_lv else (hi_triv[0] if hi_triv else None)
-        lo_all = lo_la[-1][1] if lo_la else (lo_triv[0] if lo_triv else None)
-        hi_all = hi_la[-1][1] if hi_la else (hi_triv[0] if hi_triv else None)
+        lo_ver = lo_lv[-1][3] if lo_lv else (lo_triv[0] if lo_triv else None)
+        hi_ver = hi_lv[-1][3] if hi_lv else (hi_triv[0] if hi_triv else None)
+        lo_all = lo_la[-1][3] if lo_la else (lo_triv[0] if lo_triv else None)
+        hi_all = hi_la[-1][3] if hi_la else (hi_triv[0] if hi_triv else None)
 
         all_ver_years = [r[0] for r in lo_lv + hi_lv]
         all_any_years = [r[0] for r in lo_la + hi_la]
@@ -331,7 +558,7 @@ def build(out_dir: Path) -> None:
         # Recommend log y-axis when both bounds are strictly positive and dynamic range > 15x
         pos_vals = [
             v
-            for v in ([r[1] for r in lo_lv + hi_lv] + ([lo_ver] if lo_ver is not None else []) + ([hi_ver] if hi_ver is not None else []))
+            for v in ([r[3] for r in lo_lv + hi_lv] + ([lo_ver] if lo_ver is not None else []) + ([hi_ver] if hi_ver is not None else []))
             if v is not None
         ]
         use_log_y = bool(pos_vals) and min(pos_vals) > 0 and (max(pos_vals) / min(pos_vals) > 15)
@@ -349,9 +576,9 @@ def build(out_dir: Path) -> None:
                 "n_starred": total_stars,
                 "first_year": pri_lv[0][0] if pri_lv else "",
                 "latest_verified_year": max(all_ver_years) if all_ver_years else "",
-                "latest_verified_value": fmt_val(pri_lv[-1][1]) if pri_lv else "",
+                "latest_verified_value": fmt_val(pri_lv[-1][3]) if pri_lv else "",
                 "latest_all_year": max(all_any_years) if all_any_years else "",
-                "latest_all_value": fmt_val(pri_la[-1][1]) if pri_la else "",
+                "latest_all_value": fmt_val(pri_la[-1][3]) if pri_la else "",
                 "lower_verified": fmt_val(lo_ver) if lo_ver is not None else "",
                 "upper_verified": fmt_val(hi_ver) if hi_ver is not None else "",
                 "lower_all": fmt_val(lo_all) if lo_all is not None else "",
@@ -388,6 +615,7 @@ def build(out_dir: Path) -> None:
                 "use_log_y",
                 "tao_url",
             ],
+            lineterminator="\n",
         )
         w.writeheader()
         w.writerows(meta_rows)
@@ -395,7 +623,8 @@ def build(out_dir: Path) -> None:
     with (out_dir / "bounds.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(
             f,
-            fieldnames=["constant_id", "side", "year", "value", "is_starred", "is_trivial", "reference"],
+            fieldnames=["constant_id", "side", "year", "date", "year_dec", "value", "is_starred", "is_trivial", "reference"],
+            lineterminator="\n",
         )
         w.writeheader()
         w.writerows(bound_rows)

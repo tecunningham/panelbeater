@@ -9,6 +9,15 @@
       "bytes": 435906,
       "content_type": "application/json",
       "notes": "Archived verbatim markdown pages for 21 cardinal mathematical constants from Terence Tao's teorth/optimizationproblems repository at commit 0738bcaf07 (2026-12-13), selected for having >=4 verified (unstarred) dated standing-record improvements and active recent progress."
+    },
+    {
+      "filename": "exact_dates.json",
+      "url": "https://github.com/teorth/optimizationproblems",
+      "retrieved_at": "2026-12-14T15:30:00Z",
+      "sha256": "60ebc0aaa0e913f7eb747ef20edfbe456aa1fb8e80caa4ee181ab931de159826",
+      "bytes": 1469,
+      "content_type": "application/json",
+      "notes": "Audited supplemental exact release/merge dates for four key 2026 entries (15a upper/lower [OAI2026], 86a [Pat2026d], 10c [H2026]) whose archived constant markdown listed only the year."
     }
   ]
 }

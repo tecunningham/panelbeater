@@ -4,7 +4,7 @@
   "short_title": "Math bounds (Tao)",
   "metric": "Chronological standing-record cardinal upper and lower bounds (feasible bracket) for 21 prominent mathematical optimization constants.",
   "unit": "native cardinal constant value (upper bound stepping down, lower bound stepping up)",
-  "cadence": "event-based (annual standing records)",
+  "cadence": "event-based (exact date / month / year standing records)",
   "coverage": "1899 to 2026 (21 cardinal constants; both upper and lower bounds; verified unstarred bounds + optional minimal-verification * bounds)",
   "as_of": "2026-12-14",
   "source_name": "teorth/optimizationproblems (Terence Tao et al.)",
@@ -12,9 +12,9 @@
   "upstream_repo": "https://github.com/teorth/optimizationproblems",
   "citation": "Tao, T. & contributors (2026). Optimization Constants in Mathematics (teorth/optimizationproblems, commit 0738bcaf07).",
   "license": "Public repository data (teorth/optimizationproblems)",
-  "method": "Selected 21 prominent scalar optimization constants from teorth/optimizationproblems with >=4 verified (unstarred) dated standing-record improvements. Extracts BOTH upper-bound and lower-bound chronological standing-record ladders (plus undated trivial/classical floors or ceilings where applicable) using Tao's scripts/bounds.py decimal rules, excluding conditional (RH/GRH) and withdrawn entries. Verified (unstarred) bounds are separated from minimal-verification (*) bounds so unrefereed claims are opt-in.",
+  "method": "Selected 21 prominent scalar optimization constants from teorth/optimizationproblems with >=4 verified (unstarred) dated standing-record improvements. Extracts BOTH upper-bound and lower-bound chronological standing-record ladders (plus undated trivial/classical floors or ceilings where applicable) using Tao's scripts/bounds.py decimal rules, excluding conditional (RH/GRH) and withdrawn entries. Parses the finest available publication/submission date (YYYY-MM-DD, YYYY-MM via arXiv/month, or YYYY) from each table row, bibliography entry, and audited exact_dates.json overrides, ordering ladders chronologically by fractional year_dec. Verified (unstarred) bounds are separated from minimal-verification (*) bounds.",
   "limitations": [
-    "Bounds marked with an asterisk (*) in teorth/optimizationproblems have minimal verification (unrefereed preprints or AI-assisted claims) and are excluded from default curves unless explicitly toggled on.",
+    "Bounds marked with an asterisk (*) in teorth/optimizationproblems have minimal verification (unrefereed preprints or AI-assisted claims) and are rendered as dashed lines with hollow markers (toggleable off for verified-only).",
     "Only single-scalar standing records with dated references (plus classical/trivial constant baselines) are included; non-scalar or changing-form bounds (e.g. asymptotic sphere-packing formulas) are excluded to avoid plotting raw event counts."
   ],
   "files": [
@@ -49,11 +49,13 @@
     {
       "path": "bounds.csv",
       "role": "primary",
-      "description": "Chronological standing-record upper and lower bound ladders (verified, starred, and trivial/classical baseline rows) for each constant.",
+      "description": "Chronological standing-record upper and lower bound ladders (verified, starred, and trivial/classical baseline rows) with full/partial date strings and fractional year_dec coordinates.",
       "columns": [
         "constant_id",
         "side",
         "year",
+        "date",
+        "year_dec",
         "value",
         "is_starred",
         "is_trivial",

@@ -1,0 +1,38 @@
+{
+  "description": "Audited supplemental exact dates for key 2025-2026 records in teorth/optimizationproblems where the archived constant markdown only lists the year.",
+  "as_of": "2026-12-14",
+  "overrides": [
+    {
+      "constant_id": "15a",
+      "side": "upper",
+      "ref_substring": "[OAI2026]",
+      "date": "2026-10-02",
+      "source_url": "https://www.emergentmind.com/openai-math-explorer/results/107",
+      "note": "OpenAI preprint 'An Upper Bound of 9/4 for the Matrix Multiplication Exponent' released Oct 2, 2026."
+    },
+    {
+      "constant_id": "15a",
+      "side": "lower",
+      "ref_substring": "[OAI2026]",
+      "date": "2026-11-24",
+      "source_url": "https://github.com/openai/math",
+      "note": "OpenAI preprint 'The matrix multiplication exponent is nine fourths' (matching lower bound) released Nov 24, 2026."
+    },
+    {
+      "constant_id": "86a",
+      "side": "upper",
+      "ref_substring": "[Pat2026d]",
+      "date": "2026-11-11",
+      "source_url": "https://github.com/teorth/optimizationproblems/pull/270",
+      "note": "Converged continuation of [Pat2026c] using the Nov 10, 2026 #298 auxiliaries."
+    },
+    {
+      "constant_id": "10c",
+      "side": "lower",
+      "ref_substring": "[H2026]",
+      "date": "2026-09-26",
+      "source_url": "https://github.com/teorth/optimizationproblems/pull/177",
+      "note": "Y. H. Hamming-code certificate merged to teorth/optimizationproblems on Sep 26, 2026."
+    }
+  ]
+}

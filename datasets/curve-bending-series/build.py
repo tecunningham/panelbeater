@@ -56,6 +56,24 @@ def fmt(v: float) -> str:
     return f"{float(v):.6g}"
 
 
+def fmt_year_dec(v: float) -> str:
+    s = f"{float(v):.6f}".rstrip("0").rstrip(".")
+    return s or "0"
+
+
+def year_dec_to_date_str(v: float) -> str:
+    from datetime import datetime, timezone, timedelta
+
+    yr = int(v)
+    frac = float(v) - yr
+    if abs(frac) < 1e-4:
+        return f"{yr:04d}"
+    start = datetime(yr, 1, 1, tzinfo=timezone.utc)
+    end = datetime(yr + 1, 1, 1, tzinfo=timezone.utc)
+    dt = start + timedelta(seconds=frac * (end - start).total_seconds())
+    return dt.strftime("%Y-%m-%d")
+
+
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as fh:
@@ -118,7 +136,8 @@ def build(out_dir: Path) -> None:
                         "slug": slug,
                         "category": cat,
                         "subseries": sub_lbl,
-                        "year_dec": fmt(xv),
+                        "date": year_dec_to_date_str(xv),
+                        "year_dec": fmt_year_dec(xv),
                         "value": fmt(yv),
                         "status": "confirmed",
                         "note": "",
@@ -132,7 +151,7 @@ def build(out_dir: Path) -> None:
         # Collect serious unconfirmed ("tentative") points from upstream JSON and/or audited supplements
         sup_cfg = sup_data.get(slug, {})
         replace_tent = bool(sup_cfg.get("replace_upstream_tentative", False))
-        unconf_entries: list[tuple[float, float, str]] = []
+        unconf_entries: list[tuple[float, float, str, str]] = []
 
         if not replace_tent and d.get("tentative"):
             t0 = d["tentative"][0]
@@ -143,19 +162,23 @@ def build(out_dir: Path) -> None:
             confirmed_set = {(round(x, 6), round(y, 6)) for x, y in primary_pairs}
             for xv, yv in tpairs:
                 if (round(xv, 6), round(yv, 6)) not in confirmed_set:
-                    unconf_entries.append((xv, yv, "Tentative / unconfirmed record (upstream ai-discovery-data)"))
+                    unconf_entries.append((xv, yv, year_dec_to_date_str(xv), "Tentative / unconfirmed record (upstream ai-discovery-data)"))
 
         for sp in sup_cfg.get("points", []):
-            unconf_entries.append((float(sp["year_dec"]), float(sp["value"]), str(sp.get("note") or "")))
+            xv = float(sp["year_dec"])
+            unconf_entries.append(
+                (xv, float(sp["value"]), str(sp.get("date") or year_dec_to_date_str(xv)), str(sp.get("note") or ""))
+            )
 
         unconf_entries.sort(key=lambda r: r[0])
-        for xv, yv, note in unconf_entries:
+        for xv, yv, dstr, note in unconf_entries:
             pt_rows.append(
                 {
                     "slug": slug,
                     "category": cat,
                     "subseries": primary_sub_lbl,
-                    "year_dec": fmt(xv),
+                    "date": dstr,
+                    "year_dec": fmt_year_dec(xv),
                     "value": fmt(yv),
                     "status": "unconfirmed",
                     "note": note,
@@ -177,9 +200,9 @@ def build(out_dir: Path) -> None:
                 "source_label": source_label,
                 "source_url": source_url,
                 "n_points": str(total_pts),
-                "latest_year": fmt(latest_x) if latest_x is not None else "",
+                "latest_year": fmt_year_dec(latest_x) if latest_x is not None else "",
                 "latest_value": fmt(latest_y) if latest_y is not None else "",
-                "unconfirmed_year": fmt(unconf_x) if unconf_x is not None else "",
+                "unconfirmed_year": fmt_year_dec(unconf_x) if unconf_x is not None else "",
                 "unconfirmed_value": fmt(unconf_y) if unconf_y is not None else "",
             }
         )
@@ -206,7 +229,7 @@ def build(out_dir: Path) -> None:
     )
     write_csv(
         out_dir / "points.csv",
-        ["slug", "category", "subseries", "year_dec", "value", "status", "note"],
+        ["slug", "category", "subseries", "date", "year_dec", "value", "status", "note"],
         pt_rows,
     )
 
