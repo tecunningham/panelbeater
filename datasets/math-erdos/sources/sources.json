@@ -9,15 +9,6 @@
       "bytes": 460813,
       "content_type": "application/json",
       "notes": "17 end-of-month snapshots (2025-08-31 to 2026-12-13) extracted directly from teorth/erdosproblems git commit history of data/problems.yaml, storing per-problem [number, status.state, formalized.state] plus commit SHA to enable exact fixed-cohort (N=992) tracking."
-    },
-    {
-      "filename": "erdos-database-history.csv",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-erdos/erdos-database-history.csv",
-      "retrieved_at": "2026-12-13T16:46:00Z",
-      "sha256": "1c27d36e4bd6fd53c94396c3067ad769a53b26bb04f77998513cf6014f3ae514",
-      "bytes": 681,
-      "content_type": "text/csv",
-      "notes": "Original expanding-catalogue monthly history vendored via tecunningham/ai-discovery-data (retained for cross-check against full-catalogue totals)."
     }
   ]
 }
