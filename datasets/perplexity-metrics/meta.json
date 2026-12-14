@@ -1,21 +1,21 @@
 {
   "id": "perplexity-metrics",
-  "title": "Pretraining Log-Perplexity on OpenAI Code Eval (Direct & Proxy Overlays)",
-  "short_title": "Pretraining Log-Perplexity",
-  "metric": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase (lower is better)",
-  "unit": "nats/token (log-perplexity)",
+  "title": "Pretraining Loss & Perplexity Series (OpenAI, Anthropic, and Open-Weight BPB)",
+  "short_title": "Pretraining Perplexity & Loss",
+  "metric": "Base-model pretraining loss on each lab's fixed internal codebase (OpenAI nats/token; Anthropic codebase loss \u2014 non-comparable scales) plus apples-to-apples open-weight bits-per-byte on UncheatableEval Oct 2026",
+  "unit": "series-specific (nats/token, loss, or bits/byte \u2014 lower is better)",
   "cadence": "event (model release / report)",
-  "coverage": "2022-03 to 2026-11 (OpenAI direct, Microsoft MAI on same eval, plus Tu & ANPI third-party proxy overlays)",
+  "coverage": "2022-03 to 2026-12 (OpenAI + Microsoft MAI, Anthropic Dec 2026 release, 48 open-weight base models on UncheatableEval 2026-10, plus optional Tu & ANPI overlays)",
   "as_of": "2026-12-13",
-  "source_name": "OpenAI Perplexity & Intelligence (Nov 2026), Microsoft AI, METR tom-dashboard, Tu & ANPI overlays",
-  "source_url": "https://metr.github.io/tom-dashboard/data/charts/perplexity.json",
-  "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Mustafa Suleyman / Microsoft AI (2026-11-23); METR (2026-11-24) Interpreting a recent acceleration in pretraining loss; Xinming Tu perplexity-bridge; Anpaure Pretraining Index v2 (ANPI).",
+  "source_name": "OpenAI (Nov 2026), Anthropic (Dec 2026), Microsoft AI, UncheatableEval (Oct 2026), METR tom-dashboard",
+  "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+  "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic / Jared Kaplan (2026-12-04) Measuring model capabilities for pacing the frontier; Mustafa Suleyman / Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); METR (2026-11-24).",
   "license": "Public research compilation",
-  "method": "Direct offline parse of archived tom-dashboard perplexity.json separating direct measurements on OpenAI's internal code evaluation (OpenAI + Microsoft MAI using the same tokenizer) from optional third-party cross-lab estimates (Tu open-weight conversions and ANPI behavioural proxies). Joined client-side with /datasets/eci-frontier/models.csv for perplexity-vs-ECI cross-sections.",
+  "method": "Deterministic offline parse of three distinct, non-pooled primary sources: (1) OpenAI codebase log-perplexity + Microsoft MAI on the identical eval/tokenizer (perplexity.json), (2) Anthropic's 22 released & internal models on Anthropic's own codebase plus paired AECI scores (anthropic_pacing.html), and (3) 48 open-weight base models (1B\u201336B, 2023\u20132026) evaluated in tokenizer-invariant bits-per-byte on identical freshly published Oct 2026 texts across 15 domains (UncheatableEval 2026-10).",
   "limitations": [
-    "Log-perplexity is per token and strictly comparable only between models sharing OpenAI's tokenizer on the identical codebase evaluation set.",
-    "Third-party overlays (Tu open-weight and ANPI closed-model proxies) are off by default; on open models ANPI runs 0.02–0.05 higher than Tu.",
-    "Base-model pretraining loss has an unknown irreducible entropy floor and does not reflect post-training or test-time reasoning gains."
+    "OpenAI (0.73\u20130.99) and Anthropic (0.22\u20130.31) measure loss on different internal codebases and tokenizers; their y-axes are non-comparable and must be viewed in separate panels.",
+    "UncheatableEval 2026-10 covers open-weight base models up to ~36B parameters on a single GPU/cluster budget (excluding 400B\u20131T MoEs); fixed-size 7B\u20139B trajectories isolate algorithmic/data progress cleanly.",
+    "Base-model pretraining loss does not capture RL/post-training or test-time reasoning gains (e.g. Claude 3.5/3.6/3.7 Sonnet share identical 0.279 pretraining loss while AECI rises 130 -> 140.5)."
   ],
   "dashboards": [
     "benchmarks",
@@ -25,7 +25,17 @@
     {
       "path": "data.csv",
       "role": "primary",
-      "description": "Base-model log-perplexity series across OpenAI, Microsoft, and optional third-party proxy overlays."
+      "description": "OpenAI codebase log-perplexity (+ Microsoft MAI on same eval) and optional Tu/ANPI cross-lab proxy overlays."
+    },
+    {
+      "path": "anthropic_loss.csv",
+      "role": "auxiliary",
+      "description": "Anthropic Dec 4, 2026 released & internal pretraining loss series (22 Claude models) with paired AECI scores."
+    },
+    {
+      "path": "open_weight_bpb.csv",
+      "role": "auxiliary",
+      "description": "48 open-weight base models (2023\u20132026) measured apples-to-apples in bits-per-byte across 15 uncontaminated Oct 2026 domains (UncheatableEval)."
     }
   ],
   "pipeline": {

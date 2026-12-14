@@ -1,0 +1,49 @@
+date,model,hf_id,lab,params_b,size_tier,bpb_all,bpb_code,bpb_stem,bpb_text,n_domains,is_frontier_all,is_frontier_7b9b
+2023-07-13,Llama-2-13b-hf,meta-llama/Llama-2-13b-hf,Meta AI,13.0,12B–15B,0.64052,0.53426,0.61131,0.64281,15,true,false
+2023-07-13,Llama-2-7b-hf,meta-llama/Llama-2-7b-hf,Meta AI,6.7,7B–9B,0.67308,0.56502,0.64132,0.67315,15,false,true
+2023-09-20,Mistral-7B-v0.1,mistralai/Mistral-7B-v0.1,Mistral,7.2,7B–9B,0.62212,0.50186,0.58100,0.66272,15,true,true
+2024-07-16,gemma-2-2b,google/gemma-2-2b,Google DeepMind,2.6,1B–4B,0.67529,0.56842,0.65016,0.69049,15,false,false
+2024-07-18,Mistral-Nemo-Base-2407,mistralai/Mistral-Nemo-Base-2407,Mistral,12.2,12B–15B,0.57115,0.46837,0.55385,0.60349,15,true,false
+2024-07-23,Meta-Llama-3.1-8B,LLM-Research/Meta-Llama-3.1-8B,Meta AI,8.0,7B–9B,0.59631,0.49045,0.56711,0.61834,15,false,true
+2024-09-15,Qwen2.5-32B,Qwen/Qwen2.5-32B,Alibaba,32.8,20B–36B,0.56198,0.43775,0.53704,0.62369,15,true,false
+2024-09-15,Qwen2.5-14B,Qwen/Qwen2.5-14B,Alibaba,14.8,12B–15B,0.57629,0.45591,0.55244,0.63243,15,false,false
+2024-09-15,Qwen2.5-7B,Qwen/Qwen2.5-7B,Alibaba,7.6,7B–9B,0.61404,0.48722,0.58515,0.67857,15,false,false
+2024-09-15,Qwen2.5-3B,Qwen/Qwen2.5-3B,Alibaba,3.1,1B–4B,0.65570,0.52780,0.62349,0.72256,15,false,false
+2024-09-15,Qwen2.5-1.5B,Qwen/Qwen2.5-1.5B,Alibaba,1.5,1B–4B,0.69478,0.56163,0.65802,0.76943,15,false,false
+2024-09-18,Llama-3.2-3B,meta-llama/Llama-3.2-3B,Meta AI,3.2,1B–4B,0.64877,0.54079,0.61478,0.66993,15,false,false
+2024-09-18,Llama-3.2-1B,meta-llama/Llama-3.2-1B,Meta AI,1.2,1B–4B,0.71798,0.60971,0.67672,0.73539,15,false,false
+2024-10-30,SmolLM2-1.7B,HuggingFaceTB/SmolLM2-1.7B,Other,1.7,1B–4B,0.74532,0.59327,0.68536,0.83769,15,false,false
+2024-11-21,Falcon3-7B-Base,tiiuae/Falcon3-7B-Base,Other,7.5,7B–9B,0.68091,0.53327,0.58289,0.79995,15,false,false
+2025-02-20,gemma-3-4b-pt,google/gemma-3-4b-pt,Google DeepMind,4.3,1B–4B,0.63159,0.51990,0.61142,0.64666,15,false,false
+2025-03-01,gemma-3-27b-pt,google/gemma-3-27b-pt,Google DeepMind,27.4,20B–36B,0.55189,0.44389,0.53943,0.56591,15,true,false
+2025-03-01,gemma-3-12b-pt,google/gemma-3-12b-pt,Google DeepMind,12.2,12B–15B,0.57507,0.46519,0.56020,0.59111,15,false,false
+2025-03-16,Mistral-Small-3.1-24B-Base-2503,mistralai/Mistral-Small-3.1-24B-Base-2503,Mistral,24.0,20B–36B,0.54962,0.43615,0.53064,0.59004,15,true,false
+2025-04-28,Qwen3-30B-A3B-Base,Qwen/Qwen3-30B-A3B-Base,Alibaba,30.5,20B–36B,0.57002,0.44580,0.54399,0.63406,15,false,false
+2025-04-28,Qwen3-14B-Base,Qwen/Qwen3-14B-Base,Alibaba,14.8,12B–15B,0.57120,0.44467,0.54303,0.63843,15,false,false
+2025-04-28,Qwen3-8B-Base,Qwen/Qwen3-8B-Base,Alibaba,8.2,7B–9B,0.59423,0.46548,0.56320,0.66477,15,false,true
+2025-04-28,Qwen3-4B-Base,Qwen/Qwen3-4B-Base,Alibaba,4.0,1B–4B,0.62458,0.48987,0.58785,0.70564,15,false,false
+2025-05-15,marin-8b-base,marin-community/marin-8b-base,Other,8.0,7B–9B,0.63841,0.52324,0.56871,0.69689,15,false,false
+2025-06-19,SmolLM3-3B-Base,HuggingFaceTB/SmolLM3-3B-Base,Other,3.1,1B–4B,0.66822,0.54860,0.65215,0.70326,15,false,false
+2025-07-28,Hunyuan-7B-Pretrain,tencent/Hunyuan-7B-Pretrain,Other,7.5,7B–9B,0.62856,0.49797,0.60593,0.68313,15,false,false
+2025-08-20,Seed-OSS-36B-Base,ByteDance-Seed/Seed-OSS-36B-Base,ByteDance,36.2,20B–36B,0.56129,0.42111,0.53707,0.63934,15,false,false
+2025-09-02,Apertus-8B-2509,swiss-ai/Apertus-8B-2509,Other,8.1,7B–9B,0.62935,0.51480,0.63602,0.62839,15,false,false
+2025-09-12,Olmo-3-1025-7B,allenai/Olmo-3-1025-7B,AllenAI,7.3,7B–9B,0.66949,0.55170,0.59433,0.74722,15,false,false
+2025-10-25,marin-32b-base,marin-community/marin-32b-base,Other,32.5,20B–36B,0.61233,0.49755,0.56196,0.65620,15,false,false
+2025-11-04,Olmo-3-1125-32B,allenai/Olmo-3-1125-32B,AllenAI,32.2,20B–36B,0.60121,0.48967,0.54515,0.66540,15,false,false
+2025-12-02,Ministral-3-14B-Base-2512,mistralai/Ministral-3-14B-Base-2512,Mistral,13.9,12B–15B,0.56482,0.45009,0.53219,0.61304,15,false,false
+2025-12-02,Ministral-3-8B-Base-2512,mistralai/Ministral-3-8B-Base-2512,Mistral,8.9,7B–9B,0.58612,0.46825,0.55090,0.63435,15,false,true
+2025-12-03,NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16,NVIDIA,31.6,20B–36B,0.57018,0.45071,0.54422,0.60918,15,false,false
+2026-02-24,Qwen3.5-35B-A3B-Base,Qwen/Qwen3.5-35B-A3B-Base,Alibaba,34.7,20B–36B,0.54679,0.42171,0.51846,0.61037,15,true,false
+2026-02-26,Qwen3.5-9B-Base,Qwen/Qwen3.5-9B-Base,Alibaba,9.0,7B–9B,0.57550,0.44931,0.54052,0.64528,15,false,true
+2026-02-27,Qwen3.5-4B-Base,Qwen/Qwen3.5-4B-Base,Alibaba,4.2,1B–4B,0.61032,0.48113,0.56848,0.68743,15,false,false
+2026-03-12,gemma-4-31B,google/gemma-4-31B,Google DeepMind,31.3,20B–36B,0.52620,0.40937,0.52352,0.55045,15,true,false
+2026-03-12,gemma-4-26B-A4B,google/gemma-4-26B-A4B,Google DeepMind,25.8,20B–36B,0.54908,0.43026,0.54694,0.57080,15,false,false
+2026-04-06,granite-4.1-30b-base,ibm-granite/granite-4.1-30b-base,IBM,28.9,20B–36B,0.58071,0.45681,0.55041,0.62769,15,false,false
+2026-04-06,granite-4.1-8b-base,ibm-granite/granite-4.1-8b-base,IBM,8.4,7B–9B,0.61928,0.49011,0.58188,0.67261,15,false,false
+2026-05-23,gemma-4-12B,google/gemma-4-12B,Google DeepMind,12.0,12B–15B,0.60779,0.48279,0.61864,0.62991,15,false,false
+2026-09-01,K2-Horizon-32B,IFM/K2-Horizon-32B,Other,34.8,20B–36B,0.57143,0.44500,0.54494,0.62300,15,false,false
+2026-09-01,K2-Horizon-7B,IFM/K2-Horizon-7B,Other,9.0,7B–9B,0.62727,0.49562,0.59379,0.68387,15,false,false
+2026-09-11,ZGCM-1-7B-Pretrain,zgcagi/ZGCM-1-7B-Pretrain,Other,7.4,7B–9B,0.66604,0.51373,0.60562,0.77351,15,false,false
+2026-10-24,Nanbeige4.3-33B-Base,Nanbeige/Nanbeige4.3-33B-Base,Other,33.1,20B–36B,0.54367,0.38619,0.49814,0.64550,15,false,false
+2026-12-12,rwkv7-g1n-13.3b-20261212-ctx65536,/mnt/Public/models/rwkv_models/rwkv7-g1n-13.3b-20261212-ctx65536,RWKV,13.3,12B–15B,0.54350,0.42553,0.52847,0.59862,15,false,false
+2026-12-12,rwkv7-g1n-7.2b-20261212-ctx65536,/mnt/Public/models/rwkv_models/rwkv7-g1n-7.2b-20261212-ctx65536,RWKV,7.2,7B–9B,0.57654,0.45851,0.55874,0.63457,15,false,false

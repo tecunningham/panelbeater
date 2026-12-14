@@ -1286,21 +1286,22 @@
     },
     {
       "id": "metr-time-horizon",
-      "title": "METR Task-Completion Time Horizon (v1.1)",
-      "short_title": "METR Time Horizon",
-      "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability",
+      "title": "Task-Completion Time Horizons Across Domains & Benchmarks",
+      "short_title": "Time Horizons (17 Metrics)",
+      "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability across 17 autonomous, R&D, cyber, coding, math, GUI, robotics & driving benchmarks",
       "unit": "minutes (log scale)",
       "cadence": "event (model evaluation)",
-      "coverage": "2019-02 to 2026-04 (METR-Horizon-v1.1 benchmark suite)",
+      "coverage": "2019-02 to 2026-10 (17 time-horizon series: METR TH1.1/TH2/MirrorCode/High-Cost, OpenAI delegated research, UK AISI cyber, and METR cross-domain suite)",
       "as_of": "2026-12-13",
-      "source_name": "METR Measuring AI Ability to Complete Long Tasks (v1.1)",
-      "source_url": "https://metr.org/assets/benchmark_results_1_1.yaml",
-      "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks — METR-Horizon-v1.1 official benchmark_results_1_1.yaml.",
-      "license": "CC-BY-4.0 / METR public research data",
-      "method": "Direct offline parse of METR's official benchmark_results_1_1.yaml preserving exact p50 and p80 horizon point estimates (minutes), 95% confidence intervals, SOTA indicators, and release dates.",
+      "source_name": "METR (TH1.1, Q4 2026 Update, Cross-Domain), OpenAI, Epoch AI (MirrorCode), UK AISI",
+      "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability.",
+      "license": "CC-BY-4.0 / Public research data",
+      "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png).",
       "limitations": [
-        "Horizon estimates above ~16 hours carry wider bootstrap uncertainty because fewer human-baselined tasks exist in the upper tail (METR excludes central estimates >16h from its headline doubling-time fit).",
-        "Scaffolds and elicitation harnesses evolve slightly across model generations."
+        "Cross-domain horizons from METR (Jul 2025) use imputed logistic slopes (0.60) where only aggregate benchmark scores were available and end in mid-2025.",
+        "UK AISI cyber p80 horizons are evaluated under a 2.5M token cap; Claude Mythos Preview and GPT-5.5 saturate the 6 longest (>8h) tasks.",
+        "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6–7 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites."
       ],
       "dashboards": [
         "benchmarks",
@@ -1310,7 +1311,7 @@
         {
           "path": "data.csv",
           "role": "primary",
-          "description": "One row per evaluated model with p50 and p80 task-completion horizons (minutes), 95% CIs, SOTA flags, and average scores.",
+          "description": "METR-Horizon-v1.1 official p50 & p80 time horizons (used by Labs panels and TH1.1 detail).",
           "columns": [
             "model_id",
             "model",
@@ -1328,6 +1329,30 @@
           ],
           "rows": 26,
           "bytes": 3467
+        },
+        {
+          "path": "horizons.csv",
+          "role": "auxiliary",
+          "description": "Unified 17-metric multi-domain time-horizon panel (343 model/date observations) with frontier flags and 95% CIs where available.",
+          "columns": [
+            "metric_id",
+            "metric_name",
+            "group",
+            "reliability",
+            "domain",
+            "model",
+            "lab",
+            "date",
+            "horizon_min",
+            "ci_low_min",
+            "ci_high_min",
+            "is_frontier",
+            "source_name",
+            "source_url",
+            "note"
+          ],
+          "rows": 343,
+          "bytes": 85219
         }
       ],
       "pipeline": {
@@ -1341,29 +1366,95 @@
             "bytes": 16255,
             "sha256_short": "aae31902b051",
             "content_type": ""
+          },
+          {
+            "filename": "q4_2026/pooled_th11_th2_p50.json",
+            "url": "https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json",
+            "retrieved_at": "",
+            "bytes": 8882,
+            "sha256_short": "5459fa3b2c1e",
+            "content_type": ""
+          },
+          {
+            "filename": "q4_2026/separate_suites_p50.json",
+            "url": "https://metr.org/assets/images/q4-2026-capability-update/8835b7b420aed38c.json",
+            "retrieved_at": "",
+            "bytes": 19981,
+            "sha256_short": "8ab0f8725946",
+            "content_type": ""
+          },
+          {
+            "filename": "q4_2026/separate_suites_p80.json",
+            "url": "https://metr.org/assets/images/q4-2026-capability-update/1dfa453dcd603b2d.json",
+            "retrieved_at": "",
+            "bytes": 21274,
+            "sha256_short": "d342a3913309",
+            "content_type": ""
+          },
+          {
+            "filename": "q4_2026/lifecycle_cost_split_p50.json",
+            "url": "https://metr.org/assets/images/q4-2026-capability-update/0b82c649db0a5059.json",
+            "retrieved_at": "",
+            "bytes": 19662,
+            "sha256_short": "ec851c0d2570",
+            "content_type": ""
+          },
+          {
+            "filename": "q4_2026/lifecycle_cost_horizon_usd.json",
+            "url": "https://metr.org/assets/images/q4-2026-capability-update/0332b77cb39395c4.json",
+            "retrieved_at": "",
+            "bytes": 10379,
+            "sha256_short": "0bce1fc40494",
+            "content_type": ""
+          },
+          {
+            "filename": "cross_domain/all_data.csv",
+            "url": "https://raw.githubusercontent.com/METR/cross-domain-horizon/main/data/processed/all_data.csv",
+            "retrieved_at": "",
+            "bytes": 33124,
+            "sha256_short": "def8e538660f",
+            "content_type": ""
+          },
+          {
+            "filename": "cross_domain/tesla_fsd.csv",
+            "url": "https://raw.githubusercontent.com/METR/cross-domain-horizon/main/data/horizons/tesla_fsd.csv",
+            "retrieved_at": "",
+            "bytes": 654,
+            "sha256_short": "79f707e3800f",
+            "content_type": ""
+          },
+          {
+            "filename": "aisi_cyber_horizon_2026_05.png",
+            "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6a049b1b50c15bf9b137ab42_aisi_ctf_time_horizon_with_mythos_preview_new%20(1).png",
+            "retrieved_at": "",
+            "bytes": 798573,
+            "sha256_short": "2c3ae170b20a",
+            "content_type": ""
           }
         ],
-        "audit_artifacts": []
+        "audit_artifacts": [
+          "sources/audit_aisi_cyber.png"
+        ]
       }
     },
     {
       "id": "perplexity-metrics",
-      "title": "Pretraining Log-Perplexity on OpenAI Code Eval (Direct & Proxy Overlays)",
-      "short_title": "Pretraining Log-Perplexity",
-      "metric": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase (lower is better)",
-      "unit": "nats/token (log-perplexity)",
+      "title": "Pretraining Loss & Perplexity Series (OpenAI, Anthropic, and Open-Weight BPB)",
+      "short_title": "Pretraining Perplexity & Loss",
+      "metric": "Base-model pretraining loss on each lab's fixed internal codebase (OpenAI nats/token; Anthropic codebase loss — non-comparable scales) plus apples-to-apples open-weight bits-per-byte on UncheatableEval Oct 2026",
+      "unit": "series-specific (nats/token, loss, or bits/byte — lower is better)",
       "cadence": "event (model release / report)",
-      "coverage": "2022-03 to 2026-11 (OpenAI direct, Microsoft MAI on same eval, plus Tu & ANPI third-party proxy overlays)",
+      "coverage": "2022-03 to 2026-12 (OpenAI + Microsoft MAI, Anthropic Dec 2026 release, 48 open-weight base models on UncheatableEval 2026-10, plus optional Tu & ANPI overlays)",
       "as_of": "2026-12-13",
-      "source_name": "OpenAI Perplexity & Intelligence (Nov 2026), Microsoft AI, METR tom-dashboard, Tu & ANPI overlays",
-      "source_url": "https://metr.github.io/tom-dashboard/data/charts/perplexity.json",
-      "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Mustafa Suleyman / Microsoft AI (2026-11-23); METR (2026-11-24) Interpreting a recent acceleration in pretraining loss; Xinming Tu perplexity-bridge; Anpaure Pretraining Index v2 (ANPI).",
+      "source_name": "OpenAI (Nov 2026), Anthropic (Dec 2026), Microsoft AI, UncheatableEval (Oct 2026), METR tom-dashboard",
+      "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic / Jared Kaplan (2026-12-04) Measuring model capabilities for pacing the frontier; Mustafa Suleyman / Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); METR (2026-11-24).",
       "license": "Public research compilation",
-      "method": "Direct offline parse of archived tom-dashboard perplexity.json separating direct measurements on OpenAI's internal code evaluation (OpenAI + Microsoft MAI using the same tokenizer) from optional third-party cross-lab estimates (Tu open-weight conversions and ANPI behavioural proxies). Joined client-side with /datasets/eci-frontier/models.csv for perplexity-vs-ECI cross-sections.",
+      "method": "Deterministic offline parse of three distinct, non-pooled primary sources: (1) OpenAI codebase log-perplexity + Microsoft MAI on the identical eval/tokenizer (perplexity.json), (2) Anthropic's 22 released & internal models on Anthropic's own codebase plus paired AECI scores (anthropic_pacing.html), and (3) 48 open-weight base models (1B–36B, 2023–2026) evaluated in tokenizer-invariant bits-per-byte on identical freshly published Oct 2026 texts across 15 domains (UncheatableEval 2026-10).",
       "limitations": [
-        "Log-perplexity is per token and strictly comparable only between models sharing OpenAI's tokenizer on the identical codebase evaluation set.",
-        "Third-party overlays (Tu open-weight and ANPI closed-model proxies) are off by default; on open models ANPI runs 0.02–0.05 higher than Tu.",
-        "Base-model pretraining loss has an unknown irreducible entropy floor and does not reflect post-training or test-time reasoning gains."
+        "OpenAI (0.73–0.99) and Anthropic (0.22–0.31) measure loss on different internal codebases and tokenizers; their y-axes are non-comparable and must be viewed in separate panels.",
+        "UncheatableEval 2026-10 covers open-weight base models up to ~36B parameters on a single GPU/cluster budget (excluding 400B–1T MoEs); fixed-size 7B–9B trajectories isolate algorithmic/data progress cleanly.",
+        "Base-model pretraining loss does not capture RL/post-training or test-time reasoning gains (e.g. Claude 3.5/3.6/3.7 Sonnet share identical 0.279 pretraining loss while AECI rises 130 -> 140.5)."
       ],
       "dashboards": [
         "benchmarks",
@@ -1373,7 +1464,7 @@
         {
           "path": "data.csv",
           "role": "primary",
-          "description": "Base-model log-perplexity series across OpenAI, Microsoft, and optional third-party proxy overlays.",
+          "description": "OpenAI codebase log-perplexity (+ Microsoft MAI on same eval) and optional Tu/ANPI cross-lab proxy overlays.",
           "columns": [
             "date",
             "model",
@@ -1386,7 +1477,47 @@
             "note"
           ],
           "rows": 39,
-          "bytes": 5447
+          "bytes": 5448
+        },
+        {
+          "path": "anthropic_loss.csv",
+          "role": "auxiliary",
+          "description": "Anthropic Dec 4, 2026 released & internal pretraining loss series (22 Claude models) with paired AECI scores.",
+          "columns": [
+            "date",
+            "model",
+            "lab",
+            "series_group",
+            "is_frontier",
+            "is_internal",
+            "pretraining_loss",
+            "aeci",
+            "source_url"
+          ],
+          "rows": 22,
+          "bytes": 3535
+        },
+        {
+          "path": "open_weight_bpb.csv",
+          "role": "auxiliary",
+          "description": "48 open-weight base models (2023–2026) measured apples-to-apples in bits-per-byte across 15 uncontaminated Oct 2026 domains (UncheatableEval).",
+          "columns": [
+            "date",
+            "model",
+            "hf_id",
+            "lab",
+            "params_b",
+            "size_tier",
+            "bpb_all",
+            "bpb_code",
+            "bpb_stem",
+            "bpb_text",
+            "n_domains",
+            "is_frontier_all",
+            "is_frontier_7b9b"
+          ],
+          "rows": 48,
+          "bytes": 6065
         }
       ],
       "pipeline": {
@@ -1399,6 +1530,22 @@
             "retrieved_at": "",
             "bytes": 17178,
             "sha256_short": "bfdfe8666b90",
+            "content_type": ""
+          },
+          {
+            "filename": "anthropic_pacing.html",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+            "retrieved_at": "",
+            "bytes": 339034,
+            "sha256_short": "12656559b2a4",
+            "content_type": ""
+          },
+          {
+            "filename": "uncheatable_eval_2026_10.json",
+            "url": "https://huggingface.co/spaces/Jellyfish042/UncheatableEval",
+            "retrieved_at": "",
+            "bytes": 39930,
+            "sha256_short": "ca7a82898f30",
             "content_type": ""
           }
         ],

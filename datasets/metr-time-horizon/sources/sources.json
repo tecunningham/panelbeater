@@ -1,13 +1,76 @@
 {
-  "dataset": "metr-time-horizon",
   "sources": [
     {
-      "filename": "benchmark_results_1_1.yaml",
       "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
-      "fetched_at": "2026-12-13T17:54:04Z",
-      "bytes": 16255,
+      "fetched_at": "2026-12-13",
       "sha256": "aae31902b0519a4da73e16643915e5e8aca13cd3315c3aac893ce3d6dfe92ad9",
-      "notes": "Official METR-Horizon-v1.1 benchmark results YAML"
+      "bytes": 16255,
+      "description": "METR official TH1.1 YAML",
+      "filename": "benchmark_results_1_1.yaml"
+    },
+    {
+      "url": "https://metr.org/assets/images/q4-2026-capability-update/cad6b5d98261f80c.json",
+      "fetched_at": "2026-12-13",
+      "sha256": "5459fa3b2c1e2e07f850458545f5b749f3bd3dd2353958e32c284c89ce628173",
+      "bytes": 8882,
+      "description": "METR Q4 2026 pooled TH1.1+TH2 p50 JSON",
+      "filename": "q4_2026/pooled_th11_th2_p50.json"
+    },
+    {
+      "url": "https://metr.org/assets/images/q4-2026-capability-update/8835b7b420aed38c.json",
+      "fetched_at": "2026-12-13",
+      "sha256": "8ab0f87259466b97cccd282a7ab6381b8300d8de4aa9e2ba6bd28912894f36c9",
+      "bytes": 19981,
+      "description": "METR Q4 2026 TH1.1, TH2 verifiable & MirrorCode p50 JSON",
+      "filename": "q4_2026/separate_suites_p50.json"
+    },
+    {
+      "url": "https://metr.org/assets/images/q4-2026-capability-update/1dfa453dcd603b2d.json",
+      "fetched_at": "2026-12-13",
+      "sha256": "d342a39133095bebb1c67221914795b4a20679e1fab98819f0c28d135a3ad11b",
+      "bytes": 21274,
+      "description": "METR Q4 2026 TH1.1, TH2 verifiable & MirrorCode p80 JSON",
+      "filename": "q4_2026/separate_suites_p80.json"
+    },
+    {
+      "url": "https://metr.org/assets/images/q4-2026-capability-update/0b82c649db0a5059.json",
+      "fetched_at": "2026-12-13",
+      "sha256": "ec851c0d2570e21b9b852f2ed4fc8b533c38efb5e6088073e45253e48a8c6840",
+      "bytes": 19662,
+      "description": "METR Q4 2026 High/Low Lifecycle Cost & OpenAI internal delegated research tasks JSON",
+      "filename": "q4_2026/lifecycle_cost_split_p50.json"
+    },
+    {
+      "url": "https://metr.org/assets/images/q4-2026-capability-update/0332b77cb39395c4.json",
+      "fetched_at": "2026-12-13",
+      "sha256": "0bce1fc4049480c178f1fc8b1d5d0b9fa1cdade0a4538f8d8ece3b87b8c5de50",
+      "bytes": 10379,
+      "description": "METR Q4 2026 Lifecycle Cost horizon (USD) JSON",
+      "filename": "q4_2026/lifecycle_cost_horizon_usd.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/METR/cross-domain-horizon/main/data/processed/all_data.csv",
+      "fetched_at": "2026-12-13",
+      "sha256": "def8e538660fa1d20a44b98574d11b50dcf1c7d8a7f0bb903d49e35d5216d603",
+      "bytes": 33124,
+      "description": "METR/cross-domain-horizon official all_data.csv",
+      "filename": "cross_domain/all_data.csv"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/METR/cross-domain-horizon/main/data/horizons/tesla_fsd.csv",
+      "fetched_at": "2026-12-13",
+      "sha256": "79f707e3800f790e51614ba537e854765a4c7db89169e4fb7b6cf6e39dd4a074",
+      "bytes": 654,
+      "description": "METR/cross-domain-horizon official tesla_fsd.csv",
+      "filename": "cross_domain/tesla_fsd.csv"
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6a049b1b50c15bf9b137ab42_aisi_ctf_time_horizon_with_mythos_preview_new%20(1).png",
+      "fetched_at": "2026-12-13",
+      "sha256": "2c3ae170b20abeb222731c79fb0e89ead557461b695fe96fedb60a3762ac904e",
+      "bytes": 798573,
+      "description": "UK AISI May 2026 Autonomous Cyber p80 horizon chart PNG",
+      "filename": "aisi_cyber_horizon_2026_05.png"
     }
   ]
 }

@@ -1,0 +1,23 @@
+date,model,lab,series_group,is_frontier,is_internal,pretraining_loss,aeci,source_url
+2023-03-15,Claude 1,Anthropic,"Released, lowest loss so far",true,false,0.313,,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2023-07-15,Claude 2,Anthropic,"Released, lowest loss so far",true,false,0.308,117.0,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2024-02-15,Claude 3 Opus,Anthropic,"Released, lowest loss so far",true,false,0.295,124.2,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2024-06-15,3.5 Sonnet,Anthropic,"Released, lowest loss so far",true,false,0.279,130.0,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2024-10-15,3.6 Sonnet,Anthropic,"Released, lowest loss so far",true,false,0.279,132.9,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2025-02-15,3.7 Sonnet,Anthropic,"Released, lowest loss so far",true,false,0.279,140.5,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2025-05-15,Opus 4,Anthropic,"Released, lowest loss so far",true,false,0.269,143.5,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2025-07-15,Opus 4.1,Anthropic,"Released, lowest loss so far",true,false,0.269,,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2025-09-15,Sonnet 4.5,Anthropic,Other released models,false,false,0.270,148.0,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2025-11-15,Opus 4.5,Anthropic,"Released, lowest loss so far",true,false,0.264,151.8,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-01-15,Opus 4.6,Anthropic,"Released, lowest loss so far",true,false,0.264,157.6,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-04-15,Mythos Preview,Anthropic,"Released, lowest loss so far",true,false,0.250,168.0,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-04-15,Opus 4.7,Anthropic,Other released models,false,false,0.259,161.1,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-05-15,Opus 4.8,Anthropic,Other released models,false,false,0.258,164.4,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-06-15,Fable 5,Anthropic,"Released, lowest loss so far",true,false,0.250,169.9,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-07-15,Opus 5,Anthropic,Other released models,false,false,0.255,170.7,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-08-15,Fable 5.1,Anthropic,"Released, lowest loss so far",true,false,0.248,174.6,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-08-15,Internal model Aug 2026,Anthropic,Internal models,false,true,0.238,175.8,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-09-15,Fable 5.2,Anthropic,"Released, lowest loss so far",true,false,0.237,179.4,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-09-15,Opus 5.5,Anthropic,"Released, lowest loss so far",true,false,0.243,177.4,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-09-15,Internal model Sep 2026,Anthropic,Internal models,false,true,0.231,181.8,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+2026-11-15,Internal model Nov 2026,Anthropic,Internal models,false,true,0.225,186.3,https://www.anthropic.com/research/measuring-capabilities-pacing-frontier

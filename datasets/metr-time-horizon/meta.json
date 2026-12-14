@@ -1,20 +1,21 @@
 {
   "id": "metr-time-horizon",
-  "title": "METR Task-Completion Time Horizon (v1.1)",
-  "short_title": "METR Time Horizon",
-  "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability",
+  "title": "Task-Completion Time Horizons Across Domains & Benchmarks",
+  "short_title": "Time Horizons (17 Metrics)",
+  "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability across 17 autonomous, R&D, cyber, coding, math, GUI, robotics & driving benchmarks",
   "unit": "minutes (log scale)",
   "cadence": "event (model evaluation)",
-  "coverage": "2019-02 to 2026-04 (METR-Horizon-v1.1 benchmark suite)",
+  "coverage": "2019-02 to 2026-10 (17 time-horizon series: METR TH1.1/TH2/MirrorCode/High-Cost, OpenAI delegated research, UK AISI cyber, and METR cross-domain suite)",
   "as_of": "2026-12-13",
-  "source_name": "METR Measuring AI Ability to Complete Long Tasks (v1.1)",
-  "source_url": "https://metr.org/assets/benchmark_results_1_1.yaml",
-  "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks — METR-Horizon-v1.1 official benchmark_results_1_1.yaml.",
-  "license": "CC-BY-4.0 / METR public research data",
-  "method": "Direct offline parse of METR's official benchmark_results_1_1.yaml preserving exact p50 and p80 horizon point estimates (minutes), 95% confidence intervals, SOTA indicators, and release dates.",
+  "source_name": "METR (TH1.1, Q4 2026 Update, Cross-Domain), OpenAI, Epoch AI (MirrorCode), UK AISI",
+  "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability.",
+  "license": "CC-BY-4.0 / Public research data",
+  "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png).",
   "limitations": [
-    "Horizon estimates above ~16 hours carry wider bootstrap uncertainty because fewer human-baselined tasks exist in the upper tail (METR excludes central estimates >16h from its headline doubling-time fit).",
-    "Scaffolds and elicitation harnesses evolve slightly across model generations."
+    "Cross-domain horizons from METR (Jul 2025) use imputed logistic slopes (0.60) where only aggregate benchmark scores were available and end in mid-2025.",
+    "UK AISI cyber p80 horizons are evaluated under a 2.5M token cap; Claude Mythos Preview and GPT-5.5 saturate the 6 longest (>8h) tasks.",
+    "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6\u20137 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites."
   ],
   "dashboards": [
     "benchmarks",
@@ -24,12 +25,19 @@
     {
       "path": "data.csv",
       "role": "primary",
-      "description": "One row per evaluated model with p50 and p80 task-completion horizons (minutes), 95% CIs, SOTA flags, and average scores."
+      "description": "METR-Horizon-v1.1 official p50 & p80 time horizons (used by Labs panels and TH1.1 detail)."
+    },
+    {
+      "path": "horizons.csv",
+      "role": "auxiliary",
+      "description": "Unified 17-metric multi-domain time-horizon panel (343 model/date observations) with frontier flags and 95% CIs where available."
     }
   ],
   "pipeline": {
     "build_script": "build.py",
     "sources_manifest": "sources/sources.json",
-    "audit_artifacts": []
+    "audit_artifacts": [
+      "sources/audit_aisi_cyber.png"
+    ]
   }
 }

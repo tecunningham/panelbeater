@@ -1,13 +1,28 @@
 {
-  "dataset": "perplexity-metrics",
   "sources": [
     {
-      "filename": "perplexity.json",
       "url": "https://metr.github.io/tom-dashboard/data/charts/perplexity.json",
-      "fetched_at": "2026-12-13T17:54:04Z",
-      "bytes": 17178,
+      "fetched_at": "2026-12-13",
       "sha256": "bfdfe8666b90a9ac39f96cc9511e65f30a3092dff1e5df061cdb44bce9037b3e",
-      "notes": "tom-dashboard pretraining log-perplexity dataset (OpenAI, Microsoft, Tu, ANPI)"
+      "bytes": 17178,
+      "description": "OpenAI internal code-eval log-perplexity + Microsoft MAI + Tu/ANPI overlays",
+      "filename": "perplexity.json"
+    },
+    {
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "fetched_at": "2026-12-13",
+      "sha256": "12656559b2a4034715f44c2a4e2455ade56acd792c6ea8c5ccae9fb0f0f31617",
+      "bytes": 339034,
+      "description": "Anthropic Dec 4 2026 pretraining loss & AECI HTML (Jared Kaplan)",
+      "filename": "anthropic_pacing.html"
+    },
+    {
+      "url": "https://huggingface.co/spaces/Jellyfish042/UncheatableEval",
+      "fetched_at": "2026-12-13",
+      "sha256": "ca7a82898f30ce30f0bca2672c19f617c86b794b18a50f891d6c5727741a6e95",
+      "bytes": 39930,
+      "description": "48 open-weight base models evaluated in bits-per-byte on identical Oct 2026 15-domain corpus",
+      "filename": "uncheatable_eval_2026_10.json"
     }
   ]
 }

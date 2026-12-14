@@ -30,7 +30,7 @@ date,model,lab,series,measurement_type,log_perplexity,is_internal,is_estimate,no
 2026-11-15,GPT-6.2 Astra,OpenAI,OpenAI,direct_openai_eval,0.7610,false,false,
 2026-11-15,Internal model,OpenAI,OpenAI,direct_openai_eval,0.7320,true,false,Unreleased
 2026-04-20,Kimi K2.6,Moonshot,Open-weight models (Tu estimate),tu_open_weight,0.8490,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
-2026-06-04,Nemotron 3 Ultra,Other,Open-weight models (Tu estimate),tu_open_weight,0.8600,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
+2026-06-04,Nemotron 3 Ultra,NVIDIA,Open-weight models (Tu estimate),tu_open_weight,0.8600,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
 2026-07-16,Kimi K3,Moonshot,Open-weight models (Tu estimate),tu_open_weight,0.8210,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
 2026-08-08,Qwen 3.8 (2.4T),Alibaba,Open-weight models (Tu estimate),tu_open_weight,0.8610,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
 2026-08-14,GLM-5.3,Z.ai (Zhipu AI),Open-weight models (Tu estimate),tu_open_weight,0.8680,false,true,"Third-party estimate, about ±0.025; not measured on OpenAI's evaluation"
