@@ -1,0 +1,5 @@
+[{"candidate":"PJM Data Miner 2 historical load forecast vintages (load_frcstd_hist, 2011+) and hrl_load_metered","status":"failed",
+"urls_attempted":["https://api.pjm.com/api/v1/load_frcstd_hist?rowCount=1 (HTTP 401, subscription key required)","https://dataminer2.pjm.com/ (200, web UI only)","https://apiportal.pjm.com/ (200, registration)"],
+"coverage":null,"files":["pjm/download.py","pjm/NOTES.md"],"license":"PJM Terms of Use for Data Miner (free account)",
+"access_requirements":"Free pjm.com account + Data Miner 2 API subscription key (PJM_API_KEY)","failure_reason":"API requires a registered subscription key; the key embedded in the public web app was deliberately not used.",
+"next_steps":"Register at https://apiportal.pjm.com/, then PJM_API_KEY=... python3 pjm/download.py --start 2011-01-01 --end 2026-12-01 --dest raw/. EIA-930 already supplies PJM day-ahead forecasts from 2015-07."}]

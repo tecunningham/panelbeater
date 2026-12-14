@@ -1,0 +1,6 @@
+[{"candidate":"EIA-930 hourly day-ahead demand forecast vs actual, all balancing authorities","status":"success",
+"urls_attempted":["https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_{2015_Jul_Dec..2026_Jul_Dec}.csv (23 files, all HTTP 200)","https://www.eia.gov/survey/form/eia_930/instructions.pdf (200)","https://api.eia.gov/ (403 from proxy; not needed)"],
+"coverage":"2015-07-01 to 2026-12-14 UTC (DF to 2026-12-15); 58 BAs; 6.38M BA-hours; 7,439 scored BA-months; 50 BAs with >=60 pre-2023 and >=12 2025-26 months at >=90% coverage",
+"files":["eia930/hourly/eia930_demand_<year>.csv.gz","eia930/eia930_monthly_errors.csv","eia930/raw_manifest.json","eia930/download.py","eia930/extract.py","eia930/score.py","eia930/NOTES.md"],
+"license":"US federal government data, public domain. Attribution: U.S. EIA, Form EIA-930.","access_requirements":"none","failure_reason":null,
+"next_steps":"Investigate SWPP May-2025 and CISO 2022+ level breaks (likely definitional); integrate 50-BA panel into build.py; optionally archive raw files to external storage since EIA rewrites them in place."}]
