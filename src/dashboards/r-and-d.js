@@ -3,6 +3,11 @@
  * Cumulative R&D effort vs cumulative technological progress across 9 Bloom, Jones,
  * Van Reenen & Webb (2020) domains and 9 Santa Fe Performance Curve Database
  * (Wright's law) technologies. Zero hardcoded observations: loads /datasets/rnd-goldmine/.
+ *
+ * Log-log plots use exact 1:1 equal-decade square geometry (innerW === innerH and
+ * equal log10 spans on X and Y) so equal multiplicative changes produce equal pixel
+ * displacements and β = 1 is visually 45°. Outlier-aware zoomed 1:1 panels handle
+ * multi-order-of-magnitude outliers such as Moore's law, Transistors, and DRAM.
  */
 
 import * as Plot from "@observablehq/plot";
@@ -88,6 +93,102 @@ async function loadRndData() {
   return cachedData;
 }
 
+/* --------------------------------------------------------------------------
+   EXPLICIT MEASURE LABELS (derived from CSV input_unit / output_unit metadata)
+   -------------------------------------------------------------------------- */
+function getMeasureLabels(row, isBloom) {
+  if (!row) {
+    return {
+      xFull: "Cumulative R&D effort",
+      yFull: "Cumulative progress",
+      xShort: "Cum. R&D effort",
+      yShort: "Progress",
+      inputMeasure: "Cumulative R&D effort",
+      outputMeasure: "Cumulative progress",
+    };
+  }
+
+  if (isBloom) {
+    const dom = row.domain;
+    const iu = row.input_unit || "R&D effort";
+    const ou = row.output_unit || "Progress";
+    const inputMeasure = `Cum. ${iu}`;
+    let outputMeasure = ou;
+    let xShort = inputMeasure
+      .replace("researcher-years", "res-yrs")
+      .replace("semiconductor", "semi.")
+      .replace("heart-disease publications", "heart papers")
+      .replace("cancer publications", "cancer papers")
+      .replace("NIPA IP-investment", "NIPA IP R&D");
+    let yShort = ou;
+
+    if (row.invert_output) {
+      const cleanOut = ou.replace(/,\s*inverted\)/i, ")").replace(/\s*\(inverted\)/i, "");
+      if (dom.toLowerCase().includes("cancer")) {
+        outputMeasure = `1 / Cancer ${cleanOut}`;
+        yShort = "1 / Cancer deaths per 100K (50+)";
+      } else if (dom.toLowerCase().includes("heart")) {
+        outputMeasure = `1 / Heart-disease ${cleanOut}`;
+        yShort = "1 / Heart deaths per 100K (65–74)";
+      } else {
+        outputMeasure = `1 / (${cleanOut})`;
+        yShort = outputMeasure;
+      }
+    } else if (dom.toLowerCase().includes("yield")) {
+      const crop = dom.replace(/\s+yields$/i, "");
+      const unitMatch = ou.match(/\(([^)]+)\)/);
+      const unit = unitMatch ? unitMatch[1] : "";
+      outputMeasure = `${crop} yield (${unit}, HP-smoothed)`;
+      yShort = `${crop} yield (${unit})`;
+    } else if (dom === "Moore's law") {
+      outputMeasure = "Transistor density (1971 = 1)";
+      yShort = "Transistor density (1971 = 1)";
+    } else if (dom === "New molecular entities") {
+      outputMeasure = "Cum. FDA NME drug approvals (since 1940)";
+      yShort = "Cum. FDA NME approvals";
+    } else if (dom === "US TFP") {
+      outputMeasure = "US TFP index (BLS MFP + R&D/IPP)";
+      yShort = "US TFP (BLS MFP + R&D)";
+    }
+
+    return {
+      xFull: inputMeasure,
+      yFull: outputMeasure,
+      xShort,
+      yShort,
+      inputMeasure,
+      outputMeasure,
+    };
+  }
+
+  // Wright's law (Santa Fe PCDB)
+  const iu = row.input_unit || "Cumulative production";
+  const ou = row.output_unit || "Unit price";
+  const inputMeasure = iu;
+  const outputMeasure = `1 / ${ou}`;
+  const xShort = iu
+    .replace(/^Cumulative\s+/i, "Cum. ")
+    .replace("thousand short tons", "k short tons");
+  const yShort = `1 / ${ou}`
+    .replace("Price per ", "Price/")
+    .replace(" (2005 USD)", " ($05)")
+    .replace(" (1958 USD)", " ($58)")
+    .replace(" (USD)", " ($)")
+    .replace(" (yen)", " (¥)")
+    .replace(" (DKK)", " (DKK)")
+    .replace("1,000 bits", "1k bits")
+    .replace("megabyte", "MB");
+
+  return {
+    xFull: inputMeasure,
+    yFull: outputMeasure,
+    xShort,
+    yShort,
+    inputMeasure,
+    outputMeasure,
+  };
+}
+
 function olsBeta(xs, ys) {
   // Fit ln(X) ~ beta * ln(Y) so slope on log(Y) vs log(X) is 1/beta
   if (xs.length < 2) return { beta: NaN, r2: NaN };
@@ -125,52 +226,207 @@ function recomputeBloomStock(rows, stockMode) {
   });
 }
 
-function buildBetaRays(x0, y0, xMax, yMax, betas = [0.5, 1, 2, 4, 8]) {
+function fmtShort(v) {
+  if (!Number.isFinite(v)) return "";
+  const av = Math.abs(v);
+  if (av === 0) return "0";
+  if (av >= 1e12) return `${+(v / 1e12).toPrecision(2)}T`;
+  if (av >= 1e9) return `${+(v / 1e9).toPrecision(2)}B`;
+  if (av >= 1e6) return `${+(v / 1e6).toPrecision(2)}M`;
+  if (av >= 1e3) return `${+(v / 1e3).toPrecision(2)}K`;
+  if (av >= 1) return `${+v.toPrecision(2)}`;
+  if (av >= 0.001) return `${+v.toPrecision(2)}`;
+  return v.toExponential(0);
+}
+
+function fmtMult(v) {
+  if (!Number.isFinite(v)) return "";
+  return `${fmtShort(v)}×`;
+}
+
+/**
+ * Compute equal-decade log domains [xMin, xMax] and [yMin, yMax] so that
+ * log10(xMax/xMin) === log10(yMax/yMin). Combined with innerW === innerH,
+ * equal multiplicative changes produce identical pixel displacements.
+ */
+function squareLogDomains(xs, ys, { minDecades = 0.55, fixedDomain = null } = {}) {
+  if (fixedDomain) {
+    const [lo, hi] = fixedDomain;
+    return {
+      xDomain: [lo, hi],
+      yDomain: [lo, hi],
+      decades: Math.log10(hi / lo),
+    };
+  }
+  const lxMin = Math.log10(Math.min(...xs));
+  const lxMax = Math.log10(Math.max(...xs));
+  const lyMin = Math.log10(Math.min(...ys));
+  const lyMax = Math.log10(Math.max(...ys));
+  const dx = lxMax - lxMin;
+  const dy = lyMax - lyMin;
+  const padXLo = Math.max(0.05, dx * 0.04);
+  const padXHi = Math.max(0.09, dx * 0.07);
+  const padYLo = Math.max(0.05, dy * 0.04);
+  const padYHi = Math.max(0.09, dy * 0.07);
+  const span = Math.max(minDecades, dx + padXLo + padXHi, dy + padYLo + padYHi);
+
+  const x0 = lxMin - padXLo;
+  const y0 = lyMin - padYLo;
+  return {
+    xDomain: [10 ** x0, 10 ** (x0 + span)],
+    yDomain: [10 ** y0, 10 ** (y0 + span)],
+    decades: span,
+  };
+}
+
+/** Clean, collision-free tick values across arbitrary log10 spans (0.4 to 11+ decades). */
+function niceLogTicks(domain, maxTicks = 5) {
+  const [lo, hi] = domain;
+  const l0 = Math.log10(lo);
+  const l1 = Math.log10(hi);
+  const span = l1 - l0;
+  const eMin = Math.floor(l0);
+  const eMax = Math.ceil(l1);
+
+  let mults;
+  let expStep = 1;
+  if (span <= 1.25) {
+    mults = [1, 1.5, 2, 3, 5, 7];
+  } else if (span <= 2.3) {
+    mults = maxTicks >= 5 ? [1, 2, 5] : [1, 3];
+  } else if (span <= 4.5) {
+    mults = [1];
+  } else if (span <= 8.5) {
+    mults = [1];
+    expStep = 2;
+  } else {
+    mults = [1];
+    expStep = 3;
+  }
+
+  const ticks = [];
+  const startExp = expStep > 1 ? Math.ceil(eMin / expStep) * expStep : eMin;
+  for (let e = startExp; e <= eMax; e += expStep) {
+    for (const m of mults) {
+      const val = m * 10 ** e;
+      if (val >= lo * 0.999 && val <= hi * 1.001) ticks.push(val);
+    }
+  }
+  if (ticks.length <= maxTicks + 2) return ticks;
+  // Thin evenly while keeping first and last
+  const stride = Math.ceil(ticks.length / maxTicks);
+  return ticks.filter((_, idx) => idx % stride === 0);
+}
+
+/**
+ * Build constant-β reference rays anchored at (x0, y0) and clipped exactly to
+ * the log-log plot domain [xDomain, yDomain]. Only labels rays that traverse at
+ * least 18% of the box span so labels never pile up near the origin.
+ */
+function buildBetaRays(x0, y0, xDomain, yDomain, betas = [0.25, 0.5, 1, 2, 4, 8]) {
   const segs = [];
   const labels = [];
   const lx0 = Math.log10(x0);
   const ly0 = Math.log10(y0);
-  const lxMax = Math.log10(xMax);
-  const lyMax = Math.log10(yMax);
-  const dxMax = Math.max(0.05, lxMax - lx0);
-  const dyMax = Math.max(0.05, lyMax - ly0);
+  const lxMax = Math.log10(xDomain[1]);
+  const lyMax = Math.log10(yDomain[1]);
+  const boxSpan = Math.max(0.1, lxMax - Math.log10(xDomain[0]));
+  const dxMax = Math.max(0.01, lxMax - lx0);
+  const dyMax = Math.max(0.01, lyMax - ly0);
 
   for (const b of betas) {
     const slope = 1 / b; // d(log10 y) / d(log10 x)
     const dx = Math.min(dxMax, dyMax / slope);
     const dy = slope * dx;
+    const len = Math.hypot(dx, dy);
+    if (len < boxSpan * 0.14) continue;
     const xe = 10 ** (lx0 + dx);
     const ye = 10 ** (ly0 + dy);
     segs.push({ beta: b, x1: x0, y1: y0, x2: xe, y2: ye, isUnit: b === 1 });
-    const lblText = b === 0.25 ? "β=¼" : b === 0.5 ? "β=½" : b === 1 ? "β=1 (45°)" : `β=${b}`;
-    labels.push({
-      beta: b,
-      x: 10 ** (lx0 + dx * (b === 1 ? 0.82 : 0.94)),
-      y: 10 ** (ly0 + dy * (b === 1 ? 0.82 : 0.94)),
-      text: lblText,
-      isUnit: b === 1,
-    });
+    if (len >= boxSpan * 0.28 || b === 1) {
+      const frac = b === 1 ? 0.84 : 0.9;
+      const lblText = b === 0.25 ? "β=¼" : b === 0.5 ? "β=½" : b === 1 ? "β=1 (45°)" : `β=${b}`;
+      labels.push({
+        beta: b,
+        x: 10 ** (lx0 + dx * frac),
+        y: 10 ** (ly0 + dy * frac),
+        text: lblText,
+        isUnit: b === 1,
+      });
+    }
   }
   return { segs, labels };
 }
 
-function fmtShort(v) {
-  if (!Number.isFinite(v)) return "";
-  const av = Math.abs(v);
-  if (av >= 1e9) return `${+(v / 1e9).toPrecision(2)}B`;
-  if (av >= 1e6) return `${+(v / 1e6).toPrecision(2)}M`;
-  if (av >= 1e3) return `${+(v / 1e3).toPrecision(2)}K`;
-  if (av >= 1) return `${+v.toPrecision(2)}`;
-  if (av >= 0.01) return `${+v.toPrecision(2)}`;
-  return v.toExponential(0);
+/** Symmetrically dodge right-edge labels in log10-y space so labels stay near their lines and never collide. */
+function dodgeLogLabels(items, yDomain, minGapFrac = 0.052) {
+  if (!items.length) return [];
+  const lyMin = Math.log10(yDomain[0]);
+  const lyMax = Math.log10(yDomain[1]);
+  const span = Math.max(0.4, lyMax - lyMin);
+  const minGap = span * minGapFrac;
+  const arr = [...items]
+    .sort((a, b) => a.y - b.y)
+    .map((d) => ({ ...d, ly: Math.log10(Math.max(yDomain[0], Math.min(yDomain[1], d.y))) }));
+
+  for (let iter = 0; iter < 18; iter++) {
+    let moved = false;
+    for (let i = 1; i < arr.length; i++) {
+      const diff = arr[i].ly - arr[i - 1].ly;
+      if (diff < minGap) {
+        const push = (minGap - diff) / 2;
+        arr[i - 1].ly -= push;
+        arr[i].ly += push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  // Keep inside vertical bounds cleanly
+  const topCap = lyMax - span * 0.02;
+  const botCap = lyMin + span * 0.02;
+  if (arr[arr.length - 1].ly > topCap) {
+    const shift = arr[arr.length - 1].ly - topCap;
+    for (const d of arr) d.ly -= shift;
+  }
+  if (arr[0].ly < botCap) {
+    const shift = botCap - arr[0].ly;
+    for (const d of arr) d.ly += shift;
+  }
+  return arr.map((d) => ({ ...d, yLbl: 10 ** d.ly }));
+}
+
+/** Find where a sequence first crosses outside [xMax, yMax] for clean zoomed-in outlier callouts. */
+function findBoxExit(pts, xDomain, yDomain) {
+  const xHi = xDomain[1];
+  const yHi = yDomain[1];
+  for (let i = 1; i < pts.length; i++) {
+    const p0 = pts[i - 1];
+    const p1 = pts[i];
+    if (p1.x > xHi || p1.y > yHi) {
+      const lx0 = Math.log10(p0.x);
+      const ly0 = Math.log10(p0.y);
+      const lx1 = Math.log10(p1.x);
+      const ly1 = Math.log10(p1.y);
+      let t = 1;
+      if (p1.x > xHi && lx1 > lx0) t = Math.min(t, (Math.log10(xHi) - lx0) / (lx1 - lx0));
+      if (p1.y > yHi && ly1 > ly0) t = Math.min(t, (Math.log10(yHi) - ly0) / (ly1 - ly0));
+      t = Math.max(0, Math.min(1, t));
+      const xExit = 10 ** (lx0 + t * (lx1 - lx0));
+      const yExit = 10 ** (ly0 + t * (ly1 - ly0));
+      return { xExit, yExit, hitTop: yExit >= yHi * 0.96, hitRight: xExit >= xHi * 0.96 };
+    }
+  }
+  return null;
 }
 
 /* ==========================================================================
-   TAB 1: OVERVIEW (FACET VIEW)
+   TAB 1: OVERVIEW (SQUARE 1:1 FACET VIEW)
    ========================================================================== */
 async function renderOverview(container, params) {
   const { meta, bloom, wright, summary } = await loadRndData();
   let mode = params.mode === "time" ? "time" : "loglog";
+  let scaleMode = params.scale === "shared" ? "shared" : "series";
 
   const bloomMap = new Map();
   for (const r of bloom) {
@@ -195,95 +451,188 @@ async function renderOverview(container, params) {
     .map((s) => s.series);
 
   const host = el("div");
+  const scaleHost = el("span", { style: { display: mode === "loglog" ? "inline-flex" : "none" } });
+
+  const makeFacetPlot = ({ idxSeq, decades, labels, color, startYear, isSharedZoom, sharedHi, width }) => {
+    const theme = getPlotTheme();
+    if (mode === "time") {
+      const pts = [
+        ...idxSeq.map((r) => ({ year: r.year, val: r.yIdx, kind: "Outcome" })),
+        ...idxSeq.map((r) => ({ year: r.year, val: r.xIdx, kind: "Input" })),
+      ];
+      const allVals = pts.map((p) => p.val);
+      const yDom = [Math.min(0.9, Math.min(...allVals) * 0.92), Math.max(...allVals) * 1.2];
+      return Plot.plot({
+        width,
+        height: 205,
+        marginLeft: 50,
+        marginRight: 12,
+        marginTop: 10,
+        marginBottom: 34,
+        style: plotStyle(true),
+        x: { label: "Year", labelAnchor: "center", tickFormat: (d) => String(d), ticks: 4 },
+        y: {
+          type: "log",
+          domain: yDom,
+          label: `Multiple (${startYear} = 1)`,
+          labelAnchor: "center",
+          ticks: niceLogTicks(yDom, 4),
+          tickFormat: fmtMult,
+          grid: true,
+        },
+        marks: [
+          Plot.line(pts.filter((p) => p.kind === "Input"), {
+            x: "year",
+            y: "val",
+            stroke: theme.muted,
+            strokeDasharray: "3,2",
+            strokeWidth: 1.5,
+          }),
+          Plot.line(pts.filter((p) => p.kind === "Outcome"), {
+            x: "year",
+            y: "val",
+            stroke: color,
+            strokeWidth: 2.1,
+          }),
+        ],
+      });
+    }
+
+    // Exact 1:1 equal-magnitude square log-log plot
+    const mL = 54;
+    const mR = 14;
+    const mT = 10;
+    const mB = 42;
+    const boxSize = Math.min(235, Math.max(178, width - mL - mR));
+    const xs = idxSeq.map((r) => r.xIdx);
+    const ys = idxSeq.map((r) => r.yIdx);
+    const { xDomain, yDomain } = squareLogDomains(xs, ys, {
+      minDecades: 0.65,
+      fixedDomain: isSharedZoom ? [0.9, sharedHi] : null,
+    });
+    const { segs } = buildBetaRays(1, 1, xDomain, yDomain, [0.5, 1, 2, 4, 8]);
+    const unitSegs = segs.filter((s) => s.isUnit);
+    const otherSegs = segs.filter((s) => !s.isUnit);
+    const xTicks = niceLogTicks(xDomain, 4);
+    const yTicks = niceLogTicks(yDomain, 4);
+
+    // Check if curve exceeds shared zoom box (e.g., Moore's law, Transistors, DRAM)
+    const maxX = Math.max(...xs);
+    const maxY = Math.max(...ys);
+    const clippedNote =
+      isSharedZoom && (maxX > sharedHi || maxY > sharedHi)
+        ? `↗ extends to ${fmtMult(maxX)} in · ${fmtMult(maxY)} out`
+        : null;
+
+    return Plot.plot({
+      width: boxSize + mL + mR,
+      height: boxSize + mT + mB,
+      marginLeft: mL,
+      marginRight: mR,
+      marginTop: mT,
+      marginBottom: mB,
+      style: plotStyle(true),
+      x: {
+        type: "log",
+        domain: xDomain,
+        label: `${labels.xShort} (${startYear}=1)`,
+        labelAnchor: "center",
+        ticks: xTicks,
+        tickFormat: fmtMult,
+        grid: true,
+      },
+      y: {
+        type: "log",
+        domain: yDomain,
+        label: labels.yShort.includes("= 1") ? labels.yShort : `${labels.yShort} (${startYear}=1)`,
+        labelAnchor: "center",
+        ticks: yTicks,
+        tickFormat: fmtMult,
+        grid: true,
+      },
+      marks: [
+        Plot.frame({ stroke: theme.lineSoft }),
+        Plot.link(otherSegs, {
+          x1: "x1",
+          y1: "y1",
+          x2: "x2",
+          y2: "y2",
+          stroke: theme.line,
+          strokeWidth: 0.75,
+          strokeOpacity: 0.65,
+          strokeDasharray: "2,2",
+        }),
+        Plot.link(unitSegs, {
+          x1: "x1",
+          y1: "y1",
+          x2: "x2",
+          y2: "y2",
+          stroke: theme.ink,
+          strokeWidth: 1.15,
+          strokeOpacity: 0.55,
+        }),
+        Plot.line(idxSeq, { x: "xIdx", y: "yIdx", stroke: color, strokeWidth: 2.2, clip: true }),
+        Plot.dot(decades, { x: "xIdx", y: "yIdx", fill: color, r: 2.4, clip: true }),
+        clippedNote
+          ? Plot.text([clippedNote], {
+              frameAnchor: "top-right",
+              dx: -5,
+              dy: 7,
+              fontSize: 9,
+              fontWeight: 600,
+              fill: color,
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
+            })
+          : null,
+      ].filter(Boolean),
+    });
+  };
 
   const renderFacets = () => {
     host.innerHTML = "";
-    const theme = getPlotTheme();
+    const isSharedZoom = scaleMode === "shared";
 
     const bloomCards = bloomOrder.map((dom) => {
       const seq = bloomMap.get(dom) || [];
       const sm = sumByKey.get(`bloom|${dom}`);
       const x0 = seq[0]?.cum_input || 1;
       const y0 = seq[0]?.progress || 1;
+      const startYear = seq[0]?.year;
+      const endYear = seq[seq.length - 1]?.year;
+      const labels = getMeasureLabels(seq[0], true);
       const idxSeq = seq.map((r) => ({
         ...r,
         xIdx: r.cum_input / x0,
         yIdx: r.progress / y0,
       }));
       const decades = idxSeq.filter((r) => r.year % 10 === 0);
+      const maxX = Math.max(...idxSeq.map((r) => r.xIdx));
+      const maxY = Math.max(...idxSeq.map((r) => r.yIdx));
 
       return renderFacetCard({
         title: dom,
-        subtitle: `${seq[0]?.year}–${seq[seq.length - 1]?.year} · ${seq[0]?.output_unit}`,
+        subtitle:
+          mode === "time"
+            ? `${startYear}–${endYear} · Solid: ${labels.yShort} · Dashed: ${labels.xShort}`
+            : `${startYear}–${endYear} · Input ${fmtMult(maxX)} → Outcome ${fmtMult(maxY)}`,
         badge: sm && Number.isFinite(sm.beta) ? `β ≈ ${sm.beta.toFixed(1)}` : "—",
         badgeTone: sm && sm.beta < 1 ? "live" : "",
-        footerLeft: sm ? `R²=${sm.r2.toFixed(2)}` : "",
+        footerLeft: sm ? `1/β=${sm.elasticity.toFixed(2)} · R²=${sm.r2.toFixed(2)}` : "",
         footerRight: "Explore →",
         onClick: () => navigate("r-and-d", "explorer", { panel: "bloom", series: dom, view: mode }),
-        renderPlot: (width) => {
-          if (mode === "time") {
-            const pts = [
-              ...idxSeq.map((r) => ({ year: r.year, val: r.yIdx, kind: "Progress (A)" })),
-              ...idxSeq.map((r) => ({ year: r.year, val: r.xIdx, kind: "Cum. R&D (R̄)" })),
-            ];
-            return Plot.plot({
-              width,
-              height: 155,
-              marginLeft: 40,
-              marginRight: 10,
-              marginTop: 10,
-              marginBottom: 26,
-              style: plotStyle(true),
-              x: { label: null, tickFormat: (d) => String(d), ticks: 4 },
-              y: { type: "log", label: null, tickFormat: fmtShort, ticks: 4, grid: true },
-              marks: [
-                Plot.line(pts.filter((p) => p.kind === "Cum. R&D (R̄)"), {
-                  x: "year",
-                  y: "val",
-                  stroke: theme.muted,
-                  strokeDasharray: "3,2",
-                  strokeWidth: 1.4,
-                }),
-                Plot.line(pts.filter((p) => p.kind === "Progress (A)"), {
-                  x: "year",
-                  y: "val",
-                  stroke: BLOOM_COLOR,
-                  strokeWidth: 2,
-                }),
-              ],
-            });
-          }
-
-          const xMax = Math.max(...idxSeq.map((r) => r.xIdx)) * 1.15;
-          const yMax = Math.max(...idxSeq.map((r) => r.yIdx)) * 1.25;
-          const { segs } = buildBetaRays(1, 1, xMax, yMax, [0.5, 1, 2, 4, 8]);
-
-          return Plot.plot({
+        renderPlot: (width) =>
+          makeFacetPlot({
+            idxSeq,
+            decades,
+            labels,
+            color: BLOOM_COLOR,
+            startYear,
+            isSharedZoom,
+            sharedHi: 85, // ~2.0 decades: fits all 8 non-Moore domains cleanly on 1:1 box
             width,
-            height: 155,
-            marginLeft: 42,
-            marginRight: 10,
-            marginTop: 10,
-            marginBottom: 26,
-            style: plotStyle(true),
-            x: { type: "log", domain: [0.95, xMax], label: null, tickFormat: fmtShort, ticks: 4, grid: true },
-            y: { type: "log", domain: [Math.min(0.92, Math.min(...idxSeq.map((r) => r.yIdx)) * 0.95), yMax], label: null, tickFormat: fmtShort, ticks: 4, grid: true },
-            marks: [
-              Plot.link(segs, {
-                x1: "x1",
-                y1: "y1",
-                x2: "x2",
-                y2: "y2",
-                stroke: (d) => (d.isUnit ? theme.ink : theme.line),
-                strokeWidth: (d) => (d.isUnit ? 1.1 : 0.7),
-                strokeOpacity: (d) => (d.isUnit ? 0.65 : 0.6),
-                strokeDasharray: (d) => (d.isUnit ? null : "2,2"),
-              }),
-              Plot.line(idxSeq, { x: "xIdx", y: "yIdx", stroke: BLOOM_COLOR, strokeWidth: 2.1 }),
-              Plot.dot(decades, { x: "xIdx", y: "yIdx", fill: BLOOM_COLOR, r: 2.5 }),
-            ],
-          });
-        },
+          }),
       });
     });
 
@@ -292,80 +641,83 @@ async function renderOverview(container, params) {
       const sm = sumByKey.get(`wright|${tech}`);
       const x0 = seq[0]?.cum_production || 1;
       const y0 = seq[0]?.inv_cost || 1;
+      const startYear = Math.round(seq[0]?.year);
+      const endYear = Math.round(seq[seq.length - 1]?.year);
+      const labels = getMeasureLabels(seq[0], false);
       const idxSeq = seq.map((r) => ({
         ...r,
         xIdx: r.cum_production / x0,
         yIdx: r.inv_cost / y0,
       }));
       const decades = idxSeq.filter((r) => Math.round(r.year) % 10 === 0);
+      const maxX = Math.max(...idxSeq.map((r) => r.xIdx));
+      const maxY = Math.max(...idxSeq.map((r) => r.yIdx));
 
       return renderFacetCard({
         title: tech,
-        subtitle: `${Math.round(seq[0]?.year)}–${Math.round(seq[seq.length - 1]?.year)} · ${sm ? `−${sm.learning_rate.toFixed(0)}%/doubling` : ""}`,
+        subtitle:
+          mode === "time"
+            ? `${startYear}–${endYear} · Solid: ${labels.yShort} · Dashed: ${labels.xShort}`
+            : `${startYear}–${endYear} · ${sm ? `−${sm.learning_rate.toFixed(0)}%/2×` : ""} · ${fmtMult(maxX)} → ${fmtMult(maxY)}`,
         badge: sm && Number.isFinite(sm.beta) ? `β ≈ ${sm.beta.toFixed(1)}` : "—",
         badgeTone: sm && sm.learning_rate >= 30 ? "live" : "",
         footerLeft: sm ? `b=${sm.elasticity.toFixed(2)} · R²=${sm.r2.toFixed(2)}` : "",
         footerRight: "Explore →",
         onClick: () => navigate("r-and-d", "explorer", { panel: "wright", series: tech, view: mode }),
-        renderPlot: (width) => {
-          if (mode === "time") {
-            return Plot.plot({
-              width,
-              height: 155,
-              marginLeft: 40,
-              marginRight: 10,
-              marginTop: 10,
-              marginBottom: 26,
-              style: plotStyle(true),
-              x: { label: null, tickFormat: (d) => String(d), ticks: 4 },
-              y: { type: "log", label: null, tickFormat: fmtShort, ticks: 4, grid: true },
-              marks: [
-                Plot.line(idxSeq, { x: "year", y: "xIdx", stroke: theme.muted, strokeDasharray: "3,2", strokeWidth: 1.4 }),
-                Plot.line(idxSeq, { x: "year", y: "yIdx", stroke: WRIGHT_COLOR, strokeWidth: 2 }),
-              ],
-            });
-          }
-
-          const xMax = Math.max(...idxSeq.map((r) => r.xIdx)) * 1.15;
-          const yMax = Math.max(...idxSeq.map((r) => r.yIdx)) * 1.25;
-          const { segs } = buildBetaRays(1, 1, xMax, yMax, [0.5, 1, 2, 4, 8]);
-
-          return Plot.plot({
+        renderPlot: (width) =>
+          makeFacetPlot({
+            idxSeq,
+            decades,
+            labels,
+            color: WRIGHT_COLOR,
+            startYear,
+            isSharedZoom,
+            sharedHi: 90000, // ~5.0 decades: fits all 7 non-Transistor/DRAM series cleanly
             width,
-            height: 155,
-            marginLeft: 42,
-            marginRight: 10,
-            marginTop: 10,
-            marginBottom: 26,
-            style: plotStyle(true),
-            x: { type: "log", domain: [0.95, xMax], label: null, tickFormat: fmtShort, ticks: 4, grid: true },
-            y: { type: "log", domain: [Math.min(0.92, Math.min(...idxSeq.map((r) => r.yIdx)) * 0.95), yMax], label: null, tickFormat: fmtShort, ticks: 4, grid: true },
-            marks: [
-              Plot.link(segs, {
-                x1: "x1",
-                y1: "y1",
-                x2: "x2",
-                y2: "y2",
-                stroke: (d) => (d.isUnit ? theme.ink : theme.line),
-                strokeWidth: (d) => (d.isUnit ? 1.1 : 0.7),
-                strokeOpacity: (d) => (d.isUnit ? 0.65 : 0.6),
-                strokeDasharray: (d) => (d.isUnit ? null : "2,2"),
-              }),
-              Plot.line(idxSeq, { x: "xIdx", y: "yIdx", stroke: WRIGHT_COLOR, strokeWidth: 2.1 }),
-              Plot.dot(decades, { x: "xIdx", y: "yIdx", fill: WRIGHT_COLOR, r: 2.5 }),
-            ],
-          });
-        },
+          }),
       });
     });
 
+    const scaleExplain =
+      mode === "loglog"
+        ? isSharedZoom
+          ? " — shared 1:1 square log-decade scale (zoomed to non-outlier box; solid 45° diagonal = β=1)"
+          : " — 1:1 equal-magnitude square log-log (1 decade X = 1 decade Y; solid 45° diagonal = β=1)"
+        : " — indexed to start year = 1 (log scale)";
+
     host.append(
-      el("div", { class: "facet-section-title" }, "Bloom, Jones, Van Reenen & Webb (2020) — Cumulative R&D vs Progress (start = 1, sorted by β)"),
+      el("div", { class: "facet-section-title" }, `Bloom, Jones, Van Reenen & Webb (2020)${scaleExplain}`),
       renderFacetGrid(bloomCards),
-      el("div", { class: "facet-section-title", style: { marginTop: "20px" } }, "Wright's Law (Santa Fe PCDB) — Cumulative Production vs Inverted Unit Cost (start = 1, sorted by learning rate)"),
+      el(
+        "div",
+        { class: "facet-section-title", style: { marginTop: "20px" } },
+        `Wright's Law (Santa Fe PCDB) — Cum. Production vs Inverse Unit Cost${
+          mode === "loglog"
+            ? isSharedZoom
+              ? " — shared 1:1 square (1×–90K× box)"
+              : " — 1:1 equal-magnitude square (45° = β=1)"
+            : " — indexed to start year = 1"
+        }`
+      ),
       renderFacetGrid(wrightCards)
     );
   };
+
+  scaleHost.appendChild(
+    segmentedControl(
+      "Square scale",
+      [
+        { value: "series", label: "1:1 per series" },
+        { value: "shared", label: "Shared 1:1 (zoomed)" },
+      ],
+      scaleMode,
+      (v) => {
+        scaleMode = v;
+        replaceParams({ mode: mode === "loglog" ? "" : mode, scale: v === "series" ? "" : v });
+        renderFacets();
+      }
+    )
+  );
 
   const controlsBar = el(
     "div",
@@ -376,16 +728,18 @@ async function renderOverview(container, params) {
       segmentedControl(
         "Facet mode",
         [
-          { value: "loglog", label: "Cum. Input vs Progress (log-log)" },
-          { value: "time", label: "Time-series (Progress solid · Cum. Input dashed)" },
+          { value: "loglog", label: "Cum. Input vs Outcome (1:1 square)" },
+          { value: "time", label: "Time-series (Outcome solid · Input dashed)" },
         ],
         mode,
         (v) => {
           mode = v;
-          replaceParams({ mode: v === "loglog" ? "" : v });
+          scaleHost.style.display = v === "loglog" ? "inline-flex" : "none";
+          replaceParams({ mode: v === "loglog" ? "" : v, scale: scaleMode === "series" ? "" : scaleMode });
           renderFacets();
         }
-      )
+      ),
+      scaleHost
     )
   );
 
@@ -394,7 +748,7 @@ async function renderOverview(container, params) {
 }
 
 /* ==========================================================================
-   TAB 2: R&D VS PROGRESS EXPLORER (ZOOMED VIEW)
+   TAB 2: R&D VS PROGRESS EXPLORER (ZOOMED 1:1 SQUARE VIEW + OVERLAY ZOOM)
    ========================================================================== */
 async function renderExplorer(container, params) {
   const { meta, bloom, wright, summary } = await loadRndData();
@@ -414,6 +768,7 @@ async function renderExplorer(container, params) {
         ? params.series
         : "US TFP",
     stockMode: ["default", "fast5", "none"].includes(params.stock) ? params.stock : "default",
+    zoomPreset: params.zoom || "non-outlier",
     showRays: params.rays !== "0",
   };
 
@@ -421,8 +776,9 @@ async function renderExplorer(container, params) {
     replaceParams({
       view: state.view === "loglog" ? "" : state.view,
       panel: state.panel === "bloom" ? "" : state.panel,
-      series: state.series,
+      series: state.view === "overlay" ? "" : state.series,
       stock: state.stockMode === "default" ? "" : state.stockMode,
+      zoom: state.view === "overlay" && state.zoomPreset !== "non-outlier" ? state.zoomPreset : "",
       rays: state.showRays ? "" : "0",
     });
   };
@@ -430,8 +786,9 @@ async function renderExplorer(container, params) {
   let zoomHandle = null;
   const seriesSelectHost = el("span", { style: { display: "inline-flex" } });
   const stockSelectHost = el("span", { style: { display: state.panel === "bloom" ? "inline-flex" : "none" } });
+  const zoomPresetHost = el("span", { style: { display: state.view === "overlay" ? "inline-flex" : "none" } });
 
-  const rebuildSeriesSelect = () => {
+  const rebuildDynamicControls = () => {
     const opts = state.panel === "bloom" ? bloomDomains : wrightTechs;
     if (!opts.includes(state.series)) state.series = opts[0];
     seriesSelectHost.innerHTML = "";
@@ -444,8 +801,29 @@ async function renderExplorer(container, params) {
       })
     );
     stockSelectHost.style.display = state.panel === "bloom" ? "inline-flex" : "none";
+
+    zoomPresetHost.innerHTML = "";
+    zoomPresetHost.style.display = state.view === "overlay" ? "inline-flex" : "none";
+    const zOpts =
+      state.panel === "bloom"
+        ? [
+            { value: "non-outlier", label: "Excl. Moore's law (1×–80×)" },
+            { value: "tight", label: "Core zoom (1×–12×)" },
+          ]
+        : [
+            { value: "non-outlier", label: "Excl. Transistors & DRAM (1×–100K×)" },
+            { value: "tight", label: "Industrial zoom (1×–1,000×)" },
+          ];
+    if (!zOpts.some((o) => o.value === state.zoomPreset)) state.zoomPreset = "non-outlier";
+    zoomPresetHost.appendChild(
+      selectControl("Zoom inset", zOpts, state.zoomPreset, (v) => {
+        state.zoomPreset = v;
+        syncUrl();
+        if (zoomHandle) zoomHandle.redraw();
+      })
+    );
   };
-  rebuildSeriesSelect();
+  rebuildDynamicControls();
 
   stockSelectHost.appendChild(
     selectControl(
@@ -468,16 +846,20 @@ async function renderExplorer(container, params) {
     const theme = getPlotTheme();
     const isBloom = state.panel === "bloom";
 
+    /* ----------------------------------------------------------------------
+       VIEW A: ALL-9 OVERLAY — SIDE-BY-SIDE FULL 1:1 SQUARE + ZOOMED 1:1 SQUARE
+       ---------------------------------------------------------------------- */
     if (state.view === "overlay") {
       const names = isBloom ? bloomDomains : wrightTechs;
       const allPts = [];
-      const endLabels = [];
+      const seriesStats = [];
       names.forEach((name, i) => {
         const color = OVERLAY_PALETTE[i % OVERLAY_PALETTE.length];
         const seq = isBloom
           ? recomputeBloomStock(bloom.filter((r) => r.domain === name), state.stockMode)
           : wright.filter((r) => r.technology === name).sort((a, b) => a.year - b.year);
         if (!seq.length) return;
+        const labels = getMeasureLabels(seq[0], isBloom);
         const x0 = isBloom ? seq[0].cum_input : seq[0].cum_production;
         const y0 = isBloom ? seq[0].progress : seq[0].inv_cost;
         const pts = seq.map((r) => ({
@@ -486,202 +868,590 @@ async function renderExplorer(container, params) {
           year: r.year,
           x: (isBloom ? r.cum_input : r.cum_production) / x0,
           y: (isBloom ? r.progress : r.inv_cost) / y0,
+          xDesc: labels.xShort,
+          yDesc: labels.yShort,
         }));
         allPts.push(...pts);
         const last = pts[pts.length - 1];
         const { beta } = olsBeta(pts.map((p) => p.x), pts.map((p) => p.y));
-        endLabels.push({ ...last, label: `${name} (β≈${Number.isFinite(beta) ? beta.toFixed(1) : "—"})` });
+        seriesStats.push({
+          name,
+          color,
+          pts,
+          last,
+          beta,
+          label: `${name} (β≈${Number.isFinite(beta) ? beta.toFixed(1) : "—"})`,
+        });
       });
 
-      const xMax = Math.max(...allPts.map((p) => p.x)) * 2.2;
-      const yMax = Math.max(...allPts.map((p) => p.y)) * 1.4;
-      const yMin = Math.min(0.88, Math.min(...allPts.map((p) => p.y)) * 0.9);
-      const { segs, labels } = buildBetaRays(1, 1, xMax, yMax, [0.25, 0.5, 1, 2, 4, 8]);
+      const fullSq = squareLogDomains(
+        allPts.map((p) => p.x),
+        allPts.map((p) => p.y),
+        { minDecades: 2 }
+      );
+      const zoomHi = isBloom
+        ? state.zoomPreset === "tight"
+          ? 12
+          : 80
+        : state.zoomPreset === "tight"
+        ? 1000
+        : 100000;
+      const zoomSq = squareLogDomains([], [], { fixedDomain: [0.85, zoomHi] });
 
-      // Dodge right-edge endpoint labels vertically in log10-y space so labels never overlap
-      const logSpan = Math.max(0.5, Math.log10(yMax) - Math.log10(yMin));
-      const minGapLog = logSpan * 0.045;
-      const dodgedLabels = [...endLabels]
-        .sort((a, b) => a.y - b.y)
-        .map((d) => ({ ...d, ly: Math.log10(d.y) }));
-      for (let i = 1; i < dodgedLabels.length; i++) {
-        if (dodgedLabels[i].ly - dodgedLabels[i - 1].ly < minGapLog) {
-          dodgedLabels[i].ly = dodgedLabels[i - 1].ly + minGapLog;
-        }
-      }
-      const labelDraw = dodgedLabels.map((d) => ({ ...d, yLbl: 10 ** d.ly }));
+      // Compute common inner square size so both left (full) & right (zoomed + direct labels) align cleanly
+      const mL = 56;
+      const mT = 26;
+      const mB = 48;
+      const mRLeft = 22;
+      const mRRight = 188;
+      const gap = 18;
+      const sideBySide = width >= 940;
+      const boxSize = sideBySide
+        ? Math.min(395, Math.max(280, Math.floor((width - gap - (mL + mRLeft) - (mL + mRRight)) / 2)))
+        : Math.min(420, Math.max(260, width - mL - mRRight));
 
-      return Plot.plot({
-        width,
-        height: 470,
-        marginLeft: 54,
-        marginRight: 185,
-        marginTop: 18,
-        marginBottom: 42,
+      const xAxisTitle = isBloom
+        ? "Cum. R&D effort (researcher-yrs / PubMed papers, start = 1)"
+        : "Cum. production / shipments (domain units, start = 1)";
+      const yAxisTitle = isBloom
+        ? "Outcome progress (density / yields / 1/mortality / NMEs / TFP, start = 1)"
+        : "Inverse unit cost 1 / price (start = 1)";
+
+      // --- Left Panel: Full 1:1 square with dashed zoom box ---
+      const fullRays = buildBetaRays(1, 1, fullSq.xDomain, fullSq.yDomain, [0.25, 0.5, 1, 2, 4, 8]);
+      const fullOutliers = seriesStats.filter((s) => s.last.x > zoomHi || s.last.y > zoomHi);
+
+      const leftSvg = Plot.plot({
+        width: boxSize + mL + mRLeft,
+        height: boxSize + mT + mB,
+        marginLeft: mL,
+        marginRight: mRLeft,
+        marginTop: mT,
+        marginBottom: mB,
         style: plotStyle(),
-        x: { type: "log", domain: [0.95, xMax], label: isBloom ? "Cumulative R&D effort (start year = 1, log)" : "Cumulative production (start year = 1, log)", tickFormat: fmtShort, grid: true },
-        y: { type: "log", domain: [yMin, yMax], label: isBloom ? "Cumulative progress A (start year = 1, log)" : "Inverse unit cost 1/c (start year = 1, log)", tickFormat: fmtShort, grid: true },
+        x: {
+          type: "log",
+          domain: fullSq.xDomain,
+          label: xAxisTitle,
+          labelAnchor: "center",
+          ticks: niceLogTicks(fullSq.xDomain, 5),
+          tickFormat: fmtMult,
+          grid: true,
+        },
+        y: {
+          type: "log",
+          domain: fullSq.yDomain,
+          label: yAxisTitle,
+          labelAnchor: "center",
+          ticks: niceLogTicks(fullSq.yDomain, 5),
+          tickFormat: fmtMult,
+          grid: true,
+        },
         marks: [
+          Plot.frame({ stroke: theme.lineSoft }),
+          // Dashed zoom region highlight
+          Plot.rect([{ x1: zoomSq.xDomain[0], x2: zoomSq.xDomain[1], y1: zoomSq.yDomain[0], y2: zoomSq.yDomain[1] }], {
+            x1: "x1",
+            x2: "x2",
+            y1: "y1",
+            y2: "y2",
+            fill: theme.accent,
+            fillOpacity: 0.06,
+            stroke: theme.accent,
+            strokeWidth: 1.3,
+            strokeDasharray: "4,3",
+          }),
+          Plot.text([{ x: zoomSq.xDomain[0], y: zoomSq.yDomain[1], text: "Zoomed →" }], {
+            x: "x",
+            y: "y",
+            text: "text",
+            dx: 4,
+            dy: -6,
+            textAnchor: "start",
+            fontSize: 9.5,
+            fontWeight: 600,
+            fill: theme.accent,
+            stroke: theme.panel,
+            strokeWidth: 3,
+            paintOrder: "stroke",
+          }),
           state.showRays
-            ? Plot.link(segs, {
-                x1: "x1",
-                y1: "y1",
-                x2: "x2",
-                y2: "y2",
-                stroke: (d) => (d.isUnit ? theme.ink : theme.line),
-                strokeWidth: (d) => (d.isUnit ? 1.5 : 0.9),
-                strokeDasharray: (d) => (d.isUnit ? null : "3,3"),
+            ? Plot.link(
+                fullRays.segs.filter((s) => !s.isUnit),
+                { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: theme.line, strokeWidth: 0.85, strokeDasharray: "3,3" }
+              )
+            : null,
+          state.showRays
+            ? Plot.link(
+                fullRays.segs.filter((s) => s.isUnit),
+                { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: theme.ink, strokeWidth: 1.4, strokeOpacity: 0.7 }
+              )
+            : null,
+          state.showRays
+            ? Plot.text(fullRays.labels, {
+                x: "x",
+                y: "y",
+                text: "text",
+                fontSize: 9.5,
+                fill: theme.muted,
+                dy: -6,
+                stroke: theme.panel,
+                strokeWidth: 2.5,
+                paintOrder: "stroke",
               })
             : null,
-          state.showRays
-            ? Plot.text(labels, { x: "x", y: "y", text: "text", fontSize: 10, fill: (d) => (d.isUnit ? theme.ink : theme.muted), dy: -6 })
-            : null,
-          Plot.line(allPts, { x: "x", y: "y", z: "name", stroke: "color", strokeWidth: 2.1 }),
+          Plot.line(allPts, { x: "x", y: "y", z: "name", stroke: "color", strokeWidth: 2.0 }),
           Plot.dot(allPts, {
             x: "x",
             y: "y",
             fill: "color",
-            r: 2.6,
+            r: 2.2,
             tip: true,
-            title: (d) => `${d.name} (${Math.round(d.year)})\nCum. input: ${d.x.toFixed(2)}× start\nProgress: ${d.y.toFixed(2)}× start`,
+            title: (d) => `${d.name} (${Math.round(d.year)})\n${d.xDesc}: ${fmtMult(d.x)}\n${d.yDesc}: ${fmtMult(d.y)}`,
           }),
-          Plot.link(labelDraw, {
+          Plot.text(
+            fullOutliers.map((s) => ({
+              x: s.last.x,
+              y: s.last.y,
+              color: s.color,
+              text: s.label,
+              isRightEdge: Math.log10(s.last.x) > Math.log10(fullSq.xDomain[0]) + fullSq.decades * 0.65,
+            })),
+            {
+              x: "x",
+              y: "y",
+              text: "text",
+              dx: 6,
+              dy: -4,
+              textAnchor: "start",
+              filter: (d) => !d.isRightEdge,
+              fontSize: 10,
+              fontWeight: 600,
+              fill: "color",
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
+            }
+          ),
+          Plot.text(
+            fullOutliers.map((s) => ({
+              x: s.last.x,
+              y: s.last.y,
+              color: s.color,
+              text: s.label,
+              isRightEdge: Math.log10(s.last.x) > Math.log10(fullSq.xDomain[0]) + fullSq.decades * 0.65,
+            })),
+            {
+              x: "x",
+              y: "y",
+              text: "text",
+              dx: -7,
+              dy: -6,
+              textAnchor: "end",
+              filter: (d) => d.isRightEdge,
+              fontSize: 10,
+              fontWeight: 600,
+              fill: "color",
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
+            }
+          ),
+        ].filter(Boolean),
+      });
+
+      // --- Right Panel: Zoomed 1:1 square excluding outliers + direct right-edge labels ---
+      const zoomRays = buildBetaRays(1, 1, zoomSq.xDomain, zoomSq.yDomain, [0.25, 0.5, 1, 2, 4, 8]);
+      const inBoxEndpoints = [];
+      const exitCallouts = [];
+
+      for (const s of seriesStats) {
+        const inside = s.last.x <= zoomHi && s.last.y <= zoomHi;
+        if (inside) {
+          inBoxEndpoints.push({
+            x: s.last.x,
+            y: s.last.y,
+            color: s.color,
+            label: s.label,
+          });
+        } else {
+          const ex = findBoxExit(s.pts, zoomSq.xDomain, zoomSq.yDomain);
+          if (ex) {
+            exitCallouts.push({
+              x: ex.xExit,
+              y: ex.yExit,
+              color: s.color,
+              hitTop: ex.hitTop,
+              label: `${ex.hitTop ? "↑" : "↗"} ${s.name} (to ${fmtMult(Math.max(s.last.x, s.last.y))})`,
+            });
+          }
+        }
+      }
+
+      const dodgedInBox = dodgeLogLabels(inBoxEndpoints, zoomSq.yDomain, 0.055);
+      const labelAnchorX = zoomSq.xDomain[1];
+
+      const rightSvg = Plot.plot({
+        width: boxSize + mL + mRRight,
+        height: boxSize + mT + mB,
+        marginLeft: mL,
+        marginRight: mRRight,
+        marginTop: mT,
+        marginBottom: mB,
+        style: plotStyle(),
+        x: {
+          type: "log",
+          domain: zoomSq.xDomain,
+          label: xAxisTitle,
+          labelAnchor: "center",
+          ticks: niceLogTicks(zoomSq.xDomain, 5),
+          tickFormat: fmtMult,
+          grid: true,
+        },
+        y: {
+          type: "log",
+          domain: zoomSq.yDomain,
+          label: yAxisTitle,
+          labelAnchor: "center",
+          ticks: niceLogTicks(zoomSq.yDomain, 5),
+          tickFormat: fmtMult,
+          grid: true,
+        },
+        marks: [
+          Plot.frame({ stroke: theme.accent, strokeOpacity: 0.55 }),
+          state.showRays
+            ? Plot.link(
+                zoomRays.segs.filter((s) => !s.isUnit),
+                { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: theme.line, strokeWidth: 0.85, strokeDasharray: "3,3" }
+              )
+            : null,
+          state.showRays
+            ? Plot.link(
+                zoomRays.segs.filter((s) => s.isUnit),
+                { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: theme.ink, strokeWidth: 1.4, strokeOpacity: 0.7 }
+              )
+            : null,
+          state.showRays
+            ? Plot.text(zoomRays.labels, {
+                x: "x",
+                y: "y",
+                text: "text",
+                fontSize: 9.5,
+                fill: theme.muted,
+                dy: -6,
+                stroke: theme.panel,
+                strokeWidth: 2.5,
+                paintOrder: "stroke",
+              })
+            : null,
+          Plot.line(allPts, { x: "x", y: "y", z: "name", stroke: "color", strokeWidth: 2.1, clip: true }),
+          Plot.dot(
+            allPts.filter((p) => p.x <= zoomHi && p.y <= zoomHi),
+            {
+              x: "x",
+              y: "y",
+              fill: "color",
+              r: 2.5,
+              tip: true,
+              title: (d) => `${d.name} (${Math.round(d.year)})\n${d.xDesc}: ${fmtMult(d.x)}\n${d.yDesc}: ${fmtMult(d.y)}`,
+            }
+          ),
+          // Right-edge leader lines & direct labels (positioned cleanly in the right margin)
+          Plot.link(dodgedInBox, {
             x1: "x",
             y1: "y",
-            x2: () => xMax * 0.96,
+            x2: () => labelAnchorX,
             y2: "yLbl",
             stroke: "color",
             strokeOpacity: 0.35,
             strokeWidth: 1,
             strokeDasharray: "2,2",
           }),
-          Plot.text(labelDraw, {
-            x: () => xMax * 0.98,
+          Plot.text(dodgedInBox, {
+            x: () => labelAnchorX,
             y: "yLbl",
             text: "label",
-            dx: 4,
+            dx: 6,
             textAnchor: "start",
             fontSize: 10.5,
-            fontWeight: 500,
+            fontWeight: 600,
             fill: "color",
             stroke: theme.panel,
-            strokeWidth: 2.5,
+            strokeWidth: 3,
             paintOrder: "stroke",
           }),
+          // Top-edge / right-edge callouts for clipped outlier series exiting the zoomed box
+          ...exitCallouts.map((c, idx) =>
+            Plot.text([c], {
+              x: "x",
+              y: "y",
+              text: "label",
+              dx: c.hitTop ? 6 : -6,
+              dy: c.hitTop ? 11 + idx * 13 : -9,
+              textAnchor: c.hitTop ? "start" : "end",
+              fontSize: 9.5,
+              fontWeight: 600,
+              fill: "color",
+              stroke: theme.panel,
+              strokeWidth: 3,
+              paintOrder: "stroke",
+            })
+          ),
         ].filter(Boolean),
       });
+
+      return el(
+        "div",
+        { class: "rnd-dual-wrap" },
+        el(
+          "div",
+          { class: "rnd-pane" },
+          el(
+            "div",
+            { class: "rnd-pane-title" },
+            `Full 1:1 square — all 9 ${isBloom ? "Bloom et al." : "Wright's Law"} series (${fullSq.decades.toFixed(1)}×${fullSq.decades.toFixed(1)} decades)`
+          ),
+          leftSvg
+        ),
+        el(
+          "div",
+          { class: "rnd-pane" },
+          el(
+            "div",
+            { class: "rnd-pane-title" },
+            `Zoomed 1:1 square — 1× to ${fmtMult(zoomHi)} (${zoomSq.decades.toFixed(1)}×${zoomSq.decades.toFixed(1)} decades · 45° = β=1)`
+          ),
+          rightSvg
+        )
+      );
     }
 
-    // Single series: Bloom or Wright
+    /* ----------------------------------------------------------------------
+       SINGLE SERIES: BLOOM OR WRIGHT
+       ---------------------------------------------------------------------- */
     const seq = isBloom
       ? recomputeBloomStock(bloom.filter((r) => r.domain === state.series), state.stockMode)
       : wright.filter((r) => r.technology === state.series).sort((a, b) => a.year - b.year);
     if (!seq.length) return el("div", {}, "No observations.");
 
     const color = isBloom ? BLOOM_COLOR : WRIGHT_COLOR;
+    const labels = getMeasureLabels(seq[0], isBloom);
     const xRaw = (r) => (isBloom ? r.cum_input : r.cum_production);
     const yRaw = (r) => (isBloom ? r.progress : r.inv_cost);
-    const { beta, r2 } = olsBeta(seq.map(xRaw), seq.map(yRaw));
+    const xs = seq.map(xRaw);
+    const ys = seq.map(yRaw);
+    const { beta, r2 } = olsBeta(xs, ys);
+    const x0 = xs[0];
+    const y0 = ys[0];
+    const startYear = Math.round(seq[0].year);
+    const endYear = Math.round(seq[seq.length - 1].year);
 
+    /* ----------------------------------------------------------------------
+       VIEW B: TIME-SERIES (with explicit direct end-of-line measure labels)
+       ---------------------------------------------------------------------- */
     if (state.view === "time") {
-      const x0 = xRaw(seq[0]);
-      const y0 = yRaw(seq[0]);
       const tPts = [
-        ...seq.map((r) => ({ year: r.year, val: yRaw(r) / y0, series: "Progress (A / 1/cost, start=1)" })),
-        ...seq.map((r) => ({ year: r.year, val: xRaw(r) / x0, series: isBloom ? "Cumulative R&D (R̄, start=1)" : "Cumulative production (X, start=1)" })),
+        ...seq.map((r) => ({ year: r.year, val: yRaw(r) / y0, kind: "Outcome", label: labels.outputMeasure })),
+        ...seq.map((r) => ({ year: r.year, val: xRaw(r) / x0, kind: "Input", label: labels.inputMeasure })),
       ];
+      const lastOut = tPts.filter((p) => p.kind === "Outcome").slice(-1)[0];
+      const lastIn = tPts.filter((p) => p.kind === "Input").slice(-1)[0];
+      const allVals = tPts.map((p) => p.val);
+      const yDom = [Math.min(0.88, Math.min(...allVals) * 0.9), Math.max(...allVals) * 1.35];
+      const endLabels = dodgeLogLabels(
+        [
+          { x: lastOut.year, y: lastOut.val, color, label: `${labels.yShort} (${fmtMult(lastOut.val)})` },
+          { x: lastIn.year, y: lastIn.val, color: theme.muted, label: `${labels.xShort} (${fmtMult(lastIn.val)})` },
+        ],
+        yDom,
+        0.075
+      );
+
       return Plot.plot({
         width,
         height: 430,
-        marginLeft: 56,
-        marginRight: 28,
+        marginLeft: 62,
+        marginRight: 235,
         marginTop: 22,
-        marginBottom: 40,
+        marginBottom: 42,
         style: plotStyle(),
-        x: { label: "Year", tickFormat: (d) => String(d), grid: true },
-        y: { type: "log", label: "Index (first year = 1, log scale)", tickFormat: fmtShort, grid: true },
+        x: {
+          domain: [startYear, endYear + Math.max(1, (endYear - startYear) * 0.04)],
+          label: "Year",
+          labelAnchor: "center",
+          tickFormat: (d) => String(Math.round(d)),
+          grid: true,
+        },
+        y: {
+          type: "log",
+          domain: yDom,
+          label: `Multiple relative to ${startYear} (log scale)`,
+          labelAnchor: "center",
+          ticks: niceLogTicks(yDom, 6),
+          tickFormat: fmtMult,
+          grid: true,
+        },
         marks: [
-          Plot.line(tPts.filter((p) => p.series.startsWith("Cum")), {
+          Plot.line(tPts.filter((p) => p.kind === "Input"), {
             x: "year",
             y: "val",
             stroke: theme.muted,
             strokeDasharray: "4,3",
             strokeWidth: 2,
           }),
-          Plot.line(tPts.filter((p) => p.series.startsWith("Progress")), {
+          Plot.line(tPts.filter((p) => p.kind === "Outcome"), {
             x: "year",
             y: "val",
             stroke: color,
             strokeWidth: 2.6,
           }),
-          Plot.dot(tPts, {
+          Plot.dot(tPts.filter((p) => p.kind === "Input"), {
             x: "year",
             y: "val",
-            fill: (d) => (d.series.startsWith("Progress") ? color : theme.muted),
-            r: 3.4,
+            fill: theme.muted,
+            r: 3.1,
             tip: true,
-            title: (d) => `${state.series} (${Math.round(d.year)})\n${d.series}: ${d.val.toFixed(2)}× start`,
+            title: (d) => `${state.series} (${Math.round(d.year)})\n${d.label}: ${fmtMult(d.val)} (${startYear}=1)`,
+          }),
+          Plot.dot(tPts.filter((p) => p.kind === "Outcome"), {
+            x: "year",
+            y: "val",
+            fill: color,
+            r: 3.5,
+            tip: true,
+            title: (d) => `${state.series} (${Math.round(d.year)})\n${d.label}: ${fmtMult(d.val)} (${startYear}=1)`,
+          }),
+          Plot.link(endLabels, {
+            x1: "x",
+            y1: "y",
+            x2: () => endYear + Math.max(0.8, (endYear - startYear) * 0.03),
+            y2: "yLbl",
+            stroke: "color",
+            strokeOpacity: 0.45,
+            strokeWidth: 1,
+            strokeDasharray: "2,2",
+          }),
+          Plot.text(endLabels, {
+            x: () => endYear + Math.max(0.8, (endYear - startYear) * 0.03),
+            y: "yLbl",
+            text: "label",
+            dx: 6,
+            textAnchor: "start",
+            fontSize: 10.5,
+            fontWeight: 600,
+            fill: "color",
+            stroke: theme.panel,
+            strokeWidth: 3,
+            paintOrder: "stroke",
           }),
         ],
       });
     }
 
-    // Single-series Log-Log: Cumulative Input (X) vs Progress (Y) with beta rays and decade labels
-    const x0 = xRaw(seq[0]);
-    const y0 = yRaw(seq[0]);
-    const xMax = Math.max(...seq.map(xRaw)) * 1.25;
-    const yMax = Math.max(...seq.map(yRaw)) * 1.3;
-    const yMin = Math.min(...seq.map(yRaw)) * 0.9;
-    const { segs, labels } = buildBetaRays(x0, y0, xMax, yMax, [0.25, 0.5, 1, 2, 4, 8, 16]);
+    /* ----------------------------------------------------------------------
+       VIEW C: SINGLE-SERIES LOG-LOG — TRUE 1:1 SQUARE + SPECS & TIGHT-BOUNDS DETAIL
+       ---------------------------------------------------------------------- */
+    const sq = squareLogDomains(xs, ys, { minDecades: 0.55 });
+    const dxDec = Math.log10(Math.max(...xs) / Math.min(...xs));
+    const dyDec = Math.log10(Math.max(...ys) / Math.min(...ys));
+    const aspectRatio = Math.max(dxDec, dyDec) / Math.max(0.05, Math.min(dxDec, dyDec));
     const decades = seq.filter((r) => Math.round(r.year) % 10 === 0);
 
-    return Plot.plot({
-      width,
-      height: 450,
-      marginLeft: 62,
-      marginRight: 30,
-      marginTop: 22,
-      marginBottom: 42,
+    const mL = 64;
+    const mR = 24;
+    const mT = 20;
+    const mB = 48;
+    const hasSidePanel = width >= 880;
+    const boxSize = hasSidePanel
+      ? Math.min(440, Math.max(320, Math.floor(width * 0.46) - mL - mR))
+      : Math.min(460, Math.max(260, width - mL - mR));
+
+    const { segs, labels: rayLabels } = buildBetaRays(x0, y0, sq.xDomain, sq.yDomain, [0.25, 0.5, 1, 2, 4, 8, 16]);
+    const unitSegs = segs.filter((s) => s.isUnit);
+    const otherSegs = segs.filter((s) => !s.isUnit);
+
+    const sqPlot = Plot.plot({
+      width: boxSize + mL + mR,
+      height: boxSize + mT + mB,
+      marginLeft: mL,
+      marginRight: mR,
+      marginTop: mT,
+      marginBottom: mB,
       style: plotStyle(),
       x: {
         type: "log",
-        domain: [x0 * 0.92, xMax],
-        label: `${seq[0].input_unit} (log scale) · OLS β ≈ ${Number.isFinite(beta) ? beta.toFixed(2) : "—"} (R² = ${Number.isFinite(r2) ? r2.toFixed(3) : "—"})`,
+        domain: sq.xDomain,
+        label: `${labels.xFull} (log)`,
+        labelAnchor: "center",
+        ticks: niceLogTicks(sq.xDomain, 5),
         tickFormat: fmtShort,
         grid: true,
       },
       y: {
         type: "log",
-        domain: [yMin, yMax],
-        label: isBloom ? seq[0].output_unit : `Inverse unit cost: 1 / (${seq[0].output_unit})`,
+        domain: sq.yDomain,
+        label: `${labels.yFull} (log)`,
+        labelAnchor: "center",
+        ticks: niceLogTicks(sq.yDomain, 5),
         tickFormat: fmtShort,
         grid: true,
       },
       marks: [
+        Plot.frame({ stroke: theme.lineSoft }),
         state.showRays
-          ? Plot.link(segs, {
+          ? Plot.link(otherSegs, {
               x1: "x1",
               y1: "y1",
               x2: "x2",
               y2: "y2",
-              stroke: (d) => (d.isUnit ? theme.ink : theme.line),
-              strokeWidth: (d) => (d.isUnit ? 1.6 : 0.9),
-              strokeDasharray: (d) => (d.isUnit ? null : "3,3"),
+              stroke: theme.line,
+              strokeWidth: 0.9,
+              strokeDasharray: "3,3",
             })
           : null,
         state.showRays
-          ? Plot.text(labels, {
-              x: "x",
-              y: "y",
-              text: "text",
-              fontSize: 10.5,
-              fontWeight: (d) => (d.isUnit ? 600 : 400),
-              fill: (d) => (d.isUnit ? theme.ink : theme.muted),
-              dy: -7,
-              stroke: theme.panel,
-              strokeWidth: 2.5,
-              paintOrder: "stroke",
+          ? Plot.link(unitSegs, {
+              x1: "x1",
+              y1: "y1",
+              x2: "x2",
+              y2: "y2",
+              stroke: theme.ink,
+              strokeWidth: 1.5,
+              strokeOpacity: 0.72,
             })
+          : null,
+        state.showRays
+          ? Plot.text(
+              rayLabels.filter((l) => !l.isUnit),
+              {
+                x: "x",
+                y: "y",
+                text: "text",
+                fontSize: 10,
+                fill: theme.muted,
+                dy: -6,
+                stroke: theme.panel,
+                strokeWidth: 2.5,
+                paintOrder: "stroke",
+              }
+            )
+          : null,
+        state.showRays
+          ? Plot.text(
+              rayLabels.filter((l) => l.isUnit),
+              {
+                x: "x",
+                y: "y",
+                text: "text",
+                fontSize: 10.5,
+                fontWeight: 600,
+                fill: theme.ink,
+                dy: -7,
+                stroke: theme.panel,
+                strokeWidth: 3,
+                paintOrder: "stroke",
+              }
+            )
           : null,
         Plot.line(seq, { x: xRaw, y: yRaw, stroke: color, strokeWidth: 2.6 }),
         Plot.dot(seq, {
@@ -694,8 +1464,8 @@ async function renderExplorer(container, params) {
           tip: true,
           title: (r) =>
             isBloom
-              ? `${r.domain} (${r.year})\nCum. R&D: ${fmtShort(r.cum_input)} (${r.input_unit})\nAnnual flow: ${fmtShort(r.input_flow)}\nOutput: ${fmtShort(r.output)} (${r.output_unit})`
-              : `${r.technology} (${Math.round(r.year)})\nCum. production: ${fmtShort(r.cum_production)}\nUnit cost: ${fmtShort(r.unit_cost)} (${r.output_unit})`,
+              ? `${r.domain} (${r.year})\n${labels.inputMeasure}: ${fmtShort(r.cum_input)} (${fmtMult(r.cum_input / x0)})\nAnnual flow: ${fmtShort(r.input_flow)}\n${labels.outputMeasure}: ${fmtShort(r.progress)} (${fmtMult(r.progress / y0)})`
+              : `${r.technology} (${Math.round(r.year)})\n${labels.inputMeasure}: ${fmtShort(r.cum_production)} (${fmtMult(r.cum_production / x0)})\nUnit cost: ${fmtShort(r.unit_cost)} (${r.output_unit})\n1/cost: ${fmtShort(r.inv_cost)} (${fmtMult(r.inv_cost / y0)})`,
         }),
         Plot.text(decades, {
           x: xRaw,
@@ -704,7 +1474,7 @@ async function renderExplorer(container, params) {
           dx: 8,
           dy: 3,
           textAnchor: "start",
-          fontSize: 10.5,
+          fontSize: 10,
           fill: theme.ink,
           stroke: theme.panel,
           strokeWidth: 3,
@@ -712,20 +1482,141 @@ async function renderExplorer(container, params) {
         }),
       ].filter(Boolean),
     });
+
+    // Build companion specs box + tight-bounds (zoomed-to-curve) inset so extreme-slope curves are also readable in detail
+    const inMult = Math.max(...xs) / Math.min(...xs);
+    const outMult = Math.max(...ys) / Math.min(...ys);
+    const invBeta = Number.isFinite(beta) && beta !== 0 ? 1 / beta : NaN;
+    const lrPct = !isBloom && Number.isFinite(invBeta) ? (1 - 2 ** -invBeta) * 100 : null;
+
+    const specsCard = el(
+      "div",
+      { class: "rnd-specs-card" },
+      el("div", { class: "rnd-specs-title" }, `${state.series} (${startYear}–${endYear}, n=${seq.length})`),
+      el(
+        "dl",
+        { class: "rnd-specs-dl" },
+        el("dt", {}, isBloom ? "R&D measure (X)" : "Input measure (X)"),
+        el("dd", {}, labels.inputMeasure),
+        el("dt", {}, "Outcome measure (Y)"),
+        el("dd", {}, labels.outputMeasure),
+        el("dt", {}, "Log span (X → Y)"),
+        el("dd", { class: "mono" }, `${fmtMult(inMult)} (${dxDec.toFixed(2)} dec) → ${fmtMult(outMult)} (${dyDec.toFixed(2)} dec)`),
+        el("dt", {}, "OLS fit (ln X ~ β ln Y)"),
+        el(
+          "dd",
+          { class: "mono" },
+          `β = ${Number.isFinite(beta) ? beta.toFixed(2) : "—"} · 1/β = ${Number.isFinite(invBeta) ? invBeta.toFixed(2) : "—"} · R² = ${
+            Number.isFinite(r2) ? r2.toFixed(3) : "—"
+          }${lrPct !== null ? ` · −${lrPct.toFixed(1)}%/2×` : ""}`
+        )
+      )
+    );
+
+    const detailW = hasSidePanel ? Math.max(300, width - (boxSize + mL + mR) - 24) : Math.min(540, width);
+    const xTight = [Math.min(...xs) * 0.9, Math.max(...xs) * 1.15];
+    const yTight = [Math.min(...ys) * 0.9, Math.max(...ys) * 1.15];
+
+    const tightDetailSvg = Plot.plot({
+      width: detailW,
+      height: 245,
+      marginLeft: 58,
+      marginRight: 20,
+      marginTop: 14,
+      marginBottom: 42,
+      style: plotStyle(true),
+      x: {
+        type: "log",
+        domain: xTight,
+        label: labels.xShort,
+        labelAnchor: "center",
+        ticks: niceLogTicks(xTight, 4),
+        tickFormat: fmtShort,
+        grid: true,
+      },
+      y: {
+        type: "log",
+        domain: yTight,
+        label: labels.yShort,
+        labelAnchor: "center",
+        ticks: niceLogTicks(yTight, 4),
+        tickFormat: fmtShort,
+        grid: true,
+      },
+      marks: [
+        Plot.frame({ stroke: theme.lineSoft }),
+        Plot.line(seq, { x: xRaw, y: yRaw, stroke: color, strokeWidth: 2.3 }),
+        Plot.dot(seq, {
+          x: xRaw,
+          y: yRaw,
+          fill: color,
+          r: 3,
+          tip: true,
+          title: (r) => `${Math.round(r.year)}: X=${fmtShort(xRaw(r))}, Y=${fmtShort(yRaw(r))}`,
+        }),
+        Plot.text(decades, {
+          x: xRaw,
+          y: yRaw,
+          text: (r) => String(Math.round(r.year)),
+          dx: -6,
+          dy: -8,
+          textAnchor: "end",
+          fontSize: 9.5,
+          fill: theme.ink,
+          stroke: theme.panel,
+          strokeWidth: 2.5,
+          paintOrder: "stroke",
+        }),
+      ],
+    });
+
+    const sideCol = el(
+      "div",
+      { class: "rnd-side-col" },
+      specsCard,
+      el(
+        "div",
+        { class: "rnd-detail-box" },
+        el(
+          "div",
+          { class: "rnd-pane-title" },
+          aspectRatio > 1.7
+            ? `Zoomed-to-curve detail (non-square · aspect ${aspectRatio.toFixed(1)}:1 stretched to show curvature)`
+            : `Zoomed-to-curve detail (tight data bounds)`
+        ),
+        tightDetailSvg
+      )
+    );
+
+    return el(
+      "div",
+      { class: "rnd-single-wrap" },
+      el(
+        "div",
+        { class: "rnd-pane" },
+        el(
+          "div",
+          { class: "rnd-pane-title" },
+          `1:1 Equal-Magnitude Square (${sq.decades.toFixed(2)}×${sq.decades.toFixed(2)} decades · 45° = β=1)`
+        ),
+        sqPlot
+      ),
+      sideCol
+    );
   };
 
   const controls = [
     segmentedControl(
       "View",
       [
-        { value: "loglog", label: "Log-log (R̄ vs A)" },
+        { value: "loglog", label: "Log-log (1:1 square)" },
         { value: "time", label: "Time-series" },
         { value: "overlay", label: "All 9 overlay" },
       ],
       state.view,
       (v) => {
         state.view = v;
-        rebuildSeriesSelect();
+        rebuildDynamicControls();
         syncUrl();
         if (zoomHandle) zoomHandle.redraw();
       }
@@ -739,12 +1630,13 @@ async function renderExplorer(container, params) {
       state.panel,
       (v) => {
         state.panel = v;
-        rebuildSeriesSelect();
+        rebuildDynamicControls();
         syncUrl();
         if (zoomHandle) zoomHandle.redraw();
       }
     ),
     seriesSelectHost,
+    zoomPresetHost,
     stockSelectHost,
     checkboxControl("Constant-β rays", state.showRays, (c) => {
       state.showRays = c;
@@ -754,9 +1646,9 @@ async function renderExplorer(container, params) {
   ];
 
   zoomHandle = renderZoomFrame({
-    title: "Cumulative R&D Effort vs Technological Progress (Jones Fishing-Out Model & Wright's Law)",
+    title: "Cumulative R&D Effort vs Technological Progress (Bloom et al. 2020 & Wright's Law)",
     subtitle:
-      "In the Jones model (Ȧ = R A^(1−β)), integrating yields A^β = A₀^β + β R̄, so log-log slope d ln(A)/d ln(R̄) ≈ 1/β. Flatter curves imply larger β (stronger diminishing returns / faster seam thinning); the bold 45° ray marks β = 1. Toggle pre-sample stock R₀/g to verify sensitivity.",
+      "Log-log plots use exact 1:1 equal-decade squares (1 decade X = 1 decade Y in pixels), so β = 1 is literally 45° and flatter curves directly reveal stronger diminishing returns (larger β = d ln R̄ / d ln A). Use 'All 9 overlay' for paired Full + Zoomed non-outlier squares.",
     datasetId: DATASET_ID,
     primaryFile: "bloom_panel.csv",
     meta,
@@ -765,11 +1657,20 @@ async function renderExplorer(container, params) {
     backAction: { label: "Overview", onClick: () => navigate("r-and-d", "overview") },
   });
 
-  // Compact summary table of all 18 series
+  // Lookup exact input/output measures per series for the summary table
+  const measureMap = new Map();
+  for (const r of bloom) {
+    if (!measureMap.has(`bloom|${r.domain}`)) measureMap.set(`bloom|${r.domain}`, getMeasureLabels(r, true));
+  }
+  for (const r of wright) {
+    if (!measureMap.has(`wright|${r.technology}`)) measureMap.set(`wright|${r.technology}`, getMeasureLabels(r, false));
+  }
+
+  // Summary table of all 18 series with explicit R&D / input and outcome measures
   const sumTable = el(
     "div",
     { style: { marginTop: "14px" } },
-    el("div", { class: "pers-subhead" }, "Fitted diminishing-returns parameter β and Wright learning rates across all 18 series (summary.csv)"),
+    el("div", { class: "pers-subhead" }, "Measures, diminishing-returns β, and Wright learning rates across all 18 series (summary.csv)"),
     el(
       "div",
       { class: "pers-table-wrap" },
@@ -784,19 +1685,21 @@ async function renderExplorer(container, params) {
             {},
             el("th", {}, "Panel"),
             el("th", {}, "Domain / Technology"),
+            el("th", {}, "R&D / Input Measure"),
+            el("th", {}, "Outcome Measure"),
             el("th", {}, "Span"),
-            el("th", { class: "num" }, "n"),
-            el("th", { class: "num" }, "β (fishing-out)"),
-            el("th", { class: "num" }, "Elasticity (1/β)"),
-            el("th", { class: "num" }, "Learning rate"),
-            el("th", { class: "num" }, "Log-log R²")
+            el("th", { class: "num" }, "β"),
+            el("th", { class: "num" }, "1/β"),
+            el("th", { class: "num" }, "LR"),
+            el("th", { class: "num" }, "R²")
           )
         ),
         el(
           "tbody",
           {},
-          summary.map((s) =>
-            el(
+          summary.map((s) => {
+            const m = measureMap.get(`${s.panel}|${s.series}`);
+            return el(
               "tr",
               {
                 style: { cursor: "pointer" },
@@ -804,7 +1707,7 @@ async function renderExplorer(container, params) {
                   state.panel = s.panel;
                   state.series = s.series;
                   if (state.view === "overlay") state.view = "loglog";
-                  rebuildSeriesSelect();
+                  rebuildDynamicControls();
                   syncUrl();
                   if (zoomHandle) zoomHandle.redraw();
                   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -812,14 +1715,15 @@ async function renderExplorer(container, params) {
               },
               el("td", {}, el("span", { class: `pers-tag ${s.panel === "bloom" ? "verified" : ""}` }, s.panel)),
               el("td", {}, el("strong", {}, s.series)),
+              el("td", { style: { fontSize: "11.5px", color: "var(--muted)" } }, m ? m.xShort : "—"),
+              el("td", { style: { fontSize: "11.5px", color: "var(--muted)" } }, m ? m.yShort : "—"),
               el("td", { class: "mono" }, `${s.year_start}–${s.year_end}`),
-              el("td", { class: "num" }, String(s.n_obs)),
               el("td", { class: "num" }, s.beta !== null ? s.beta.toFixed(2) : "—"),
-              el("td", { class: "num" }, s.elasticity !== null ? s.elasticity.toFixed(3) : "—"),
-              el("td", { class: "num" }, s.learning_rate !== null ? `−${s.learning_rate.toFixed(1)}%/2×` : "—"),
-              el("td", { class: "num" }, s.r2 !== null ? s.r2.toFixed(3) : "—")
-            )
-          )
+              el("td", { class: "num" }, s.elasticity !== null ? s.elasticity.toFixed(2) : "—"),
+              el("td", { class: "num" }, s.learning_rate !== null ? `−${s.learning_rate.toFixed(0)}%/2×` : "—"),
+              el("td", { class: "num" }, s.r2 !== null ? s.r2.toFixed(2) : "—")
+            );
+          })
         )
       )
     )
