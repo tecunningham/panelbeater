@@ -16,6 +16,7 @@ import {
   el,
   renderFacetCard,
   renderFacetGrid,
+  renderFacetGroup,
   renderLineageDrawer,
   renderZoomFrame,
   segmentedControl,
@@ -669,8 +670,12 @@ async function renderLawTab(panelKey, container, params = {}) {
         : " — time series indexed to start year = 1 (Outcome solid · Input dashed)";
 
     host.append(
-      el("div", { class: "facet-section-title" }, `${headingPrefix}${scaleExplain}`),
-      el("div", { class: "facet-grid-3" }, ...cards)
+      renderFacetGroup({
+        title: headingPrefix,
+        subtitle: scaleExplain.replace(/^\s*—\s*/, ""),
+        gridClass: "facet-grid-3",
+        items: cards,
+      })
     );
   };
 

@@ -4,6 +4,7 @@ import {
   el,
   renderFacetCard,
   renderFacetGrid,
+  renderFacetGroup,
   renderLineageDrawer,
   renderZoomFrame,
   segmentedControl,
@@ -531,11 +532,10 @@ function computeMonotonicFrontier(rows, yKey) {
 }
 
 function renderDomainSection(title, tabId, cards) {
-  const header = el(
-    "div",
-    { class: "cb-domain-header" },
-    el("span", { class: "cb-domain-title" }, title),
-    el(
+  return renderFacetGroup({
+    title,
+    subtitle: `${cards.length} curated series`,
+    action: el(
       "button",
       {
         type: "button",
@@ -543,10 +543,10 @@ function renderDomainSection(title, tabId, cards) {
         onclick: () => navigate("curve-bending", tabId),
       },
       `Open ${title} tab →`
-    )
-  );
-  const grid = el("div", { class: "facet-grid-3" }, ...cards);
-  return el("section", {}, header, grid);
+    ),
+    gridClass: "facet-grid-3",
+    items: cards,
+  });
 }
 
 function buildTaoLadder(rows, better, includeStarred) {
@@ -1161,8 +1161,14 @@ async function renderCyberTab(container, params) {
   const cyberCards = disc.smetaRows
     .filter((m) => m.category === "cyber")
     .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "cyber"));
-  container.appendChild(el("div", { class: "facet-section-title" }, "Additional cumulative cyber series (ai-discovery-data)"));
-  container.appendChild(renderFacetGrid(cyberCards));
+  container.appendChild(
+    renderFacetGroup({
+      title: "Additional cumulative cyber series",
+      subtitle: `${cyberCards.length} series (ai-discovery-data)`,
+      gridClass: "facet-grid",
+      items: cyberCards,
+    })
+  );
 }
 
 async function renderMathProblemsTab(container, params) {
@@ -1317,8 +1323,14 @@ async function renderMathProblemsTab(container, params) {
   const mathCards = disc.smetaRows
     .filter((m) => m.category === "math-problems")
     .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "math-problems"));
-  container.appendChild(el("div", { class: "facet-section-title" }, "Additional math problem ledgers (ai-discovery-data)"));
-  container.appendChild(renderFacetGrid(mathCards));
+  container.appendChild(
+    renderFacetGroup({
+      title: "Additional math problem ledgers",
+      subtitle: `${mathCards.length} series (ai-discovery-data)`,
+      gridClass: "facet-grid",
+      items: mathCards,
+    })
+  );
 }
 
 async function renderMathBoundsTab(container, params) {
@@ -1565,8 +1577,14 @@ async function renderOptimizationTab(container, params) {
   const optCards = disc.smetaRows
     .filter((m) => m.category === "optimization")
     .map((m) => makeDiscoveryFacetCard(m, disc.bySlug.get(m.slug) || [], "optimization"));
-  container.appendChild(el("div", { class: "facet-section-title" }, "Additional algorithmic & optimization frontiers (ai-discovery-data)"));
-  container.appendChild(renderFacetGrid(optCards));
+  container.appendChild(
+    renderFacetGroup({
+      title: "Additional algorithmic & optimization frontiers",
+      subtitle: `${optCards.length} series (ai-discovery-data)`,
+      gridClass: "facet-grid",
+      items: optCards,
+    })
+  );
 }
 
 async function renderForecastsTab(container, params) {

@@ -4,6 +4,7 @@ import {
   el,
   renderFacetCard,
   renderFacetGrid,
+  renderFacetGroup,
   renderLineageDrawer,
   renderPlaceholderZoom,
   renderZoomFrame,
@@ -1969,8 +1970,14 @@ async function renderIndicesTab(container, params) {
     });
   });
 
-  container.appendChild(el("div", { class: "facet-section-title" }, "Individual indices on native scales"));
-  container.appendChild(renderFacetGrid(nativeCards));
+  container.appendChild(
+    renderFacetGroup({
+      title: "Individual indices on native scales",
+      subtitle: "Click any card to inspect full model series",
+      gridClass: "facet-grid",
+      items: nativeCards,
+    })
+  );
 }
 
 async function renderBenchmarkFacets(container, params) {
@@ -1995,93 +2002,155 @@ async function renderBenchmarkFacets(container, params) {
     });
   };
 
+  let areaSelectEl = null;
+
+  const makeBenchCard = ([bname, rows]) => {
+    const area = rows[0].area;
+    const latest = [...rows].sort((a, b) => b.score - a.score)[0];
+    return renderFacetCard({
+      title: bname,
+      subtitle: `${area} · ${rows.length} scores`,
+      badge: `max ${fmtPct(latest.score, 0)}`,
+      badgeTone: "live",
+      footerLeft: useLogOdds ? "log-odds" : "linear %",
+      footerRight: "Zoom →",
+      onClick: () =>
+        navigate("benchmarks", "eci", {
+          mode: "benchmark",
+          bench: bname,
+          scale: useLogOdds ? "logodds" : "pct",
+        }),
+      renderPlot: (width) => {
+        const theme = getPlotTheme();
+        const mapped = rows.map((r) => ({
+          ...r,
+          yVal: useLogOdds ? logit(r.score, 0.01) : r.score,
+        }));
+        const frontier = [];
+        let best = -Infinity;
+        for (const r of [...mapped].sort((a, b) => a.date - b.date)) {
+          if (r.yVal > best) {
+            best = r.yVal;
+            frontier.push(r);
+          }
+        }
+        const yConfig = useLogOdds
+          ? {
+              domain: [logit(0.008), logit(0.992)],
+              label: null,
+              ticks: logitTicks(true),
+              tickFormat: fmtLogitPct,
+            }
+          : {
+              domain: [0, 1],
+              label: null,
+              tickFormat: (v) => `${Math.round(v * 100)}%`,
+              ticks: 3,
+            };
+
+        return Plot.plot({
+          width,
+          height: 155,
+          marginLeft: 44,
+          marginRight: 10,
+          marginTop: 10,
+          marginBottom: 26,
+          style: plotStyle(true),
+          x: { type: "utc", label: null, ticks: 4 },
+          y: yConfig,
+          marks: [
+            Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
+            useLogOdds
+              ? Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "2,3", strokeOpacity: 0.45 })
+              : null,
+            Plot.line(frontier, {
+              x: "date",
+              y: "yVal",
+              stroke: AREA_COLORS[area] || theme.accent,
+              strokeWidth: 1.6,
+              curve: "step-after",
+            }),
+            Plot.dot(mapped, {
+              x: "date",
+              y: "yVal",
+              fill: (d) => getLabColor(d.lab),
+              r: 2.3,
+              fillOpacity: 0.65,
+            }),
+          ].filter(Boolean),
+        });
+      },
+    });
+  };
+
   const renderGrid = () => {
     gridHost.innerHTML = "";
-    const filtered = allBenchEntries
-      .filter(([, rows]) => selectedArea === "All" || rows[0].area === selectedArea)
-      .slice(0, 18);
-
-    const cards = filtered.map(([bname, rows]) => {
-      const area = rows[0].area;
-      const latest = [...rows].sort((a, b) => b.score - a.score)[0];
-      return renderFacetCard({
-        title: bname,
-        subtitle: `${area} · ${rows.length} scores`,
-        badge: `max ${fmtPct(latest.score, 0)}`,
-        badgeTone: "live",
-        footerLeft: useLogOdds ? "log-odds" : "linear %",
-        footerRight: "Zoom →",
-        onClick: () =>
-          navigate("benchmarks", "eci", {
-            mode: "benchmark",
-            bench: bname,
-            scale: useLogOdds ? "logodds" : "pct",
-          }),
-        renderPlot: (width) => {
-          const theme = getPlotTheme();
-          const mapped = rows.map((r) => ({
-            ...r,
-            yVal: useLogOdds ? logit(r.score, 0.01) : r.score,
-          }));
-          const frontier = [];
-          let best = -Infinity;
-          for (const r of [...mapped].sort((a, b) => a.date - b.date)) {
-            if (r.yVal > best) {
-              best = r.yVal;
-              frontier.push(r);
-            }
-          }
-          const yConfig = useLogOdds
-            ? {
-                domain: [logit(0.008), logit(0.992)],
-                label: null,
-                ticks: logitTicks(true),
-                tickFormat: fmtLogitPct,
-              }
-            : {
-                domain: [0, 1],
-                label: null,
-                tickFormat: (v) => `${Math.round(v * 100)}%`,
-                ticks: 3,
-              };
-
-          return Plot.plot({
-            width,
-            height: 155,
-            marginLeft: 44,
-            marginRight: 10,
-            marginTop: 10,
-            marginBottom: 26,
-            style: plotStyle(true),
-            x: { type: "utc", label: null, ticks: 4 },
-            y: yConfig,
-            marks: [
-              Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 }),
-              useLogOdds
-                ? Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "2,3", strokeOpacity: 0.45 })
-                : null,
-              Plot.line(frontier, {
-                x: "date",
-                y: "yVal",
-                stroke: AREA_COLORS[area] || theme.accent,
-                strokeWidth: 1.6,
-                curve: "step-after",
-              }),
-              Plot.dot(mapped, {
-                x: "date",
-                y: "yVal",
-                fill: (d) => getLabColor(d.lab),
-                r: 2.3,
-                fillOpacity: 0.65,
-              }),
-            ].filter(Boolean),
-          });
+    if (selectedArea === "All") {
+      const domainList = areas.filter((a) => a !== "All");
+      for (const area of domainList) {
+        const domainEntries = allBenchEntries.filter(([, rows]) => rows[0].area === area);
+        const topEntries = domainEntries.slice(0, 3);
+        const actionBtn =
+          domainEntries.length > topEntries.length
+            ? el(
+                "button",
+                {
+                  type: "button",
+                  class: "cb-domain-link",
+                  onclick: () => {
+                    selectedArea = area;
+                    if (areaSelectEl) areaSelectEl.value = area;
+                    syncFacetParams();
+                    renderGrid();
+                  },
+                },
+                `Show all ${domainEntries.length} →`
+              )
+            : null;
+        gridHost.appendChild(
+          renderFacetGroup({
+            title: area,
+            subtitle: `${topEntries.length} of ${domainEntries.length} benchmarks`,
+            action: actionBtn,
+            gridClass: "facet-grid-3",
+            items: topEntries.map(makeBenchCard),
+          })
+        );
+      }
+    } else {
+      const filtered = allBenchEntries.filter(([, rows]) => rows[0].area === selectedArea);
+      const backBtn = el(
+        "button",
+        {
+          type: "button",
+          class: "cb-domain-link",
+          onclick: () => {
+            selectedArea = "All";
+            if (areaSelectEl) areaSelectEl.value = "All";
+            syncFacetParams();
+            renderGrid();
+          },
         },
-      });
-    });
-
-    gridHost.appendChild(renderFacetGrid(cards));
+        "← All domains"
+      );
+      gridHost.appendChild(
+        renderFacetGroup({
+          title: selectedArea,
+          subtitle: `${filtered.length} benchmarks`,
+          action: backBtn,
+          gridClass: "facet-grid-3",
+          items: filtered.map(makeBenchCard),
+        })
+      );
+    }
   };
+
+  const domainCtrl = selectControl("Domain", areas, selectedArea, (val) => {
+    selectedArea = val;
+    syncFacetParams();
+    renderGrid();
+  });
+  areaSelectEl = domainCtrl.querySelector("select");
 
   const controlsBar = el(
     "div",
@@ -2089,11 +2158,7 @@ async function renderBenchmarkFacets(container, params) {
     el(
       "div",
       { class: "zoom-chrome-left" },
-      selectControl("Domain", areas, selectedArea, (val) => {
-        selectedArea = val;
-        syncFacetParams();
-        renderGrid();
-      }),
+      domainCtrl,
       checkboxControl("Log-odds scale", useLogOdds, (checked) => {
         useLogOdds = checked;
         syncFacetParams();
@@ -2108,7 +2173,7 @@ async function renderBenchmarkFacets(container, params) {
     el(
       "p",
       { class: "figure-caption", style: { marginTop: "10px" } },
-      `Showing top 18 of ${allBenchEntries.length} benchmarks from /datasets/eci-frontier/scores.csv. Click any card to zoom.`
+      `Grouped by domain from ${allBenchEntries.length} benchmarks in /datasets/eci-frontier/scores.csv. Click any card to zoom.`
     )
   );
   renderGrid();
@@ -2649,19 +2714,23 @@ async function renderTimeHorizonTab(container, params) {
 
     host.appendChild(summaryCard);
     if (frontierList.length) {
-      host.append(
-        el("div", { class: "facet-section-title" }, "Frontier Autonomous, R&D & Cyber Time Horizons (2024–2026) — Click any panel to zoom"),
-        renderFacetGrid(frontierList.map(makeCard))
+      host.appendChild(
+        renderFacetGroup({
+          title: "Frontier Autonomous, R&D & Cyber Time Horizons (2024–2026)",
+          subtitle: `${frontierList.length} suites · click any panel to zoom`,
+          gridClass: "facet-grid",
+          items: frontierList.map(makeCard),
+        })
       );
     }
     if (crossList.length) {
-      host.append(
-        el(
-          "div",
-          { class: "facet-section-title", style: { marginTop: "20px" } },
-          "Cross-Domain Time Horizons (METR Cross-Domain Suite: Coding, Math, Science, GUI, Robotics & Driving)"
-        ),
-        renderFacetGrid(crossList.map(makeCard))
+      host.appendChild(
+        renderFacetGroup({
+          title: "Cross-Domain Time Horizons (METR Cross-Domain Suite)",
+          subtitle: `${crossList.length} domains · Coding, Math, Science, GUI, Robotics & Driving`,
+          gridClass: "facet-grid",
+          items: crossList.map(makeCard),
+        })
       );
     }
 
@@ -2839,22 +2908,24 @@ async function renderPerplexityTab(container, params) {
     const oaiEciHost = el("div", { class: "figure-canvas" });
     const antAeciHost = el("div", { class: "figure-canvas" });
 
-    // Row 1: Side-by-side separate-y-axis lab cards (OpenAI vs Anthropic)
+    const PANEL_H = 310;
+
+    // Group 1: Pretraining Loss / Perplexity Over Time (3 equal-size panels in uniform 2-col grid)
     const oaiCard = el(
       "section",
       { class: "figure-frame" },
       el(
         "div",
         { class: "figure-head" },
-        el("h2", {}, "OpenAI Pretraining Loss (+ Microsoft MAI on same eval)"),
+        el("h2", {}, "OpenAI Pretraining Loss (+ Microsoft MAI)"),
         el("span", { class: "figure-subtitle" }, "nats/token · OpenAI codebase (−0.02/yr → −0.16/yr in 2026)")
       ),
       el(
         "div",
         { class: "pers-legend" },
         el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor("OpenAI") } }), "OpenAI direct"),
-        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor("Microsoft") } }), "Microsoft MAI (same eval)"),
-        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch diamond", style: { background: "transparent", border: `1.8px solid ${getLabColor("OpenAI")}` } }), "Unreleased internal")
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor("Microsoft") } }), "Microsoft MAI"),
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch hollow-dashed", style: { color: getLabColor("OpenAI") } }), "Unreleased internal")
       ),
       oaiPlotHost
     );
@@ -2871,113 +2942,125 @@ async function renderPerplexityTab(container, params) {
       el(
         "div",
         { class: "pers-legend" },
-        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor("Anthropic") } }), "Lowest loss so far (released)"),
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor("Anthropic") } }), "Lowest loss (released)"),
         el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch hollow", style: { color: getLabColor("Anthropic") } }), "Other released"),
-        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch diamond", style: { background: "transparent", border: `1.8px solid ${getLabColor("Anthropic")}` } }), "Unreleased internal (3)")
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch hollow-dashed", style: { color: getLabColor("Anthropic") } }), "Unreleased internal (3)")
       ),
       antPlotHost
     );
 
-    const labRow = el(
-      "div",
-      { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(480px, 1fr))", gap: "14px", marginBottom: "14px" } },
-      oaiCard,
-      antCard
-    );
-
-    // Row 2: Apples-to-apples Open-Weight Bits-per-Byte (UncheatableEval 2026-10)
-    const ueControls = el(
-      "div",
-      { class: "zoom-chrome", style: { margin: "0", borderTop: "1px solid var(--line-soft)", borderRadius: "0", padding: "8px 12px" } },
-      el(
-        "div",
-        { class: "zoom-chrome-left" },
-        segmentedControl(
-          "Corpus domain",
-          [
-            { value: "bpb_all", label: "All 15 domains" },
-            { value: "bpb_code", label: "GitHub Code" },
-            { value: "bpb_stem", label: "arXiv STEM" },
-            { value: "bpb_text", label: "Wiki + BBC" },
-          ],
-          state.ueDomain,
-          (v) => {
-            state.ueDomain = v;
-            syncUrl();
-            renderAllPanels();
-          }
-        ),
-        segmentedControl(
-          "Model size",
-          [
-            { value: "all", label: "All (1B–36B)" },
-            { value: "7B–9B", label: "Fixed 7B–9B dense" },
-            { value: "20B–36B", label: "20B–36B frontier" },
-          ],
-          state.ueSize,
-          (v) => {
-            state.ueSize = v;
-            syncUrl();
-            renderAllPanels();
-          }
-        )
-      )
-    );
-
     const ueCard = el(
       "section",
-      { class: "figure-frame", style: { marginBottom: "14px" } },
+      { class: "figure-frame" },
       el(
         "div",
         { class: "figure-head" },
-        el("h2", {}, "Open-Weight Apples-to-Apples Compression Loss (UncheatableEval Oct 2026)"),
-        el("span", { class: "figure-subtitle" }, "48 base models (2023–2026) · identical freshly published Oct 2026 bytes · tokenizer-invariant BPB")
+        el("h2", {}, "Open-Weight Compression Loss (UncheatableEval)"),
+        el("span", { class: "figure-subtitle" }, "48 base models · Oct 2026 BPB · solid = ≤36B, dashed = 7B–9B")
       ),
       el(
         "div",
         { class: "pers-legend" },
-        ...["Alibaba", "Google DeepMind", "Mistral", "Meta AI", "NVIDIA", "Other"].map((lab) =>
-          el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor(lab) } }), lab)
-        ),
-        el("span", { class: "pers-legend-item", style: { borderLeft: "1px solid var(--line)", paddingLeft: "10px" } }, "Solid dark = overall open frontier (≤36B) · Dashed = fixed 7B–9B dense frontier (pure algorithmic/data gain)")
+        ...["Alibaba", "Google DeepMind", "Mistral", "Meta AI", "NVIDIA"].map((lab) =>
+          el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor(lab) } }), lab === "Google DeepMind" ? "DeepMind" : lab)
+        )
       ),
-      uePlotHost,
-      ueControls
+      uePlotHost
     );
 
-    // Row 3: Pretraining Loss vs Capability (OpenAI vs ECI, Anthropic vs AECI)
-    const capRow = el(
+    const ueFooterControls = el(
       "div",
-      { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(480px, 1fr))", gap: "14px", marginBottom: "14px" } },
-      el(
-        "section",
-        { class: "figure-frame" },
-        el(
-          "div",
-          { class: "figure-head" },
-          el("h2", {}, "OpenAI: Pretraining Loss vs Epoch ECI"),
-          el("span", { class: "figure-subtitle" }, "o1/o3 RL jumps at flat base loss; 2026 drop lifts both")
-        ),
-        oaiEciHost
+      { class: "facet-group-footer" },
+      segmentedControl(
+        "Open-weight domain",
+        [
+          { value: "bpb_all", label: "All 15" },
+          { value: "bpb_code", label: "GitHub Code" },
+          { value: "bpb_stem", label: "arXiv STEM" },
+          { value: "bpb_text", label: "Wiki + BBC" },
+        ],
+        state.ueDomain,
+        (v) => {
+          state.ueDomain = v;
+          syncUrl();
+          renderAllPanels();
+        }
       ),
-      el(
-        "section",
-        { class: "figure-frame" },
-        el(
-          "div",
-          { class: "figure-head" },
-          el("h2", {}, "Anthropic: Pretraining Loss vs AECI"),
-          el("span", { class: "figure-subtitle" }, "3.5 → 3.6 → 3.7 Sonnet: +10.5 AECI at identical 0.279 loss")
-        ),
-        antAeciHost
+      segmentedControl(
+        "Model size",
+        [
+          { value: "all", label: "All (1B–36B)" },
+          { value: "7B–9B", label: "Fixed 7B–9B" },
+          { value: "20B–36B", label: "20B–36B" },
+        ],
+        state.ueSize,
+        (v) => {
+          state.ueSize = v;
+          syncUrl();
+          renderAllPanels();
+        }
       )
     );
 
-    host.append(labRow, ueCard, capRow);
+    const timeGroup = renderFacetGroup({
+      title: "Pretraining Loss & Perplexity Over Time",
+      subtitle: "Separate y-axes per evaluation corpus (not directly comparable across corpora)",
+      gridClass: "facet-grid-2",
+      items: [oaiCard, antCard, ueCard],
+      footer: ueFooterControls,
+    });
+
+    // Group 2: Pretraining Loss vs Capability (2 equal-size panels in identical 2-col grid)
+    const oaiEciCard = el(
+      "section",
+      { class: "figure-frame" },
+      el(
+        "div",
+        { class: "figure-head" },
+        el("h2", {}, "OpenAI: Pretraining Loss vs Epoch ECI"),
+        el("span", { class: "figure-subtitle" }, "o1/o3 RL jumps at flat base loss; 2026 drop lifts both")
+      ),
+      el(
+        "div",
+        { class: "pers-legend" },
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor("OpenAI") } }), "OpenAI released models matched to ECI")
+      ),
+      oaiEciHost
+    );
+
+    const antAeciCard = el(
+      "section",
+      { class: "figure-frame" },
+      el(
+        "div",
+        { class: "figure-head" },
+        el("h2", {}, "Anthropic: Pretraining Loss vs AECI"),
+        el("span", { class: "figure-subtitle" }, "3.5 → 3.6 → 3.7 Sonnet: +10.5 AECI at identical 0.279 loss")
+      ),
+      el(
+        "div",
+        { class: "pers-legend" },
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: getLabColor("Anthropic") } }), "Lowest loss"),
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch hollow", style: { color: getLabColor("Anthropic") } }), "Other released"),
+        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch hollow-dashed", style: { color: getLabColor("Anthropic") } }), "Unreleased internal")
+      ),
+      antAeciHost
+    );
+
+    const capGroup = renderFacetGroup({
+      title: "Pretraining Loss vs Capability Indices",
+      subtitle: "Rightward = lower pretraining loss; upward = higher composite benchmark score",
+      gridClass: "facet-grid-2",
+      items: [oaiEciCard, antAeciCard],
+    });
+
+    host.append(timeGroup, capGroup);
 
     requestAnimationFrame(() => {
+      // Uniform panel width from the shared 2-column grid
+      const wPanel = Math.max(420, Math.floor(oaiPlotHost.clientWidth || 560));
+
       // --- 1. OpenAI (+ Microsoft MAI) Panel ---
-      const wOai = Math.max(420, Math.floor(oaiPlotHost.clientWidth || 560));
       const oaiVis = rawOai.filter((r) => {
         if (!state.showInternal && r.is_internal) return false;
         if (r.method === "anpi_proxy" && !state.showAnpi) return false;
@@ -2993,8 +3076,8 @@ async function renderPerplexityTab(container, params) {
       oaiPlotHost.innerHTML = "";
       oaiPlotHost.appendChild(
         Plot.plot({
-          width: wOai,
-          height: 330,
+          width: wPanel,
+          height: PANEL_H,
           marginLeft: 56,
           marginRight: 88,
           marginTop: 14,
@@ -3043,11 +3126,11 @@ async function renderPerplexityTab(container, params) {
               {
                 x: "date",
                 y: "ppl",
-                symbol: "diamond",
-                r: 5.5,
+                r: 5.0,
                 fill: theme.panel,
                 stroke: (d) => getLabColor(d.lab),
                 strokeWidth: 2,
+                strokeDasharray: "2.5,1.8",
                 tip: true,
                 title: (d) => `${d.model} (${d.lab} · UNRELEASED)\nDate: ${d.dateStr}\nLog-perplexity: ${d.ppl.toFixed(3)}`,
               }
@@ -3074,7 +3157,6 @@ async function renderPerplexityTab(container, params) {
       );
 
       // --- 2. Anthropic Pretraining Loss Panel (separate y-axis 0.22..0.32!) ---
-      const wAnt = Math.max(420, Math.floor(antPlotHost.clientWidth || 560));
       const antVis = rawAnt.filter((r) => state.showInternal || !r.is_internal);
       const antFr = antVis.filter((r) => r.is_frontier).sort((a, b) => a.date - b.date);
       const antOther = antVis.filter((r) => !r.is_frontier && !r.is_internal);
@@ -3085,8 +3167,8 @@ async function renderPerplexityTab(container, params) {
       antPlotHost.innerHTML = "";
       antPlotHost.appendChild(
         Plot.plot({
-          width: wAnt,
-          height: 330,
+          width: wPanel,
+          height: PANEL_H,
           marginLeft: 56,
           marginRight: 92,
           marginTop: 14,
@@ -3106,10 +3188,11 @@ async function renderPerplexityTab(container, params) {
               ? Plot.dot(antOther, {
                   x: "date",
                   y: "loss",
-                  r: 4.0,
+                  r: 3.8,
                   fill: theme.panel,
                   stroke: antCol,
-                  strokeWidth: 1.5,
+                  strokeWidth: 1.4,
+                  strokeOpacity: 0.72,
                   tip: true,
                   title: (d) => `${d.model} (Anthropic · ${d.series_group})\nDate: ${d.dateStr}\nLoss: ${d.loss.toFixed(3)}${d.aeci ? `\nAECI: ${d.aeci.toFixed(1)}` : ""}`,
                 })
@@ -3128,11 +3211,11 @@ async function renderPerplexityTab(container, params) {
               ? Plot.dot(antIntl, {
                   x: "date",
                   y: "loss",
-                  symbol: "diamond",
-                  r: 5.5,
+                  r: 5.0,
                   fill: theme.panel,
                   stroke: antCol,
                   strokeWidth: 2,
+                  strokeDasharray: "2.5,1.8",
                   tip: true,
                   title: (d) => `${d.model} (UNRELEASED)\nDate: ${d.dateStr}\nLoss: ${d.loss.toFixed(3)}${d.aeci ? `\nAECI: ${d.aeci.toFixed(1)}` : ""}`,
                 })
@@ -3159,7 +3242,6 @@ async function renderPerplexityTab(container, params) {
       );
 
       // --- 3. Open-Weight Apples-to-Apples BPB (UncheatableEval 2026-10) ---
-      const wUe = Math.max(520, Math.floor(uePlotHost.clientWidth || 1080));
       const domKey = state.ueDomain;
       const ueVis = rawUe
         .filter((r) => Number.isFinite(r[domKey]) && (state.ueSize === "all" || r.size_tier === state.ueSize))
@@ -3186,7 +3268,7 @@ async function renderPerplexityTab(container, params) {
       const maxDateMs = Math.max(...ueVis.map((r) => r.date.getTime()));
       const lblDate = new Date(maxDateMs + 18 * 86400e3);
 
-      // End-of-frontier labels
+      // Concise end-of-frontier labels sized for half-width panel
       const ueEndLabels = [];
       if (frOverall.length) {
         const last = frOverall[frOverall.length - 1];
@@ -3195,7 +3277,7 @@ async function renderPerplexityTab(container, params) {
           y: last[domKey],
           yLbl: last[domKey],
           color: theme.ink,
-          text: state.ueSize === "all" ? `Frontier ≤36B (${last[domKey].toFixed(3)} BPB)` : `${state.ueSize} frontier (${last[domKey].toFixed(3)})`,
+          text: state.ueSize === "all" ? `≤36B (${last[domKey].toFixed(3)})` : `${state.ueSize} (${last[domKey].toFixed(3)})`,
         });
       }
       if (state.ueSize === "all" && fr7b.length) {
@@ -3205,18 +3287,18 @@ async function renderPerplexityTab(container, params) {
           y: last7[domKey],
           yLbl: last7[domKey],
           color: "#0f766e",
-          text: `Fixed 7B–9B (${last7[domKey].toFixed(3)} BPB)`,
+          text: `7B–9B (${last7[domKey].toFixed(3)})`,
         });
       }
-      if (ueEndLabels.length === 2 && Math.abs(ueEndLabels[0].yLbl - ueEndLabels[1].yLbl) < (yMax - yMin) * 0.09) {
-        ueEndLabels[1].yLbl = ueEndLabels[0].yLbl + (yMax - yMin) * 0.09;
+      if (ueEndLabels.length === 2 && Math.abs(ueEndLabels[0].yLbl - ueEndLabels[1].yLbl) < (yMax - yMin) * 0.11) {
+        ueEndLabels[1].yLbl = ueEndLabels[0].yLbl + (yMax - yMin) * 0.11;
       }
 
-      // Thin closely clustered frontier labels (< 65d apart) so adjacent models never collide
+      // Thin closely clustered frontier labels (< 150d apart) so adjacent models never collide at uniform width
       const ueFrLabels = [];
       for (const r of frOverall) {
-        if (ueFrLabels.length && r.date.getTime() - ueFrLabels[ueFrLabels.length - 1].date.getTime() < 65 * 86400e3) {
-          ueFrLabels[ueFrLabels.length - 1] = r; // keep the newer, deeper frontier point
+        if (ueFrLabels.length && r.date.getTime() - ueFrLabels[ueFrLabels.length - 1].date.getTime() < 150 * 86400e3) {
+          ueFrLabels[ueFrLabels.length - 1] = r;
         } else {
           ueFrLabels.push(r);
         }
@@ -3225,12 +3307,12 @@ async function renderPerplexityTab(container, params) {
       uePlotHost.innerHTML = "";
       uePlotHost.appendChild(
         Plot.plot({
-          width: wUe,
-          height: 375,
-          marginLeft: 62,
-          marginRight: 185,
+          width: wPanel,
+          height: PANEL_H,
+          marginLeft: 56,
+          marginRight: 108,
           marginTop: 14,
-          marginBottom: 50,
+          marginBottom: 52,
           style: plotStyle(),
           x: {
             type: "utc",
@@ -3250,7 +3332,7 @@ async function renderPerplexityTab(container, params) {
             Plot.dot(ueVis, {
               x: "date",
               y: domKey,
-              r: 3.9,
+              r: 3.6,
               fill: (d) => getLabColor(d.lab),
               fillOpacity: 0.72,
               stroke: theme.panel,
@@ -3263,24 +3345,24 @@ async function renderPerplexityTab(container, params) {
               ? Plot.line(fr7b, { x: "date", y: domKey, stroke: "#0f766e", strokeWidth: 2, strokeDasharray: "5,3" })
               : null,
             frOverall.length >= 2
-              ? Plot.line(frOverall, { x: "date", y: domKey, stroke: theme.ink, strokeWidth: 2.4 })
+              ? Plot.line(frOverall, { x: "date", y: domKey, stroke: theme.ink, strokeWidth: 2.3 })
               : null,
             Plot.dot(frOverall, {
               x: "date",
               y: domKey,
-              r: 5.0,
+              r: 4.6,
               fill: (d) => getLabColor(d.lab),
               stroke: theme.ink,
-              strokeWidth: 1.3,
+              strokeWidth: 1.2,
             }),
             Plot.text(ueFrLabels, {
               x: "date",
               y: domKey,
               text: (d) => d.model.replace("-Base", "").replace("-2503", "").replace("-2407", "").replace("-hf", "").replace("-pt", ""),
-              dx: 6,
-              dy: 12,
+              dx: 5,
+              dy: 11,
               textAnchor: "start",
-              fontSize: 9.5,
+              fontSize: 9,
               fontWeight: 500,
               fill: theme.ink,
               stroke: theme.panel,
@@ -3301,9 +3383,9 @@ async function renderPerplexityTab(container, params) {
               x: () => lblDate,
               y: "yLbl",
               text: "text",
-              dx: 5,
+              dx: 4,
               textAnchor: "start",
-              fontSize: 10.5,
+              fontSize: 10,
               fontWeight: 600,
               fill: "color",
               stroke: theme.panel,
@@ -3315,17 +3397,16 @@ async function renderPerplexityTab(container, params) {
       );
 
       // --- 4A. OpenAI Loss vs Epoch ECI ---
-      const wCap1 = Math.max(420, Math.floor(oaiEciHost.clientWidth || 560));
       const oaiMatched = oaiWithEci.filter((r) => r.series === "OpenAI" && r.eci !== null && !r.is_internal);
       oaiEciHost.innerHTML = "";
       oaiEciHost.appendChild(
         Plot.plot({
-          width: wCap1,
-          height: 290,
+          width: wPanel,
+          height: PANEL_H,
           marginLeft: 56,
           marginRight: 95,
           marginTop: 14,
-          marginBottom: 42,
+          marginBottom: 52,
           style: plotStyle(),
           x: { reverse: true, label: "OpenAI code log-perplexity (right = lower loss)", labelAnchor: "center", grid: true },
           y: { label: "Epoch ECI score", labelAnchor: "center", grid: true },
@@ -3359,7 +3440,6 @@ async function renderPerplexityTab(container, params) {
       );
 
       // --- 4B. Anthropic Loss vs AECI ---
-      const wCap2 = Math.max(420, Math.floor(antAeciHost.clientWidth || 560));
       const antMatched = antVis.filter((r) => r.aeci !== null);
       const antMFr = antMatched.filter((r) => r.is_frontier);
       const antMOth = antMatched.filter((r) => !r.is_frontier && !r.is_internal);
@@ -3369,12 +3449,12 @@ async function renderPerplexityTab(container, params) {
       antAeciHost.innerHTML = "";
       antAeciHost.appendChild(
         Plot.plot({
-          width: wCap2,
-          height: 290,
+          width: wPanel,
+          height: PANEL_H,
           marginLeft: 56,
           marginRight: 112,
           marginTop: 14,
-          marginBottom: 42,
+          marginBottom: 52,
           style: plotStyle(),
           x: { reverse: true, label: "Anthropic codebase loss (right = lower loss)", labelAnchor: "center", grid: true },
           y: { label: "Anthropic AECI score", labelAnchor: "center", grid: true },
@@ -3384,10 +3464,11 @@ async function renderPerplexityTab(container, params) {
               ? Plot.dot(antMOth, {
                   x: "loss",
                   y: "aeci",
-                  r: 4.0,
+                  r: 3.8,
                   fill: theme.panel,
                   stroke: antCol,
                   strokeWidth: 1.4,
+                  strokeOpacity: 0.72,
                   tip: true,
                   title: (d) => `${d.model} (${d.dateStr})\nAnthropic loss: ${d.loss.toFixed(3)}\nAECI: ${d.aeci.toFixed(1)}`,
                 })
@@ -3406,11 +3487,11 @@ async function renderPerplexityTab(container, params) {
               ? Plot.dot(antMIntl, {
                   x: "loss",
                   y: "aeci",
-                  symbol: "diamond",
-                  r: 5.5,
+                  r: 5.0,
                   fill: theme.panel,
                   stroke: antCol,
                   strokeWidth: 2,
+                  strokeDasharray: "2.5,1.8",
                   tip: true,
                   title: (d) => `${d.model} (UNRELEASED)\nAnthropic loss: ${d.loss.toFixed(3)}\nAECI: ${d.aeci.toFixed(1)}`,
                 })

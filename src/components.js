@@ -35,6 +35,28 @@ export function renderFacetGrid(cards) {
 }
 
 /**
+ * Faint framed container visually grouping a set of related facet cards or figure panels.
+ */
+export function renderFacetGroup({
+  title,
+  subtitle = "",
+  action = null,
+  gridClass = "facet-grid",
+  items = [],
+  footer = null,
+}) {
+  const headLeft = el(
+    "div",
+    { class: "facet-group-head-left" },
+    el("span", { class: "facet-group-title" }, title),
+    subtitle ? el("span", { class: "facet-group-sub" }, subtitle) : null
+  );
+  const head = el("div", { class: "facet-group-head" }, headLeft, action || null);
+  const grid = el("div", { class: gridClass }, ...items);
+  return el("section", { class: "facet-group" }, head, grid, footer || null);
+}
+
+/**
  * Clickable small-multiple card for facet views.
  * renderPlot(width) should return an Observable Plot SVG/figure element.
  */
