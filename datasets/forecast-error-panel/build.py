@@ -406,6 +406,50 @@ def acq_series():
         points=monthly_from(ACQ / "earnings/derived/sovai_eps_surprise_monthly_summary.csv", lambda r: mdate(r["month"]),
                             lambda rs: num(rs[0]["mean_std_abs_surprise"]), None, lambda rs: rs[0]["n_announcements"],
                             rowf=lambda r: num(r["n_announcements"]) and float(r["n_announcements"]) >= 100)))
+    # Elections and polls. Both files are derived tables read through a browser; see the folder's NOTES.md.
+    def pooled(rs, col):
+        return sum(float(r[col]) * int(r["n_obs"]) for r in rs) / sum(int(r["n_obs"]) for r in rs)
+
+    out.append(dict(base, slug="polls-germany", domain="sport-elections",
+        about="German pre-election polls for the Bundestag, the 16 state parliaments and the European Parliament, compared with the official result. Polls are those collected by dawum.de; results are from wahlrecht.de",
+        upstream_url="https://dawum.de/",
+        title="German federal and state election polls, final three weeks",
+        short="German election polls", forecaster="German polling institutes (via dawum.de)",
+        target="Party vote shares in 37 federal, state and European elections",
+        lead="About 5 days", lead_days=5, cadence="annual", metric="Mean absolute error on party vote shares, percentage points",
+        unit="percentage points", baseline="The party's share at the previous election to the same parliament",
+        n_per_year=120, source="acquisition/election-polls",
+        note="The last poll from each institute published 1 to 21 days before each election, eight party families. "
+             "Elections per year vary from one to six, so the count of poll-party forecasts runs from 36 (2020) to 224 (2021); 120 is the mean. "
+             "Hamburg 2025 is missing because the results page had not been updated.",
+        points=monthly_from(ACQ / "election-polls/data/german_polls_election_summary.csv", lambda r: float(r["date"][:4]),
+                            lambda rs: pooled(rs, "mae_poll"),
+                            lambda rs: pooled(rs, "mae_poll") / pooled(rs, "mae_prev"),
+                            lambda rs: sum(int(r["n_obs"]) for r in rs))))
+
+    def kalshi_ok(r):
+        # 25JAN24 straddles the change of president, so its target is ambiguous.
+        return r["event"] != "25JAN24" and all(num(r[c]) is not None for c in ("realized", "prev_realized", "median_h72"))
+
+    def kalshi_mae(rs, col):
+        return mean(abs(float(r[col]) - float(r["realized"])) for r in rs)
+
+    out.append(dict(base, slug="kalshi-approval", domain="sport-elections",
+        about="Kalshi, a US prediction market: weekly contracts on where the RealClearPolitics (RCP) average of presidential job-approval polls will stand on Friday",
+        upstream_url="https://kalshi.com/markets/kxaprpotus",
+        title="Kalshi market forecast of the RCP presidential approval average, 3 days ahead",
+        short="Kalshi · presidential approval", forecaster="Kalshi traders (market-implied median)",
+        target="RealClearPolitics presidential approval average each Friday",
+        lead="3 days", lead_days=3, cadence="monthly", metric="Mean absolute error of the market-implied median, percentage points",
+        unit="percentage points", baseline="The previous Friday's settled value (no change)",
+        n_per_year=52, source="acquisition/election-polls",
+        note="One forecast a week, so about 52 a year. The median is interpolated from mid-quotes across the week's price bins, 72 hours before settlement. "
+             "The baseline is four days older than the market quote, so the ratio flatters the market; six days out, where the two are on equal footing, the market's error is about the same as no change. "
+             "Weeks with a missing or wide quote are dropped. Where Kalshi records only the winning bin (15 weeks in 2026), the bin midpoint stands in for the settled value.",
+        points=monthly_from(ACQ / "election-polls/data/kalshi_rcp_approval_weekly.csv", lambda r: mdate(r["close_date"][:7]),
+                            lambda rs: kalshi_mae(rs, "median_h72"),
+                            lambda rs: kalshi_mae(rs, "median_h72") / kalshi_mae(rs, "prev_realized") if kalshi_mae(rs, "prev_realized") > 0 else None,
+                            lambda rs: len(rs), rowf=kalshi_ok, need=3)))
     return out
 
 
