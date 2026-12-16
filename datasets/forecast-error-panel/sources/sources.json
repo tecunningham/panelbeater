@@ -88,6 +88,14 @@
    "sha256": "b1296664079280bac32c5c13f41df96c5c21018ebd54e1a1260af397abfb0cb8",
    "bytes": 6662,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../operational-forecasts/acquisition/ecmwf-wmo/data/ecmwf_z500_acc_monthly_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/ecmwf-wmo/data/ecmwf_z500_acc_monthly_summary.csv",
+   "retrieved_at": "2026-12-16T21:45:00Z",
+   "sha256": "8e84d5592a01c59bd9372c8394d919881e87179449650971cdc059e079c20f33",
+   "bytes": 19727,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   }
  ]
 }
