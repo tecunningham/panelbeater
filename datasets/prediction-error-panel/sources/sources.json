@@ -24,6 +24,30 @@
    "sha256": "25a92f1663838f5207c3dc2899729b5d01ebd8042bcaa67b8ba651caba4ce4e6",
    "bytes": 6065,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "tabarena_leaderboard_full.csv",
+   "url": "https://github.com/autogluon/tabarena/blob/ca1c1f815085e7f4fcc48200bc9279aadd105c50/packages/tabarena/src/tabarena/contexts/tabarena/golden/leaderboard_full.csv",
+   "retrieved_at": "2026-12-16T23:55:00Z",
+   "sha256": "c3ca6bd6988540878421d769e03cfa30a7bee252ef4c2bc3ec42fbeb9aa245fa",
+   "bytes": 64030,
+   "notes": "Unmodified copy of TabArena's pinned TabArena-v0.1 leaderboard (75 methods, 51 datasets, 816 tasks) at commit ca1c1f8 (2026-12-15). Apache-2.0."
+  },
+  {
+   "filename": "tabarena_method_dates.csv",
+   "url": "https://github.com/autogluon/tabarena/tree/ca1c1f815085e7f4fcc48200bc9279aadd105c50/packages/tabarena/src/tabarena",
+   "retrieved_at": "2026-12-16T23:55:00Z",
+   "sha256": "5879c5b5e59835e77b559323bf972527592857953a6a050a9fa7029fd1b057f2",
+   "bytes": 8393,
+   "notes": "date_introduced, organization and reference_url of each leaderboard method, read from TabArena's method metadata (models/*/info.py, systems/*/info.py, contexts/tabarena/*.py) at commit ca1c1f8 by extract_tabarena_dates.py; 13 dates set on descriptors built by helper functions were read by hand from the file named in each row. Derived file, not an upstream original."
+  },
+  {
+   "filename": "extract_tabarena_dates.py",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/prediction-error-panel/sources/extract_tabarena_dates.py",
+   "retrieved_at": "2026-12-16T23:55:00Z",
+   "sha256": "f94a11b9cbd0c116c9e73071551548cbcecee5b22ed51b089066a36a6fcfdc1f",
+   "bytes": 2797,
+   "notes": "Static (AST) reader used to produce tabarena_method_dates.csv from a checkout of autogluon/tabarena. Needs that checkout, so it is not part of the offline build."
   }
  ]
 }

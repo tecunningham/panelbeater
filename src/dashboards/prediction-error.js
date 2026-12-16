@@ -84,13 +84,16 @@ function seriesPlot(s, pts, trend, { width, height, compact, native = false }) {
   const lastPre = [...records].reverse().find(p => !isPost(p));
   const pre = step.filter(p => !isPost(p)).concat(lastPre && step.some(isPost) ? [{ ...lastPre, date: CUT_2026 }] : []);
   const post = (lastPre ? [{ ...lastPre, date: CUT_2026 }] : []).concat(step.filter(isPost));
+  // Label record-setters, skipping any within 60 days of the previous label so dense stretches stay legible.
+  const labelled = [];
+  for (const p of records) if (!labelled.length || p.date - labelled[labelled.length - 1].date > 60 * 864e5) labelled.push(p);
   const yLabel = native ? s.metric : s.metric + ", relative to its pre-2026 level";
   const tipText = p => [p.model + " · " + p.lab, fmtDate(p.date) + (p.released ? "" : " · unreleased"),
     s.metric + ": " + fmt(p.y), "Relative to pre-2026 level: " + fmt(p.rel),
     p.record ? "Set a new low" : ""].filter(Boolean).join("\n");
   return Plot.plot({
     width, height, style: plotStyle(compact),
-    marginLeft: compact ? 40 : 70, marginBottom: compact ? 24 : 52, marginRight: compact ? 10 : 70, marginTop: compact ? 8 : 20,
+    marginLeft: compact ? 40 : 70, marginBottom: compact ? 24 : 52, marginRight: compact ? 10 : 120, marginTop: compact ? 8 : 20,
     x: { type: "utc", domain: [first, NOW], label: compact ? null : "Model release date", labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 },
     y: { type: s.transform === "log" ? "log" : "linear", grid: true, zero: false, label: compact ? null : yLabel, labelAnchor: "center", labelArrow: "none",
          ticks: compact ? 4 : 8, tickFormat: v => fmt(v) },
@@ -105,12 +108,14 @@ function seriesPlot(s, pts, trend, { width, height, compact, native = false }) {
       Plot.lineY(pre, { x: "date", y: "v", curve: "step-after", stroke: SERIES_COLORS.primary, strokeWidth: 1.6 }),
       Plot.lineY(post, { x: "date", y: "v", curve: "step-after", stroke: COLOR_2026, strokeWidth: 1.6 }),
       Plot.dot(records, { x: "date", y: "v", r: compact ? 2.4 : 3.4, fill: p => (isPost(p) ? COLOR_2026 : SERIES_COLORS.primary) }),
-      !compact && Plot.text(records, { x: "date", y: "v", text: "model", dy: -9, fontSize: 10, fill: theme.muted, textAnchor: "start", dx: 3 }),
+      !compact && Plot.text(labelled, { x: "date", y: "v", text: p => p.model.split(" · ")[0], dy: -9, fontSize: 10, fill: theme.muted, textAnchor: "start", dx: 3 }),
       !compact && Plot.tip(data, Plot.pointer({ x: "date", y: "v", title: tipText })),
     ].filter(Boolean),
   });
 }
 
+// A levels fit reports points of the pre-2026 level per year; a log fit a percentage change per year.
+const rateUnit = s => (s.transform === "log" ? "% per year" : "% of the pre-2026 level per year");
 const accelText = s => (s.accel === null ? "no 2026 trend test" : "2026 pace " + fmtX(s.accel) + " the pre-2026 pace");
 
 function card(s, B, open) {
@@ -144,7 +149,7 @@ function dotChart(list, kinds, { value, lo, hi, alt, label, log, domain, ref, ti
     if (!rows.length) return null;
     const plot = Plot.plot({
       width, height: 26 + 20 * rows.length, style: plotStyle(), marginLeft: 260, marginRight: 30, marginTop: 4, marginBottom: 22,
-      x: { type: log ? "log" : "linear", domain, clamp: true, grid: true, label: null, tickFormat, ticks: log ? [0.25, 0.5, 1, 2, 4, 8, 16] : undefined },
+      x: { type: log ? "log" : "linear", domain: typeof domain === "function" ? domain(rows) : domain, clamp: true, grid: true, label: null, tickFormat, ticks: log ? [0.25, 0.5, 1, 2, 4, 8, 16, 32] : undefined },
       y: { domain: rows.map(s => s.short), label: null },
       marks: [
         Plot.ruleX([ref], { stroke: theme.muted }),
@@ -152,7 +157,7 @@ function dotChart(list, kinds, { value, lo, hi, alt, label, log, domain, ref, ti
         Plot.dot(rows, { y: "short", x: value, r: 3.5, fill: s => (s.included ? theme.accent : "white"), stroke: theme.accent }),
         alt && Plot.dot(rows.filter(s => alt(s) !== null), { y: "short", x: alt, r: 4, symbol: "diamond", fill: "none", stroke: COLOR_2026, strokeWidth: 1.5 }),
         Plot.tip(rows, Plot.pointerY({ y: "short", x: value, title: s => [s.title,
-          "Pre-2026 trend: " + s.slope + "% of the pre-2026 level per year", "During 2026: " + s.slope26 + "% per year",
+          "Pre-2026 trend: " + s.slope.toFixed(1) + rateUnit(s), "During 2026: " + s.slope26.toFixed(1) + rateUnit(s),
           accelText(s), s.accelAll !== null && "Fitted to every released model: " + fmtX(s.accelAll),
           "2026 records vs trend: " + fmtPct(s.dev) + " [" + fmtPct(s.lo) + ", " + fmtPct(s.hi) + "]",
           !s.included && "Fails rule: " + s.fails].filter(Boolean).join("\n") })),
@@ -176,8 +181,8 @@ function detail(container, s, B, back) {
     ["Held out", yesNo(s.held_out === "True", "No")], ["Measured", yesNo(s.measured === "True", "No: estimated from a proxy")],
     ["Coverage", `${s.first} – ${s.last} (${s.n_models} models; ${s.n_records_pre} set a new low before 2026 and ${s.n_records_post} in 2026)`],
     ["Inclusion rule", s.included ? "Meets all criteria" : el("span", { class: "fe-fail" }, "Fails: " + s.fails)],
-    ["Pre-2026 trend", s.slope === null ? "too few record-setting models to fit" : s.slope.toFixed(1) + "% of the pre-2026 level per year"],
-    ["During 2026", s.slope26 === null ? "—" : s.slope26.toFixed(1) + "% of the pre-2026 level per year (frontier " + fmtPct(s.chg) + " since 1 January)"],
+    ["Pre-2026 trend", s.slope === null ? "too few record-setting models to fit" : s.slope.toFixed(1) + rateUnit(s)],
+    ["During 2026", s.slope26 === null ? "—" : s.slope26.toFixed(1) + rateUnit(s) + " (frontier " + fmtPct(s.chg) + " since 1 January)"],
     ["2026 pace ÷ pre-2026 pace", s.accel === null ? "—" : fmtX(s.accel) + (s.accelAll === null ? "" : " on record-setting models; " + fmtX(s.accelAll) + " when both slopes are fitted to every released model")],
     ["2026 records vs trend", s.dev === null ? "—" : fmtPct(s.dev) + " [" + fmtPct(s.lo) + ", " + fmtPct(s.hi) + "] (average distance of the 2026 record-setting models from the extrapolated trend)"],
     s.note && ["Note", s.note],
@@ -232,12 +237,13 @@ export async function renderPredictionErrorTab(container, params = {}) {
       body = [rule,
         el("h3", { class: "fe-h" }, `Did the frontier fall faster in 2026? ${included.length} series`),
         dotChart(included, kinds, {
-          value: s => s.accel, alt: s => s.accelAll, log: true, domain: [0.25, 16], ref: 1, tickFormat: v => v + "×",
+          value: s => s.accel, alt: s => s.accelAll, log: true, domain: [0.25, 40], ref: 1, tickFormat: v => v + "×",
           label: "Blue dot: fall in the frontier during 2026 (1 January to 16 December), per year, divided by the pre-2026 trend fitted to record-setting models. 1× is the old pace; right of it is faster. Red diamond: the same ratio with both slopes fitted to every released model, shown where the series is one lab’s successive flagship models. A ratio of slopes does not depend on the unknown floor of the loss.",
         }),
         dotChart(included, kinds, {
-          value: s => s.dev, lo: s => s.lo, hi: s => s.hi, log: false, domain: [-20, 20], ref: 0, tickFormat: v => fmtPct(v),
-          label: "Average distance of the 2026 record-setting models from the extrapolated pre-2026 trend, in % of the pre-2026 level, with 95% interval. Left of 0% means lower error than the trend predicted. A series can run faster than its old pace in 2026 and still sit on its trend if it stalled beforehand.",
+          value: s => s.dev, lo: s => s.lo, hi: s => s.hi, log: false, ref: 0,
+          domain: rows => (rows.some(s => s.lo < -20 || s.hi > 20) ? [-100, 100] : [-20, 20]), tickFormat: v => fmtPct(v),
+          label: "Average distance of the 2026 record-setting models from the extrapolated pre-2026 trend, in %, with 95% interval. Left of 0% means lower error than the trend predicted. A series can run faster than its old pace in 2026 and still sit on its trend if it stalled beforehand. Each kind has its own axis.",
         }),
         el("h3", { class: "fe-h" }, `Series meeting the rule (${included.length})`),
         legend, ...kindGroups(included, B, open), more];
