@@ -130,8 +130,10 @@ function devText(s) {
 }
 
 function card(s, bySlug, open) {
-  const subtitle = s.break_note ? "Break: " + s.break_note
-    : !s.included ? "Fails: " + s.fails : s.lead + " · " + s.forecaster;
+  // Lead with the plain-language description (acronyms spelled out), then any caveat.
+  const subtitle = [s.about + ".",
+    s.break_note ? " Break: " + s.break_note + "."
+      : !s.included ? el("span", { class: "fe-fail" }, " Fails: " + s.fails + ".") : ""];
   return renderFacetCard({
     title: s.short,
     subtitle,
@@ -188,20 +190,26 @@ const devChart = list => dotChart(list, {
 
 function detail(container, s, pts, meta, back) {
   const hasRatio = pts.some(p => Number.isFinite(p.ratio));
+  const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } };
+  // The figure's "Source" credit names the original publisher; the GitHub button still opens the dataset.
+  const credit = s.upstream_url ? { ...meta, source_name: host(s.upstream_url), source_url: s.upstream_url } : meta;
   const frame = (field, title, subtitle) => renderZoomFrame({
-    title: s.short + " · " + title, subtitle, meta, datasetId: ID, primaryFile: "points.csv",
+    title: s.short + " · " + title, subtitle, meta: credit, datasetId: ID, primaryFile: "points.csv",
     renderPlot: width => seriesPlot(s, pts, { width, height: 380, compact: false, field }),
   }).element;
+  const link = (url, text) => el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text + " ↗");
   const facts = [
+    ["About", s.about + "."],
     ["Forecaster", s.forecaster], ["Target", s.target], ["Lead", s.lead], ["Metric", s.metric],
     ["Naive baseline", s.baseline || "—"], ["Cadence", s.cadence + " · ~" + s.n_per_year.toLocaleString() + " forecasts/yr"],
     ["Coverage", s.first + " – " + s.last + " (" + s.n_points + " periods, " + s.pre_years + " y before 2023)"],
-    ["Inclusion rule", s.included ? "Meets all criteria" : "Fails: " + s.fails],
+    ["Inclusion rule", s.included ? "Meets all criteria" : el("span", { class: "fe-fail" }, "Fails: " + s.fails)],
     ["Pre-2023 trend", s.slope === null ? "too short to fit" : (s.slope > 0 ? "+" : "") + s.slope + "% per year"],
     ["2023+ vs trend", s.dev === null ? "—" : devText(s).replace("2023+ vs trend ", "")],
     s.break_note && ["Comparability break", s.break_note + " (not in the summary)"],
     s.note && ["Note", s.note],
-    ["Source", el("a", { href: s.source_url, target: "_blank", rel: "noopener noreferrer" }, s.source + " ↗")],
+    s.upstream_url && ["Original source", link(s.upstream_url, host(s.upstream_url))],
+    ["Data and code", link(s.source_url, "GitHub: datasets/" + s.source_url.split("/datasets/")[1])],
   ].filter(Boolean);
   container.replaceChildren(
     el("div", { class: "cb-controls-bar" }, el("button", { class: "cb-domain-link", type: "button", onclick: back }, "← All forecast-error series")),
@@ -242,7 +250,9 @@ export async function renderForecastErrorTab(container, params = {}) {
       const more = el("details", { class: "fe-excluded" },
         el("summary", {}, `Series that do not meet the rule (${excluded.length})`));
       more.addEventListener("toggle", () => {
-        if (more.open && more.children.length === 1) more.append(...domainGroups(excluded, bySlug, open));
+        // The groups need their own wrapper: <details> lays its content out in an inner slot, so the
+        // shared-row flex rule never reaches them and every grid collapses to one column.
+        if (more.open && more.children.length === 1) more.append(el("div", {}, ...domainGroups(excluded, bySlug, open)));
       }, { once: false });
       body = [rule,
         el("h3", { class: "fe-h" }, `Has forecast error fallen faster since 2023? ${summary.length} series`),
