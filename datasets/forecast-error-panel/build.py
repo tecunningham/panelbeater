@@ -4,7 +4,8 @@ Inputs (offline, all already in this repository):
   ../forecast-skill/series_meta.csv, points.csv           110 annual verification series
   ../operational-forecasts/data.csv                       EIA-930 grids, GB wind, NOAA flares (monthly)
   ../operational-forecasts/acquisition/...                STEO, CNRFC, AirNow, FluSight, WASDE,
-                                                          ENTSO-E/OPSD, economic and EPS surprises
+                                                          ENTSO-E/OPSD, economic and EPS surprises,
+                                                          ECMWF monthly scores
 Outputs: series.csv (one row per series) and points.csv (one row per series x period).
 
 Inclusion rule, applied identically to every series:
@@ -339,6 +340,21 @@ def acq_series():
                             lambda rs: sum(int(r["n_hours"]) for r in rs),
                             rowf=lambda r: r["zone"] in full and num(r["mape"]) is not None and num(r["rel_mape"]) is not None,
                             need=len(full))))
+    for hours in (72, 120, 168, 240):
+        day = hours // 24
+        out.append(dict(base, slug=f"ecmwf-monthly-d{day}", domain="weather",
+            title=f"ECMWF 500 hPa height forecast error, day {day}, monthly",
+            short=f"ECMWF 500 hPa · day {day} · monthly",
+            about="European Centre for Medium-Range Weather Forecasts (ECMWF) global model: height of the 500 hPa pressure surface over the northern hemisphere, the standard yardstick for large-scale weather. Monthly scores, so 2026 is already observed",
+            upstream_url=f"https://wmolcdnv.ecmwf.int/plot?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps={hours}&runningMean=1",
+            forecaster="ECMWF operational deterministic forecast (00 and 12 UTC runs)",
+            target="500 hPa geopotential height, northern extra-tropics, against ECMWF's own analysis",
+            lead=f"{day} days", lead_days=day, cadence="monthly", metric="1 - anomaly correlation, monthly mean",
+            unit="1 - ACC", baseline="", n_per_year=730, source="acquisition/ecmwf-wmo",
+            note="Anomaly correlation is already measured against climatology, so there is no separate naive baseline. The annual version of this series is listed separately and waits for the full 2026 year.",
+            points=monthly_from(ACQ / "ecmwf-wmo/data/ecmwf_z500_acc_monthly_summary.csv", lambda r: mdate(r["month"]),
+                                lambda rs: float(rs[0]["one_minus_acc"]), None, lambda rs: "",
+                                rowf=lambda r, h=str(hours): r["step_hours"] == h)))
     out.append(dict(base, slug="econ-surprise-us", domain="economy", about="Consensus forecasts for scheduled US economic data releases (jobs, inflation, activity surveys), compared with the first published figure",
         upstream_url="https://huggingface.co/datasets/Ehsanrs2/Forex_Factory_Calendar",
         title="US economic release consensus vs first release",

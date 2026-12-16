@@ -5,11 +5,11 @@
   "metric": "Forecast error of each series (relative to a naive baseline where available), with a log-linear pre-2026 trend, the mean 2026 deviation from that trend and a 2026 versus 2023-25 level comparison (%)",
   "unit": "ratio to pre-2026 level; % deviation from trend",
   "cadence": "monthly",
-  "coverage": "131 series across 7 domains, 1920–2026; 17 meet the inclusion rule, 8 enter the summary",
+  "coverage": "135 series across 7 domains, 1920–2026; 21 meet the inclusion rule, 12 enter the summary",
   "as_of": "2026-12-16",
   "source_name": "Compiled from the forecast-skill and operational-forecasts datasets",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-error-panel",
-  "citation": "See the forecast-skill and operational-forecasts datasets and each acquisition folder's NOTES.md for upstream citations (EIA-930, NESO/Elexon, NOAA SWPC, NHC, ECMWF, EIA STEO, NWS CNRFC, AirNow, CDC FluSight, USDA WASDE, OPSD/ENTSO-E, Forex Factory, sovai).",
+  "citation": "See the forecast-skill and operational-forecasts datasets and each acquisition folder's NOTES.md for upstream citations (EIA-930, NESO/Elexon, NOAA SWPC, NHC, ECMWF (annual, and monthly from the WMO Lead Centre for Deterministic NWP Verification), EIA STEO, NWS CNRFC, AirNow, CDC FluSight, USDA WASDE, OPSD/ENTSO-E, Forex Factory, sovai).",
   "license": "Derived aggregates. Upstream terms vary; see the source datasets.",
   "method": "build.py reads the processed series from ../forecast-skill and ../operational-forecasts (offline) and applies the same inclusion rule to every series (prospective, evolving forecaster, lead ≤183 days, ≥100 forecasts/yr, ≥5 years before 2026, data in 2026). The headline measure is error divided by the error of a naive baseline on the same outcomes where the source has one, otherwise the native error. It fits log(measure) on time before 2026, with calendar-month effects for monthly series, and measures the mean log deviation of 2026 periods from the extrapolated trend. 95% intervals use a circular moving-block bootstrap of pre-2026 residuals (block 12 months or 2 years) with refitting. A level comparison (2026 against the same calendar months of 2023–25) is reported beside it, and the same statistics for native error.",
   "description": [
@@ -29,7 +29,7 @@
   "limitations": [
     "Realizations per year are approximate and come from each source's design, not counted observations.",
     "One year of data against a short (5–11 year) pre-trend is imprecise. The trend deviation is strongly tied to the fitted slope, so read it with the level comparison.",
-    "Annual series (NHC, ECMWF, football odds) have no 2026 value until their verification is published, so the 2026 summary currently rests on energy and air-quality series.",
+    "Annual series (NHC, football odds, annual ECMWF) have no 2026 value until their verification is published. ECMWF enters the 2026 test through its monthly scores, at four leads that are not independent.",
     "Series differ in metric, so only relative changes are comparable across cards.",
     "The level comparison has no interval."
   ],
