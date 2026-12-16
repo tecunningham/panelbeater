@@ -1543,7 +1543,7 @@
       "metric": "Forecast error of each series (relative to a naive baseline where available), with a log-linear pre-2026 trend, the mean 2026 deviation from that trend and a 2026 versus 2023-25 level comparison (%)",
       "unit": "ratio to pre-2026 level; % deviation from trend",
       "cadence": "monthly",
-      "coverage": "135 series across 7 domains, 1920–2026; 21 meet the inclusion rule, 12 enter the summary",
+      "coverage": "145 series across 7 domains, 1920–2026; 31 meet the inclusion rule, 21 enter the summary",
       "as_of": "2026-12-16",
       "source_name": "Compiled from the forecast-skill and operational-forecasts datasets",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-error-panel",
@@ -1567,7 +1567,7 @@
       "limitations": [
         "Realizations per year are approximate and come from each source's design, not counted observations.",
         "One year of data against a short (5–11 year) pre-trend is imprecise. The trend deviation is strongly tied to the fitted slope, so read it with the level comparison.",
-        "Annual series (NHC, football odds, annual ECMWF) have no 2026 value until their verification is published. ECMWF enters the 2026 test through its monthly scores, at four leads that are not independent.",
+        "Annual series (NHC, football odds, annual ECMWF) have no 2026 value until their verification is published. Weather enters the 2026 test through monthly scores for ECMWF (four leads, not independent) and nine other centres at day 5, which share the same atmosphere and so the same month-to-month predictability.",
         "Series differ in metric, so only relative changes are comparable across cards.",
         "The level comparison has no interval."
       ],
@@ -1620,8 +1620,8 @@
             "source_url",
             "upstream_url"
           ],
-          "rows": 135,
-          "bytes": 165980
+          "rows": 145,
+          "bytes": 175061
         },
         {
           "path": "points.csv",
@@ -1639,8 +1639,8 @@
             "ratio",
             "n"
           ],
-          "rows": 5670,
-          "bytes": 373636
+          "rows": 7154,
+          "bytes": 460698
         }
       ],
       "dashboards": [
