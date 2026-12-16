@@ -270,6 +270,7 @@ def build():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="fail if the CSVs on disk differ from a rebuild")
+    ap.add_argument("--out-dir", type=Path, default=ROOT, help="write the CSVs here (used by scripts/audit.py)")
     args = ap.parse_args()
     import io
     stale = []
@@ -278,7 +279,7 @@ def main():
         w = csv.writer(buf, lineterminator="\n")
         w.writerow(cols)
         w.writerows(body)
-        path = ROOT / name
+        path = args.out_dir / name
         if args.check:
             if not path.is_file() or path.read_text(encoding="utf-8") != buf.getvalue():
                 stale.append(name)
