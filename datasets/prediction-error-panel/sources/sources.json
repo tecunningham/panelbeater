@@ -1,0 +1,29 @@
+{
+ "schema_version": 1,
+ "sources": [
+  {
+   "filename": "../../perplexity-metrics/data.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/data.csv",
+   "retrieved_at": "2026-12-16T23:30:00Z",
+   "sha256": "c6eb1c5961a456f5bc1c17f7a6af3e5f85400916f94e30428bc485ed7b6ad532",
+   "bytes": 5448,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../perplexity-metrics/anthropic_loss.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/anthropic_loss.csv",
+   "retrieved_at": "2026-12-16T23:30:00Z",
+   "sha256": "1792753fff36be53cb22520495910255b6a0dfbdbc531036628cf72c1f93807f",
+   "bytes": 3535,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../perplexity-metrics/open_weight_bpb.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/open_weight_bpb.csv",
+   "retrieved_at": "2026-12-16T23:30:00Z",
+   "sha256": "25a92f1663838f5207c3dc2899729b5d01ebd8042bcaa67b8ba651caba4ce4e6",
+   "bytes": 6065,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  }
+ ]
+}

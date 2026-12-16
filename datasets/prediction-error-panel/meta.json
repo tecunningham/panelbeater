@@ -1,0 +1,66 @@
+{
+  "id": "prediction-error-panel",
+  "title": "Prediction error panel: supervised-learning errors on fixed held-out test sets, with one inclusion rule and one 2026 trend test",
+  "short_title": "Prediction error panel",
+  "metric": "Lowest error among released models on each fixed held-out test set (currently language-model perplexity: loss per token or bits per byte), with a log-linear pre-2026 trend and the 2026 deviation from it (%)",
+  "unit": "ratio to pre-2026 level; % deviation from trend",
+  "cadence": "event (model release)",
+  "coverage": "6 perplexity series, 2022-03 to 2026-12; 4 meet the inclusion rule",
+  "as_of": "2026-12-16",
+  "source_name": "Compiled from the perplexity-metrics dataset (OpenAI, Anthropic, Microsoft AI, UncheatableEval, ANPI, Tu)",
+  "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/prediction-error-panel",
+  "citation": "See the perplexity-metrics dataset for upstream citations: OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier; Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); Anpaure Pretraining Index; Xinming Tu perplexity-bridge.",
+  "license": "Derived aggregates. Upstream terms vary; see the source dataset.",
+  "method": "build.py reads the processed series from ../perplexity-metrics (offline) and applies the same inclusion rule to every series (held-out test data, fixed test set and unit, measured directly, at least 4 record-setting released models spanning at least 2 years before 2026, a model released in 2026). The series is the frontier: the lowest error among released models so far. It fits log(error) on release date by least squares over the record-setting models before 2026 and measures the mean log deviation of the 2026 record-setting models from the extrapolated trend, with the least-squares 95% prediction interval for that mean. The change in the frontier during 2026 is reported beside the pre-2026 rate.",
+  "description": [
+    "Each series is one fixed test set scored with one metric; each point is a model, dated by its release. Prediction error is the error of a model trained on examples and scored on held-out examples of the same task. It differs from forecast error (the Forecast Error tab) in that the outcomes already exist when the model is scored, so one test set can be rescored by every later model.",
+    "The first kind of series is language-model perplexity: next-token prediction loss on text the model was not trained on. Levels are comparable only within a series, because test sets and tokenizers differ. A relative change in loss per token is the same relative change in the bits needed to encode the test set, so relative changes are comparable across series; values are divided by the series' pre-2026 geometric mean so every card reads 1 at the old level and lower is better.",
+    "The panel is built to take further kinds of supervised-learning error (for example classification error or word error rate); a new kind is one loader in build.py."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase. Lower is better. Microsoft's models were evaluated on the same set, with the same tokenizer, with OpenAI's permission.",
+      "source": "METR tom-dashboard — Pretraining loss, OpenAI code eval",
+      "location": "perplexity.json subtitle",
+      "url": "https://metr.github.io/tom-dashboard/#overview",
+      "archived_file": "../perplexity-metrics/sources/perplexity.json"
+    }
+  ],
+  "limitations": [
+    "Points are the best released models, not one forecaster's continuous record: they are few (4 to 6 before 2026), irregularly spaced and monotone by construction, so the interval is indicative only.",
+    "Pre-2026 history is under four years for every series, against five or more on the Forecast Error tab.",
+    "Loss has a floor (the entropy of the text), so a constant percentage decline cannot continue indefinitely.",
+    "The two lab series are self-reported on private test sets and cannot be checked; release dates are mid-month approximations.",
+    "UncheatableEval scores every model on text from October 2026, so older models are also further in time from the test text, which favours newer models; its all-sizes frontier mixes better training with larger models.",
+    "Base-model loss does not capture gains from post-training or reasoning at test time."
+  ],
+  "files": [
+    {
+      "path": "series.csv",
+      "role": "primary",
+      "description": "One row per series: metadata, inclusion tests and failures, pre-2026 slope, 2026 deviation with 95% interval, and frontier change during 2026."
+    },
+    {
+      "path": "points.csv",
+      "role": "supporting",
+      "description": "One row per series and model: release date, error, error relative to the pre-2026 level, running frontier, and record and released flags."
+    },
+    {
+      "path": "trend.csv",
+      "role": "supporting",
+      "description": "Monthly grid of the fitted pre-2026 trend and its 95% prediction band for 2026, relative to the pre-2026 level."
+    }
+  ],
+  "dashboards": [
+    "curve-bending"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "inputs": [
+      "../perplexity-metrics/data.csv",
+      "../perplexity-metrics/anthropic_loss.csv",
+      "../perplexity-metrics/open_weight_bpb.csv"
+    ]
+  }
+}
