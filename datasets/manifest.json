@@ -1581,6 +1581,7 @@
             "domain_label",
             "title",
             "short",
+            "about",
             "forecaster",
             "target",
             "lead",
@@ -1607,10 +1608,11 @@
             "dev_lo_pct",
             "dev_hi_pct",
             "source",
-            "source_url"
+            "source_url",
+            "upstream_url"
           ],
           "rows": 131,
-          "bytes": 131739
+          "bytes": 156258
         },
         {
           "path": "points.csv",
