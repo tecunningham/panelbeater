@@ -12,14 +12,20 @@ Inclusion rule, applied identically to every series:
   evolving forecaster (not a fixed formula kept as a control)
   forecast lead <= 183 days
   >= 100 realizations a year (approximate, from the source design)
-  >= 5 years of data before 2023
-  data in 2025 or later
+  >= 5 years of data before 2026
+  data in 2026
 Series with a known comparability break pass or fail the rule as usual but are left out of the
 summary statistic; the break is shown on their card.
 
-Trend test: log(error) ~ a + b t fitted on periods before 2023. dev = mean log residual of 2023+
-periods against the extrapolated trend. Intervals come from a circular moving-block bootstrap of
-pre-2023 residuals (block 12 for monthly, 2 for annual), refitting the trend each draw.
+Headline measure: error divided by the error of a naive baseline scored on the same outcomes, where
+the source provides one (this removes swings in how hard the period was to forecast). Otherwise the
+native error. The native-error test is always reported alongside.
+
+Trend test: log(measure) ~ a + b t, plus calendar-month effects for monthly series, fitted on
+periods before 2026. dev = mean log residual of 2026 periods against the extrapolation. Intervals
+come from a circular moving-block bootstrap of pre-2026 residuals (block 12 for monthly, 2 for
+annual), refitting the trend each draw. Level comparison: mean log measure in 2026 minus the mean
+over the same calendar months of 2023-2025 (no trend assumed).
 """
 import argparse
 import csv
@@ -34,7 +40,8 @@ ROOT = Path(__file__).resolve().parent
 DS = ROOT.parent
 OPS = DS / "operational-forecasts"
 ACQ = OPS / "acquisition"
-CUT = 2023.0
+CUT = 2026.0
+LEVEL_YEARS = 3  # the level comparison uses this many years before CUT
 
 DOMAINS = {
     "energy": "Energy", "weather": "Weather & environment", "space": "Space weather",
@@ -85,8 +92,9 @@ FS_ABOUT = (
 COLUMNS = ["slug", "domain", "domain_label", "title", "short", "about", "forecaster", "target", "lead",
            "lead_days", "cadence", "metric", "unit", "baseline", "prospective", "evolving",
            "n_per_year", "first", "last", "n_points", "n_pre", "pre_years", "included",
-           "in_summary", "fails", "break_note", "note", "slope_pct_yr", "dev_pct", "dev_lo_pct",
-           "dev_hi_pct", "source", "source_url", "upstream_url"]
+           "in_summary", "fails", "break_note", "note", "measure", "n_post", "slope_pct_yr", "dev_pct",
+           "dev_lo_pct", "dev_hi_pct", "level_pct", "raw_slope_pct_yr", "raw_dev_pct", "raw_dev_lo_pct",
+           "raw_dev_hi_pct", "raw_level_pct", "source", "source_url", "upstream_url"]
 
 
 def lead_days(text, group):
@@ -166,7 +174,8 @@ def ops_series():
         "SWPP": "Southwest Power Pool (SPP): grid operator for 14 central US states from Oklahoma to North Dakota",
     }
     eia930 = "https://www.eia.gov/electricity/gridmonitor/"
-    breaks = {"CISO": "Forecast increasingly below reported demand from 2022, likely a storage or definition mismatch",
+    breaks = {"PJM": "Error steps up by about half in January 2019 and stays there, which looks like a change in what PJM reports rather than in its forecasting",
+              "CISO": "Forecast increasingly below reported demand from 2022, likely a storage or definition mismatch",
               "SWPP": "Level shift in May 2025 (bias +2 to +6 GW), likely a reporting or footprint change"}
     out = []
 
@@ -211,6 +220,7 @@ def ops_series():
            upstream_url="https://www.ngdc.noaa.gov/stp/space-weather/swpc-products/daily_reports/")
         for p in out[-1]["points"]:
             p["ratio"] = None
+    out[-1]["break_note"] = "X-class flares are too rare to score monthly: the ratio to climatology swings between 0.6 and 70 around solar minimum"
     out[-2]["break_note"] = "Replication outcome labels (ASR catalogue) flag 25-40% more M-flare days in 2002-2016 than SWPC lists"
     return out
 
@@ -237,16 +247,31 @@ def acq_series():
                 source_url="https://github.com/tecunningham/panelbeater/tree/main/datasets/operational-forecasts/acquisition")
     out = []
     steo_targets = {"COPRPUS", "NGPRPUS", "NGTCPUS", "NGWGPUS", "PATCPUSX", "WTIPUUS"}
+    steo_seasonal = {"NGTCPUS", "NGWGPUS", "PATCPUSX"}  # consumption and storage: same month a year earlier
+
+    def steo_ratio(rs):
+        # Pooled percentage error over pooled naive percentage error. Each row is one forecast, so a
+        # mean of row ratios is dominated by rows where the naive error happens to be near zero.
+        top = bottom = 0.0
+        for r in rs:
+            naive = num(r["mae_seasonal" if r["target_id"] in steo_seasonal else "mae_naive"])
+            mae, mape = num(r["mae"]), num(r["mape"])
+            if naive is None or not mae or mape is None:
+                continue
+            top += mape
+            bottom += naive * mape / mae
+        return top / bottom if bottom > 0 else None
+
     out.append(dict(base, slug="steo", domain="energy", about="US Energy Information Administration (EIA) Short-Term Energy Outlook (STEO): monthly forecasts of US oil and gas production, consumption and prices",
         upstream_url="https://www.eia.gov/outlooks/steo/outlook.php",
         title="EIA Short-Term Energy Outlook, 1-6 months ahead",
         short="EIA STEO · 1-6 mo", forecaster="U.S. EIA", target="US crude, gas and petroleum output, demand and prices (6 series)",
         lead="1-6 months", lead_days=183, cadence="monthly", metric="MAPE across 6 series x 6 horizons, by issue month",
-        unit="MAPE", baseline="Last observed month", n_per_year=430, source="acquisition/other/eia-steo",
+        unit="MAPE", baseline="Last observed month (production, prices) or the same month a year earlier (consumption, storage)", n_per_year=430, source="acquisition/other/eia-steo",
         note="Indexed by forecast issue month, not verification month.",
         points=monthly_from(ACQ / "other/eia-steo/data/steo_monthly_summary.csv", lambda r: mdate(r["issue_month"]),
                             lambda rs: mean(float(r["mape"]) for r in rs),
-                            lambda rs: mean(float(r["rel_mae"]) for r in rs if num(r["rel_mae"])) if any(num(r["rel_mae"]) for r in rs) else None,
+                            steo_ratio,
                             lambda rs: len(rs),
                             rowf=lambda r: r["target_id"] in steo_targets and 1 <= int(r["horizon_months"]) <= 6 and num(r["mape"]) is not None,
                             need=36)))
@@ -322,6 +347,7 @@ def acq_series():
         unit="standardized surprise", baseline="Previous release value", n_per_year=400,
         source="acquisition/econ-surprises",
         note="Starts 2008 to keep one consensus source; Forex Factory does not document how its consensus is formed. Aggregates only.",
+        break_note="From April 2025 the source covers high-impact releases only, so later months are a different mix of indicators",
         points=monthly_from(ACQ / "econ-surprises/derived/econ_surprises_monthly_summary.csv", lambda r: mdate(r["month"]),
                             lambda rs: float(rs[0]["mean_std_abs_surprise"]), lambda rs: num(rs[0]["ratio_consensus_to_naive"]),
                             lambda rs: rs[0]["n_releases"],
@@ -350,16 +376,25 @@ def fit(ts, ys):
     return a, b, c
 
 
-def trend(points, monthly):
-    pre = [(p["t"], math.log(p["y"])) for p in points if p["t"] < CUT]
-    post = [p for p in points if p["t"] >= CUT]
+def trend(points, monthly, key="y"):
+    """Pre-CUT log-linear trend of points[key], with calendar-month effects for monthly series."""
+    pts = [(p["t"], math.log(p[key])) for p in points if p.get(key) and p[key] > 0]
+    pre = [x for x in pts if x[0] < CUT]
+    post = [x for x in pts if x[0] >= CUT]
     if not pre or pre[-1][0] - pre[0][0] < 4.5 or len(pre) < (36 if monthly else 5):
         return None
     ts, ys = zip(*pre)
     a, b, c = fit(ts, ys)
-    res = [y - a - b * (t - c) for t, y in pre]
+    month = (lambda t: int((t % 1) * 12)) if monthly else (lambda t: 0)
+    raw = [y - a - b * (t - c) for t, y in pre]
+    seas = defaultdict(float)
+    if monthly:
+        for m in range(12):
+            r = [e for (t, _), e in zip(pre, raw) if month(t) == m]
+            seas[m] = mean(r) if r else 0.0
+    res = [e - seas[month(t)] for (t, _), e in zip(pre, raw)]
     block = 12 if monthly else 2
-    rng = random.Random(2023)
+    rng = random.Random(2026)
     n = len(res)
     draws, devnull = defaultdict(list), []
     for _ in range(1000):
@@ -373,18 +408,24 @@ def trend(points, monthly):
         while len(future) < max(len(post), 1):
             k = rng.randrange(n)
             future.extend(res[(k + j) % n] for j in range(block))
-        for p, e in zip(post, future):
-            draws[p["t"]].append(a2 + b2 * (p["t"] - c) + e)
+        for (t, _), e in zip(post, future):
+            draws[t].append(a2 + b2 * (t - c) + seas[month(t)] + e)
         if post:
-            devnull.append(mean((a2 - a) + (b2 - b) * (p["t"] - c) + e for p, e in zip(post, future)))
-    out = {"a": a, "b": b, "c": c, "slope_pct_yr": 100 * (math.exp(b) - 1), "band": {}}
-    for p in post:
-        d = sorted(draws[p["t"]])
-        out["band"][p["t"]] = (a + b * (p["t"] - c), d[24], d[974])
+            devnull.append(mean((a2 - a) + (b2 - b) * (t - c) + e for (t, _), e in zip(post, future)))
+    out = {"a": a, "b": b, "c": c, "slope_pct_yr": 100 * (math.exp(b) - 1), "band": {}, "n_post": len(post),
+           "norm": math.exp(mean(ys))}
+    for t, _ in post:
+        d = sorted(draws[t])
+        out["band"][t] = (d[24], d[974])
     if post:
-        dev = mean(math.log(p["y"]) - a - b * (p["t"] - c) for p in post)
+        dev = mean(y - a - b * (t - c) - seas[month(t)] for t, y in post)
         q = sorted(devnull)
         out.update(dev=dev, lo=dev - q[974], hi=dev - q[24])
+        # Level comparison: the same calendar months in the LEVEL_YEARS years before CUT.
+        months = {month(t) for t, _ in post}
+        ref = [y for t, y in pre if t >= CUT - LEVEL_YEARS and month(t) in months]
+        if len(ref) >= (len(months) if monthly else 2):
+            out["level"] = mean(y for _, y in post) - mean(ref)
     return out
 
 
@@ -409,7 +450,6 @@ def build(out_dir):
         monthly = s["cadence"] == "monthly"
         pre = [p for p in pts if p["t"] < CUT]
         pre_years = (pre[-1]["t"] - pre[0]["t"] + (1 / 12 if monthly else 1)) if pre else 0
-        last_year = int(pts[-1]["t"])
         fails = []
         if not s["prospective"]:
             fails.append("retrospective")
@@ -420,30 +460,44 @@ def build(out_dir):
         if s["n_per_year"] < 100:
             fails.append(f"~{s['n_per_year']} forecasts/yr")
         if pre_years < 5:
-            fails.append(f"{pre_years:.1f} y before 2023")
-        if last_year < 2025:
-            fails.append(f"ends {last_year}")
-        tr = trend(pts, monthly)
-        norm = math.exp(mean(math.log(p["y"]) for p in (pre if len(pre) >= 3 else pts)))
+            fails.append(f"{pre_years:.1f} y before {CUT:.0f}")
+        if pts[-1]["t"] < CUT:
+            fails.append(f"no {CUT:.0f} data yet (ends {period(pts[-1]['t'], monthly)})")
+        raw = trend(pts, monthly)
+        # Headline on error / naive baseline when nearly every period has one.
+        with_ratio = [p for p in pts if p.get("ratio")]
+        rel = trend(pts, monthly, "ratio") if len(with_ratio) >= 0.8 * len(pts) else None
+        use_ratio = rel is not None and (raw is None or ("dev" in rel) == ("dev" in raw))
+        tr, key = (rel, "ratio") if use_ratio else (raw, "y")
+        vals = [p[key] for p in (pre if len(pre) >= 3 else pts) if p.get(key)]
+        norm = tr["norm"] if tr else math.exp(mean(math.log(v) for v in vals))
         included = not fails
+
+        def stats(t, prefix=""):
+            has = t is not None and "dev" in t
+            return {prefix + "slope_pct_yr": f"{t['slope_pct_yr']:.2f}" if t else "",
+                    prefix + "dev_pct": pct(t["dev"]) if has else "",
+                    prefix + "dev_lo_pct": pct(t["lo"]) if has else "",
+                    prefix + "dev_hi_pct": pct(t["hi"]) if has else "",
+                    prefix + "level_pct": pct(t["level"]) if has and "level" in t else ""}
+
         srows.append({**s, "domain_label": DOMAINS[s["domain"]], "lead_days": f"{s['lead_days']:.3g}",
                       "first": period(pts[0]["t"], monthly), "last": period(pts[-1]["t"], monthly), "n_points": len(pts),
                       "n_pre": len(pre), "pre_years": f"{pre_years:.1f}", "included": included,
                       "in_summary": included and not s["break_note"] and tr is not None and "dev" in tr,
-                      "fails": "; ".join(fails),
-                      "slope_pct_yr": f"{tr['slope_pct_yr']:.2f}" if tr else "",
-                      "dev_pct": pct(tr["dev"]) if tr and "dev" in tr else "",
-                      "dev_lo_pct": pct(tr["lo"]) if tr and "dev" in tr else "",
-                      "dev_hi_pct": pct(tr["hi"]) if tr and "dev" in tr else ""})
+                      "fails": "; ".join(fails), "measure": "ratio" if use_ratio else "error",
+                      "n_post": tr["n_post"] if tr else len(pts) - len(pre),
+                      **stats(tr), **stats(raw, "raw_")})
         for p in pts:
             t = p["t"]
-            date = period(t, monthly)
             band = tr["band"].get(t) if tr else None
+            v = p.get(key)
             fitted = math.exp(tr["a"] + tr["b"] * (t - tr["c"])) / norm if tr else None
-            prows.append([s["slug"], f"{t:.4f}", date, f"{p['y']:.6g}", f"{p['y'] / norm:.6g}",
+            prows.append([s["slug"], f"{t:.4f}", period(t, monthly), f"{p['y']:.6g}",
+                          f"{v / norm:.6g}" if v else "",
                           f"{fitted:.6g}" if fitted else "",
+                          f"{math.exp(band[0]) / norm:.6g}" if band else "",
                           f"{math.exp(band[1]) / norm:.6g}" if band else "",
-                          f"{math.exp(band[2]) / norm:.6g}" if band else "",
                           f"{p['ratio']:.6g}" if p.get("ratio") else "", p.get("n", "")])
     with (out_dir / "series.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, COLUMNS, lineterminator="\n", extrasaction="ignore")
