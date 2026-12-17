@@ -7,11 +7,11 @@
   "cadence": "event-driven",
   "coverage": "2017-2026 (47 quantitative forecasts/scenarios, 6 qualitative stances, 9 empirical benchmarks)",
   "as_of": "2026-12-13",
-  "source_name": "Primary papers, central banks & fiscal authorities, expert surveys, AI lab essays, and Tom Cunningham's compilation",
-  "source_url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
-  "citation": "Compiled and expanded from Cunningham (2025/2026), EconVitals (Nov 2026), Karger et al. (2026 NBER w35046), OECD/Filippucci et al. (2025/2026), World Bank GEP (2026), Acemoglu (2024), Aghion & Bunel (2024), Korinek & Suh (2024), Jones & Tonetti (2026), Anthropic (2026), and official fiscal/central-bank baselines.",
+  "source_name": "Primary papers, central banks & fiscal authorities, expert surveys, and AI lab essays",
+  "source_url": "https://forecastingresearch.org/pdf/economic-effects-of-ai.pdf",
+  "citation": "Compiled from the original publications: EconVitals (Nov 2026), Karger et al. (2026 NBER w35046), OECD/Filippucci et al. (2024/2025/2026), World Bank GEP (2026), Acemoglu (2024), Aghion & Bunel (2024), Korinek & Suh (2024), Jones & Tonetti (2026), Goldman Sachs (2023/2026), Anthropic (2026), and official fiscal/central-bank baselines. The catalogue began from Cunningham (2025), but every entry cites and is checked against its original publication.",
   "license": "CC-BY-4.0 / Fair-use research compilation (see individual archived primary sources)",
-  "method": "Structured version-controlled catalog (catalog.json) paired with 20 locally archived primary PDFs/HTMLs (SHA-256 tracked in sources/sources.json) and a deterministic offline builder (build.py) that computes geometric midpoints for uncentered ranges, links repeat forecasts by author/institution, and verifies verbatim quotes against extracted archive text. Strictly separates central forecasts/survey medians (filled circles) from scenarios, simulations, upper bounds, aspirational goals, and end-of-period rates (open circles).",
+  "method": "Structured version-controlled catalog (catalog.json) paired with 26 locally archived original publications (SHA-256 tracked in sources/sources.json) and a deterministic offline builder (build.py) that computes geometric midpoints for uncentered ranges, links repeat forecasts by author/institution, and verifies verbatim quotes against the extracted text of each forecast's own original publication. 12 forecasts whose original could not be archived (publisher blocks automated download, paywall, or withdrawn draft) are kept with quote_status=no_archive and an archive_note giving the reason. Strictly separates central forecasts/survey medians (filled circles) from scenarios, simulations, upper bounds, aspirational goals, and end-of-period rates (open circles).",
   "limitations": [
     "Estimates span different macro measures (GDP, GWP, TFP/MFP, labor productivity) and geographies (US, UK, Euro Area, World, India, South Korea, Canada, Australia, Japan, New Zealand); measures are explicitly tagged rather than rescaled via ad-hoc capital-deepening multipliers.",
     "Several sources report 10-year cumulative level effects rather than annual growth rates; these are annualized linearly over the stated horizon and tagged is_implied=true.",
@@ -50,30 +50,16 @@
   },
   "description": [
     "Catalogs quantitative and qualitative medium-term macroeconomic forecasts of AI's impact on economic growth—measuring excess annual growth in GDP, Gross World Product (GWP), total factor productivity (TFP/MFP), or labor productivity over a non-AI baseline—paired with historical general-purpose-technology benchmarks (electricity, ICT, steam, industrial revolution).",
-    "Entries cover academic economists (Acemoglu, Aghion & Bunel, Korinek & Suh, Jones, Nordhaus), central banks and fiscal authorities (CBO, OBR, PWBM, BIS, IMF, OECD), investment banks and consultancies (Goldman Sachs, McKinsey, PwC, Vanguard), expert surveys, and AI lab scenario essays. Twenty primary PDFs and HTML documents are archived locally under sources/ with SHA-256 checksums.",
+    "Entries cover academic economists (Acemoglu, Aghion & Bunel, Korinek & Suh, Jones, Nordhaus), central banks and fiscal authorities (CBO, OBR, PWBM, BIS, IMF, OECD), investment banks and consultancies (Goldman Sachs, McKinsey, PwC, Vanguard), expert surveys, and AI lab scenario essays. 26 original PDFs and HTML documents are archived locally under sources/ with SHA-256 checksums.",
     "Every quantitative forecast in catalog.json preserves its original stated metric, horizon, point/range estimate, forecast type (central estimate vs. scenario/upper bound), and verbatim supporting quote, enabling Panelbeater to normalize annual growth rates transparently without erasing methodological differences between level-shift and growth-rate projections."
   ],
   "source_quotes": [
     {
-      "quote": "Hover any point for the source, its stated range, and a supporting quote. Filled markers are the author’s own forecast or an institution’s central projection; open markers are scenarios, model simulations, illustrations, possibilities and aspirational targets",
-      "source": "Tom Cunningham — Forecasts of AI's Effect on Economic Growth",
-      "location": "Figure 1 caption",
-      "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
-      "archived_file": "sources/cunningham_2025_seed_post.html"
-    },
-    {
       "quote": "widespread adoption of generative AI could raise overall labor productivity growth by around 1.5pp/year (vs. a recent 1.5% average growth pace)",
-      "source": "Goldman Sachs (Briggs & Kodnani 2023) — cited in econ-forecasts/catalog.json",
+      "source": "Goldman Sachs (Briggs & Kodnani 2023)",
       "location": "catalog.json quantitative entry",
-      "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
-      "archived_file": "catalog.json"
-    },
-    {
-      "quote": "Generative AI could enable labor productivity growth of 0.1 to 0.6 percent annually through 2040",
-      "source": "McKinsey Global Institute (2023) — cited in econ-forecasts/catalog.json",
-      "location": "catalog.json quantitative entry",
-      "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
-      "archived_file": "sources/cunningham_2025_seed_post.html"
+      "url": "https://www.gspublishing.com/content/research/en/reports/2023/03/27/d64e052b-0f6e-45d7-967b-d7be35fabd16.html",
+      "archived_file": "sources/briggs_kodnani_2023.html"
     }
   ]
 }

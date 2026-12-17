@@ -2,3 +2,7 @@
 pymupdf
 pillow
 numpy
+xlrd
+openpyxl
+pdfplumber
+pyyaml

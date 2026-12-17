@@ -1,0 +1,793 @@
+                                                             SPHERE PACKINGS IN HIGHER DIMENSION
+                                                                    (AFTER BOAZ KLARTAG)
+
+                                                                                    GUILLAUME AUBRUN
+arXiv:2606.13313v1 [math.MG] 11 Jun 2026
+
+
+
+
+                                                  Abstract. Let δnL be the maximal density of a lattice sphere packing in the n-dimensional
+                                                  Euclidean space. We explain how Boaz Klartag proved the inequality δnL ⩾ cn2 2−n where
+                                                  c > 0 is a universal constant. In higher dimension, even for non-lattice sphere packings, this
+                                                  new lower bound is a substantial improvement.
+                                                     Klartag’s proof uses the probabilistic method in two different ways. The first, very
+                                                  standard, relies on the statistical properties of a uniformly chosen random lattice. The
+                                                  second, completely new, studies the stochastic evolution of an ellipsoid constrained to contain
+                                                  non nonzero lattice points in the interior.
+
+
+                                             This text is an English translation of the notes prepared (in French) for the Bourbaki
+                                           seminar given by the author in June 2026.
+
+                                                                                     1. Introduction
+                                             In the Euclidean space (Rn , ∥ · ∥), we denote by B(x, r) the open ball of center x and
+                                           radius r > 0. A sphere packing is a family (B(xi , r)) of balls of the same radius r that are
+                                           pairwise disjoint, which amounts to saying that their centers satisfy ∥xi − xj ∥ ⩾ 2r for i ̸= j.
+                                           The density of such a packing is defined, when it exists, as the limit
+                                                                                             S
+                                                                              vol (B(0, R) ∩ i B(xi , r))
+                                                                          lim
+                                                                         R→∞         vol(B(0, R))
+                                           Let δn denote the maximum density of a sphere packing in Rn . Since the problem is invariant
+                                           under scaling, we may assume the spheres have radius 1. Here is the exhaustive list of values
+                                           known to date.
+                                                • δ1 = 1. Trivial.
+                                                • δ2 = √π12 . This density is achieved for balls centered at the points of the hexagonal
+                                                   lattice.
+                                                • δ3 = √π18 . This is Kepler’s conjecture proved by [Hales, 2005]. This density is achieved
+                                                   for balls centered at the points of the face-centered cubic lattice.
+                                                          π4
+                                                • δ8 = 384     [Viazovska, 2017]. This density is achieved for balls centered at the points
+                                                   of the E8 lattice.
+                                                            12
+                                                • δ24 = π12! [Cohn et al., 2017]. This density is achieved for balls centered at the points
+                                                   of the Leech lattice.
+                                                                                                1
+   Let δnL denote the maximum density of a lattice sphere packing, i.e., a sphere pack-
+ing whose sphere centers form a lattice in Rn . Computing δnL is a fundamental question
+in the geometry of numbers. The value is known for n ⩽ 9 and n = 24. A reference
+on these questions is [Conway and Sloane, 1999]; the case n = 9 was recently resolved in
+[Dutour Sikirić and van Woerden, 2025].
+   It is obvious that δnL ⩽ δn . In the rare cases where the value of δn is known, it equals δnL .
+However, it is believed that the values of δnL and δn differ for all sufficiently large n.
+   This paper is concerned with the estimation of δn and δnL as the dimension n tends to
+infinity. Let us first recall the history of these questions.
+   It is very easy to prove the inequality δn ⩾ 2−n by considering a maximal family of pairwise
+disjoint balls of radius r and noting that balls with the same centers and radius 2r cover Rn .
+The inequality δnL ⩾ 2−n is more delicate; it is a consequence of the Minkowski–Hlawka
+theorem, stated by Minkowski as early as 1893 and proved in [Hlawka, 1943]. We will give
+a proof in Section 2 using random lattices. For large n, no explicit example is known of a
+lattice sphere packing in Rn with density greater than 2−n .
+   Let us now mention the known upper bounds. The very short paper [Blichfeldt, 1929]
+proves the inequality
+                                              n + 2  1 n
+                                        δn ⩽         √     .
+                                                2      2
+This result was substantially improved by [Kabatyanskii and Levenshtein, 1978]
+(1)                                     δn ⩽ (α + o(1))n
+where α ≈ 0.66 < √12 is an explicit constant. Better estimates of the o(1) term were
+subsequently given by [Cohn and Zhao, 2014] and [Sardari and Zargar, 2024].
+  This paper is primarily concerned with lower bounds. The “trivial” bound 2−n was first
+improved by [Rogers, 1947] to
+(2)                                      δnL ⩾ cn · 2−n .
+Here and throughout this paper, the letters c and C denote unspecified positive reals that
+do not depend on the dimension. Other approaches yielding better estimates for the con-
+stant c were subsequently proposed by [Davenport and Rogers, 1947], then [Ball, 1992] and
+[Vance, 2011].
+  The next advance is due to [Venkatesh, 2013], who showed, by considering random lattices
+with algebraic symmetries, that the inequality
+                                    δnL ⩾ cn(log log n) · 2−n
+holds for infinitely many n. A different approach, combinatorial in spirit and not using
+lattices [Campos et al., 2023] yielded for every dimension the lower bound
+                                      1        
+                                δn ⩾      − o(1) n log n · 2−n .
+                                        2
+                                                2
+A better result, which we present here in detail, is the following.
+Theorem 1 ([Klartag, 2026]). There exists a constant c > 0 such that for every integer
+n ⩾ 1,
+                                     δn ⩾ δnL ⩾ cn2 · 2−n .
+   For an AI-generated argument showing the lower bound δnL ⩾ cn2 (log log n)2−n for infin-
+itely many n, see the very recent preprint [Abuya et al., 2026].
+   This progress may seem modest given that an exponential gap remains between Klartag’s
+lower bound and the best upper bound (1). Note however that [Venkatesh, 2013] conjectures
+that, up to logarithmic corrections, the quantity 2n δnL is bounded above by a polynomial in n.
+We now know that such a polynomial must have degree ⩾ 2.
+   Section 2 presents Rogers’ argument giving the lower bound (2). The idea is to construct,
+given a random lattice, an ellipsoid of large volume compatible with the lattice, i.e., whose
+interior contains no nonzero lattice point. This ellipsoid is determined by the n successive
+minima of the lattice.
+   Klartag refines these ideas by using the probabilistic method twice: within a random
+lattice, he considers a random compatible ellipsoid. The definition of this random ellipsoid
+relies on a stochastic process whose analysis involves all lattice points of sufficiently small
+norm, and not only the successive minima.
+   This Brownian exploration process can be defined in any closed convex set, which we do
+in Section 3. Klartag’s proof is detailed in Section 4.
+
+
+                                  2. Rogers’ Argument
+  A lattice is a set of the form Λ = A(Zn ) for A ∈ GLn (R). The number covol(Λ) := | det(A)|
+does not depend on the choice of the matrix A and is called the covolume of the lattice Λ.
+The set of lattices in Rn with covolume 1 is identified with SLn (R)/SLn (Z). The Haar
+measure on SLn (R) induces on this set a finite measure (see [Benoist, 2009, Section 2.2])
+which can be normalized to have total mass 1.
+  Thus, for every real number v > 0, the set of lattices in Rn with covolume v admits a
+unique probability measure invariant under the action of SLn (R). Throughout this paper,
+the expression random lattice of covolume v refers to this probability measure.
+  We will make central use of the following integration formula, due to [Siegel, 1945]. If
+Λ ⊂ Rn is a random lattice of covolume v, then for every function f : Rn → R integrable
+with respect to the Lebesgue measure
+                                      hX          i 1Z
+(3)                                 E        f (x) =       f
+                                       x∈Λ ∗
+                                                     v  Rn
+
+
+
+where Λ∗ := Λ \ {0}.
+                                               3
+   Let Bn := B(0, 1) be the open unit ball of Rn and ωn := π n/2 /Γ n2 + 1 its volume.
+                                                                                
+The minimum norm of a lattice Λ is the quantity r = min{∥x∥ : x ∈ Λ∗ }. The balls
+{B(x, r/2) : x ∈ Λ} form a sphere packing of density rn ωn /2n covol(Λ).
+   The probabilistic method provides an immediate proof of the Minkowski–Hlawka inequal-
+ity δnL ⩾ 2−n . If Λ is a random lattice of covolume ωn , Siegel’s formula (3) applied to the
+function f = 1Bn gives
+                                      E [|Bn ∩ Λ∗ |] = 1.
+Since the number |Bn ∩ Λ∗ | is even, it equals 0 with probability ⩾ 21 . Thus, there exists a
+lattice Λ in Rn with covolume ωn and minimum norm ⩾ 1, which implies that the family
+{B(x, 21 ) : x ∈ Λ} is a sphere packing of density ⩾ 2−n .
+   We now detail Rogers’ proof of the inequality δnL ⩾ cn2−n . We call an ellipsoid the image
+of the open unit ball under an invertible linear map. The starting point is the observation
+that if Λ ⊂ Rn is a lattice and E is an ellipsoid containing no point of Λ∗ , then
+                                              vol(E) −n
+(4)                                  δnL ⩾            2 .
+                                             covol(Λ)
+Indeed, if E = T (Bn ) for T ∈ GLn (R), then the family {B(x, 1) : x ∈ 2T −1 Λ} is a sphere
+packing of density ωn / covol(2T −1 Λ) = 2−n vol(E)/ covol(Λ).
+  Let Λ be a random lattice of covolume v := ωnn . Consider the function
+                                        1            1 
+                          f (x) := log         = log        1Bn (x).
+                                        ∥x∥ +          ∥x∥
+By Siegel’s formula (3), we have
+                         hX         i 1Z       n
+                                                 Z
+                                                          1
+                       E       f (x) =      f=       log     dx.
+                          x∈Λ∗
+                                       v Rn    ωn Bn     ∥x∥
+
+This integral is computed in polar coordinates as
+                                       R1
+                                          log(1/r)rn−1 dr   1/n2
+                      Z
+                    1         1
+                         log     dx = 0 R 1               =      = 1/n.
+                   ωn Bn     ∥x∥              r n−1 dr      1/n
+                                            0
+
+It follows that                           hX          i
+                                      E          f (x) = 1
+                                          x∈Λ∗
+                                                                       P
+and in particular, there exists a lattice Λ of covolume v satisfying       x∈Λ∗ f (x) ⩽ 1. Fix such
+a lattice.
+   For 1 ⩽ i ⩽ n, set
+                           λi := inf{λ : dim (Vect(Λ ∩ λBn )) ⩾ i}.
+                                                 4
+The numbers λ1 ⩽ · · · ⩽ λn are called the successive minima of the lattice Λ. There exist
+elements y1 , . . . , yn of Λ forming a basis of Rn and satisfying ∥yi ∥ = λi . We have
+                                                     1                   1
+                          − log(λ1 · · · λn ) = log      + · · · + log
+                                                  ∥y1 ∥                 ∥yn ∥
+                                            ⩽ f (y1 ) + · · · + f (yn )
+                                              X
+                                            ⩽       f (y) = 1.
+                                                 y∈Λ∗
+
+We deduce the inequality λ1 · · · λn ⩾ 1/e. Let (e1 , . . . , en ) be an orthonormal basis satisfying,
+for 1 ⩽ i ⩽ n,
+                             Vect(e1 , . . . , ei ) = Vect(y1 , . . . , yi ).
+Consider the ellipsoid
+                                        n                 n
+                                       nX                 X α2  i
+                                                                   o
+                                  E=            αi ei :        2
+                                                                  <1
+                                          i=1             i=1
+                                                              λi
+             Pn
+and let x = i=1 αi ei be an element of Λ∗ . Let j be the maximal index such that αj ̸= 0.
+We have ∥x∥ ⩾ λj , and moreover
+                                  n           j
+                                  X α2   i
+                                             X   αi2   ∥x∥2
+                                         2
+                                           =      2
+                                                     ⩾   2
+                                                            ⩾ 1.
+                                   i=1
+                                       λ i   i=1
+                                                 λi     λj
+
+Thus the ellipsoid E contains no point of Λ∗ . In view of (4), this implies the inequality
+                             vol(E) −n
+                          δnL ⩾    2 = n2−n λ1 · · · λn ⩾ e−1 n2−n .
+                                v
+This completes the proof of the lower bound (2).
+
+                 3. Brownian Exploration of a Closed Convex Set
+   Throughout this section, we fix a Euclidean space E of dimension n and a closed convex
+subset C ⊂ E containing no affine line. We also fix a standard Brownian motion (Bt )t⩾0 in E,
+i.e., a stochastic process with values in E such that, for every orthonormal basis (e1 , . . . , en )
+of E, the n scalar stochastic processes (⟨Bt , ei ⟩)t⩾0 , for 1 ⩽ i ⩽ n, are independent Brownian
+motions. Let (Ft )t⩾0 be the canonical (complete) filtration of (Bt ). That is, for t ⩾ 0, Ft
+is the smallest σ-algebra containing all negligible sets and making measurable the random
+variables (Bs )0⩽s⩽t .
+   We will define a stochastic process with values in C which we call the Brownian exploration
+of C . Informally, the Brownian exploration of C is constructed by conditioning the Brownian
+motion (Bt ) to belong to a face of C reached at an earlier time. This process is a martingale
+that almost surely reaches an extreme point of C in finite time.
+                                                     5
+  For every x ∈ C , the set
+(5)                V (x, C ) := {y ∈ E : ∃ε > 0 : |t| < ε =⇒ x + ty ∈ C }
+is a vector subspace of E. The equality V (x, C ) = E holds if and only if x is an interior point
+of C , and the equality V (x, C ) = {0} holds if and only if x is an extreme point of C . Within
+the vector subspace V (x, C ), the point 0 is interior to the convex set (C − x) ∩ V (x, C ).
+
+Proposition 1. Let x0 be an interior point of C . There exists a continuous martingale (Xt )
+adapted to the filtration (Ft ) and satisfying the stochastic differential equation
+(6)                               X0 = x0 ,    dXt = pt (dBt )
+where pt denotes the orthogonal projection onto the subspace V (Xt , C ), with the following
+properties: almost surely,
+   (a) for every t ⩾ 0, we have Xt ∈ C ,
+   (b) there exist an extreme point z of C and a real T > 0 (both random) such that Xt = z
+        for all t ⩾ T ,
+   (c) for all 0 ⩽ s ⩽ t, we have V (Xt , C ) ⊂ V (Xs , C ).
+  This process (Xt ) is called the Brownian exploration process of C starting from x0 . Its
+construction uses the following lemma recursively.
+Lemma 2. Let V be a Euclidean space and K ⊂ V a closed convex set, distinct from V and
+containing 0 in its interior. Let (βt )t⩾0 be a standard Brownian motion in V . The random
+variable
+                                   τ := inf{t ⩾ 0 : βt ̸∈ K}
+satisfies 0 < τ < ∞ almost surely. Moreover, almost surely, βτ ∈ ∂K.
+Proof. Since K ̸= V , by the Hahn–Banach theorem, there exists an element z ∈ V of
+norm 1 such that the linear form ⟨z, ·⟩ is bounded below on K. The scalar stochastic process
+(⟨z, βt ⟩)t⩾0 is a Brownian motion and therefore satisfies almost surely inf{⟨z, βt ⟩ : t ⩾ 0} =
+−∞ (see [Le Gall, 2013, Corollary 2.3]), which implies the existence of a real t such that
+βt ̸∈ K. We have thus shown that τ is almost surely finite. The remaining properties follow
+from the fact that the function t 7→ βt is almost surely continuous.                           □
+Proof of Proposition 1. Set X0 = x0 . To construct (Xt )t⩾0 , define a sequence of stopping
+times
+                                      0 = τ0 < τ1 < · · · < τn
+such that if t ∈ [τi , τi+1 [ then V (Xt , C ) = Vi , where Vi := V (Xτi , C ). Let πi denote the
+orthogonal projection onto Vi . We define (Xt ) so that, for t ∈ [τi , τi+1 [,
+                                   Xt = Xτi + πi (Bt − Bτi ).
+  The construction proceeds by induction on i ∈ {0, . . . , n}.       Assuming τ0 , . . . , τi and
+(Xt )0⩽t⩽τi have been constructed, define τi+1 as follows.
+                                                6
+     • If Vi ̸= {0}, set
+                 τi+1 = τi + inf{t > 0 : V (Xτi + πi (Bτi +t − Bτi ), C ) ̸= Vi )}.
+       Apply Lemma 2 to the Euclidean space Vi , the convex set K = (C − Xτi ) ∩ Vi ,
+       and the process (βt ) defined by βt := πi (Bτi +t − Bτi ), which is a standard Brownian
+       motion in Vi . Note also that since dim(Vi ) ⩾ 1 and C contains no line, the set K
+       is not equal to Vi . We can therefore conclude that almost surely, τi+1 < ∞ and
+       dim(Vi+1 ) < dim(Vi ).
+     • If Vi = {0}, the induction terminates. Set Xt = Xτi for all t ⩾ τi . Also set (arbitrar-
+       ily) τk = τj + k for every integer j < k ⩽ n.
+  By construction, (Xt ) is a continuous martingale satisfying condition (a), condition (b)
+with T = τn and condition (c) of Proposition 1. Moreover, for any t > 0 and 0 ⩽ i < n
+                               Z τi+1 ∧t       Z τi+1 ∧t
+                                         dXs =           ps (dBs ).
+                                 τi ∧t                  τi ∧t
+
+Summing over i gives
+                                Z τi+1 ∧t           Z τi+1 ∧t
+                                            dXs =               ps (dBs ).
+                                 0                      0
+Since on the event s > τi+1 we have dXs = 0 and ps = 0, we obtain
+                                             Z t
+                                  Xt − X 0 =     ps (dBs ),
+                                                        0
+
+which is the integrated form of (6).                                                            □
+Remark 1. For 1 ⩽ i ⩽ n, the law of the i-th stopping time τi defined in the preceding proof
+is a non-atomic measure on R+ . Indeed, let ε > 0 be small enough that the ball B(x0 , ε) is
+contained in C , and let τ ′ := inf{t > 0 : ∥Bt − x0 ∥ ⩾ ε} be the corresponding exit time. By
+the strong Markov property, the law of τi is the convolution of the law of τ ′ with the law of the
+i-th stopping time of the exploration process of C starting from a point chosen uniformly on
+the sphere ∂B(x0 , ε). Since τ ′ has a non-atomic law [Ciesielski and Taylor, 1962], so does τi .
+   We will use this remark to prove Propositions 4 and 5. However, it is not needed to
+prove Theorem 1, provided one replaces these propositions by a weakened variant where the
+conclusion is in integrated form, such as the one used in inequality (8).
+  In the remainder of this section, fix x0 ∈ C and let (Xt ) denote the Brownian exploration
+process of C starting from x0 . As in Proposition 1, pt denotes the orthogonal projection
+onto V (Xt , C ). We will prove two coupling inequalities illustrating the idea that Brownian
+exploration “diffuses more slowly” than standard Brownian motion.
+Proposition 2. For any norm ∥ · ∥ on E, for all t > 0 and λ > 0,
+                             P(∥Xt − x0 ∥ ⩾ λ) ⩽ 2 P(∥Bt ∥ ⩾ λ).
+                                                    7
+Proof. Consider the process (Bt′ ) defined by the relation Xt = x0 + 12 (Bt + Bt′ ). Since for
+every t ⩾ 0
+                                              Z t
+                                    Xt = x0 +     ps (dBs )
+                                                              0
+and                                                  Z t
+                                              Bt =         Id(dBs ),
+                                                      0
+by linearity of the stochastic integral we have
+                                         Z t
+                                     ′
+                                   Bt =      (Id − 2ps )(dBs ).
+                                                 0
+
+The quadratic variation matrix of the process (Bt′ ) equals
+                                 Z t
+                           ′         t
+                         [B ]t =       (Id − 2ps )(Id − 2ps )ds = tId
+                                      0
+
+since ps is an orthogonal projection. By a theorem of Lévy [Le Gall, 2013, Theorem 5.4],
+this implies that (Bt′ ) is a standard Brownian motion in E. We therefore have, writing
+∥Xt − x0 ∥ ⩽ 21 (∥Bt ∥ + ∥Bt′ ∥),
+                      P(∥Xt − x0 ∥ ⩾ λ) ⩽ P (∥Bt ∥ + ∥Bt′ ∥ ⩾ 2λ)
+                                                 ⩽ P(∥Bt ∥ ⩾ λ) + P(∥Bt′ ∥ ⩾ λ)
+and the result follows.                                                                     □
+Proposition 3. Let z ∈ E and a be a real number. Let
+                                 τ1 := inf{t ⩾ 0 : ⟨z, Xt ⟩ = a}
+and
+                              τ2 := inf{t ⩾ 0 : ⟨z, x0 + Bt ⟩ = a}.
+Then, for every real T > 0,
+                                     P(τ1 ⩾ T ) ⩾ P(τ2 ⩾ T ).
+Proof. Assume without loss of generality that ∥z∥ = 1, x0 = 0 and a > 0. The scalar
+stochastic process (Mt ) defined by Mt := ⟨z, Xt ⟩ is a continuous martingale. Its quadratic
+variation satisfies               Z       t         Z                 t
+                           [M ]t =            ∥ps (z)∥2 ds ⩽              ∥z∥2 ds = t.
+                                     0                            0
+The Dambis–Dubins–Schwartz theorem implies (possibly on an enlarged probability space,
+see [Le Gall, 2013, Theorem 5.5]) the existence of a scalar Brownian motion (βt ) such that
+                                                 Mt = β[M ]t
+                                                          8
+for every real t ⩾ 0. Since [M ]t ⩽ t, we have
+                            ∀t < T, βt < a =⇒ ∀t < T, Mt < a.
+The right-hand event is {τ1 ⩾ T }, and the left-hand event has the same probability as
+{τ2 ⩾ T } since (⟨z, Bt ⟩) is a scalar Brownian motion.                             □
+  Finally, we state a consequence of Itô’s formula.
+Proposition 4. Let Ω be an open subset of E containing C , and let F : Ω → R be a C 2
+function. Suppose that for every t > 0,
+                  Z t                             Z t
+                                  2
+              (i)     E[∥∇F (Xs )∥ ] ds < ∞, (ii)     E[∥∇2 F (Xs )∥] ds < ∞.
+                   0                                  0
+                                           1
+Then the function g : t 7→ E[F (Xt )] is C and satisfies for every t ⩾ 0
+                                             1 
+                                   g ′ (t) = E Tr(∇2 F (Xt )pt ) .
+                                                                 
+                                             2
+Proof. Itô’s formula reads
+                                 Z t
+                                                             1 t
+                                                              Z
+                                                                   Tr(∇2 F (Xs )ps ) ds.
+                                                                                    
+             F (Xt ) = F (x0 ) +     ⟨∇F (Xs ), ps (dBs )⟩ +
+                                  0                          2 0
+                                            Rt
+The process (Mt ) defined by Mt := 0 ⟨∇F (Xs ), ps (dBs )⟩ is a local martingale. Hypothe-
+sis (i), combined with the fact that ps is a contraction, implies that (Mt ) is a martingale
+and therefore E[Mt ] = 0 for every t ⩾ 0. Hypothesis (ii) ensures that g(t) is well defined for
+t ⩾ 0 and equals
+                                           1 t 
+                                             Z
+                                               E Tr(∇2 F (Xs )ps ) .
+                                                                   
+                                 g(t) =
+                                           2 0
+It follows from the proof of Proposition 1 and Remark 1 that the discontinuities of the
+function t 7→ pt are finite in number and their law is non-atomic. Since the function t 7→
+∇2 F (Xt ) is almost surely continuous, this implies that the function t 7→ E [Tr(∇2 F (Xt )pt )]
+is continuous. Thus g is C 1 and satisfies the announced formula.                             □
+
+                                    4. Klartag’s Proof
+4.1. Preliminaries. The space Symn of real symmetric n × n matrices is a vector space of
+dimension n(n + 1)/2. We equip it with the Euclidean structure given by the inner product
+⟨A, B⟩ = Tr(AB). For A and B in Symn , we write A ≼ B when the matrix B − A is positive
+semidefinite. To every symmetric positive definite matrix A we associate the open ellipsoid
+                         EA := {x ∈ Rn : ⟨Ax, x⟩ < 1} = A−1/2 (Bn )
+                               p
+which satisfies vol(EA ) = ωn / det(A). Its boundary ∂EA is the set of vectors x ∈ Rn
+satisfying ⟨Ax, x⟩ = 1.
+                                                 9
+  Given a lattice Λ ⊂ Rn , consider the closed convex set
+                      CΛ := {A ∈ Symn : ⟨Ax, x⟩ ⩾ 1 for all x ∈ Λ∗ }.
+  A symmetric positive definite matrix A belongs to CΛ if and only if the ellipsoid EA contains
+no point of Λ∗ . The following lemma describes the set V (A, CΛ ) defined by (5).
+Lemma 3. Let Λ be a lattice in Rn and A ∈ CΛ . Then A is positive definite and satisfies
+the inequality
+                               p            ωn 2−n
+(7)                             det(A) ⩾ L           .
+                                         δn covol(Λ)
+Moreover,
+               V (A, CΛ ) = {M ∈ Symn : ⟨M x, x⟩ = 0 for all x ∈ Λ∗ ∩ ∂EA }.
+Proof. The positive semi-definiteness of A follows from the fact that the set {x/∥x∥ : x ∈ Λ∗ }
+is dense in the unit sphere of Rn . If A is positive definite, inequality (4) reads
+                                                       p
+                             L     vol(EA ) −n ωn / det(A) −n
+                            δn ⩾            2 =                  2
+                                 covol(Λ)            covol(Λ)
+from which we deduce (7). If A is only assumed positive semidefinite, the conclusion still
+holds by applying this argument to A + εId for arbitrarily small ε > 0.
+   Let M ∈ V (A, CΛ ). For every x ∈ Λ∗ ∩ ∂EA , we have ⟨Ax, x⟩ = 1. The definition of
+V (A, CΛ ) implies ⟨(A + tM )x, x⟩ ⩾ 1 for |t| small enough, hence ⟨M x, x⟩ = 0.
+   Conversely, let M ∈ Symn satisfy ⟨M x, x⟩ = 0 for all x ∈ Λ∗ ∩ ∂EA . Since a lattice
+is discrete and A is positive definite, there exists α > 1 such that ⟨Ax, x⟩ ⩾ α for all
+x ∈ Λ∗ \ ∂EA . If t is real with |t| sufficiently small, we have α−1 A ≼ A + tM , and thus for
+every x ∈ Λ∗
+                                      ⟨(A + tM )x, x⟩ = 1 if x ∈ ∂EA
+                       ⟨(A + tM )x, x⟩ ⩾ α−1 ⟨Ax, x⟩ ⩾ 1 if x ̸∈ ∂EA
+which implies A + tM ∈ CΛ . We have thus shown M ∈ V (A, CΛ ).                               □
+  The matrices A ∈ CΛ of minimal determinant, for which equality holds in (7), correspond
+to a packing of ellipsoids {EA + x : x ∈ 2Λ} of optimal density δnL . Since the function
+log ◦ det is strictly concave on CΛ , these minimum points are extreme points of CΛ .
+4.2. Structure of the Proof. Fix a standard Brownian motion (Wt )t⩾0 in the Euclidean
+space Symn . We will consider a Brownian exploration process constructed from (Wt ) as in
+Section 3.
+   Let Λ ⊂ Rn be a lattice with minimum norm > 1, which means that the matrix Id lies
+in the interior of CΛ . Let (At ) be the Brownian exploration process of CΛ starting from Id.
+To simplify notation, we will pretend that the conclusions of Proposition 1 hold everywhere
+                                              10
+on the underlying probability space; the argument becomes rigorous by adding the qualifier
+“almost surely” to each statement.
+   By Proposition 1, for every t, the matrix At lies in CΛ . For t large enough, it is an extreme
+point of CΛ . The Brownian exploration process “chooses” an extreme sphere packing. We
+will see that it is possible to bound below the density of this packing, which amounts to
+bounding above det(At ).
+   Since (At ) is a martingale and the function log ◦ det is concave, the function g : t 7→
+E[log det At ] is decreasing. We will estimate its rate of decrease as a function of the dis-
+tribution of short vectors in Λ. This requires some notation. Consider the Gaussian tail
+function Φ defined for a real a as
+                                            Z ∞
+                                                     2   dx
+                                    Φ(a) :=      e−x /2 √ .
+                                             a            2π
+In other words, Φ(a) is the probability that a standard Gaussian random variable takes a
+value ⩾ a. Next, for a real t > 0, define a radial function ft : Rn → R by
+                                             1         1 
+                               ft (x) := 2 Φ √ 1 −              .
+                                                t      ∥x∥2
+Finally, given a lattice Λ, set
+                                                    X
+                                       Kt (Λ) :=        ft (x)
+                                                  x∈Λ∗ ∩Dt
+                                 √
+where Dt := {x ∈ Rn : (1 − 3 tn)∥x∥2 ⩽ 1}.
+  Set tmax := 20 nlog
+                   2
+                      n
+                        . Theorem 1 follows from the next two propositions.
+Proposition 5. Let Λ ⊂ Rn be a lattice with minimum norm > 1. Let (At ) be the Brownian
+exploration process of CΛ starting from Id. The function g : t 7→ E[log det At ] is C 1 and
+satisfies, for t ∈ [0, tmax ], the inequality
+                                           n2             √
+                             g ′ (t) ⩽ −      + Kt (Λ) + 3 tn5/2 + εn
+                                           4
+where (εn ) is a sequence tending to 0 as n → ∞.
+Proposition 6. Let t ∈ [0, tmax ]. If Λ ⊂ Rn is a random lattice of covolume ωn , then
+                                                        n2 t 
+                              E[Kt (Λ)] ⩽ (2 + εn ) exp
+                                                          8
+where (εn ) is a sequence tending to 0 as n → ∞.
+   Let us deduce Theorem 1 by combining these two propositions. Let Λ ⊂ Rn be a random
+                                                               2
+lattice of covolume ωn . Set T := 16 nlog
+                                       2
+                                          n
+                                            . This satisfies en T /8 = n2 .
+                                                  11
+  By Proposition 6 (the expectation referring to the random lattice Λ),
+                    hZ T          i            Z T      n2 t 
+                  E      Kt (Λ) dt ⩽ (2 + εn )     exp          dt
+                      0                          0        8
+                                                8     n2 T 
+                                    ⩽ (2 + εn ) 2 exp           = 8(2 + εn ).
+                                               n         8
+Take n large enough so that 8(2 + εn ) < 20. Markov’s inequality gives
+                                  Z T                 1
+                                P      Kt (Λ) dt ⩾ 40 < .
+                                    0                      2
+Recall also that a random lattice of covolume ωn has minimum norm > 1 with probability
+⩾ 12 . We deduce that there exists a lattice Λ of covolume ωn and minimum norm > 1 for
+which                                Z     T
+                                               Kt (Λ) dt ⩽ 40.
+                                       0
+Applying Proposition 5 to such a lattice gives (the expectation now referring to the stochastic
+process (At ))
+                                    Z T
+           E[log det AT ] = g(T ) =     g ′ (t) dt
+                                     0
+                                                Z T             Z T √
+                                      n2 T
+(8)                               ⩽−         +      Kt (Λ) dt +    3 tn5/2 dt + εn T
+                                        4        0               0
+                                  ⩽ −4 log(n) + 40 + 2T 3/2 n5/2 + εn T
+                                  ⩽ −4 log(n) + C
+since T 3/2 n5/2 = o(1). There therefore exists a matrix A ∈ CΛ such that
+                                                                 eC
+                             det(A) ⩽ exp(−4 log(n) + C) =
+                                                                 n4
+and hence, by (4),
+                                          2−n
+                                  δnL ⩾ p       ⩾ cn2 · 2−n .
+                                         det(A)
+
+4.3. Proof of Proposition 5. We will use estimates for the operator norm (denoted ∥ · ∥op )
+of random matrices. Recall that (Wt ) is a standard Brownian motion in the Euclidean space
+Symn . The law of W1 is known as the Gaussian Orthogonal Ensemble (GOE). The following
+inequality is a consequence of the isoperimetric inequality in Gaussian space (see equation
+(6.38) in [Aubrun and Szarek, 2017]): for every ε > 0,
+                                          √
+                           P(∥W1 ∥op ⩾ 2 n + ε) ⩽ exp(−ε2 /2).
+                                                   12
+                                            √
+  For every t > 0, the random variable Wt / t has the same distribution as W1 . Proposition 2
+then implies, for every ε > 0, the inequality
+                                        √ √
+                      P ∥At − Id∥op ⩾ t(2 n + ε) ⩽ 2 exp(−ε2 /2).
+                                                    
+(9)
+We will draw two consequences from this inequality. First, for every non-negative integer k
+and every t > 0,
+                 Z t                          Z t
+                            k
+                                                  E ∥A−1     k
+                                                            
+(10)                 E ∥As ∥op ds < ∞ and               s ∥op ds < ∞.
+                    0                               0
+The first of these inequalities follows from (9) since sub-Gaussian random variables have all
+their moments finite; the second follows from the first by writing
+                                                  ∥At ∥n−1
+                                                       op
+                                     ∥A−1
+                                       t ∥op ⩽
+                                                   det(At )
+and using the fact, stated in Lemma 3, that the determinant is bounded below by a value > 0
+on CΛ .
+  Second, this inequality will allow us to restrict our study to the case where At is very close
+to the identity matrix. For every t > 0, introduce the “favorable” event
+                                                         √
+                                 Gt = ∥At − Id∥op ⩽ 3 tn .
+It follows from (9) that this event has probability very close to 1, since the complementary
+event satisfies
+                                       P(Gt ) ⩽ 2e−n/2 .
+   We now begin the proof of Proposition 5. Apply Itô’s formula in the form of Proposition 4
+to the function F = log ◦ det. For A ∈ CΛ and B ∈ Symn , the Taylor expansion
+            log det(A + εB) = log det A + log det(Id + εA−1 B)
+                                                           ε2
+                             = log det A + ε Tr(A−1 B) −      Tr((A−1 B)2 ) + O(ε3 )
+                                                           2
+gives
+                              ⟨(∇F )(A), B⟩ = Tr(A−1 B)
+                             ⟨(∇2 F )(A)B, B⟩ = − Tr(A−1 BA−1 B).
+                                                                √
+Writing ∥A∥ := (Tr A2 )1/2 , we have ∥∇F (A)∥ ⩽ ∥A−1 ∥ ⩽ n∥A−1 ∥op and ∥∇2 F (A)∥op ⩽
+∥A−1 ∥2 ⩽ n∥A−1 ∥2op . It follows from (10) that the hypotheses of Proposition 4 are satisfied.
+Consequently, the function g is C 1 and satisfies for t ⩾ 0
+                                           1 
+                                  g ′ (t) = E Tr(∇2 F (Xt )pt )
+                                                               
+                                           2
+where pt is the orthogonal projection onto the subspace V (At , CΛ ), whose dimension we
+denote Nt .
+                                               13
+   The inequality Tr(A−1 BA−1 B) ⩾ ∥A∥−2            2           2            −2
+                                             op Tr(B ) implies ∇ F (A) ≼ −∥A∥op Id. Thus, for
+t ⩾ 0,
+                                  1                   1 
+                      g ′ (t) ⩽ − E ∥At ∥−2                        −2
+                                                                      
+                                            op Nt ⩽ − E 1Gt ∥At ∥op Nt .
+                                  2                    2
+                                               √
+If the event Gt holds, then ∥At ∥op ⩽ 1 + 3 tn and therefore
+                                                √ −2           √
+                               ∥At ∥−2
+                                    op ⩾ (1 + 3 tn)     ⩾ 1 − 6 tn.
+Using the bound Nt ⩽ dim Symn ⩽ n2 , we obtain
+                                          1               √
+                               g ′ (t) ⩽ − E [1Gt Nt ] + 3 tn5/2 .
+                                          2
+  Let Et := EAt be the ellipsoid associated with the matrix At . By Lemma 3,
+                            V (At , CΛ ) = {x ⊗ x : x ∈ Λ∗ ∩ ∂Et }⊥
+and therefore (the factor 21 coming from (−x) ⊗ (−x) = x ⊗ x),
+                                              1
+                               Nt ⩾ dim Symn − |Λ∗ ∩ ∂Et |.
+                                              2
+We therefore have
+                             1                       1                    √
+                 g ′ (t) ⩽ − dim Symn × P(Gt ) + E [1Gt |Λ∗ ∩ ∂Et |] + 3 tn5/2
+                             2                       4
+                             n2 1                       √
+                         ⩽ − + E [1Gt |Λ∗ ∩ ∂Et |] + 3 tn5/2 + n2 e−n/2 .
+                              4   4
+                                                  √                                  ∗
+  If the event G√    t holds, then At ≽ (1 − 3 tn)Id and consequently every x ∈ Λ satisfies
+⟨At x, x⟩ ⩾ (1 − 3 tn)∥x∥2 . Thus the condition x ∈ ∂Et , equivalent to ⟨At x, x⟩ = 1, can only
+be satisfied if x ∈ Dt . We therefore have
+                                                     X
+                                   1Gt |Λ∗ ∩ ∂Et | =   1Gt 1{x∈∂Et }
+                                               x∈Λ∗ ∩Dt
+
+and by linearity of expectation,
+                                                     X
+(11)                         E [1Gt |Λ∗ ∩ ∂Et |] ⩽       P(x ∈ ∂Et ).
+                                                x∈Λ∗ ∩D   t
+
+
+  We next use the following observation: for every t > 0 and x ∈ Λ∗ ,
+                           x ∈ ∂Et ⇐⇒ ∃s ∈ [0, t] : ⟨As x, x⟩ ⩽ 1.
+This equivalence follows from two facts. On one hand, if s ⩽ t then V (At , CΛ ) ⊂ V (As , CΛ )
+by Proposition 1(iii), so the equality ⟨As x, x⟩ = 1 implies ⟨At x, x⟩ = 1. On the other hand,
+since As ∈ CΛ , saying ⟨As x, x⟩ ⩽ 1 is equivalent to ⟨As x, x⟩ = 1.
+                                               14
+   This allows us to write, using the coupling inequality proved in Proposition 3 and setting
+      x
+y := ∥x∥ ,
+                                                           
+                        P(x ∈ ∂Et ) = P inf ⟨As x, x⟩ ⩽ 1
+                                           0⩽s⩽t
+                                                                  
+                                     ⩽ P inf ⟨(Id + Ws )x, x⟩ ⩽ 1
+                                           0⩽s⩽t
+                                                            1      
+                                     = P inf ⟨Ws y, y⟩ ⩽        − 1   .
+                                           0⩽s⩽t           ∥x∥2
+The process βs := ⟨Ws y, y⟩ is a scalar Brownian motion. A consequence of the reflection
+principle [Le Gall, 2013, Theorem 2.4] is the following formula, for every a > 0:
+                                                                      a 
+              P inf βs ⩽ −a = P sup βs ⩾ a = 2P(|βt | ⩾ a) = 2Φ √ .
+                 0⩽s⩽t                0⩽s⩽t                                  t
+Applied with a = 1 − ∥x∥−2 , this formula yields the inequality
+                                          1          1 
+                      P(x ∈ ∂Et ) ⩽ 2Φ √ 1 −                 =: ft (x).
+                                              t     ∥x∥2
+We can therefore deduce from (11) that
+                                                X
+                          E [1Gt |Λ∗ ∩ ∂Et |] ⩽    ft (x) =: Kt (Λ)
+                                                x∈Λ∗ ∩Dt
+
+which completes the proof of Proposition 5.
+                                                                            √
+4.4. Proof of Proposition 6. We may assume n is large enough that 3 ntmax ⩽ 12 . Let
+Λ ⊂ Rn be a random lattice of covolume ωn . Apply Siegel’s formula (3) to the function
+ft 1Dt to write
+                                  Z                   Z
+                               1                   2         1        1 
+                 E [Kt (Λ)] =         ft (x) dx =         Φ √ 1−
+                               ωn Dt              ωn Dt        t       ∥x∥2
+After integration in polar coordinates, we obtain
+                                      Z (1−3√nt)−1/2        1 − r−2 
+                      E [Kt (Λ)] = 2n                rn−1 Φ    √       dr.
+                                       0                         t
+                                 −2
+Making the substitution y = 1−r
+                              √ , we get
+                                t
+                                         √
+                                    √ Z 3 n           √ n+2
+                      E [Kt (Λ)] = n t      Φ(y)(1 − y t)− 2 dy.
+                                           −∞
+An integration by parts then yields
+                                      √                 Z 3√n                √
+                            √               −n/2                   2                  dy
+         E [Kt (Λ)] = 2Φ(3 n)(1 − 3 nt)            +2           e−y /2 (1 − y t)−n/2 √ .
+                                                           −∞                          2π
+                                                15
+                       1
+Using the inequality 1−x  ⩽ exp(2x) valid for x ∈ [0, 21 ] and the inequality Φ(x) ⩽ exp(−x2 /2)
+valid for all x ⩾ 0, we get
+                          √        √                                   √
+                      Φ(3 n)(1 − 3 nt)−n/2 ⩽ exp −4.5n + 3n3/2 t .
+Since t ⩽ tmax = 20 nlog
+                      2
+                         n
+                           , this quantity tends to 0 as n → ∞.
+                                    1
+  We next use the inequality 1−x       ⩽ exp(x + x2 ) valid for all x ⩽ 12 to obtain
+         Z 3√n
+                   2            √         dy
+                                                Z 3√n        y 2 ny √t ny 2 t  dy
+               e−y /2 (1 − y t)−n/2 √ ⩽                exp − +                +        √
+           −∞                              2π     −∞            2       2          2     2π
+                                                Z ∞                                √
+                                                                  y2            ny t dy
+                                                                                     
+                                              ⩽       exp −             −1
+                                                                             +         √
+                                                  −∞          2(1 − nt)            2     2π
+                                                                      2
+                                                     1             nt      
+                                              =√           exp
+                                                   1 − nt        8(1 − nt)
+                                                        3
+                                                       n t2  
+                                                 exp 8(1−nt)           n2 t 
+                                              =    √           × exp           .
+                                                     1 − nt              8
+This computation
+         √       used the Laplace transform of Gaussian densities: for σ = (1 − nt)−1/2
+and α = n t/2,
+                    Z ∞      y2                             α2 σ 2 
+                                                dy
+                        exp − 2 exp(αy) √ = σ exp                       .
+                     −∞        2σ                2π             2
+  Under the hypothesis t ⩽ tmax = 20 nlog
+                                       2
+                                          n
+                                            , the factor in front of exp(n2 t/8) tends to 1
+as n → ∞, which completes the proof of Proposition 6.
+
+Acknowledgments. I thank the participants of the Lyon probability reading group for all the
+talks and discussions around sphere packings, and in particular Mikael de la Salle for his
+valuable comments on this text.
+
+                                              References
+[Abuya et al., 2026] Abuya, E. B., Gargava, N., and Zhao, Y. (2026). Stochastically evolving ellipsoids with
+ symmetries. arXiv 2606.05105.
+[Aubrun and Szarek, 2017] Aubrun, G. and Szarek, S. J. (2017). Alice and Bob meet Banach. The interface
+ of asymptotic geometric analysis and quantum information theory, volume 223 of Math. Surv. Monogr.
+ Providence, RI: American Mathematical Society (AMS).
+[Ball, 1992] Ball, K. (1992). A lower bound for the optimal density of lattice packings. Int. Math. Res. Not.,
+ 1992(10):217–221.
+[Benoist, 2009] Benoist, Y. (2009). Five lectures on lattices in semisimple Lie groups. In Géométries à cour-
+ bure négative ou nulle, groupes discrets et rigidités, volume 18 of Sémin. Congr., pages 117–176. Soc. Math.
+ France, Paris.
+[Blichfeldt, 1929] Blichfeldt, H. F. (1929). The minimum value of quadratic forms, and the closest packing
+ of spheres. Math. Ann., 101:605–608.
+                                                     16
+[Campos et al., 2023] Campos, M., Jenssen, M., Michelen, M., and Sahasrabudhe, J. (2023). A new lower
+ bound for sphere packing. arXiv 2302.09412.
+[Ciesielski and Taylor, 1962] Ciesielski, Z. and Taylor, S. J. (1962). First passage times and sojourn times
+ for Brownian motion in space and the exact Hausdorff measure of the sample path. Trans. Amer. Math.
+ Soc., 103:434–450.
+[Cohn et al., 2017] Cohn, H., Kumar, A., Miller, S. D., Radchenko, D., and Viazovska, M. (2017). The
+ sphere packing problem in dimension 24. Ann. Math. (2), 185(3):1017–1033.
+[Cohn and Zhao, 2014] Cohn, H. and Zhao, Y. (2014). Sphere packing bounds via spherical codes. Duke
+ Math. J., 163(10):1965–2002.
+[Conway and Sloane, 1999] Conway, J. H. and Sloane, N. J. A. (1999). Sphere packings, lattices and groups,
+ volume 290 of Grundlehren der mathematischen Wissenschaften [Fundamental Principles of Mathematical
+ Sciences]. Springer-Verlag, New York, third edition.
+[Davenport and Rogers, 1947] Davenport, H. and Rogers, C. A. (1947). Hlawka’s theorem in the geometry
+ of numbers. Duke Math. J., 14:367–375.
+[Dutour Sikirić and van Woerden, 2025] Dutour Sikirić, M. and van Woerden, W. (2025). The lattice packing
+ problem in dimension 9 by Voronoi’s algorithm. arXiv 2508.20719.
+[Hales, 2005] Hales, T. C. (2005). A proof of the Kepler conjecture. Ann. Math. (2), 162(3):1065–1185.
+[Hlawka, 1943] Hlawka, E. (1943). Zur Geometrie der Zahlen. Math. Z., 49:285–312.
+[Kabatyanskii and Levenshtein, 1978] Kabatyanskii, G. A. and Levenshtein, V. I. (1978). On bounds to
+ packings on the sphere and in space. Probl. Peredachi Inf., 14(1):3–25.
+[Klartag, 2026] Klartag, B. (2026). Lattice packing of spheres in high dimensions using a stochastically
+ evolving ellipsoid. Inventiones mathematicae, pages 1–29.
+[Le Gall, 2013] Le Gall, J.-F. (2013). Mouvement brownien, martingales et calcul stochastique, volume 71 of
+ Mathématiques & Applications (Berlin) [Mathematics & Applications]. Springer, Heidelberg.
+[Rogers, 1947] Rogers, C. A. (1947). Existence theorems in the geometry of numbers. Ann. of Math. (2),
+ 48:994–1002.
+[Sardari and Zargar, 2024] Sardari, N. T. and Zargar, M. (2024). New upper bounds for spherical codes and
+ packings. Math. Ann., 389(4):3653–3703.
+[Siegel, 1945] Siegel, C. L. (1945). A mean value theorem in geometry of numbers. Ann. Math. (2), 46:340–
+ 347.
+[Vance, 2011] Vance, S. (2011). Improved sphere packing lower bounds from Hurwitz lattices. Adv. Math.,
+ 227(5):2144–2156.
+[Venkatesh, 2013] Venkatesh, A. (2013). A note on sphere packings in high dimension. Int. Math. Res. Not.
+ IMRN, (7):1628–1642.
+[Viazovska, 2017] Viazovska, M. (2017). The sphere packing problem in dimension 8. Ann. Math. (2),
+ 185(3):991–1015.
+
+  Institut Camille Jordan, Université Lyon 1
+  Email address: aubrun@math.univ-lyon1.fr
+
+
+
+
+                                                    17
+

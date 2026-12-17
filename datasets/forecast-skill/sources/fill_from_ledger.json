@@ -1,0 +1,7 @@
+{
+  "description": "Series whose re-derivation from the original publisher is missing points because the original could not be fetched from the build environment. For these slugs only, points absent from the derivation are taken from sources/skill/<slug>.csv and marked provenance=copied. Series with no derivation at all are copied whole automatically.",
+  "series": {
+    "sport-nba-brier": "Seasons 2015-16 to 2022-23 exist only in Internet Archive snapshots of FiveThirtyEight's nba_elo.csv, unreachable from the build environment.",
+    "med-sepsis-seymour-nonicu": "The LODS value appears only in the article full text, behind a reCAPTCHA on PMC."
+  }
+}

@@ -117,8 +117,6 @@ def extract_archive_text(path: Path) -> str:
 def classify_archive_tier(filename: str) -> str:
     if not filename:
         return "none"
-    if filename == "cunningham_2025_seed_post.html":
-        return "seed_compilation"
     if filename == "econvitals_2026_fiscal_authorities.pdf":
         return "synthesis_report"
     return "primary_source"
@@ -146,7 +144,7 @@ def verify_quote(quote: str, norm_text: str, alnum_text: str, tier: str) -> tupl
             return ("verified_primary", matched, total)
         if tier == "synthesis_report":
             return ("verified_synthesis", matched, total)
-        return ("verified_seed", matched, total)
+        return ("verified_other", matched, total)
     if matched > 0:
         return ("partial_match", matched, total)
     return ("unmatched", matched, total)
@@ -260,6 +258,7 @@ def build(out_dir: Path) -> None:
         "quote_status",
         "chunks_matched",
         "chunks_total",
+        "archive_note",
         "source_url",
     ]
 
@@ -325,6 +324,7 @@ def build(out_dir: Path) -> None:
                 "quote_status": q_status,
                 "chunks_matched": str(matched),
                 "chunks_total": str(total),
+                "archive_note": item.get("archive_note", ""),
                 "source_url": item.get("source_url", ""),
             }
         )

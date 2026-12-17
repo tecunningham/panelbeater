@@ -1,0 +1,55 @@
+===== arxiv-2502.17403v4.pdf page 8 =====
+Table 3 Performance for All Examples on EHRSHOT. Mean area under the receiver
+operating characteristic curve (AUROC) performance and bootstrapped 95% confidence intervals of
+selected models for four task groups. The macro-averaged performance across all task groups is
+given in the right-most column. The LLM embedding model Qwen3-Emb-8B with a context size of
+8,192 tokens and a logistic regression (LR) classification head performs only slightly worse than the
+EHR foundation model CLMBR-T-Base, but outperforms the count-based baseline using a
+Gradient Boosted Machine (GBM) head. Combining the embeddings of the LLM embedding model
+and CLMBR-T-Base by concatenation leads to an increase in performance. Additional model
+variants can be found in Table 10.
+
+Model                    Operational       Anticipating      Assignment        Anticipating      Macro Avg.
+                         Outcomes          Lab Test          of New            Chest X-ray       Across Task
+                                           Results           Diagnosis         Findings          Groups
+Baselines [44]
+CLMBR-T-Base             0.824 .803-.845   0.832 .824-.840   0.707 .667-.746   0.713 .702-.724   0.769 .746-.792
+Count-based + GBM        0.774 .752-.797   0.728 .716-.741   0.719 .669-.768   0.656 .641-.671   0.719 .691-.748
+LLM Embedding Models
+Qwen3-Emb-8B             0.776 .753-.800   0.859 .852-.866   0.717 .669-.765   0.691 .678-.704   0.761 .733-.788
+Qwen3-Emb-4B             0.754 .729-.780   0.856 .849-.864   0.654 .612-.696   0.690 .678-.702   0.739 .713-.764
+Qwen3-Emb-0.6B           0.749 .723-.775   0.800 .790-.810   0.683 .633-.733   0.656 .643-.669   0.722 .693-.752
+LLM Embedding Model + EHR Foundation Model [44]
+Qwen3-Emb-8B +           0.812 .791-.833   0.880 .874-.886   0.728 .682-.775   0.717 .705-.728   0.784 .758-.811
+CLMBR-T-Base
+Multiple Embedding Model for EHR (MEME) [34] with Linear Head
+Qwen3-Emb-8B MEME        0.786 .763-.810   0.882 .876-.888   0.735 .690-.780   0.680 .667-.692   0.771 .745-.797
+MedBERT MEME             0.752 .730-.775   0.840 .832-.849   0.697 .645-.748   0.648 .633-.663   0.734 .705-.764
+Encoder Language Models with Chunked Inputs
+ClinicalBERT             0.740 .715-.765   0.736 .725-.748   0.703 .659-.748   0.649 .636-.663   0.707 .680-.734
+MedBERT                  0.730 .705-.756   0.735 .723-.747   0.661 .603-.718   0.650 .638-.663   0.694 .661-.727
+
+
+
+worse than the LLM embedding models, with 0.707 (0.680–0.734) for ClinicalBERT
+and 0.694 (0.661–0.727) for MedBERT. Results for all models are provided in Table 10.
+We plotted parameter counts versus average performance of all language models with
+different sizes in Fig. 3, suggesting that the performance of the Qwen3- and Qwen2-
+based embedding models scales with model size. We only observe a slight performance
+trend for the encoder-only model DeBERTa, while for BERT the performance declines
+with larger models. However, these encoder-only models were applied with chunked
+512-token inputs, which may have contributed to this effect (see Section 4.4). Among
+the evaluated models, CLMBR-T-Base remained the most parameter-efficient relative
+to predictive performance. Nonetheless, the LLM-based embedding models were not
+specifically optimized for structured EHR data, which may explain their performance
+differences.
+    On the UKB dataset, Qwen3-Emb-8B consistently outperformed CLMBR-T-
+Base across all three prediction task groups with an overall performance of 0.748
+(0.736–0.760) compared to 0.713 (0.698–0.728) (see Table 4). The performance drop
+of CLMBR-T-Base was expected because UKB is out-of-domain and contains many
+disease codes not included in the model’s pretraining vocabulary. Of UKB’s 50,702
+unique medical codes, only 7,969 (16%) mapped to CLMBR’s fixed vocabulary of
+26,249 codes. Consequently, 84% of codes and their associated clinical signal were
+
+
+                                                     8

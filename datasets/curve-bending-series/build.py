@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Deterministic offline builder for datasets/curve-bending-series/.
 
-Counts each of the 26 ledgers under sources/<slug>/ into a cumulative series
-(sources/<slug>/series.py, shapes in lib/cumulative.py) and writes:
+Hybrid build. Each of the 26 cumulative step series is derived offline from the
+original publishers' data archived under sources/upstream/<group>/ (groups:
+cyber, records, ledgers; see derive/<group>.py and acquisition/<group>/REPORT.md).
+The per-series ledgers under sources/<slug>/ (counted by series.py with the
+shapes in lib/cumulative.py) are kept as the readable record: every derived
+series is compared with its ledger series in reconciliation.csv, and a series
+with no derivation falls back to its ledger (provenance "copied"). Applies the
+audited sources/unconfirmed_supplements.json and writes:
   - series_meta.csv (26 series metadata rows: slug, category, title, subtitle, better, kind, ylabel, source_label, source_url, n_points, latest_year, latest_value)
   - points.csv (long-format monotonic time-series rows: slug, category, subseries, year_dec, value)
 """
@@ -11,7 +17,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -105,12 +113,66 @@ def year_dec_to_date_str(v: float) -> str:
     return dt.strftime("%Y-%m-%d")
 
 
+RECON_FIELDS = [
+    "slug", "provenance", "n_subseries_derived", "n_subseries_ledger",
+    "n_derived", "n_ledger", "n_common", "only_derived", "only_ledger",
+    "max_abs_diff", "max_rel_diff", "final_derived", "final_ledger",
+]
+
+
+def reconcile(slug: str, provenance: str, d: dict, ledger: dict) -> dict[str, str]:
+    """Compare the primary subseries of the derived and ledger series point by point."""
+
+    def pts(obj: dict) -> dict[float, float]:
+        ser = obj.get("series") or [{}]
+        return {
+            round(float(x), 4): float(y)
+            for x, y in zip(ser[0].get("x", []), ser[0].get("y", []))
+            if x is not None and y is not None
+        }
+
+    a, b = pts(d), pts(ledger)
+    common = sorted(set(a) & set(b))
+    diffs = [abs(a[k] - b[k]) for k in common]
+    rels = [abs(a[k] - b[k]) / max(1e-12, abs(b[k])) for k in common]
+    last = lambda m: fmt(m[max(m)]) if m else ""
+    return {
+        "slug": slug,
+        "provenance": provenance,
+        "n_subseries_derived": str(len(d.get("series") or [])),
+        "n_subseries_ledger": str(len(ledger.get("series") or [])),
+        "n_derived": str(len(a)),
+        "n_ledger": str(len(b)),
+        "n_common": str(len(common)),
+        "only_derived": str(len(set(a) - set(b))),
+        "only_ledger": str(len(set(b) - set(a))),
+        "max_abs_diff": fmt(max(diffs)) if diffs else "",
+        "max_rel_diff": fmt(max(rels)) if rels else "",
+        "final_derived": last(a),
+        "final_ledger": last(b),
+    }
+
+
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+
+
+GROUPS = ("cyber", "records", "ledgers")
+
+
+def derive_all() -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for g in GROUPS:
+        spec = importlib.util.spec_from_file_location(f"pb_cbs_derive_{g}", HERE / "derive" / f"{g}.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)
+        out.update(mod.derive(SRC / "upstream" / g))
+    return out
 
 
 def build(out_dir: Path) -> None:
@@ -120,8 +182,17 @@ def build(out_dir: Path) -> None:
     sup_path = SRC / "unconfirmed_supplements.json"
     sup_data = json.loads(sup_path.read_text(encoding="utf-8")).get("series", {}) if sup_path.is_file() else {}
 
+    derived = derive_all()
+    recon_rows: list[dict[str, str]] = []
     for cat, slug, fallback_title in SERIES_CATALOG:
-        d = cumulative_series(slug)
+        ledger = cumulative_series(slug)
+        if slug in derived:
+            d = derived[slug]
+            provenance = "derived"
+        else:
+            d = ledger
+            provenance = "copied"
+        recon_rows.append(reconcile(slug, provenance, d, ledger))
         title = str(d.get("title") or fallback_title)
         subtitle = str(d.get("subtitle") or "")
         better = str(d.get("better") or "up")
@@ -190,7 +261,7 @@ def build(out_dir: Path) -> None:
             confirmed_set = {(round(x, 6), round(y, 6)) for x, y in primary_pairs}
             for xv, yv in tpairs:
                 if (round(xv, 6), round(yv, 6)) not in confirmed_set:
-                    unconf_entries.append((xv, yv, year_dec_to_date_str(xv), "Tentative / unconfirmed record (tentative entry in the ledger)"))
+                    unconf_entries.append((xv, yv, year_dec_to_date_str(xv), "Tentative / unconfirmed record (claimed, not yet confirmed by the original source)"))
 
         for sp in sup_cfg.get("points", []):
             xv = float(sp["year_dec"])
@@ -232,6 +303,7 @@ def build(out_dir: Path) -> None:
                 "latest_value": fmt(latest_y) if latest_y is not None else "",
                 "unconfirmed_year": fmt_year_dec(unconf_x) if unconf_x is not None else "",
                 "unconfirmed_value": fmt(unconf_y) if unconf_y is not None else "",
+                "provenance": provenance,
             }
         )
 
@@ -252,9 +324,11 @@ def build(out_dir: Path) -> None:
             "latest_value",
             "unconfirmed_year",
             "unconfirmed_value",
+            "provenance",
         ],
         meta_rows,
     )
+    write_csv(out_dir / "reconciliation.csv", RECON_FIELDS, recon_rows)
     write_csv(
         out_dir / "points.csv",
         ["slug", "category", "subseries", "date", "year_dec", "value", "status", "note"],

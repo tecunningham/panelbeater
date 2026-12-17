@@ -176,7 +176,7 @@ def main() -> int:
     # clear message instead of reporting a missing package as data drift.
     import importlib.util
 
-    missing = [pkg for mod, pkg in (("pymupdf", "pymupdf"), ("PIL", "pillow"), ("numpy", "numpy")) if importlib.util.find_spec(mod) is None]
+    missing = [pkg for mod, pkg in (("pymupdf", "pymupdf"), ("PIL", "pillow"), ("numpy", "numpy"), ("xlrd", "xlrd"), ("openpyxl", "openpyxl"), ("pdfplumber", "pdfplumber"), ("yaml", "pyyaml")) if importlib.util.find_spec(mod) is None]
     if missing:
         print(
             f"ERROR: missing Python packages needed by build scripts: {', '.join(missing)}.\n"
