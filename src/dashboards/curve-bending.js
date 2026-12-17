@@ -619,13 +619,8 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     datasetId: "curve-bending-series",
     primaryFile: "points.csv",
     meta: bundleMeta,
-    // Credit the series' own upstream first, then the compilation it was vendored from.
-    sources: smeta.source_label
-      ? [
-          { name: smeta.source_label, url: smeta.source_url },
-          { name: "via tecunningham/ai-discovery-data", url: bundleMeta.source_url },
-        ]
-      : null,
+    // Credit the series' original publisher; the vendoring route is in the lineage drawer below.
+    sources: smeta.source_label ? [{ name: smeta.source_label, url: smeta.source_url }] : null,
     legendNode,
     controls,
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId) },
