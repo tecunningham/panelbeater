@@ -2334,6 +2334,7 @@ const HORIZON_COLORS = Object.freeze({
   lyptus_cyber_p50: "#92400e",
   lyptus_cyber_p80: "#c8925a",
   math_benchmarks_barry: "#1e3a8a",
+  pi_physical_p50: "#4d7c0f",
   swe_bench_verified: "#0f766e",
   livecodebench: "#65a30d",
   hendrycks_math: "#9333ea",
@@ -2916,8 +2917,8 @@ async function renderTimeHorizonTab(container, params) {
   let groupFilter = ["all", "frontier", "cross_domain"].includes(params.grp) ? params.grp : "all";
   let axesMode = ["shared", "shared_full", "free"].includes(params.axes) ? params.axes : "shared";
 
-  const SHARED_X_2022 = [new Date("2022-01-01T00:00:00Z"), new Date("2026-12-01T00:00:00Z")];
-  const SHARED_X_FULL = [new Date("2019-01-01T00:00:00Z"), new Date("2026-12-01T00:00:00Z")];
+  const SHARED_X_2022 = [new Date("2022-01-01T00:00:00Z"), new Date("2027-01-01T00:00:00Z")];
+  const SHARED_X_FULL = [new Date("2019-01-01T00:00:00Z"), new Date("2027-01-01T00:00:00Z")];
   const SHARED_Y_DOM = [0.008, 45000];
   const SHARED_Y_TICKS = [1 / 60, 1, 60, 1440, 10080];
 
