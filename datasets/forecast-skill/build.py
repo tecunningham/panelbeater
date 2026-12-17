@@ -2,11 +2,11 @@
 """
 Deterministic offline builder for datasets/forecast-skill/.
 
-Reads the archived HTML snapshot from sources/forecast_skill.html, extracts the
-embedded DATA JSON (110 published forecast-error verification series across
-7 domains from tecunningham/ai-discovery-data), computes exact OLS annual error
+Reads the series under sources/skill/ (one CSV of dated values and one JSON of
+metadata per series, loaded by skill_series.py: 110 published forecast-error
+verification series across 7 domains), computes exact OLS annual error
 change rates (%/yr ± 1 SE, R², and first-half vs. second-half split rates)
-matching the upstream log10 / linear-mean-normalized specification, and writes:
+using a log10 / linear-mean-normalized specification, and writes:
   - series_meta.csv (110 rows, 1 per series)
   - points.csv      (1,722 rows, 1 per dated verification observation)
 """
@@ -17,10 +17,13 @@ import argparse
 import csv
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC_HTML = ROOT / "sources" / "forecast_skill.html"
+sys.path.insert(0, str(ROOT))
+
+from skill_series import load_skill_series  # noqa: E402
 
 # Curated non-redundant flagship series: 1-2 canonical series per forecasting
 # enterprise/group across all 6 long-run domains (22 series total) so summary
@@ -123,11 +126,7 @@ def fmt(v: float | None, dec: int = 4) -> str:
 
 def build(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    html = SRC_HTML.read_text(encoding="utf-8")
-    marker = "const DATA = "
-    idx = html.index(marker) + len(marker)
-    data, _ = json.JSONDecoder().raw_decode(html, idx)
-    series_list = data["series"]
+    series_list = load_skill_series()
 
     # Verify every curated headline slug exists
     all_slugs = {s["slug"] for s in series_list}

@@ -2,12 +2,2173 @@
   "dataset": "forecast-skill",
   "sources": [
     {
-      "filename": "forecast_skill.html",
-      "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
-      "fetched_at": "2026-12-14T14:33:00Z",
-      "bytes": 922986,
-      "sha256": "4cdbfe418dd4a01574bf7529df9f06765de03877d30f247edc6c77a91e31456c",
-      "notes": "Archived verbatim HTML + embedded DATA JSON from tecunningham/ai-discovery-data (asOf 2026-12-04; 110 annual/cycle forecast-error verification series across 7 domains)."
+      "filename": "skill/act-europop-qx-5y.csv",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "9c9e7c0ab5b5b55605807c892fe39a84950896cb66536a4c2a4771b291ac71f9",
+      "bytes": 1907,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-5y.json",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "485ebbda2b005e43f113a3a53873a65cc63ee1890037f389ed50e82cad034718",
+      "bytes": 7469,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-naive-5y.csv",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0e7cf24066968132d5bce5f83b1a5c25b7097435251876281d88ab38668a1437",
+      "bytes": 1915,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-naive-5y.json",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "4f4bba948da54b6ede7c1a50ab087b3a6026e5992cd4eb5ea8e6fa06a8b1b3e3",
+      "bytes": 7474,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-rank-5y.csv",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "7ac46593c1212a36b8a19ad09e8de7143bb51a5f31642dc81dd20a884941632d",
+      "bytes": 1906,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-rank-5y.json",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "2b1b74ba8e6fa496708d64193604e48e2d3df260122ec81098e7b51ceba21c58",
+      "bytes": 7730,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-rel-5y.csv",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "1daeb127275228aba966994ccdd8b9868ce3f7b85495a11b33ef4a88d771f586",
+      "bytes": 1907,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-rel-5y.json",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3c196bab8cdea0ca276982c1e941da0a6fbfad2d78cb1d2d10ae3d0982dde486",
+      "bytes": 7752,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-skill-5y.csv",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0a7ee32ff9a1a0aaaf791c8a038df049716d56865436f8742829e6ac6b2a5e39",
+      "bytes": 1906,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-europop-qx-skill-5y.json",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "609572f91d13bb286a64e73e0c690864661f64a2fd36880d52fe8e92e1c6fc4e",
+      "bytes": 7703,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-le-onsuk-female-10y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "09ffbe2ef857cb3251077a9143dd17ce1972060d8a44271fda0da486877c4261",
+      "bytes": 6982,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-le-onsuk-female-10y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b2590e39a5b15bb7f369b85b31b9e653e63da59f5b16eb1f4dd064bf4769cc03",
+      "bytes": 2726,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-le-onsuk-female-20y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "217995a795b7158c1b7b564591d169a1e793430290ccd0d11a829e8fa2a9e9e1",
+      "bytes": 5407,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-le-onsuk-female-20y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "6ac6755f2c9b745ad7bf6cf4c36fd95ed92429d605b74e187950e5540af78ea3",
+      "bytes": 2676,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-le-onsuk-male-10y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "39cedd88cefebb912c8015ca62116dd196adc78f6b041437b03ce5c46a42ee0e",
+      "bytes": 6982,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-le-onsuk-male-10y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "658b80ac7e73435427ee0e6bfde0015dc358a1e8cca4507fd20a59b763facae6",
+      "bytes": 2678,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-le-onsuk-male-20y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b2d00177ad059fc14d1d360edc9ea5919ad2d1e4a6d6fb2bb64823691e4f537d",
+      "bytes": 5407,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-le-onsuk-male-20y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e5485a9153ca6e3ccd7eb49c1e800201f266ddcb486132a46cecf19f49f63c8e",
+      "bytes": 2668,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-10y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "1f25071d54e0e19d5c9aec90ead51dddb1092855d5d141ba70f02bfe0c7433cb",
+      "bytes": 2598,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-10y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3a4ac748fc86b3014d9c4396508afe8d76f638963ddea18486fb10c00be92f50",
+      "bytes": 6652,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-5y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e5ea769086ae0dcdc2b9f56d5085818f81ff1b2a54a2b805a3731c7be9d1b4bb",
+      "bytes": 3784,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-5y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "292c5574814dba0cfa2a4aaca020747a2693220731def0633e076c6214cc11c5",
+      "bytes": 6637,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-naive-10y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "9ad4ba3d28352908b2b29e55adaaaa7c722e5f0d6f117677e6e57ee40b8120f2",
+      "bytes": 2606,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-naive-10y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a13cea796793b0b110770899a209b6f59ffb3c910aab69289aa68ba4c8a1df9e",
+      "bytes": 6480,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-naive-5y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "134664e59da2d62abf876b538e13a253d212e1af13d947f669adbaafec06c3f7",
+      "bytes": 3795,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-naive-5y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "916de696c9f7f247df8d11670e518bf2e156038ca346ce0eaadcc2cb56613119",
+      "bytes": 6535,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-rank-10y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "4811937d16cb105ab7de22b200d58b3d42ad74abfef214d67c5d5b9734aa1b47",
+      "bytes": 2594,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-rank-10y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "ee732f58a07156affc179191006609eb797ec1e4f97f81ff07fc8a633edbb68e",
+      "bytes": 6683,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-rank-5y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e8dead6ad550f8dcf05c15c47488d0409676e1ab2087ed2bdc593bb5c7dd5ea0",
+      "bytes": 3779,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-rank-5y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "33cb1e3c84cc4142640ec481da2ceb055357c79c5e93099bf2580473ebca4865",
+      "bytes": 6836,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-rel-10y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "cd78f580d85afac439eea72b6e8a4d5e707732c296c1f002aa663b7cbe749505",
+      "bytes": 2595,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-rel-10y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "9235c020c9914484cf67df7184ac672b959f2f5475da066d0ead2a21691c16ca",
+      "bytes": 6942,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-rel-5y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0a536555be8b18afd4e9bf8b530374bf6b3c8b97078dc9096fb8f00d183965b1",
+      "bytes": 3779,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-rel-5y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "dd17db1afae8f6ac5a8965ee4c4eb4069c15d7b7a1b7931e8ce1af4b3eab0f11",
+      "bytes": 6862,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-skill-10y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "85564fbd01c03792cbfe9de30bf6397a273f44f3dd098f68c94634cd8e8f50c0",
+      "bytes": 2594,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-skill-10y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "437470aac9d3d756145f300b7b4e1ec06933d90e40a7c18c66de7e5dbf220a75",
+      "bytes": 6543,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-skill-5y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "6d52784e503e5ddefc0178e15a288da4e25c4a0f096f11c715126e22394e9176",
+      "bytes": 3779,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-onsuk-qx-skill-5y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "aaf6fddc76a9e88bba245563e1b01b0f6e1922bf8d5fe0ac2d0db675900b84e1",
+      "bytes": 6672,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-population-onsuk-10y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "97914fe7ffb48452dc8278c2ef3dfcc6dc7a25adbcedc5161a9e99c32082d926",
+      "bytes": 7290,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-population-onsuk-10y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "36b6e4b1559e9fa2d9a011d4eebaac9bbf1718197efa363fe5fc44feaebabc72",
+      "bytes": 2392,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-population-onsuk-20y.csv",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "09b4bc2bb638eec97ede19c58afe39be3ceffe378e0d166f23096d39290b4ca0",
+      "bytes": 5645,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-population-onsuk-20y.json",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "794ce0529af057726057b2d73d2228e7b8dcfa7ccec7e25b9861f71d0b773670",
+      "bytes": 2250,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-ssa-benefits-4y.csv",
+      "url": "https://www.ssa.gov/OACT/TR/TR03/III_cyoper.html",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "add318238343361e7b4c7f3efe8794ed266f9b69ebd72cf7d2a9015fa20e3f4f",
+      "bytes": 3144,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-ssa-benefits-4y.json",
+      "url": "https://www.ssa.gov/OACT/TR/TR03/III_cyoper.html",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3c933b1336d86014c5ae1973210656f1a823d015a7039cc694cb1177c9ea6fcb",
+      "bytes": 3097,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-ssa-cost-4y.csv",
+      "url": "https://www.ssa.gov/OACT/TR/2026/III_A_cyoper.html",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "1a660035a37755c19879d10ba5001007c7675ca286a818a137ce2f6d26b43d15",
+      "bytes": 5697,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-ssa-cost-4y.json",
+      "url": "https://www.ssa.gov/OACT/TR/2026/III_A_cyoper.html",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "926acbe1d27cc7b5728755a0c691307ddb782e847fe8ec54f715b229cdeb5fec",
+      "bytes": 3317,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "857ec36cfb72ab8ced05b2f70876e309bf5b4919dd5ba9989144e41bdf7a720f",
+      "bytes": 7061,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "7102b0a3937cc125e1edd989d1ab46a68b0a61532c66195b7f393e7cb8b3275b",
+      "bytes": 8061,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-20y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "8b34a7610f396be9d111d348a12c393a27ad2311b3069e50582dfc98b750f277",
+      "bytes": 3921,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-20y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0c11e09ed722929c4038874d0819971797ec928cfbf26b829dd6ddc0d41a054b",
+      "bytes": 7987,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "147f83a714d633dc06b50396295dc031823922d32d51d42e58555f1bcc1fd852",
+      "bytes": 8295,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "05be37999e1327708bc4e9129d16d66d56e2017c2c09573cf8d68ce889904694",
+      "bytes": 8505,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-chgskill-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "02f038b5efa96fdb1b6324df886e29f8d358161ac7901b04b83cbfa554c3e5da",
+      "bytes": 7061,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-chgskill-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "2da497d6b0e058011b95c07d55ade7dc1941cfe7cb9a3f133a03b8a28b77e8f8",
+      "bytes": 7972,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-chgskill-20y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0c1c5a445b9670d91eac85e34eac3d74c095b7fe1a300413f306a1345caaaece",
+      "bytes": 3921,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-chgskill-20y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "ab7d37b33c56c4f5706352d53b1751dea9f9f52e43f9096176bc8220d42dacc5",
+      "bytes": 7859,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-chgskill-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "1a43c331c31930fe6b87c3310b44fda020694c516a56663ff02ff3f83da589c4",
+      "bytes": 8295,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-chgskill-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b70e58b8b033f40f2b45e951a8109ca2948102b1cd3ce616ea7ebeeb09ada85d",
+      "bytes": 8138,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-naive-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f36bff0484b1b250df3c0c42508db6b8364560199f57aced6309f4859d6faddf",
+      "bytes": 7083,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-naive-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3ec0ba347f93efd5c221ac6f0b8dceb154301a7e1622b364c8da7094082a3c39",
+      "bytes": 7668,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-naive-20y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f660c24e51c913189f92ca8ee41382984ee5f230b44d41722cc6286e4c4a6d3d",
+      "bytes": 3933,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-naive-20y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e9ebf4bb6af6fdadc51ba7bb283babbc31b557e09f2308d767cb682d98fa1993",
+      "bytes": 7599,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-naive-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a7f627d029ef01e35dcc3cced19873b05b4b4b2282018fb161b0bcc891d044cd",
+      "bytes": 8321,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-naive-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "2b6f4fcaabadb0bd9f81fe40f88ecc17a23181fe13d74a9cb9ed4ea2d4162736",
+      "bytes": 7843,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rank-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "caf227b1b8d900beef258dad7df7d008486c1ae1d095575dbd0517ffd4474edc",
+      "bytes": 7061,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rank-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0eb3e006e3a82bc950b279c2ba958e217cd5cf608547bd3a71fe4f0f5712a4b9",
+      "bytes": 8377,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rank-20y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f5786f4fef6921e37019052e002fdd407cdd736e7a9eaf6b1871b226cdd2b2e2",
+      "bytes": 3921,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rank-20y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "28e44c735dc86bab31048c1328f9faa9437d3c4dbb0492ab8c97b29860e00b1b",
+      "bytes": 8249,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rank-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "283e0ed74bd4625f0a126e13454b84f70fc6cff0b0073aaa3d899cc8f1f22b10",
+      "bytes": 8295,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rank-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f2bd761432da57169f41685ef00acbc0f5a6967c547c04f7f654d8e535cbda3c",
+      "bytes": 8422,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rel-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "dad230ee38f823409edeb94358ed6df1d8d8d01360a4aa2e0439a6182c3f3e50",
+      "bytes": 7061,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rel-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "012d4e785b81f0400c5ea4895bf25b7ca7c99ca3f1b5af86dbc08f5e49475a62",
+      "bytes": 8380,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rel-20y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "66267ce3ca38862aea7ef00577dc90a2f883865bda5d3e040cb030456e53341e",
+      "bytes": 3921,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rel-20y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "79abc408f9e525027ad0eabcc3f4c0903d406e6c981ccff7ab8e53307d5ec0f3",
+      "bytes": 8225,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rel-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "d8009d82680b51f54e1de0479efadc99de84e4ab47a01db01d5318a6393d99ad",
+      "bytes": 8295,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-rel-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "aa41146cf8b92a313c2cd17d912f1b76fe4de00173f7eba9d45654f67662a3cd",
+      "bytes": 8645,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-skill-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "518fa8942e92074933443e1475ff902a8de136f5454a78d0887576f2db1a0530",
+      "bytes": 7061,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-skill-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "fdc4583f5e63c1cc69a7725d94056ae143ab7a377a3444b3cab15ac77660bda4",
+      "bytes": 8496,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-skill-20y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "8fc022c962fdf75703c5affafa70796758be0c82fe4c492b0bc4d43e70b90d4b",
+      "bytes": 3921,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-skill-20y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b536d816e3e25767b096f420a44b2c9af268c8ea78e58b8081295bc112c41ded",
+      "bytes": 8028,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-skill-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "10f7c40e14d7f9e2111dcf138f61ef3907c11fe476e51629cd559e9757134406",
+      "bytes": 8295,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-e0-skill-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "26f2fe419c274ff0ec488fbb2b41693a6da5a38ad8e117ee40f3ce5b9d2720ae",
+      "bytes": 8281,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f360abafd84d72f3eb10483c4e1e321c4d9aa24c9fdeea51093e7cde63c43765",
+      "bytes": 5120,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "2899355bd292132d7f1ddd93a72ead273a763b963be73b9b243aa882dc333cb0",
+      "bytes": 6926,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3cb5f3306d6c9f774878e6b72a7713e03b27e490dee66ae2d8673b96db1f1f16",
+      "bytes": 6347,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "7fbcb8052fd47807c5b6a5f8de5b84d95bb0457783d3df8d680b85231d6c74a5",
+      "bytes": 7075,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-naive-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "848e3146cf61d1cfa9c655c1697c972c12a149f37d272daf4a5b81123edb6d8f",
+      "bytes": 5136,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-naive-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3db12c844639c93736023a8b51bb72a33b9b6aa52e7582a486d55d53b5deb98f",
+      "bytes": 6656,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-naive-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f8f8061acea7102f652c53bf7085b19670163eea461e6c4b8431ada24d1fe5a8",
+      "bytes": 6367,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-naive-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "1f8793fa135bfd8e16222d9a5bef84fe73e01bef26836d32d72e09bf8c9b0c7f",
+      "bytes": 6709,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-rank-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "111951139528c3d689af03a588c47c2e3aa0ba355d952ea2b07723d30788a47a",
+      "bytes": 5112,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-rank-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "d31f88b444b78233c295691b23d50aa8c2a721008c569d3881f6572f82a374e1",
+      "bytes": 7055,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-rank-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "561e6743757ccc10fe80142b72823c7eb4b60021835c61712d738ae17364c135",
+      "bytes": 6337,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-rank-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "21a5989551379bf335fa34dabb4851d716075b1a1dc0d603532e4b8447dbd0e6",
+      "bytes": 7222,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-rel-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b9448b27db2de55eb8f1928e62eb84ec21cfc32401c8821d566e7481fdff5913",
+      "bytes": 5120,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-rel-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "27d8a25a5180dc29f734aa1763c026741e19a25c2ec6c7d549c15923f379508a",
+      "bytes": 7133,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-rel-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b54c1500fb1e5b84ae2b70ae1c9091b71135cb4605166abb12fbefce1f8fdc57",
+      "bytes": 6347,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-rel-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "fbad898280575a37681d1e9f2734771672b03688b295e793545aad977f37bf6e",
+      "bytes": 7265,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-skill-10y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f9c864b9019b227031fffd84812dfa9e855a6cca7de68d113acb9fac5184096d",
+      "bytes": 5112,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-skill-10y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "14e99f3e9106d52c4c6e008fbc48229099d60b81f1e37eca009a591b115b952e",
+      "bytes": 6944,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-skill-5y.csv",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "18778b735aa3f02777f1ae134ababc76773aaf9050a3ce23c225d2bab44aa6fb",
+      "bytes": 6337,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/act-wpp-imr-skill-5y.json",
+      "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "44608d466d4eca5676c5b0edd0803c98c11c38afd437bb31b678c0c3ff57cbf1",
+      "bytes": 7141,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-generic-ballot.csv",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e44cbb1e3cecb0457299b910b5e66552baebf89064543094cc19e3a45fb4c9b3",
+      "bytes": 5820,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-generic-ballot.json",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f3961bf01e9da2d78e458f4394ceab8177e5ea71d0a39bd1e421ca47617f10a2",
+      "bytes": 5013,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-polling-error-us.csv",
+      "url": "https://doi.org/10.7910/DVN/8421DX",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "035eab8c1e2e1dcbbcbf42a740ab5b3b140ec91ca33297bac451ed3518cf810f",
+      "bytes": 7753,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-polling-error-us.json",
+      "url": "https://doi.org/10.7910/DVN/8421DX",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e18ff65f30407b023578cd6e5229f9498cc057e14ff65e7e438799a8f095ee18",
+      "bytes": 2487,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-polling-error-world.csv",
+      "url": "https://doi.org/10.7910/DVN/8421DX",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b8599b58c2b201c9246844c09c70151379ca39ea34129542dbf7f5b090c35852",
+      "bytes": 29579,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-polling-error-world.json",
+      "url": "https://doi.org/10.7910/DVN/8421DX",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a93c1419c32074b9e53887fd453424d8153e32aa4e1c8a131e081fd850ed9708",
+      "bytes": 3474,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-sengov-polling-avg.csv",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "7c21185a8c82e40de1c4aaeca4e521a1910d517d7c93842ec081be5e17c3eb50",
+      "bytes": 6204,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-sengov-polling-avg.json",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "5c00fcae4b11ca8ac7d34bacbe737d09e625f1b8b0e438d6de30160a3dfb7b71",
+      "bytes": 3994,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-us-pres-aapor.csv",
+      "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "92e105587a03b31087024b413ffa2fa26f71b5244aaf82f95dcce18fa6af7b78",
+      "bytes": 3222,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-us-pres-aapor.json",
+      "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "20b6b3dc41c4aade094722146258336313ee4a80b0da0a8b456e0c653ef85314",
+      "bytes": 3129,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-us-pres-gallup.csv",
+      "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f5e39e4317c55d3ae5650cb7dfa49d0a2386c712951b11d79a9a06ac8bfdaf36",
+      "bytes": 10447,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-us-pres-gallup.json",
+      "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "8a1068ea37981708506043293ceb255f7c15dcba0efcfc05ef404ffb043ece4a",
+      "bytes": 3017,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-us-pres-rcp.csv",
+      "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "2765c49e05a83424f7ef02daa092656d7fd9aea6af246aedf6a6902c6c2b61b5",
+      "bytes": 2300,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/elec-us-pres-rcp.json",
+      "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "01035deb2fca3aabaef82f5d92b5a18290af54c09223f9eb5bfc5f918db2acd7",
+      "bytes": 4100,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/epi-covid-relwis-1wk.csv",
+      "url": "https://delphi.cmu.edu/forecast-eval/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "48ac2090232ed43cbc0fad8b89ba23f588a47620ccd8c78ff62297714177c001",
+      "bytes": 5303,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/epi-covid-relwis-1wk.json",
+      "url": "https://delphi.cmu.edu/forecast-eval/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "911a0877258c42d8deb15b7350fee18a99b50665eae5f5ff382b09a0c81498dc",
+      "bytes": 2884,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/epi-covid-relwis-4wk.csv",
+      "url": "https://delphi.cmu.edu/forecast-eval/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "d0a6d38c6c786a4f23a7a80619350e9945e56e270cc8503f020a7ecb6ee701db",
+      "bytes": 4833,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/epi-covid-relwis-4wk.json",
+      "url": "https://delphi.cmu.edu/forecast-eval/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "8c9cd78586910e781290339f11d88738a9f4d30fbfbb4776b9bde8cb2bc33d41",
+      "bytes": 2886,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/epi-flusight-relwis-h0to3.csv",
+      "url": "https://github.com/cdcepi/FluSight-manuscripts",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "611caf629ecbdead395b710ab56cbf093e7e69f4d2bddc6471557f1017c38866",
+      "bytes": 1213,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/epi-flusight-relwis-h0to3.json",
+      "url": "https://github.com/cdcepi/FluSight-manuscripts",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "ba223e7d1a46a7158807a0ea45c4927bd104fdb1762b190ed3cf34231e686dba",
+      "bytes": 2714,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/epi-flusight-relwis-h1to4.csv",
+      "url": "https://www.nature.com/articles/s41467-024-50601-9",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "2eab7674805406d99e4e027ec287d058b5867d7188852ae1f11b6a8c4ab9f339",
+      "bytes": 895,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/epi-flusight-relwis-h1to4.json",
+      "url": "https://www.nature.com/articles/s41467-024-50601-9",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "474babf0363d53ff3786b8f63fe22f2ec89b89fe821ad71fffbbc2cdb7092d7c",
+      "bytes": 2628,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c028c6e9e8c4828c8b1889b2b1717ff8c26b762d8bad156c3da6291c26d2bdae",
+      "bytes": 5080,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "021923eea0818ee07a2235287710f332ce2b428e227a28fe6ee590d1fcffff96",
+      "bytes": 6365,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-mean-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a0360ab646ae59fd4aede25f55633994714e164187c5b2f472957814da36c19a",
+      "bytes": 5473,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-mean-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "ba786eacbd38deebe8df37050f7ebf1a2d5459044e0ab5e277a1d88705a23223",
+      "bytes": 6069,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-rank-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "928204457653e4271e24b273fa05947d1ac03f52bf29bcff6401bce2fbc5c213",
+      "bytes": 4192,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-rank-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "83cd16c0f6ea31a55879c3c2f2d01f4d52d8d1568b82202b42298e951340a400",
+      "bytes": 5911,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-rank-spring-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b46ad710eaf0e9923ed33b556aee7b788c09be2456009ad4f4e02e23b913d139",
+      "bytes": 4207,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-rank-spring-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c554042b046c250373d7d8eb879fe6876af745f178bcaff21a18f2d9018a51f6",
+      "bytes": 5167,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-rel-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "30bbe05c688c44260d5248f3724efb0d46a353b36906b16d4a98717346465b53",
+      "bytes": 7470,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-rel-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a83089b21213081cb181285f7d925412a37b8bb280c994e2cd985dfabcb7c388",
+      "bytes": 6199,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-rel-spring-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "51df00ae20aa3770c951ce2e030af8ae91fd0b9d8b49091bdd4b9e64baaf64ed",
+      "bytes": 5169,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-rel-spring-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "db938073dbf9b10b74f24ccc57557c29de36ae4eb8e960a18ed1107876431240",
+      "bytes": 5213,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-skill-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0de556ff44ff6f06d54f1cc3790de8307ee1a5f447f63ee01f35c950693dbf4c",
+      "bytes": 5872,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-skill-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "2cfb8005a3c129929cc59d2648b4fe95a5cf9e127ba9c32c717ba986aff3e5ee",
+      "bytes": 6656,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-skill-spring-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "1e221cf3b7c83f3ff3f90abf3cdeda505a7a7a12fc73ea3ac764110cbcda0008",
+      "bytes": 4676,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-skill-spring-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c7691b68226ecbb31f657c64837273c4bc035f1d85380c1cce6d31f7a50fb81a",
+      "bytes": 5728,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-spring-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c4b7278a4fa23e555e2a545c930893b2caeccd8b24e94c09ca479e6befcc6044",
+      "bytes": 5062,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-country-spring-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "505b1ef85a68744aa8b313b78ab290dc3fd1acc3c21dc1a47df2c874bbcf3f86",
+      "bytes": 5945,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-g7-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "af1a87a81e4d5e4ac55c218a69499b1ccee22fc4f9860d94f1395db8866b0a55",
+      "bytes": 5407,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-g7-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "6738d91dc447a36156ec851a07a07fb11f457a00999ceaef55383c16be75bc9a",
+      "bytes": 6028,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-world-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "764a96d609d9f323d45913b253f57d8d3605dfb9dbffe75c96c0e517fee482d2",
+      "bytes": 4359,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-world-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a895afcebf1e0662c9f2264e8fba5d08e36d8303467ac27fb71367db69ee391b",
+      "bytes": 6931,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-world-spring-1y.csv",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c9400b2ed10b7875b3d5ba2a18c4b12b75498cdab3b20530e3ce73fdc7e8f4bd",
+      "bytes": 4581,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-imf-world-spring-1y.json",
+      "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "98aeb9a652c4ad97513f09d6c6ec4d502f48f39845aeb13b06500462931bfee6",
+      "bytes": 5691,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-spf-cpi-1y.csv",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "91a4b43ed16c0b37eed23e4dec46812e516f2b503f374a276ae1fbf39ef24d7b",
+      "bytes": 8389,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-spf-cpi-1y.json",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "07fb6d69316185f744c7690fd765b61f0ed0cd274cbecb9da148c7f159591b93",
+      "bytes": 5381,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-spf-rgdp-1y.csv",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e2b4ab75e266f2fea8734bab8b8b834ea42a72ffb24a49a5bc381d0f1ba48f59",
+      "bytes": 14227,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-spf-rgdp-1y.json",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "fb051f12a9bfa767bc0305c3a6bc80ff0e0b84366243949c3848028d76c5632e",
+      "bytes": 6238,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-spf-rgdp-q1.csv",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "7a7e8239f6c7f014010975e03ca039eed2bf65f1a76f1ee8a55e21183089ecf3",
+      "bytes": 15280,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-spf-rgdp-q1.json",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "51fb7653a8f6226694e1e7779d60c6ea34cefdc33d83e368a7382b4a3672e079",
+      "bytes": 5547,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-spf-unemployment-1y.csv",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b6500b6ab903d48247364cc9805527bc873759820a80f94315c3efc22cc07688",
+      "bytes": 14489,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/macro-spf-unemployment-1y.json",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3fe97537ee1a782df2f993aebc28e66211a926a0672ea6cac4a41493e580d324",
+      "bytes": 5400,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-af-stroke-friberg2012.csv",
+      "url": "https://doi.org/10.1093/eurheartj/ehr488",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "1762446c24b786b094a3e4112d902d681c314ebd9af5c03d48a9b333ff7b635b",
+      "bytes": 451,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-af-stroke-friberg2012.json",
+      "url": "https://doi.org/10.1093/eurheartj/ehr488",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "46b3e590abf792fa3821455fd2a910b29e2a30e01430e1a2f606126048e2d061",
+      "bytes": 1657,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cardiac-ad2016-auroc.csv",
+      "url": "https://doi.org/10.1016/j.athoracsur.2016.01.105",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "bcbe6ca4943964db704210a670cf0a6aff822a38408c24cdbb947abf4f400fc6",
+      "bytes": 744,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cardiac-ad2016-auroc.json",
+      "url": "https://doi.org/10.1016/j.athoracsur.2016.01.105",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "964af726859ac6f551d5a8d902ed3a9b196cdc70c6dbb1b53e396bd6837c121d",
+      "bytes": 1982,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cardiac-ad2016-calib.csv",
+      "url": "https://doi.org/10.1016/j.athoracsur.2016.01.105",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c08a902ff8c1d566b9e6bb6f1ebee4404646965233d06f2b23b451ec2279b6fe",
+      "bytes": 704,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cardiac-ad2016-calib.json",
+      "url": "https://doi.org/10.1016/j.athoracsur.2016.01.105",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "ead140c247696e151f3bf186a6c4c2960b7dfa67f901d402c2e8df203d201726",
+      "bytes": 2389,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-kpsc-pce-prevent.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074788/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "4e016721649ef8ab95815eb09d135b6822205ab2ca67dfc329aaef273f54b29b",
+      "bytes": 839,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-kpsc-pce-prevent.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074788/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f885edd6dcca363316de37bc41edfbd582d843c5972d3431b7f800ee2302a0c4",
+      "bytes": 1858,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-qr4-england-women40.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "665a4dbc80b97c0f6135b54b209afd777b4adf37aef2a9377ab4f6fa85e9b343",
+      "bytes": 730,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-qr4-england-women40.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e8e369ed079f9ed569f420925e1929b9cea2f0bab1736b0750a5d9ed3732b318",
+      "bytes": 1983,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-qrisk3-qr4-england-women.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0547000bbbaf7e981f31dcc721f8ec0e41126848ed1ebf00af87b0bb45253455",
+      "bytes": 514,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-qrisk3-qr4-england-women.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a228ed3b271bb581779358552b47a6a275e9258671b4de1b0fadabcb6033af22",
+      "bytes": 1773,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-thin-men.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "da31aa8af0ad5adc411297f6e729b651d01d88f2d912e15445327fbb538c32b3",
+      "bytes": 699,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-thin-men.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f13354290269baaf57ce04be36c6e0e21874c966b5cf733aa3181167c3d79b4f",
+      "bytes": 2012,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-thin-women.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c86534808509c7e20e061e75fc0403a6e3c5276d620a9dff29fa934fa13db3ab",
+      "bytes": 706,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-cvd-thin-women.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "9b7ecf5f7ee0480dd32260975b9c8a43f6c61e2364d17b6394934819df547ff1",
+      "bytes": 2019,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-ehrshot-mean14-best.csv",
+      "url": "https://arxiv.org/abs/2412.16178v1",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "87ad07135632292c47e404c69802b64a5b0310e3d5af7827cf6bd6af7e62d280",
+      "bytes": 614,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-ehrshot-mean14-best.json",
+      "url": "https://arxiv.org/abs/2412.16178v1",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c4660d5abcc5188bd9ccb41d4782c48b4a9c85b6cc7ed515f12b8fe7434b1095",
+      "bytes": 1955,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-ehrshot-operational-all.csv",
+      "url": "https://arxiv.org/abs/2502.17403v6",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b3db9805036bcc12875fc239b62797bf1283daec93a8d07449e8ed84cc08d9b3",
+      "bytes": 3998,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-ehrshot-operational-all.json",
+      "url": "https://arxiv.org/abs/2502.17403v6",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "5c12f075553a9bebe7afd64e5be69875f1bc794b3c2ee1eafe09def12696db77",
+      "bytes": 2983,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-ehrshot-rerun-2026.csv",
+      "url": "https://arxiv.org/abs/2611.41419v1",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "9a93e9aedaab42e7cac5fddbbd8b421b20a45d2fd37828cd9640b077f0250e22",
+      "bytes": 3889,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-ehrshot-rerun-2026.json",
+      "url": "https://arxiv.org/abs/2611.41419v1",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "683ca8b5570be92b5435fc1d1fede1850907898b8269bb017f974f529511556a",
+      "bytes": 2056,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-euroscore-drift-calib.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3655624/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "d9b6e25af74bfe1cf8690e65a86ee766f412bdcb7dc68a4c64e9a34431dba7d3",
+      "bytes": 521,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-euroscore-drift-calib.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3655624/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "36340aefb8dadfef5ae956af6805cefa016c82f0fb6a7e2ae90a9061c2ef3740",
+      "bytes": 2024,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-ews-pimentel2019.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6995996/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "cd5b8b99fc143edce211ea5315cc02730cf480b549d2ccad192c3e7900f35e30",
+      "bytes": 492,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-ews-pimentel2019.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6995996/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "bc454feef5b1418beb8621e40e0f500356bfc90b0a20738d419af87c086655e7",
+      "bytes": 1841,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-icu-keegan2012-auroc.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "d45628ed76a69f2bd47c33fb004cc9e94af173de435ca6a307fd90f060974e1d",
+      "bytes": 885,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-icu-keegan2012-auroc.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "30cff15558de60729b10d2fe99a638b22b541ebd283106238148f6fd116dfd0b",
+      "bytes": 1968,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-icu-keegan2012-brier.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "322adedab4b1f7a76d22434e523ba740f3229812d9a135dccbc9f380114a97e6",
+      "bytes": 805,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-icu-keegan2012-brier.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "12dc8cf6ee83cf69eba44ca8b2624e235f1e81e787f048bdcd925ea192a6fe79",
+      "bytes": 1947,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-icu-kuzniewicz2008-auroc.csv",
+      "url": "https://doi.org/10.1378/chest.07-3061",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "880a137c5876054af4ac301c4de54e939df4bd329cba2b66e18a929783bc505e",
+      "bytes": 562,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-icu-kuzniewicz2008-auroc.json",
+      "url": "https://doi.org/10.1378/chest.07-3061",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "e4ad6c8178bc40020cf1cb219fcf3064d5894e6e08f79a027aba71636e3f0c11",
+      "bytes": 1820,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-liver-meld-kim2021.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "1983fcaaba230a4a82ec352391cd2331845834dc79a9ec7e33d5cbd710e62c67",
+      "bytes": 511,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-liver-meld-kim2021.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "cc48ffdcc9041deca055fb4f610a8c90531db5752cc37f410fc54a68a6adfcef",
+      "bytes": 1826,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-mimic3-ihm-all.csv",
+      "url": "https://arxiv.org/abs/1703.07771",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "7af60901593b51fc1328a5a8927fb0fbc472987221b2553b0be82526d1e6c5eb",
+      "bytes": 5051,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-mimic3-ihm-all.json",
+      "url": "https://arxiv.org/abs/1703.07771",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "2214ef4914574856bce850638934222c2b346863fb7fc2dc53dd4f6b432bd9e2",
+      "bytes": 3049,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-mimic3-ihm-best.csv",
+      "url": "https://arxiv.org/abs/1703.07771",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "4e588a6d42a08e9e1e94b74d40050b2161cf169e334ee80aeca746d6df78a27a",
+      "bytes": 1614,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-mimic3-ihm-best.json",
+      "url": "https://arxiv.org/abs/1703.07771",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c86e4f7eeb44436c588760507272f110fef942b251fa3797aa710fd19f098646",
+      "bytes": 3081,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-physionet2012-auc-all.csv",
+      "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "52c6542350f0e406ba49bd35db711e86ec08deafc1a5a308361dd486ea13c04f",
+      "bytes": 6212,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-physionet2012-auc-all.json",
+      "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "14d2b596deb223c235d6525ac936130dec22d8fa4b6fa4d9ab1740f88786f19d",
+      "bytes": 2626,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-physionet2012-auc-best.csv",
+      "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3b6d18778c094042926260cac93fd98c1d4b970ea0919e1e386f0c9f459b436f",
+      "bytes": 1391,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-physionet2012-auc-best.json",
+      "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0ae9f880639de2d890b72456a815d05d2087bb1db9821c02e0c3f4d5e9738d5e",
+      "bytes": 2340,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-physionet2012-rerun-2026.csv",
+      "url": "https://arxiv.org/abs/2608.10969v1",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0a9cf581d40f4ed7552f2e4f11f4e206f4e8e909d77664c7b11d068e4e89aefc",
+      "bytes": 4154,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-physionet2012-rerun-2026.json",
+      "url": "https://arxiv.org/abs/2608.10969v1",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "7a9c41359c4c1f3467640601d3b0cf77e8fa87d1027c2a834f473a04d0d618ef",
+      "bytes": 2072,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-sepsis-raith-icu.csv",
+      "url": "https://doi.org/10.1001/jama.2016.20328",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "9806eef247397e3d9aa18d9b4828e4f9e3fb0cb7b6eb0ead5165f257bf8f0f91",
+      "bytes": 637,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-sepsis-raith-icu.json",
+      "url": "https://doi.org/10.1001/jama.2016.20328",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "655b11ffb23058022a44fd33808c55a0fe25c0a91e1ee16f4e59ac68304e0e58",
+      "bytes": 1691,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-sepsis-seymour-icu.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "5ff690de3036bf97f7d7482ad75792dc760425a4155a96e615b44a291b802ce2",
+      "bytes": 804,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-sepsis-seymour-icu.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "0566afa7bdd658085b4797e3991b60448645f7405872773283211623fe6ddc88",
+      "bytes": 1992,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-sepsis-seymour-nonicu.csv",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "5da22a5248119a31e3baf770865c9de04285bfb3cef943d5e55b81f710512599",
+      "bytes": 813,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/med-sepsis-seymour-nonicu.json",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "fc7efb144429efcdde4c68a44a153c59be068a91598aac551827593f08ef04c9",
+      "bytes": 2021,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-football-closing-brier.csv",
+      "url": "https://www.football-data.co.uk/data.php",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "bccf5da206f4729046320d4decb87d9e89a67ef35f05c63fe7b934d9ea73858b",
+      "bytes": 4797,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-football-closing-brier.json",
+      "url": "https://www.football-data.co.uk/data.php",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a4494adb03432e68a4bb8ccdd77c6d2a920e14a9bec45c38f58a39a08ad71aaa",
+      "bytes": 2307,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-football-odds-brier.csv",
+      "url": "https://www.football-data.co.uk/data.php",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "a082b5761fbc618397ebf41127b49c88c8caac7808870212a6620e774feba8ba",
+      "bytes": 8426,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-football-odds-brier.json",
+      "url": "https://www.football-data.co.uk/data.php",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "427c750cca857364751c9fb044e86d39da46fa48f211bddfe35cceb152289845",
+      "bytes": 2907,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-nba-brier.csv",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/nba-elo",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "8d130171abbd414ed0cf7347b086f71fa753a00efabc892a69da170f21643387",
+      "bytes": 35885,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-nba-brier.json",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/nba-elo",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "d66392da821f9d49650ba3498215479d7353685aa589c00605cd3360a3347ebc",
+      "bytes": 2242,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-nfl-brier.csv",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/nfl-elo",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "4d5b6594648eebca068af1cd2ded33f1a57d46eac4c07f21f0e534125b2a1e2b",
+      "bytes": 49164,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-nfl-brier.json",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/nfl-elo",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "3b7e1950549e079eba7b36ff5ab03a90ff819bd156276f0e08fe32bb1df2e3d8",
+      "bytes": 2674,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-spi-brier.csv",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/soccer-spi",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "674b815b2d45d4dc2470c0cab0286a46840e5245bfbf9c87c691f4654aaf91a8",
+      "bytes": 2614,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/sport-spi-brier.json",
+      "url": "https://github.com/fivethirtyeight/data/tree/master/soccer-spi",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "df79c4dade06c0babb7a21d250db649b3c0c5896e18723732805590fbecedbe2",
+      "bytes": 2056,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-ecmwf-acc-d10.csv",
+      "url": "https://wmolcdnv.ecmwf.int/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "ab4df4ef8a7338270bc2559fae623d45e5d7cf779bf5c1a43b096727aee3ce58",
+      "bytes": 4867,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-ecmwf-acc-d10.json",
+      "url": "https://wmolcdnv.ecmwf.int/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "95406877740e14cd3b3b51eb3ecacd363c4138758beaaa843b62e03882cea869",
+      "bytes": 6805,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-ecmwf-acc-d3.csv",
+      "url": "https://wmolcdnv.ecmwf.int/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "ef5d713ac33446ae53e3d51ad5bf0db84a1820964aa77da74d683ccc0d8d2db4",
+      "bytes": 4854,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-ecmwf-acc-d3.json",
+      "url": "https://wmolcdnv.ecmwf.int/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "fe1cd6146fdddaeaa6211fe77409b48d8075dac4f5bf9cead1d1bb164af58536",
+      "bytes": 6799,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-ecmwf-acc-d5.csv",
+      "url": "https://wmolcdnv.ecmwf.int/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b5746c5bd62120191c2a526382e3199c1c68df4a40eb048ef65476eff63b6dfc",
+      "bytes": 4867,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-ecmwf-acc-d5.json",
+      "url": "https://wmolcdnv.ecmwf.int/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "99faaa2c4fa7bee3edb7254b4c7050f066342a6f171b684b3756379523b53f37",
+      "bytes": 6800,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-ecmwf-acc-d7.csv",
+      "url": "https://wmolcdnv.ecmwf.int/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "f56299de22a284a29247f84475b94496947484653369546effb6822364e92c13",
+      "bytes": 4868,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-ecmwf-acc-d7.json",
+      "url": "https://wmolcdnv.ecmwf.int/",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "80f2ce8ef5ea295816fc1d80bcf1bc05174ffe4868e4211396d626a4b0b9d012",
+      "bytes": 6800,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-intensity-120h.csv",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "77ca16b8e620bdc6251de73cef967f06a9c2db21971d81eb92591d1a74ad0f04",
+      "bytes": 4691,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-intensity-120h.json",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "c2b9e7ae7f7884cc63c20e1b34293611ae054ad7927ff189cddf9e0d1c4c17df",
+      "bytes": 2537,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-intensity-24h.csv",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "5fd6c4a24b0a818cc39c19af69d32881b26f5c825ca42551ee1a9b0e81c7da4a",
+      "bytes": 6361,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-intensity-24h.json",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "be221fed98ab42f67f64c90085a542ccf704286a6782f945d691de951ce359b4",
+      "bytes": 2730,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-intensity-48h.csv",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "24c84c9bec137464861486d535a084b1b8799fd2fef8e5c00d4e441c8e73331b",
+      "bytes": 6378,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-intensity-48h.json",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "ffaf1825f5549223ff64c147228d022590866ee0b4a84f9628d2e026238197eb",
+      "bytes": 2580,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-intensity-72h.csv",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b0f32e1744d1a31a95cfb0af0cd62994e5c1dd996a551ee7cbeb715c6893916a",
+      "bytes": 6378,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-intensity-72h.json",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "bf6298baf7855cc1e6f90f762764bf63cd8e67497866a46add2a86a596b23286",
+      "bytes": 2549,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-track-120h.csv",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "d3d6283a5e5cc8b29fccad8f8f47401ede78834d3cd74a83584cfa2f1296773e",
+      "bytes": 4864,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-track-120h.json",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "6ecc67cf4b61e1caf8b365f52dcef2160135e23b09385a8791a190727a6eda71",
+      "bytes": 2523,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-track-24h.csv",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "156e655939b0ab96dbe85e8fd0a3e096e488a85673c86f0c8db358173bbbfda6",
+      "bytes": 10067,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-track-24h.json",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b92d7d5a576d4e6f64a3e2277bdea56f49eebe1e52cf9df88a708648a12cbbdb",
+      "bytes": 2646,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-track-48h.csv",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "84bbee55cf316d1bb7abca2fc4de835d18b6e55336ef62250352a027f059d52f",
+      "bytes": 10078,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-track-48h.json",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "b250a81154bc5ea096fa0894f0d07123fa17d0ff8d2443ca4eaa4b98b7bfa13d",
+      "bytes": 2512,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-track-72h.csv",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "bdd1bf931af7cdb0098e9ce46048de1c47c263d3135aa5d4b6b6ebcaec440148",
+      "bytes": 10080,
+      "content_type": "text/csv",
+      "notes": "Dated values compiled from the publisher's verification reports; every row carries its own source_url. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "skill/wx-nhc-track-72h.json",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "94c1a6bf42ff1f30ecca200d69a6dff4377ffb2e6e3157032c8c6cac02577c82",
+      "bytes": 2482,
+      "content_type": "application/json",
+      "notes": "Series metadata: definition, lead, caveats and the full list of upstream links. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "curation.json",
+      "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill/sources",
+      "retrieved_at": "2026-12-04T00:00:00Z",
+      "sha256": "549711731b63db843f0446422c8cbb79f22d5e1921be248fad10b06ef42d6469",
+      "bytes": 10152,
+      "content_type": "application/json",
+      "notes": "Per-series curation overrides (trend quality, fit window, forecaster type, skips). Written for this compilation, not an upstream file."
     }
   ]
 }

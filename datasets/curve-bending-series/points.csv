@@ -1045,7 +1045,7 @@ algorithms-enwik9,optimization,primary,2024-09-03,2024.6735,110.793,confirmed,
 algorithms-enwik9,optimization,primary,2026-06-25,2026.4819,109.672,confirmed,
 algorithms-enwik9,optimization,primary,2026-07-18,2026.5448,108.522,confirmed,
 algorithms-enwik9,optimization,primary,2026-07-23,2026.5585,100.425,confirmed,
-algorithms-enwik9,optimization,primary,2026-09-13,2026.7009,99.3124,unconfirmed,Tentative / unconfirmed record (upstream ai-discovery-data)
+algorithms-enwik9,optimization,primary,2026-09-13,2026.7009,99.3124,unconfirmed,Tentative / unconfirmed record (tentative entry in the ledger)
 algorithms-enwik9,optimization,primary,2026-12-03,2026.923,93.389,unconfirmed,"Hutter Prize enwik9 (unconfirmed / pending prize award): Dec 3, 2026 certified 1 GB enwik9 compression record (93,388,956 bytes), improving ~7% over the standing 100.42 MB awarded record."
 algorithms-enwik9,optimization,primary,2026-12-06,2026.932,93.2727,unconfirmed,"Hutter Prize enwik9 (unconfirmed / pending air-gapped verification): Zo Computer autonomous agent swarm Shot #6 compressed 1 GB enwik9 to 93,272,675 bytes (<10 GiB RAM, 38.6h); standalone decompression & air-gapped verification pending."
 algorithms-cifar10,optimization,primary,2022-12-28,2022.9911,18.1,confirmed,

@@ -1,0 +1,334 @@
+> Transcription and coding notes carried over with this ledger. Figures, `check.py`, `figure.py` and `chart_spec.py` named below were not carried over; the counting step here is `series.py`.
+
+# FrontierMath Open Problems
+
+- **Domain:** mathematics
+- **Role:** discovery series
+- **Metric:** dated solution events on Epoch AI's pool of open research problems, placed by curator-assigned notability tier
+- **Coverage:** benchmark announced 2026-02-26; pages read 2026-12-05, with recorded solves from 2026-03-23 to 2026-10-06
+- **Data:** [`frontiermath-open-problems.csv`](frontiermath-open-problems.csv), [`frontiermath-open-solutions.csv`](frontiermath-open-solutions.csv)
+- **Upstream:** <https://epoch.ai/frontiermath/open-problems>
+- **Verdict:** too early — 10 dated solves between 2026-03-23 and 2026-10-06; the pool was announced 2026-02-26 and no prior-year rate exists
+
+![Dated solution events by notability tier, with the surviving pool per tier.](discovery-math-frontiermath-open.png)
+
+## Definition
+
+FrontierMath: Open Problems is Epoch AI's pool of unsolved research
+mathematics, announced in late February 2026 [@epoch2026openproblems]. The
+site's front page states the selection:
+
+> "A collection of unsolved mathematics problems that have resisted serious
+> attempts by professional mathematicians."
+> — Epoch AI, FrontierMath: Open Problems front page, read 2026-08-14 [@epoch2026openproblems]
+
+Computational verification is an admission criterion:
+
+> "Problems are only included if their solutions can be verified
+> computationally. This lets us evaluate AI systems at scale without
+> requiring humans to read AI-generated proofs each time."
+> — Epoch AI, FrontierMath: Open Problems FAQ, read 2026-08-14 [@epoch2026openproblems]
+
+Each problem carries an editorial notability tier — moderately interesting,
+solid result, major advance, breakthrough. The FAQ defines the lowest tier's
+floor:
+
+> "Moderately Interesting: The problem was posed at least 10 years ago and
+> has been worked on by at least two independent teams of mathematicians. It
+> has connections to broader questions, but is not a priority for any large
+> research program."
+> — Epoch AI, FrontierMath: Open Problems FAQ, read 2026-08-14 [@epoch2026openproblems]
+
+A "discovery" in this series is a problem page moving to a solved status:
+solved by AI, solved by humans and AI together, or solved by humans. Epoch
+added the joint "Solved (human + AI)" status in autumn 2026 and moved three
+earlier solves into it (see the register); this folder keeps it as its own
+category rather than folding it into either side. Solve dates come from the pages'
+solution-update prose and Epoch's announcement posts: the ramsey-hypergraphs
+row is dated by the announcement post because its page states no solve date,
+the hadamard row by the day of the public report its page links, and the
+withdrawn explicit-deformations row and the genus-2-rational-points row
+carry no date. The pool is edited as
+events arrive: problems are added, retired after solves, and in one case
+withdrawn.
+
+## Facts
+
+- **pages:** 54 problem pages in the sitemap read of 2026-12-05; 7 marked solved by AI, 5 by humans and AI together, 0 by humans, 42 unsolved
+- **tiers:** 23 moderately interesting · 20 solid result · 6 major advance · 4 breakthrough; 1 withdrawn page badged Novel example
+- **events:** 12 recorded solves; 10 carry a date, running 2026-03-23 to 2026-10-06
+- **placement:** 7 solves in moderately interesting, 2 in solid result, 1 on the Novel-example page; 1 in major advance and 1 in breakthrough
+- **front-page tally:** AI solves of 3/22, 1/18, 0/6 and 0/3 across the four tiers, under the headline "Recently expanded to 50 problems", read 2026-08-14
+
+The front-page tally differs from the page-by-page sitemap read the CSVs
+vendor, consistent with recent additions, retirement of solved rows from
+the active pool, and the withdrawal. The
+[Erdős catalogue](../math-erdos/README.md) records the same
+one-stock-several-counts pattern on its corpus.
+
+The collection-wide [cumulative index](../../CUMULATIVE.md) redraws the ten
+dated events as a running count:
+
+![Cumulative dated solution events.](cumulative-math-frontiermath-open.png)
+
+### ramsey-hypergraphs — A Ramsey-style Problem on Hypergraphs
+- **event:** solved_ai
+- **date:** 2026-03-23
+- **system:** GPT-5.4 Pro
+- **elicited by:** Kevin Barreto and Liam Price
+- **tier:** Moderately interesting
+- **notes:** First AI solve on the benchmark; confirmed by problem contributor Will Brian; dated by Epoch's announcement since the page states no solve date
+
+> "This problem has been solved! A solution was first elicited by Kevin
+> Barreto and Liam Price, using GPT-5.4 Pro. This solution was confirmed by
+> problem contributor Will Brian, and will be written up for publication."
+> — Epoch AI, ramsey-hypergraphs problem page, read 2026-08-14 [@epoch2026openproblems]
+
+### explicit-deformations — Explicit Deformations of Algebras
+- **event:** solved_ai
+- **date:**
+- **system:** GPT-5.2 Pro
+- **elicited by:** David Turturean
+- **tier:** Novel example
+
+> "The solution was generated by GPT-5.2 Pro running in a harness developed
+> by David Turturean."
+> — Epoch AI, explicit-deformations problem page, read 2026-08-14 [@epoch2026openproblems]
+
+> "Update (2026-03-12): We have determined that any solution to this problem
+> would not meet our bar of being a publishable result in its own right. As
+> a result, we have removed the problem from the benchmark."
+> — Epoch AI, explicit-deformations problem page, read 2026-08-14 [@epoch2026openproblems]
+
+### q2-absolute-galois — A Presentation of the Absolute Galois Group of \(\mathbb{Q}_2\)
+- **event:** solved_ai
+- **date:** 2026-06-09
+- **system:** Claude Fable 5
+- **elicited by:** David Roe
+- **tier:** Solid result
+- **notes:** GPT-5.5 Pro independently reproduced the solution on 2026-06-24 in a harness by David Turturean; write-up by Roe and Turturean
+
+> "Progress Update (2026-07-06): Multiple AI systems have now generated
+> solutions that are accepted by the verifier for this problem. The first
+> solution we were made aware of was generated by Claude Fable 5, elicited
+> by problem contributor David Roe on 2026-06-09."
+> — Epoch AI, q2-absolute-galois problem page, read 2026-08-14 [@epoch2026openproblems]
+
+### superpermutations — Short Superpermutations over 8, 9, and 10
+- **event:** solved_ai
+- **date:** 2026-07-26
+- **system:** GPT-5.6 Sol
+- **elicited by:** William Echols
+- **tier:** Moderately interesting
+- **notes:** Building on Uku Raudvere's same-day n=8 post; verified in Epoch pre-release testing 2026-07-27 and recorded solved on release
+
+> "Since the superpermutations problem appears to have been solved by AI
+> after we accepted the problem into the benchmark, we are recording this
+> problem as solved on release."
+> — Epoch AI, superpermutations problem page, read 2026-08-14 [@epoch2026openproblems]
+
+### genus-2-jacobian-torsion — A Genus 2 Curve over the Rationals with a Rational Torsion Point of Prime Order at Least 31
+- **event:** solved_ai
+- **date:** 2026-07-30
+- **system:** GPT-5.6 Sol
+- **elicited by:** Epoch pre-release test
+- **tier:** Moderately interesting
+- **notes:** Found an existing curve of Costa and Keller by literature search; recorded solved on release with order 37 set as the next target
+
+> "In this instance, the solution to the problem was latent in the existing
+> literature: the curve, which is part of a substantial project to create a
+> dataset of curves, is in a public database, and would have been recognized
+> as a solution had someone checked its torsion subgroup."
+> — Epoch AI, genus-2-jacobian-torsion problem page, read 2026-08-14 [@epoch2026openproblems]
+
+### inverse-galois — The Inverse Galois Problem for the Mathieu Group \(M_{23}\)
+- **event:** solved_human_ai
+- **date:** 2026-08-11
+- **system:** Claude Fable 5, Claude Opus 4.8, ChatGPT 5.6 Sol
+- **elicited by:** Huang et al.
+- **tier:** Solid result
+- **notes:** Scored human at first, since the authors say no sharp line can be drawn between AI's and their own ideas; Epoch moved it to its new human + AI status, read at the 2026-12-05 refetch, because the authors' comments make the AI instrumental
+
+> "We hold a high bar for considering a problem “solved by AI”, in
+> particular requiring that the core ideas of the solution be unambiguously
+> contributed by AI."
+> — Epoch AI, inverse-galois problem page, read 2026-08-14 [@epoch2026openproblems]
+
+> "The boundaries between the human- and AI-contributed reasoning are not
+> clear. Probably, it would be practically impossible to draw a sharp line."
+> — author of the \(M_{23}\) solution, quoted on Epoch AI's inverse-galois problem page, read 2026-08-14 [@epoch2026openproblems]
+
+> "Since comments from the authors make it clear that AI was instrumental in
+> solving this problem, we have updated its status with this new label."
+> — Epoch AI, inverse-galois problem page, read 2026-12-05 [@epoch2026openproblems]
+
+### hadamard — Hadamard Matrix of Order 668
+- **event:** solved_human_ai
+- **date:** 2026-08-12
+- **system:** Claude
+- **elicited by:** Levent Alpöge and a team of three humans
+- **tier:** Moderately interesting
+- **notes:** Provisionally marked solved by AI at first; the page's status chip reads Solved (human + AI) at the 2026-12-05 refetch while its prose still says solved by AI; the construction encodes Hadamard matrices of all previously unknown admissible orders up to 2000
+
+> "We have provisionally marked the problem as being solved by AI, though
+> will revise this if further reports from the team indicate that humans
+> contributed significantly to the core mathematical ideas."
+> — Epoch AI, hadamard problem page, read 2026-08-14 [@epoch2026openproblems]
+
+At the 2026-12-05 read the page's status chip says Solved (human + AI) but
+this sentence still stands unrevised; the ledger follows the chip.
+
+### elliptic-curve-rank — Elliptic Curves over \(\mathbb{Q}\) of Large Rank
+- **event:** solved_human_ai
+- **date:** 2026-08-20
+- **system:** Claude
+- **elicited by:** Levent Alpöge and Ava Howell
+- **tier:** Moderately interesting
+- **notes:** The problem asked for rank at least 30; ICARM leaderboard curve #273 reached it on 2026-08-20 credited to Claude with Alpöge and Howell in the submitting account's commentary; self-reported with no paper as of the 2026-09-14 refetch; the same team posted a rank ≥ 31 curve on 2026-08-23; recoded from solved by AI to Solved (human + AI) on the page's status chip at the 2026-12-05 refetch, with the page prose unchanged
+
+The same event is this collection's
+[elliptic-curve rank record](../math-elliptic-rank/README.md), where the
+submission history, the leaderboard rows and the self-reported status of
+the credit are documented in full.
+
+### committee-election — The Core in Approval-Based Committee Elections
+- **event:** solved_human_ai
+- **date:** 2026-09-10
+- **system:** GPT-6 Astra
+- **elicited by:** Patrick Becker, Matthias Greger and Dominik Peters
+- **tier:** Major advance
+- **notes:** Dated by arXiv 2609.11912 v1; the authors credit the main idea and proof to GPT-6 Astra over a long interactive session, and Epoch scores it human + AI because Astra could not solve it from a simple prompt; the proof shows the core is never empty, so the problem as posed had no solution and Epoch marks it solved by policy
+
+> "The authors attribute the primary idea and proof to GPT-6 Astra and a
+> “lengthy interactive session”."
+> — Epoch AI, committee-election problem page, read 2026-12-05 [@epoch2026openproblems]
+
+### apery-irrationality — Apéry-Style Irrationality Proofs via Linear Recurrences
+- **event:** solved_human_ai
+- **date:** 2026-09-17
+- **system:**
+- **elicited by:** Aabir Fauzan
+- **tier:** Breakthrough
+- **notes:** ζ(5) irrational, dated by the Zenodo preprint of 2026-09-17 with a complete Lean formalization; not Apéry-style but marked solved by policy; Epoch scores it human + AI without naming a system; OpenAI's internal model separately proved Catalan's constant irrational, another target, in its release of 2026-10-06
+
+> "We believe this solution meets our criteria for being marked as “human +
+> AI”, and will update if more information becomes available."
+> — Epoch AI, apery-irrationality problem page, read 2026-12-05 [@epoch2026openproblems]
+
+### large-mahler-measure — Littlewood Polynomials with Large Normalized Mahler Measure
+- **event:** solved_ai
+- **date:** 2026-10-06
+- **system:** internal OpenAI model
+- **elicited by:** OpenAI
+- **tier:** Moderately interesting
+- **notes:** Dated by OpenAI's release of hundreds of mathematics results on 2026-10-06; its preprint proves ultraflat real Littlewood polynomials exist, which gives normalized Mahler measure arbitrarily close to one
+
+> "Therefore, we are marking this problem as solved by AI."
+> — Epoch AI, large-mahler-measure problem page, read 2026-12-05 [@epoch2026openproblems]
+
+### genus-2-rational-points — Many Rational Points on a Genus-2 Curve
+- **event:** solved_ai
+- **date:**
+- **system:**
+- **elicited by:**
+- **tier:** Moderately interesting
+- **notes:** Marked Solved (AI) at the 2026-09-14 refetch; no public announcement or credited system found as of 2026-09-15 and no new rational-points record beyond Elkies–Stoll's 642 located; the problem page is unreachable from this environment and the entry awaits detail
+
+## Method
+
+[`fetch.py`](fetch.py) reads the site's sitemap, fetches each problem page,
+and rebuilds [`frontiermath-open-problems.csv`](frontiermath-open-problems.csv)
+from the server-rendered status chip, field chip, task-type chips and
+notability badge; an unrecognised status is a hard failure rather than a
+guessed category.
+[`frontiermath-open-solutions.csv`](frontiermath-open-solutions.csv) is
+hand-transcribed from the pages' solution-update prose and Epoch's
+announcement posts, because the dates, systems and elicitors of each solve
+are stated only in prose. [`check.py`](check.py) cross-checks the two
+ledgers — every solved status in the page ledger must have an event row and
+vice versa — and recomputes the fact lines and register entries, so a
+refetch that flips a status without the event ledger being reviewed fails
+the folder rather than passing silently.
+
+[`figure.py`](figure.py) places each dated event at its date and tier lane,
+and beside the timeline draws the whole pool as one stacked bar per tier —
+open, solved by AI, solved by humans and AI together (purple), solved by
+humans — with each bar's label stating how
+much of the tier remains unsolved. Undated solves — the withdrawn explicit-deformations page and the
+genus-2-rational-points page — are stated in a corner note rather than
+drawn.
+It also draws the cumulative count of dated solves for
+[CUMULATIVE.md](../../CUMULATIVE.md).
+
+## Limitations
+
+- **no baseline.** The pool is six months old and there is no pre-2026
+  series; no rate comparison against earlier years is possible.
+- **machine-checkable selection.** Computational verification is an
+  admission criterion, and the FAQ states the resulting bias:
+
+  > "Does the verifiability constraint introduce a bias to the kinds of
+  > math represented here? Yes. The problems have a constructive bent,
+  > asking for concrete mathematical objects or algorithms."
+  > — Epoch AI, FrontierMath: Open Problems FAQ, read 2026-08-14 [@epoch2026openproblems]
+
+- **moving denominator.** Problems are added, retired on solving, and in
+  one case withdrawn; the front-page tally and the sitemap disagree, and
+  this folder's page count is one day's read of a moving pool.
+- **solve dates are announcement dates.** Pre-release solves are dated by
+  when Epoch tested or announced them, and the 2026-09 and 2026-10 solves by
+  their preprints or OpenAI's release, not when a model first produced the
+  answer; two solves have no recoverable date at all.
+- **the AI/human line is an editorial call, and it moves.** Epoch's
+  "human + AI" status arrived after the fact and recoded three solves: the
+  inverse-galois solve (scored human) and the hadamard and
+  elliptic-curve-rank solves (scored AI). On the last two the page prose
+  still says solved by AI; this folder follows the status chip. The
+  apery-irrationality solve is scored human + AI with no system named.
+- **tier denominators are small.** The top two tiers hold 6 and 4 rows, so
+  tier-level shares rest on single-digit denominators.
+- **solved off-target.** Two of the new solves do not answer the problem as
+  posed: the committee-election proof shows the instance sought cannot
+  exist, and the ζ(5) proof is not Apéry-style. Epoch marks both solved by
+  policy.
+
+## AI attribution
+
+7 of the 12 recorded solves are credited to AI systems alone and 5 to humans and AI together in the event ledger.
+Credited to AI alone: GPT-5.4 Pro (ramsey-hypergraphs), Claude Fable 5
+(q2-absolute-galois), GPT-5.6 Sol (superpermutations and
+genus-2-jacobian-torsion), an internal OpenAI model
+(large-mahler-measure, from OpenAI's release of 2026-10-06), one solve on
+the withdrawn explicit-deformations page for which the event ledger
+records no date, and the genus-2-rational-points solve, marked Solved (AI)
+at the 2026-09-14 refetch with no public detail found yet
+[@epoch2026openproblems]. Credited to humans and AI together: Claude with
+two human teams (hadamard and elliptic-curve-rank), Claude Fable 5,
+Claude Opus 4.8 and ChatGPT 5.6 Sol with Huang et al. (inverse-galois),
+GPT-6 Astra with Becker, Greger and Peters (committee-election, the first
+major-advance solve), and an unnamed system with Aabir Fauzan
+(apery-irrationality, the first breakthrough-tier solve: ζ(5) is
+irrational). The genus-2-jacobian-torsion solve is a literature-search
+result: the page states the solving curve was already in a public database
+(quoted above). Both top-tier solves are joint; no solve credited to AI
+alone sits above the solid-result tier as of the 2026-12-05 read.
+
+## Sources
+
+- [@epoch2026openproblems] — the pool, its criteria, every status and tier
+  in the page ledger, and the solution-update prose quoted in the register.
+- [@arxiv2026horizonmath] — a second 2026 benchmark whose design states
+  that discovery is hard while "verification is computationally efficient
+  and simple" (its bibliography note); cited as the contemporaneous
+  instance of the same admission criterion.
+- [@erdosproblems2026wiki] — the AI-contribution record on the neighbouring
+  Erdős corpus, frozen 2026-06-30.
+- [@tao2026interview] — the 2026-03-20 interview quoted in
+  [math-erdos](../math-erdos/README.md) on catalogue-scale solve counts.
+- Ledgers over related corpora: the
+  [Erdős catalogue](../math-erdos/README.md), the
+  [Erdős top-10](../math-erdos-top10/README.md),
+  [Ben Green's list](../math-green/README.md) — two of this pool's rows
+  (no-three-in-line, Chowla's cosine problem) appear on Green's list — and
+  the [Smale ledger](../math-smale/README.md), another list scored one
+  status event at a time.

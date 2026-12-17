@@ -6,7 +6,7 @@ record (https://curl.se/docs/vuln.json), and writes data.csv: CVEs per
 disclosure quarter, split by whether any FINDER credit carries an AI marker.
 
 The finder-credit classifier reproduces the marker rules of lib/credits.py in
-tecunningham/ai-discovery-data (classify() == "ai", i.e. explicit AI method OR
+datasets/curve-bending-series (classify() == "ai", i.e. explicit AI method OR
 AI-lab/AI-security affiliation; "Claude"/"Codex" only from 2024 on). It is a
 rule over the upstream text, not upstream data, so it lives here as code.
 """

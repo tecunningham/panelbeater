@@ -2,220 +2,390 @@
   "dataset": "curve-bending-series",
   "sources": [
     {
-      "filename": "algorithms-cifar10.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cifar10/cumulative-algorithms-cifar10.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 797,
-      "sha256": "3b011f23d17b20f31ac30929ec8ae83f231032fe6e00689527ea8fe43bbac2d7",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-cifar10)"
+      "filename": "cyber-nvd-disclosed/nvd-by-quarter.csv",
+      "url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "44607127f5980c12743e944c4fb36442eed530c930b913337fb7f80b4dafbcad",
+      "bytes": 865,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-nvd-disclosed/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "algorithms-cvrplib.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cvrplib/cumulative-algorithms-cvrplib.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 1031,
-      "sha256": "b300e1c9f0f1d33fa37f75d7ff6797f93e42496045039e5474c1b69718679aa1",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-cvrplib)"
+      "filename": "cyber-nvd-disclosed/nvd-by-year.csv",
+      "url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "1d6f7fc3ac5f3da13bba8e915e8f0eff1b884db451091627ddeadc599bb2fe62",
+      "bytes": 233,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-nvd-disclosed/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "algorithms-enwik9.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-enwik9/cumulative-algorithms-enwik9.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 1084,
-      "sha256": "a0d32426d64c616aa8c68e521eba93bce1df24ea5c2964771dd4176c457a2af5",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-enwik9)"
+      "filename": "cyber-kev-exploited/kev-by-quarter.csv",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "109fa2dbb07e7ed0df2a467a83b6efc33b2044b2a35dd2bfbc6851cb3ef427b6",
+      "bytes": 744,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-kev-exploited/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "algorithms-gurobi.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-gurobi/cumulative-algorithms-gurobi.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 655,
-      "sha256": "ad2e6e0f202d1e42d02ca2dae082af06c1d7b0c1faa54669aaf87c4f81b8cf55",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-gurobi)"
+      "filename": "cyber-kev-exploited/kev-by-year.csv",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "6e9871569320f6ed73d41297e37ae37fed1eda8b5aa76ece83393a8cb5d505f1",
+      "bytes": 197,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-kev-exploited/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "algorithms-miplib.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-miplib/cumulative-algorithms-miplib.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 1172,
-      "sha256": "aa6e984a81f9734ec84f4c65e39785f18cad7e1ce266024f0d61b8221f749eab",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-miplib)"
+      "filename": "cyber-oss-fuzz/ossfuzz-by-quarter.csv",
+      "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "d5ba5be2bb6e9efa063a82570b3dc258f2b55feca8a188f1e7ebcc6e9fc66bcf",
+      "bytes": 484,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-oss-fuzz/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "algorithms-stockfish.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-stockfish/cumulative-algorithms-stockfish.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 75681,
-      "sha256": "7e6ee2484a4c7ce6638fd9fd530dd76a50f0f490d7d69657e6f3df3b9ab29d52",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (algorithms-stockfish)"
+      "filename": "cyber-oss-fuzz/ossfuzz-by-year.csv",
+      "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "d7c34743cfb596a66b2e878c8242dd6734beee2fe72d0e5698d1a2002ca76fe8",
+      "bytes": 154,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-oss-fuzz/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "cyber-firefox.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-firefox/cumulative-cyber-firefox.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 1484,
-      "sha256": "c99e918166b793f02aec602828dcccd34048f48417f116da16d1df28eef005df",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-firefox)"
+      "filename": "cyber-openssl/openssl-by-year.csv",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "7a0f2c92a56e5d734180ce616443cadb724d919b9e5adcb3ce834befc8c2a5f7",
+      "bytes": 771,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-openssl/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "cyber-kev-exploited.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-kev-exploited/cumulative-cyber-kev-exploited.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 979,
-      "sha256": "703249136fff8f20103c8e9b5920eb7f610fb33f6515110bc6ee4fcca8026988",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-kev-exploited)"
+      "filename": "cyber-openssl/openssl-cves.csv",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "145aa35b64b3fd1bb47c131b15e8498c1ba874a952795ecd393cd64b547e2ea4",
+      "bytes": 98178,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-openssl/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "cyber-microsoft.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-microsoft/cumulative-cyber-microsoft.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 3672,
-      "sha256": "8429e08d8642e001bde4014405084b9908ead0bcef5c5f42f7b549d9ad83c548",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-microsoft)"
+      "filename": "cyber-openssl/openssl-finders.csv",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "e3da1e7aa957c1644950e699e3c1e29288cb4e8b9bcae100f70b5104087f739d",
+      "bytes": 11734,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-openssl/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "cyber-nvd-disclosed.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-nvd-disclosed/cumulative-cyber-nvd-disclosed.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 1565,
-      "sha256": "bacfaab2c4b3ecdc561f32ead00c71385ec1c0a6baea7072ff80dedf38ca0f3f",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-nvd-disclosed)"
+      "filename": "cyber-firefox/firefox-ai-cves.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "e0a3e88e8fd7413b2ea0e9a1e2ec15305d235dc6bd077944c2dbfeb7072d2c1a",
+      "bytes": 12330,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "cyber-openssl.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-openssl/cumulative-cyber-openssl.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 1985,
-      "sha256": "2dab67edcfdc7f1e10dbaa3f2bb7478271cf54096321df75ca3e3994ad8577e5",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-openssl)"
+      "filename": "cyber-firefox/firefox-by-quarter.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "4441badfe3ddd00b2ab16e4ccedbb870767545c74bdcbc8c99b45359588aa3e5",
+      "bytes": 1118,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "cyber-oss-fuzz.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-oss-fuzz/cumulative-cyber-oss-fuzz.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 1111,
-      "sha256": "b3bec1436716cc3f392ac22dc9262068d1241d17e10d02fe9a55dcf331d42c64",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (cyber-oss-fuzz)"
+      "filename": "cyber-firefox/firefox-by-year.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "b8fe9dc24c48dbd0ccb18f6e69ef7ad9aac091f09c201e79bfc7582ef415a47c",
+      "bytes": 817,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "integer-factorization.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/integer-factorization/cumulative-integer-factorization.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 843,
-      "sha256": "cd89e08433f0a579c562546a33dc558df28c51b59d0da6f210cab6c7e355a5f5",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (integer-factorization)"
+      "filename": "cyber-firefox/firefox-cves.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "dbfc7b1798946671d4c321237ef29e59437a4728658eb54d32e99762bf3c023d",
+      "bytes": 197837,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-alphaevolve-records.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-alphaevolve-records/cumulative-math-alphaevolve-records.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 931,
-      "sha256": "b09f1a4cb8bcb66dcb127b03a7f8aa224e65e696644bc8fc548dc37cfc79bc93",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-alphaevolve-records)"
+      "filename": "cyber-firefox/firefox-finders.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "1a2756b45b3ef8963232500f4aaae7be7831ea83eb3d5a501da89fb286265113",
+      "bytes": 47388,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-frontiermath-open.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-frontiermath-open/cumulative-math-frontiermath-open.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 663,
-      "sha256": "7310301ba1b49abb659199f187f0da4fe51a639c15b4474d7ec1f05c4ca13f0b",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-frontiermath-open)"
+      "filename": "cyber-microsoft/msrc-ai-cves.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "4cdd3b75efaf3e6d4967edabe7396cb31b37390ef2e7ac159494cb19ca49d438",
+      "bytes": 8097,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-microsoft/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-hilbert.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-hilbert/cumulative-math-hilbert.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 723,
-      "sha256": "6de797b0f236743c67a8aa1bb5a34d68fea93a64fa885a70b89af06f68ef8cbc",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-hilbert)"
+      "filename": "cyber-microsoft/msrc-by-month.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "02702c2b0d0a5afba2370877af58b7d9d458df2060279597410cf6e6c78dc171",
+      "bytes": 2597,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-microsoft/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-landau.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-landau/cumulative-math-landau.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 443,
-      "sha256": "bc98c0ae5543d5640c5e1fe77c53965999846bf2c5db6223ae6e30d281560613",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-landau)"
+      "filename": "cyber-microsoft/msrc-cves.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "9e7df0de2033ad73d26f060574a3fc10c90174fd9045c7def6f0a87e0fa5b6a9",
+      "bytes": 451,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-microsoft/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-millennium.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-millennium/cumulative-math-millennium.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 627,
-      "sha256": "3251a25362520d185ce0b434326d4a019f7ad99be5e785c9ea3e6653034446c0",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-millennium)"
+      "filename": "cyber-microsoft/msrc-finders.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "4d7f037f688a7bb2bc2d212c8511c0f09725299b6e8e4398ab63267a3e5dfa27",
+      "bytes": 270890,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-microsoft/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-optimization-constants.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-optimization-constants/cumulative-math-optimization-constants.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 22541,
-      "sha256": "110bc8c7391c53003c06fdd9fe7acc2af9b3ec85d009e3509ea0ff889d5edd04",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-optimization-constants)"
+      "filename": "math-frontiermath-open/frontiermath-open-problems.csv",
+      "url": "https://epoch.ai/frontiermath/open-problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "9159a078b0b0ca3a5e1f65d8db42efc7aac11a2f61a3c80ac389b5677ee26338",
+      "bytes": 10493,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-frontiermath-open/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-smale.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-smale/cumulative-math-smale.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 802,
-      "sha256": "d0b9d407ee0172ba48b2ae31d67440693f36be97a1e5ae0d949f5b2ec5d5d4a4",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-smale)"
+      "filename": "math-frontiermath-open/frontiermath-open-solutions.csv",
+      "url": "https://epoch.ai/frontiermath/open-problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "63f7b89428e8aa4e1ef5010342b5c18f5c496cc96956546bc8391acbea3e51ff",
+      "bytes": 4464,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-frontiermath-open/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-sphere-packing.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sphere-packing/cumulative-math-sphere-packing.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 714,
-      "sha256": "b5dc073965821f606289357ad014807e832d06260a77129d2390281c56e3c709",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-sphere-packing)"
+      "filename": "math-millennium/millennium-problems.csv",
+      "url": "https://www.claymath.org/millennium-problems/",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "8ced7a1be3441ceb8a09fd4d314624a2fe046cd9cfc32f8bc539606bd3047baf",
+      "bytes": 1488,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-millennium/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "math-sums-autoconvolution.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sums-autoconvolution/cumulative-math-sums-autoconvolution.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 862,
-      "sha256": "d4cc03549d635d859e793937d7892e6749ce1ae2210ebc1355047545656e2a37",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (math-sums-autoconvolution)"
+      "filename": "math-hilbert/hilbert-problems.csv",
+      "url": "https://en.wikipedia.org/wiki/Hilbert%27s_problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "559d59635c45c7d77f4b5abb4a310101f550066d93616a74363815c44ae70a42",
+      "bytes": 4386,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-hilbert/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "matrix-omega.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/matrix-omega/cumulative-matrix-omega.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 893,
-      "sha256": "7b64ee9b6fc115e92972aa551eefce115c9dee4ab8f552060e80e90db9e4ad54",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (matrix-omega)"
+      "filename": "math-smale/smale-problems.csv",
+      "url": "https://en.wikipedia.org/wiki/Smale%27s_problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "a1acae31d9f43fcebf7d55c5de6820abb376adae5d1747666a4a901334dc482c",
+      "bytes": 2836,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-smale/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "output-arxiv.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-arxiv/cumulative-output-arxiv.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 15040,
-      "sha256": "bb85c5758023c3ff4ba0d2708c05ade43088a5d4c9a03f7d861abf2a1f1b2e6c",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (output-arxiv)"
+      "filename": "math-landau/landau-problems.csv",
+      "url": "https://en.wikipedia.org/wiki/Landau%27s_problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "c5eaad9b4a22ef2385b417b8d006b3d3ec183ed2b46970b5c9ffb95b2dd4d23a",
+      "bytes": 491,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-landau/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "output-crossref.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-crossref/cumulative-output-crossref.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 938,
-      "sha256": "73e938fd67b4b1fc30992ac9e2696d82770c9e3a975741413ca98c8ec617b7c6",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (output-crossref)"
+      "filename": "math-sphere-packing/sphere-packing-lower-bound-records.csv",
+      "url": "https://arxiv.org/abs/1105.3779",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "f854c478cf002ff05eb8f59428eed88a25ffc415ccd6ad39c1bb4884bb3f0863",
+      "bytes": 1366,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-sphere-packing/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
-      "filename": "output-github-pushes.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-github-pushes/cumulative-output-github-pushes.json",
-      "fetched_at": "2026-12-13T17:59:16Z",
-      "bytes": 1372,
-      "sha256": "441cb49a3bf98551256b55608b318b0f1d6b6987f17abd764c2d3c3d6e6fcee8",
-      "notes": "Primary cumulative series JSON from ai-discovery-data (output-github-pushes)"
+      "filename": "math-sums-autoconvolution/sums-autoconvolution-records.csv",
+      "url": "https://arxiv.org/abs/2511.02864",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "857a9dcee6f0f04a96579caf162f77e709df87db0de70019cddb4c33061b4b22",
+      "bytes": 3479,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-sums-autoconvolution/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "matrix-omega/matrix-multiplication-omega.csv",
+      "url": "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm#Sub-cubic_algorithms",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "563f9e49fb9f8aa91c602f592374fcddbf2e4662cb6cb5caad632e05ffbee770",
+      "bytes": 3274,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in matrix-omega/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-alphaevolve-records/alphaevolve-records.csv",
+      "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "5227f385f25e59de45e104533d7f258cdd5b1273b42af882c27554bcbaf4e34c",
+      "bytes": 22001,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-alphaevolve-records/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-optimization-constants/optimization-constants-ai-review.csv",
+      "url": "https://github.com/teorth/optimizationproblems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "870301b22f89e91064f5c472205f2a31c2eefa8507535410d0d66a1083a4a93d",
+      "bytes": 12035,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-optimization-constants/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-optimization-constants/optimization-constants-bounds.csv",
+      "url": "https://github.com/teorth/optimizationproblems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "ec4cd9165662d753da7302741717d210cb553e419ae9aa6c9c78b27bd3fd4aa9",
+      "bytes": 163347,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-optimization-constants/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-optimization-constants/optimization-constants-by-year.csv",
+      "url": "https://github.com/teorth/optimizationproblems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "2e11ee7018123095864f63ccc71dddea3ed230bb3b6c08831f5a0f96d976d992",
+      "bytes": 3465,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-optimization-constants/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-miplib/miplib-solution-releases.csv",
+      "url": "https://miplib.zib.de/news.html",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "a94ec0879f94de506b7d9e7afe89224dc0f45699416168844a7ec7b0942bfe53",
+      "bytes": 1755,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by algorithms-miplib/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-gurobi/gurobi-milp-speedups.csv",
+      "url": "https://www.gurobi.com/whats-new-gurobi-10-0/",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "584fe93d9ec047417885aca4d785026378c9533ffe24dac79bd716bfd7a6f703",
+      "bytes": 806,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in algorithms-gurobi/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-enwik9/enwik9-records.csv",
+      "url": "https://prize.hutter1.net/",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "a26accc3dd7143ae5c981f71e4aebd9c8a2b26dda8b040f86847c6dd22b8b4b2",
+      "bytes": 1850,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by algorithms-enwik9/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-cifar10/cifar-speedrun-records.csv",
+      "url": "https://github.com/KellerJordan/cifar10-airbench",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "db9c98febf616c850a2b92a20c1d922484df597fc07d64ed3d018c6887567efe",
+      "bytes": 1378,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in algorithms-cifar10/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-stockfish/stockfish-ncm-elo.csv",
+      "url": "https://nextchessmove.com/dev-builds",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "837ea112dd3bd363f4d80c5ac8308e5e05ed17224a06a542c163fad4ce058091",
+      "bytes": 69657,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by algorithms-stockfish/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-cvrplib/cvrplib-x-frontier.csv",
+      "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "1586140e8e29a6d27d65b0ad61a77fcb81f3e18de218fa3cc6cc41bbe4651cac",
+      "bytes": 36604,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by algorithms-cvrplib/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "output-arxiv/arxiv-by-month.csv",
+      "url": "https://arxiv.org/stats/monthly_submissions",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "48e5bb633e57b044144375760d3e2df590ec7c4a694f5bc4117b7f0d373286cf",
+      "bytes": 5622,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by output-arxiv/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "output-arxiv/arxiv-categories-by-month.csv",
+      "url": "https://arxiv.org/stats/monthly_submissions",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "30a37c2227c33fc6aa3e4ac1987cd10a91c7172f80766f832fb97a96c279c31c",
+      "bytes": 926622,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by output-arxiv/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "output-crossref/crossref-dois-by-year.csv",
+      "url": "https://api.crossref.org/works",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "a8e25f606ec7a2f4605ffcfc92aedbbc3a2765ead1cc9601baf65e6931b26154",
+      "bytes": 299,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by output-crossref/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "output-github-pushes/github-innovationgraph-global.csv",
+      "url": "https://github.com/github/innovationgraph",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "6e73707c6a08ef955dbb81ea8c9c6d8edebf55a1570489c763b85030e72746c4",
+      "bytes": 4737,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by output-github-pushes/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "integer-factorization/factoring-records.csv",
+      "url": "https://en.wikipedia.org/wiki/RSA_numbers",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "b323079898052f47aa413a309a13e9dd0aad4be01e888ea6bd4a7e43c5f29aa7",
+      "bytes": 3724,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in integer-factorization/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },
     {
       "filename": "unconfirmed_supplements.json",
       "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
-      "fetched_at": "2026-12-14T15:18:00Z",
       "bytes": 4271,
-      "sha256": "57062c79cd22187c6d7f756df9154b592b185decddaf3725f339a22d7e39747e",
-      "notes": "Audited registry of serious unconfirmed/active 2025-2026 resolutions & records (Millennium Navier-Stokes & RH, Smale RH, Hilbert 6b & 8a, enwik9 Dec 2026)"
+      "sha256": "8a69eedcb5786fc1c9507a338a85b4fd4733f5a03368b8f600bda708e41909ec",
+      "notes": "Audited registry of serious unconfirmed/active 2025-2026 resolutions & records (Millennium Navier-Stokes & RH, Smale RH, Hilbert 6b & 8a, enwik9 Dec 2026)",
+      "retrieved_at": "2026-12-14T15:18:00Z"
     }
   ]
 }

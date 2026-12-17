@@ -1,17 +1,17 @@
 {
   "id": "forecast-skill",
-  "title": "Long-Run Forecast Error Verification Series Across Domains (ai-discovery-data)",
+  "title": "Long-Run Forecast Error Verification Series Across Domains",
   "short_title": "Forecast Error Trends",
   "metric": "Published forecast error at fixed lead times (lower = better), annualized % error change (OLS on log10 or mean-normalized error), and midpoint acceleration",
   "unit": "native error units, × series median, and %/year",
   "cadence": "annual / election-cycle / vintage",
   "coverage": "1920–2026 (110 verification series across 7 domains: Weather, Macroeconomics, Elections, Actuarial, Medicine, Sport, Epidemiology; 80 evolving regular-span series; 22 curated headline enterprises; 1,722 observations)",
   "as_of": "2026-12-04",
-  "source_name": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-  "source_url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
-  "citation": "Cunningham, T. (2026), Has forecast error fallen? ai-discovery-data, https://tecunningham.github.io/ai-discovery-data/forecast-skill.html.",
+  "source_name": "Publishers' own verification statistics (NHC, ECMWF, SPF, IMF, UN WPP, ONS, SSA, Eurostat and others), one file per series",
+  "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill/sources/skill",
+  "citation": "Compiled from each forecaster's published verification statistics; every row of sources/skill/<slug>.csv carries its own source_url and every sources/skill/<slug>.json lists the upstream documents.",
   "license": "CC-BY / Public research compilation (upstream verification records from NHC, ECMWF, Philadelphia Fed SPF, IMF WEO, UN WPP, UK ONS, SSA Trustees, MIMIC-III/PhysioNet/EHRSHOT, and election polling archives)",
-  "method": "Deterministic offline parse of the archived forecast-skill.html DATA payload (as of 2026-12-04). Recomputes exact OLS slopes on log10(error) for log-scaled series (or mean-normalized linear error for linear-scaled series) to produce comparable annualized percentage change rates (%/yr ± 1 SE), R², and first-half vs. second-half acceleration splits for series with >=12 observations and >=5 points per half. Curates 22 non-redundant headline series (one primary representative per forecasting enterprise/group) while preserving all 110 series including short-span series and fixed-formula controls (Elo and naive trend rules).",
+  "method": "Each series is a CSV of dated values and a JSON of metadata under sources/skill/ (data as of 2026-12-04), with per-series overrides in sources/curation.json; skill_series.py loads them and build.py computes OLS slopes on log10(error) for log-scaled series (or mean-normalized linear error for linear-scaled series) to produce comparable annualized percentage change rates (%/yr ± 1 SE), R², and first-half vs. second-half acceleration splits for series with >=12 observations and >=5 points per half. Curates 22 non-redundant headline series (one primary representative per forecasting enterprise/group) while preserving all 110 series including short-span series and fixed-formula controls (Elo and naive trend rules).",
   "limitations": [
     "Realised forecast error conflates forecaster skill with how predictable the world happened to be (e.g., 2008 and 2020 macro shocks); only naive-rule skill ratios and cross-sectional rankings separate the two.",
     "Standard errors assume independent annual residuals, which understates uncertainty when shocks affect an entire domain or election cycle simultaneously.",
@@ -39,28 +39,24 @@
     "audit_artifacts": []
   },
   "description": [
-    "Tracks whether whole forecasting enterprises have reduced their prediction error over decades, assembling 110 published fixed-lead verification series across seven domains (weather, macroeconomics, elections, actuarial/demography, clinical risk prediction, sport, and epidemiology) from Tom Cunningham's ai-discovery-data project.",
+    "Tracks whether whole forecasting enterprises have reduced their prediction error over decades, assembling 110 published fixed-lead verification series across seven domains (weather, macroeconomics, elections, actuarial/demography, clinical risk prediction, sport, and epidemiology).",
     "The core empirical finding is stark asymmetry across domains: steady multi-decade improvement is the exception, and the exception is weather (all 12 long weather series improve at a median of ~2%/yr; NHC 48-hour hurricane track error falls 3.4%/yr over 56 years from 186 nm to 53 nm, R² = 0.89). By contrast, macroeconomic forecasts (SPF GDP/CPI/unemployment, IMF WEO), national election polls across 45 countries, European football closing odds, and national population projections show near-zero or slightly worsening long-run error trends.",
     "Where cross-sectional or naive-rule controls are available (IMF country-level skill ratios, UN WPP life expectancy vs. trend rules) and in clinical risk prediction benchmarks (MIMIC-III, PhysioNet 2012, EHRSHOT), the database separates forecaster skill from macro shocks and highlights where ML produced a one-time step followed by a plateau rather than ongoing acceleration."
   ],
   "source_quotes": [
     {
-      "quote": "Over decades, steady improvement is the exception, and the exception is weather. All twelve long weather series improve, at a median of 2% a year; the hurricane centre's 48-hour track error has fallen 3.4% a year for fifty-six years.",
-      "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-      "location": "Main findings",
-      "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
+      "quote": "Annual mean great-circle error of the National Hurricane Center official (OFCL) track forecast at 48 h lead, Atlantic basin tropical storms and hurricanes (tropical depressions excluded), verified against the NHC best track.",
+      "source": "Series definition: NHC Atlantic track forecast error, 48 h",
+      "location": "sources/skill/wx-nhc-track-48h.json (subtitle)",
+      "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+      "archived_file": "sources/skill/wx-nhc-track-48h.json"
     },
     {
-      "quote": "Each series is one published verification statistic, at one fixed lead time, over one fixed population, one row per year or season. Lead time is held fixed within a series because it dominates everything else",
-      "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-      "location": "Method",
-      "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
-    },
-    {
-      "quote": "Realised error measures how predictable the world was as much as how good the forecaster is. The single most important caveat, and it cuts both ways: an improving series may be facing an easier world, and a flat one may be holding its own against a harder one.",
-      "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-      "location": "What this cannot tell you",
-      "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
+      "quote": "Mean absolute error of the SPF MEDIAN forecast of the annualised quarter-over-quarter growth rate of US real GNP/GDP at a fixed horizon of four quarters ahead (Philadelphia Fed H=5: the forecast for quarter T made in the survey of quarter T-4), averaged over the four quarters of each target year. Scored against the initial (first) release of the actual. Target years 1972-2024.",
+      "source": "Series definition: SPF forecast error for US real GDP growth, four quarters ahead",
+      "location": "sources/skill/macro-spf-rgdp-1y.json (subtitle)",
+      "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+      "archived_file": "sources/skill/macro-spf-rgdp-1y.json"
     }
   ]
 }

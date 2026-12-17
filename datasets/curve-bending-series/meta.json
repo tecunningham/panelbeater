@@ -7,117 +7,12 @@
   "cadence": "weekly / event-driven",
   "coverage": "1969-2026 (26 real-world frontiers across cyber, math problems, math bounds, optimization, and scientific output)",
   "as_of": "2026-12-14",
-  "source_name": "tecunningham/ai-discovery-data (26 cumulative real-world discovery ledgers)",
-  "source_url": "https://tecunningham.github.io/ai-discovery-data/",
-  "sources": [
-    {
-      "name": "NVD API",
-      "url": "https://nvd.nist.gov/developers/vulnerabilities"
-    },
-    {
-      "name": "CISA KEV feed",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
-    },
-    {
-      "name": "OSV OSS-Fuzz archive",
-      "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz"
-    },
-    {
-      "name": "OpenSSL release-metadata",
-      "url": "https://github.com/openssl/release-metadata/tree/main/secjson"
-    },
-    {
-      "name": "Mozilla foundation-security-advisories",
-      "url": "https://github.com/mozilla/foundation-security-advisories"
-    },
-    {
-      "name": "MSRC Security Update Guide",
-      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates"
-    },
-    {
-      "name": "Epoch AI FrontierMath open problems",
-      "url": "https://epoch.ai/frontiermath/open-problems"
-    },
-    {
-      "name": "Clay Mathematics Institute",
-      "url": "https://www.claymath.org/millennium-problems/"
-    },
-    {
-      "name": "Wikipedia: Hilbert's problems",
-      "url": "https://en.wikipedia.org/wiki/Hilbert%27s_problems"
-    },
-    {
-      "name": "Wikipedia: Smale's problems",
-      "url": "https://en.wikipedia.org/wiki/Smale%27s_problems"
-    },
-    {
-      "name": "Wikipedia: Landau's problems",
-      "url": "https://en.wikipedia.org/wiki/Landau%27s_problems"
-    },
-    {
-      "name": "Sphere-packing bound records (arXiv 1105.3779 and follow-ons)",
-      "url": "https://arxiv.org/abs/1105.3779"
-    },
-    {
-      "name": "Sums and autoconvolution records (arXiv 2511.02864)",
-      "url": "https://arxiv.org/abs/2511.02864"
-    },
-    {
-      "name": "Wikipedia: matrix multiplication exponent chronology",
-      "url": "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm#Sub-cubic_algorithms"
-    },
-    {
-      "name": "Google DeepMind AlphaEvolve repository of problems",
-      "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems"
-    },
-    {
-      "name": "teorth/optimizationproblems",
-      "url": "https://github.com/teorth/optimizationproblems"
-    },
-    {
-      "name": "MIPLIB 2017 News Log",
-      "url": "https://miplib.zib.de/news.html"
-    },
-    {
-      "name": "Gurobi release announcements",
-      "url": "https://www.gurobi.com/whats-new-gurobi-10-0/"
-    },
-    {
-      "name": "Hutter Prize (enwik9)",
-      "url": "https://prize.hutter1.net/"
-    },
-    {
-      "name": "KellerJordan/cifar10-airbench",
-      "url": "https://github.com/KellerJordan/cifar10-airbench"
-    },
-    {
-      "name": "nextchessmove.com Stockfish development builds",
-      "url": "https://nextchessmove.com/dev-builds"
-    },
-    {
-      "name": "CVRPLIB Updates",
-      "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/"
-    },
-    {
-      "name": "arXiv monthly submission statistics",
-      "url": "https://arxiv.org/stats/monthly_submissions"
-    },
-    {
-      "name": "Crossref REST API",
-      "url": "https://api.crossref.org/works"
-    },
-    {
-      "name": "GitHub Innovation Graph",
-      "url": "https://github.com/github/innovationgraph"
-    },
-    {
-      "name": "Wikipedia: RSA numbers (factoring records)",
-      "url": "https://en.wikipedia.org/wiki/RSA_numbers"
-    }
-  ],
-  "citation": "Compiled from Cunningham (2026) ai-discovery-data: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
+  "source_name": "26 original publishers, one ledger per series (NVD, CISA, OpenSSL, Mozilla, MSRC, Epoch AI, Clay, MIPLIB, Gurobi, Hutter Prize, CVRPLIB, arXiv, Crossref, GitHub and others)",
+  "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/curve-bending-series/sources",
+  "sources_note": "26 series, each from its own original publisher. Open a series for its source link.",
+  "citation": "Compiled from: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
   "license": "CC-BY-4.0 / Public research compilation",
-  "method": "Deterministic offline ingestion of 26 archived cumulative-*.json files from tecunningham/ai-discovery-data plus audited serious unconfirmed/active entries (unconfirmed_supplements.json). Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality so every facet renders monotonically upward by default.",
+  "method": "Each series has a folder under sources/<slug>/ holding its ledger (CSV), the fetch.py that rebuilds the ledger from the publisher where the publisher can be read by script (16 series; the other 10 are hand transcriptions documented in NOTES.md), and series.py, which counts the ledger into one cumulative step function using the shapes in lib/cumulative.py. build.py runs every series.py offline, adds the audited serious unconfirmed/active entries (unconfirmed_supplements.json), and writes series_meta.csv and points.csv. Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality so every facet renders monotonically upward by default. Ledgers hold data through 2026-12-07.",
   "limitations": [
     "Each series has distinct reporting cadences and denominator dynamics; output denominators (arXiv, Crossref, GitHub) are included in the Other tab for baseline framing.",
     "Very high-frequency step series (Stockfish Elo) are deterministically thinned to preserve all step jumps >0.4% and exact endpoints while keeping CSV size compact.",
@@ -144,17 +39,11 @@
     "audit_artifacts": []
   },
   "description": [
-    "Aggregates 26 longitudinal, real-world discovery and progress time series originally compiled in tecunningham/ai-discovery-data across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
-    "Each series is rebuilt deterministically from archived JSON exports plus an audited registry of serious unconfirmed/active resolutions (such as the September 2026 Navier-Stokes and November 2026 Lean-verified Riemann Hypothesis Millennium Prize developments, Hilbert 6b/8a, Smale #1, and pending late-2026 Hutter Prize enwik9 claims). Confirmed and unconfirmed observations are explicitly tagged so plots visually distinguish solid verified trajectories from dashed/hollow unconfirmed extensions.",
+    "Aggregates 26 longitudinal, real-world discovery and progress time series across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
+    "Each series is rebuilt deterministically from the ledgers under sources/ plus an audited registry of serious unconfirmed/active resolutions (such as the September 2026 Navier-Stokes and November 2026 Lean-verified Riemann Hypothesis Millennium Prize developments, Hilbert 6b/8a, Smale #1, and pending late-2026 Hutter Prize enwik9 claims). Confirmed and unconfirmed observations are explicitly tagged so plots visually distinguish solid verified trajectories from dashed/hollow unconfirmed extensions.",
     "Series selection follows an ex-ante non-outcome-conditioned principle: variables are tracked for domain relevance and pre-AI baseline history without conditioning on whether recent progress occurred or whether a curve has bent."
   ],
   "source_quotes": [
-    {
-      "quote": "The goal is to track rates of discovery over time across many domains and see whether there has been a recent acceleration; the collection supports LLMs' Contribution to Discovery. A series is included when it has a consistent definition, a usable time axis, and public, rebuildable data. Evidence about AI usage is useful context, but is not required.",
-      "source": "tecunningham/ai-discovery-data",
-      "location": "README.md",
-      "url": "https://github.com/tecunningham/ai-discovery-data"
-    },
     {
       "quote": "On 10 September 2026, CMI released a statement recognising the excitement surrounding the claims that the Navier-Stokes problem has been settled... We now look forward to following the struggle to establish a rigorous human understanding of the Riemann Hypothesis... The rules governing the prizes describe the process for evaluating what has been achieved and for assigning credit... The unhurried nature of the evaluation process remains valuable.",
       "source": "Clay Mathematics Institute — Millennium Prize Problems Update",
@@ -163,17 +52,17 @@
     },
     {
       "quote": "Every tested build's Elo vs Stockfish 15 on fixed hardware; higher is better",
-      "source": "ai-discovery-data — Stockfish dev builds",
-      "location": "algorithms-stockfish.json subtitle",
+      "source": "Stockfish dev builds",
+      "location": "series definition (series.py subtitle)",
       "url": "https://nextchessmove.com/dev-builds",
-      "archived_file": "sources/algorithms-stockfish.json"
+      "archived_file": "sources/algorithms-stockfish/series.py"
     },
     {
       "quote": "Standing CPU-capped records on the 1 GB corpus; lower total size is better",
-      "source": "ai-discovery-data — Hutter Prize enwik9",
-      "location": "algorithms-enwik9.json subtitle",
+      "source": "Hutter Prize enwik9",
+      "location": "series definition (series.py subtitle)",
       "url": "https://prize.hutter1.net/",
-      "archived_file": "sources/algorithms-enwik9.json"
+      "archived_file": "sources/algorithms-enwik9/series.py"
     }
   ]
 }

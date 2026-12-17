@@ -44,11 +44,11 @@ CUT = "2026-12-06"
 NVD_URL = "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-{year}.json.xz"
 KEV_URL = "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
 OSV_URL = "https://osv-vulnerabilities.storage.googleapis.com/OSS-Fuzz/all.zip"
-ADD_COMMIT = "c2235e44ed6375b461b601e33776360a4677edaf"
-ADD_RAW = f"https://raw.githubusercontent.com/tecunningham/ai-discovery-data/{ADD_COMMIT}/problems/"
+# Per-CVE ledgers kept (and rebuilt by their own fetch.py) in the sibling dataset; copied here unmodified.
+LEDGERS = HERE.parent / "curve-bending-series" / "sources"
 VENDORED = {
-    "firefox-cves.csv": ADD_RAW + "cyber-firefox/firefox-cves.csv",
-    "openssl-cves.csv": ADD_RAW + "cyber-openssl/openssl-cves.csv",
+    "firefox-cves.csv": (LEDGERS / "cyber-firefox" / "firefox-cves.csv", "https://github.com/mozilla/foundation-security-advisories"),
+    "openssl-cves.csv": (LEDGERS / "cyber-openssl" / "openssl-cves.csv", "https://github.com/openssl/release-metadata/tree/main/secjson"),
 }
 LEVELS = ["Critical", "High", "Medium", "Low", "Unrated"]
 
@@ -142,8 +142,8 @@ def main() -> int:
         f"Derived by fetch.py: OSS-Fuzz OSV records (id year >= 2020) by publication quarter and ecosystem_specific.severity, through {CUT}.",
     )
 
-    for name, url in VENDORED.items():
-        out[name] = (get(url, cache, name), url, "Unmodified per-CVE ledger from tecunningham/ai-discovery-data (pinned commit).")
+    for name, (path, url) in VENDORED.items():
+        out[name] = (path.read_bytes(), url, f"Per-CVE ledger copied unmodified from datasets/curve-bending-series/sources/{path.parent.name}/, where fetch.py builds it from the publisher.")
 
     SRC.mkdir(exist_ok=True)
     manifest = []

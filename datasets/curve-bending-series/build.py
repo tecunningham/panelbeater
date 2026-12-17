@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic offline builder for datasets/curve-bending-series/.
 
-Reads all 26 archived cumulative-*.json files from tecunningham/ai-discovery-data
-and writes:
+Counts each of the 26 ledgers under sources/<slug>/ into a cumulative series
+(sources/<slug>/series.py, shapes in lib/cumulative.py) and writes:
   - series_meta.csv (26 series metadata rows: slug, category, title, subtitle, better, kind, ylabel, source_label, source_url, n_points, latest_year, latest_value)
   - points.csv (long-format monotonic time-series rows: slug, category, subseries, year_dec, value)
 """
@@ -62,6 +62,27 @@ SOURCE_URL_OVERRIDES = {
     "math-sums-autoconvolution": "https://arxiv.org/abs/2511.02864",
 }
 
+def cumulative_series(slug: str) -> dict:
+    """Run sources/<slug>/series.py and return the cumulative series it records.
+
+    Each folder under sources/ holds one publisher's ledger (CSV), the fetch.py
+    that rebuilds it from the publisher where one exists, and series.py, which
+    counts the ledger into a step function with the shapes in lib/cumulative.py.
+    """
+    import runpy
+    import sys
+
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    from lib import cumulative as shapes
+
+    shapes.RESULTS.clear()
+    runpy.run_path(str(SRC / slug / "series.py"))["cumulative"]()
+    if len(shapes.RESULTS) != 1:
+        raise SystemExit(f"{slug}: expected one series, got {len(shapes.RESULTS)}")
+    return shapes.RESULTS[0]
+
+
 def fmt(v: float) -> str:
     return f"{float(v):.6g}"
 
@@ -100,10 +121,7 @@ def build(out_dir: Path) -> None:
     sup_data = json.loads(sup_path.read_text(encoding="utf-8")).get("series", {}) if sup_path.is_file() else {}
 
     for cat, slug, fallback_title in SERIES_CATALOG:
-        fpath = SRC / f"{slug}.json"
-        if not fpath.is_file():
-            continue
-        d = json.loads(fpath.read_text(encoding="utf-8"))
+        d = cumulative_series(slug)
         title = str(d.get("title") or fallback_title)
         subtitle = str(d.get("subtitle") or "")
         better = str(d.get("better") or "up")
@@ -172,7 +190,7 @@ def build(out_dir: Path) -> None:
             confirmed_set = {(round(x, 6), round(y, 6)) for x, y in primary_pairs}
             for xv, yv in tpairs:
                 if (round(xv, 6), round(yv, 6)) not in confirmed_set:
-                    unconf_entries.append((xv, yv, year_dec_to_date_str(xv), "Tentative / unconfirmed record (upstream ai-discovery-data)"))
+                    unconf_entries.append((xv, yv, year_dec_to_date_str(xv), "Tentative / unconfirmed record (tentative entry in the ledger)"))
 
         for sp in sup_cfg.get("points", []):
             xv = float(sp["year_dec"])
