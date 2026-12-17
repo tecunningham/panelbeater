@@ -1,0 +1,132 @@
+{
+  "id": "inference-scaling",
+  "title": "Inference-Time Scaling with Agent Swarms: Published Results",
+  "short_title": "Swarm scaling results",
+  "metric": "Outcome (share solved, score, speedup) against inference spent on one task through more agents, dollars or tokens, for published multi-agent experiments and their single-agent or independent-attempt baselines.",
+  "unit": "varies by result (share solved, score, speedup) vs agents, USD or tokens",
+  "cadence": "event (publication)",
+  "coverage": "2026-07-09 to 2026-12-16 (20 results from 6 publishers; 707 points)",
+  "as_of": "2026-12-17",
+  "source_name": "Epoch AI · Anthropic · METR · OpenAI · Paradigm 3 · Park et al.",
+  "source_url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+  "sources": [
+    {
+      "name": "Epoch AI",
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics"
+    },
+    {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/institute/scaling-agents"
+    },
+    {
+      "name": "METR",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments"
+    },
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/index/gpt-5-6/"
+    },
+    {
+      "name": "Paradigm 3",
+      "url": "https://www.paradigm3.org/research/swarms"
+    },
+    {
+      "name": "Park et al. (arXiv 2609.21032)",
+      "url": "https://arxiv.org/abs/2609.21032"
+    }
+  ],
+  "citation": "Epoch AI (Adamczewski 2026), 'Testing the limits of inference scaling for research mathematics'; The Anthropic Institute (2026), 'Evidence from scaling agents at Anthropic'; METR (2026), 'Q4 2026 capability update', Appendix J; OpenAI (2026), 'GPT-5.6: Frontier intelligence that scales with your ambition'; Paradigm 3 (Zanichelli and Leech 2026), 'Swarms do not yet raise the roof'; Park et al. (2026), arXiv:2609.21032. Retrieved 2026-12-17.",
+  "license": "Mixed: Epoch AI CC BY 4.0; Paradigm 3 data MIT; other publishers' pages © their owners, archived for provenance with numeric facts extracted.",
+  "method": "Archived each publisher's page or data file on 2026-12-17. build.py (stdlib only) reads METR's chart-data JSON, the Vega-Lite specs embedded in OpenAI's page, the labelled chart values in Anthropic's page (SVG aria-labels), Paradigm 3's per-run CSV (means of final score over counted git-to-zig runs) and a hand transcription of two tables in arXiv 2609.21032. Epoch's figures have no data download, so its curves are rebuilt from a per-run file compiled from Epoch's LeanOpenProblems-results repository (compile_epoch_runs.py): cumulative share solved by spend for single runs, and the expected share solved by the best of k runs for repeated ones, following the article's stated rules. build.py asserts that the rebuilt curves reproduce the article's headline shares and that quoted sentences appear in the archived pages. Each point is marked 'published' or 'derived'.",
+  "limitations": [
+    "Results are not comparable across cards: tasks, harnesses, budgets and the definition of the x-axis all differ, and several hold different things fixed (per-agent budget, total tokens, wall-clock time).",
+    "Anthropic's and OpenAI's results are self-reported on their own models; Anthropic's are internal tests with only the labelled chart points available.",
+    "Epoch's curves are a reconstruction from per-run files, not Epoch's published series; GPT-6.2 Astra spend is repriced from logged tokens at release prices, as the article does.",
+    "Most swarm configurations were run once or a few times, so single points are noisy; METR and Epoch both say so.",
+    "Not exhaustive: single-scale demonstrations (e.g. OpenAI's Navier–Stokes run, Anthropic's C compiler and Fermat formalization) and sources without extractable numbers are omitted."
+  ],
+  "files": [
+    {
+      "path": "points.csv",
+      "role": "primary",
+      "description": "One row per plotted point: result, series, kind (swarm, independent attempts, or single agent/run), mark, lab, model, x, y, number of runs behind it, and whether it is published or derived.",
+      "columns": [
+        "result_id",
+        "series",
+        "kind",
+        "mark",
+        "lab",
+        "model",
+        "x",
+        "y",
+        "runs",
+        "basis",
+        "note"
+      ]
+    },
+    {
+      "path": "results.csv",
+      "role": "secondary",
+      "description": "One row per result (chart): publisher, benchmark, source link and date, axis labels and scales, caption and caveat.",
+      "columns": [
+        "result_id",
+        "group",
+        "publisher",
+        "title",
+        "benchmark",
+        "source_title",
+        "source_url",
+        "pub_date",
+        "x_label",
+        "x_scale",
+        "y_label",
+        "y_format",
+        "caption",
+        "caveat"
+      ]
+    }
+  ],
+  "dashboards": [
+    "benchmarks"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  },
+  "description": [
+    "Collects 20 published comparisons of how outcomes change as more inference is spent on a single task through teams of agents: Epoch AI on FrontierMath Erdős, Anthropic's internal agent-team tests, METR's swarm experiments, OpenAI's multi-agent GPT-5.6 charts, Paradigm 3's matched-budget replication and one academic paper on ARC-AGI-3.",
+    "Where the source provides it, each result carries its baseline for the same spend: the best of k independent attempts, a single agent given the whole budget, or one long trajectory. That comparison, not the raw level, is what distinguishes coordination gains from simply buying more samples.",
+    "The sources disagree: Epoch and Anthropic report gains that keep rising with swarm size; METR finds no clean relationship with size; Paradigm 3 finds teams roughly match or trail a single agent at a matched token budget."
+  ],
+  "source_quotes": [
+    {
+      "quote": "With GPT-6.2 Astra, the swarm solved 25% of problems, and the long trajectory 21%",
+      "source": "Epoch AI, Testing the limits of inference scaling for research mathematics",
+      "location": "Results",
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "archived_file": "sources/epoch_inference_scaling_research_math.html"
+    },
+    {
+      "quote": "This is not the same as what runs given a cost limit of x would have done.",
+      "source": "Epoch AI, Testing the limits of inference scaling for research mathematics",
+      "location": "Figure 1 notes",
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "archived_file": "sources/epoch_inference_scaling_research_math.html"
+    },
+    {
+      "quote": "Swarms against the best of k independents, by swarm size",
+      "source": "METR, Q4 2026 capability update",
+      "location": "Data Figure 61 title (chart-data JSON)",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments",
+      "archived_file": "sources/metr_swarm_team_size.json"
+    },
+    {
+      "quote": "Communicating team@k 4.6% (k=3), 8.0% (k=5)",
+      "source": "Park et al., arXiv 2609.21032",
+      "location": "Table 1",
+      "url": "https://arxiv.org/abs/2609.21032",
+      "archived_file": "sources/arxiv_2609.21032.pdf"
+    }
+  ]
+}
