@@ -1,5 +1,6 @@
 import { renderForecastErrorTab } from "./forecast-error.js";
 import { renderPredictionErrorTab } from "./prediction-error.js";
+import { renderLabRdTab } from "./lab-rd.js";
 import * as Plot from "@observablehq/plot";
 import {
   checkboxControl,
@@ -3261,7 +3262,7 @@ async function renderOtherTab(container, params) {
 export const curveBendingDashboard = {
   id: "curve-bending",
   label: "Curve-Bending",
-  description: "Real-world discovery, security, mathematical, algorithmic, forecast-error, and prediction-error time-series.",
+  description: "Real-world discovery, security, mathematical, algorithmic, forecast-error, prediction-error, and lab R&D time-series.",
   defaultTab: "overview",
   tabs: [
     { id: "overview", label: "Overview", kind: "facet", render: renderOverviewTab },
@@ -3271,6 +3272,7 @@ export const curveBendingDashboard = {
     { id: "optimization", label: "Optimization", kind: "facet", render: renderOptimizationTab },
     { id: "forecast-error", aliases: ["forecasts"], label: "Forecast Error", kind: "facet", render: renderForecastErrorTab },
     { id: "prediction-error", label: "Prediction Error", kind: "facet", render: renderPredictionErrorTab },
+    { id: "lab-rd", aliases: ["lab-r-and-d"], label: "Lab R&D", kind: "facet", render: renderLabRdTab },
     { id: "other", label: "Other", kind: "facet", render: renderOtherTab },
   ],
 };

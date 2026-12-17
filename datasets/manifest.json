@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_count": 23,
+  "dataset_count": 24,
   "by_dashboard": {
     "benchmarks": [
       "benchmark-run-costs",
@@ -18,6 +18,7 @@
       "forecast-error-panel",
       "forecast-skill",
       "forecastbench-error",
+      "lab-rd-panel",
       "math-bounds-tao",
       "math-erdos",
       "operational-forecasts",
@@ -3047,6 +3048,266 @@
           "archived_file": "sources/uplift.json"
         }
       ]
+    },
+    {
+      "id": "lab-rd-panel",
+      "title": "Lab R&D panel: what AI labs have published about AI's effect on their own research and engineering",
+      "short_title": "Lab R&D panel",
+      "metric": "Eight measures of AI use and output inside AI labs (code output per engineer, self-reported productivity, experiments run, spending on agents, agent spend relative to pay, time horizon of delegated tasks, share of work done by AI, pretraining loss), each with the lab's public frontier ECI and AECI score at the observation date",
+      "unit": "varies by panel (multiples of a baseline, US$, minutes, %, loss per token)",
+      "cadence": "weekly, monthly, quarterly and event",
+      "coverage": "2021-05 to 2026-11; 28 series in 8 panels; OpenAI, Anthropic and Google DeepMind",
+      "as_of": "2026-12-17",
+      "source_name": "Compiled from OpenAI, Anthropic, Google DeepMind and METR publications",
+      "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/lab-rd-panel",
+      "sources": [
+        {
+          "name": "OpenAI, Research acceleration: The jagged frontier (Nov 2026)",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+        },
+        {
+          "name": "Anthropic Institute, When AI builds itself (2026)",
+          "url": "https://www.anthropic.com/institute/recursive-self-improvement"
+        },
+        {
+          "name": "Anthropic, How employment is changing at Anthropic (Oct 2026)",
+          "url": "https://www.anthropic.com/research/employment-at-anthropic"
+        },
+        {
+          "name": "Google DeepMind, Gemini 4 Argon Safety & Security Report (Oct 2026)",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf"
+        },
+        {
+          "name": "METR, assessment of AI R&D acceleration at Anthropic (Nov 2026)",
+          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+        },
+        {
+          "name": "METR, Q4 2026 capability update",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        },
+        {
+          "name": "OpenAI, Perplexity and Intelligence (Nov 2026)",
+          "url": "https://openai.com/index/perplexity-and-intelligence/"
+        },
+        {
+          "name": "Anthropic, Measuring model capabilities for pacing the frontier (Dec 2026)",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        }
+      ],
+      "citation": "OpenAI (2026-11-18) Research acceleration: The jagged frontier; Anthropic Institute (2026, updated 2026-09-18) When AI builds itself; Anthropic (2026-10-16) How employment is changing at Anthropic; Google DeepMind (2026-10) Gemini 4 Argon Safety & Security Report, section 3.4.2; METR (2026-11-05) Independent assessment of AI R&D acceleration at Anthropic; METR (2026-11-20) Q4 2026 capability update; OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier; Epoch AI, Epoch Capabilities Index.",
+      "license": "Compiled figures from public reports. Upstream terms vary by publisher.",
+      "method": "build.py reads transcriptions of the labs' published charts (sources/*.json) and processed series from four sibling datasets, and writes one row per panel, series and observation. OpenAI's values are the data embedded in its page's chart specifications; Anthropic's charts are images, so printed labels are transcribed and other values are read off by pixel position and flagged as estimates; Google's are printed bar labels. Each observation is joined to the lab's highest ECI and AECI score among publicly released models on or before that date (month end for series dated to the month). No value is interpolated.",
+      "description": [
+        "Each panel collects what the labs themselves have published on one way AI is changing their own research and development: how much code each engineer ships, how much more staff say they get done, how many experiments they run, what their agent use would cost, how long the tasks they hand to agents are, how much of the work AI does without correction, and how well their base models predict text.",
+        "The series come from different labs with different definitions and baselines, so they are shown side by side and not combined. OpenAI's November 2026 report supplies most of the weekly series; Anthropic's two reports supply quarterly lines of code, a smoothed commits index and weekly session success rates; Google DeepMind's safety report supplies six months of pull-request shares.",
+        "Charts can be drawn against time or against capability. The capability axis is the lab's own public frontier on the Epoch Capabilities Index (ECI) or on Anthropic's version of it (AECI); internal models, which staff actually use, are ahead of that frontier by an unpublished margin."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Over the four weeks ending October 18, logged experiments per active experimenter averaged 1.68 times the 2025 baseline.",
+          "source": "OpenAI, Research acceleration: The jagged frontier",
+          "location": "Outputs: Research experiments",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/#research-experiments",
+          "archived_file": "sources/openai_jagged_frontier.json"
+        },
+        {
+          "quote": "At API list prices, the median researcher now uses around $2,400 USD per day on agentic AI tools, and the 90th percentile researcher now around $23,000 USD per day",
+          "source": "OpenAI, Research acceleration: The jagged frontier",
+          "location": "Inputs: Internal agent usage",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/#internal-agent-usage",
+          "archived_file": "sources/openai_jagged_frontier.json"
+        },
+        {
+          "quote": "In the second quarter of 2026, the typical engineer was merging 8× as much code per day as they were in 2024.",
+          "source": "Anthropic Institute, When AI builds itself",
+          "location": "Evidence from within Anthropic",
+          "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+          "archived_file": "sources/anthropic_rsi.json"
+        },
+        {
+          "quote": "code commits per engineer have risen the fastest, coming in at 5x their velocity as six months ago",
+          "source": "Anthropic, How employment is changing at Anthropic",
+          "location": "Is AI driving productivity increases at Anthropic? (Figure 3)",
+          "url": "https://www.anthropic.com/research/employment-at-anthropic",
+          "archived_file": "sources/anthropic_employment.json"
+        },
+        {
+          "quote": "the share of fully delegated pull requests increased from 7.5% in April to 11.9% in September 2026, about 88% of pull requests still require iterative multi-turn human steering or human code authorship",
+          "source": "Google DeepMind, Gemini 4 Argon Safety & Security Report",
+          "location": "Section 3.4.2.3, page 77",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+          "archived_file": "sources/gemini_4_argon_p77.png"
+        }
+      ],
+      "limitations": [
+        "Every series is self-reported by the lab concerned, with its own definition, baseline and sample; levels are not comparable across labs.",
+        "Most series start in 2025 or 2026, so there is little pre-2026 history against which to judge a change in trend.",
+        "Anthropic's lines of code before 2025, its commits index and its session success rates are read off chart images (about 0.02x and 0.5 percentage points).",
+        "OpenAI's time horizon and task success cover only tasks researchers chose to delegate; the task pool changes from month to month.",
+        "The ECI and AECI positions use each lab's public frontier; staff use internal models that are ahead of it. Under those views a series moves vertically while the frontier model is unchanged.",
+        "No lab has published pull requests per engineer over time; commits are published by Anthropic only."
+      ],
+      "files": [
+        {
+          "path": "points.csv",
+          "role": "primary",
+          "description": "One row per series and observation: date, value, interval where published, estimate flag, and the lab's public frontier ECI and AECI score and model at that date.",
+          "columns": [
+            "slug",
+            "date",
+            "value",
+            "lo",
+            "hi",
+            "label",
+            "estimate",
+            "eci",
+            "eci_model",
+            "aeci",
+            "aeci_model"
+          ],
+          "rows": 790,
+          "bytes": 59220
+        },
+        {
+          "path": "series.csv",
+          "role": "supporting",
+          "description": "One row per series: panel, lab, label, unit, coverage, estimate and derived flags, caveat, note, original source and its URL.",
+          "columns": [
+            "slug",
+            "panel",
+            "lab",
+            "label",
+            "kind",
+            "unit",
+            "n",
+            "first",
+            "last",
+            "estimate",
+            "derived",
+            "caveat",
+            "note",
+            "source_name",
+            "upstream_url",
+            "source_url"
+          ],
+          "rows": 28,
+          "bytes": 15216
+        },
+        {
+          "path": "panels.csv",
+          "role": "supporting",
+          "description": "One row per chart: title, plain-language description, axis, and what has not been published.",
+          "columns": [
+            "panel",
+            "order",
+            "title",
+            "about",
+            "y_label",
+            "scale",
+            "reverse",
+            "split",
+            "missing",
+            "n_series",
+            "labs",
+            "first",
+            "last"
+          ],
+          "rows": 8,
+          "bytes": 2924
+        }
+      ],
+      "dashboards": [
+        "curve-bending"
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "openai_jagged_frontier.json",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 31254,
+            "sha256_short": "fa65abdfe284",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "anthropic_rsi.json",
+            "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 8268,
+            "sha256_short": "33cd413d0349",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "anthropic_employment.json",
+            "url": "https://www.anthropic.com/research/employment-at-anthropic",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 1695,
+            "sha256_short": "1db169938043",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "gemini_4_argon.json",
+            "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 1725,
+            "sha256_short": "96a5750d32b1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "gemini_4_argon_p77.png",
+            "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 166149,
+            "sha256_short": "9ed34868f129",
+            "content_type": "image/png"
+          },
+          {
+            "filename": "../../lab-rd-metrics/uplift.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/lab-rd-metrics/uplift.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 3117,
+            "sha256_short": "47f3f6d4eaf7",
+            "content_type": ""
+          },
+          {
+            "filename": "../../metr-time-horizon/horizons.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/metr-time-horizon/horizons.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 85843,
+            "sha256_short": "6a2b1e578c40",
+            "content_type": ""
+          },
+          {
+            "filename": "../../perplexity-metrics/data.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/data.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 5448,
+            "sha256_short": "c6eb1c5961a4",
+            "content_type": ""
+          },
+          {
+            "filename": "../../perplexity-metrics/anthropic_loss.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/anthropic_loss.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 3535,
+            "sha256_short": "1792753fff36",
+            "content_type": ""
+          },
+          {
+            "filename": "../../capability-indices/data.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/capability-indices/data.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 44994,
+            "sha256_short": "b8957b472091",
+            "content_type": ""
+          }
+        ],
+        "audit_artifacts": [
+          "sources/gemini_4_argon_p77.png"
+        ]
+      }
     },
     {
       "id": "math-bounds-tao",
