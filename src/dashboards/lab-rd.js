@@ -166,7 +166,7 @@ function card(panel, list, x, open) {
   const labs = [...new Set(list.map(s => s.lab))];
   return renderFacetCard({
     title: panel.title,
-    subtitle: [panel.about, panel.missing ? el("span", { class: "fe-fail" }, " Not published: " + panel.missing) : ""],
+    subtitle: panel.about,
     footerLeft: `${labs.join(" · ")} · ${panel.first.slice(0, 7)}–${panel.last.slice(0, 7)}`,
     onClick: () => open(panel.panel),
     renderPlot: width => el("div", {},
