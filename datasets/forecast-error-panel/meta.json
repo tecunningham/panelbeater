@@ -6,12 +6,12 @@
   "unit": "ratio to pre-2026 level; % deviation from trend",
   "cadence": "monthly",
   "coverage": "147 series across 7 domains, 1920–2026; 32 meet the inclusion rule, 22 enter the summary",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "source_name": "Compiled from the forecast-skill and operational-forecasts datasets",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-error-panel",
   "citation": "See the forecast-skill and operational-forecasts datasets and each acquisition folder's NOTES.md for upstream citations (EIA-930, NESO/Elexon, NOAA SWPC, NHC, ECMWF (annual, and monthly from the WMO Lead Centre for Deterministic NWP Verification), EIA STEO, NWS CNRFC, AirNow, CDC FluSight, USDA WASDE, OPSD/ENTSO-E, Forex Factory, sovai, dawum.de and wahlrecht.de, Kalshi).",
   "license": "Derived aggregates. Upstream terms vary; see the source datasets.",
-  "method": "build.py reads the processed series from ../forecast-skill and ../operational-forecasts (offline) and applies the same inclusion rule to every series (prospective, evolving forecaster, lead ≤183 days, ≥100 forecasts/yr, ≥5 years before 2026, data in 2026). The headline measure is error divided by the error of a naive baseline on the same outcomes where the source has one, otherwise the native error. It fits log(measure) on time before 2026, with calendar-month effects for monthly series, and measures the mean log deviation of 2026 periods from the extrapolated trend. 95% intervals use a circular moving-block bootstrap of pre-2026 residuals (block 12 months or 2 years) with refitting. A level comparison (2026 against the same calendar months of 2023–25) is reported beside it, and the same statistics for native error.",
+  "method": "build.py reads the processed series from ../forecast-skill and ../operational-forecasts (offline) and applies the same inclusion rule to every series (prospective, evolving forecaster, lead ≤183 days, ≥100 forecasts/yr, ≥5 years before 2026, data in 2026). The headline measure is error divided by the error of a naive baseline on the same outcomes where the source has one, otherwise the native error. It fits log(measure) on time before 2026, with calendar-month effects for monthly series, and measures the mean log deviation of 2026 periods from the extrapolated trend. 95% intervals use a circular moving-block bootstrap of pre-2026 residuals (block 12 months or 2 years) with refitting. A level comparison (2026 against the same calendar months of 2023–25) is reported beside it, and the same statistics for native error. Provisional 2026 NHC values come from sources/nhc_2026_provisional.csv, written by nhc_provisional.py (online) from the ATCF files at https://ftp.nhc.noaa.gov/atcf/.",
   "description": [
     "Each series is one forecaster forecasting one target at a fixed lead. Where the source has a naive baseline (for example last week's demand, or persistence), the series is the forecaster's error divided by the baseline's error on the same outcomes, which removes swings in how hard the period was to forecast. Values are divided by the series' pre-2026 geometric mean so that every card reads 1 at the old level and lower is better.",
     "The summary statistic is the average percentage by which 2026 sits above (positive) or below (negative) the extrapolated pre-2026 trend. Because that statistic leans on the fitted slope, the change from the same months of 2023–25 is shown beside it.",
@@ -29,7 +29,7 @@
   "limitations": [
     "Realizations per year are approximate and come from each source's design, not counted observations.",
     "One year of data against a short (5–11 year) pre-trend is imprecise. The trend deviation is strongly tied to the fitted slope, so read it with the level comparison.",
-    "Annual series (NHC, football odds, annual ECMWF) have no 2026 value until their verification is published. Weather enters the 2026 test through monthly scores for ECMWF (four leads, not independent) and nine other centres at day 5, which share the same atmosphere and so the same month-to-month predictability.",
+    "Annual series (football odds, annual ECMWF) have no 2026 value until their verification is published. NHC publishes its annual tables the following spring, so the 2026 NHC values are provisional: computed here from NHC's public forecast and working best-track files (the same calculation reproduces the published 2025 values to within 0.1). The 2026 Atlantic season was very quiet, so they rest on 7 to 69 forecasts against 100 or more in a usual year, fail the inclusion rule and stay out of the summary; no 120-hour forecast could be verified at all. Weather enters the 2026 test through monthly scores for ECMWF (four leads, not independent) and nine other centres at day 5, which share the same atmosphere and so the same month-to-month predictability.",
     "Series differ in metric, so only relative changes are comparable across cards.",
     "The level comparison has no interval."
   ],
@@ -42,7 +42,7 @@
     {
       "path": "points.csv",
       "role": "supporting",
-      "description": "One row per series and period: native error, error relative to pre-2023 level, fitted trend and 95% prediction band (2023+), ratio to naive baseline where available, and count."
+      "description": "One row per series and period: native error, error relative to pre-2023 level, fitted trend and 95% prediction band (2023+), ratio to naive baseline where available, count, and a flag marking provisional values."
     }
   ],
   "dashboards": [
@@ -54,7 +54,8 @@
       "../forecast-skill/series_meta.csv",
       "../forecast-skill/points.csv",
       "../operational-forecasts/data.csv",
-      "../operational-forecasts/acquisition/*/data|derived/*summary*.csv"
+      "../operational-forecasts/acquisition/*/data|derived/*summary*.csv",
+      "sources/nhc_2026_provisional.csv"
     ]
   }
 }
