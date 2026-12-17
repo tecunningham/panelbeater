@@ -1,5 +1,6 @@
 import { renderForecastErrorTab } from "./forecast-error.js";
 import { renderPredictionErrorTab } from "./prediction-error.js";
+import { renderLabRdTab } from "./lab-rd.js";
 import * as Plot from "@observablehq/plot";
 import {
   checkboxControl,
@@ -572,6 +573,320 @@ function makeDiscoveryFlowCard(smeta, pts, tabId) {
   });
 }
 
+/* ------------------------------------------------------------------------
+ * Cyber severity split (/datasets/cyber-severity/): the same seven ledgers
+ * counted per period and severity level. `sev` URL param: split | critical |
+ * high | medium | low (absent = all severities, the original series).
+ * ---------------------------------------------------------------------- */
+const SEV_LEVELS = ["Critical", "High", "Medium", "Low", "Unrated"];
+// Deliberately no red: crimson is reserved for the 2026+ highlight.
+const SEV_COLORS = { Critical: "#6d28d9", High: "#c2410c", Medium: "#ca8a04", Low: "#0f766e", Unrated: "#94a3b8" };
+const SEV_OPTIONS = [
+  { value: "all", label: "All" },
+  { value: "split", label: "By level" },
+  { value: "critical", label: "Critical" },
+  { value: "high", label: "High" },
+  { value: "medium", label: "Medium" },
+  { value: "low", label: "Low" },
+];
+function parseSev(v) {
+  return ["split", "critical", "high", "medium", "low"].includes(v) ? v : "all";
+}
+function sevLevelName(sel) {
+  return sel[0].toUpperCase() + sel.slice(1);
+}
+
+let cachedCyberSeverity = null;
+async function loadCyberSeverity() {
+  if (cachedCyberSeverity) return cachedCyberSeverity;
+  const [meta, infoRows, rows] = await Promise.all([
+    getMeta("cyber-severity"),
+    loadCsv("cyber-severity", "series.csv"),
+    loadCsv("cyber-severity", "data.csv", (r) => ({
+      slug: r.slug,
+      period: r.period,
+      year: Number(r.year_dec),
+      partial: r.partial === "yes",
+      severity: r.severity,
+      count: Number(r.count),
+    })),
+  ]);
+  const bySlug = new Map();
+  for (const info of infoRows) {
+    bySlug.set(info.slug, { info, unit: info.unit, levels: info.levels.split("|").filter(Boolean), byLevel: new Map() });
+  }
+  for (const r of rows) {
+    const sv = bySlug.get(r.slug);
+    if (!sv) continue;
+    if (!sv.byLevel.has(r.severity)) sv.byLevel.set(r.severity, []);
+    const arr = sv.byLevel.get(r.severity);
+    const prevCum = arr.length ? arr[arr.length - 1].cum : 0;
+    arr.push({ year: r.year, date: r.period, value: r.count, cum: prevCum + r.count, partial: r.partial, level: r.severity });
+  }
+  cachedCyberSeverity = { meta, bySlug };
+  return cachedCyberSeverity;
+}
+
+function sevSeriesTitle(sv, view) {
+  return `${sv.info.title}: ${view === "flow" ? `per ${sv.unit}` : "cumulative"}`;
+}
+
+/** Each level rebased so its 2025 level = 100 (flow: mean 2025 period; stock: end-2025 cumulative). */
+function sevIndexBase(pts, view) {
+  const y25 = pts.filter((p) => p.date.startsWith("2025"));
+  if (!y25.length) return NaN;
+  const base = view === "flow" ? y25.reduce((a, p) => a + p.value, 0) / y25.length : y25[y25.length - 1].cum;
+  return base > 0 ? base : NaN;
+}
+
+/** One line per severity level, shared by the compact cards and the zoomed view. */
+function renderSeverityPlot({ width, compact = false, sv, levels, view, indexed = false }) {
+  const theme = getPlotTheme();
+  const isFlow = view === "flow";
+  const unitCap = sv.unit[0].toUpperCase() + sv.unit.slice(1);
+  const series = [];
+  for (const lv of levels) {
+    const raw = sv.byLevel.get(lv) || [];
+    const base = indexed ? sevIndexBase(raw, view) : 1;
+    if (!raw.length || !Number.isFinite(base)) continue;
+    const pts = raw.map((p) => ({ ...p, y: ((isFlow ? p.value : p.cum) / base) * (indexed ? 100 : 1) }));
+    series.push({ lv, pts, solid: isFlow ? pts.filter((p) => !p.partial) : pts, tail: isFlow ? pts.filter((p) => p.partial) : [] });
+  }
+  const all = series.flatMap((s) => s.pts);
+  const xs = all.map((p) => p.year);
+  const xDom = computeXDomainToNow(xs, false);
+  const span = xDom[1] - xDom[0];
+  const stepYears = Math.max(1, Math.ceil(span / (compact ? 5 : 12)));
+  const xTicks = [];
+  for (let y = Math.ceil(xDom[0] / stepYears) * stepYears; y <= xDom[1]; y += stepYears) xTicks.push(y);
+  const yMax = Math.max(1, ...all.map((p) => p.y));
+  const yLabel = indexed
+    ? `${isFlow ? `Per ${sv.unit}` : "Cumulative"}, each level indexed to 2025 = 100`
+    : isFlow
+      ? `Disclosures per ${sv.unit}`
+      : "Cumulative disclosures";
+  const fmtY = (v) => (indexed ? String(Math.round(v)) : fmtCompactVal(v));
+  const tipFor = (d) =>
+    `${sv.info.title} · ${d.level}\n${unitCap} ${d.date}${d.partial ? " (partial, still filling)" : ""}\nIn ${sv.unit}: +${fmtCompactVal(d.value)}\nCumulative: ${fmtCompactVal(d.cum)}${indexed ? `\nIndex (2025 = 100): ${Math.round(d.y)}` : ""}`;
+  const showDots = !compact && series.length && series[0].pts.length <= 80;
+
+  return Plot.plot({
+    width,
+    height: compact ? 155 : 410,
+    marginLeft: compact ? 44 : 64,
+    marginRight: compact ? 10 : 24,
+    marginTop: compact ? 10 : 18,
+    marginBottom: compact ? 26 : 40,
+    style: plotStyle(compact),
+    x: {
+      domain: xDom,
+      ticks: xTicks,
+      tickFormat: (d) => String(Math.round(d)),
+      label: compact ? null : "Year",
+      labelAnchor: "center",
+      grid: !compact,
+    },
+    y: {
+      domain: [0, yMax * 1.05],
+      label: compact ? null : yLabel,
+      labelAnchor: "center",
+      ticks: compact ? 4 : undefined,
+      tickFormat: fmtY,
+      grid: true,
+    },
+    marks: [
+      ...build2026Marks(all.map((p) => ({ x: p.year })), false),
+      indexed ? Plot.ruleY([100], { stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.1 }) : null,
+      ...series.flatMap((s) => {
+        const col = SEV_COLORS[s.lv];
+        const lastSolid = s.solid[s.solid.length - 1];
+        return [
+          s.solid.length > 1 ? Plot.line(s.solid, { x: "year", y: "y", stroke: col, strokeWidth: compact ? 1.7 : 2.1 }) : null,
+          s.tail.length && lastSolid
+            ? Plot.line([lastSolid, ...s.tail], { x: "year", y: "y", stroke: col, strokeWidth: compact ? 1.5 : 1.9, strokeDasharray: "4,3" })
+            : null,
+          showDots ? Plot.dot(s.solid, { x: "year", y: "y", fill: col, r: 2.4 }) : null,
+          s.tail.length ? Plot.dot(s.tail, { x: "year", y: "y", fill: theme.panel, stroke: col, strokeWidth: 1.7, r: compact ? 2.8 : 4 }) : null,
+        ];
+      }),
+      all.length ? Plot.dot(all, Plot.pointer({ x: "year", y: "y", r: 4.2, fill: theme.panel, stroke: theme.ink || "#334155", strokeWidth: 1.6 })) : null,
+      all.length ? Plot.tip(all, Plot.pointer({ x: "year", y: "y", title: tipFor })) : null,
+    ].filter(Boolean),
+  });
+}
+
+function renderSeverityLegend(levels, withPartial) {
+  return el(
+    "div",
+    { class: "pers-legend" },
+    ...levels.map((lv) =>
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: SEV_COLORS[lv] } }), lv)
+    ),
+    el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026, opacity: 0.35 } }), "2026+ ribbon"),
+    withPartial ? el("span", { class: "pers-legend-item" }, "hollow / dashed = period still in progress") : null
+  );
+}
+
+function makeSeverityCard(sv, slugParam, sevSel, view) {
+  const isFlow = view === "flow";
+  const params = { series: slugParam, sev: sevSel, ...(isFlow ? { view: "flow" } : {}) };
+  const onClick = () => navigate("curve-bending", "cyber", params);
+  const title = sevSeriesTitle(sv, view);
+  if (sevSel === "split") {
+    return renderFacetCard({
+      title,
+      subtitle: sv.info.scheme,
+      badge: `${fmtCompactVal(Number(sv.info.total))} total`,
+      badgeTone: "live",
+      footerLeft: sv.levels.join(" · "),
+      footerRight: "Zoom →",
+      onClick,
+      renderPlot: (width) => renderSeverityPlot({ width, compact: true, sv, levels: sv.levels, view }),
+    });
+  }
+  const level = sevLevelName(sevSel);
+  const pts = sv.byLevel.get(level) || [];
+  if (!sv.levels.includes(level) || !pts.length) {
+    return renderFacetCard({
+      title,
+      subtitle: sv.info.scheme,
+      badge: "n/a",
+      badgeTone: "live",
+      footerLeft: `no ${level} level in this ledger`,
+      footerRight: "Zoom →",
+      onClick: () => navigate("curve-bending", "cyber", { ...params, sev: "split" }),
+      renderPlot: () =>
+        el(
+          "div",
+          { style: { height: "155px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)", fontSize: "12px" } },
+          `This source has no ${level} rating.`
+        ),
+    });
+  }
+  const complete = isFlow ? pts.filter((p) => !p.partial) : pts;
+  const partial = isFlow ? pts.filter((p) => p.partial) : [];
+  const lastFull = complete[complete.length - 1];
+  const unitCap = sv.unit[0].toUpperCase() + sv.unit.slice(1);
+  const toPt = (p) => ({
+    x: p.year,
+    y: isFlow ? p.value : p.cum,
+    unconfirmed: isFlow && p.partial,
+    tip: `${sv.info.title} · ${level}\n${unitCap} ${p.date}${p.partial ? " (partial, still filling)" : ""}\nIn ${sv.unit}: +${fmtCompactVal(p.value)}\nCumulative: ${fmtCompactVal(p.cum)}`,
+  });
+  return renderFacetCard({
+    title,
+    subtitle: `${level} only · ${sv.info.scheme}`,
+    badge: isFlow ? `+${fmtCompactVal(lastFull.value)} / ${sv.unit}` : fmtCompactVal(lastFull.cum),
+    badgeTone: "live",
+    footerLeft: isFlow ? `${level} · flow per ${sv.unit}${partial.length ? " · hollow = partial" : ""}` : `${level} · monotonic ↑`,
+    footerRight: "Zoom →",
+    onClick,
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: complete.map(toPt),
+        unconfirmedPoints: partial.map(toPt),
+        isDate: false,
+        curveType: "linear",
+        yDomain: [0, Math.max(1, ...pts.map((p) => (isFlow ? p.value : p.cum))) * 1.05],
+      }),
+  });
+}
+
+function renderCyberSeverityZoom(container, sv, sevMeta, slugParam, params) {
+  const state = {
+    view: params.view === "flow" ? "flow" : "cumulative",
+    sev: parseSev(params.sev),
+    indexed: params.idx === "1",
+  };
+  let redraw = () => {};
+  let titleEl = null;
+  const paint = () => {
+    if (titleEl) {
+      titleEl.textContent = `${sevSeriesTitle(sv, state.view)} · ${state.sev === "split" ? "by severity" : `${sevLevelName(state.sev)} only`}`;
+    }
+  };
+  const sync = () => {
+    replaceParams({ series: slugParam, sev: state.sev, view: state.view === "flow" ? "flow" : "", idx: state.indexed ? "1" : "" });
+    paint();
+    redraw();
+  };
+  const activeLevels = () => (state.sev === "split" ? sv.levels : sv.levels.filter((lv) => lv === sevLevelName(state.sev)));
+
+  const zoom = renderZoomFrame({
+    title: sevSeriesTitle(sv, state.view),
+    subtitle: `${sv.info.scheme}. ${sv.info.note}`,
+    datasetId: "cyber-severity",
+    primaryFile: "data.csv",
+    meta: sevMeta,
+    series: sv.info.slug,
+    legendNode: renderSeverityLegend(sv.levels, true),
+    footnote: `Snapshot ${sv.info.data_through}`,
+    backAction: {
+      label: "Cyber",
+      onClick: () => navigate("curve-bending", "cyber", { sev: state.sev, ...(state.view === "flow" ? { view: "flow" } : {}) }),
+    },
+    controls: [
+      segmentedControl(
+        "Series",
+        [
+          { value: "cumulative", label: "Cumulative (↑)" },
+          { value: "flow", label: `${sv.unit[0].toUpperCase()}${sv.unit.slice(1)}ly flow` },
+        ],
+        state.view,
+        (v) => {
+          state.view = v;
+          sync();
+        }
+      ),
+      segmentedControl("Severity", SEV_OPTIONS, state.sev, (v) => {
+        if (v === "all") {
+          navigate("curve-bending", "cyber", { series: slugParam, ...(state.view === "flow" ? { view: "flow" } : {}) });
+          return;
+        }
+        state.sev = v;
+        sync();
+      }),
+      checkboxControl("Index each level to 2025 = 100", state.indexed, (c) => {
+        state.indexed = c;
+        sync();
+      }),
+    ],
+    renderPlot: (width) => {
+      const levels = activeLevels();
+      if (!levels.length) {
+        return el(
+          "div",
+          { style: { height: "410px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)" } },
+          `This source has no ${sevLevelName(state.sev)} rating. Levels available: ${sv.levels.join(", ")}.`
+        );
+      }
+      return renderSeverityPlot({ width, sv, levels, view: state.view, indexed: state.indexed });
+    },
+  });
+  redraw = zoom.redraw;
+  titleEl = zoom.element.querySelector(".figure-head h2");
+  paint();
+  container.appendChild(zoom.element);
+  container.appendChild(
+    el(
+      "div",
+      { class: "annot-strip", style: { marginTop: "10px" } },
+      el("div", { class: "annot-item" }, el("strong", {}, "Rating scheme:"), el("span", {}, `${sv.info.scheme}. ${sv.info.note}`)),
+      el(
+        "div",
+        { class: "annot-item" },
+        el("strong", {}, "Reading it:"),
+        el(
+          "span",
+          {},
+          `Severity schemes differ between ledgers, so compare levels within this chart rather than across charts. The index option rebases each level to its own 2025 value (mean 2025 ${sv.unit} for flows, end-2025 total for cumulative); a level with nothing in 2025 is dropped from the indexed view.`
+        )
+      )
+    )
+  );
+}
+
 function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   const isDown = smeta.better === "down";
   const primarySub = pts[0]?.subseries || "primary";
@@ -689,6 +1004,9 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
       )
     );
   }
+  if (opts.onSeverity) {
+    controls.push(segmentedControl("Severity", SEV_OPTIONS, "all", (v) => (v === "all" ? null : opts.onSeverity(v, view))));
+  }
   if (hasUnconfirmed) {
     controls.push(
       checkboxControl(`Include serious unconfirmed (${unconfirmedPts.length})`, includeUnconfirmed, (c) => {
@@ -748,6 +1066,15 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     meta: bundleMeta,
     // Credit the series' original publisher; the vendoring route is in the lineage drawer below.
     sources: smeta.source_label ? [{ name: smeta.source_label, url: smeta.source_url }] : null,
+    lineage: {
+      label: smeta.title,
+      metric: smeta.ylabel,
+      file: `sources/${smeta.slug}/`,
+      steps:
+        "The publisher's records are kept as a ledger (CSV) in the folder above, rebuilt by its fetch.py where the " +
+        "publisher can be read by script and transcribed by hand otherwise (see NOTES.md there). series.py counts " +
+        "the ledger into a cumulative series and build.py writes it to points.csv.",
+    },
     legendNode,
     controls,
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId, view === "flow" ? { view: "flow" } : {}) },
@@ -2023,15 +2350,29 @@ async function renderCyberTab(container, params) {
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
   ]);
   const rows = computeCurlCumulative(rawRows);
+  const sevBundle = await loadCyberSeverity();
+  const sevSlugOf = (seriesParam) => (seriesParam === "curl" ? "cyber-curl" : seriesParam);
+  const goSeverity = (seriesParam) => (v, view) =>
+    navigate("curve-bending", "cyber", { series: seriesParam, sev: v, ...(view === "flow" ? { view: "flow" } : {}) });
+
+  if (params && params.series && parseSev(params.sev) !== "all" && sevBundle.bySlug.has(sevSlugOf(params.series))) {
+    renderCyberSeverityZoom(container, sevBundle.bySlug.get(sevSlugOf(params.series)), sevBundle.meta, params.series, params);
+    return;
+  }
 
   if (params && params.series && params.series !== "curl" && disc.metaBySlug.has(params.series)) {
     const sm = disc.metaBySlug.get(params.series);
-    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "cyber", "Cyber", disc.meta, { allowFlow: true, params });
+    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "cyber", "Cyber", disc.meta, {
+      allowFlow: true,
+      params,
+      onSeverity: sevBundle.bySlug.has(sm.slug) ? goSeverity(sm.slug) : null,
+    });
     return;
   }
 
   if (!params || params.series !== "curl") {
     let tabView = params && params.view === "flow" ? "flow" : "cumulative";
+    let tabSev = parseSev(params && params.sev);
     container.appendChild(
       renderInclusionBox({
         criteria: [
@@ -2064,16 +2405,35 @@ async function renderCyberTab(container, params) {
     const generalSlugs = ["cyber-nvd-disclosed", "cyber-kev-exploited", "cyber-oss-fuzz"];
     const targetSlugs = ["cyber-microsoft", "cyber-firefox", "cyber-openssl"];
     const gridHost = el("div");
+    const legendHost = el("span", {});
     const redrawGrid = () => {
       const isFlow = tabView === "flow";
+      legendHost.replaceChildren(
+        tabSev === "split"
+          ? renderSeverityLegend(SEV_LEVELS, isFlow)
+          : el(
+              "span",
+              { style: { fontSize: "12px", color: "var(--muted)" } },
+              tabSev === "all"
+                ? "Flow = new entries per quarter (per month for Microsoft); a hollow final point is a period still in progress."
+                : `${sevLevelName(tabSev)} only. Rating schemes differ by ledger (see each card); Microsoft is an NVD-based proxy from 2021.`
+            )
+      );
       const makeDisc = (slug) => {
+        if (tabSev !== "all" && sevBundle.bySlug.has(slug)) return makeSeverityCard(sevBundle.bySlug.get(slug), slug, tabSev, tabView);
         const sm = disc.metaBySlug.get(slug);
         if (!sm) return null;
         const pts = disc.bySlug.get(slug) || [];
         return isFlow && sm.kind === "counts" ? makeDiscoveryFlowCard(sm, pts, "cyber") : makeDiscoveryFacetCard(sm, pts, "cyber");
       };
       const generalCards = generalSlugs.map(makeDisc).filter(Boolean);
-      const targetCards = [...targetSlugs.map(makeDisc).filter(Boolean), isFlow ? makeCurlFlowCard(rows) : makeCurlFacetCard(rows)];
+      const curlCard =
+        tabSev !== "all" && sevBundle.bySlug.has("cyber-curl")
+          ? makeSeverityCard(sevBundle.bySlug.get("cyber-curl"), "curl", tabSev, tabView)
+          : isFlow
+            ? makeCurlFlowCard(rows)
+            : makeCurlFacetCard(rows);
+      const targetCards = [...targetSlugs.map(makeDisc).filter(Boolean), curlCard];
       gridHost.replaceChildren(
         renderFacetGroup({
           title: "General-purpose vulnerability ledgers",
@@ -2107,15 +2467,20 @@ async function renderCyberTab(container, params) {
             redrawGrid();
           }
         ),
-        el(
-          "span",
-          { class: "cb-controls-note", style: { fontSize: "12px", color: "var(--muted)" } },
-          "Flow = new entries per quarter (per month for Microsoft); a hollow final point is a period still in progress."
-        )
+        segmentedControl("Severity", SEV_OPTIONS, tabSev, (v) => {
+          tabSev = v;
+          replaceParams({ sev: v === "all" ? "" : v });
+          redrawGrid();
+        }),
+        legendHost
       )
     );
     redrawGrid();
-    container.append(gridHost, renderLineageDrawer(disc.meta, "curve-bending-series"));
+    container.append(
+      gridHost,
+      renderLineageDrawer(disc.meta, "curve-bending-series"),
+      renderLineageDrawer(sevBundle.meta, "cyber-severity")
+    );
     return;
   }
 
@@ -2182,6 +2547,7 @@ async function renderCyberTab(container, params) {
         state.split = v;
         sync();
       }),
+      segmentedControl("Severity", SEV_OPTIONS, "all", (v) => (v === "all" ? null : goSeverity("curl")(v, state.view))),
     ],
     renderPlot: (width) => {
       const theme = getPlotTheme();
@@ -2905,7 +3271,7 @@ async function renderOtherTab(container, params) {
 export const curveBendingDashboard = {
   id: "curve-bending",
   label: "Curve-Bending",
-  description: "Real-world discovery, security, mathematical, algorithmic, forecast-error, and prediction-error time-series.",
+  description: "Real-world discovery, security, mathematical, algorithmic, forecast-error, prediction-error, and lab R&D time-series.",
   defaultTab: "overview",
   tabs: [
     { id: "overview", label: "Overview", kind: "facet", render: renderOverviewTab },
@@ -2915,6 +3281,7 @@ export const curveBendingDashboard = {
     { id: "optimization", label: "Optimization", kind: "facet", render: renderOptimizationTab },
     { id: "forecast-error", aliases: ["forecasts"], label: "Forecast Error", kind: "facet", render: renderForecastErrorTab },
     { id: "prediction-error", label: "Prediction Error", kind: "facet", render: renderPredictionErrorTab },
+    { id: "lab-rd", aliases: ["lab-r-and-d"], label: "Lab R&D", kind: "facet", render: renderLabRdTab },
     { id: "other", label: "Other", kind: "facet", render: renderOtherTab },
   ],
 };

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "firefox-cves.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-17T22:25:06Z",
+      "sha256": "dbfc7b1798946671d4c321237ef29e59437a4728658eb54d32e99762bf3c023d",
+      "bytes": 197837,
+      "content_type": "text/csv",
+      "notes": "Per-CVE ledger copied unmodified from datasets/curve-bending-series/sources/cyber-firefox/, where fetch.py builds it from the publisher."
+    },
+    {
+      "filename": "kev-cves.csv",
+      "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+      "retrieved_at": "2026-12-17T22:25:06Z",
+      "sha256": "6c3f9ca4568624c2b0f3358d206682c0e9b3715306ed209ab561bde089ab77c6",
+      "bytes": 58636,
+      "content_type": "text/csv",
+      "notes": "Derived by fetch.py: CISA KEV entries added through 2026-12-06, each joined to its NVD CVSS base severity."
+    },
+    {
+      "filename": "nvd-microsoft-severity-by-month.csv",
+      "url": "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-<1999..2026>.json.xz",
+      "retrieved_at": "2026-12-17T22:25:06Z",
+      "sha256": "e75e7ac3cbfee29bae242a6cce3e462a2c50fa8c1ef4ef25e8f6aadf23102418",
+      "bytes": 4170,
+      "content_type": "text/csv",
+      "notes": "Derived by fetch.py: NVD records with sourceIdentifier secure@microsoft.com by publication month and CVSS base severity, 2021-01-01..2026-12-06."
+    },
+    {
+      "filename": "nvd-severity-by-quarter.csv",
+      "url": "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-<1999..2026>.json.xz",
+      "retrieved_at": "2026-12-17T22:25:06Z",
+      "sha256": "afe2e90617ebf17a295c6a9bef6cf63bb1a36a1bc90005c8350f1d4a53323573",
+      "bytes": 4315,
+      "content_type": "text/csv",
+      "notes": "Derived by fetch.py: NVD records by publication quarter and CVSS base severity, published 2016-01-01..2026-12-06."
+    },
+    {
+      "filename": "openssl-cves.csv",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+      "retrieved_at": "2026-12-17T22:25:06Z",
+      "sha256": "145aa35b64b3fd1bb47c131b15e8498c1ba874a952795ecd393cd64b547e2ea4",
+      "bytes": 98178,
+      "content_type": "text/csv",
+      "notes": "Per-CVE ledger copied unmodified from datasets/curve-bending-series/sources/cyber-openssl/, where fetch.py builds it from the publisher."
+    },
+    {
+      "filename": "ossfuzz-severity-by-quarter.csv",
+      "url": "https://osv-vulnerabilities.storage.googleapis.com/OSS-Fuzz/all.zip",
+      "retrieved_at": "2026-12-17T22:25:06Z",
+      "sha256": "5ccfd50c086a3e0d24a911344009734086c9bc42e1b00bb85685d398cfede6e7",
+      "bytes": 1777,
+      "content_type": "text/csv",
+      "notes": "Derived by fetch.py: OSS-Fuzz OSV records (id year >= 2020) by publication quarter and ecosystem_specific.severity, through 2026-12-06."
+    }
+  ]
+}

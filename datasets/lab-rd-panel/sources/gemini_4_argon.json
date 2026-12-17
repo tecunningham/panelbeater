@@ -1,0 +1,71 @@
+{
+ "source": "Google DeepMind, Gemini 4 Argon Safety & Security Report (October 2026), section 3.4.2.3, Figure 3.15",
+ "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+ "retrieved_at": "2026-12-17T22:36:00Z",
+ "pdf_sha256": "8124f1900313b733df6329433a1376ca28285c4bd8f9a276a87328ceca956adb",
+ "pdf_bytes": 17378918,
+ "page_image": "gemini_4_argon_p77.png",
+ "how": "Printed bar labels transcribed from Figure 3.15 (report page 77). The two thin September segments carry no printed label and are left null. The 17 MB PDF is not archived; the page is archived as an image.",
+ "pull_requests_by_ai_share": {
+  "unit": "% of production pull requests at Google DeepMind, by share of the code written by AI; experimental code excluded",
+  "tiers": [
+   "0% code written by AI",
+   "> 0% code written by AI",
+   "> 50% code written by AI",
+   "> 75% code written by AI",
+   "> 98% code written by AI, and < 10 human turns",
+   "100% code written by AI, and < 3 human turns"
+  ],
+  "values": {
+   "2026-04": [
+    13.1,
+    20.7,
+    22.0,
+    25.5,
+    11.3,
+    7.5
+   ],
+   "2026-05": [
+    8.2,
+    16.2,
+    17.1,
+    33.5,
+    16.5,
+    8.5
+   ],
+   "2026-06": [
+    6.8,
+    11.9,
+    11.9,
+    36.3,
+    22.6,
+    10.6
+   ],
+   "2026-07": [
+    6.1,
+    6.9,
+    7.0,
+    42.1,
+    27.2,
+    10.7
+   ],
+   "2026-08": [
+    4.9,
+    4.0,
+    3.8,
+    45.4,
+    31.9,
+    10.1
+   ],
+   "2026-09": [
+    3.1,
+    null,
+    null,
+    45.0,
+    34.4,
+    11.9
+   ]
+  },
+  "quote": "the share of fully delegated pull requests increased from 7.5% in April to 11.9% in September 2026, about 88% of pull requests still require iterative multi-turn human steering or human code authorship"
+ }
+}

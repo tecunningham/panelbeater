@@ -33,9 +33,10 @@
       "methodology": "macro_dsge_growth_model",
       "source_title": "Sizing the Prize: What's the Real Value of AI for Your Business and How Can You Capitalise?",
       "source_url": "https://www.pwc.com/gx/en/issues/data-and-analytics/publications/artificial-intelligence-study.html",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "global GDP will be up to 14% higher in 2030 as a result of the accelerating development and take-up of AI",
-      "notes": "Implied upper bound: +14% level over 13 years ≈ +1.0 pp/yr."
+      "notes": "Implied upper bound: +14% level over 13 years ≈ +1.0 pp/yr.",
+      "archive_note": "publisher returns HTTP 403 to automated download"
     },
     {
       "forecast_id": "briggs_kodnani_2023",
@@ -62,7 +63,7 @@
       "methodology": "task_based_hulten",
       "source_title": "The Potentially Large Effects of Artificial Intelligence on Economic Growth",
       "source_url": "https://www.gspublishing.com/content/research/en/reports/2023/03/27/d64e052b-0f6e-45d7-967b-d7be35fabd16.html",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "briggs_kodnani_2023.html",
       "quote": "widespread adoption of generative AI could raise overall labor productivity growth by around 1.5pp/year (vs. a recent 1.5% average growth pace)",
       "notes": "Central estimate +1.5 pp/yr; scenario range 0.3 to 3.0 pp/yr noted in Dallas Fed review."
     },
@@ -91,7 +92,7 @@
       "methodology": "macro_dsge_growth_model",
       "source_title": "Machines of Mind: The Case for an AI-Powered Productivity Boom",
       "source_url": "https://www.brookings.edu/articles/machines-of-mind-the-case-for-an-ai-powered-productivity-boom/",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "baily_brynjolfsson_korinek_2023.html",
       "quote": "raises the level of productivity and output by an additional 18% over ten years ... additionally includes a one percentage point boost in the rate of growth",
       "notes": "Illustrative Level (+1.8 pp/yr) and Level+Growth (+2.8 pp/yr) scenarios."
     },
@@ -120,9 +121,10 @@
       "methodology": "task_based_hulten",
       "source_title": "The Economic Potential of Generative AI: The Next Productivity Frontier",
       "source_url": "https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "Generative AI could enable labor productivity growth of 0.1 to 0.6 percent annually through 2040",
-      "notes": "GenAI alone +0.1-0.6 pp/yr; broader work automation +0.5-3.4 pp/yr."
+      "notes": "GenAI alone +0.1-0.6 pp/yr; broader work automation +0.5-3.4 pp/yr.",
+      "archive_note": "publisher connection reset for automated download"
     },
     {
       "forecast_id": "cowen_2023",
@@ -149,9 +151,10 @@
       "methodology": "judgmental_essay",
       "source_title": "AI Won't Supercharge the U.S. Economy",
       "source_url": "https://www.bloomberg.com/opinion/articles/2023-08-16/ai-won-t-supercharge-the-us-economy",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "My best guess, and I do stress that word guess, is that advanced artificial intelligence will boost the annual US growth rate by one-quarter to one-half of a percentage point.",
-      "notes": "First dated Cowen forecast (linked to 2025 revision)."
+      "notes": "First dated Cowen forecast (linked to 2025 revision).",
+      "archive_note": "Bloomberg paywall (HTTP 403)"
     },
     {
       "forecast_id": "korinek_suh_2024",
@@ -236,9 +239,10 @@
       "methodology": "macro_dsge_growth_model",
       "source_title": "The Impact of AI on Output and Inflation (BIS Working Paper 1179)",
       "source_url": "https://www.bis.org/publ/work1179.pdf",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "raises annual productivity growth by 1.5 percentage points for the next decade",
-      "notes": "Assumes +1.5 pp/yr TFP shock; endogenous capital deepening lifts equilibrium GDP nearly 30% over 10 years (~2.5 pp/yr)."
+      "notes": "Assumes +1.5 pp/yr TFP shock; endogenous capital deepening lifts equilibrium GDP nearly 30% over 10 years (~2.5 pp/yr).",
+      "archive_note": "bis.org serves an HTML/JS page instead of the PDF to automated download"
     },
     {
       "forecast_id": "aghion_bunel_2024",
@@ -294,7 +298,7 @@
       "methodology": "judgmental_essay",
       "source_title": "Situational Awareness: The Decade Ahead",
       "source_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "aschenbrenner_2024.txt",
       "quote": "We could see economic growth rates of 30%/year and beyond, quite possibly multiple doublings a year.",
       "notes": "Stated as a conditional post-AGI possibility, not a central decade average."
     },
@@ -323,9 +327,10 @@
       "methodology": "empirical_extrapolation",
       "source_title": "Artificial Intelligence: An x-Factor in a New Investment Regime",
       "source_url": "https://institutional.fidelity.com/app/literature/view?itemCode=9916288&renditionType=PDF",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "Exhibit 1 shows a range of estimates for increases to productivity growth rates, between 0.2% and 0.9%.",
-      "notes": "Fidelity Institutional Asset Allocation Research Team synthesis range."
+      "notes": "Fidelity Institutional Asset Allocation Research Team synthesis range.",
+      "archive_note": "Fidelity serves a login page instead of the PDF"
     },
     {
       "forecast_id": "amodei_2024",
@@ -381,7 +386,7 @@
       "methodology": "task_based_hulten",
       "source_title": "Miracle or Myth? Assessing the Macroeconomic Productivity Gains from Artificial Intelligence",
       "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/11/miracle-or-myth-assessing-the-macroeconomic-productivity-gains-from-artificial-intelligence_fde2a597/b524a072-en.pdf",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "filippucci_oecd_2024.pdf",
       "quote": "main estimates for annual aggregate total-factor productivity growth due to AI range between 0.25-0.6 percentage points (0.4-0.9 pp. for labour productivity).",
       "notes": "Part of OECD Filippucci et al. repeat series (2024 -> 2025 -> 2026)."
     },
@@ -410,7 +415,7 @@
       "methodology": "judgmental_essay",
       "source_title": "How Much Economic Growth from AI",
       "source_url": "https://inferencemagazine.substack.com/p/how-much-economic-growth-from-ai",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "wiseman_mcclements_2025.html",
       "quote": "We expect AI will provide a 3%-9% increase to economic growth per year in the near future",
       "notes": "AI-insider central forecast."
     },
@@ -439,9 +444,10 @@
       "methodology": "judgmental_essay",
       "source_title": "Why I Think AI Take-Off Is Relatively Slow",
       "source_url": "https://marginalrevolution.com/marginalrevolution/2025/02/why-i-think-ai-take-off-is-relatively-slow.html",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "I've gone on record as suggesting that AI will boost economic growth rates by half a percentage point a year.",
-      "notes": "Reaffirms top end of Aug 2023 range (+0.5 pp/yr)."
+      "notes": "Reaffirms top end of Aug 2023 range (+0.5 pp/yr).",
+      "archive_note": "publisher returns HTTP 403 to automated download"
     },
     {
       "forecast_id": "bergeaud_ecb_2025",
@@ -468,7 +474,7 @@
       "methodology": "task_based_hulten",
       "source_title": "The Past, Present and Future of European Productivity",
       "source_url": "https://www.ecb.europa.eu/pub/pdf/sintra/ecb.forumcentbankpub2024_Bergeaud_paper.en.pdf",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "bergeaud_ecb_2025.pdf",
       "quote": "We predict TFP gains of 2.9% in the medium run (say in the next ten years) in the euro area, equivalent to an additional 0.29 percentage points per year.",
       "notes": "Euro area TFP; ECB scenario range 0.2-0.4 pp/yr noted in EconVitals 2026."
     },
@@ -526,9 +532,10 @@
       "methodology": "task_based_hulten",
       "source_title": "Artificial Intelligence and Productivity in Europe",
       "source_url": "https://www.imf.org/en/Publications/WP/Issues/2025/04/04/AI-and-Productivity-in-Europe-565924",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "medium-term productivity gains for Europe as a whole are likely to be modest, at around 1 percent cumulatively over five years.",
-      "notes": "Linked to IMF WEO Jan 2026 global range."
+      "notes": "Linked to IMF WEO Jan 2026 global range.",
+      "archive_note": "IMF returns HTTP 403 to automated download"
     },
     {
       "forecast_id": "clark_2025",
@@ -555,7 +562,7 @@
       "methodology": "judgmental_essay",
       "source_title": "Conversations with Tyler: Jack Clark",
       "source_url": "https://conversationswithtyler.com/episodes/jack-clark/",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "clark_2025.html",
       "quote": "my bear case on all of this is 3 percent, and my bull case is something like 5 percent.",
       "notes": "Total US growth 3-5% minus ~2.2% baseline = +1-3 pp/yr excess."
     },
@@ -642,9 +649,10 @@
       "methodology": "task_based_hulten",
       "source_title": "Macroeconomic Productivity Gains from AI in G7 Economies",
       "source_url": "https://www.oecd.org/en/publications/macroeconomic-productivity-gains-from-artificial-intelligence-in-g7-economies_a5319ab5-en.html",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "annual aggregate labour productivity growth due to AI range between 0.4-1.3 percentage points in countries with high AI exposure",
-      "notes": "High-exposure G7 (US/UK); lower-exposure G7 (Italy/Japan) 0.2-0.8 pp/yr."
+      "notes": "High-exposure G7 (US/UK); lower-exposure G7 (Italy/Japan) 0.2-0.8 pp/yr.",
+      "archive_note": "OECD returns HTTP 403 to automated download"
     },
     {
       "forecast_id": "arnon_pwbm_2025",
@@ -729,9 +737,10 @@
       "methodology": "macro_dsge_growth_model",
       "source_title": "World Economic Outlook Update, January 2026",
       "source_url": "https://www.imf.org/-/media/files/publications/weo/2026/january/english/text.pdf",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "between 0.1 and 0.8 percentage points per year in the medium term, depending on the speed of adoption",
-      "notes": "Note: IMF builds 0 AI productivity boost into baseline WEO projections; +0.1-0.8 pp/yr is medium-term adoption range."
+      "notes": "Note: IMF builds 0 AI productivity boost into baseline WEO projections; +0.1-0.8 pp/yr is medium-term adoption range.",
+      "archive_note": "IMF returns HTTP 403 to automated download"
     },
     {
       "forecast_id": "jones_tonetti_2026a",
@@ -758,9 +767,10 @@
       "methodology": "macro_dsge_growth_model",
       "source_title": "Past Automation and Future AI: How Weak Links Tame the Growth Explosion (early draft)",
       "source_url": "https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "incomes are only 4% higher in 2050 than they would be if growth remained constant",
-      "notes": "Early draft simulation; revised upward to +15% by 2050 (~0.5 pp/yr) in Nov 2026 v1.0."
+      "notes": "Early draft simulation; revised upward to +15% by 2050 (~0.5 pp/yr) in Nov 2026 v1.0.",
+      "archive_note": "quoted early draft is no longer online; the current version at the same URL (archived as jones_tonetti_2026.pdf, entry jones_tonetti_2026b) says 15%"
     },
     {
       "forecast_id": "cbo_2026",
@@ -816,9 +826,10 @@
       "methodology": "judgmental_essay",
       "source_title": "How to Build an A.I. Economy (NYT)",
       "source_url": "https://www.nytimes.com/2026/02/12/opinion/artificial-intelligence-anthropic-amodei.html",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "brings the developed world G.D.P. growth to something like 10, 15 percent. Five, 10, 15",
-      "notes": "5-15% total developed-world GDP growth minus ~2% baseline = +3-13 pp/yr possibility."
+      "notes": "5-15% total developed-world GDP growth minus ~2% baseline = +3-13 pp/yr possibility.",
+      "archive_note": "NYT paywall (HTTP 403)"
     },
     {
       "forecast_id": "fri_fed_2026_economists",
@@ -961,7 +972,7 @@
       "methodology": "task_based_hulten",
       "source_title": "Gen-AI in India: Jobs Crosswinds, Productivity Tailwinds",
       "source_url": "https://www.businesstoday.in/technology/artificial-intelligence/story/ai-could-boost-indias-productivity-more-than-it-cuts-jobs-says-goldman-sachs-546115-2026-07-30",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "goldman_india_2026.html",
       "quote": "increase India's annual labour productivity growth by around 0.4 percentage points over the next decade under its baseline scenario",
       "notes": "Baseline +0.4 pp/yr; range 0.1-0.8 pp/yr."
     },
@@ -1106,9 +1117,10 @@
       "methodology": "empirical_extrapolation",
       "source_title": "OECD Economic Outlook, Volume 2026 Issue 2 (Chapter 2: Adopting AI)",
       "source_url": "https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-2_7d1b78b8-en/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html",
-      "archived_source_file": "cunningham_2025_seed_post.html",
+      "archived_source_file": "",
       "quote": "AI adoption to date has created scope for productivity gains of a similar annualised magnitude, equivalent to a contribution of 0.2-0.6 percentage points to annual MFP growth",
-      "notes": "Potential MFP scope from adoption already observed to date (not baked into baseline GDP forecast)."
+      "notes": "Potential MFP scope from adoption already observed to date (not baked into baseline GDP forecast).",
+      "archive_note": "OECD returns HTTP 403 to automated download"
     },
     {
       "forecast_id": "france_ai_commission_2024",

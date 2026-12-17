@@ -1,0 +1,1 @@
+verified_at 2026-12-14T22:18:36Z: 99/99 rows of transcriptions.csv: quote found verbatim (commas/whitespace normalised) in the document text and reported value inside the quote.

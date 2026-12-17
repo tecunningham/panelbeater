@@ -52,10 +52,9 @@ const MEASURE_LABELS = Object.freeze({
 const AUDIT_LABELS = Object.freeze({
   verified_primary: { label: "primary", title: "Quote verified verbatim in archived primary PDF/HTML", cls: "verified" },
   verified_synthesis: { label: "synthesis", title: "Quote verified verbatim in archived EconVitals fiscal synthesis PDF", cls: "verified" },
-  verified_seed: { label: "seed archive", title: "Quote verified verbatim in archived Cunningham compilation HTML", cls: "" },
   partial_match: { label: "partial", title: "Partial quote match in archive", cls: "preprint" },
   unmatched: { label: "unmatched", title: "Quote not matched in archive", cls: "erratum" },
-  no_archive: { label: "no archive", title: "No archived source file", cls: "erratum" },
+  no_archive: { label: "not archived", title: "Original publication could not be archived (see archive note); quote not machine-verified", cls: "erratum" },
 });
 
 // High-salience anchor forecasts prioritized in greedy collision-free label placement
@@ -1323,8 +1322,7 @@ function renderDataTab(bundle) {
   const auditCounts = d3.rollup(bundle.audit, (v) => v.length, (d) => d.quote_status);
   const verifiedTotal =
     (auditCounts.get("verified_primary") || 0) +
-    (auditCounts.get("verified_synthesis") || 0) +
-    (auditCounts.get("verified_seed") || 0);
+    (auditCounts.get("verified_synthesis") || 0);
 
   const getFilteredSorted = () => {
     const q = state.query.trim().toLowerCase();
@@ -1502,7 +1500,7 @@ function renderDataTab(bundle) {
           { value: "all", label: "All audit tiers" },
           { value: "verified_primary", label: "Verified primary" },
           { value: "verified_synthesis", label: "Verified synthesis" },
-          { value: "verified_seed", label: "Verified seed archive" },
+          { value: "no_archive", label: "Not archived" },
         ],
         state.audit,
         (v) => {
@@ -1579,7 +1577,7 @@ function renderDataTab(bundle) {
     el(
       "span",
       {},
-      `${auditCounts.get("verified_primary") || 0} primary PDF/HTML · ${auditCounts.get("verified_synthesis") || 0} official fiscal synthesis · ${auditCounts.get("verified_seed") || 0} seed archive · 20 SHA-256 archived source files`
+      `${auditCounts.get("verified_primary") || 0} primary PDF/HTML · ${auditCounts.get("verified_synthesis") || 0} official fiscal synthesis · ${auditCounts.get("no_archive") || 0} not archived (publisher blocks download or paywalled)`
     )
   );
 
