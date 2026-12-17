@@ -95,6 +95,14 @@
       "bytes": 1405,
       "description": "Hand transcription of five maths benchmark data points from a LessWrong comment; not an upstream file",
       "filename": "lesswrong_barry_math_horizons.json"
+    },
+    {
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "fetched_at": "2026-12-17",
+      "sha256": "fa65abdfe284993d973f84fcf24bfce45435749bd09c821bd083e6ec4859186d",
+      "bytes": 31254,
+      "description": "Transcription of the chart data embedded in OpenAI's post (same file as datasets/lab-rd-panel/sources/openai_jagged_frontier.json); task_success gives monthly zero-intervention success by task-length bucket; not an upstream file",
+      "filename": "openai/openai_jagged_frontier.json"
     }
   ]
 }

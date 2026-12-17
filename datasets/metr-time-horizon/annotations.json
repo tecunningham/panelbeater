@@ -10,6 +10,14 @@
       "source_url": "https://openai.com/index/research-acceleration-jagged-frontier/"
     },
     {
+      "id": "openai-p80-own-fit",
+      "series": "openai_delegated_p80",
+      "scope": "series",
+      "label": "Panelbeater's own fit, not a published figure; task pool not held constant",
+      "note": "Fitted here from OpenAI's monthly success rates by task-length bucket; neither OpenAI nor METR publishes an 80% horizon. It sits at the edge of the data, so it depends heavily on the length assumed for the under-15-minute bucket. As with the 50% series, each month covers whatever tasks researchers chose to delegate.",
+      "source_url": "https://openai.com/index/research-acceleration-jagged-frontier/#tasks-delegated-to-models-and-success-rates"
+    },
+    {
       "id": "lyptus-saturated-p50",
       "series": "lyptus_cyber_p50",
       "scope": "series",

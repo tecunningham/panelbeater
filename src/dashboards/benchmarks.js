@@ -2327,6 +2327,7 @@ const HORIZON_COLORS = Object.freeze({
   mirrorcode_p50: "#ca8a04",
   metr_high_cost_p50: "#ea580c",
   openai_delegated_p50: "#10a37f",
+  openai_delegated_p80: "#5fcfae",
   aisi_cyber_p80: "#b91c1c",
   lyptus_cyber_p50: "#92400e",
   lyptus_cyber_p80: "#c8925a",

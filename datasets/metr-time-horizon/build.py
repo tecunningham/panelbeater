@@ -37,6 +37,7 @@ SRC_YAML = SRC_DIR / "benchmark_results_1_1.yaml"
 SRC_Q4 = SRC_DIR / "q4_2026"
 SRC_CD = SRC_DIR / "cross_domain" / "all_data.csv"
 SRC_AISI_PNG = SRC_DIR / "aisi_cyber_horizon_2026_05.png"
+SRC_OPENAI = SRC_DIR / "openai" / "openai_jagged_frontier.json"
 SRC_LYPTUS = SRC_DIR / "lyptus" / "model_summaries_human_2M.csv"
 SRC_BARRY = SRC_DIR / "lesswrong_barry_math_horizons.json"
 
@@ -458,6 +459,52 @@ def build(out_dir: Path) -> None:
                 )
     all_h.extend(mark_frontier(hi_cost_rows, preserve_existing=True))
     all_h.extend(mark_frontier(oai_res_rows, preserve_existing=True))
+
+    # 2d-bis. OpenAI delegated research, 80% horizon: Panelbeater's own fit (not published by OpenAI or METR).
+    # Per month, a logistic curve in log2(task minutes) is fitted to OpenAI's zero-intervention success
+    # rate in seven task-length buckets, weighted by each bucket's share of tasks. Buckets are placed at
+    # their geometric midpoints, with 7.5 min for "<15m" and 12 h for "8+h". The same fit reproduces
+    # METR's published 50% horizons to within about 1.5% on average, which is why these choices were made.
+    oai_buckets = {"<15m": 7.5, "15–30m": 21.2132, "30m–1h": 42.4264, "1–2h": 84.8528, "2–4h": 169.7056, "4–8h": 339.4113, "8+h": 720.0}
+    oai_ts = json.loads(SRC_OPENAI.read_text(encoding="utf-8"))["task_success"]["values"]
+    logit80 = float(np.log(0.8 / 0.2))
+
+    def oai_p80(ps, xs, ws):
+        ys = np.log(ps / (1 - ps))
+        X = np.c_[np.ones_like(xs), xs]
+        a, b = np.linalg.solve(X.T @ (ws[:, None] * X), X.T @ (ws * ys))
+        return float(2 ** ((logit80 - a) / b)) if b < 0 else float("nan")
+
+    rng = np.random.default_rng(20261217)
+    oai_p80_rows = []
+    for month in sorted({r["month"] for r in oai_ts}):
+        rows_m = [r for r in oai_ts if r["month"] == month]
+        xs = np.log2([oai_buckets[r["duration"]] for r in rows_m])
+        ps = np.array([r["midpoint"] for r in rows_m])
+        ws = np.array([r["share_of_tasks"] for r in rows_m])
+        ses = np.array([(r["upper"] - r["lower"]) / 3.92 for r in rows_m])
+        draws = [oai_p80(np.clip(rng.normal(ps, ses), 0.01, 0.99), xs, ws) for _ in range(2000)]
+        lo, hi = np.nanpercentile(draws, [2.5, 97.5])
+        oai_p80_rows.append(
+            {
+                "metric_id": "openai_delegated_p80",
+                "metric_name": "OpenAI Delegated Research (p80, own fit)",
+                "group": "frontier",
+                "reliability": "80%",
+                "domain": "Internal AI R&D Usage",
+                "model": f"OpenAI fleet ({month})",
+                "lab": "OpenAI",
+                "date": f"{month}-15",
+                "horizon_min": fmt(oai_p80(ps, xs, ws)),
+                "ci_low_min": fmt(lo),
+                "ci_high_min": fmt(hi),
+                "is_frontier": "true",
+                "source_name": "Panelbeater fit to OpenAI data",
+                "source_url": "https://openai.com/index/research-acceleration-jagged-frontier/#tasks-delegated-to-models-and-success-rates",
+                "note": "Not a published figure: share-weighted logistic fit to OpenAI's monthly success rates in seven task-length buckets; interval from resampling the bucket rates only",
+            }
+        )
+    all_h.extend(oai_p80_rows)
 
     # 2e. UK AISI Autonomous Cyber CTF (p80)
     all_h.extend(extract_aisi_cyber_rows())
