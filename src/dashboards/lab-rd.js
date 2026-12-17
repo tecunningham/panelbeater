@@ -18,6 +18,14 @@ const X_NAMES = { eci: "ECI (Epoch Capabilities Index)", aeci: "AECI (Anthropic�
 const COLOR_2026 = SERIES_COLORS.ai;
 const CUT_2026 = new Date(Date.UTC(2026, 0, 1));
 const NOW = new Date(Math.max(Date.now(), Date.UTC(2026, 11, 14)));
+// Time charts share one x-axis start by default (January 2022); `from=data` starts each panel at its
+// own first observation instead.
+const START_2022 = new Date(Date.UTC(2022, 0, 1));
+const FROM_OPTIONS = [
+  { value: "2022", label: "Jan 2022" },
+  { value: "data", label: "First data point" },
+];
+let timeStart = START_2022;
 const DASHES = [null, "5,3", "2,3", "8,3,2,3", "1,4"];
 
 const num = v => (v === "" || v === undefined ? null : +v);
@@ -78,7 +86,7 @@ function panelPlot(panel, list, opts) {
   const h = Math.round(opts.height / labs.length);
   // One x domain for the stacked charts so they line up.
   const xs = list.flatMap(s => s.points.map(p => xOf(p, opts.x))).filter(v => v !== null).map(Number);
-  const xDomain = xs.length ? (opts.x === "time" ? [new Date(Math.min(...xs)), NOW] : [Math.min(...xs), Math.max(...xs)]) : null;
+  const xDomain = xs.length ? (opts.x === "time" ? [timeStart ?? new Date(Math.min(...xs)), NOW] : [Math.min(...xs), Math.max(...xs)]) : null;
   return el("div", {}, ...labs.map((lab, i) => onePlot(panel, list.filter(s => s.lab === lab),
     { ...opts, height: h, hideX: i < labs.length - 1, yLabel: lab, xDomain })));
 }
@@ -86,13 +94,14 @@ function panelPlot(panel, list, opts) {
 function onePlot(panel, list, { width, height, compact, x, hideX = false, yLabel = panel.y_label, xDomain = null }) {
   const theme = getPlotTheme();
   const isTime = x === "time";
-  const drawn = list.map(s => ({ s, pts: s.points.filter(p => xOf(p, x) !== null) })).filter(d => d.pts.length);
+  const inView = p => xOf(p, x) !== null && (!isTime || !timeStart || p.date >= timeStart);
+  const drawn = list.map(s => ({ s, pts: s.points.filter(inView) })).filter(d => d.pts.length);
   const all = drawn.flatMap(d => d.pts.map(p => ({ ...p, s: d.s })));
   if (!all.length) {
     return el("div", { class: "figure-caption", style: { padding: compact ? "30px 8px" : "60px 8px", textAlign: "center" } },
       `${[...new Set(list.map(s => s.lab))].join(", ")}: no ${x.toUpperCase()} score.`);
   }
-  const first = xDomain && isTime ? xDomain[0] : new Date(Math.min(...all.map(p => +p.date)));
+  const first = isTime && timeStart ? timeStart : xDomain && isTime ? xDomain[0] : new Date(Math.min(...all.map(p => +p.date)));
   const is2026 = p => p.date >= CUT_2026;
   const tip = p => [p.s.label, fmtDay(p.date) + (p.label ? " · " + p.label : ""),
     fmt(p.value) + " " + p.s.unit + (p.lo !== null ? ` [${fmt(p.lo)}, ${fmt(p.hi)}]` : ""),
@@ -166,7 +175,7 @@ function card(panel, list, x, open) {
   });
 }
 
-function detail(container, panel, list, B, x, setX, back) {
+function detail(container, panel, list, B, x, setX, fromControl, back) {
   const sources = [...new Map(list.map(s => [s.upstream_url, { name: s.source_name, url: s.upstream_url }])).values()];
   const rows = list.map(s => el("tr", {},
     el("td", {}, el("span", { class: "lrd-swatch", style: { borderTopColor: s.color, borderTopStyle: s.dash ? "dashed" : "solid" } }), s.label),
@@ -182,7 +191,7 @@ function detail(container, panel, list, B, x, setX, back) {
     subtitle: panel.about + (x === "time"
       ? " Red marks 2026. Filled dots are published values; hollow dots are read off a chart image."
       : ` Each observation (faint dot) is placed at the lab’s highest ${X_NAMES[x]} score among its publicly released models on that date; staff use internal models, which are ahead of it. Observations made under the same frontier model share one score, so the line joins their mean. A red ring marks means that include 2026 observations.`),
-    controls: [segmentedControl("X axis", X_OPTIONS, x, setX)],
+    controls: [segmentedControl("X axis", X_OPTIONS, x, setX), x === "time" ? fromControl() : null].filter(Boolean),
     legendNode: legend(list, x),
     renderPlot: width => panelPlot(panel, list, { width, height: 440, compact: false, x }),
   }).element;
@@ -204,22 +213,25 @@ export async function renderLabRdTab(container, params = {}) {
   const root = el("div");
   container.replaceChildren(root);
   const listFor = id => B.series.filter(s => s.panel === id);
+  let from = params.from === "data" ? "data" : "2022";
   const setX = v => { x = v; draw(); };
+  const fromControl = () => segmentedControl("Start", FROM_OPTIONS, from, v => { from = v; draw(); });
   const open = id => { panelId = id; draw(); window.scrollTo?.(0, 0); };
 
   function draw() {
-    replaceParams({ x: x === "time" ? null : x, panel: panelId });
-    if (panelId) return detail(root, byPanel.get(panelId), listFor(panelId), B, x, setX, () => { panelId = null; draw(); });
+    timeStart = from === "data" ? null : START_2022;
+    replaceParams({ x: x === "time" ? null : x, from: from === "data" ? "data" : null, panel: panelId });
+    if (panelId) return detail(root, byPanel.get(panelId), listFor(panelId), B, x, setX, fromControl, () => { panelId = null; draw(); });
     const intro = el("p", { class: "figure-caption" },
       el("strong", {}, "Lab R&D: "),
       "what AI labs have published about how AI is changing their own research and development. Every series is the lab’s own figure, with its own definition and baseline, so compare shapes within a lab and not levels across labs. ",
       x === "time"
-        ? el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "Red marks 2026. ")
+        ? el("span", {}, from === "data" ? "" : "Every chart starts in January 2022; OpenAI’s and Anthropic’s 2021 lines of code are in the data but not drawn. ", el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "Red marks 2026. "))
         : el("span", {}, `X axis: each lab’s highest score on ${X_NAMES[x]} among its publicly released models at the date of the observation. `,
             x === "aeci" ? el("span", { class: "fe-fail" }, "AECI covers Anthropic and OpenAI models only, so Google DeepMind series drop out. ") : "",
             "Faint dots are observations; the line joins their mean at each score. ", el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "A red ring marks 2026. ")),
       "Filled dots are published values; hollow dots are read off a chart image. Click a card for its series, caveats and sources.");
-    const controls = el("div", { class: "cb-controls-bar" }, segmentedControl("X axis", X_OPTIONS, x, setX));
+    const controls = el("div", { class: "cb-controls-bar" }, segmentedControl("X axis", X_OPTIONS, x, setX), x === "time" ? fromControl() : null);
     root.replaceChildren(controls, intro,
       renderFacetGroup({
         title: "Measures published by the labs",
