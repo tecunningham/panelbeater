@@ -2248,7 +2248,7 @@ function fmtMinutes(m) {
 }
 
 function horizonLogTicks(minVal, maxVal, maxCount = 5) {
-  const candidates = [0.02, 0.0833, 0.25, 1, 4, 15, 60, 240, 960, 2880, 10080];
+  const candidates = [0.02, 0.0833, 0.25, 1, 4, 15, 60, 240, 960, 2880, 10080, 40320];
   const inside = candidates.filter((t) => t >= minVal * 0.7 && t <= maxVal * 1.4);
   if (inside.length <= maxCount) return inside;
   const stride = Math.ceil(inside.length / maxCount);
@@ -2328,6 +2328,9 @@ const HORIZON_COLORS = Object.freeze({
   metr_high_cost_p50: "#ea580c",
   openai_delegated_p50: "#10a37f",
   aisi_cyber_p80: "#b91c1c",
+  lyptus_cyber_p50: "#92400e",
+  lyptus_cyber_p80: "#c8925a",
+  math_benchmarks_barry: "#1e3a8a",
   swe_bench_verified: "#0f766e",
   livecodebench: "#65a30d",
   hendrycks_math: "#9333ea",
@@ -2545,7 +2548,14 @@ async function renderTimeHorizonTab(container, params) {
       const seq = byMetric.get(id);
       return { id, name: seq[0].metric_name, reliability: seq[0].reliability, seq };
     });
-  const overlayCaveats = (setId) => overlaySets[setId].filter((id) => caveatIds.has(id)).map((id) => caveatByMetric.get(id));
+  // One line per distinct caveat: p50 and p80 variants of a suite share a note.
+  const overlayCaveats = (setId) => {
+    const seen = new Set();
+    return overlaySets[setId]
+      .filter((id) => caveatIds.has(id))
+      .map((id) => caveatByMetric.get(id))
+      .filter((a) => !seen.has(`${a.seriesName}|${a.label}`) && seen.add(`${a.seriesName}|${a.label}`));
+  };
   const OVERLAY_X = { 2019: null, 2022: new Date("2022-01-01T00:00:00Z"), 2024: new Date("2024-01-01T00:00:00Z") };
 
   /* ------------------------------------------------------------------------
@@ -2573,7 +2583,7 @@ async function renderTimeHorizonTab(container, params) {
       primaryFile: "horizons.csv",
       meta,
       legendNode: keyHost,
-      backAction: { label: "All 17 time-horizon metrics", onClick: () => navigate("benchmarks", "time-horizon", {}) },
+      backAction: { label: `All ${metricIds.length} time-horizon metrics`, onClick: () => navigate("benchmarks", "time-horizon", {}) },
       controls: [
         segmentedControl(
           "Series",
@@ -2669,7 +2679,7 @@ async function renderTimeHorizonTab(container, params) {
           )
         : null,
       backAction: {
-        label: "All 17 time-horizon metrics",
+        label: `All ${metricIds.length} time-horizon metrics`,
         onClick: () => navigate("benchmarks", "time-horizon", state.windowMode === "12m" ? {} : { win: state.windowMode }),
       },
       controls: [
@@ -2904,7 +2914,7 @@ async function renderTimeHorizonTab(container, params) {
 
   const SHARED_X_2022 = [new Date("2022-01-01T00:00:00Z"), new Date("2026-12-01T00:00:00Z")];
   const SHARED_X_FULL = [new Date("2019-01-01T00:00:00Z"), new Date("2026-12-01T00:00:00Z")];
-  const SHARED_Y_DOM = [0.008, 12000];
+  const SHARED_Y_DOM = [0.008, 45000];
   const SHARED_Y_TICKS = [1 / 60, 1, 60, 1440, 10080];
 
   const host = el("div");
@@ -3159,7 +3169,7 @@ async function renderTimeHorizonTab(container, params) {
     if (crossList.length) {
       host.appendChild(
         renderFacetGroup({
-          title: "Cross-Domain Time Horizons (METR Cross-Domain Suite)",
+          title: "Cross-Domain Time Horizons (METR Cross-Domain Suite and Other Estimates)",
           subtitle: `${crossList.length} domains · ${axisSubNote}`,
           gridClass: "facet-grid",
           items: crossList.map(makeCard),
@@ -3245,9 +3255,9 @@ async function renderTimeHorizonTab(container, params) {
       segmentedControl(
         "Suites",
         [
-          { value: "all", label: "All 17 metrics" },
-          { value: "frontier", label: "Frontier 2024–26 (8)" },
-          { value: "cross_domain", label: "Cross-Domain (9)" },
+          { value: "all", label: `All ${metricIds.length} metrics` },
+          { value: "frontier", label: `Frontier 2024–26 (${overlaySets.frontier.length})` },
+          { value: "cross_domain", label: `Cross-Domain (${overlaySets.cross_domain.length})` },
         ],
         groupFilter,
         (v) => {
