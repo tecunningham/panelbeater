@@ -273,13 +273,15 @@ export function renderSourceQuotes(quotes = [], datasetId = "") {
 /**
  * Sources to credit for a view. Order of preference:
  *   1. meta.series_sources[series]  (the inputs of one series in a composite dataset)
- *   2. meta.sources                 (each publisher of a multi-source dataset, with its own link)
- *   3. meta.source_name / meta.source_url
+ *   2. meta.sources_note            (one plain line, when every series has its own publisher)
+ *   3. meta.sources                 (each publisher of a multi-source dataset, with its own link)
+ *   4. meta.source_name / meta.source_url
  */
 export function sourceList(meta, series = "") {
   if (!meta) return [];
   const per = series && meta.series_sources ? meta.series_sources[series] : null;
   if (Array.isArray(per) && per.length) return per;
+  if (meta.sources_note) return [{ name: meta.sources_note }];
   if (Array.isArray(meta.sources) && meta.sources.length) return meta.sources;
   return meta.source_name ? [{ name: meta.source_name, url: meta.source_url }] : [];
 }
