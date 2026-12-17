@@ -381,6 +381,10 @@ def build(out_dir: Path, write_overlays: bool = False) -> None:
 
     # 1. ECI (from sibling /datasets/eci-frontier/models.csv)
     eci_csv = HERE.parent / "eci-frontier/models.csv"
+    # Label ECI rows with the retrieval date of the archived Epoch file they were built from,
+    # so the label cannot go stale when eci-frontier is refreshed.
+    eci_manifest = json.loads((HERE.parent / "eci-frontier/sources/sources.json").read_text(encoding="utf-8"))
+    eci_snapshot = next(s["retrieved_at"][:10] for s in eci_manifest["sources"] if s["filename"] == "eci_scores.csv")
     with eci_csv.open("r", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             rows.append(
@@ -393,7 +397,7 @@ def build(out_dir: Path, write_overlays: bool = False) -> None:
                     "ci_low": r["eci_lo"],
                     "ci_high": r["eci_hi"],
                     "is_internal": "false",
-                    "source": "Epoch AI ECI snapshot 2026-11-18",
+                    "source": f"Epoch AI ECI snapshot {eci_snapshot}",
                 }
             )
 

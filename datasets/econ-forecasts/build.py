@@ -29,10 +29,9 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
-try:
-    import pymupdf  # type: ignore
-except ImportError:  # pragma: no cover
-    pymupdf = None
+# pymupdf is required: without it, quotes from archived PDFs cannot be verified and the
+# build would silently write different forecasts.csv / audit_report.csv.
+import pymupdf
 
 HERE = Path(__file__).resolve().parent
 CATALOG_PATH = HERE / "catalog.json"
@@ -101,8 +100,6 @@ def normalize_alnum(text: str) -> str:
 def extract_archive_text(path: Path) -> str:
     suffix = path.suffix.lower()
     if suffix == ".pdf":
-        if pymupdf is None:
-            return ""
         doc = pymupdf.open(str(path))
         try:
             pages = [page.get_text("text") for page in doc]
