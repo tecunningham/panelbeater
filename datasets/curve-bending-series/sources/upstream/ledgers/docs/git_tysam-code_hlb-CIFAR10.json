@@ -1,0 +1,166 @@
+{
+ "repo": "https://github.com/tysam-code/hlb-CIFAR10",
+ "head": "993965202fc4dc05b699a39db33c00f1c7f647fd",
+ "path": "README.md",
+ "pattern": "~<[0-9.]+[^,\\n]*?seconds on an A100|under 10 seconds on an A100",
+ "commits": [
+  {
+   "sha": "d683ee95ff0a8dde5e4b9c9d4425f49de7fe9805",
+   "committer_date": "2022-12-11T20:50:00-05:00",
+   "committer_date_utc": "2022-12-12T01:50:00Z",
+   "subject": "Initial commit",
+   "record_lines": [
+    "~<18.1 seconds on an A100",
+    "~<18.1 seconds on an A100"
+   ]
+  },
+  {
+   "sha": "4923fddeb3fc07c5fb673545201356aab8233f0e",
+   "committer_date": "2023-01-15T00:20:16-05:00",
+   "committer_date_utc": "2023-01-15T05:20:16Z",
+   "subject": "Update Readme.md in preparation for the next update",
+   "record_lines": [
+    "~<12.38 seconds on an A100"
+   ]
+  },
+  {
+   "sha": "cb53b42097d4f99dc2b0eea8758bb3c65c187d5f",
+   "committer_date": "2023-01-29T20:23:00-05:00",
+   "committer_date_utc": "2023-01-30T01:23:00Z",
+   "subject": "Update main.py with the version of the network that trains in under 10 seconds on most A100s",
+   "record_lines": [
+    "~<12.38 seconds on an A100",
+    "under 10 seconds on an A100"
+   ]
+  },
+  {
+   "sha": "84ced1ac1dc70332a384f0c4ee37d2ca883abbe5",
+   "committer_date": "2023-01-30T00:29:57-05:00",
+   "committer_date_utc": "2023-01-30T05:29:57Z",
+   "subject": "Update README.md",
+   "record_lines": [
+    "~<10 seconds on an A100",
+    "under 10 seconds on an A100"
+   ]
+  },
+  {
+   "sha": "50eab0523120d4fabb52c752b4f73f1e64f75094",
+   "committer_date": "2023-02-20T07:59:37-05:00",
+   "committer_date_utc": "2023-02-20T12:59:37Z",
+   "subject": "changes for v0.5.0 release (see patch notes!)",
+   "record_lines": [
+    "~<7 (!!) seconds on an A100"
+   ]
+  },
+  {
+   "sha": "3bb104ce16d169e14783c406a3ac9b5a1e5f6678",
+   "committer_date": "2023-04-17T00:08:20-04:00",
+   "committer_date_utc": "2023-04-17T04:08:20Z",
+   "subject": "Update for v0.6.0 (see patch notes for more details!)",
+   "record_lines": [
+    "~<7 (!!!) seconds on an A100"
+   ]
+  },
+  {
+   "sha": "ad103b43d29f08b348b522ad89d38beba8955f7c",
+   "committer_date": "2023-11-06T23:59:51-05:00",
+   "committer_date_utc": "2023-11-07T04:59:51Z",
+   "subject": "v0.7.0 changes -- no more explicit residual layers",
+   "record_lines": [
+    "~<6.3 (!!!) seconds on an A100"
+   ]
+  }
+ ],
+ "tags": [
+  {
+   "tag": "v0.1.0",
+   "sha": "132829f191c00e71a178c3c995ab6c0302ec66e5",
+   "committer_date": "2022-12-29T17:41:42-05:00",
+   "committer_date_utc": "2022-12-29T22:41:42Z",
+   "message": "Merge pull request #1 from tysam-code/cleaner-logging\n\nUpdated the logging to better align with repo goals, README.md",
+   "record_lines": [
+    "~<18.1 seconds on an A100",
+    "~<18.1 seconds on an A100"
+   ]
+  },
+  {
+   "tag": "v0.2.0",
+   "sha": "6e9e93ee8d1a5cd3c644342ac3f43c7489bf1ea2",
+   "committer_date": "2023-01-15T00:44:20-05:00",
+   "committer_date_utc": "2023-01-15T05:44:20Z",
+   "message": "Update Readme.md with clarification\n\nPreviously it seem to imply we were aiming for the world record of <~12.31-12.38 seconds, when we currently have it.",
+   "record_lines": [
+    "~<12.38 seconds on an A100"
+   ]
+  },
+  {
+   "tag": "v0.3.0",
+   "sha": "cb53b42097d4f99dc2b0eea8758bb3c65c187d5f",
+   "committer_date": "2023-01-29T20:23:00-05:00",
+   "committer_date_utc": "2023-01-30T01:23:00Z",
+   "message": "Update main.py with the version of the network that trains in under 10 seconds on most A100s",
+   "record_lines": [
+    "~<12.38 seconds on an A100",
+    "under 10 seconds on an A100"
+   ]
+  },
+  {
+   "tag": "v0.4.0",
+   "sha": "353641ac654f365ea4beae303dc9bdaa1e68a38f",
+   "committer_date": "2023-02-12T21:14:26-05:00",
+   "committer_date_utc": "2023-02-13T02:14:26Z",
+   "message": "Commit changes for v0.4.0 release, basically finalized. See v0.4.0 patch notes for more details.",
+   "record_lines": [
+    "~<10 seconds on an A100",
+    "under 10 seconds on an A100"
+   ]
+  },
+  {
+   "tag": "v0.5.0",
+   "sha": "50eab0523120d4fabb52c752b4f73f1e64f75094",
+   "committer_date": "2023-02-20T07:59:37-05:00",
+   "committer_date_utc": "2023-02-20T12:59:37Z",
+   "message": "changes for v0.5.0 release (see patch notes!)",
+   "record_lines": [
+    "~<7 (!!) seconds on an A100"
+   ]
+  },
+  {
+   "tag": "v0.6.0",
+   "sha": "3bb104ce16d169e14783c406a3ac9b5a1e5f6678",
+   "committer_date": "2023-04-17T00:08:20-04:00",
+   "committer_date_utc": "2023-04-17T04:08:20Z",
+   "message": "Update for v0.6.0 (see patch notes for more details!)",
+   "record_lines": [
+    "~<7 (!!!) seconds on an A100"
+   ]
+  },
+  {
+   "tag": "v0.7.0",
+   "sha": "ad103b43d29f08b348b522ad89d38beba8955f7c",
+   "committer_date": "2023-11-06T23:59:51-05:00",
+   "committer_date_utc": "2023-11-07T04:59:51Z",
+   "message": "v0.7.0 changes -- no more explicit residual layers",
+   "record_lines": [
+    "~<6.3 (!!!) seconds on an A100"
+   ]
+  }
+ ],
+ "timed_commit_messages": [
+  {
+   "sha": "cb53b42097d4f99dc2b0eea8758bb3c65c187d5f",
+   "committer_date": "2023-01-29T20:23:00-05:00",
+   "message": "Update main.py with the version of the network that trains in under 10 seconds on most A100s"
+  },
+  {
+   "sha": "6e9e93ee8d1a5cd3c644342ac3f43c7489bf1ea2",
+   "committer_date": "2023-01-15T00:44:20-05:00",
+   "message": "Update Readme.md with clarification\n\nPreviously it seem to imply we were aiming for the world record of <~12.31-12.38 seconds, when we currently have it."
+  },
+  {
+   "sha": "01603a8a9605552d1766311375122966136f338f",
+   "committer_date": "2023-01-15T00:42:02-05:00",
+   "message": "Committing changes -- memory format and max pooling for a change from ~18.1 to ~12.31-12.38s, a new world record! :fireworks: :fireworks: :penguin: :fireworks:"
+  }
+ ]
+}

@@ -393,7 +393,7 @@ def build(out_dir: Path, write_overlays: bool = False) -> None:
                     "ci_low": r["eci_lo"],
                     "ci_high": r["eci_hi"],
                     "is_internal": "false",
-                    "source": "Epoch AI ECI snapshot 2026-11-18",
+                    "source": "Epoch AI ECI snapshot 2026-12-14",
                 }
             )
 

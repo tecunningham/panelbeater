@@ -1,0 +1,115 @@
+{
+ "repo": "https://github.com/hiverge/cifar10-speedrun",
+ "head": "06c60727547042c847d919c5848e807e8119d582",
+ "path": "README.md",
+ "pattern": "in just [0-9.]+ seconds|cifar10_speedrun\\.py`\\*\\*\\s*\\|\\s*\\*\\*[0-9.]+%\\*\\*\\s*\\|\\s*\\*\\*[0-9.]+s",
+ "commits": [
+  {
+   "sha": "553b798c1cd917f6bf647a665d75fe5023118612",
+   "committer_date": "2025-09-09T15:24:16+01:00",
+   "committer_date_utc": "2025-09-09T14:24:16Z",
+   "subject": "Initial commit",
+   "record_lines": []
+  },
+  {
+   "sha": "537d724d455d2cb2c968f55d2a8017c4251da2a2",
+   "committer_date": "2025-09-09T17:13:21+01:00",
+   "committer_date_utc": "2025-09-09T16:13:21Z",
+   "subject": "Preliminary README",
+   "record_lines": [
+    "in just 2.09 seconds",
+    "cifar10_speedrun.py`** | **94.01%** | **2.09s"
+   ]
+  },
+  {
+   "sha": "105201c112b5104b8c9d7ea3e0682196549b1358",
+   "committer_date": "2025-09-09T17:18:41+01:00",
+   "committer_date_utc": "2025-09-09T16:18:41Z",
+   "subject": "correct time",
+   "record_lines": [
+    "in just 2.095 seconds",
+    "cifar10_speedrun.py`** | **94.01%** | **2.095s"
+   ]
+  },
+  {
+   "sha": "bece8a66f1cdb869700d962c21c5cb8210fca0e5",
+   "committer_date": "2025-09-10T17:05:59+01:00",
+   "committer_date_utc": "2025-09-10T16:05:59Z",
+   "subject": "2.09 seconds record",
+   "record_lines": [
+    "in just 2.09 seconds",
+    "cifar10_speedrun.py`** | **94.01%** | **2.09s"
+   ]
+  },
+  {
+   "sha": "b5be057617da18dc5667bff5c0351874096fab89",
+   "committer_date": "2025-09-14T11:11:29+01:00",
+   "committer_date_utc": "2025-09-14T10:11:29Z",
+   "subject": "Update README.md with new record",
+   "record_lines": [
+    "in just 2.055 seconds",
+    "cifar10_speedrun.py`** | **94.01%** | **2.055s"
+   ]
+  },
+  {
+   "sha": "0ae2841d84fbab800dccefdac18de732f82341dd",
+   "committer_date": "2025-09-16T21:57:02+01:00",
+   "committer_date_utc": "2025-09-16T20:57:02Z",
+   "subject": "2pt03 record",
+   "record_lines": [
+    "in just 2.03 seconds",
+    "cifar10_speedrun.py`** | **94.01%** | **2.03s"
+   ]
+  },
+  {
+   "sha": "eacfd8a48814765322d3ce0365208256d72aaa72",
+   "committer_date": "2025-09-25T14:59:21+01:00",
+   "committer_date_utc": "2025-09-25T13:59:21Z",
+   "subject": "2pt016 record",
+   "record_lines": [
+    "in just 2.016 seconds",
+    "cifar10_speedrun.py`** | **94.01%** | **2.016s"
+   ]
+  },
+  {
+   "sha": "e4fe257801caf144363d51eef057de4b12718257",
+   "committer_date": "2025-09-26T21:34:09+01:00",
+   "committer_date_utc": "2025-09-26T20:34:09Z",
+   "subject": "New logs",
+   "record_lines": [
+    "in just 2.015 seconds",
+    "cifar10_speedrun.py`** | **94.01%** | **2.015s"
+   ]
+  },
+  {
+   "sha": "10c2d1b5b4cce1930cce1a0137a3148a085a5b6c",
+   "committer_date": "2025-10-16T20:53:49+01:00",
+   "committer_date_utc": "2025-10-16T19:53:49Z",
+   "subject": "Update execution time for cifar10_speedrun.py",
+   "record_lines": [
+    "in just 2.015 seconds",
+    "cifar10_speedrun.py`** | **94.01%** | **1.99s"
+   ]
+  },
+  {
+   "sha": "9f225b15d1fbc79bf70246aa2d6d9a03edd51854",
+   "committer_date": "2025-10-17T21:32:43+11:00",
+   "committer_date_utc": "2025-10-17T10:32:43Z",
+   "subject": "Updated readme",
+   "record_lines": [
+    "in just 1.980 seconds",
+    "cifar10_speedrun.py`** | **94.02%** | **1.98s"
+   ]
+  },
+  {
+   "sha": "c5075d1cbef4d20133e93eda9d4a7526091b6d3a",
+   "committer_date": "2025-10-17T21:33:05+11:00",
+   "committer_date_utc": "2025-10-17T10:33:05Z",
+   "subject": "Updated readme",
+   "record_lines": [
+    "in just 1.98 seconds",
+    "cifar10_speedrun.py`** | **94.02%** | **1.98s"
+   ]
+  }
+ ]
+}

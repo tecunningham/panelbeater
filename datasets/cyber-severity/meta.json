@@ -1,0 +1,151 @@
+{
+  "id": "cyber-severity",
+  "title": "Cyber Vulnerability Ledgers by Severity Level",
+  "short_title": "Cyber ledgers by severity",
+  "metric": "Vulnerabilities disclosed per period (quarter; month for Microsoft) in seven public ledgers, split by each ledger's severity rating.",
+  "unit": "disclosures / period, by severity level",
+  "cadence": "quarterly",
+  "coverage": "2000-2026 (ledger-specific start; snapshot 2026-12-06, curl 2026-12-09)",
+  "as_of": "2026-12-06",
+  "source_name": "NVD, CISA KEV, OSV OSS-Fuzz, Mozilla, OpenSSL, curl",
+  "source_url": "https://nvd.nist.gov/developers/vulnerabilities",
+  "sources": [
+    {
+      "name": "NVD (via fkie-cad/nvd-json-data-feeds)",
+      "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+    },
+    {
+      "name": "CISA KEV catalogue",
+      "url": "https://github.com/cisagov/kev-data"
+    },
+    {
+      "name": "OSV OSS-Fuzz archive",
+      "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz"
+    },
+    {
+      "name": "Mozilla foundation-security-advisories",
+      "url": "https://github.com/mozilla/foundation-security-advisories"
+    },
+    {
+      "name": "OpenSSL release-metadata",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson"
+    },
+    {
+      "name": "curl project vuln.json",
+      "url": "https://curl.se/docs/vuln.json"
+    }
+  ],
+  "series_sources": {
+    "cyber-nvd-disclosed": [
+      {
+        "name": "NVD (via fkie-cad/nvd-json-data-feeds)",
+        "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+      }
+    ],
+    "cyber-kev-exploited": [
+      {
+        "name": "CISA KEV catalogue",
+        "url": "https://github.com/cisagov/kev-data"
+      },
+      {
+        "name": "NVD CVSS (via fkie-cad/nvd-json-data-feeds)",
+        "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+      }
+    ],
+    "cyber-oss-fuzz": [
+      {
+        "name": "OSV OSS-Fuzz archive",
+        "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz"
+      }
+    ],
+    "cyber-microsoft": [
+      {
+        "name": "NVD records assigned by Microsoft (via fkie-cad/nvd-json-data-feeds)",
+        "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+      }
+    ],
+    "cyber-firefox": [
+      {
+        "name": "Mozilla foundation-security-advisories",
+        "url": "https://github.com/mozilla/foundation-security-advisories"
+      }
+    ],
+    "cyber-openssl": [
+      {
+        "name": "OpenSSL release-metadata",
+        "url": "https://github.com/openssl/release-metadata/tree/main/secjson"
+      }
+    ],
+    "cyber-curl": [
+      {
+        "name": "curl project vuln.json",
+        "url": "https://curl.se/docs/vuln.json"
+      }
+    ]
+  },
+  "citation": "NIST National Vulnerability Database; CISA Known Exploited Vulnerabilities catalogue; OSV OSS-Fuzz; Mozilla Foundation Security Advisories; OpenSSL release-metadata; curl vuln.json (all retrieved December 2026).",
+  "license": "Public security advisories and US-government public-domain data; see each upstream.",
+  "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and copies the per-CVE Firefox and OpenSSL ledgers from datasets/curve-bending-series/sources/ (built there from Mozilla's advisories and OpenSSL's release metadata); build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Unknown -> Unrated).",
+  "description": [
+    "Splits the seven Cyber-tab vulnerability ledgers by severity level so their timelines can be compared at each level, in both cumulative and per-period form.",
+    "Three ledgers use CVSS base-severity bands taken from NVD (NVD itself, CISA KEV entries joined to NVD, and CVEs assigned by Microsoft); three use the maintainer's own rating (Mozilla impact, OpenSSL severity, curl severity); OSS-Fuzz uses ClusterFuzz's automatic crash-type rating.",
+    "The rating schemes are not commensurable across ledgers, and severity ratings shift with scoring practice: NVD scores CVEs with a lag, so the most recent quarters carry more Unrated records."
+  ],
+  "source_quotes": [
+    {
+      "quote": "CVE-2016-5256,2016,2016-Q3,2016-09-20,Critical,other,Mozilla developers",
+      "source": "firefox-cves.csv (ledger built from Mozilla foundation-security-advisories)",
+      "location": "row 4",
+      "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/curve-bending-series/sources/cyber-firefox/firefox-cves.csv",
+      "archived_file": "sources/firefox-cves.csv"
+    }
+  ],
+  "limitations": [
+    "Severity schemes differ by ledger (CVSS bands, vendor ratings, automatic crash-type ratings); compare levels within a ledger, not across ledgers.",
+    "NVD scores with a lag: recent quarters have more Unrated CVEs, which understates recent Critical/High/Medium/Low counts.",
+    "Microsoft is a proxy: CVSS bands of NVD records assigned by Microsoft, from 2021, rather than MSRC's own Critical/Important rating or the MSRC ledger count.",
+    "OpenSSL recorded no severity before 2014; OSS-Fuzz has no Critical level and its rating is automatic.",
+    "NVD, KEV and OSS-Fuzz originals are too large to vendor; sources/ holds count tables derived by fetch.py.",
+    "The final period of each ledger is partial (snapshot 2026-12-06; curl 2026-12-09)."
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "role": "primary",
+      "description": "Disclosures per period and severity level for each ledger, dense grid with zeros.",
+      "columns": [
+        "slug",
+        "period",
+        "year_dec",
+        "partial",
+        "severity",
+        "count"
+      ]
+    },
+    {
+      "path": "series.csv",
+      "role": "metadata",
+      "description": "One row per ledger: unit, snapshot, rating scheme, levels used, total, source and caveat.",
+      "columns": [
+        "slug",
+        "title",
+        "unit",
+        "data_through",
+        "scheme",
+        "levels",
+        "total",
+        "source_label",
+        "source_url",
+        "note"
+      ]
+    }
+  ],
+  "dashboards": [
+    "curve-bending"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  }
+}

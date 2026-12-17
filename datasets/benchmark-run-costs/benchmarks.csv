@@ -1,0 +1,19 @@
+benchmark_id,benchmark,in_eci,score_column,cost_column,tokens_column,steps_column,runs
+aider_polyglot,Aider polyglot,true,Percent correct,Cost,,Time per case (seconds),68
+ale_bench,ALE-Bench,false,Performance,Cost,Total tokens (K),,144
+arc_agi,ARC-AGI,true,Score,Cost per task,,,159
+arc_agi_2,ARC-AGI-2,true,Score,Cost per task,,,149
+critpt,CritPt,false,Accuracy,Cost,,,11
+critpt_v2,CritPt v2,true,Accuracy,Cost,,,25
+cursorbench,CursorBench,false,Score,Cost per task,Tokens per task,Steps per task,58
+deepswe,DeepSWE,false,Pass@1,Mean cost (USD),Mean output tokens,Mean agent steps,69
+exploitbench,ExploitBench,true,Mean capability,Spend,,,20
+frontierswe,FrontierSWE,true,Score,Average cost (USD),,Average duration (hours),27
+gbaeval,GBAEval,false,Overall score,,Tokens used,,20
+mazebench,MazeBench,true,Score,Cost,,,25
+osworld_2,OSWorld 2.0,true,Binary accuracy,Estimated cost (USD),,,7
+proofbench,ProofBench,true,Accuracy,Cost per test (USD),,,81
+surface_evolver_bench,Surface Evolver Bench,true,Mean score,Total cost (USD),Total tokens,,29
+the_agent_company,The Agent Company,true,% Resolved,Average costs,,Average steps,15
+weirdml,WeirdML,true,Accuracy,Cost per run,,,168
+weirdml_v3,WeirdML v3,true,Max performance,Cost per run,Mean output tokens,,27

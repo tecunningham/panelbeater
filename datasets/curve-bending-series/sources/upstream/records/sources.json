@@ -1,0 +1,1122 @@
+[
+  {
+    "filename": "alphaevolve/arxiv_1609.08000.pdf",
+    "url": "https://arxiv.org/pdf/1609.08000",
+    "retrieved_at": "2026-12-14T21:45:36Z",
+    "sha256": "4c9be030b0cc51943d9e0c2a7c9caca6908f95282e1794d089ca976e53098e5f",
+    "bytes": 45520,
+    "content_type": "application/pdf",
+    "license": "arXiv (per-paper license; arXiv non-exclusive distribution license at minimum)",
+    "notes": "Full text; quotes in alphaevolve_record_steps.csv checked against it"
+  },
+  {
+    "filename": "alphaevolve/arxiv_1702.02631.pdf",
+    "url": "https://arxiv.org/pdf/1702.02631",
+    "retrieved_at": "2026-12-14T21:45:37Z",
+    "sha256": "8b5802640dc424fa147f4435d7c084202e13d20a72bb9f13d2b4967a060c4da2",
+    "bytes": 239791,
+    "content_type": "application/pdf",
+    "license": "arXiv (per-paper license; arXiv non-exclusive distribution license at minimum)",
+    "notes": "Full text; quotes in alphaevolve_record_steps.csv checked against it"
+  },
+  {
+    "filename": "alphaevolve/arxiv_1901.09411.pdf",
+    "url": "https://arxiv.org/pdf/1901.09411",
+    "retrieved_at": "2026-12-14T21:45:37Z",
+    "sha256": "51355505eb1586b2a541577699cabc1cc1dd83efdad3dccf5cb3daf8c552d423",
+    "bytes": 449606,
+    "content_type": "application/pdf",
+    "license": "arXiv (per-paper license; arXiv non-exclusive distribution license at minimum)",
+    "notes": "Full text; quotes in alphaevolve_record_steps.csv checked against it"
+  },
+  {
+    "filename": "alphaevolve/arxiv_2201.05704.pdf",
+    "url": "https://arxiv.org/pdf/2201.05704",
+    "retrieved_at": "2026-12-14T21:45:37Z",
+    "sha256": "04dadbe7cac22ac3c3c5aba0e51c5861368d63a834c3ae30a70b806b37143669",
+    "bytes": 569241,
+    "content_type": "application/pdf",
+    "license": "arXiv (per-paper license; arXiv non-exclusive distribution license at minimum)",
+    "notes": "Full text; quotes in alphaevolve_record_steps.csv checked against it"
+  },
+  {
+    "filename": "alphaevolve/arxiv_2506.13131.pdf.txt",
+    "url": "https://arxiv.org/pdf/2506.13131",
+    "retrieved_at": "2026-12-14T21:45:38Z",
+    "sha256": "44867414867e3d9ec62c149dc6c84fed5c105bc348aa95e05e13b3623d0ab252",
+    "bytes": 133355,
+    "content_type": "text/plain",
+    "license": "arXiv (per-paper license; arXiv non-exclusive distribution license at minimum)",
+    "notes": "Full text; quotes in alphaevolve_record_steps.csv checked against it Text layer (PyMuPDF) kept instead of the PDF for size; the PDF is identified by original_sha256.",
+    "original_url": "https://arxiv.org/pdf/2506.13131",
+    "original_sha256": "eae1f3c56d13ebc4966e4efc57d40ee27cbb4af55329770c113dedf14460970b",
+    "original_bytes": 3525996
+  },
+  {
+    "filename": "alphaevolve/arxiv_2511.02864.pdf.txt",
+    "url": "https://arxiv.org/pdf/2511.02864",
+    "retrieved_at": "2026-12-14T21:45:38Z",
+    "sha256": "d518223899fb4fdad862344c237727ab1efe8641981f8f682acb1260856e8bda",
+    "bytes": 266283,
+    "content_type": "text/plain",
+    "license": "arXiv (per-paper license; arXiv non-exclusive distribution license at minimum)",
+    "notes": "Full text; quotes in alphaevolve_record_steps.csv checked against it Text layer (PyMuPDF) kept instead of the PDF for size; the PDF is identified by original_sha256.",
+    "original_url": "https://arxiv.org/pdf/2511.02864",
+    "original_sha256": "77b43844077c98c26dfc76ad391cadbbd53d48a1d290ddae575ff4d1bcdef9d2",
+    "original_bytes": 12141713
+  },
+  {
+    "filename": "alphaevolve/arxiv_2601.05943.pdf",
+    "url": "https://arxiv.org/pdf/2601.05943",
+    "retrieved_at": "2026-12-14T21:45:39Z",
+    "sha256": "9e8a50b1b9613392941341258d9e13e2ce954b87efce840b4d6c0e7bfe2ceae5",
+    "bytes": 608432,
+    "content_type": "application/pdf",
+    "license": "arXiv (per-paper license; arXiv non-exclusive distribution license at minimum)",
+    "notes": "Full text; quotes in alphaevolve_record_steps.csv checked against it"
+  },
+  {
+    "filename": "alphaevolve/arxiv_abs_1609.08000.html",
+    "url": "https://arxiv.org/abs/1609.08000",
+    "retrieved_at": "2026-12-14T21:45:36Z",
+    "sha256": "d97fdcec2aeebbf14bda2866ecfaf51444db67410a9e208b97830adef7d7c192",
+    "bytes": 38058,
+    "content_type": "text/html; charset=utf-8",
+    "license": "arXiv abstract page (metadata CC0)",
+    "notes": "Submission history gives v1 date"
+  },
+  {
+    "filename": "alphaevolve/arxiv_abs_1702.02631.html",
+    "url": "https://arxiv.org/abs/1702.02631",
+    "retrieved_at": "2026-12-14T21:45:36Z",
+    "sha256": "03e605502161e21d625bd6e9dbff2a0606cbd63f18f05021067d06bcc00bedc2",
+    "bytes": 41314,
+    "content_type": "text/html; charset=utf-8",
+    "license": "arXiv abstract page (metadata CC0)",
+    "notes": "Submission history gives v1 date"
+  },
+  {
+    "filename": "alphaevolve/arxiv_abs_1901.09411.html",
+    "url": "https://arxiv.org/abs/1901.09411",
+    "retrieved_at": "2026-12-14T21:45:37Z",
+    "sha256": "a28e6ab53f577847c1f65297a750147ade5e5559f7796951e5fca8b240c314a8",
+    "bytes": 38468,
+    "content_type": "text/html; charset=utf-8",
+    "license": "arXiv abstract page (metadata CC0)",
+    "notes": "Submission history gives v1 date"
+  },
+  {
+    "filename": "alphaevolve/arxiv_abs_2201.05704.html",
+    "url": "https://arxiv.org/abs/2201.05704",
+    "retrieved_at": "2026-12-14T21:45:37Z",
+    "sha256": "54061e23c923228a1eda23afda7d33b65a7e3789db5e619b22588cb59922612c",
+    "bytes": 37261,
+    "content_type": "text/html; charset=utf-8",
+    "license": "arXiv abstract page (metadata CC0)",
+    "notes": "Submission history gives v1 date"
+  },
+  {
+    "filename": "alphaevolve/arxiv_abs_2506.13131.html",
+    "url": "https://arxiv.org/abs/2506.13131",
+    "retrieved_at": "2026-12-14T21:45:37Z",
+    "sha256": "c071431db2f96af72497eb41cd89d836cee1a9bc8ba81b70669935fe28359d83",
+    "bytes": 45047,
+    "content_type": "text/html; charset=utf-8",
+    "license": "arXiv abstract page (metadata CC0)",
+    "notes": "Submission history gives v1 date"
+  },
+  {
+    "filename": "alphaevolve/arxiv_abs_2511.02864.html",
+    "url": "https://arxiv.org/abs/2511.02864",
+    "retrieved_at": "2026-12-14T21:45:38Z",
+    "sha256": "9256f49b474c5c0ff79a327542392e6667b9836b3c6eed3c93c5120f0aaea151",
+    "bytes": 43157,
+    "content_type": "text/html; charset=utf-8",
+    "license": "arXiv abstract page (metadata CC0)",
+    "notes": "Submission history gives v1 date"
+  },
+  {
+    "filename": "alphaevolve/arxiv_abs_2601.05943.html",
+    "url": "https://arxiv.org/abs/2601.05943",
+    "retrieved_at": "2026-12-14T21:45:38Z",
+    "sha256": "ba90fceb0c84c29015456271de2b2dc1f5a4102d5e667c4beb154ce59463a517",
+    "bytes": 41523,
+    "content_type": "text/html; charset=utf-8",
+    "license": "arXiv abstract page (metadata CC0)",
+    "notes": "Submission history gives v1 date"
+  },
+  {
+    "filename": "alphaevolve/friedman_maxmin.html",
+    "url": "https://erich-friedman.github.io/packing/maxmin/",
+    "retrieved_at": "2026-12-14T21:45:36Z",
+    "sha256": "ca8ea3eae086ad98b07c87f9af1f61a1d17416656be9df4736476d862b5fa369",
+    "bytes": 9156,
+    "content_type": "text/html; charset=utf-8",
+    "license": "Erich Friedman's Packing Center; public web page, terms unstated",
+    "notes": "Record table with 'Found by X in Month YYYY' credits"
+  },
+  {
+    "filename": "alphaevolve/friedman_maxmin3.html",
+    "url": "https://erich-friedman.github.io/packing/maxmin3/",
+    "retrieved_at": "2026-12-14T21:45:36Z",
+    "sha256": "46141d677555507392709009491fbf1ec14ce5725e51f9f2bc39c910a1001b06",
+    "bytes": 9537,
+    "content_type": "text/html; charset=utf-8",
+    "license": "Erich Friedman's Packing Center; public web page, terms unstated",
+    "notes": "Record table with 'Found by X in Month YYYY' credits"
+  },
+  {
+    "filename": "annotations/alphaevolve_record_steps.csv",
+    "url": "",
+    "retrieved_at": "2026-12-14T21:55:08Z",
+    "sha256": "048f3e41a3817024a4170d496bba81aa33711b720133f69c1cfe3098bf19700d",
+    "bytes": 5151,
+    "content_type": "text/csv",
+    "license": "n/a (hand-curated)",
+    "notes": "Hand-curated judgment rows; every row cites its original evidence URL (evidence_url column) and, where archived, the quote checked by derive / verify"
+  },
+  {
+    "filename": "annotations/enwik9_pending.csv",
+    "url": "",
+    "retrieved_at": "2026-12-14T21:55:08Z",
+    "sha256": "9c4deadbe50f651796da3b26f9f9e2a9e7285b2dd5b147ead570f18cf2acd722",
+    "bytes": 1668,
+    "content_type": "text/csv",
+    "license": "n/a (hand-curated)",
+    "notes": "Hand-curated judgment rows; every row cites its original evidence URL (evidence_url column) and, where archived, the quote checked by derive / verify"
+  },
+  {
+    "filename": "annotations/frontiermath_solve_dates.csv",
+    "url": "",
+    "retrieved_at": "2026-12-14T21:55:08Z",
+    "sha256": "7ffaac766df14069d07f5a76fd5b5c7c5239ade8dbcfe2f542228bf8887ae346",
+    "bytes": 3654,
+    "content_type": "text/csv",
+    "license": "n/a (hand-curated)",
+    "notes": "Hand-curated judgment rows; every row cites its original evidence URL (evidence_url column) and, where archived, the quote checked by derive / verify"
+  },
+  {
+    "filename": "arxiv/get_monthly_submissions.csv",
+    "url": "https://arxiv.org/stats/get_monthly_submissions",
+    "retrieved_at": "2026-12-14T21:44:51Z",
+    "sha256": "459d844a10800529099549069627e4bf5c425c9f24fdcd4faad8e0993b52368c",
+    "bytes": 7328,
+    "content_type": "text/csv",
+    "license": "arXiv usage statistics (public download)",
+    "notes": "month,submissions,historical_delta"
+  },
+  {
+    "filename": "crossref/works_created_2010.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2010-01-01,until-created-date:2010-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:44:58Z",
+    "sha256": "7f0478a7c28824b739b96de26ed3d814d3525526586be6c1a09e275be1defd2e",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2011.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2011-01-01,until-created-date:2011-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:00Z",
+    "sha256": "7f157d5b1cf097b72b3356e57da682b5e116fb8697034a55d3008933e3418569",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2012.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2012-01-01,until-created-date:2012-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:03Z",
+    "sha256": "d9deaac6d3ef27ec9b1985b97ca1b29cb1c8f5b7b36dbe0c29283d7c909da263",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2013.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2013-01-01,until-created-date:2013-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:05Z",
+    "sha256": "f66d2a0d4d45a216bbd77397bb25a804debb533b5b609d3ce38b7f84de27383b",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2014.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2014-01-01,until-created-date:2014-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:08Z",
+    "sha256": "48085619ba17edc04d2ab329c45496dd54c42ba14eda493e270a8061d16ef1ee",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2015.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2015-01-01,until-created-date:2015-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:10Z",
+    "sha256": "b83479dae2bc1fa1971fa1ea9f8e8768cbca2c19882a1e80d34df5d8fe7e9d68",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2016.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2016-01-01,until-created-date:2016-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:12Z",
+    "sha256": "6665256ec6d01bda9a32cc778483d780aac66d8038719e78e7c51df6e9524fe2",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2017.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2017-01-01,until-created-date:2017-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:13Z",
+    "sha256": "6f2b22b4648c4c7f5a4c4d6ca9bcc0586792aec67336794fc49e20b96009bda0",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2018.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2018-01-01,until-created-date:2018-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:15Z",
+    "sha256": "b6a6d5602b847055535f24b339cff071be39a388961498d4474436242b7fcfab",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2019.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2019-01-01,until-created-date:2019-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:20Z",
+    "sha256": "2704fe0f96f9d6abbc26f5b9dcc34d5aab114507716d50f77d479472085b729a",
+    "bytes": 192,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2020.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2020-01-01,until-created-date:2020-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:22Z",
+    "sha256": "12e7bb791bedccad784c86a9f86d769c66875fb03430779537a372f7ebc0392d",
+    "bytes": 193,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2021.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2021-01-01,until-created-date:2021-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:24Z",
+    "sha256": "7f87e1b22723c9a94d2725dd2ab2ecd3f5339e2c13f63a792f227cda8629b200",
+    "bytes": 193,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2022.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2022-01-01,until-created-date:2022-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:26Z",
+    "sha256": "77f48ac3ef7ed62831255e6ed3bb13e801f1c7bfc02b2e125c5fdd2ca04d1415",
+    "bytes": 193,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2023.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2023-01-01,until-created-date:2023-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:28Z",
+    "sha256": "b13aded05c3ac567aa4c82ee5b177fbd59119a80efb16b3cb9b1da3652561395",
+    "bytes": 193,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2024.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2024-01-01,until-created-date:2024-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:30Z",
+    "sha256": "de9bebcff31924f18f027a9a7d7f285fc5fce3375e40b4c95369d3a60cc06a95",
+    "bytes": 193,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2025.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2025-01-01,until-created-date:2025-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:32Z",
+    "sha256": "1cd888b5d1368d4c392945a6ee06a13f82cef1a3b163dbd8a42cc26c718d0fc9",
+    "bytes": 193,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "crossref/works_created_2026.json",
+    "url": "https://api.crossref.org/works?filter=from-created-date:2026-01-01,until-created-date:2026-12-31&rows=0",
+    "retrieved_at": "2026-12-14T21:45:34Z",
+    "sha256": "9c8d3818f768b3c35ca190934c7ca56775118110f8f86a0674a0cb28637c359f",
+    "bytes": 193,
+    "content_type": "application/json",
+    "license": "Crossref REST API; metadata is CC0 / facts",
+    "notes": "total-results = DOI records created that year"
+  },
+  {
+    "filename": "cvrplib/updates_page_01.html",
+    "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=1",
+    "retrieved_at": "2026-12-14T21:44:40Z",
+    "sha256": "9b7f2ca47ad7e26a13b23b261f9223778b80ef80e62bb2e8bddc3ef89823b15e",
+    "bytes": 61874,
+    "content_type": "text/html; charset=UTF-8",
+    "license": "CVRPLIB website (PUC-Rio); public web page, terms unstated",
+    "notes": "CVRPLIB Updates log page"
+  },
+  {
+    "filename": "cvrplib/updates_page_02.html",
+    "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=2",
+    "retrieved_at": "2026-12-14T21:44:40Z",
+    "sha256": "c28b33422e05855ea1bd6bcd7c1eb25a0345d004c8fe4ef36b5a603514cfa483",
+    "bytes": 61081,
+    "content_type": "text/html; charset=UTF-8",
+    "license": "CVRPLIB website (PUC-Rio); public web page, terms unstated",
+    "notes": "CVRPLIB Updates log page"
+  },
+  {
+    "filename": "cvrplib/updates_page_03.html",
+    "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=3",
+    "retrieved_at": "2026-12-14T21:44:41Z",
+    "sha256": "6df1d5e1955ccf205161626b7a83239cee9085315503f08d7ed775759521c83e",
+    "bytes": 47755,
+    "content_type": "text/html; charset=UTF-8",
+    "license": "CVRPLIB website (PUC-Rio); public web page, terms unstated",
+    "notes": "CVRPLIB Updates log page"
+  },
+  {
+    "filename": "cvrplib/updates_page_04.html",
+    "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=4",
+    "retrieved_at": "2026-12-14T21:44:42Z",
+    "sha256": "6dbde13eac9e7cd74023f27f9a32dd00d1a4087c7e4bdfae39c438798061da2d",
+    "bytes": 48551,
+    "content_type": "text/html; charset=UTF-8",
+    "license": "CVRPLIB website (PUC-Rio); public web page, terms unstated",
+    "notes": "CVRPLIB Updates log page"
+  },
+  {
+    "filename": "cvrplib/updates_page_05.html",
+    "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=5",
+    "retrieved_at": "2026-12-14T21:44:43Z",
+    "sha256": "7a326e652f86b0175a788a94a6c27d7de001032e8cbfe35c82857db5bbf61084",
+    "bytes": 49553,
+    "content_type": "text/html; charset=UTF-8",
+    "license": "CVRPLIB website (PUC-Rio); public web page, terms unstated",
+    "notes": "CVRPLIB Updates log page"
+  },
+  {
+    "filename": "cvrplib/updates_page_06.html",
+    "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=6",
+    "retrieved_at": "2026-12-14T21:44:45Z",
+    "sha256": "10824e43102930fb5c38ee2a4362cae449a57c93351c898ef97fd7ddfae54e5b",
+    "bytes": 45469,
+    "content_type": "text/html; charset=UTF-8",
+    "license": "CVRPLIB website (PUC-Rio); public web page, terms unstated",
+    "notes": "CVRPLIB Updates log page"
+  },
+  {
+    "filename": "cvrplib/updates_page_07.html",
+    "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=7",
+    "retrieved_at": "2026-12-14T21:44:46Z",
+    "sha256": "813075b05f4b73a5953783402cf74622de794f4f27c7880997db5c40dcd47e4e",
+    "bytes": 46300,
+    "content_type": "text/html; charset=UTF-8",
+    "license": "CVRPLIB website (PUC-Rio); public web page, terms unstated",
+    "notes": "CVRPLIB Updates log page"
+  },
+  {
+    "filename": "cvrplib/updates_page_08.html",
+    "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/?page=8",
+    "retrieved_at": "2026-12-14T21:44:47Z",
+    "sha256": "266030430d4ce5cb6fc1f0ab4084a3fc5cb8d7ec48a6782f0fe18e82c3ed1963",
+    "bytes": 45675,
+    "content_type": "text/html; charset=UTF-8",
+    "license": "CVRPLIB website (PUC-Rio); public web page, terms unstated",
+    "notes": "CVRPLIB Updates log page"
+  },
+  {
+    "filename": "enwik9/mattmahoney_dc_text.html",
+    "url": "https://mattmahoney.net/dc/text.html",
+    "retrieved_at": "2026-12-14T21:44:48Z",
+    "sha256": "347d64fbd786bc219c4ff8561f654f9d76a781f15c03036cf9927da8eca805b7",
+    "bytes": 723082,
+    "content_type": "text/html",
+    "license": "Large Text Compression Benchmark (Matt Mahoney); public web page, terms unstated",
+    "notes": "Per-entry sections give pending Hutter-prize submissions with totals and dates"
+  },
+  {
+    "filename": "enwik9/prize.hutter1.net.html",
+    "url": "http://prize.hutter1.net/",
+    "retrieved_at": "2026-12-14T21:44:48Z",
+    "sha256": "aed08e09d3a83ef50b09f01434567844e6cfd7d2aa9cf546b4e91c9429a69f56",
+    "bytes": 54356,
+    "content_type": "text/html",
+    "license": "Hutter Prize website (Marcus Hutter); public web page, terms unstated",
+    "notes": "Current and Previous Records table (enwik9). Read over plain HTTP: https on this host fails TLS."
+  },
+  {
+    "filename": "frontiermath/ext_arxiv_abs_2608.08538.html",
+    "url": "https://arxiv.org/abs/2608.08538",
+    "retrieved_at": "2026-12-14T21:48:04Z",
+    "sha256": "d802dd4e68990a3efdcc64f0f292ebd542494d0b9c60b27a608e2006bea629af",
+    "bytes": 41510,
+    "content_type": "text/html; charset=utf-8",
+    "license": "publisher page; terms of the publisher",
+    "notes": "External announcement used to date a solve"
+  },
+  {
+    "filename": "frontiermath/ext_arxiv_abs_2609.11912.html",
+    "url": "https://arxiv.org/abs/2609.11912",
+    "retrieved_at": "2026-12-14T21:48:04Z",
+    "sha256": "def296ff26759da0a602af57d48d825b1c6d6a54760718aa8aef99670a5f27c9",
+    "bytes": 40841,
+    "content_type": "text/html; charset=utf-8",
+    "license": "publisher page; terms of the publisher",
+    "notes": "External announcement used to date a solve"
+  },
+  {
+    "filename": "frontiermath/ext_epoch_substack_first-ai-solution.html",
+    "url": "https://epochai.substack.com/p/first-ai-solution-on-frontiermath",
+    "retrieved_at": "2026-12-14T21:48:04Z",
+    "sha256": "5a608dacc67497a7bebb51f1581ce4da07d8be469a6e1c967ba1d664616d76d7",
+    "bytes": 174946,
+    "content_type": "text/html; charset=utf-8",
+    "license": "publisher page; terms of the publisher",
+    "notes": "External announcement used to date a solve"
+  },
+  {
+    "filename": "frontiermath/ext_roed314_gq2_development_success.html",
+    "url": "https://roed314.github.io/gq2/development/success/",
+    "retrieved_at": "2026-12-14T21:48:33Z",
+    "sha256": "2dbdf78752bec3ec779975a9871a697a964a5e0f0d3011a225ed2a17a76a6147",
+    "bytes": 11248,
+    "content_type": "text/html; charset=utf-8",
+    "license": "publisher page; terms of the publisher",
+    "notes": "External announcement used to date a solve"
+  },
+  {
+    "filename": "frontiermath/ext_zenodo_record_22826419.json",
+    "url": "https://zenodo.org/api/records/22826419",
+    "retrieved_at": "2026-12-14T21:48:33Z",
+    "sha256": "9558f13f9d39055fb5e07469eab91024df3de428fb0d6441d224c345f407b276",
+    "bytes": 5297,
+    "content_type": "application/json",
+    "license": "publisher page; terms of the publisher",
+    "notes": "External announcement used to date a solve"
+  },
+  {
+    "filename": "frontiermath/pages/apery-irrationality.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/apery-irrationality",
+    "retrieved_at": "2026-12-14T21:47:48Z",
+    "sha256": "2801f8a75de9f9aa49358e05c0d1b941fd4787a340b230b0c417df939d75f338",
+    "bytes": 110039,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/arithmetic-kakeya.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/arithmetic-kakeya",
+    "retrieved_at": "2026-12-14T21:47:49Z",
+    "sha256": "9fd83b7c706c346dcbc9c71e5d5bbe810da9664185405d8b1374b467de046028",
+    "bytes": 115567,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/baillie-psw.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/baillie-psw",
+    "retrieved_at": "2026-12-14T21:47:49Z",
+    "sha256": "2c54326b2f2f3eb3910717fe7e3dac35a30018cf9e1b0c8363df79c57af18e1b",
+    "bytes": 109429,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/chowla-cosine.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/chowla-cosine",
+    "retrieved_at": "2026-12-14T21:47:49Z",
+    "sha256": "598ce68174c871e693344f006a1d9a1f2f339cd4358b93e7eba12cda773a4404",
+    "bytes": 109086,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/class-group-rank.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/class-group-rank",
+    "retrieved_at": "2026-12-14T21:47:50Z",
+    "sha256": "749cc7096fcdeb2777ee81343db09477655d141d998b37b8343679e8b93b425a",
+    "bytes": 109771,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/committee-election.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/committee-election",
+    "retrieved_at": "2026-12-14T21:47:50Z",
+    "sha256": "034b61c658e40bc6329b5ddc86f72a3a1bcd84017611be0d9e1480593c9b978e",
+    "bytes": 110757,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/condorcet-winning-sets.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/condorcet-winning-sets",
+    "retrieved_at": "2026-12-14T21:47:50Z",
+    "sha256": "ccf01b0c2a0ff4f1d9c13271b93ead65809045aaaa4e0f27be1c8404c51bd134",
+    "bytes": 109654,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/conway-99-graph.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/conway-99-graph",
+    "retrieved_at": "2026-12-14T21:47:51Z",
+    "sha256": "880c8fd3a4748e5c6265d79664e0e10c9ef2e438899386bec4885d862c11b4c0",
+    "bytes": 106952,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/degree-sensitivity-boolean.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/degree-sensitivity-boolean",
+    "retrieved_at": "2026-12-14T21:47:51Z",
+    "sha256": "7fa80ae93863529a4fb554ecfcdcf55da104d962e63fa6b599cb9d4b6ca088cd",
+    "bytes": 107334,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/diophantine-septuple.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/diophantine-septuple",
+    "retrieved_at": "2026-12-14T21:47:51Z",
+    "sha256": "a8c11f39596794e0160ad9bd4f7b41e9995e116b4d2c033139cfae779053e87f",
+    "bytes": 107967,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/earth-moon.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/earth-moon",
+    "retrieved_at": "2026-12-14T21:47:52Z",
+    "sha256": "f628522236b09c01543e92f778e1036aef53cc2666e337e4a79bece472627a96",
+    "bytes": 109704,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/efx.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/efx",
+    "retrieved_at": "2026-12-14T21:47:52Z",
+    "sha256": "130cbda0c64c155d0cf1e09ff85552a4ff7c7239cd9316b464c59e281401dc34",
+    "bytes": 110282,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/elliptic-curve-discrete-logarithm.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-discrete-logarithm",
+    "retrieved_at": "2026-12-14T21:47:52Z",
+    "sha256": "a75f41ac7a4d75c306ed0879b480a604a26d74ac1e1e51112b58e930c528fd6b",
+    "bytes": 108687,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/elliptic-curve-point-count.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-point-count",
+    "retrieved_at": "2026-12-14T21:47:52Z",
+    "sha256": "eabd9792f248364e7db179024c6d0d3c1ee4cb22119f12b1a35749c0344617af",
+    "bytes": 110232,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/elliptic-curve-rank.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/elliptic-curve-rank",
+    "retrieved_at": "2026-12-14T21:47:53Z",
+    "sha256": "39ee22a322dfcb5b47666e76cef4bc79e8b78f8fae460ce5220e1e173dc14d17",
+    "bytes": 109842,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/euler-sum-of-powers.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/euler-sum-of-powers",
+    "retrieved_at": "2026-12-14T21:47:53Z",
+    "sha256": "7ec34cfee5fdddbd09a26d139c67c823fe7025982f5ab8c0b58808dbfce55756",
+    "bytes": 107865,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/explicit-deformations.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/explicit-deformations",
+    "retrieved_at": "2026-12-14T21:47:53Z",
+    "sha256": "ce690599dc66a4af2c93ba2bc024b7c3626cda3f6761214b8e0d884666198d24",
+    "bytes": 110574,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/genus-2-jacobian-torsion.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/genus-2-jacobian-torsion",
+    "retrieved_at": "2026-12-14T21:47:54Z",
+    "sha256": "dcc96846b914dcb0f75c142dbf91cbc6034b20b28a2bfa7af9a02f09365c8f98",
+    "bytes": 111872,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/genus-2-rational-points.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/genus-2-rational-points",
+    "retrieved_at": "2026-12-14T21:47:54Z",
+    "sha256": "9921f2a803e01060b592b44d06715211ad1a7d8324a81c2126d04e9f3c9139b3",
+    "bytes": 110853,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/hadamard.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/hadamard",
+    "retrieved_at": "2026-12-14T21:47:54Z",
+    "sha256": "8517636c3a4761ad083640f95588c281f6faaa9c7f27f36ae0731e5337838a8e",
+    "bytes": 107411,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/hall-conjecture.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/hall-conjecture",
+    "retrieved_at": "2026-12-14T21:47:54Z",
+    "sha256": "75c40ab27b081682cf535e251af1f77b40ea5d1ce79087d05ef1c1e3b70dd05d",
+    "bytes": 107591,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/heesch-number.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/heesch-number",
+    "retrieved_at": "2026-12-14T21:47:55Z",
+    "sha256": "318c6108b212bf8b3305cab692c0d314fb52516daca071e279dd8a7f0dd2fc32",
+    "bytes": 111596,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/hirsch-conjecture.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/hirsch-conjecture",
+    "retrieved_at": "2026-12-14T21:47:55Z",
+    "sha256": "ad20e42c90af0f17e2bd1115d16985c0952ae649d717760a1bf04546d308f5ee",
+    "bytes": 108704,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/inverse-galois.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/inverse-galois",
+    "retrieved_at": "2026-12-14T21:47:55Z",
+    "sha256": "2c90efbd6db462dc18f49c2c6e8682f2aaa44ad25e5844d5cf8e137a32cbe604",
+    "bytes": 107576,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/jones-unknot.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/jones-unknot",
+    "retrieved_at": "2026-12-14T21:47:56Z",
+    "sha256": "4d69e399cf97649916acc968b846ddfaf9fc2d6ee42dcb15133facdc150571ee",
+    "bytes": 109003,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/klt-del-pezzo-surface.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/klt-del-pezzo-surface",
+    "retrieved_at": "2026-12-14T21:47:56Z",
+    "sha256": "106d5f1e29fe85baa8c1943f858b160dadecf8c6a5ea4d2b82a034bb410a9ada",
+    "bytes": 108677,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/large-mahler-measure.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/large-mahler-measure",
+    "retrieved_at": "2026-12-14T21:47:56Z",
+    "sha256": "fb8f033e992073da3073b521ec685e7e59eafa82afbebdc70d5fdf5b64eb2dc9",
+    "bytes": 110344,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/large-steiner-systems.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/large-steiner-systems",
+    "retrieved_at": "2026-12-14T21:47:56Z",
+    "sha256": "667030c941b22fd15ac538539b7972e97d629ccdfb181142f76834914fc4c49e",
+    "bytes": 106762,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/leech-trees.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/leech-trees",
+    "retrieved_at": "2026-12-14T21:47:57Z",
+    "sha256": "13ad6a5a4b257178d6ae86c1bc5f795a54a33dc9df407bd1b4125e3fa2728f7c",
+    "bytes": 107224,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/lonely-runner.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/lonely-runner",
+    "retrieved_at": "2026-12-14T21:47:57Z",
+    "sha256": "0aeb254e46276dd70fdca7c7ea90e0831e0d24e6cd5d8b78b8374d27077b3355",
+    "bytes": 108227,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/matrix-multiplication.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/matrix-multiplication",
+    "retrieved_at": "2026-12-14T21:47:57Z",
+    "sha256": "359e70341410b8e1dee4991da87741612a150b28b370c8ae60ad1c4f1cd6d457",
+    "bytes": 110292,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/missing-moore-graph.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/missing-moore-graph",
+    "retrieved_at": "2026-12-14T21:47:57Z",
+    "sha256": "1ad2daff59e003fe9d492052aaa0bdb866b56ed751b229ee59b2de46a642f2aa",
+    "bytes": 107863,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/no-three-in-line.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/no-three-in-line",
+    "retrieved_at": "2026-12-14T21:47:58Z",
+    "sha256": "a7f1a1b03f4916161c65cd03b13094e77ca72b267dcfeb7356ed9ab9ec98c578",
+    "bytes": 109189,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/numerical-semigroups.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/numerical-semigroups",
+    "retrieved_at": "2026-12-14T21:47:58Z",
+    "sha256": "96cfe8966725dc346bf2176cfdd2380c4907112fec6fc605c617698c7b861fd3",
+    "bytes": 109854,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/polya-laplacian-spectrum.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/polya-laplacian-spectrum",
+    "retrieved_at": "2026-12-14T21:47:58Z",
+    "sha256": "8018465e4b273996a505e3158ef5574d5458a0aa083859c29f0122223083cda8",
+    "bytes": 109264,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/polynomial-minimal-surface.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/polynomial-minimal-surface",
+    "retrieved_at": "2026-12-14T21:47:59Z",
+    "sha256": "54f5e20c48fbe51c5850b99d07f7a846b5c42318af0d5d484f0d512839cec16d",
+    "bytes": 109415,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/polynomial-square-few-coefficients.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/polynomial-square-few-coefficients",
+    "retrieved_at": "2026-12-14T21:47:59Z",
+    "sha256": "9f871ab09331ee677c5a11461a030956c5780ef3c2e1a1a98f065c738a83e69e",
+    "bytes": 107990,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/prime-factorization.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/prime-factorization",
+    "retrieved_at": "2026-12-14T21:47:59Z",
+    "sha256": "4ca4030f89aa0289b1d22e364e56fc11f34deba11c047fa69e99be2357fc4016",
+    "bytes": 110489,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/prime-generating-polynomials.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/prime-generating-polynomials",
+    "retrieved_at": "2026-12-14T21:47:59Z",
+    "sha256": "1ad171e348c76acc4babb604b7b0ab15f33a1b4a222fef735e23f85bbfe3e73c",
+    "bytes": 109673,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/q2-absolute-galois.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/q2-absolute-galois",
+    "retrieved_at": "2026-12-14T21:48:00Z",
+    "sha256": "763b531104155443a2a89615c2d888447cba30d84baa9d36019b7e46e3074d2e",
+    "bytes": 110217,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/quadratic-field-class-number.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/quadratic-field-class-number",
+    "retrieved_at": "2026-12-14T21:48:00Z",
+    "sha256": "2f34c065ce377cbafddf374266cce55d67f847d59650a008206d3b387a40c87b",
+    "bytes": 108678,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/ramsey-66.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/ramsey-66",
+    "retrieved_at": "2026-12-14T21:48:00Z",
+    "sha256": "5f99ad6a44f3478c4c6ca919d3be277d0bea2ecbac750201b82b69452169baec",
+    "bytes": 108398,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/ramsey-book-graphs.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/ramsey-book-graphs",
+    "retrieved_at": "2026-12-14T21:48:00Z",
+    "sha256": "22acdf96ec19c676ced8f2836673e37915d51e0bd3b58a745f0eabeac94326ad",
+    "bytes": 108785,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/ramsey-hypergraphs.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/ramsey-hypergraphs",
+    "retrieved_at": "2026-12-14T21:48:01Z",
+    "sha256": "3115940a197c5099dc82b2436f3f36820fa383894c58fa7d14bed43ec6f01101",
+    "bytes": 113073,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/slice-ribbon.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/slice-ribbon",
+    "retrieved_at": "2026-12-14T21:48:01Z",
+    "sha256": "bdd69cc3da3e753c895a978081c71b61e28cb5ca123d107f38f0454443f50c3d",
+    "bytes": 111856,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/small-diophantine.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/small-diophantine",
+    "retrieved_at": "2026-12-14T21:48:01Z",
+    "sha256": "cda99d99de5f24f6631d4c929363d2cf6bb17c6f684589de99a5682939251375",
+    "bytes": 108591,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/smooth-poincare-4d.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/smooth-poincare-4d",
+    "retrieved_at": "2026-12-14T21:48:02Z",
+    "sha256": "5ffb3fcebae0e6c1651e376eaf436c3f454afee3684dcc71a3eca390ba2a590f",
+    "bytes": 113896,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/square-class-groups.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/square-class-groups",
+    "retrieved_at": "2026-12-14T21:48:02Z",
+    "sha256": "9b072f8e830de5902de32bf953cf5efcd6e6d862d0a3f6a3848923abb4b26a8d",
+    "bytes": 109898,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/stretched-lr-coefficients.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/stretched-lr-coefficients",
+    "retrieved_at": "2026-12-14T21:48:02Z",
+    "sha256": "41b9709a78f77292a304ea2414d9f1f355036a6d8d8f3eccc5e0820d07761961",
+    "bytes": 107602,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/sum-of-three-cubes.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/sum-of-three-cubes",
+    "retrieved_at": "2026-12-14T21:48:02Z",
+    "sha256": "fed5e47afbf9139126043d2ec21929172864bb2e7b5f8936f68cda2dbf918bad",
+    "bytes": 109151,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/superpermutations.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/superpermutations",
+    "retrieved_at": "2026-12-14T21:48:03Z",
+    "sha256": "2dd5a8b72394ae932949f752e5e7bb48b6a3b01fa46d27eb6061b69fd5fc1b9f",
+    "bytes": 110780,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/symplectic-ball-packing.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/symplectic-ball-packing",
+    "retrieved_at": "2026-12-14T21:48:03Z",
+    "sha256": "b887756ece215d0e6308ac5cc32172c7cd202c5288b42da0cf2fb03b3ea4ca75",
+    "bytes": 109021,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/thrackles.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/thrackles",
+    "retrieved_at": "2026-12-14T21:48:03Z",
+    "sha256": "553ec764d0efd2a1dc601313efb6611e245b72e961e280402b7430f3c4b399a0",
+    "bytes": 108495,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/pages/unknotting-number.html",
+    "url": "https://epoch.ai/frontiermath/open-problems/unknotting-number",
+    "retrieved_at": "2026-12-14T21:48:04Z",
+    "sha256": "ad048f3bdb0fdedeeee0b19ff6585f88ece35ff37f8343813c674a59c6be79ff",
+    "bytes": 106758,
+    "content_type": "text/html",
+    "license": "Epoch AI, CC BY 4.0 (stated on each page)",
+    "notes": "FrontierMath open-problem page"
+  },
+  {
+    "filename": "frontiermath/sitemap-pages-0.xml",
+    "url": "https://epoch.ai/sitemap-pages-0.xml",
+    "retrieved_at": "2026-12-14T21:47:48Z",
+    "sha256": "e0cc3f805864be58bb5c296208ebd9faa9ae089e28d8a712f8b1f29d562336aa",
+    "bytes": 20695,
+    "content_type": "application/xml",
+    "license": "Epoch AI website",
+    "notes": "Sitemap listing the open-problem pages"
+  },
+  {
+    "filename": "github/git_pushes.csv",
+    "url": "https://raw.githubusercontent.com/github/innovationgraph/main/data/git_pushes.csv",
+    "retrieved_at": "2026-12-14T21:44:52Z",
+    "sha256": "adbb384b124602788c24949f4ffc3ea6fd68cf35014f8d1c9dbe47b2abab39a5",
+    "bytes": 75668,
+    "content_type": "text/plain; charset=utf-8",
+    "license": "github/innovationgraph data, CC0-1.0",
+    "notes": "Per-economy quarterly git pushes"
+  },
+  {
+    "filename": "miplib/news.html",
+    "url": "https://miplib.zib.de/news.html",
+    "retrieved_at": "2026-12-14T21:44:50Z",
+    "sha256": "6a0f0a7d9d022f02daa8181a4103df5653635c9c99d01e2cf59f1ca9c4cef39a",
+    "bytes": 22559,
+    "content_type": "text/html",
+    "license": "MIPLIB 2017 website (c) Zuse Institute Berlin; public web page",
+    "notes": "MIPLIB 2017 News Log (solufile release announcements)"
+  },
+  {
+    "filename": "optimization/constants.tar.gz",
+    "url": "https://github.com/teorth/optimizationproblems/tree/13dfdb3d5e41a6bed93a5b9e4d79acd103a08c03/constants",
+    "retrieved_at": "2026-12-14T21:44:53Z",
+    "sha256": "a5259aa524f3a4a0f43a4aa1474fd7d62502dfa4329cdfb2a006cc190c63a157",
+    "bytes": 654167,
+    "content_type": "application/gzip",
+    "license": "teorth/optimizationproblems repository (see its LICENSE)",
+    "notes": "Reduced extract: constants/*.md blobs (144 files) at main HEAD 13dfdb3d5e41a6bed93a5b9e4d79acd103a08c03 (committed 2026-12-14T08:21:13-08:00), byte-for-byte, in a deterministic tar.gz",
+    "original_url": "https://github.com/teorth/optimizationproblems.git",
+    "commit": "13dfdb3d5e41a6bed93a5b9e4d79acd103a08c03",
+    "commit_date": "2026-12-14T08:21:13-08:00",
+    "reduction": "git clone; tar of constants/*.md at HEAD (mtime 0, sorted)"
+  },
+  {
+    "filename": "stockfish/nextchessmove_dev-builds.html",
+    "url": "https://nextchessmove.com/dev-builds",
+    "retrieved_at": "2026-12-14T21:44:51Z",
+    "sha256": "30615fcaa3baceb29148843f0b0b9cc8650106ba89894006f76697c46d62b430",
+    "bytes": 3662324,
+    "content_type": "text/html; charset=utf-8",
+    "license": "nextchessmove.com; public web page, terms unstated",
+    "notes": "Build list embedded as HTML-escaped JSON: [sha, ISO datetime, title, release, [elo vs SF15, err], ...]"
+  }
+]

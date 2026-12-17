@@ -5,16 +5,16 @@
    "filename": "../../forecast-skill/series_meta.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/forecast-skill/series_meta.csv",
    "retrieved_at": "2026-12-14T21:00:00Z",
-   "sha256": "c195cbf3ff6e4b76df3c98b7b20a2a08e99644197c9afea4c40ebc0498f9486b",
-   "bytes": 536914,
+   "sha256": "6bd927b621520f85b6bc7f3408a5f8136501b033bfc338fe5cf36dbddf39290e",
+   "bytes": 537813,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {
    "filename": "../../forecast-skill/points.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/forecast-skill/points.csv",
    "retrieved_at": "2026-12-14T21:00:00Z",
-   "sha256": "9a323d243041bf2f24928f3e15c4055512b70d51504498a99a6035c75c2b5957",
-   "bytes": 277242,
+   "sha256": "ed33246e7b874f79ab4ae3b0a8b7329ab16643043b555f4d3a97c995596498e1",
+   "bytes": 290144,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {
