@@ -1,0 +1,89 @@
+{
+ "source": "Anthropic, How employment is changing at Anthropic (16 October 2026), Figure 3",
+ "url": "https://www.anthropic.com/research/employment-at-anthropic",
+ "retrieved_at": "2026-12-17T22:45:00Z",
+ "how": "Figure 3 is published as an image. The blue line (commits per engineer) was read at the first of each month against the gridlines (155 px per 100 index points). December 2025 is 100 by construction and the end point is printed as 5.1x; the other values are read-off estimates, good to about 0.02x.",
+ "commits_per_engineer": {
+  "figure": "Productivity boom across functions",
+  "image": "https://assets.claude.com/1865c3a561e790824826f29a27c771ce62c67eaf.png",
+  "unit": "code commits per engineer, multiple of the December 2025 level; a loess smoother of the underlying indexed data, not raw monthly values",
+  "columns": [
+   "date",
+   "value",
+   "read_off_chart"
+  ],
+  "values": [
+   [
+    "2025-05-01",
+    0.61,
+    true
+   ],
+   [
+    "2025-06-01",
+    0.65,
+    true
+   ],
+   [
+    "2025-07-01",
+    0.69,
+    true
+   ],
+   [
+    "2025-08-01",
+    0.74,
+    true
+   ],
+   [
+    "2025-09-01",
+    0.78,
+    true
+   ],
+   [
+    "2025-10-01",
+    0.81,
+    true
+   ],
+   [
+    "2025-11-01",
+    0.87,
+    true
+   ],
+   [
+    "2025-12-01",
+    1.0,
+    false
+   ],
+   [
+    "2026-01-01",
+    1.28,
+    true
+   ],
+   [
+    "2026-02-01",
+    1.72,
+    true
+   ],
+   [
+    "2026-03-01",
+    2.24,
+    true
+   ],
+   [
+    "2026-04-01",
+    2.96,
+    true
+   ],
+   [
+    "2026-05-01",
+    3.86,
+    true
+   ],
+   [
+    "2026-06-01",
+    5.1,
+    false
+   ]
+  ],
+  "quote": "code commits per engineer have risen the fastest, coming in at 5x their velocity as six months ago"
+ }
+}
