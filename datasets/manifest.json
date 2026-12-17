@@ -229,6 +229,186 @@
       "as_of": "2026-12-14",
       "source_name": "Besiroglu, Erdil & Ho (2024); Ho & Whitfill (2025, Epoch AI); Garicano & Imas (2026); Jones et al. (2026, Anthropic WP 2026-04); Epoch AI Chip Sales, Notable Models & Inference Price Trends; OWID NVIDIA Revenue; Anthropic S-1/A; METR",
       "source_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+      "sources": [
+        {
+          "name": "Besiroglu, Erdil & Ho (2024)",
+          "url": "https://arxiv.org/abs/2405.10494"
+        },
+        {
+          "name": "Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+          "url": "https://github.com/parkerwhitfill/epoch_RRD"
+        },
+        {
+          "name": "Garicano & Imas (2026)",
+          "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
+        },
+        {
+          "name": "Jones et al. (2026), Anthropic WP 2026-04",
+          "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+        },
+        {
+          "name": "Epoch AI Chip Sales",
+          "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+        },
+        {
+          "name": "Epoch AI Notable AI Models",
+          "url": "https://epoch.ai/data/notable_ai_models.csv"
+        },
+        {
+          "name": "Epoch AI LLM inference price trends",
+          "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+        },
+        {
+          "name": "Our World in Data: NVIDIA revenue",
+          "url": "https://ourworldindata.org/grapher/nvidia-quarterly-revenue-by-segment"
+        },
+        {
+          "name": "Anthropic S-1/A (via METR tom-dashboard)",
+          "url": "https://metr.github.io/tom-dashboard/#anthropic"
+        },
+        {
+          "name": "METR time horizons",
+          "url": "https://metr.org/time-horizons/"
+        }
+      ],
+      "series_sources": {
+        "Anthropic R&D spend vs AECI": [
+          {
+            "name": "Anthropic S-1/A R&D spend (via METR tom-dashboard)",
+            "url": "https://metr.github.io/tom-dashboard/#anthropic"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          },
+          {
+            "name": "Jones et al. (2026), Anthropic WP 2026-04",
+            "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+          }
+        ],
+        "Anthropic tech staff vs AECI": [
+          {
+            "name": "Anthropic S-1/A technical headcount, as reported by Garicano & Imas (2026)",
+            "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          }
+        ],
+        "OpenAI R&D compute vs METR horizon": [
+          {
+            "name": "Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+            "url": "https://github.com/parkerwhitfill/epoch_RRD"
+          },
+          {
+            "name": "METR time horizons",
+            "url": "https://metr.org/time-horizons/"
+          }
+        ],
+        "Language model algorithmic efficiency": [
+          {
+            "name": "OpenAlex paper flows: Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+            "url": "https://github.com/parkerwhitfill/epoch_RRD"
+          },
+          {
+            "name": "Besiroglu, Erdil & Ho (2024)",
+            "url": "https://arxiv.org/abs/2405.10494"
+          }
+        ],
+        "Computer vision algorithmic efficiency": [
+          {
+            "name": "OpenAlex paper flows: Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+            "url": "https://github.com/parkerwhitfill/epoch_RRD"
+          },
+          {
+            "name": "Besiroglu, Erdil & Ho (2024)",
+            "url": "https://arxiv.org/abs/2405.10494"
+          }
+        ],
+        "AI / GPU hardware efficiency": [
+          {
+            "name": "Epoch AI ML Hardware dataset",
+            "url": "https://epoch.ai/data/ml_hardware.csv"
+          },
+          {
+            "name": "NVIDIA 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K"
+          },
+          {
+            "name": "AMD 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-K"
+          },
+          {
+            "name": "Intel 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000050863&type=10-K"
+          },
+          {
+            "name": "scientist wage deflator: Bloom et al. (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "AI GPUs (H100e) vs GPT-4 price": [
+          {
+            "name": "Epoch AI Chip Sales",
+            "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+          },
+          {
+            "name": "Epoch AI LLM inference price trends",
+            "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+          }
+        ],
+        "AI GPUs (H100e) vs GPT-3 price": [
+          {
+            "name": "Epoch AI Chip Sales",
+            "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+          },
+          {
+            "name": "Epoch AI LLM inference price trends",
+            "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+          }
+        ],
+        "Training compute vs METR horizon": [
+          {
+            "name": "Epoch AI Notable AI Models",
+            "url": "https://epoch.ai/data/notable_ai_models.csv"
+          },
+          {
+            "name": "METR time horizons",
+            "url": "https://metr.org/time-horizons/"
+          }
+        ],
+        "NVIDIA DC revenue vs AECI": [
+          {
+            "name": "Our World in Data: NVIDIA quarterly revenue by segment",
+            "url": "https://ourworldindata.org/grapher/nvidia-quarterly-revenue-by-segment"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          }
+        ],
+        "Frontier lab revenue vs AECI": [
+          {
+            "name": "OpenAI and Anthropic revenue run rate (via METR tom-dashboard)",
+            "url": "https://metr.github.io/tom-dashboard/#finances"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          }
+        ],
+        "Google tokens processed vs AECI": [
+          {
+            "name": "Google I/O and Alphabet earnings token disclosures",
+            "url": "https://blog.google/technology/ai/google-io-2025-keynote/"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          }
+        ]
+      },
       "citation": "Besiroglu, T., Erdil, E., & Ho, A. (2024), 'Do the returns to software R&D point towards a singularity?', arXiv:2405.10494; Ho, A., & Whitfill, P. (2025), Epoch AI Returns to AI R&D (parkerwhitfill/epoch_RRD); Garicano, L., & Imas, A. (2026), 'Are we approaching an intelligence explosion?'; Jones, C. I., Hermle, J., Jones, B. F., Korinek, A., Tonetti, C., & McCrory, P. (2026), 'Recursive Self-Improvement and the Pace of AI Progress', Anthropic Institute WP 2026-04; Tadepalli, S. (2026), GovAI arXiv:2610.33447; Cunningham et al. (2026), arXiv:2609.15802; Epoch AI (2025, 2026); Our World in Data (2026); METR (2026).",
       "license": "Academic papers / CC BY 4.0 (Epoch AI, OWID, METR) / Public SEC & corporate disclosures",
       "method": "Rebuilt deterministically offline from 16 locally archived primary files in sources/ (with SHA-256 verification) plus audited sibling Panelbeater datasets (lab-rd-metrics, capability-indices, metr-time-horizon, ai-financials, rnd-goldmine). Continuous-time R&D spend, technical headcount, lab revenue, and token-volume flows are integrated log-linearly between reported anchors to exact frontier model release dates. AECI scores are converted to a cardinal task-horizon capability multiplier Q = 2^((AECI - 120)/5) following Jones et al. (2026, Eq. 9: 5 AECI points ≈ 1 doubling of task horizon). Fixed-quality inference price curves pair Epoch AI's lowest API price ($/1M tokens) meeting GPT-4 (MMLU >= 86%) or GPT-3 (MMLU >= 43.9%) thresholds against cumulative AI accelerator compute shipped (millions of H100-equivalents) from Epoch AI's AI Chip Sales dataset (complete quarters through 2026-Q3). OLS regressions match rnd-goldmine conventions: Jones curves fit ln(X) ~ β·ln(Y); Wright curves fit ln(Y) ~ b·ln(X) with β = 1/b and learning rate LR = 1 − 2^(−b) for inverse-cost series.",
@@ -607,6 +787,28 @@
       "as_of": "2026-12-04",
       "source_name": "Epoch AI, Anthropic, OpenAI, Google DeepMind, METR",
       "source_url": "https://epoch.ai/benchmarks/eci",
+      "sources": [
+        {
+          "name": "Epoch AI (ECI)",
+          "url": "https://epoch.ai/benchmarks/eci"
+        },
+        {
+          "name": "Anthropic (AECI)",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        },
+        {
+          "name": "OpenAI (OCI)",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+        },
+        {
+          "name": "Google DeepMind (GCI)",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf"
+        },
+        {
+          "name": "METR (MCI)",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        }
+      ],
       "citation": "Epoch AI (2026-11-18) ECI; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier (AECI Fig. 2); OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI); Google DeepMind (2026-10/11) Gemini 4 Argon & Carbon Safety Reports (GCI v1 & v2); METR (2026-11-20) Q4 2026 Capability Update (MCI).",
       "license": "Mixed public research publications & CC BY 4.0 (Epoch AI)",
       "method": "ECI copied from /datasets/eci-frontier/models.csv; AECI extracted from embedded Figure 2 CSV on anthropic.com/research/measuring-capabilities-pacing-frontier; OCI (OECI) extracted from embedded Vega-Lite JSON on openai.com/index/research-acceleration-jagged-frontier; MCI downloaded from official JSON (irt-ability-vs-release-date.json) on metr.org/blog/2026-11-20-q4-2026-capability-update; GCI v2 and v1 digitized at sub-pixel precision from original PDF figures (Gemini 4 Carbon Safety Report Fig. 3.1 and Gemini 4 Argon Safety Report Fig. 3.13).",
@@ -2241,6 +2443,28 @@
       "as_of": "2026-12-13",
       "source_name": "METR (TH1.1, Q4 2026 Update, Cross-Domain), OpenAI, Epoch AI (MirrorCode), UK AISI",
       "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "sources": [
+        {
+          "name": "METR TH1.1",
+          "url": "https://metr.org/time-horizons/"
+        },
+        {
+          "name": "METR Q4 2026 Update (incl. OpenAI delegated research)",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        },
+        {
+          "name": "METR Cross-Domain",
+          "url": "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/"
+        },
+        {
+          "name": "Epoch AI & METR (MirrorCode)",
+          "url": "https://arxiv.org/abs/2606.30182"
+        },
+        {
+          "name": "UK AISI",
+          "url": "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing"
+        }
+      ],
       "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability.",
       "license": "CC-BY-4.0 / Public research data",
       "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png).",
@@ -2714,6 +2938,20 @@
       "as_of": "2026-12-13",
       "source_name": "OpenAI (Nov 2026), Anthropic (Dec 2026), Microsoft AI, UncheatableEval (Oct 2026), METR tom-dashboard",
       "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "sources": [
+        {
+          "name": "OpenAI and Microsoft AI series (via METR tom-dashboard)",
+          "url": "https://metr.github.io/tom-dashboard/#overview"
+        },
+        {
+          "name": "Anthropic (Dec 2026)",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        },
+        {
+          "name": "UncheatableEval (Oct 2026)",
+          "url": "https://huggingface.co/spaces/Jellyfish042/UncheatableEval"
+        }
+      ],
       "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic / Jared Kaplan (2026-12-04) Measuring model capabilities for pacing the frontier; Mustafa Suleyman / Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); METR (2026-11-24).",
       "license": "Public research compilation",
       "method": "Deterministic offline parse of three distinct, non-pooled primary sources: (1) OpenAI codebase log-perplexity + Microsoft MAI on the identical eval/tokenizer (perplexity.json), (2) Anthropic's 22 released & internal models on Anthropic's own codebase plus paired AECI scores (anthropic_pacing.html), and (3) 48 open-weight base models (1B–36B, 2023–2026) evaluated in tokenizer-invariant bits-per-byte on identical freshly published Oct 2026 texts across 15 domains (UncheatableEval 2026-10).",
@@ -3591,6 +3829,214 @@
       "as_of": "2026-12-14",
       "source_name": "Bloom et al. (2020) AER Replication, Santa Fe PCDB, SEC EDGAR, Epoch AI, NCBI PubMed, NHGRI, official-stockfish, and Our World in Data / IRENA / Way (2026)",
       "source_url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "sources": [
+        {
+          "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+          "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+        },
+        {
+          "name": "Santa Fe Performance Curve Database",
+          "url": "https://github.com/noanabeshima/performance-curve-database"
+        },
+        {
+          "name": "SEC EDGAR",
+          "url": "https://www.sec.gov/edgar/search/"
+        },
+        {
+          "name": "Epoch AI ML Hardware dataset",
+          "url": "https://epoch.ai/data/ml_hardware.csv"
+        },
+        {
+          "name": "NCBI PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/"
+        },
+        {
+          "name": "NHGRI (via Our World in Data)",
+          "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome"
+        },
+        {
+          "name": "official-stockfish",
+          "url": "https://github.com/official-stockfish/Stockfish"
+        },
+        {
+          "name": "Our World in Data / IRENA / Way (2026)",
+          "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity"
+        }
+      ],
+      "series_sources": {
+        "Moore's law": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Corn yields": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Cotton yields": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Soybeans yields": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Wheat yields": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Heart disease mortality": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Cancer mortality": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "New molecular entities": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "US TFP": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "AI / GPU hardware": [
+          {
+            "name": "Epoch AI ML Hardware dataset",
+            "url": "https://epoch.ai/data/ml_hardware.csv"
+          },
+          {
+            "name": "NVIDIA 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K"
+          },
+          {
+            "name": "AMD 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-K"
+          },
+          {
+            "name": "Intel 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000050863&type=10-K"
+          },
+          {
+            "name": "scientist wage deflator: Bloom et al. (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "DNA sequencing": [
+          {
+            "name": "NHGRI cost per genome (via Our World in Data)",
+            "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome"
+          },
+          {
+            "name": "PubMed publication counts (NCBI E-utilities)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/"
+          }
+        ],
+        "Stockfish chess engine": [
+          {
+            "name": "nextchessmove.com development-build Elo",
+            "url": "https://nextchessmove.com/dev-builds"
+          },
+          {
+            "name": "official-stockfish/Stockfish commit history",
+            "url": "https://github.com/official-stockfish/Stockfish"
+          }
+        ],
+        "Transistors": [
+          {
+            "name": "Santa Fe Performance Curve Database: Transistor.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Transistor.json"
+          }
+        ],
+        "DRAM": [
+          {
+            "name": "Santa Fe Performance Curve Database: DRAM.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/DRAM.json"
+          }
+        ],
+        "Hard disk drives": [
+          {
+            "name": "Santa Fe Performance Curve Database: Hard_Disk_Drive.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Hard_Disk_Drive.json"
+          }
+        ],
+        "Solar PV": [
+          {
+            "name": "Santa Fe Performance Curve Database: Photovoltaics.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Photovoltaics.json"
+          }
+        ],
+        "Laser diodes": [
+          {
+            "name": "Santa Fe Performance Curve Database: Laser_Diode.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Laser_Diode.json"
+          }
+        ],
+        "Low-density polyethylene": [
+          {
+            "name": "Santa Fe Performance Curve Database: Low_Density_Polyethylene.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Low_Density_Polyethylene.json"
+          }
+        ],
+        "Ford Model-T": [
+          {
+            "name": "Santa Fe Performance Curve Database: Ford_Model-T.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Ford_Model-T.json"
+          }
+        ],
+        "Primary aluminum": [
+          {
+            "name": "Santa Fe Performance Curve Database: Primary_Aluminum.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Primary_Aluminum.json"
+          }
+        ],
+        "Wind turbines (Denmark)": [
+          {
+            "name": "Santa Fe Performance Curve Database: Wind_Turbine_(Denmark).json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Wind_Turbine_%28Denmark%29.json"
+          }
+        ],
+        "Solar PV modules (1975–2025)": [
+          {
+            "name": "Our World in Data: solar PV prices vs cumulative capacity (Nemet; Farmer & Lafond; IRENA)",
+            "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity"
+          }
+        ],
+        "Lithium-ion battery cells": [
+          {
+            "name": "Our World in Data: battery price vs cumulative production (Way; Ziegler & Trancik)",
+            "url": "https://ourworldindata.org/grapher/battery-price-vs-cumulative-production"
+          }
+        ],
+        "Global onshore wind (2000–2025)": [
+          {
+            "name": "Our World in Data / IRENA: levelized cost of energy",
+            "url": "https://ourworldindata.org/grapher/levelized-cost-of-energy"
+          },
+          {
+            "name": "Our World in Data / IRENA: cumulative installed wind capacity",
+            "url": "https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts"
+          }
+        ]
+      },
       "citation": "Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), 'Are Ideas Getting Harder to Find?', AER; Nagy, Farmer, Bui & Trancik (2013), Santa Fe Performance Curve Database; SEC EDGAR 10-K XBRL (NVIDIA, AMD, Intel); Epoch AI ML Hardware (2026); NCBI PubMed & NHGRI (2022); official-stockfish/Stockfish & NCM Elo; OWID / IRENA (2025, 2026) / Nemet (2009) / Farmer & Lafond (2016) / Way (2026, based on Ziegler & Trancik 2021, BNEF, Avicenne Energy).",
       "license": "Academic replication package / CC BY 4.0 (OWID, Epoch AI) / Public domain (SEC EDGAR, NCBI, NHGRI)",
       "method": "Rebuilt deterministically offline from 31 archived primary sources: 9 Bloom et al. (2020) MATLAB scripts, 9 Santa Fe PCDB JSONs, and 13 modern primary files under sources/modern/. Perpetual-inventory pre-sample R&D stock R_0/g (first-decade growth floored at 2%) is used for all ongoing industries, while Stockfish uses exact zero pre-sample stock from repository inception (2008). AI / GPU hardware combines wage-deflated NVIDIA+AMD+Intel SEC 10-K R&D against Epoch AI frontier ML OP/s per Watt; DNA sequencing pairs PubMed sequencing publications against inverted NHGRI cost per human genome; Stockfish pairs cumulative git commits against fixed-hardware win-odds multiplier 10^(ΔElo/400). Modern Wright curves pair OWID/IRENA/Way global cumulative capacity or production against inverse real unit price or LCOE.",

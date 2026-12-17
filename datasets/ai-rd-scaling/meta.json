@@ -9,6 +9,186 @@
   "as_of": "2026-12-14",
   "source_name": "Besiroglu, Erdil & Ho (2024); Ho & Whitfill (2025, Epoch AI); Garicano & Imas (2026); Jones et al. (2026, Anthropic WP 2026-04); Epoch AI Chip Sales, Notable Models & Inference Price Trends; OWID NVIDIA Revenue; Anthropic S-1/A; METR",
   "source_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+  "sources": [
+    {
+      "name": "Besiroglu, Erdil & Ho (2024)",
+      "url": "https://arxiv.org/abs/2405.10494"
+    },
+    {
+      "name": "Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+      "url": "https://github.com/parkerwhitfill/epoch_RRD"
+    },
+    {
+      "name": "Garicano & Imas (2026)",
+      "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
+    },
+    {
+      "name": "Jones et al. (2026), Anthropic WP 2026-04",
+      "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+    },
+    {
+      "name": "Epoch AI Chip Sales",
+      "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+    },
+    {
+      "name": "Epoch AI Notable AI Models",
+      "url": "https://epoch.ai/data/notable_ai_models.csv"
+    },
+    {
+      "name": "Epoch AI LLM inference price trends",
+      "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+    },
+    {
+      "name": "Our World in Data: NVIDIA revenue",
+      "url": "https://ourworldindata.org/grapher/nvidia-quarterly-revenue-by-segment"
+    },
+    {
+      "name": "Anthropic S-1/A (via METR tom-dashboard)",
+      "url": "https://metr.github.io/tom-dashboard/#anthropic"
+    },
+    {
+      "name": "METR time horizons",
+      "url": "https://metr.org/time-horizons/"
+    }
+  ],
+  "series_sources": {
+    "Anthropic R&D spend vs AECI": [
+      {
+        "name": "Anthropic S-1/A R&D spend (via METR tom-dashboard)",
+        "url": "https://metr.github.io/tom-dashboard/#anthropic"
+      },
+      {
+        "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+      },
+      {
+        "name": "Jones et al. (2026), Anthropic WP 2026-04",
+        "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+      }
+    ],
+    "Anthropic tech staff vs AECI": [
+      {
+        "name": "Anthropic S-1/A technical headcount, as reported by Garicano & Imas (2026)",
+        "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
+      },
+      {
+        "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+      }
+    ],
+    "OpenAI R&D compute vs METR horizon": [
+      {
+        "name": "Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+        "url": "https://github.com/parkerwhitfill/epoch_RRD"
+      },
+      {
+        "name": "METR time horizons",
+        "url": "https://metr.org/time-horizons/"
+      }
+    ],
+    "Language model algorithmic efficiency": [
+      {
+        "name": "OpenAlex paper flows: Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+        "url": "https://github.com/parkerwhitfill/epoch_RRD"
+      },
+      {
+        "name": "Besiroglu, Erdil & Ho (2024)",
+        "url": "https://arxiv.org/abs/2405.10494"
+      }
+    ],
+    "Computer vision algorithmic efficiency": [
+      {
+        "name": "OpenAlex paper flows: Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+        "url": "https://github.com/parkerwhitfill/epoch_RRD"
+      },
+      {
+        "name": "Besiroglu, Erdil & Ho (2024)",
+        "url": "https://arxiv.org/abs/2405.10494"
+      }
+    ],
+    "AI / GPU hardware efficiency": [
+      {
+        "name": "Epoch AI ML Hardware dataset",
+        "url": "https://epoch.ai/data/ml_hardware.csv"
+      },
+      {
+        "name": "NVIDIA 10-K R&D (SEC EDGAR)",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K"
+      },
+      {
+        "name": "AMD 10-K R&D (SEC EDGAR)",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-K"
+      },
+      {
+        "name": "Intel 10-K R&D (SEC EDGAR)",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000050863&type=10-K"
+      },
+      {
+        "name": "scientist wage deflator: Bloom et al. (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "AI GPUs (H100e) vs GPT-4 price": [
+      {
+        "name": "Epoch AI Chip Sales",
+        "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+      },
+      {
+        "name": "Epoch AI LLM inference price trends",
+        "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+      }
+    ],
+    "AI GPUs (H100e) vs GPT-3 price": [
+      {
+        "name": "Epoch AI Chip Sales",
+        "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+      },
+      {
+        "name": "Epoch AI LLM inference price trends",
+        "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+      }
+    ],
+    "Training compute vs METR horizon": [
+      {
+        "name": "Epoch AI Notable AI Models",
+        "url": "https://epoch.ai/data/notable_ai_models.csv"
+      },
+      {
+        "name": "METR time horizons",
+        "url": "https://metr.org/time-horizons/"
+      }
+    ],
+    "NVIDIA DC revenue vs AECI": [
+      {
+        "name": "Our World in Data: NVIDIA quarterly revenue by segment",
+        "url": "https://ourworldindata.org/grapher/nvidia-quarterly-revenue-by-segment"
+      },
+      {
+        "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+      }
+    ],
+    "Frontier lab revenue vs AECI": [
+      {
+        "name": "OpenAI and Anthropic revenue run rate (via METR tom-dashboard)",
+        "url": "https://metr.github.io/tom-dashboard/#finances"
+      },
+      {
+        "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+      }
+    ],
+    "Google tokens processed vs AECI": [
+      {
+        "name": "Google I/O and Alphabet earnings token disclosures",
+        "url": "https://blog.google/technology/ai/google-io-2025-keynote/"
+      },
+      {
+        "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+        "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+      }
+    ]
+  },
   "citation": "Besiroglu, T., Erdil, E., & Ho, A. (2024), 'Do the returns to software R&D point towards a singularity?', arXiv:2405.10494; Ho, A., & Whitfill, P. (2025), Epoch AI Returns to AI R&D (parkerwhitfill/epoch_RRD); Garicano, L., & Imas, A. (2026), 'Are we approaching an intelligence explosion?'; Jones, C. I., Hermle, J., Jones, B. F., Korinek, A., Tonetti, C., & McCrory, P. (2026), 'Recursive Self-Improvement and the Pace of AI Progress', Anthropic Institute WP 2026-04; Tadepalli, S. (2026), GovAI arXiv:2610.33447; Cunningham et al. (2026), arXiv:2609.15802; Epoch AI (2025, 2026); Our World in Data (2026); METR (2026).",
   "license": "Academic papers / CC BY 4.0 (Epoch AI, OWID, METR) / Public SEC & corporate disclosures",
   "method": "Rebuilt deterministically offline from 16 locally archived primary files in sources/ (with SHA-256 verification) plus audited sibling Panelbeater datasets (lab-rd-metrics, capability-indices, metr-time-horizon, ai-financials, rnd-goldmine). Continuous-time R&D spend, technical headcount, lab revenue, and token-volume flows are integrated log-linearly between reported anchors to exact frontier model release dates. AECI scores are converted to a cardinal task-horizon capability multiplier Q = 2^((AECI - 120)/5) following Jones et al. (2026, Eq. 9: 5 AECI points ≈ 1 doubling of task horizon). Fixed-quality inference price curves pair Epoch AI's lowest API price ($/1M tokens) meeting GPT-4 (MMLU >= 86%) or GPT-3 (MMLU >= 43.9%) thresholds against cumulative AI accelerator compute shipped (millions of H100-equivalents) from Epoch AI's AI Chip Sales dataset (complete quarters through 2026-Q3). OLS regressions match rnd-goldmine conventions: Jones curves fit ln(X) ~ β·ln(Y); Wright curves fit ln(Y) ~ b·ln(X) with β = 1/b and learning rate LR = 1 − 2^(−b) for inverse-cost series.",

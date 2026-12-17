@@ -9,6 +9,28 @@
   "as_of": "2026-12-13",
   "source_name": "METR (TH1.1, Q4 2026 Update, Cross-Domain), OpenAI, Epoch AI (MirrorCode), UK AISI",
   "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+  "sources": [
+    {
+      "name": "METR TH1.1",
+      "url": "https://metr.org/time-horizons/"
+    },
+    {
+      "name": "METR Q4 2026 Update (incl. OpenAI delegated research)",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "name": "METR Cross-Domain",
+      "url": "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/"
+    },
+    {
+      "name": "Epoch AI & METR (MirrorCode)",
+      "url": "https://arxiv.org/abs/2606.30182"
+    },
+    {
+      "name": "UK AISI",
+      "url": "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing"
+    }
+  ],
   "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability.",
   "license": "CC-BY-4.0 / Public research data",
   "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png).",
