@@ -2756,7 +2756,7 @@
         {
           "path": "results.csv",
           "role": "secondary",
-          "description": "One row per result (chart): publisher, benchmark, source link and date, axis labels and scales, caption and caveat.",
+          "description": "One row per result (chart): publisher, benchmark, source link and date, axis labels and scales, what the x-axis measures (x_kind: spend, tokens, agents or time), caption and caveat.",
           "columns": [
             "result_id",
             "group",
@@ -2768,13 +2768,14 @@
             "pub_date",
             "x_label",
             "x_scale",
+            "x_kind",
             "y_label",
             "y_format",
             "caption",
             "caveat"
           ],
           "rows": 20,
-          "bytes": 13431
+          "bytes": 13571
         }
       ],
       "dashboards": [

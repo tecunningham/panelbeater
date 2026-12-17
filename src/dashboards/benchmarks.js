@@ -13,6 +13,7 @@ import {
 } from "../components.js";
 import { renderCostTab } from "./benchmark-costs.js";
 import { renderInferenceScalingTab } from "./inference-scaling.js";
+import { renderSwarmScalingTab } from "./inference-swarm.js";
 import { getMeta, loadAnnotations, loadCsv } from "../data.js";
 import { navigate, replaceParams } from "../router.js";
 import {
@@ -4013,7 +4014,7 @@ async function renderPerplexityTab(container, params) {
 export const benchmarksDashboard = {
   id: "benchmarks",
   label: "Benchmarks",
-  description: "Aggregate and benchmark-level model capability series (ECI log-odds, composite indices, time horizons, facets, run costs, inference scaling, perplexity).",
+  description: "Aggregate and benchmark-level model capability series (ECI log-odds, composite indices, time horizons, facets, run costs, inference scaling, swarm scaling, perplexity).",
   defaultTab: "eci",
   tabs: [
     { id: "eci", label: "ECI Log-Odds", kind: "zoom", render: renderEciTab },
@@ -4022,6 +4023,7 @@ export const benchmarksDashboard = {
     { id: "facets", label: "All Benchmarks", kind: "facet", render: renderBenchmarkFacets },
     { id: "costs", label: "Cost & Tokens", kind: "facet", render: renderCostTab },
     { id: "scaling", label: "Inference Scaling", kind: "facet", render: renderInferenceScalingTab },
+    { id: "swarm", label: "Swarm Scaling", kind: "facet", render: renderSwarmScalingTab },
     { id: "perplexity", label: "Perplexity", kind: "facet", render: renderPerplexityTab },
   ],
 };

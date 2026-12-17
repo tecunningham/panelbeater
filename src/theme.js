@@ -162,6 +162,39 @@ export function fmtLogitPct(x) {
   return `${Math.round(pct)}%`;
 }
 
+const LOGIT_FIT_STOPS = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99, 0.995, 0.998, 0.999];
+
+/**
+ * Logit y-axis fitted to the data: `ps` are shares on 0-1. Returns { y(p), domain, ticks, fmt } where
+ * y maps a share to its logit, ticks sit at round percentages and fmt labels a tick with the raw
+ * percentage. Shares of exactly 0 or 1 have no finite logit: they are drawn at `eps` / 1 - eps,
+ * which is 0.5% unless the data come closer to the bound than that (then half that distance).
+ */
+export function logitAxis(ps, { compact = false } = {}) {
+  const inside = ps.filter((p) => p > 0 && p < 1);
+  const eps = Math.min(0.005, ...inside.map((p) => Math.min(p, 1 - p) / 2));
+  const y = (p) => logit(p, eps);
+  const ys = ps.filter(Number.isFinite).map(y);
+  let lo = Math.min(...ys);
+  let hi = Math.max(...ys);
+  const pad = Math.max(0.12, (hi - lo) * 0.07);
+  lo -= pad;
+  hi += pad;
+  const want = compact ? 4 : 7;
+  let ticks = LOGIT_FIT_STOPS.filter((p) => y(p) >= lo && y(p) <= hi);
+  if (ticks.length < 3) {
+    // narrow range: round percentages at the coarsest step that still gives three ticks
+    const [pl, ph] = [invLogit(lo), invLogit(hi)];
+    for (const step of [0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001, 0.0005, 0.0002, 0.0001]) {
+      ticks = [];
+      for (let k = Math.ceil(pl / step - 1e-9); k * step <= ph + 1e-12; k++) if (k > 0 && k * step < 1) ticks.push(+(k * step).toFixed(6));
+      if (ticks.length >= 3) break;
+    }
+  }
+  while (ticks.length > want + 1) ticks = ticks.filter((_, i) => i % 2 === 0);
+  return { y, eps, domain: [lo, hi], ticks: ticks.map((p) => Math.log(p / (1 - p))), fmt: (v) => `${+(invLogit(v) * 100).toPrecision(3)}%` };
+}
+
 export function fmtPct(v, digits = 0) {
   return `${(v * 100).toFixed(digits)}%`;
 }
