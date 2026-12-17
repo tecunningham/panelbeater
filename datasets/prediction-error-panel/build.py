@@ -7,6 +7,7 @@ Inputs (offline, already in this repository):
   ../perplexity-metrics/data.csv, anthropic_loss.csv, open_weight_bpb.csv
   sources/tabarena_leaderboard_full.csv   TabArena-v0.1 pinned leaderboard (autogluon/tabarena)
   sources/tabarena_method_dates.csv       date each method was introduced, from TabArena's metadata
+  ../forecast-skill/series_meta.csv, points.csv   the retrospective medical (med-*) series
 Outputs: series.csv (one row per series), points.csv (one row per series x model),
          trend.csv (monthly grid of the fitted pre-2026 trend and its 2026 prediction band).
 
@@ -52,7 +53,9 @@ REPO = "https://github.com/tecunningham/panelbeater/tree/main/datasets/"
 KINDS = {
     "perplexity": "Language-model perplexity (next-token prediction loss)",
     "tabular": "Tabular prediction (classification and regression on tables)",
+    "clinical": "Clinical risk prediction (patient outcomes from health records)",
 }
+FSK = ROOT.parent / "forecast-skill"
 SRC = ROOT / "sources"
 
 # Two-sided 95% Student t critical values by degrees of freedom.
@@ -212,7 +215,55 @@ def load_tabular():
     ]
 
 
-LOADERS = [load_perplexity, load_tabular]
+# Plain-language line per clinical group (acronyms spelled out), keyed on forecast-skill's `group`.
+CLINICAL_ABOUT = {
+    "ehrshot": "EHRSHOT: a public benchmark for predicting clinical outcomes from electronic health records (EHR), with a fixed test split",
+    "mimic3-ihm": "MIMIC-III: a public database of intensive care unit (ICU) stays; the benchmark task is predicting in-hospital death from the first 48 hours",
+    "physionet2012": "PhysioNet 2012 challenge: predicting in-hospital death from the first 48 hours of an intensive care unit (ICU) stay",
+    "cvd-10y": "Successive published risk equations for a first heart attack or stroke within 10 years, each applied to the same patients after their outcomes were known",
+    "cardiac-surgery": "Successive published risk scores for death after heart surgery (EuroSCORE, and the Society of Thoracic Surgeons (STS) score), each applied to the same patients",
+    "icu-severity": "Successive published intensive care unit (ICU) severity scores (APACHE, SAPS, MPM) for death in hospital, each applied to the same patients",
+    "sepsis-mortality": "Successive published sepsis criteria (SIRS, SOFA, qSOFA) as predictors of death in hospital, each applied to the same patients",
+}
+
+
+def load_clinical():
+    """Retrospective medical series held in ../forecast-skill: a fixed cohort or test split, scored by
+    successive methods. They were on the Forecast Error tab until 2026-12-17; nothing in them was
+    issued before the outcome was known, so they are prediction error."""
+    pts, urls = {}, {}
+    with open(FSK / "points.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if not r["slug"].startswith("med-") or r["fitted"] != "true":
+                continue
+            t = float(r["t"])
+            y0 = int(t)
+            # forecast-skill dates by year (placed mid-year) or by a year fraction.
+            d = date(y0, 7, 1) if t == y0 else date.fromordinal(
+                date(y0, 1, 1).toordinal() + round((t - y0) * (date(y0 + 1, 1, 1) - date(y0, 1, 1)).days))
+            pts.setdefault(r["slug"], []).append(
+                {"date": d.isoformat(), "model": r["label"] or "—", "lab": "—", "y": float(r["y"]), "released": True})
+            urls.setdefault(r["slug"], set()).add(r["url"])
+    out = []
+    with open(FSK / "series_meta.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["slug"] not in pts:
+                continue
+            direct = urls[r["slug"]] - {""}
+            fixed = "splits are not identical" not in r["forecaster_note"]
+            out.append(dict(
+                kind="clinical", transform="log", slug="clin-" + r["slug"][4:], title=r["title"], short=r["short"],
+                about=CLINICAL_ABOUT[r["group"]], test_set=r["subtitle"].rstrip("."), metric=r["unit"],
+                scored="Published methods or risk scores, each dated by the year it was published",
+                held_out=True, fixed=fixed, measured=True,
+                note=r["forecaster_note"] + " Dates are publication years, so several methods can share a date.",
+                source_url=REPO + "forecast-skill",
+                upstream_url=direct.pop() if len(direct) == 1 else r["upstream_url"],
+                points=pts[r["slug"]]))
+    return out
+
+
+LOADERS = [load_perplexity, load_tabular, load_clinical]
 
 
 def ols(xs, ys):

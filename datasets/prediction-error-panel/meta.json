@@ -5,17 +5,18 @@
   "metric": "Lowest error among released models on each fixed held-out test set (language-model perplexity as loss per token or bits per byte; tabular prediction as odds of losing to a default random forest, from TabArena Elo), with a pre-2026 trend and the 2026 deviation from it (%)",
   "unit": "ratio to pre-2026 level; % deviation from trend",
   "cadence": "event (model release)",
-  "coverage": "8 series of 2 kinds (perplexity 2022-03 to 2026-12; tabular 2014-03 to 2026-12); 5 meet the inclusion rule",
-  "as_of": "2026-12-16",
-  "source_name": "Compiled from the perplexity-metrics dataset and the TabArena leaderboard (autogluon/tabarena)",
+  "coverage": "25 series of 3 kinds (perplexity 2022-03 to 2026-12; tabular 2014-03 to 2026-12; clinical risk prediction 1984 to 2026); 5 meet the inclusion rule",
+  "as_of": "2026-12-17",
+  "source_name": "Compiled from the perplexity-metrics and forecast-skill datasets and the TabArena leaderboard (autogluon/tabarena)",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/prediction-error-panel",
-  "citation": "See the perplexity-metrics dataset for upstream citations: OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier; Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); Anpaure Pretraining Index; Xinming Tu perplexity-bridge. Tabular: Erickson, Purucker, Tschalzev, Holzmüller, Desai, Salinas and Hutter, TabArena: A Living Benchmark for Machine Learning on Tabular Data (NeurIPS 2025 Datasets and Benchmarks), with the leaderboard pinned in github.com/autogluon/tabarena at commit ca1c1f8 (2026-12-15).",
+  "citation": "See the perplexity-metrics dataset for upstream citations: OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier; Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); Anpaure Pretraining Index; Xinming Tu perplexity-bridge. Tabular: Erickson, Purucker, Tschalzev, Holzmüller, Desai, Salinas and Hutter, TabArena: A Living Benchmark for Machine Learning on Tabular Data (NeurIPS 2025 Datasets and Benchmarks), with the leaderboard pinned in github.com/autogluon/tabarena at commit ca1c1f8 (2026-12-15). Clinical: see the forecast-skill dataset for the citation of each medical series.",
   "license": "Derived aggregates. Upstream terms vary; see the source dataset.",
-  "method": "build.py reads the processed series from ../perplexity-metrics (offline) and applies the same inclusion rule to every series (held-out test data, fixed test set and unit, measured directly, at least 4 record-setting released models spanning at least 2 years before 2026, a model released in 2026). The series is the frontier: the lowest error among released models so far. It fits log(error) on release date by least squares over the record-setting models before 2026 and measures the mean log deviation of the 2026 record-setting models from the extrapolated trend, with the least-squares 95% prediction interval for that mean. The change in the frontier during 2026 is reported beside the pre-2026 rate. Tabular series use TabArena's Elo (default random forest = 1000, 400 points = a factor of 10 in odds) converted to the odds of losing to a default random forest, 10^((1000 - Elo)/400), fitted in logs so the trend is linear in Elo; each method is dated by TabArena's own date_introduced and takes its best listed configuration. Perplexity series are fitted in levels of loss.",
+  "method": "build.py reads the processed series from ../perplexity-metrics (offline) and applies the same inclusion rule to every series (held-out test data, fixed test set and unit, measured directly, at least 4 record-setting released models spanning at least 2 years before 2026, a model released in 2026). The series is the frontier: the lowest error among released models so far. It fits log(error) on release date by least squares over the record-setting models before 2026 and measures the mean log deviation of the 2026 record-setting models from the extrapolated trend, with the least-squares 95% prediction interval for that mean. The change in the frontier during 2026 is reported beside the pre-2026 rate. Tabular series use TabArena's Elo (default random forest = 1000, 400 points = a factor of 10 in odds) converted to the odds of losing to a default random forest, 10^((1000 - Elo)/400), fitted in logs so the trend is linear in Elo; each method is dated by TabArena's own date_introduced and takes its best listed configuration. Perplexity series are fitted in levels of loss. Clinical series are the 17 retrospective medical series of ../forecast-skill (a fixed patient cohort or test split scored by successive published methods or risk scores, as 1 - AUROC, Brier score or calibration error), fitted in logs and dated by publication year.",
   "description": [
     "Each series is one fixed test set scored with one metric; each point is a model, dated by its release. Prediction error is the error of a model trained on examples and scored on held-out examples of the same task. It differs from forecast error (the Forecast Error tab) in that the outcomes already exist when the model is scored, so one test set can be rescored by every later model.",
     "The first kind of series is language-model perplexity: next-token prediction loss on text the model was not trained on. Levels are comparable only within a series, because test sets and tokenizers differ. A relative change in loss per token is the same relative change in the bits needed to encode the test set, so relative changes are comparable across series; values are divided by the series' pre-2026 geometric mean so every card reads 1 at the old level and lower is better.",
-    "The second kind is tabular prediction on TabArena-v0.1 (51 datasets). TabArena's Elo is used rather than its improvability score, because improvability is the gap to the best method in the pool and so falls towards zero for the newest leader by construction. A new kind is one loader in build.py."
+    "The second kind is tabular prediction on TabArena-v0.1 (51 datasets). TabArena's Elo is used rather than its improvability score, because improvability is the gap to the best method in the pool and so falls towards zero for the newest leader by construction. A new kind is one loader in build.py.",
+    "The third kind, clinical risk prediction, was moved here from the Forecast Error tab on 2026-12-17: each series rescores successive methods on patients whose outcomes were already known, so none is a forecast issued in advance. None currently meets the inclusion rule, mostly because few methods set a new record or the comparison ends before 2026."
   ],
   "source_quotes": [
     {
@@ -41,7 +42,8 @@
     "Base-model loss does not capture gains from post-training or reasoning at test time.",
     "TabArena's datasets are public, so models pretrained on real tables may have seen them; TabArena documents one confirmed case (the first LimiX-2 checkpoint, not on this leaderboard). Elo values are fitted on the pool of 75 methods and shift when methods are added.",
     "TabArena dates a method by its paper or first release; some dates are known only to the month or year, and AutoGluon 1.4 'best' is dated by upstream to the preset's 2023 introduction.",
-    "The tabular pre-2026 trend rests on 5 record-setting methods over 12 years, most of them gradient-boosted trees, and the break visibly begins in late 2025, so the 2026 comparison understates how long the faster regime has run."
+    "The tabular pre-2026 trend rests on 5 record-setting methods over 12 years, most of them gradient-boosted trees, and the break visibly begins in late 2025, so the 2026 comparison understates how long the faster regime has run.",
+    "Clinical series are dated by publication year only, compare as few as three scores, and several come from a single validation paper; see the forecast-skill dataset for each series' caveats and citations."
   ],
   "files": [
     {
@@ -71,7 +73,9 @@
       "../perplexity-metrics/anthropic_loss.csv",
       "../perplexity-metrics/open_weight_bpb.csv",
       "sources/tabarena_leaderboard_full.csv",
-      "sources/tabarena_method_dates.csv"
+      "sources/tabarena_method_dates.csv",
+      "../forecast-skill/series_meta.csv",
+      "../forecast-skill/points.csv"
     ]
   }
 }

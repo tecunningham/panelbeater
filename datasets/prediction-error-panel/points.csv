@@ -253,3 +253,110 @@ tab-tabarena-default,2026-11-15,2026.8712,TA-LATTICE (default) · Elo 1794,—,0
 tab-tabarena-default,2026-11-15,2026.8712,TA-LATTICE-TINY (default) · Elo 1676,—,0.02042,0.15843,0.02289,False,True
 tab-tabarena-default,2026-11-24,2026.8959,TA-TABSIL (default) · Elo 1727,Aiden-Jeon,0.01521,0.11805,0.02289,False,True
 tab-tabarena-default,2026-11-25,2026.8986,CAUSILO-1.5 (default) · Elo 2040,Nums AI,0.00251,0.01945,0.01945,True,True
+clin-cvd-kpsc-pce-prevent,2013-07-01,2013.4959,Pooled cohort equations,—,0.25900,1.00388,1.00388,True,True
+clin-cvd-kpsc-pce-prevent,2023-07-01,2023.4959,PREVENT Full,—,0.25700,0.99613,0.99613,True,True
+clin-cvd-kpsc-pce-prevent,2023-07-01,2023.4959,PREVENT Base,—,0.25900,1.00388,0.99613,False,True
+clin-ehrshot-operational-all,2023-07-18,2023.5425,CLMBR-T-Base EHR foundation model (EHRSHOT baseline),—,0.17600,1.00000,1.00000,True,True
+clin-ehrshot-operational-all,2023-07-18,2023.5425,Count-based + gradient-boosted trees (EHRSHOT baseline),—,0.17600,1.00000,1.00000,False,True
+clin-ehrshot-operational-all,2023-07-18,2023.5425,Count-based + logistic regression (EHRSHOT baseline),—,0.23600,1.34091,1.00000,False,True
+clin-ehrshot-operational-all,2025-10-17,2025.7918,Qwen3-Emb-8B + CLMBR-T-Base (v4 value),—,0.18800,1.06818,1.00000,False,True
+clin-ehrshot-operational-all,2025-10-17,2025.7918,Qwen3-Emb-8B LLM embeddings + linear head (v4 value),—,0.22400,1.27273,1.00000,False,True
+clin-ehrshot-operational-all,2026-08-17,2026.6247,Qwen3-Emb-8B + CLMBR-T-Base (concatenated),—,0.17900,1.01705,1.00000,False,True
+clin-ehrshot-operational-all,2026-08-17,2026.6247,Qwen3-Emb-8B MEME (multiple embeddings),—,0.18600,1.05682,1.00000,False,True
+clin-ehrshot-operational-all,2026-08-17,2026.6247,Qwen3-Emb-8B LLM embeddings + linear head,—,0.20300,1.15341,1.00000,False,True
+clin-ehrshot-operational-all,2026-08-17,2026.6247,Qwen3-Emb-4B LLM embeddings,—,0.21300,1.21023,1.00000,False,True
+clin-ehrshot-operational-all,2026-08-17,2026.6247,Qwen2-Emb-7B LLM embeddings,—,0.22800,1.29545,1.00000,False,True
+clin-ehrshot-operational-all,2026-08-17,2026.6247,Llama3.1-LLM2Vec-8B LLM embeddings,—,0.23700,1.34659,1.00000,False,True
+clin-ehrshot-operational-all,2026-08-17,2026.6247,BioClinicalBERT mean embeddings,—,0.26200,1.48864,1.00000,False,True
+clin-mimic3-ihm-all,1984-07-01,1984.4973,SAPS score (Le Gall 1984),—,0.28000,1.44628,1.44628,True,True
+clin-mimic3-ihm-all,1991-07-01,1991.4959,"APS-III (APACHE III physiology score, Knaus 1991)",—,0.25000,1.29132,1.29132,True,True
+clin-mimic3-ihm-all,1993-07-01,1993.4959,SAPS-II (Le Gall 1993),—,0.22320,1.15289,1.15289,True,True
+clin-mimic3-ihm-all,2013-07-01,2013.4959,OASIS (Johnson 2013),—,0.23970,1.23812,1.15289,False,True
+clin-mimic3-ihm-all,2017-03-18,2017.2082,Multitask LSTM* (Harutyunyan v1),—,0.13750,0.71023,0.71023,True,True
+clin-mimic3-ihm-all,2017-03-18,2017.2082,LSTM (Harutyunyan v1),—,0.14600,0.75413,0.71023,False,True
+clin-mimic3-ihm-all,2017-03-18,2017.2082,Logistic regression (Harutyunyan v1),—,0.15580,0.80475,0.71023,False,True
+clin-mimic3-ihm-all,2017-11-16,2017.8740,SAnD (Song et al.),—,0.14300,0.73864,0.71023,False,True
+clin-mimic3-ihm-all,2018-11-16,2018.8740,Vital + EntityEmb multimodal (Jin et al.),—,0.12660,0.65393,0.65393,True,True
+clin-mimic3-ihm-all,2018-12-17,2018.9589,Multitask channel-wise LSTM (Harutyunyan v2),—,0.12980,0.67045,0.65393,False,True
+clin-mimic3-ihm-all,2018-12-17,2018.9589,Channel-wise LSTM (Harutyunyan v2),—,0.13770,0.71126,0.65393,False,True
+clin-mimic3-ihm-all,2018-12-17,2018.9589,Standard LSTM (Harutyunyan v2),—,0.14530,0.75052,0.65393,False,True
+clin-mimic3-ihm-all,2018-12-17,2018.9589,Logistic regression (Harutyunyan v2),—,0.15150,0.78254,0.65393,False,True
+clin-mimic3-ihm-all,2019-04-17,2019.2904,MRE-GRU-Grid (Bahadori & Lipton),—,0.13300,0.68698,0.65393,False,True
+clin-mimic3-ihm-all,2019-11-16,2019.8740,ConCare (Ma et al.),—,0.12980,0.67045,0.65393,False,True
+clin-mimic3-ihm-all,2019-11-16,2019.8740,EBmRNN (Chakraborty et al.),—,0.13880,0.71694,0.65393,False,True
+clin-mimic3-ihm-all,2020-03-17,2020.2077,addTE + SA-LSTM (Sousa et al.),—,0.14400,0.74380,0.65393,False,True
+clin-physionet2012-rerun-2026,2016-07-01,2016.4973,GRU-D,—,0.15550,1.01412,1.01412,True,True
+clin-physionet2012-rerun-2026,2016-07-01,2016.4973,RETAIN,—,0.16920,1.10347,1.01412,False,True
+clin-physionet2012-rerun-2026,2017-07-01,2017.4959,DA-RNN,—,0.20160,1.31477,1.01412,False,True
+clin-physionet2012-rerun-2026,2019-07-01,2019.4959,IMV-LSTM,—,0.15980,1.04216,1.01412,False,True
+clin-physionet2012-rerun-2026,2019-07-01,2019.4959,Latent ODE (ODE encoder),—,0.16070,1.04803,1.01412,False,True
+clin-physionet2012-rerun-2026,2019-07-01,2019.4959,ODE-RNN,—,0.16980,1.10738,1.01412,False,True
+clin-physionet2012-rerun-2026,2019-07-01,2019.4959,Latent ODE (RNN encoder),—,0.19410,1.26586,1.01412,False,True
+clin-physionet2012-rerun-2026,2020-07-01,2020.4973,MTGNN,—,0.19050,1.24238,1.01412,False,True
+clin-physionet2012-rerun-2026,2021-07-01,2021.4959,mTAND,—,0.15700,1.02390,1.01412,False,True
+clin-physionet2012-rerun-2026,2021-07-01,2021.4959,Raindrop,—,0.16970,1.10673,1.01412,False,True
+clin-physionet2012-rerun-2026,2023-07-01,2023.4959,Warpformer,—,0.15120,0.98608,0.98608,True,True
+clin-physionet2012-rerun-2026,2026-07-01,2026.4959,GARLIC,—,0.13600,0.88695,0.88695,True,True
+clin-cardiac-ad2016-auroc,1999-07-01,1999.4959,EuroSCORE I,—,0.18100,1.08412,1.08412,True,True
+clin-cardiac-ad2016-auroc,2008-07-01,2008.4973,STS risk score,—,0.15400,0.92240,0.92240,True,True
+clin-cardiac-ad2016-auroc,2012-07-01,2012.4973,EuroSCORE II,—,0.15600,0.93438,0.92240,False,True
+clin-cardiac-ad2016-calib,1999-07-01,1999.4959,EuroSCORE I,—,3.33300,2.58186,2.58186,True,True
+clin-cardiac-ad2016-calib,2008-07-01,2008.4973,STS risk score,—,0.50000,0.38732,0.38732,True,True
+clin-cardiac-ad2016-calib,2012-07-01,2012.4973,EuroSCORE II,—,0.83300,0.64527,0.38732,False,True
+clin-cvd-qr4-england-women40,2013-07-01,2013.4959,ASCVD pooled cohort equations,—,0.23300,1.03147,1.03147,True,True
+clin-cvd-qr4-england-women40,2021-07-01,2021.4959,SCORE2,—,0.23300,1.03147,1.03147,False,True
+clin-cvd-qr4-england-women40,2024-07-01,2024.4973,QR4,—,0.21900,0.96949,0.96949,True,True
+clin-cvd-thin-men,1991-07-01,1991.4959,NICE-adjusted Framingham (Anderson 1991),—,0.25000,1.06334,1.06334,True,True
+clin-cvd-thin-men,2007-07-01,2007.4959,QRISK1,—,0.22900,0.97402,0.97402,True,True
+clin-cvd-thin-men,2008-07-01,2008.4973,QRISK2,—,0.22700,0.96551,0.96551,True,True
+clin-cvd-thin-women,1991-07-01,1991.4959,NICE-adjusted Framingham (Anderson 1991),—,0.22600,1.08490,1.08490,True,True
+clin-cvd-thin-women,2007-07-01,2007.4959,QRISK1,—,0.20100,0.96489,0.96489,True,True
+clin-cvd-thin-women,2008-07-01,2008.4973,QRISK2,—,0.19900,0.95529,0.95529,True,True
+clin-ehrshot-rerun-2026,2020-07-01,2020.4973,BEHRT,—,0.32100,1.06802,1.06802,True,True
+clin-ehrshot-rerun-2026,2021-07-01,2021.4959,BYOS-EHR,—,0.30100,1.00148,1.00148,True,True
+clin-ehrshot-rerun-2026,2021-07-01,2021.4959,CEHR-BERT,—,0.32300,1.07467,1.00148,False,True
+clin-ehrshot-rerun-2026,2021-07-01,2021.4959,Med-BERT,—,0.36200,1.20443,1.00148,False,True
+clin-ehrshot-rerun-2026,2021-07-01,2021.4959,CLMBR (2021),—,0.44500,1.48059,1.00148,False,True
+clin-ehrshot-rerun-2026,2023-07-01,2023.4959,CLMBR-T,—,0.28100,0.93493,0.93493,True,True
+clin-ehrshot-rerun-2026,2023-07-01,2023.4959,TransformEHR,—,0.36300,1.20776,0.93493,False,True
+clin-ehrshot-rerun-2026,2024-07-01,2024.4973,ETHOS,—,0.29700,0.98817,0.93493,False,True
+clin-ehrshot-rerun-2026,2024-07-01,2024.4973,MOTOR,—,0.39800,1.32421,0.93493,False,True
+clin-ehrshot-rerun-2026,2025-07-01,2025.4959,EHRMamba,—,0.29300,0.97486,0.93493,False,True
+clin-ehrshot-rerun-2026,2026-07-01,2026.4959,EHR-CSS (the paper's own method),—,0.25600,0.85175,0.85175,True,True
+clin-ehrshot-rerun-2026,2026-07-01,2026.4959,TACT,—,0.35600,1.18447,0.85175,False,True
+clin-icu-keegan2012-auroc,1991-07-01,1991.4959,APACHE III,—,0.13200,1.00000,1.00000,True,True
+clin-icu-keegan2012-auroc,2005-07-01,2005.4959,SAPS 3,—,0.19900,1.50758,1.00000,False,True
+clin-icu-keegan2012-auroc,2006-07-01,2006.4959,APACHE IV,—,0.13900,1.05303,1.00000,False,True
+clin-icu-keegan2012-auroc,2007-07-01,2007.4959,MPM0-III,—,0.27900,2.11364,1.00000,False,True
+clin-icu-keegan2012-brier,1991-07-01,1991.4959,APACHE III,—,0.07710,1.01458,1.01458,True,True
+clin-icu-keegan2012-brier,2005-07-01,2005.4959,SAPS 3,—,0.08900,1.17118,1.01458,False,True
+clin-icu-keegan2012-brier,2006-07-01,2006.4959,APACHE IV,—,0.07490,0.98563,0.98563,True,True
+clin-icu-keegan2012-brier,2007-07-01,2007.4959,MPM0-III,—,0.09320,1.22644,0.98563,False,True
+clin-icu-kuzniewicz2008-auroc,1993-07-01,1993.4959,SAPS II,—,0.12700,1.08440,1.08440,True,True
+clin-icu-kuzniewicz2008-auroc,2006-07-01,2006.4959,APACHE IV,—,0.10800,0.92217,0.92217,True,True
+clin-icu-kuzniewicz2008-auroc,2007-07-01,2007.4959,MPM0-III,—,0.19100,1.63087,0.92217,False,True
+clin-physionet2012-auc-all,2016-06-06,2016.4290,GRU-D,—,0.15760,1.12024,1.12024,True,True
+clin-physionet2012-auc-all,2019-07-08,2019.5151,ODE-RNN,—,0.16700,1.18706,1.12024,False,True
+clin-physionet2012-auc-all,2019-07-08,2019.5151,Latent ODE (ODE enc),—,0.17100,1.21549,1.12024,False,True
+clin-physionet2012-auc-all,2019-07-08,2019.5151,Latent ODE + Poisson,—,0.17400,1.23682,1.12024,False,True
+clin-physionet2012-auc-all,2019-09-13,2019.6986,IP-NETS,—,0.13580,0.96528,0.96528,True,True
+clin-physionet2012-auc-all,2019-09-26,2019.7342,GRU-D (rerun by Horn et al.),—,0.13010,0.92477,0.92477,True,True
+clin-physionet2012-auc-all,2019-09-26,2019.7342,Transformer (Horn et al.),—,0.13720,0.97524,0.92477,False,True
+clin-physionet2012-auc-all,2019-09-26,2019.7342,IP-Nets (rerun by Horn et al.),—,0.13760,0.97808,0.92477,False,True
+clin-physionet2012-auc-all,2019-09-26,2019.7342,SeFT-Attn,—,0.14860,1.05627,0.92477,False,True
+clin-physionet2012-auc-all,2019-09-26,2019.7342,GRU-Simple (Horn et al.),—,0.18310,1.30150,0.92477,False,True
+clin-physionet2012-auc-all,2019-09-26,2019.7342,Phased-LSTM (Horn et al.),—,0.20060,1.42589,0.92477,False,True
+clin-physionet2012-auc-all,2021-01-25,2021.0658,mTAND-Full,—,0.14200,1.00935,0.92477,False,True
+clin-physionet2012-auc-all,2021-01-25,2021.0658,mTAND-Enc,—,0.14600,1.03779,0.92477,False,True
+clin-physionet2012-auc-all,2021-07-29,2021.5726,STraTS,—,0.16100,1.14441,0.92477,False,True
+clin-sepsis-raith-icu,1992-07-01,1992.4973,SIRS criteria,—,0.41100,1.28995,1.28995,True,True
+clin-sepsis-raith-icu,1996-07-01,1996.4973,SOFA,—,0.24700,0.77522,0.77522,True,True
+clin-sepsis-raith-icu,2016-07-01,2016.4973,qSOFA,—,0.39300,1.23345,0.77522,False,True
+clin-sepsis-seymour-icu,1992-07-01,1992.4973,SIRS criteria,—,0.36000,1.20000,1.20000,True,True
+clin-sepsis-seymour-icu,1996-07-01,1996.4973,LODS,—,0.25000,0.83333,0.83333,True,True
+clin-sepsis-seymour-icu,1996-07-01,1996.4973,SOFA,—,0.26000,0.86667,0.83333,False,True
+clin-sepsis-seymour-icu,2016-07-01,2016.4973,qSOFA,—,0.34000,1.13333,0.83333,False,True
+clin-sepsis-seymour-nonicu,1992-07-01,1992.4973,SIRS criteria,—,0.24000,1.15470,1.15470,True,True
+clin-sepsis-seymour-nonicu,1996-07-01,1996.4973,LODS,—,0.18000,0.86603,0.86603,True,True
+clin-sepsis-seymour-nonicu,1996-07-01,1996.4973,SOFA,—,0.21000,1.01036,0.86603,False,True
+clin-sepsis-seymour-nonicu,2016-07-01,2016.4973,qSOFA,—,0.19000,0.91414,0.86603,False,True

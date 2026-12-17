@@ -48,6 +48,22 @@
    "sha256": "f94a11b9cbd0c116c9e73071551548cbcecee5b22ed51b089066a36a6fcfdc1f",
    "bytes": 2797,
    "notes": "Static (AST) reader used to produce tabarena_method_dates.csv from a checkout of autogluon/tabarena. Needs that checkout, so it is not part of the offline build."
+  },
+  {
+   "filename": "../../forecast-skill/series_meta.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/forecast-skill/series_meta.csv",
+   "retrieved_at": "2026-12-17T18:05:00Z",
+   "sha256": "c195cbf3ff6e4b76df3c98b7b20a2a08e99644197c9afea4c40ebc0498f9486b",
+   "bytes": 536914,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used. Only the retrospective medical (med-*) series are read."
+  },
+  {
+   "filename": "../../forecast-skill/points.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/forecast-skill/points.csv",
+   "retrieved_at": "2026-12-17T18:05:00Z",
+   "sha256": "9a323d243041bf2f24928f3e15c4055512b70d51504498a99a6035c75c2b5957",
+   "bytes": 277242,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used. Only the retrospective medical (med-*) series are read."
   }
  ]
 }
