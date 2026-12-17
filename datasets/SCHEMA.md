@@ -33,6 +33,8 @@ datasets/<id>/
 | `source_name` | string | Upstream publisher / maintainer |
 | `source_url` | string | Canonical upstream URL |
 | `upstream_repo` | string | Optional intermediate repo URL |
+| `sources` | object[] | Optional, for multi-publisher datasets: `[{ "name", "url" }]`, one entry per publisher. Shown in place of `source_name`/`source_url`, each with its own link |
+| `series_sources` | object | Optional, for composite datasets: `{ "<series name>": [{ "name", "url" }] }` listing the actual inputs of each series. Zoomed views of one series credit these instead of the dataset-wide list |
 | `citation` | string | Plain-text citation |
 | `license` | string | Upstream license or terms |
 | `method` | string | Factual note on retrieval, parsing, or transformation |

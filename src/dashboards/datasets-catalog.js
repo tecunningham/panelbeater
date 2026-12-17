@@ -1,4 +1,4 @@
-import { el, renderSourceQuotes } from "../components.js";
+import { renderSourceLinks, sourceList, el, renderSourceQuotes } from "../components.js";
 import { datasetFileUrl, datasetGithubUrl, getManifest } from "../data.js";
 import { buildHash } from "../router.js";
 
@@ -114,7 +114,7 @@ export async function renderDatasetsCatalog(container) {
                   "div",
                   { style: { fontSize: "12px", color: "var(--muted)", marginTop: "3px" } },
                   "Upstream: ",
-                  el("a", { href: ds.source_url, target: "_blank", rel: "noopener" }, ds.source_name),
+                  renderSourceLinks(sourceList(ds)),
                   " · ",
                   el("a", { href: datasetGithubUrl(ds.id, "meta.json"), target: "_blank", rel: "noopener" }, "meta.json"),
                   ds.pipeline && ds.pipeline.build_script

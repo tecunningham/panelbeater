@@ -615,14 +615,20 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
 
   const zoom = renderZoomFrame({
     title: smeta.title,
-    subtitle: `${smeta.subtitle || ""}${smeta.source_label ? ` Source: ${smeta.source_label}.` : ""}`,
+    subtitle: smeta.subtitle || "",
     datasetId: "curve-bending-series",
     primaryFile: "points.csv",
     meta: bundleMeta,
+    // Credit the series' own upstream first, then the compilation it was vendored from.
+    sources: smeta.source_label
+      ? [
+          { name: smeta.source_label, url: smeta.source_url },
+          { name: "via tecunningham/ai-discovery-data", url: bundleMeta.source_url },
+        ]
+      : null,
     legendNode,
     controls,
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId) },
-    footnote: smeta.source_url ? `Upstream: ${smeta.source_url}` : "",
     renderPlot: (width) => {
       const theme = getPlotTheme();
       const activeUnconf = includeUnconfirmed ? unconfirmedPts : [];

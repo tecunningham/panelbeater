@@ -9,6 +9,28 @@
   "as_of": "2026-12-04",
   "source_name": "Epoch AI, Anthropic, OpenAI, Google DeepMind, METR",
   "source_url": "https://epoch.ai/benchmarks/eci",
+  "sources": [
+    {
+      "name": "Epoch AI (ECI)",
+      "url": "https://epoch.ai/benchmarks/eci"
+    },
+    {
+      "name": "Anthropic (AECI)",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+      "name": "OpenAI (OCI)",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+    },
+    {
+      "name": "Google DeepMind (GCI)",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf"
+    },
+    {
+      "name": "METR (MCI)",
+      "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    }
+  ],
   "citation": "Epoch AI (2026-11-18) ECI; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier (AECI Fig. 2); OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI); Google DeepMind (2026-10/11) Gemini 4 Argon & Carbon Safety Reports (GCI v1 & v2); METR (2026-11-20) Q4 2026 Capability Update (MCI).",
   "license": "Mixed public research publications & CC BY 4.0 (Epoch AI)",
   "method": "ECI copied from /datasets/eci-frontier/models.csv; AECI extracted from embedded Figure 2 CSV on anthropic.com/research/measuring-capabilities-pacing-frontier; OCI (OECI) extracted from embedded Vega-Lite JSON on openai.com/index/research-acceleration-jagged-frontier; MCI downloaded from official JSON (irt-ability-vs-release-date.json) on metr.org/blog/2026-11-20-q4-2026-capability-update; GCI v2 and v1 digitized at sub-pixel precision from original PDF figures (Gemini 4 Carbon Safety Report Fig. 3.1 and Gemini 4 Argon Safety Report Fig. 3.13).",

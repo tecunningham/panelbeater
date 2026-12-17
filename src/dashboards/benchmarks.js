@@ -2381,7 +2381,9 @@ async function renderTimeHorizonTab(container, params) {
         "Click any point for exact model horizon & 95% CI. Dashed curve shows exponential doubling-time OLS fit over the selected window; top-left callout compares trailing 12-month vs full-span doubling times.",
       datasetId: "metr-time-horizon",
       primaryFile: "horizons.csv",
+      // Each metric row carries its own publisher and link.
       meta,
+      sources: curRows()[0].source_name ? [{ name: curRows()[0].source_name, url: curRows()[0].source_url }] : null,
       backAction: {
         label: "All 17 time-horizon metrics",
         onClick: () => navigate("benchmarks", "time-horizon", state.windowMode === "12m" ? {} : { win: state.windowMode }),
