@@ -1069,12 +1069,11 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     lineage: {
       label: smeta.title,
       metric: smeta.ylabel,
-      file: `sources/${smeta.slug}.json`,
+      file: `sources/${smeta.slug}/`,
       steps:
-        "The publisher's records are counted or transcribed into a cumulative series by the scripts in " +
-        "tecunningham/ai-discovery-data. Panelbeater keeps a checksummed copy of that output file (the archived " +
-        "copy above) and build.py reshapes it into points.csv without changing any values. Panelbeater does not " +
-        "fetch from the publisher itself.",
+        "The publisher's records are kept as a ledger (CSV) in the folder above, rebuilt by its fetch.py where the " +
+        "publisher can be read by script and transcribed by hand otherwise (see NOTES.md there). series.py counts " +
+        "the ledger into a cumulative series and build.py writes it to points.csv.",
     },
     legendNode,
     controls,

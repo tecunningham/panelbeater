@@ -260,7 +260,7 @@
       "sha256": "7e6ee2484a4c7ce6638fd9fd530dd76a50f0f490d7d69657e6f3df3b9ab29d52",
       "bytes": 75681,
       "content_type": "application/json",
-      "notes": "Fixed-hardware Stockfish development-build Elo ratings vs Stockfish 15 (2008-2026), archived from tecunningham/ai-discovery-data."
+      "notes": "Fixed-hardware Stockfish development-build Elo ratings vs Stockfish 15 (2008-2026), transcribed from nextchessmove.com (same ledger as datasets/curve-bending-series/sources/algorithms-stockfish/)."
     }
   ]
 }

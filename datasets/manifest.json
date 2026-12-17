@@ -1228,12 +1228,12 @@
       "cadence": "weekly / event-driven",
       "coverage": "1969-2026 (26 real-world frontiers across cyber, math problems, math bounds, optimization, and scientific output)",
       "as_of": "2026-12-14",
-      "source_name": "tecunningham/ai-discovery-data (26 cumulative real-world discovery ledgers)",
-      "source_url": "https://tecunningham.github.io/ai-discovery-data/",
+      "source_name": "26 original publishers, one ledger per series (NVD, CISA, OpenSSL, Mozilla, MSRC, Epoch AI, Clay, MIPLIB, Gurobi, Hutter Prize, CVRPLIB, arXiv, Crossref, GitHub and others)",
+      "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/curve-bending-series/sources",
       "sources_note": "26 series, each from its own original publisher. Open a series for its source link.",
-      "citation": "Compiled from Cunningham (2026) ai-discovery-data: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
+      "citation": "Compiled from: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
       "license": "CC-BY-4.0 / Public research compilation",
-      "method": "Deterministic offline ingestion of 26 archived cumulative-*.json files from tecunningham/ai-discovery-data plus audited serious unconfirmed/active entries (unconfirmed_supplements.json). Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality so every facet renders monotonically upward by default.",
+      "method": "Each series has a folder under sources/<slug>/ holding its ledger (CSV), the fetch.py that rebuilds the ledger from the publisher where the publisher can be read by script (16 series; the other 10 are hand transcriptions documented in NOTES.md), and series.py, which counts the ledger into one cumulative step function using the shapes in lib/cumulative.py. build.py runs every series.py offline, adds the audited serious unconfirmed/active entries (unconfirmed_supplements.json), and writes series_meta.csv and points.csv. Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality so every facet renders monotonically upward by default. Ledgers hold data through 2026-12-07.",
       "limitations": [
         "Each series has distinct reporting cadences and denominator dynamics; output denominators (arXiv, Crossref, GitHub) are included in the Other tab for baseline framing.",
         "Very high-frequency step series (Stockfish Elo) are deterministically thinned to preserve all step jumps >0.4% and exact endpoints while keeping CSV size compact.",
@@ -1281,7 +1281,7 @@
             "note"
           ],
           "rows": 3949,
-          "bytes": 301401
+          "bytes": 301404
         }
       ],
       "pipeline": {
@@ -1289,236 +1289,358 @@
         "sources_manifest": "sources/sources.json",
         "archived_sources": [
           {
-            "filename": "algorithms-cifar10.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cifar10/cumulative-algorithms-cifar10.json",
-            "retrieved_at": "",
-            "bytes": 797,
-            "sha256_short": "3b011f23d17b",
-            "content_type": ""
+            "filename": "cyber-nvd-disclosed/nvd-by-quarter.csv",
+            "url": "https://nvd.nist.gov/developers/vulnerabilities",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 865,
+            "sha256_short": "44607127f598",
+            "content_type": "text/csv"
           },
           {
-            "filename": "algorithms-cvrplib.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-cvrplib/cumulative-algorithms-cvrplib.json",
-            "retrieved_at": "",
-            "bytes": 1031,
-            "sha256_short": "b300e1c9f0f1",
-            "content_type": ""
+            "filename": "cyber-nvd-disclosed/nvd-by-year.csv",
+            "url": "https://nvd.nist.gov/developers/vulnerabilities",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 233,
+            "sha256_short": "1d6f7fc3ac5f",
+            "content_type": "text/csv"
           },
           {
-            "filename": "algorithms-enwik9.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-enwik9/cumulative-algorithms-enwik9.json",
-            "retrieved_at": "",
-            "bytes": 1084,
-            "sha256_short": "a0d32426d64c",
-            "content_type": ""
+            "filename": "cyber-kev-exploited/kev-by-quarter.csv",
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 744,
+            "sha256_short": "109fa2dbb07e",
+            "content_type": "text/csv"
           },
           {
-            "filename": "algorithms-gurobi.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-gurobi/cumulative-algorithms-gurobi.json",
-            "retrieved_at": "",
-            "bytes": 655,
-            "sha256_short": "ad2e6e0f202d",
-            "content_type": ""
+            "filename": "cyber-kev-exploited/kev-by-year.csv",
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 197,
+            "sha256_short": "6e9871569320",
+            "content_type": "text/csv"
           },
           {
-            "filename": "algorithms-miplib.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-miplib/cumulative-algorithms-miplib.json",
-            "retrieved_at": "",
-            "bytes": 1172,
-            "sha256_short": "aa6e984a81f9",
-            "content_type": ""
+            "filename": "cyber-oss-fuzz/ossfuzz-by-quarter.csv",
+            "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 484,
+            "sha256_short": "d5ba5be2bb6e",
+            "content_type": "text/csv"
           },
           {
-            "filename": "algorithms-stockfish.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/algorithms-stockfish/cumulative-algorithms-stockfish.json",
-            "retrieved_at": "",
-            "bytes": 75681,
-            "sha256_short": "7e6ee2484a4c",
-            "content_type": ""
+            "filename": "cyber-oss-fuzz/ossfuzz-by-year.csv",
+            "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 154,
+            "sha256_short": "d7c34743cfb5",
+            "content_type": "text/csv"
           },
           {
-            "filename": "cyber-firefox.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-firefox/cumulative-cyber-firefox.json",
-            "retrieved_at": "",
-            "bytes": 1484,
-            "sha256_short": "c99e918166b7",
-            "content_type": ""
+            "filename": "cyber-openssl/openssl-by-year.csv",
+            "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 771,
+            "sha256_short": "7a0f2c92a56e",
+            "content_type": "text/csv"
           },
           {
-            "filename": "cyber-kev-exploited.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-kev-exploited/cumulative-cyber-kev-exploited.json",
-            "retrieved_at": "",
-            "bytes": 979,
-            "sha256_short": "703249136fff",
-            "content_type": ""
+            "filename": "cyber-openssl/openssl-cves.csv",
+            "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 98178,
+            "sha256_short": "145aa35b64b3",
+            "content_type": "text/csv"
           },
           {
-            "filename": "cyber-microsoft.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-microsoft/cumulative-cyber-microsoft.json",
-            "retrieved_at": "",
-            "bytes": 3672,
-            "sha256_short": "8429e08d8642",
-            "content_type": ""
+            "filename": "cyber-openssl/openssl-finders.csv",
+            "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 11734,
+            "sha256_short": "e3da1e7aa957",
+            "content_type": "text/csv"
           },
           {
-            "filename": "cyber-nvd-disclosed.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-nvd-disclosed/cumulative-cyber-nvd-disclosed.json",
-            "retrieved_at": "",
-            "bytes": 1565,
-            "sha256_short": "bacfaab2c4b3",
-            "content_type": ""
+            "filename": "cyber-firefox/firefox-ai-cves.csv",
+            "url": "https://github.com/mozilla/foundation-security-advisories",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 12330,
+            "sha256_short": "e0a3e88e8fd7",
+            "content_type": "text/csv"
           },
           {
-            "filename": "cyber-openssl.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-openssl/cumulative-cyber-openssl.json",
-            "retrieved_at": "",
-            "bytes": 1985,
-            "sha256_short": "2dab67edcfdc",
-            "content_type": ""
+            "filename": "cyber-firefox/firefox-by-quarter.csv",
+            "url": "https://github.com/mozilla/foundation-security-advisories",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 1118,
+            "sha256_short": "4441badfe3dd",
+            "content_type": "text/csv"
           },
           {
-            "filename": "cyber-oss-fuzz.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/cyber-oss-fuzz/cumulative-cyber-oss-fuzz.json",
-            "retrieved_at": "",
-            "bytes": 1111,
-            "sha256_short": "b3bec1436716",
-            "content_type": ""
+            "filename": "cyber-firefox/firefox-by-year.csv",
+            "url": "https://github.com/mozilla/foundation-security-advisories",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 817,
+            "sha256_short": "b8fe9dc24c48",
+            "content_type": "text/csv"
           },
           {
-            "filename": "integer-factorization.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/integer-factorization/cumulative-integer-factorization.json",
-            "retrieved_at": "",
-            "bytes": 843,
-            "sha256_short": "cd89e08433f0",
-            "content_type": ""
+            "filename": "cyber-firefox/firefox-cves.csv",
+            "url": "https://github.com/mozilla/foundation-security-advisories",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 197837,
+            "sha256_short": "dbfc7b179894",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-alphaevolve-records.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-alphaevolve-records/cumulative-math-alphaevolve-records.json",
-            "retrieved_at": "",
-            "bytes": 931,
-            "sha256_short": "b09f1a4cb8bc",
-            "content_type": ""
+            "filename": "cyber-firefox/firefox-finders.csv",
+            "url": "https://github.com/mozilla/foundation-security-advisories",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 47388,
+            "sha256_short": "1a2756b45b3e",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-frontiermath-open.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-frontiermath-open/cumulative-math-frontiermath-open.json",
-            "retrieved_at": "",
-            "bytes": 663,
-            "sha256_short": "7310301ba1b4",
-            "content_type": ""
+            "filename": "cyber-microsoft/msrc-ai-cves.csv",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 8097,
+            "sha256_short": "4cdd3b75efaf",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-hilbert.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-hilbert/cumulative-math-hilbert.json",
-            "retrieved_at": "",
-            "bytes": 723,
-            "sha256_short": "6de797b0f236",
-            "content_type": ""
+            "filename": "cyber-microsoft/msrc-by-month.csv",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 2597,
+            "sha256_short": "02702c2b0d0a",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-landau.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-landau/cumulative-math-landau.json",
-            "retrieved_at": "",
-            "bytes": 443,
-            "sha256_short": "bc98c0ae5543",
-            "content_type": ""
+            "filename": "cyber-microsoft/msrc-cves.csv",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 451,
+            "sha256_short": "9e7df0de2033",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-millennium.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-millennium/cumulative-math-millennium.json",
-            "retrieved_at": "",
-            "bytes": 627,
-            "sha256_short": "3251a2536252",
-            "content_type": ""
+            "filename": "cyber-microsoft/msrc-finders.csv",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 270890,
+            "sha256_short": "4d7f037f688a",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-optimization-constants.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-optimization-constants/cumulative-math-optimization-constants.json",
-            "retrieved_at": "",
-            "bytes": 22541,
-            "sha256_short": "110bc8c7391c",
-            "content_type": ""
+            "filename": "math-frontiermath-open/frontiermath-open-problems.csv",
+            "url": "https://epoch.ai/frontiermath/open-problems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 10493,
+            "sha256_short": "9159a078b0b0",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-smale.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-smale/cumulative-math-smale.json",
-            "retrieved_at": "",
-            "bytes": 802,
-            "sha256_short": "d0b9d407ee01",
-            "content_type": ""
+            "filename": "math-frontiermath-open/frontiermath-open-solutions.csv",
+            "url": "https://epoch.ai/frontiermath/open-problems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 4464,
+            "sha256_short": "63f7b89428e8",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-sphere-packing.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sphere-packing/cumulative-math-sphere-packing.json",
-            "retrieved_at": "",
-            "bytes": 714,
-            "sha256_short": "b5dc07396582",
-            "content_type": ""
+            "filename": "math-millennium/millennium-problems.csv",
+            "url": "https://www.claymath.org/millennium-problems/",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 1488,
+            "sha256_short": "8ced7a1be344",
+            "content_type": "text/csv"
           },
           {
-            "filename": "math-sums-autoconvolution.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-sums-autoconvolution/cumulative-math-sums-autoconvolution.json",
-            "retrieved_at": "",
-            "bytes": 862,
-            "sha256_short": "d4cc03549d63",
-            "content_type": ""
+            "filename": "math-hilbert/hilbert-problems.csv",
+            "url": "https://en.wikipedia.org/wiki/Hilbert%27s_problems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 4386,
+            "sha256_short": "559d59635c45",
+            "content_type": "text/csv"
           },
           {
-            "filename": "matrix-omega.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/matrix-omega/cumulative-matrix-omega.json",
-            "retrieved_at": "",
-            "bytes": 893,
-            "sha256_short": "7b64ee9b6fc1",
-            "content_type": ""
+            "filename": "math-smale/smale-problems.csv",
+            "url": "https://en.wikipedia.org/wiki/Smale%27s_problems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 2836,
+            "sha256_short": "a1acae31d9f4",
+            "content_type": "text/csv"
           },
           {
-            "filename": "output-arxiv.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-arxiv/cumulative-output-arxiv.json",
-            "retrieved_at": "",
-            "bytes": 15040,
-            "sha256_short": "bb85c5758023",
-            "content_type": ""
+            "filename": "math-landau/landau-problems.csv",
+            "url": "https://en.wikipedia.org/wiki/Landau%27s_problems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 491,
+            "sha256_short": "c5eaad9b4a22",
+            "content_type": "text/csv"
           },
           {
-            "filename": "output-crossref.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-crossref/cumulative-output-crossref.json",
-            "retrieved_at": "",
-            "bytes": 938,
-            "sha256_short": "73e938fd67b4",
-            "content_type": ""
+            "filename": "math-sphere-packing/sphere-packing-lower-bound-records.csv",
+            "url": "https://arxiv.org/abs/1105.3779",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 1366,
+            "sha256_short": "f854c478cf00",
+            "content_type": "text/csv"
           },
           {
-            "filename": "output-github-pushes.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/output-github-pushes/cumulative-output-github-pushes.json",
-            "retrieved_at": "",
-            "bytes": 1372,
-            "sha256_short": "441cb49a3bf9",
-            "content_type": ""
+            "filename": "math-sums-autoconvolution/sums-autoconvolution-records.csv",
+            "url": "https://arxiv.org/abs/2511.02864",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 3479,
+            "sha256_short": "857a9dcee6f0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "matrix-omega/matrix-multiplication-omega.csv",
+            "url": "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm#Sub-cubic_algorithms",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 3274,
+            "sha256_short": "563f9e49fb9f",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "math-alphaevolve-records/alphaevolve-records.csv",
+            "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 22001,
+            "sha256_short": "5227f385f25e",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "math-optimization-constants/optimization-constants-ai-review.csv",
+            "url": "https://github.com/teorth/optimizationproblems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 12035,
+            "sha256_short": "870301b22f89",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "math-optimization-constants/optimization-constants-bounds.csv",
+            "url": "https://github.com/teorth/optimizationproblems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 163347,
+            "sha256_short": "ec4cd9165662",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "math-optimization-constants/optimization-constants-by-year.csv",
+            "url": "https://github.com/teorth/optimizationproblems",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 3465,
+            "sha256_short": "2e11ee701812",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "algorithms-miplib/miplib-solution-releases.csv",
+            "url": "https://miplib.zib.de/news.html",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 1755,
+            "sha256_short": "a94ec0879f94",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "algorithms-gurobi/gurobi-milp-speedups.csv",
+            "url": "https://www.gurobi.com/whats-new-gurobi-10-0/",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 806,
+            "sha256_short": "584fe93d9ec0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "algorithms-enwik9/enwik9-records.csv",
+            "url": "https://prize.hutter1.net/",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 1850,
+            "sha256_short": "a26accc3dd71",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "algorithms-cifar10/cifar-speedrun-records.csv",
+            "url": "https://github.com/KellerJordan/cifar10-airbench",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 1378,
+            "sha256_short": "db9c98febf61",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "algorithms-stockfish/stockfish-ncm-elo.csv",
+            "url": "https://nextchessmove.com/dev-builds",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 69657,
+            "sha256_short": "837ea112dd3b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "algorithms-cvrplib/cvrplib-x-frontier.csv",
+            "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 36604,
+            "sha256_short": "1586140e8e29",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "output-arxiv/arxiv-by-month.csv",
+            "url": "https://arxiv.org/stats/monthly_submissions",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 5622,
+            "sha256_short": "48e5bb633e57",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "output-arxiv/arxiv-categories-by-month.csv",
+            "url": "https://arxiv.org/stats/monthly_submissions",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 926622,
+            "sha256_short": "30a37c2227c3",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "output-crossref/crossref-dois-by-year.csv",
+            "url": "https://api.crossref.org/works",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 299,
+            "sha256_short": "a8e25f606ec7",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "output-github-pushes/github-innovationgraph-global.csv",
+            "url": "https://github.com/github/innovationgraph",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 4737,
+            "sha256_short": "6e73707c6a08",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "integer-factorization/factoring-records.csv",
+            "url": "https://en.wikipedia.org/wiki/RSA_numbers",
+            "retrieved_at": "2026-12-07T00:00:00Z",
+            "bytes": 3724,
+            "sha256_short": "b32307989805",
+            "content_type": "text/csv"
           },
           {
             "filename": "unconfirmed_supplements.json",
             "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
-            "retrieved_at": "",
+            "retrieved_at": "2026-12-14T15:18:00Z",
             "bytes": 4271,
-            "sha256_short": "57062c79cd22",
+            "sha256_short": "8a69eedcb578",
             "content_type": ""
           }
         ],
         "audit_artifacts": []
       },
       "description": [
-        "Aggregates 26 longitudinal, real-world discovery and progress time series originally compiled in tecunningham/ai-discovery-data across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
-        "Each series is rebuilt deterministically from archived JSON exports plus an audited registry of serious unconfirmed/active resolutions (such as the September 2026 Navier-Stokes and November 2026 Lean-verified Riemann Hypothesis Millennium Prize developments, Hilbert 6b/8a, Smale #1, and pending late-2026 Hutter Prize enwik9 claims). Confirmed and unconfirmed observations are explicitly tagged so plots visually distinguish solid verified trajectories from dashed/hollow unconfirmed extensions.",
+        "Aggregates 26 longitudinal, real-world discovery and progress time series across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
+        "Each series is rebuilt deterministically from the ledgers under sources/ plus an audited registry of serious unconfirmed/active resolutions (such as the September 2026 Navier-Stokes and November 2026 Lean-verified Riemann Hypothesis Millennium Prize developments, Hilbert 6b/8a, Smale #1, and pending late-2026 Hutter Prize enwik9 claims). Confirmed and unconfirmed observations are explicitly tagged so plots visually distinguish solid verified trajectories from dashed/hollow unconfirmed extensions.",
         "Series selection follows an ex-ante non-outcome-conditioned principle: variables are tracked for domain relevance and pre-AI baseline history without conditioning on whether recent progress occurred or whether a curve has bent."
       ],
       "source_quotes": [
-        {
-          "quote": "The goal is to track rates of discovery over time across many domains and see whether there has been a recent acceleration; the collection supports LLMs' Contribution to Discovery. A series is included when it has a consistent definition, a usable time axis, and public, rebuildable data. Evidence about AI usage is useful context, but is not required.",
-          "source": "tecunningham/ai-discovery-data",
-          "location": "README.md",
-          "url": "https://github.com/tecunningham/ai-discovery-data"
-        },
         {
           "quote": "On 10 September 2026, CMI released a statement recognising the excitement surrounding the claims that the Navier-Stokes problem has been settled... We now look forward to following the struggle to establish a rigorous human understanding of the Riemann Hypothesis... The rules governing the prizes describe the process for evaluating what has been achieved and for assigning credit... The unhurried nature of the evaluation process remains valuable.",
           "source": "Clay Mathematics Institute — Millennium Prize Problems Update",
@@ -1527,17 +1649,17 @@
         },
         {
           "quote": "Every tested build's Elo vs Stockfish 15 on fixed hardware; higher is better",
-          "source": "ai-discovery-data — Stockfish dev builds",
-          "location": "algorithms-stockfish.json subtitle",
+          "source": "Stockfish dev builds",
+          "location": "series definition (series.py subtitle)",
           "url": "https://nextchessmove.com/dev-builds",
-          "archived_file": "sources/algorithms-stockfish.json"
+          "archived_file": "sources/algorithms-stockfish/series.py"
         },
         {
           "quote": "Standing CPU-capped records on the 1 GB corpus; lower total size is better",
-          "source": "ai-discovery-data — Hutter Prize enwik9",
-          "location": "algorithms-enwik9.json subtitle",
+          "source": "Hutter Prize enwik9",
+          "location": "series definition (series.py subtitle)",
           "url": "https://prize.hutter1.net/",
-          "archived_file": "sources/algorithms-enwik9.json"
+          "archived_file": "sources/algorithms-enwik9/series.py"
         }
       ]
     },
@@ -1554,7 +1676,7 @@
       "source_url": "https://curl.se/docs/vuln.json",
       "citation": "curl project (2026). Security vulnerability database (vuln.json). https://curl.se/docs/vuln.json",
       "license": "curl / MIT-like (public security advisories)",
-      "method": "Fetched directly from https://curl.se/docs/vuln.json and archived in sources/. build.py counts advisories by `published` quarter; a CVE is AI-attributed if any FINDER credit matches an explicit AI-method marker (GPT, Big Sleep, Mythos, Gemini, LLM, agent, 'using AI'; Claude/Codex from 2024) or an AI-lab/AI-security affiliation (Anthropic, OpenAI, Aisle, XBOW, ZeroPath, AntAISecurityLab, Autonomous Code Security). Marker rules follow lib/credits.py in tecunningham/ai-discovery-data.",
+      "method": "Fetched directly from https://curl.se/docs/vuln.json and archived in sources/. build.py counts advisories by `published` quarter; a CVE is AI-attributed if any FINDER credit matches an explicit AI-method marker (GPT, Big Sleep, Mythos, Gemini, LLM, agent, 'using AI'; Claude/Codex from 2024) or an AI-lab/AI-security affiliation (Anthropic, OpenAI, Aisle, XBOW, ZeroPath, AntAISecurityLab, Autonomous Code Security). Marker rules follow lib/credits.py in datasets/curve-bending-series.",
       "limitations": [
         "Measures disclosed vulnerabilities rather than bugs introduced or remaining.",
         "AI attribution relies on self-reported finder credits and likely undercounts uncredited AI-assisted reports.",
@@ -1695,7 +1817,7 @@
       },
       "citation": "NIST National Vulnerability Database; CISA Known Exploited Vulnerabilities catalogue; OSV OSS-Fuzz; Mozilla Foundation Security Advisories; OpenSSL release-metadata; curl vuln.json (all retrieved December 2026).",
       "license": "Public security advisories and US-government public-domain data; see each upstream.",
-      "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and vendors the per-CVE Firefox and OpenSSL ledgers from tecunningham/ai-discovery-data; build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Unknown -> Unrated).",
+      "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and copies the per-CVE Firefox and OpenSSL ledgers from datasets/curve-bending-series/sources/ (built there from Mozilla's advisories and OpenSSL's release metadata); build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Unknown -> Unrated).",
       "description": [
         "Splits the seven Cyber-tab vulnerability ledgers by severity level so their timelines can be compared at each level, in both cumulative and per-period form.",
         "Three ledgers use CVSS base-severity bands taken from NVD (NVD itself, CISA KEV entries joined to NVD, and CVEs assigned by Microsoft); three use the maintainer's own rating (Mozilla impact, OpenSSL severity, curl severity); OSS-Fuzz uses ClusterFuzz's automatic crash-type rating.",
@@ -1704,9 +1826,9 @@
       "source_quotes": [
         {
           "quote": "CVE-2016-5256,2016,2016-Q3,2016-09-20,Critical,other,Mozilla developers",
-          "source": "tecunningham/ai-discovery-data — firefox-cves.csv",
+          "source": "firefox-cves.csv (ledger built from Mozilla foundation-security-advisories)",
           "location": "row 4",
-          "url": "https://github.com/tecunningham/ai-discovery-data/blob/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-firefox/firefox-cves.csv",
+          "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/curve-bending-series/sources/cyber-firefox/firefox-cves.csv",
           "archived_file": "sources/firefox-cves.csv"
         }
       ],
@@ -1763,7 +1885,7 @@
         "archived_sources": [
           {
             "filename": "firefox-cves.csv",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-firefox/firefox-cves.csv",
+            "url": "https://github.com/mozilla/foundation-security-advisories",
             "retrieved_at": "2026-12-17T22:25:06Z",
             "bytes": 197837,
             "sha256_short": "dbfc7b179894",
@@ -1795,7 +1917,7 @@
           },
           {
             "filename": "openssl-cves.csv",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-openssl/openssl-cves.csv",
+            "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
             "retrieved_at": "2026-12-17T22:25:06Z",
             "bytes": 98178,
             "sha256_short": "145aa35b64b3",
@@ -3377,7 +3499,7 @@
           },
           {
             "filename": "erdos-database-history.csv",
-            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/main/problems/math-erdos/erdos-database-history.csv",
+            "url": "https://raw.githubusercontent.com/teorth/erdosproblems/main/data/statistics_history.csv",
             "retrieved_at": "2026-12-13T16:46:00Z",
             "bytes": 681,
             "sha256_short": "1c27d36e4bd6",
