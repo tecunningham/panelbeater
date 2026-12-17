@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Deterministic offline builder for datasets/curve-bending-series/.
 
-Derives all 26 cumulative step series offline from the original publishers'
-data archived under sources/upstream/<group>/ (groups: cyber, records, ledgers;
-see derive/<group>.py and acquisition/<group>/REPORT.md), applies the audited
-sources/unconfirmed_supplements.json, and writes:
+Hybrid build. Each of the 26 cumulative step series is derived offline from the
+original publishers' data archived under sources/upstream/<group>/ (groups:
+cyber, records, ledgers; see derive/<group>.py and acquisition/<group>/REPORT.md).
+The per-series ledgers under sources/<slug>/ (counted by series.py with the
+shapes in lib/cumulative.py) are kept as the readable record: every derived
+series is compared with its ledger series in reconciliation.csv, and a series
+with no derivation falls back to its ledger (provenance "copied"). Applies the
+audited sources/unconfirmed_supplements.json and writes:
   - series_meta.csv (26 series metadata rows: slug, category, title, subtitle, better, kind, ylabel, source_label, source_url, n_points, latest_year, latest_value)
   - points.csv (long-format monotonic time-series rows: slug, category, subseries, year_dec, value)
 """
@@ -66,6 +70,27 @@ SOURCE_URL_OVERRIDES = {
     "math-sums-autoconvolution": "https://arxiv.org/abs/2511.02864",
 }
 
+def cumulative_series(slug: str) -> dict:
+    """Run sources/<slug>/series.py and return the cumulative series it records.
+
+    Each folder under sources/ holds one publisher's ledger (CSV), the fetch.py
+    that rebuilds it from the publisher where one exists, and series.py, which
+    counts the ledger into a step function with the shapes in lib/cumulative.py.
+    """
+    import runpy
+    import sys
+
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    from lib import cumulative as shapes
+
+    shapes.RESULTS.clear()
+    runpy.run_path(str(SRC / slug / "series.py"))["cumulative"]()
+    if len(shapes.RESULTS) != 1:
+        raise SystemExit(f"{slug}: expected one series, got {len(shapes.RESULTS)}")
+    return shapes.RESULTS[0]
+
+
 def fmt(v: float) -> str:
     return f"{float(v):.6g}"
 
@@ -86,6 +111,46 @@ def year_dec_to_date_str(v: float) -> str:
     end = datetime(yr + 1, 1, 1, tzinfo=timezone.utc)
     dt = start + timedelta(seconds=frac * (end - start).total_seconds())
     return dt.strftime("%Y-%m-%d")
+
+
+RECON_FIELDS = [
+    "slug", "provenance", "n_subseries_derived", "n_subseries_ledger",
+    "n_derived", "n_ledger", "n_common", "only_derived", "only_ledger",
+    "max_abs_diff", "max_rel_diff", "final_derived", "final_ledger",
+]
+
+
+def reconcile(slug: str, provenance: str, d: dict, ledger: dict) -> dict[str, str]:
+    """Compare the primary subseries of the derived and ledger series point by point."""
+
+    def pts(obj: dict) -> dict[float, float]:
+        ser = obj.get("series") or [{}]
+        return {
+            round(float(x), 4): float(y)
+            for x, y in zip(ser[0].get("x", []), ser[0].get("y", []))
+            if x is not None and y is not None
+        }
+
+    a, b = pts(d), pts(ledger)
+    common = sorted(set(a) & set(b))
+    diffs = [abs(a[k] - b[k]) for k in common]
+    rels = [abs(a[k] - b[k]) / max(1e-12, abs(b[k])) for k in common]
+    last = lambda m: fmt(m[max(m)]) if m else ""
+    return {
+        "slug": slug,
+        "provenance": provenance,
+        "n_subseries_derived": str(len(d.get("series") or [])),
+        "n_subseries_ledger": str(len(ledger.get("series") or [])),
+        "n_derived": str(len(a)),
+        "n_ledger": str(len(b)),
+        "n_common": str(len(common)),
+        "only_derived": str(len(set(a) - set(b))),
+        "only_ledger": str(len(set(b) - set(a))),
+        "max_abs_diff": fmt(max(diffs)) if diffs else "",
+        "max_rel_diff": fmt(max(rels)) if rels else "",
+        "final_derived": last(a),
+        "final_ledger": last(b),
+    }
 
 
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
@@ -118,10 +183,16 @@ def build(out_dir: Path) -> None:
     sup_data = json.loads(sup_path.read_text(encoding="utf-8")).get("series", {}) if sup_path.is_file() else {}
 
     derived = derive_all()
+    recon_rows: list[dict[str, str]] = []
     for cat, slug, fallback_title in SERIES_CATALOG:
-        if slug not in derived:
-            continue
-        d = derived[slug]
+        ledger = cumulative_series(slug)
+        if slug in derived:
+            d = derived[slug]
+            provenance = "derived"
+        else:
+            d = ledger
+            provenance = "copied"
+        recon_rows.append(reconcile(slug, provenance, d, ledger))
         title = str(d.get("title") or fallback_title)
         subtitle = str(d.get("subtitle") or "")
         better = str(d.get("better") or "up")
@@ -232,6 +303,7 @@ def build(out_dir: Path) -> None:
                 "latest_value": fmt(latest_y) if latest_y is not None else "",
                 "unconfirmed_year": fmt_year_dec(unconf_x) if unconf_x is not None else "",
                 "unconfirmed_value": fmt(unconf_y) if unconf_y is not None else "",
+                "provenance": provenance,
             }
         )
 
@@ -252,9 +324,11 @@ def build(out_dir: Path) -> None:
             "latest_value",
             "unconfirmed_year",
             "unconfirmed_value",
+            "provenance",
         ],
         meta_rows,
     )
+    write_csv(out_dir / "reconciliation.csv", RECON_FIELDS, recon_rows)
     write_csv(
         out_dir / "points.csv",
         ["slug", "category", "subseries", "date", "year_dec", "value", "status", "note"],

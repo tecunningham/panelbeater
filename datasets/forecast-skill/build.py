@@ -2,12 +2,16 @@
 """
 Deterministic offline builder for datasets/forecast-skill/.
 
-Derives each forecast-error verification series offline from original
-publishers' files archived under sources/upstream/<group>/ (groups: weather,
-econ, demography, other; see derive/<group>.py and acquisition/<group>/REPORT.md;
-series definitions follow Cunningham's forecast-skill collection), computes exact OLS annual error
+Hybrid source: each series is re-derived offline from the original publishers'
+files archived under sources/upstream/<group>/ (derive/<group>.py; groups
+weather, econ, demography, other). The per-series files under sources/skill/
+(one CSV of dated values and one JSON of metadata per series, loaded by
+skill_series.py) are the readable record and the fallback: a series or point
+that could not be re-derived (its original is unreachable from the build
+environment) is taken from sources/skill/ and marked provenance=copied.
+reconciliation.csv compares the two for every series. Then computes exact OLS annual error
 change rates (%/yr ± 1 SE, R², and first-half vs. second-half split rates)
-matching the upstream log10 / linear-mean-normalized specification, and writes:
+using a log10 / linear-mean-normalized specification, and writes:
   - series_meta.csv (110 rows, 1 per series)
   - points.csv      (1,722 rows, 1 per dated verification observation)
 """
@@ -23,10 +27,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+from skill_series import load_skill_series  # noqa: E402
+
 GROUPS = ("weather", "econ", "demography", "other")
 
 
-def derive_all() -> list[dict]:
+def derive_all() -> dict[str, dict]:
     out: dict[str, dict] = {}
     for g in GROUPS:
         spec = importlib.util.spec_from_file_location(f"pb_fs_derive_{g}", ROOT / "derive" / f"{g}.py")
@@ -34,7 +42,58 @@ def derive_all() -> list[dict]:
         sys.modules[spec.name] = mod
         spec.loader.exec_module(mod)
         out.update(mod.derive(ROOT / "sources" / "upstream" / g))
-    return [out[k] for k in sorted(out)]
+    return out
+
+
+def _key(p: dict, dup_t: bool) -> tuple:
+    return (float(p["t"]), p.get("label") or "") if dup_t else (float(p["t"]),)
+
+
+FILL = json.loads((ROOT / "sources" / "fill_from_ledger.json").read_text(encoding="utf-8"))["series"]
+
+
+def hybrid_series() -> tuple[list[dict], list[dict]]:
+    """Derived series first; per-series files fill what could not be derived."""
+    derived = derive_all()
+    ledger = {s["slug"]: s for s in load_skill_series()}
+    series, recon = [], []
+    for slug in sorted(set(derived) | set(ledger)):
+        d, l = derived.get(slug), ledger.get(slug)
+        if d is None:
+            s = dict(l)
+            s["points"] = [{**p, "provenance": "copied"} for p in l.get("points") or []]
+            s["provenance"] = "copied"
+            series.append(s)
+            recon.append({"slug": slug, "status": "copied (not re-derived)", "n_derived": 0,
+                          "n_ledger": len(l.get("points") or []), "n_common": 0, "max_abs_diff": "",
+                          "max_rel_diff": "", "only_derived": 0, "only_ledger": 0, "filled_from_ledger": 0})
+            continue
+        s = dict(d)
+        dpts = [{**p, "provenance": "derived"} for p in d.get("points") or []]
+        lpts = (l or {}).get("points") or []
+        ts = [float(p["t"]) for p in dpts + lpts]
+        dup_t = len(ts) != len(set(ts)) and any(
+            [float(q["t"]) for q in pts].count(float(p["t"])) > 1 for pts in (dpts, lpts) for p in pts)
+        dk = {_key(p, dup_t): p for p in dpts}
+        lk = {_key(p, dup_t): p for p in lpts}
+        common = [k for k in dk if k in lk]
+        diffs = [abs(float(dk[k]["y"]) - float(lk[k]["y"])) for k in common]
+        rels = [abs(float(dk[k]["y"]) - float(lk[k]["y"])) / abs(float(lk[k]["y"]))
+                for k in common if float(lk[k]["y"]) != 0]
+        # Points are filled from the per-series file only for series listed in
+        # sources/fill_from_ledger.json (an original that could not be fetched),
+        # never where the derivation relabelled or corrected a point.
+        fill = [lk[k] for k in lk if k not in dk] if slug in FILL else []
+        s["points"] = dpts + [{**p, "provenance": "copied"} for p in fill]
+        s["provenance"] = "partly_copied" if fill else "derived"
+        series.append(s)
+        recon.append({"slug": slug, "status": ("derived + copied points" if fill else "derived") if l else "derived (no ledger file)",
+                      "n_derived": len(dpts), "n_ledger": len(lpts), "n_common": len(common),
+                      "max_abs_diff": f"{max(diffs):.6g}" if diffs else "",
+                      "max_rel_diff": f"{max(rels):.6g}" if rels else "",
+                      "only_derived": sum(1 for k in dk if k not in lk),
+                      "only_ledger": sum(1 for k in lk if k not in dk), "filled_from_ledger": len(fill)})
+    return series, recon
 
 # Curated non-redundant flagship series: 1-2 canonical series per forecasting
 # enterprise/group across all 6 long-run domains (22 series total) so summary
@@ -137,8 +196,13 @@ def fmt(v: float | None, dec: int = 4) -> str:
 
 def build(out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    series_list = derive_all()
-    # Headline slugs whose upstream could not be archived (see REPORT.md) are simply absent.
+    series_list, recon_rows = hybrid_series()
+
+    # Verify every curated headline slug exists
+    all_slugs = {s["slug"] for s in series_list}
+    missing = HEADLINE_SLUGS - all_slugs
+    if missing:
+        raise RuntimeError(f"Missing headline slugs in archived source: {sorted(missing)}")
 
     # Deterministic ordering: domain order, headline first, then group & slug
     dom_rank = {d: i for i, d in enumerate(DOMAIN_ORDER)}
@@ -199,6 +263,7 @@ def build(out_dir: Path) -> None:
 
         meta_rows.append({
             "slug": slug,
+            "provenance": s.get("provenance") or "derived",
             "domain": s["domain"],
             "group": s.get("group") or "",
             "short": s.get("short") or s["title"],
@@ -246,6 +311,7 @@ def build(out_dir: Path) -> None:
                 "credit": p.get("credit") or "human",
                 "label": p.get("label") or "",
                 "url": p.get("url") or "",
+                "provenance": p.get("provenance") or "derived",
             })
 
     with (out_dir / "series_meta.csv").open("w", newline="", encoding="utf-8") as f:
@@ -257,6 +323,11 @@ def build(out_dir: Path) -> None:
         writer = csv.DictWriter(f, fieldnames=list(point_rows[0].keys()))
         writer.writeheader()
         writer.writerows(point_rows)
+
+    with (out_dir / "reconciliation.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(recon_rows[0].keys()), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(recon_rows)
 
     n_head = sum(1 for r in meta_rows if r["is_headline"] == "true")
     n_evol = sum(1 for r in meta_rows if r["forecaster"] != "fixed" and r["trend_quality"] != "short")

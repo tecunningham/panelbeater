@@ -1,5 +1,5 @@
 {
-  "description": "Audited registry of reasonably serious unconfirmed / active / pending resolutions and records in Curve-Bending series, supplementing or providing exact dates and citations for upstream 'tentative' entries in ai-discovery-data.",
+  "description": "Audited registry of reasonably serious unconfirmed / active / pending resolutions and records in Curve-Bending series, supplementing or providing exact dates and citations for 'tentative' entries in the ledgers under sources/.",
   "as_of": "2026-12-14",
   "series": {
     "math-millennium": {

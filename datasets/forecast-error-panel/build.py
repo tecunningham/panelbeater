@@ -65,6 +65,11 @@ FS_GROUP = {
     "sepsis-mortality": (1000, False),
 }
 # Plain-language line for each card, spelling out acronyms. Matched on the start of the
+PROVENANCE_NOTE = {
+    "copied": "Copied from the per-series ledger in forecast-skill/sources/skill/; not yet re-derived from the original publisher, whose files could not be fetched.",
+    "partly_copied": "Some points copied from the per-series ledger in forecast-skill/sources/skill/ (not yet re-derived; see forecast-skill/reconciliation.csv).",
+}
+
 # forecast-skill slug; series without a match fall back to their title.
 FS_ABOUT = (
     ("wx-ecmwf", "European Centre for Medium-Range Weather Forecasts (ECMWF) global model: height of the 500 hPa pressure surface over the northern hemisphere, the standard yardstick for large-scale weather"),
@@ -152,7 +157,7 @@ def forecast_skill():
                 forecaster=r["forecaster_note"] or r["title"], target=r["subtitle"], lead=r["lead"],
                 lead_days=lead_days(r["lead"], r["group"]), cadence="annual", metric=r["unit"],
                 unit=r["unit"], baseline="", prospective=prosp, evolving=r["forecaster"] != "fixed",
-                n_per_year=n, break_note="", note="", source="forecast-skill",
+                n_per_year=n, break_note="", note=PROVENANCE_NOTE.get(r.get("provenance", ""), ""), source="forecast-skill",
                 source_url=r["upstream_url"] or "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill",
                 points=sorted(pts[r["slug"]], key=lambda p: p["t"])))
     return out

@@ -1066,6 +1066,15 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     meta: bundleMeta,
     // Credit the series' original publisher; the vendoring route is in the lineage drawer below.
     sources: smeta.source_label ? [{ name: smeta.source_label, url: smeta.source_url }] : null,
+    lineage: {
+      label: smeta.title,
+      metric: smeta.ylabel,
+      file: `sources/${smeta.slug}/`,
+      steps:
+        "The publisher's records are kept as a ledger (CSV) in the folder above, rebuilt by its fetch.py where the " +
+        "publisher can be read by script and transcribed by hand otherwise (see NOTES.md there). series.py counts " +
+        "the ledger into a cumulative series and build.py writes it to points.csv.",
+    },
     legendNode,
     controls,
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId, view === "flow" ? { view: "flow" } : {}) },

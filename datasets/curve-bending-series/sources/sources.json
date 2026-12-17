@@ -2,12 +2,390 @@
   "dataset": "curve-bending-series",
   "sources": [
     {
+      "filename": "cyber-nvd-disclosed/nvd-by-quarter.csv",
+      "url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "44607127f5980c12743e944c4fb36442eed530c930b913337fb7f80b4dafbcad",
+      "bytes": 865,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-nvd-disclosed/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-nvd-disclosed/nvd-by-year.csv",
+      "url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "1d6f7fc3ac5f3da13bba8e915e8f0eff1b884db451091627ddeadc599bb2fe62",
+      "bytes": 233,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-nvd-disclosed/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-kev-exploited/kev-by-quarter.csv",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "109fa2dbb07e7ed0df2a467a83b6efc33b2044b2a35dd2bfbc6851cb3ef427b6",
+      "bytes": 744,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-kev-exploited/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-kev-exploited/kev-by-year.csv",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "6e9871569320f6ed73d41297e37ae37fed1eda8b5aa76ece83393a8cb5d505f1",
+      "bytes": 197,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-kev-exploited/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-oss-fuzz/ossfuzz-by-quarter.csv",
+      "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "d5ba5be2bb6e9efa063a82570b3dc258f2b55feca8a188f1e7ebcc6e9fc66bcf",
+      "bytes": 484,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-oss-fuzz/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-oss-fuzz/ossfuzz-by-year.csv",
+      "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "d7c34743cfb596a66b2e878c8242dd6734beee2fe72d0e5698d1a2002ca76fe8",
+      "bytes": 154,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-oss-fuzz/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-openssl/openssl-by-year.csv",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "7a0f2c92a56e5d734180ce616443cadb724d919b9e5adcb3ce834befc8c2a5f7",
+      "bytes": 771,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-openssl/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-openssl/openssl-cves.csv",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "145aa35b64b3fd1bb47c131b15e8498c1ba874a952795ecd393cd64b547e2ea4",
+      "bytes": 98178,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-openssl/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-openssl/openssl-finders.csv",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "e3da1e7aa957c1644950e699e3c1e29288cb4e8b9bcae100f70b5104087f739d",
+      "bytes": 11734,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-openssl/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-firefox/firefox-ai-cves.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "e0a3e88e8fd7413b2ea0e9a1e2ec15305d235dc6bd077944c2dbfeb7072d2c1a",
+      "bytes": 12330,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-firefox/firefox-by-quarter.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "4441badfe3ddd00b2ab16e4ccedbb870767545c74bdcbc8c99b45359588aa3e5",
+      "bytes": 1118,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-firefox/firefox-by-year.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "b8fe9dc24c48dbd0ccb18f6e69ef7ad9aac091f09c201e79bfc7582ef415a47c",
+      "bytes": 817,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-firefox/firefox-cves.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "dbfc7b1798946671d4c321237ef29e59437a4728658eb54d32e99762bf3c023d",
+      "bytes": 197837,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-firefox/firefox-finders.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "1a2756b45b3ef8963232500f4aaae7be7831ea83eb3d5a501da89fb286265113",
+      "bytes": 47388,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-firefox/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-microsoft/msrc-ai-cves.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "4cdd3b75efaf3e6d4967edabe7396cb31b37390ef2e7ac159494cb19ca49d438",
+      "bytes": 8097,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-microsoft/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-microsoft/msrc-by-month.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "02702c2b0d0a5afba2370877af58b7d9d458df2060279597410cf6e6c78dc171",
+      "bytes": 2597,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-microsoft/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-microsoft/msrc-cves.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "9e7df0de2033ad73d26f060574a3fc10c90174fd9045c7def6f0a87e0fa5b6a9",
+      "bytes": 451,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-microsoft/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "cyber-microsoft/msrc-finders.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "4d7f037f688a7bb2bc2d212c8511c0f09725299b6e8e4398ab63267a3e5dfa27",
+      "bytes": 270890,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by cyber-microsoft/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-frontiermath-open/frontiermath-open-problems.csv",
+      "url": "https://epoch.ai/frontiermath/open-problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "9159a078b0b0ca3a5e1f65d8db42efc7aac11a2f61a3c80ac389b5677ee26338",
+      "bytes": 10493,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-frontiermath-open/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-frontiermath-open/frontiermath-open-solutions.csv",
+      "url": "https://epoch.ai/frontiermath/open-problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "63f7b89428e8aa4e1ef5010342b5c18f5c496cc96956546bc8391acbea3e51ff",
+      "bytes": 4464,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-frontiermath-open/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-millennium/millennium-problems.csv",
+      "url": "https://www.claymath.org/millennium-problems/",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "8ced7a1be3441ceb8a09fd4d314624a2fe046cd9cfc32f8bc539606bd3047baf",
+      "bytes": 1488,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-millennium/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-hilbert/hilbert-problems.csv",
+      "url": "https://en.wikipedia.org/wiki/Hilbert%27s_problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "559d59635c45c7d77f4b5abb4a310101f550066d93616a74363815c44ae70a42",
+      "bytes": 4386,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-hilbert/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-smale/smale-problems.csv",
+      "url": "https://en.wikipedia.org/wiki/Smale%27s_problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "a1acae31d9f43fcebf7d55c5de6820abb376adae5d1747666a4a901334dc482c",
+      "bytes": 2836,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-smale/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-landau/landau-problems.csv",
+      "url": "https://en.wikipedia.org/wiki/Landau%27s_problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "c5eaad9b4a22ef2385b417b8d006b3d3ec183ed2b46970b5c9ffb95b2dd4d23a",
+      "bytes": 491,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-landau/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-sphere-packing/sphere-packing-lower-bound-records.csv",
+      "url": "https://arxiv.org/abs/1105.3779",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "f854c478cf002ff05eb8f59428eed88a25ffc415ccd6ad39c1bb4884bb3f0863",
+      "bytes": 1366,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-sphere-packing/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-sums-autoconvolution/sums-autoconvolution-records.csv",
+      "url": "https://arxiv.org/abs/2511.02864",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "857a9dcee6f0f04a96579caf162f77e709df87db0de70019cddb4c33061b4b22",
+      "bytes": 3479,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in math-sums-autoconvolution/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "matrix-omega/matrix-multiplication-omega.csv",
+      "url": "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm#Sub-cubic_algorithms",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "563f9e49fb9f8aa91c602f592374fcddbf2e4662cb6cb5caad632e05ffbee770",
+      "bytes": 3274,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in matrix-omega/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-alphaevolve-records/alphaevolve-records.csv",
+      "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "5227f385f25e59de45e104533d7f258cdd5b1273b42af882c27554bcbaf4e34c",
+      "bytes": 22001,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-alphaevolve-records/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-optimization-constants/optimization-constants-ai-review.csv",
+      "url": "https://github.com/teorth/optimizationproblems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "870301b22f89e91064f5c472205f2a31c2eefa8507535410d0d66a1083a4a93d",
+      "bytes": 12035,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-optimization-constants/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-optimization-constants/optimization-constants-bounds.csv",
+      "url": "https://github.com/teorth/optimizationproblems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "ec4cd9165662d753da7302741717d210cb553e419ae9aa6c9c78b27bd3fd4aa9",
+      "bytes": 163347,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-optimization-constants/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "math-optimization-constants/optimization-constants-by-year.csv",
+      "url": "https://github.com/teorth/optimizationproblems",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "2e11ee7018123095864f63ccc71dddea3ed230bb3b6c08831f5a0f96d976d992",
+      "bytes": 3465,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by math-optimization-constants/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-miplib/miplib-solution-releases.csv",
+      "url": "https://miplib.zib.de/news.html",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "a94ec0879f94de506b7d9e7afe89224dc0f45699416168844a7ec7b0942bfe53",
+      "bytes": 1755,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by algorithms-miplib/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-gurobi/gurobi-milp-speedups.csv",
+      "url": "https://www.gurobi.com/whats-new-gurobi-10-0/",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "584fe93d9ec047417885aca4d785026378c9533ffe24dac79bd716bfd7a6f703",
+      "bytes": 806,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in algorithms-gurobi/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-enwik9/enwik9-records.csv",
+      "url": "https://prize.hutter1.net/",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "a26accc3dd7143ae5c981f71e4aebd9c8a2b26dda8b040f86847c6dd22b8b4b2",
+      "bytes": 1850,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by algorithms-enwik9/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-cifar10/cifar-speedrun-records.csv",
+      "url": "https://github.com/KellerJordan/cifar10-airbench",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "db9c98febf616c850a2b92a20c1d922484df597fc07d64ed3d018c6887567efe",
+      "bytes": 1378,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in algorithms-cifar10/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-stockfish/stockfish-ncm-elo.csv",
+      "url": "https://nextchessmove.com/dev-builds",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "837ea112dd3bd363f4d80c5ac8308e5e05ed17224a06a542c163fad4ce058091",
+      "bytes": 69657,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by algorithms-stockfish/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "algorithms-cvrplib/cvrplib-x-frontier.csv",
+      "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "1586140e8e29a6d27d65b0ad61a77fcb81f3e18de218fa3cc6cc41bbe4651cac",
+      "bytes": 36604,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by algorithms-cvrplib/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "output-arxiv/arxiv-by-month.csv",
+      "url": "https://arxiv.org/stats/monthly_submissions",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "48e5bb633e57b044144375760d3e2df590ec7c4a694f5bc4117b7f0d373286cf",
+      "bytes": 5622,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by output-arxiv/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "output-arxiv/arxiv-categories-by-month.csv",
+      "url": "https://arxiv.org/stats/monthly_submissions",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "30a37c2227c33fc6aa3e4ac1987cd10a91c7172f80766f832fb97a96c279c31c",
+      "bytes": 926622,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by output-arxiv/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "output-crossref/crossref-dois-by-year.csv",
+      "url": "https://api.crossref.org/works",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "a8e25f606ec7a2f4605ffcfc92aedbbc3a2765ead1cc9601baf65e6931b26154",
+      "bytes": 299,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by output-crossref/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "output-github-pushes/github-innovationgraph-global.csv",
+      "url": "https://github.com/github/innovationgraph",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "6e73707c6a08ef955dbb81ea8c9c6d8edebf55a1570489c763b85030e72746c4",
+      "bytes": 4737,
+      "content_type": "text/csv",
+      "notes": "Ledger built from the publisher by output-github-pushes/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "integer-factorization/factoring-records.csv",
+      "url": "https://en.wikipedia.org/wiki/RSA_numbers",
+      "retrieved_at": "2026-12-07T00:00:00Z",
+      "sha256": "b323079898052f47aa413a309a13e9dd0aad4be01e888ea6bd4a7e43c5f29aa7",
+      "bytes": 3724,
+      "content_type": "text/csv",
+      "notes": "Ledger transcribed by hand from the publisher and the sources cited in integer-factorization/NOTES.md; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
+    },
+    {
       "filename": "unconfirmed_supplements.json",
       "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
-      "fetched_at": "2026-12-14T15:18:00Z",
       "bytes": 4271,
-      "sha256": "57062c79cd22187c6d7f756df9154b592b185decddaf3725f339a22d7e39747e",
-      "notes": "Audited registry of serious unconfirmed/active 2025-2026 resolutions & records (Millennium Navier-Stokes & RH, Smale RH, Hilbert 6b & 8a, enwik9 Dec 2026)"
+      "sha256": "8a69eedcb5786fc1c9507a338a85b4fd4733f5a03368b8f600bda708e41909ec",
+      "notes": "Audited registry of serious unconfirmed/active 2025-2026 resolutions & records (Millennium Navier-Stokes & RH, Smale RH, Hilbert 6b & 8a, enwik9 Dec 2026)",
+      "retrieved_at": "2026-12-14T15:18:00Z"
     },
     {
       "filename": "upstream/cyber/kev/known_exploited_vulnerabilities.json",

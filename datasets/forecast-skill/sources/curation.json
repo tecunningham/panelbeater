@@ -1,0 +1,132 @@
+{
+ "_comment": "Per-series overrides applied on top of each sources/skill/<slug>.json (trend quality, fit window, forecaster type, skips).",
+ "skill": {
+  "_comment": "Overrides for trends/skill/. Same contract as `series`: every entry carries the reason it exists, because the metadata JSONs are refetchable and a judgment that can be silently overwritten will be.",
+  "epi-flusight-relwis-h1to4": {
+   "skip": "two seasons (2021-22, 2022-23). Not a series, and the hub changed its horizon convention in 2023-24 so it cannot be joined to the later one. The epidemiology finding is 'no usable series', recorded in the page's caveats rather than drawn as a two-point trend."
+  },
+  "epi-flusight-relwis-h0to3": {
+   "skip": "three seasons (2023-24 to 2025-26), and the statistic is scoringutils' scaled pairwise relative skill, whose value depends on which other models submitted that season and on a baseline re-estimated each season. The apparent 0.71 -> 0.62 fall could be a change in the competitor pool. Recorded in the page's caveats instead."
+  },
+  "epi-covid-relwis-1wk": {
+   "trend_quality": "short",
+   "reason": "twelve quarters over three years, all within one pandemic. Kept because 'no trend within the window' is the honest finding and the fitted whisker says so, but three years cannot answer a question about decades."
+  },
+  "epi-covid-relwis-4wk": {
+   "trend_quality": "short",
+   "reason": "eleven quarters over three years; see epi-covid-relwis-1wk."
+  },
+  "sport-nfl-brier": {
+   "reason": "kept with its retrodiction flag intact. Rows before 2014 score 538's Elo run backwards over seasons it did not forecast at the time, so the early part measures how predictable those seasons were, not how good anyone's forecast was. The source agent marked those rows confidence: low and the caveats lead on it.",
+   "forecaster": "fixed",
+   "forecaster_note": "FiveThirtyEight's Elo is one fixed formula with fixed constants, replayed over every season from the box scores. Nothing about the forecaster changes from one year to the next, so the series cannot show forecasting getting better or worse; what moves it is how predictable the league was (parity, schedule, rule changes). It is kept as a control and is off by default on the page, because the page's question is whether forecasting algorithms improve."
+  },
+  "sport-nba-brier": {
+   "reason": "same retrodiction caveat as sport-nfl-brier; rows before 2015-16 are backward-scored.",
+   "forecaster": "fixed",
+   "forecaster_note": "FiveThirtyEight's Elo is one fixed formula with fixed constants, replayed over every season from the box scores. Nothing about the forecaster changes from one year to the next, so the series cannot show forecasting getting better or worse; what moves it is how predictable the league was (parity, schedule, rule changes). It is kept as a control and is off by default on the page, because the page's question is whether forecasting algorithms improve."
+  },
+  "elec-us-pres-rcp": {
+   "trend_quality": "short",
+   "reason": "five elections, 2008-2024, and the 2020 row is confidence: low because the American Presidency Project's printed RCP final average implies an error of 0.1 pp, which contradicts AAPOR and every other account of 2020. Shown, but the five points set no rate."
+  },
+  "elec-generic-ballot": {
+   "valid_through": "2022",
+   "reason": "the 2026 row is a splice: a different estimator and compiler from 1998-2022 (a published aggregator average against an unofficial count, where the earlier rows are a simple mean of polls computed here from one FiveThirtyEight file that stops at 2022), and it is marked confidence: low. It is drawn, because 2026 is the point of interest, but the fitted line stops at 2022 so that the trend is not moved by a change of method."
+  },
+  "elec-sengov-polling-avg": {
+   "valid_through": "2022",
+   "reason": "the 2026 row is a splice: a different estimator and compiler from 1998-2022 (a published aggregator average against an unofficial count, where the earlier rows are a simple mean of polls computed here from one FiveThirtyEight file that stops at 2022), and it is marked confidence: low. It is drawn, because 2026 is the point of interest, but the fitted line stops at 2022 so that the trend is not moved by a change of method."
+  },
+  "act-europop-qx-5y": {
+   "trend_quality": "short",
+   "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-europop-qx-naive-5y": {
+   "trend_quality": "short",
+   "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-europop-qx-rank-5y": {
+   "trend_quality": "short",
+   "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-europop-qx-rel-5y": {
+   "trend_quality": "short",
+   "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-europop-qx-skill-5y": {
+   "trend_quality": "short",
+   "reason": "three Eurostat rounds (EUROPOP2015, 2018, 2019): enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-10y": {
+   "trend_quality": "short",
+   "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-5y": {
+   "trend_quality": "short",
+   "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-naive-10y": {
+   "trend_quality": "short",
+   "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-naive-5y": {
+   "trend_quality": "short",
+   "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-rank-10y": {
+   "trend_quality": "short",
+   "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-rank-5y": {
+   "trend_quality": "short",
+   "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-rel-10y": {
+   "trend_quality": "short",
+   "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-rel-5y": {
+   "trend_quality": "short",
+   "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-skill-10y": {
+   "trend_quality": "short",
+   "reason": "4 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-onsuk-qx-skill-5y": {
+   "trend_quality": "short",
+   "reason": "6 ONS projection vintages: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-wpp-e0-20y": {
+   "trend_quality": "short",
+   "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-wpp-e0-chgskill-20y": {
+   "trend_quality": "short",
+   "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-wpp-e0-naive-20y": {
+   "trend_quality": "short",
+   "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-wpp-e0-rank-20y": {
+   "trend_quality": "short",
+   "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-wpp-e0-rel-20y": {
+   "trend_quality": "short",
+   "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "act-wpp-e0-skill-20y": {
+   "trend_quality": "short",
+   "reason": "6 UN revisions with a realised 20-year lead: enough to read a level, not a rate. Overlapping vintages are not independent, so even the nominal standard error overstates what is known."
+  },
+  "med-mimic3-ihm-best": {
+   "skip": "the running best of med-mimic3-ihm-all, which is already drawn with every dated result. A running best can only fall, so a line fitted through it measures the order results were published in as much as progress."
+  },
+  "med-physionet2012-auc-best": {
+   "skip": "the running best of med-physionet2012-auc-all, which is already drawn with every dated result. A running best can only fall, so a line fitted through it measures the order results were published in as much as progress."
+  }
+ }
+}
