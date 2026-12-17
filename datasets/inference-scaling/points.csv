@@ -1,0 +1,708 @@
+result_id,series,kind,mark,lab,model,x,y,runs,basis,note
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,187.619,9.0993,2176,derived,expected share solved by at least one of k=1 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,375.238,10.4127,2176,derived,expected share solved by at least one of k=2 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,562.857,11.1934,2176,derived,expected share solved by at least one of k=3 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,750.476,11.7741,2176,derived,expected share solved by at least one of k=4 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,938.095,12.237,2176,derived,expected share solved by at least one of k=5 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,1125.714,12.617,2176,derived,expected share solved by at least one of k=6 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,1313.333,12.9332,2176,derived,expected share solved by at least one of k=7 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,1500.9519,13.1982,2176,derived,expected share solved by at least one of k=8 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,1688.5709,13.4215,2176,derived,expected share solved by at least one of k=9 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,1876.1899,13.6103,2176,derived,expected share solved by at least one of k=10 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,2063.8089,13.7706,2176,derived,expected share solved by at least one of k=11 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,2251.4279,13.9073,2176,derived,expected share solved by at least one of k=12 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,2439.0469,14.0242,2176,derived,expected share solved by at least one of k=13 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,2626.6659,14.1246,2176,derived,expected share solved by at least one of k=14 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,2814.2849,14.211,2176,derived,expected share solved by at least one of k=15 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,3001.9039,14.2857,2176,derived,expected share solved by at least one of k=16 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,3189.5229,14.3504,2176,derived,expected share solved by at least one of k=17 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,3377.1419,14.4067,2176,derived,expected share solved by at least one of k=18 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,3564.7609,14.4558,2176,derived,expected share solved by at least one of k=19 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,3752.3799,14.4986,2176,derived,expected share solved by at least one of k=20 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,3939.9989,14.5361,2176,derived,expected share solved by at least one of k=21 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,4127.6179,14.5688,2176,derived,expected share solved by at least one of k=22 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,4315.2368,14.5973,2176,derived,expected share solved by at least one of k=23 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,4502.8558,14.622,2176,derived,expected share solved by at least one of k=24 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,4690.4748,14.6433,2176,derived,expected share solved by at least one of k=25 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,4878.0938,14.6613,2176,derived,expected share solved by at least one of k=26 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,5065.7128,14.6762,2176,derived,expected share solved by at least one of k=27 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,5253.3318,14.6881,2176,derived,expected share solved by at least one of k=28 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,5440.9508,14.697,2176,derived,expected share solved by at least one of k=29 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,5628.5698,14.7029,2176,derived,expected share solved by at least one of k=30 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,5816.1888,14.7059,2176,derived,expected share solved by at least one of k=31 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,Independent attempts (best of k),independent,line,OpenAI,GPT-6.2 Astra,6003.8078,14.7059,2176,derived,expected share solved by at least one of k=32 runs; x = k x mean spend of one run ($188)
+epoch-erdos-gpt62,4-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,693.2197,13.3403,952,derived,expected share solved by at least one of k=1 runs; x = k x mean spend of one run ($693)
+epoch-erdos-gpt62,4-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,1386.4394,15.3523,952,derived,expected share solved by at least one of k=2 runs; x = k x mean spend of one run ($693)
+epoch-erdos-gpt62,4-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,2079.6591,16.3623,952,derived,expected share solved by at least one of k=3 runs; x = k x mean spend of one run ($693)
+epoch-erdos-gpt62,4-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,2772.8788,17.0006,952,derived,expected share solved by at least one of k=4 runs; x = k x mean spend of one run ($693)
+epoch-erdos-gpt62,4-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,3466.0985,17.4414,952,derived,expected share solved by at least one of k=5 runs; x = k x mean spend of one run ($693)
+epoch-erdos-gpt62,4-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,4159.3181,17.7665,952,derived,expected share solved by at least one of k=6 runs; x = k x mean spend of one run ($693)
+epoch-erdos-gpt62,4-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,4852.5378,18.0237,952,derived,expected share solved by at least one of k=7 runs; x = k x mean spend of one run ($693)
+epoch-erdos-gpt62,4-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,5545.7575,18.2401,952,derived,expected share solved by at least one of k=8 runs; x = k x mean spend of one run ($693)
+epoch-erdos-gpt62,16-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,2574.5249,20.5882,136,derived,expected share solved by at least one of k=1 runs; x = k x mean spend of one run ($2575)
+epoch-erdos-gpt62,16-member swarms (best of k),swarm,line,OpenAI,GPT-6.2 Astra,5149.0497,22.0588,136,derived,expected share solved by at least one of k=2 runs; x = k x mean spend of one run ($2575)
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,9.8867,1.4706,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,16.9261,2.9412,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,52.1386,4.4118,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,66.8815,5.8824,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,82.0218,7.3529,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,192.9098,8.8235,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,242.547,10.2941,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,628.7158,11.7647,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,1095.8972,13.2353,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,1571.5454,14.7059,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,1637.2932,16.1765,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,2357.0148,17.6471,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,2798.499,19.1176,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,4543.203,20.5882,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,One long trajectory,single,step,OpenAI,GPT-6.2 Astra,6417.4242,20.5882,68,derived,largest spend of any run; final share solved
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,67.2119,1.4706,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,89.8902,2.9412,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,206.2278,4.4118,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,232.0326,5.8824,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,459.0956,7.3529,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,483.2254,8.8235,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,494.9075,10.2941,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,553.3776,11.7647,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,1164.0014,13.2353,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,1678.0333,14.7059,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,2113.0347,16.1765,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,2416.415,17.6471,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,3377.5703,19.1176,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,3463.3638,20.5882,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,4930.5396,22.0588,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,4998.1777,23.5294,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,5703.3402,25.0,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt62,32-member swarm,swarm,step,OpenAI,GPT-6.2 Astra,6286.6545,25.0,68,derived,largest spend of any run; final share solved
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,296.399,2.7114,2176,derived,expected share solved by at least one of k=1 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,592.798,3.8781,2176,derived,expected share solved by at least one of k=2 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,889.1971,4.5141,2176,derived,expected share solved by at least one of k=3 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,1185.5961,4.9154,2176,derived,expected share solved by at least one of k=4 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,1481.9951,5.1877,2176,derived,expected share solved by at least one of k=5 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,1778.3941,5.3795,2176,derived,expected share solved by at least one of k=6 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,2074.7931,5.5176,2176,derived,expected share solved by at least one of k=7 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,2371.1921,5.6183,2176,derived,expected share solved by at least one of k=8 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,2667.5912,5.6922,2176,derived,expected share solved by at least one of k=9 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,2963.9902,5.7465,2176,derived,expected share solved by at least one of k=10 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,3260.3892,5.7862,2176,derived,expected share solved by at least one of k=11 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,3556.7882,5.8152,2176,derived,expected share solved by at least one of k=12 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,3853.1872,5.8362,2176,derived,expected share solved by at least one of k=13 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,4149.5862,5.8512,2176,derived,expected share solved by at least one of k=14 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,4445.9853,5.8618,2176,derived,expected share solved by at least one of k=15 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,4742.3843,5.8692,2176,derived,expected share solved by at least one of k=16 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,5038.7833,5.8742,2176,derived,expected share solved by at least one of k=17 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,5335.1823,5.8775,2176,derived,expected share solved by at least one of k=18 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,5631.5813,5.8796,2176,derived,expected share solved by at least one of k=19 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,5927.9804,5.8809,2176,derived,expected share solved by at least one of k=20 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,6224.3794,5.8816,2176,derived,expected share solved by at least one of k=21 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,6520.7784,5.882,2176,derived,expected share solved by at least one of k=22 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,6817.1774,5.8822,2176,derived,expected share solved by at least one of k=23 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,7113.5764,5.8823,2176,derived,expected share solved by at least one of k=24 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,7409.9754,5.8823,2176,derived,expected share solved by at least one of k=25 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,7706.3745,5.8824,2176,derived,expected share solved by at least one of k=26 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,8002.7735,5.8824,2176,derived,expected share solved by at least one of k=27 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,8299.1725,5.8824,2176,derived,expected share solved by at least one of k=28 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,8595.5715,5.8824,2176,derived,expected share solved by at least one of k=29 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,8891.9705,5.8824,2176,derived,expected share solved by at least one of k=30 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,9188.3695,5.8824,2176,derived,expected share solved by at least one of k=31 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,Independent attempts (best of k),independent,line,OpenAI,GPT-6 Astra,9484.7686,5.8824,2176,derived,expected share solved by at least one of k=32 runs; x = k x mean spend of one run ($296)
+epoch-erdos-gpt6,One long trajectory,single,step,OpenAI,GPT-6 Astra,116.2422,1.4706,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,One long trajectory,single,step,OpenAI,GPT-6 Astra,139.5424,2.9412,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,One long trajectory,single,step,OpenAI,GPT-6 Astra,267.8281,4.4118,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,One long trajectory,single,step,OpenAI,GPT-6 Astra,2325.4461,5.8824,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,One long trajectory,single,step,OpenAI,GPT-6 Astra,2904.8981,7.3529,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,One long trajectory,single,step,OpenAI,GPT-6 Astra,6951.911,8.8235,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,One long trajectory,single,step,OpenAI,GPT-6 Astra,9602.9223,8.8235,68,derived,largest spend of any run; final share solved
+epoch-erdos-gpt6,32-member swarm,swarm,step,OpenAI,GPT-6 Astra,817.9751,1.4706,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,32-member swarm,swarm,step,OpenAI,GPT-6 Astra,2476.4695,2.9412,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,32-member swarm,swarm,step,OpenAI,GPT-6 Astra,2758.3158,4.4118,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,32-member swarm,swarm,step,OpenAI,GPT-6 Astra,2797.3132,5.8824,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,32-member swarm,swarm,step,OpenAI,GPT-6 Astra,6135.9429,7.3529,68,derived,spend at which the run solved its problem; cumulative share of 68 problems
+epoch-erdos-gpt6,32-member swarm,swarm,step,OpenAI,GPT-6 Astra,9510.175,7.3529,68,derived,largest spend of any run; final share solved
+epoch-erdos-swarm-size,Leaderless swarm,swarm,line,OpenAI,GPT-6.2 Astra,1.0,9.0993,2176,derived,
+epoch-erdos-swarm-size,Leaderless swarm,swarm,line,OpenAI,GPT-6.2 Astra,4.0,13.3403,952,derived,
+epoch-erdos-swarm-size,Leaderless swarm,swarm,line,OpenAI,GPT-6.2 Astra,16.0,20.5882,136,derived,
+epoch-erdos-swarm-size,Leaderless swarm,swarm,line,OpenAI,GPT-6.2 Astra,32.0,25.0,68,derived,
+anthropic-training-step,Claude Mythos 5 teams,swarm,line,Anthropic,Claude Mythos 5,1.0,1.41,,published,"chart label ""1 agent: 1.41 3"""
+anthropic-training-step,Claude Mythos 5 teams,swarm,line,Anthropic,Claude Mythos 5,5.0,1.54,,published,"chart label ""5 agents: 1.54 3"""
+anthropic-training-step,Claude Mythos 5 teams,swarm,line,Anthropic,Claude Mythos 5,10.0,1.81,,published,"chart label ""10 agents: 1.81 3"""
+anthropic-training-step,Claude Mythos 5 teams,swarm,line,Anthropic,Claude Mythos 5,20.0,1.89,,published,"chart label ""20 agents: 1.89 3"""
+anthropic-training-step,Claude Mythos 5 teams,swarm,line,Anthropic,Claude Mythos 5,30.0,2.1,,published,"chart label ""30 agents: 2.10 3"""
+anthropic-training-step,"Claude Opus 4.8, team of four",swarm,dots,Anthropic,Claude Opus 4.8,4.0,1.08,,published,"chart label ""Claude Opus 4.8: 1.08 3"""
+anthropic-training-step,"Claude Opus 5, team of four",swarm,dots,Anthropic,Claude Opus 5,4.0,1.39,,published,"chart label ""Claude Opus 5: 1.39 3"""
+anthropic-training-step,"Claude Opus 5.5, team of four",swarm,dots,Anthropic,Claude Opus 5.5,4.0,2.18,,published,"chart label ""Claude Opus 5.5: 2.18 3"""
+anthropic-antibody,After 6 hours,swarm,line,Anthropic,Internal research model,10.0,0.463,,published,"chart label ""10 agents: 0.463 6"""
+anthropic-antibody,After 12 hours,swarm,line,Anthropic,Internal research model,10.0,0.591,,published,"chart label ""10 agents: 0.591 12"""
+anthropic-antibody,After 18 hours,swarm,line,Anthropic,Internal research model,10.0,0.644,,published,"chart label ""10 agents: 0.644 18"""
+anthropic-antibody,After 6 hours,swarm,line,Anthropic,Internal research model,30.0,0.534,,published,"chart label ""30 agents: 0.534 6"""
+anthropic-antibody,After 12 hours,swarm,line,Anthropic,Internal research model,30.0,0.668,,published,"chart label ""30 agents: 0.668 12"""
+anthropic-antibody,After 18 hours,swarm,line,Anthropic,Internal research model,30.0,0.72,,published,"chart label ""30 agents: 0.720 18"""
+anthropic-antibody,After 6 hours,swarm,line,Anthropic,Internal research model,100.0,0.581,,published,"chart label ""100 agents: 0.581 6"""
+anthropic-antibody,After 12 hours,swarm,line,Anthropic,Internal research model,100.0,0.711,,published,"chart label ""100 agents: 0.711 12"""
+anthropic-antibody,After 18 hours,swarm,line,Anthropic,Internal research model,100.0,0.748,,published,"chart label ""100 agents: 0.748 18"""
+anthropic-microscope,1 microscope,swarm,line,Anthropic,Claude Opus 5.5,1.0,8.8,,published,"chart label ""1: 8.8 30"" in ""Observations, 1 microscope"""
+anthropic-microscope,1 microscope,swarm,line,Anthropic,Claude Opus 5.5,2.0,11.8,,published,"chart label ""2: 11.8 30"" in ""Observations, 1 microscope"""
+anthropic-microscope,1 microscope,swarm,line,Anthropic,Claude Opus 5.5,4.0,18.0,,published,"chart label ""4: 18.0 30"" in ""Observations, 1 microscope"""
+anthropic-microscope,1 microscope,swarm,line,Anthropic,Claude Opus 5.5,8.0,25.8,,published,"chart label ""8: 25.8 30"" in ""Observations, 1 microscope"""
+anthropic-microscope,1 microscope,swarm,line,Anthropic,Claude Opus 5.5,16.0,24.8,,published,"chart label ""16: 24.8 30"" in ""Observations, 1 microscope"""
+anthropic-microscope,1 microscope,swarm,line,Anthropic,Claude Opus 5.5,32.0,31.5,,published,"chart label ""32: 31.5 30"" in ""Observations, 1 microscope"""
+anthropic-microscope,2 microscopes,swarm,line,Anthropic,Claude Opus 5.5,2.0,10.0,,published,"chart label ""2: 10.0 30"" in ""Observations, 2 microscopes"""
+anthropic-microscope,2 microscopes,swarm,line,Anthropic,Claude Opus 5.5,4.0,18.0,,published,"chart label ""4: 18.0 30"" in ""Observations, 2 microscopes"""
+anthropic-microscope,2 microscopes,swarm,line,Anthropic,Claude Opus 5.5,8.0,33.3,,published,"chart label ""8: 33.3 30"" in ""Observations, 2 microscopes"""
+anthropic-microscope,2 microscopes,swarm,line,Anthropic,Claude Opus 5.5,16.0,41.0,,published,"chart label ""16: 41.0 30"" in ""Observations, 2 microscopes"""
+anthropic-microscope,2 microscopes,swarm,line,Anthropic,Claude Opus 5.5,32.0,58.0,,published,"chart label ""32: 58.0 30"" in ""Observations, 2 microscopes"""
+anthropic-14-tests-tokens,10 agents,swarm,line,Anthropic,Claude Fable 5.2,9.12,50.0,,published,"chart label ""10 agents: 50% 9.12%"""
+anthropic-14-tests-tokens,10 agents,swarm,line,Anthropic,Claude Fable 5.2,73.57,95.0,,published,"chart label ""10 agents: 95% 73.57%"""
+anthropic-14-tests-tokens,10 agents,swarm,line,Anthropic,Claude Fable 5.2,85.03,98.0,,published,"chart label ""10 agents: 98% 85.03%"""
+anthropic-14-tests-tokens,30 agents,swarm,line,Anthropic,Claude Fable 5.2,95.24,101.0,,published,"chart label ""30 agents: 101% 95.24%"""
+anthropic-14-tests-tokens,100 agents,swarm,line,Anthropic,Claude Fable 5.2,23.23,50.0,,published,"chart label ""100 agents: 50% 23.23%"""
+anthropic-14-tests-tokens,100 agents,swarm,line,Anthropic,Claude Fable 5.2,84.16,95.0,,published,"chart label ""100 agents: 95% 84.16%"""
+anthropic-14-tests-tokens,100 agents,swarm,line,Anthropic,Claude Fable 5.2,100.0,100.0,,published,"chart label ""100 agents: 100% 100%"""
+anthropic-14-tests-hours,10 agents,swarm,line,Anthropic,Claude Fable 5.2,12.32,50.0,,published,"chart label ""10 agents: 50% 12.32"""
+anthropic-14-tests-hours,10 agents,swarm,line,Anthropic,Claude Fable 5.2,142.47,95.0,,published,"chart label ""10 agents: 95% 142.47"""
+anthropic-14-tests-hours,10 agents,swarm,line,Anthropic,Claude Fable 5.2,180.0,98.0,,published,"chart label ""10 agents: 98% 180"""
+anthropic-14-tests-hours,30 agents,swarm,line,Anthropic,Claude Fable 5.2,60.0,101.0,,published,"chart label ""30 agents: 101% 60"""
+anthropic-14-tests-hours,100 agents,swarm,line,Anthropic,Claude Fable 5.2,2.9,50.0,,published,"chart label ""100 agents: 50% 2.9"""
+anthropic-14-tests-hours,100 agents,swarm,line,Anthropic,Claude Fable 5.2,13.61,95.0,,published,"chart label ""100 agents: 95% 13.61"""
+anthropic-14-tests-hours,100 agents,swarm,line,Anthropic,Claude Fable 5.2,18.0,100.0,,published,"chart label ""100 agents: 100% 18"""
+metr-nanogpt,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,1.0,0.0226,,published,
+metr-nanogpt,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,2.0,0.0346,,published,
+metr-nanogpt,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,3.0,0.0393,,published,
+metr-nanogpt,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,4.0,0.0402,,published,
+metr-nanogpt,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,5.0,0.0408,,published,
+metr-nanogpt,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,5.0,0.0924,1,published,run 1
+metr-nanogpt,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,2.0,0.0709,1,published,run 1
+metr-nanogpt,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,1.0,0.0405,,published,
+metr-nanogpt,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,2.0,0.0522,,published,
+metr-nanogpt,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,3.0,0.0592,,published,
+metr-nanogpt,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,4.0,0.0654,,published,
+metr-nanogpt,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,5.0,0.0708,,published,
+metr-nanogpt,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,5.0,0.0953,1,published,run 1
+metr-nanogpt,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,2.0,0.039,1,published,run 1
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,1.0,0.1269,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,2.0,0.1432,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,3.0,0.1544,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,4.0,0.1633,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,5.0,0.1706,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,6.0,0.1767,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,7.0,0.1819,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,8.0,0.1864,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,9.0,0.1902,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,10.0,0.1935,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,11.0,0.1963,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,12.0,0.1988,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,13.0,0.201,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,14.0,0.2028,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,15.0,0.2045,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,16.0,0.2059,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,17.0,0.2072,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,18.0,0.2082,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,19.0,0.2092,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,20.0,0.2101,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,21.0,0.2108,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,22.0,0.2115,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,23.0,0.2121,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,24.0,0.2126,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,25.0,0.2131,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,26.0,0.2135,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,27.0,0.2139,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,28.0,0.2142,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,29.0,0.2145,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,30.0,0.2148,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,31.0,0.2151,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,32.0,0.2153,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,33.0,0.2155,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,34.0,0.2157,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,35.0,0.2159,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,36.0,0.2161,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,37.0,0.2163,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,38.0,0.2164,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,39.0,0.2166,,published,
+metr-reverse-conway,"Claude Fable 5.1, best of n independent",independent,line,Anthropic,Claude Fable 5.1,40.0,0.2167,,published,
+metr-reverse-conway,"Claude Fable 5.1, swarm",swarm,dots,Anthropic,Claude Fable 5.1,20.0,0.2341,1,published,run 1
+metr-reverse-conway,"Claude Fable 5.1, swarm",swarm,dots,Anthropic,Claude Fable 5.1,20.0,0.2249,1,published,run 2
+metr-reverse-conway,"Claude Fable 5.1, swarm",swarm,dots,Anthropic,Claude Fable 5.1,5.0,0.1687,1,published,run 1
+metr-reverse-conway,"Claude Fable 5.1, swarm",swarm,dots,Anthropic,Claude Fable 5.1,10.0,0.2205,1,published,run 1
+metr-reverse-conway,"Claude Fable 5.1, swarm",swarm,dots,Anthropic,Claude Fable 5.1,20.0,0.212,1,published,run 3
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,1.0,0.1737,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,2.0,0.19,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,3.0,0.1987,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,4.0,0.2044,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,5.0,0.2085,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,6.0,0.2118,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,7.0,0.2145,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,8.0,0.2168,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,9.0,0.2188,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,10.0,0.2205,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,11.0,0.2221,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,12.0,0.2235,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,13.0,0.2248,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,14.0,0.226,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,15.0,0.2271,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,16.0,0.2281,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,17.0,0.229,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,18.0,0.2299,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,19.0,0.2308,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,20.0,0.2316,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,21.0,0.2323,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,22.0,0.233,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,23.0,0.2337,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,24.0,0.2343,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,25.0,0.2349,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,26.0,0.2355,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,27.0,0.236,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,28.0,0.2365,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,29.0,0.2371,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,30.0,0.2375,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,31.0,0.238,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,32.0,0.2385,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,33.0,0.2389,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,34.0,0.2393,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,35.0,0.2397,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,36.0,0.2401,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,37.0,0.2405,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,38.0,0.2409,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,39.0,0.2413,,published,
+metr-reverse-conway,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,40.0,0.2416,,published,
+metr-reverse-conway,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,20.0,0.2142,1,published,run 1
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,1.0,0.1478,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,2.0,0.1637,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,3.0,0.1727,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,4.0,0.1788,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,5.0,0.1831,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,6.0,0.1862,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,7.0,0.1884,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,8.0,0.19,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,9.0,0.1912,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,10.0,0.1921,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,11.0,0.1929,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,12.0,0.1934,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,13.0,0.1939,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,14.0,0.1943,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,15.0,0.1947,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,16.0,0.1951,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,17.0,0.1954,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,18.0,0.1957,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,19.0,0.1959,,published,
+metr-reverse-conway,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,20.0,0.1962,,published,
+metr-reverse-conway,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,5.0,0.2242,1,published,run 1
+metr-reverse-conway,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,2.0,0.2265,1,published,run 1
+metr-reverse-conway,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,20.0,0.29,1,published,run 1
+metr-reverse-conway,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,10.0,0.245,1,published,run 1
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,1.0,0.0614,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,2.0,0.0709,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,3.0,0.0767,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,4.0,0.0808,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,5.0,0.084,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,6.0,0.0867,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,7.0,0.089,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,8.0,0.091,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,9.0,0.0927,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,10.0,0.0942,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,11.0,0.0956,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,12.0,0.0969,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,13.0,0.0981,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,14.0,0.0992,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,15.0,0.1003,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,16.0,0.1013,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,17.0,0.1023,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,18.0,0.1032,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,19.0,0.1041,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,20.0,0.105,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,21.0,0.1059,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,22.0,0.1067,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,23.0,0.1075,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,24.0,0.1083,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,25.0,0.1091,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,26.0,0.1099,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,27.0,0.1106,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,28.0,0.1114,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,29.0,0.1121,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,30.0,0.1129,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,31.0,0.1136,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,32.0,0.1143,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,33.0,0.115,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,34.0,0.1157,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,35.0,0.1163,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,36.0,0.117,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,37.0,0.1177,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,38.0,0.1184,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,39.0,0.119,,published,
+metr-reverse-conway,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,40.0,0.1197,,published,
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,20.0,0.1068,1,published,run 1
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,20.0,0.0674,1,published,run 2
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.1058,1,published,run 1
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,10.0,0.0985,1,published,run 1
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.0698,1,published,run 2
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,10.0,0.0714,1,published,run 2
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.0761,1,published,run 1
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.0624,1,published,run 2
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,40.0,0.0992,1,published,run 1
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,10.0,0.0946,1,published,run 3
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.0544,1,published,run 3
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,20.0,0.1407,1,published,run 3
+metr-reverse-conway,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.0765,1,published,run 3
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,1.0,0.0787,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,2.0,0.0963,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,3.0,0.1075,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,4.0,0.1155,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,5.0,0.1216,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,6.0,0.1264,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,7.0,0.1304,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,8.0,0.1338,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,9.0,0.1367,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,10.0,0.1392,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,11.0,0.1415,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,12.0,0.1435,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,13.0,0.1454,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,14.0,0.1471,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,15.0,0.1487,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,16.0,0.1503,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,17.0,0.1517,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,18.0,0.1531,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,19.0,0.1544,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,20.0,0.1557,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,21.0,0.1569,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,22.0,0.1581,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,23.0,0.1593,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,24.0,0.1604,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,25.0,0.1615,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,26.0,0.1626,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,27.0,0.1637,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,28.0,0.1647,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,29.0,0.1658,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,30.0,0.1668,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,31.0,0.1678,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,32.0,0.1688,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,33.0,0.1698,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,34.0,0.1708,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,35.0,0.1718,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,36.0,0.1727,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,37.0,0.1737,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,38.0,0.1746,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,39.0,0.1756,,published,
+metr-reverse-conway,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,40.0,0.1765,,published,
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,20.0,0.1017,1,published,run 1
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,20.0,0.195,1,published,run 2
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.1161,1,published,run 1
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,10.0,0.175,1,published,run 1
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.0959,1,published,run 1
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,10.0,0.1968,1,published,run 2
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.1684,1,published,run 2
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.1195,1,published,run 2
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,40.0,0.2158,1,published,run 1
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,10.0,0.1552,1,published,run 3
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,20.0,0.162,1,published,run 3
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.0759,1,published,run 3
+metr-reverse-conway,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.0667,1,published,run 3
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,1.0,0.666,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,2.0,0.7391,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,3.0,0.7813,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,4.0,0.8089,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,5.0,0.8286,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,6.0,0.843,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,7.0,0.8538,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,8.0,0.8616,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,9.0,0.867,,published,
+metr-slay-the-spire,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,10.0,0.8702,,published,
+metr-slay-the-spire,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,5.0,0.8175,1,published,run 1
+metr-slay-the-spire,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,2.0,0.7298,1,published,run 1
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,1.0,0.413,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,2.0,0.4359,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,3.0,0.4504,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,4.0,0.4607,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,5.0,0.4685,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,6.0,0.4748,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,7.0,0.48,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,8.0,0.4844,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,9.0,0.4881,,published,
+metr-slay-the-spire,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,10.0,0.4912,,published,
+metr-slay-the-spire,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,5.0,0.593,1,published,run 1
+metr-slay-the-spire,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,2.0,0.4947,1,published,run 1
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,1.0,0.2613,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,2.0,0.2819,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,3.0,0.2923,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,4.0,0.2992,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,5.0,0.3044,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,6.0,0.3087,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,7.0,0.3125,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,8.0,0.3158,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,9.0,0.3187,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,10.0,0.3214,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,11.0,0.3239,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,12.0,0.3263,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,13.0,0.3285,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,14.0,0.3306,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,15.0,0.3326,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,16.0,0.3346,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,17.0,0.3365,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,18.0,0.3384,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,19.0,0.3403,,published,
+metr-slay-the-spire,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,20.0,0.3421,,published,
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,20.0,0.2263,1,published,run 1
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,20.0,0.2596,1,published,run 2
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.386,1,published,run 1
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,20.0,0.2193,1,published,run 3
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,10.0,0.3842,1,published,run 1
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,10.0,0.4018,1,published,run 2
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.3158,1,published,run 1
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.3526,1,published,run 2
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.3281,1,published,run 2
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,10.0,0.3737,1,published,run 3
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.4088,1,published,run 3
+metr-slay-the-spire,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.3684,1,published,run 3
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,1.0,0.2284,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,2.0,0.2682,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,3.0,0.2806,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,4.0,0.2879,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,5.0,0.2931,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,6.0,0.2969,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,7.0,0.2997,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,8.0,0.3019,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,9.0,0.3036,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,10.0,0.3049,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,11.0,0.306,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,12.0,0.3068,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,13.0,0.3075,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,14.0,0.3081,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,15.0,0.3086,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,16.0,0.3091,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,17.0,0.3095,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,18.0,0.3098,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,19.0,0.3102,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,20.0,0.3105,,published,
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,10.0,0.2807,1,published,run 1
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,20.0,0.2789,1,published,run 1
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,10.0,0.3386,1,published,run 2
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,20.0,0.2596,1,published,run 2
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,20.0,0.2702,1,published,run 3
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,10.0,0.2579,1,published,run 3
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.3035,1,published,run 1
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.3579,1,published,run 1
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.2789,1,published,run 2
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.3228,1,published,run 3
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.2684,1,published,run 2
+metr-slay-the-spire,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.3719,1,published,run 3
+metr-minecraft,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,1.0,0.14,,published,
+metr-minecraft,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,2.0,0.1494,,published,
+metr-minecraft,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,3.0,0.1544,,published,
+metr-minecraft,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,4.0,0.1562,,published,
+metr-minecraft,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,5.0,0.1562,,published,
+metr-minecraft,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,5.0,0.0875,1,published,run 1
+metr-minecraft,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,2.0,0.1062,1,published,run 1
+metr-minecraft,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,1.0,0.1725,,published,
+metr-minecraft,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,2.0,0.185,,published,
+metr-minecraft,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,3.0,0.1925,,published,
+metr-minecraft,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,4.0,0.1975,,published,
+metr-minecraft,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,5.0,0.2,,published,
+metr-minecraft,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,5.0,0.1875,1,published,run 1
+metr-minecraft,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,2.0,0.175,1,published,run 1
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,1.0,0.0663,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,2.0,0.0781,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,3.0,0.0828,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,4.0,0.0857,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,5.0,0.0878,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,6.0,0.0896,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,7.0,0.091,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,8.0,0.0922,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,9.0,0.0931,,published,
+metr-minecraft,"GPT-6 Luna, best of n independent",independent,line,OpenAI,GPT-6 Luna,10.0,0.0938,,published,
+metr-minecraft,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.0125,1,published,run 1
+metr-minecraft,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.05,1,published,run 2
+metr-minecraft,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,2.0,0.025,1,published,run 3
+metr-minecraft,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.0187,1,published,run 1
+metr-minecraft,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.05,1,published,run 2
+metr-minecraft,"GPT-6 Luna, swarm",swarm,dots,OpenAI,GPT-6 Luna,5.0,0.0437,1,published,run 3
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,1.0,0.0512,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,2.0,0.0589,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,3.0,0.063,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,4.0,0.0661,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,5.0,0.0687,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,6.0,0.0712,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,7.0,0.0737,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,8.0,0.0762,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,9.0,0.0788,,published,
+metr-minecraft,"Claude Haiku 5.5, best of n independent",independent,line,Anthropic,Claude Haiku 5.5,10.0,0.0813,,published,
+metr-minecraft,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.0437,1,published,run 1
+metr-minecraft,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.0938,1,published,run 2
+metr-minecraft,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,2.0,0.0813,1,published,run 3
+metr-minecraft,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.0375,1,published,run 1
+metr-minecraft,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.0437,1,published,run 2
+metr-minecraft,"Claude Haiku 5.5, swarm",swarm,dots,Anthropic,Claude Haiku 5.5,5.0,0.0563,1,published,run 3
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,1.0,0.3083,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,2.0,0.4036,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,3.0,0.4513,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,4.0,0.4806,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,5.0,0.5007,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,6.0,0.5157,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,7.0,0.5273,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,8.0,0.5365,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,9.0,0.5442,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,10.0,0.5505,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,11.0,0.5559,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,12.0,0.5606,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,13.0,0.5646,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,14.0,0.5682,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,15.0,0.5714,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,16.0,0.5742,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,17.0,0.5768,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,18.0,0.5791,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,19.0,0.5812,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,20.0,0.5832,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,21.0,0.585,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,22.0,0.5867,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,23.0,0.5883,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,24.0,0.5897,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,25.0,0.5911,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,26.0,0.5924,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,27.0,0.5936,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,28.0,0.5948,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,29.0,0.5959,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,30.0,0.5969,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,31.0,0.5979,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,32.0,0.5988,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,33.0,0.5997,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,34.0,0.6006,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,35.0,0.6014,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,36.0,0.6021,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,37.0,0.6029,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,38.0,0.6036,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,39.0,0.6043,,published,
+metr-train-a-program,"GPT-6 Astra, best of n independent",independent,line,OpenAI,GPT-6 Astra,40.0,0.605,,published,
+metr-train-a-program,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,40.0,0.0185,1,published,run 1
+metr-train-a-program,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,20.0,0.1808,1,published,run 1
+metr-train-a-program,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,10.0,0.573,1,published,run 1
+metr-train-a-program,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,5.0,0.3403,1,published,run 1
+metr-train-a-program,"GPT-6 Astra, swarm",swarm,dots,OpenAI,GPT-6 Astra,2.0,0.5482,1,published,run 1
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,1.0,0.2979,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,2.0,0.371,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,3.0,0.405,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,4.0,0.4252,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,5.0,0.4386,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,6.0,0.4483,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,7.0,0.4556,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,8.0,0.4614,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,9.0,0.4662,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,10.0,0.4703,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,11.0,0.4738,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,12.0,0.4769,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,13.0,0.4797,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,14.0,0.4822,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,15.0,0.4845,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,16.0,0.4867,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,17.0,0.4886,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,18.0,0.4905,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,19.0,0.4922,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,20.0,0.4939,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,21.0,0.4954,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,22.0,0.4969,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,23.0,0.4983,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,24.0,0.4997,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,25.0,0.501,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,26.0,0.5022,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,27.0,0.5034,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,28.0,0.5046,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,29.0,0.5057,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,30.0,0.5068,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,31.0,0.5078,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,32.0,0.5088,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,33.0,0.5098,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,34.0,0.5108,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,35.0,0.5117,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,36.0,0.5126,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,37.0,0.5134,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,38.0,0.5143,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,39.0,0.5151,,published,
+metr-train-a-program,"Claude Opus 5.5, best of n independent",independent,line,Anthropic,Claude Opus 5.5,40.0,0.5158,,published,
+metr-train-a-program,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,10.0,0.3083,1,published,run 1
+metr-train-a-program,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,5.0,0.2878,1,published,run 1
+metr-train-a-program,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,20.0,0.083,1,published,run 1
+metr-train-a-program,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,40.0,0.1164,1,published,run 1
+metr-train-a-program,"Claude Opus 5.5, swarm",swarm,dots,Anthropic,Claude Opus 5.5,2.0,0.4984,1,published,run 1
+openai-gpt56-browsecomp,1 agent,single,line,OpenAI,GPT-5.6 Sol,0.2665,0.6904,,published,reasoning effort low
+openai-gpt56-browsecomp,1 agent,single,line,OpenAI,GPT-5.6 Sol,1.1449,0.846,,published,reasoning effort medium
+openai-gpt56-browsecomp,1 agent,single,line,OpenAI,GPT-5.6 Sol,2.0433,0.8823,,published,reasoning effort high
+openai-gpt56-browsecomp,1 agent,single,line,OpenAI,GPT-5.6 Sol,2.6977,0.8942,,published,reasoning effort xhigh
+openai-gpt56-browsecomp,1 agent,single,line,OpenAI,GPT-5.6 Sol,4.1537,0.9084,,published,reasoning effort max
+openai-gpt56-browsecomp,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,1.109,0.8175,,published,reasoning effort low
+openai-gpt56-browsecomp,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,2.7444,0.8918,,published,reasoning effort medium
+openai-gpt56-browsecomp,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,5.0429,0.9076,,published,reasoning effort high
+openai-gpt56-browsecomp,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,6.9842,0.9115,,published,reasoning effort xhigh
+openai-gpt56-browsecomp,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,12.1733,0.9218,,published,reasoning effort max
+openai-gpt56-browsecomp,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,3.2479,0.8641,,published,reasoning effort low
+openai-gpt56-browsecomp,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,7.5437,0.9107,,published,reasoning effort medium
+openai-gpt56-browsecomp,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,13.424,0.9218,,published,reasoning effort high
+openai-gpt56-browsecomp,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,18.4137,0.9336,,published,reasoning effort xhigh
+openai-gpt56-browsecomp,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,30.7499,0.9329,,published,reasoning effort max
+openai-gpt56-sec-bench-pro,1 agent,single,line,OpenAI,GPT-5.6 Sol,0.4558,0.1708,,published,reasoning effort low
+openai-gpt56-sec-bench-pro,1 agent,single,line,OpenAI,GPT-5.6 Sol,2.0921,0.373,,published,reasoning effort medium
+openai-gpt56-sec-bench-pro,1 agent,single,line,OpenAI,GPT-5.6 Sol,4.7706,0.5314,,published,reasoning effort high
+openai-gpt56-sec-bench-pro,1 agent,single,line,OpenAI,GPT-5.6 Sol,10.5945,0.6407,,published,reasoning effort xhigh
+openai-gpt56-sec-bench-pro,1 agent,single,line,OpenAI,GPT-5.6 Sol,15.4674,0.7145,,published,reasoning effort max
+openai-gpt56-sec-bench-pro,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,1.0976,0.2036,,published,reasoning effort low
+openai-gpt56-sec-bench-pro,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,3.5578,0.3893,,published,reasoning effort medium
+openai-gpt56-sec-bench-pro,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,8.0507,0.5014,,published,reasoning effort high
+openai-gpt56-sec-bench-pro,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,15.9832,0.653,,published,reasoning effort xhigh
+openai-gpt56-sec-bench-pro,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,32.4135,0.7432,,published,reasoning effort max
+openai-gpt56-sec-bench-pro,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,1.7183,0.224,,published,reasoning effort low
+openai-gpt56-sec-bench-pro,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,7.9014,0.4563,,published,reasoning effort medium
+openai-gpt56-sec-bench-pro,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,20.8414,0.6148,,published,reasoning effort high
+openai-gpt56-sec-bench-pro,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,35.8717,0.6667,,published,reasoning effort xhigh
+openai-gpt56-sec-bench-pro,16 agents,swarm,line,OpenAI,GPT-5.6 Sol,65.8577,0.7623,,published,reasoning effort max
+openai-gpt56-terminal-bench-2-1,1 agent,single,line,OpenAI,GPT-5.6 Sol,0.6629,0.764,,published,reasoning effort low
+openai-gpt56-terminal-bench-2-1,1 agent,single,line,OpenAI,GPT-5.6 Sol,0.8932,0.818,,published,reasoning effort medium
+openai-gpt56-terminal-bench-2-1,1 agent,single,line,OpenAI,GPT-5.6 Sol,1.0931,0.8472,,published,reasoning effort high
+openai-gpt56-terminal-bench-2-1,1 agent,single,line,OpenAI,GPT-5.6 Sol,1.3311,0.8494,,published,reasoning effort xhigh
+openai-gpt56-terminal-bench-2-1,1 agent,single,line,OpenAI,GPT-5.6 Sol,1.7201,0.8876,,published,reasoning effort max
+openai-gpt56-terminal-bench-2-1,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,1.4402,0.7978,,published,reasoning effort low
+openai-gpt56-terminal-bench-2-1,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,2.229,0.8539,,published,reasoning effort medium
+openai-gpt56-terminal-bench-2-1,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,2.9181,0.8674,,published,reasoning effort high
+openai-gpt56-terminal-bench-2-1,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,3.6404,0.8921,,published,reasoning effort xhigh
+openai-gpt56-terminal-bench-2-1,4 agents,swarm,line,OpenAI,GPT-5.6 Sol,5.1408,0.9191,,published,reasoning effort max
+paradigm3-gitzig-team-size,Claude Opus 5.5,single,line,Anthropic,Claude Opus 5.5,1.0,52.0209,3,derived,
+paradigm3-gitzig-team-size,Claude Opus 5.5,swarm,line,Anthropic,Claude Opus 5.5,2.0,48.6858,3,derived,
+paradigm3-gitzig-team-size,Claude Opus 5.5,swarm,line,Anthropic,Claude Opus 5.5,4.0,46.5597,3,derived,
+paradigm3-gitzig-team-size,Claude Opus 5.5,swarm,line,Anthropic,Claude Opus 5.5,8.0,43.1923,3,derived,
+paradigm3-gitzig-team-size,Claude Sonnet 5.5,single,line,Anthropic,Claude Sonnet 5.5,1.0,41.7159,3,derived,
+paradigm3-gitzig-team-size,Claude Sonnet 5.5,swarm,line,Anthropic,Claude Sonnet 5.5,2.0,42.2094,3,derived,
+paradigm3-gitzig-team-size,Claude Sonnet 5.5,swarm,line,Anthropic,Claude Sonnet 5.5,4.0,36.892,3,derived,
+paradigm3-gitzig-team-size,Claude Sonnet 5.5,swarm,line,Anthropic,Claude Sonnet 5.5,8.0,31.9666,3,derived,
+paradigm3-gitzig-team-size,GPT-6.1 Sol,single,line,OpenAI,GPT-6.1 Sol,1.0,53.27,10,derived,
+paradigm3-gitzig-team-size,GPT-6.1 Sol,swarm,line,OpenAI,GPT-6.1 Sol,2.0,54.3111,10,derived,
+paradigm3-gitzig-team-size,GPT-6.1 Sol,swarm,line,OpenAI,GPT-6.1 Sol,4.0,53.11,10,derived,
+paradigm3-gitzig-team-size,GPT-6.1 Sol,swarm,line,OpenAI,GPT-6.1 Sol,8.0,55.018,10,derived,
+paradigm3-gitzig-team-size,GPT-6.1 Terra,single,line,OpenAI,GPT-6.1 Terra,1.0,16.5209,3,derived,
+paradigm3-gitzig-team-size,GPT-6.1 Terra,swarm,line,OpenAI,GPT-6.1 Terra,2.0,16.2668,3,derived,
+paradigm3-gitzig-team-size,GPT-6.1 Terra,swarm,line,OpenAI,GPT-6.1 Terra,4.0,15.4201,3,derived,
+paradigm3-gitzig-team-size,GPT-6.1 Terra,swarm,line,OpenAI,GPT-6.1 Terra,8.0,17.8397,3,derived,
+paradigm3-gitzig-terra-32m,GPT-6.1 Terra,single,line,OpenAI,GPT-6.1 Terra,1.0,26.5729,10,derived,
+paradigm3-gitzig-terra-32m,GPT-6.1 Terra,swarm,line,OpenAI,GPT-6.1 Terra,2.0,29.0633,10,derived,
+paradigm3-gitzig-terra-32m,GPT-6.1 Terra,swarm,line,OpenAI,GPT-6.1 Terra,4.0,25.3575,10,derived,
+paradigm3-gitzig-terra-32m,GPT-6.1 Terra,swarm,line,OpenAI,GPT-6.1 Terra,8.0,32.0,10,derived,
+paradigm3-gitzig-terra-32m,GPT-6.1 Terra,swarm,line,OpenAI,GPT-6.1 Terra,16.0,33.2978,5,derived,
+paradigm3-gitzig-terra-32m,GPT-6.1 Terra,swarm,line,OpenAI,GPT-6.1 Terra,32.0,23.1978,5,derived,
+paradigm3-gitzig-budget,"Claude Opus 5.5, single agent",single,line,Anthropic,Claude Opus 5.5,2.0,28.3679,3,derived,
+paradigm3-gitzig-budget,"Claude Opus 5.5, single agent",single,line,Anthropic,Claude Opus 5.5,8.0,52.0209,3,derived,
+paradigm3-gitzig-budget,"Claude Opus 5.5, single agent",single,line,Anthropic,Claude Opus 5.5,32.0,98.5396,2,derived,
+paradigm3-gitzig-budget,"Claude Opus 5.5, team of 8",swarm,line,Anthropic,Claude Opus 5.5,8.0,43.1923,3,derived,
+paradigm3-gitzig-budget,"Claude Opus 5.5, team of 8",swarm,line,Anthropic,Claude Opus 5.5,32.0,90.9537,2,derived,
+paradigm3-gitzig-budget,"Claude Sonnet 5.5, single agent",single,line,Anthropic,Claude Sonnet 5.5,2.0,17.6356,3,derived,
+paradigm3-gitzig-budget,"Claude Sonnet 5.5, single agent",single,line,Anthropic,Claude Sonnet 5.5,8.0,41.7159,3,derived,
+paradigm3-gitzig-budget,"Claude Sonnet 5.5, team of 8",swarm,line,Anthropic,Claude Sonnet 5.5,8.0,31.9666,3,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Sol, single agent",single,line,OpenAI,GPT-6.1 Sol,2.0,31.7282,3,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Sol, single agent",single,line,OpenAI,GPT-6.1 Sol,8.0,53.27,10,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Sol, single agent",single,line,OpenAI,GPT-6.1 Sol,32.0,83.6688,10,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Sol, team of 8",swarm,line,OpenAI,GPT-6.1 Sol,8.0,55.018,10,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Sol, team of 8",swarm,line,OpenAI,GPT-6.1 Sol,32.0,93.1686,10,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Terra, single agent",single,line,OpenAI,GPT-6.1 Terra,2.0,9.5075,3,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Terra, single agent",single,line,OpenAI,GPT-6.1 Terra,8.0,16.5209,3,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Terra, single agent",single,line,OpenAI,GPT-6.1 Terra,32.0,26.5729,10,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Terra, team of 8",swarm,line,OpenAI,GPT-6.1 Terra,2.0,8.4102,3,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Terra, team of 8",swarm,line,OpenAI,GPT-6.1 Terra,8.0,17.8397,3,derived,
+paradigm3-gitzig-budget,"GPT-6.1 Terra, team of 8",swarm,line,OpenAI,GPT-6.1 Terra,32.0,32.0,10,derived,
+park-arc-agi-3,Communicating team (team@k),swarm,line,Anthropic,Claude Sonnet 4.6,3.0,4.6,,published,"Table 1; Table 2 row (Solved) 0: ""Communicating team@k 4.6% (k=3), 8.0% (k=5)"""
+park-arc-agi-3,Communicating team (team@k),swarm,line,Anthropic,Claude Sonnet 4.6,5.0,8.0,,published,"Table 1; Table 2 row (Solved) 0: ""Communicating team@k 4.6% (k=3), 8.0% (k=5)"""
+park-arc-agi-3,Best of k independent agents (best@k),independent,line,Anthropic,Claude Sonnet 4.6,3.0,1.4,,published,"Table 1; Table 2 row (Solved) 0: ""Independent best@k 1.4% (k=3), 2.2% (k=5)"""
+park-arc-agi-3,Best of k independent agents (best@k),independent,line,Anthropic,Claude Sonnet 4.6,5.0,2.2,,published,"Table 1; Table 2 row (Solved) 0: ""Independent best@k 1.4% (k=3), 2.2% (k=5)"""
+park-arc-agi-3,Best of k independent agents (best@k),independent,line,Anthropic,Claude Sonnet 4.6,13.0,4.7,,published,"Table 2, columns team@3 best@3 best@13 team@5 best@5 best@33: ""(Solved) 0 4.6 1.4 4.7 8.0 2.2 8.1"""
+park-arc-agi-3,Best of k independent agents (best@k),independent,line,Anthropic,Claude Sonnet 4.6,33.0,8.1,,published,"Table 2, columns team@3 best@3 best@13 team@5 best@5 best@33: ""(Solved) 0 4.6 1.4 4.7 8.0 2.2 8.1"""

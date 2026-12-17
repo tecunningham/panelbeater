@@ -37,6 +37,8 @@ SRC_YAML = SRC_DIR / "benchmark_results_1_1.yaml"
 SRC_Q4 = SRC_DIR / "q4_2026"
 SRC_CD = SRC_DIR / "cross_domain" / "all_data.csv"
 SRC_AISI_PNG = SRC_DIR / "aisi_cyber_horizon_2026_05.png"
+SRC_LYPTUS = SRC_DIR / "lyptus" / "model_summaries_human_2M.csv"
+SRC_BARRY = SRC_DIR / "lesswrong_barry_math_horizons.json"
 
 MODEL_CLEAN = {
     "gpt2": ("GPT-2", "OpenAI"),
@@ -449,9 +451,9 @@ def build(out_dir: Path) -> None:
                         "ci_low_min": fmt(r.get("horizon_minutes_low_95")),
                         "ci_high_min": fmt(r.get("horizon_minutes_high_95")),
                         "is_frontier": "true",
-                        "source_name": "OpenAI / METR Q4 2026",
+                        "source_name": "OpenAI (horizon fitted by METR, Q4 2026 Update)",
                         "source_url": q4_url,
-                        "note": "Zero-intervention task success horizon across OpenAI researchers",
+                        "note": "Zero-intervention success on tasks OpenAI researchers chose to delegate; task pool not held constant across months",
                     }
                 )
     all_h.extend(mark_frontier(hi_cost_rows, preserve_existing=True))
@@ -507,6 +509,59 @@ def build(out_dir: Path) -> None:
                 }
             )
         all_h.extend(mark_frontier(seq, preserve_existing=False))
+
+    # 2g. Lyptus Research offensive-cyber horizons (p50 and p80), 291 tasks, 2M-token budget
+    lyptus_url = "https://lyptusresearch.org/research/offensive-cyber-time-horizons"
+    lyptus_labs = {
+        "Claude 3 Opus": "Anthropic", "Opus 4": "Anthropic", "Opus 4.6": "Anthropic", "Sonnet 4.6": "Anthropic",
+        "Gemini 2.5 Pro": "Google DeepMind", "DeepSeek V3.1": "DeepSeek", "GLM-5": "Zhipu AI",
+    }
+    lyptus_raw = list(csv.DictReader(SRC_LYPTUS.open(encoding="utf-8")))
+    for key, rel in (("p50", "50%"), ("p80", "80%")):
+        seq = [
+            {
+                "metric_id": f"lyptus_cyber_{key}",
+                "metric_name": f"Lyptus Offensive Cyber ({key})",
+                "group": "frontier",
+                "reliability": rel,
+                "domain": "Offensive Cyber (7 Benchmarks)",
+                "model": r["agent"],
+                "lab": lyptus_labs.get(r["agent"], "OpenAI"),
+                "date": r["release_date"],
+                "horizon_min": fmt(r[key]),
+                "ci_low_min": fmt(r[f"{key}q0.025"]),
+                "ci_high_min": fmt(r[f"{key}q0.975"]),
+                "is_frontier": "false",
+                "source_name": "Lyptus Research (2026)",
+                "source_url": lyptus_url,
+                "note": f"{r['n_tasks']} tasks from 7 cyber benchmarks; 2M-token budget, one run per task",
+            }
+            for r in lyptus_raw
+        ]
+        all_h.extend(mark_frontier(seq, preserve_existing=False))
+
+    # 2h. Maths benchmark horizons listed in a LessWrong comment (Alexander Barry)
+    barry = json.loads(SRC_BARRY.read_text(encoding="utf-8"))
+    all_h.extend(
+        {
+            "metric_id": "math_benchmarks_barry",
+            "metric_name": "Maths Benchmarks at 50% (Barry estimate)",
+            "group": "cross_domain",
+            "reliability": "50%",
+            "domain": "Maths (Word Problems to Research Level)",
+            "model": f"{pt['benchmark']}{' · ' + pt['model'] if pt['model'] else ''}",
+            "lab": infer_lab(pt["model"]) if pt["model"] else "Other",
+            "date": pt["date"],
+            "horizon_min": fmt(pt["horizon_minutes"]),
+            "ci_low_min": "",
+            "ci_high_min": "",
+            "is_frontier": "true",
+            "source_name": "Alexander Barry (LessWrong comment)",
+            "source_url": barry["url"],
+            "note": f"Date the best model first reached 50% on {pt['benchmark']}; human time as written: {pt['as_written']}",
+        }
+        for pt in barry["points"]
+    )
 
     h_fields = [
         "metric_id", "metric_name", "group", "reliability", "domain",

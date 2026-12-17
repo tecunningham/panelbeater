@@ -9,6 +9,20 @@
   "as_of": "2026-12-13",
   "source_name": "OpenAI (Nov 2026), Anthropic (Dec 2026), Microsoft AI, UncheatableEval (Oct 2026), METR tom-dashboard",
   "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+  "sources": [
+    {
+      "name": "OpenAI and Microsoft AI series (via METR tom-dashboard)",
+      "url": "https://metr.github.io/tom-dashboard/#overview"
+    },
+    {
+      "name": "Anthropic (Dec 2026)",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+      "name": "UncheatableEval (Oct 2026)",
+      "url": "https://huggingface.co/spaces/Jellyfish042/UncheatableEval"
+    }
+  ],
   "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic / Jared Kaplan (2026-12-04) Measuring model capabilities for pacing the frontier; Mustafa Suleyman / Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); METR (2026-11-24).",
   "license": "Public research compilation",
   "method": "Deterministic offline parse of three distinct, non-pooled primary sources: (1) OpenAI codebase log-perplexity + Microsoft MAI on the identical eval/tokenizer (perplexity.json), (2) Anthropic's 22 released & internal models on Anthropic's own codebase plus paired AECI scores (anthropic_pacing.html), and (3) 48 open-weight base models (1B–36B, 2023–2026) evaluated in tokenizer-invariant bits-per-byte on identical freshly published Oct 2026 texts across 15 domains (UncheatableEval 2026-10).",

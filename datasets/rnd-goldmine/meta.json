@@ -9,6 +9,214 @@
   "as_of": "2026-12-14",
   "source_name": "Bloom et al. (2020) AER Replication, Santa Fe PCDB, SEC EDGAR, Epoch AI, NCBI PubMed, NHGRI, official-stockfish, and Our World in Data / IRENA / Way (2026)",
   "source_url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+  "sources": [
+    {
+      "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+      "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+    },
+    {
+      "name": "Santa Fe Performance Curve Database",
+      "url": "https://github.com/noanabeshima/performance-curve-database"
+    },
+    {
+      "name": "SEC EDGAR",
+      "url": "https://www.sec.gov/edgar/search/"
+    },
+    {
+      "name": "Epoch AI ML Hardware dataset",
+      "url": "https://epoch.ai/data/ml_hardware.csv"
+    },
+    {
+      "name": "NCBI PubMed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "name": "NHGRI (via Our World in Data)",
+      "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome"
+    },
+    {
+      "name": "official-stockfish",
+      "url": "https://github.com/official-stockfish/Stockfish"
+    },
+    {
+      "name": "Our World in Data / IRENA / Way (2026)",
+      "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity"
+    }
+  ],
+  "series_sources": {
+    "Moore's law": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "Corn yields": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "Cotton yields": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "Soybeans yields": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "Wheat yields": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "Heart disease mortality": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "Cancer mortality": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "New molecular entities": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "US TFP": [
+      {
+        "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "AI / GPU hardware": [
+      {
+        "name": "Epoch AI ML Hardware dataset",
+        "url": "https://epoch.ai/data/ml_hardware.csv"
+      },
+      {
+        "name": "NVIDIA 10-K R&D (SEC EDGAR)",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K"
+      },
+      {
+        "name": "AMD 10-K R&D (SEC EDGAR)",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-K"
+      },
+      {
+        "name": "Intel 10-K R&D (SEC EDGAR)",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000050863&type=10-K"
+      },
+      {
+        "name": "scientist wage deflator: Bloom et al. (2020) replication package",
+        "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+      }
+    ],
+    "DNA sequencing": [
+      {
+        "name": "NHGRI cost per genome (via Our World in Data)",
+        "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome"
+      },
+      {
+        "name": "PubMed publication counts (NCBI E-utilities)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/"
+      }
+    ],
+    "Stockfish chess engine": [
+      {
+        "name": "nextchessmove.com development-build Elo",
+        "url": "https://nextchessmove.com/dev-builds"
+      },
+      {
+        "name": "official-stockfish/Stockfish commit history",
+        "url": "https://github.com/official-stockfish/Stockfish"
+      }
+    ],
+    "Transistors": [
+      {
+        "name": "Santa Fe Performance Curve Database: Transistor.json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Transistor.json"
+      }
+    ],
+    "DRAM": [
+      {
+        "name": "Santa Fe Performance Curve Database: DRAM.json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/DRAM.json"
+      }
+    ],
+    "Hard disk drives": [
+      {
+        "name": "Santa Fe Performance Curve Database: Hard_Disk_Drive.json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Hard_Disk_Drive.json"
+      }
+    ],
+    "Solar PV": [
+      {
+        "name": "Santa Fe Performance Curve Database: Photovoltaics.json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Photovoltaics.json"
+      }
+    ],
+    "Laser diodes": [
+      {
+        "name": "Santa Fe Performance Curve Database: Laser_Diode.json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Laser_Diode.json"
+      }
+    ],
+    "Low-density polyethylene": [
+      {
+        "name": "Santa Fe Performance Curve Database: Low_Density_Polyethylene.json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Low_Density_Polyethylene.json"
+      }
+    ],
+    "Ford Model-T": [
+      {
+        "name": "Santa Fe Performance Curve Database: Ford_Model-T.json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Ford_Model-T.json"
+      }
+    ],
+    "Primary aluminum": [
+      {
+        "name": "Santa Fe Performance Curve Database: Primary_Aluminum.json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Primary_Aluminum.json"
+      }
+    ],
+    "Wind turbines (Denmark)": [
+      {
+        "name": "Santa Fe Performance Curve Database: Wind_Turbine_(Denmark).json",
+        "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Wind_Turbine_%28Denmark%29.json"
+      }
+    ],
+    "Solar PV modules (1975–2025)": [
+      {
+        "name": "Our World in Data: solar PV prices vs cumulative capacity (Nemet; Farmer & Lafond; IRENA)",
+        "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity"
+      }
+    ],
+    "Lithium-ion battery cells": [
+      {
+        "name": "Our World in Data: battery price vs cumulative production (Way; Ziegler & Trancik)",
+        "url": "https://ourworldindata.org/grapher/battery-price-vs-cumulative-production"
+      }
+    ],
+    "Global onshore wind (2000–2025)": [
+      {
+        "name": "Our World in Data / IRENA: levelized cost of energy",
+        "url": "https://ourworldindata.org/grapher/levelized-cost-of-energy"
+      },
+      {
+        "name": "Our World in Data / IRENA: cumulative installed wind capacity",
+        "url": "https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts"
+      }
+    ]
+  },
   "citation": "Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), 'Are Ideas Getting Harder to Find?', AER; Nagy, Farmer, Bui & Trancik (2013), Santa Fe Performance Curve Database; SEC EDGAR 10-K XBRL (NVIDIA, AMD, Intel); Epoch AI ML Hardware (2026); NCBI PubMed & NHGRI (2022); official-stockfish/Stockfish & NCM Elo; OWID / IRENA (2025, 2026) / Nemet (2009) / Farmer & Lafond (2016) / Way (2026, based on Ziegler & Trancik 2021, BNEF, Avicenne Energy).",
   "license": "Academic replication package / CC BY 4.0 (OWID, Epoch AI) / Public domain (SEC EDGAR, NCBI, NHGRI)",
   "method": "Rebuilt deterministically offline from 31 archived primary sources: 9 Bloom et al. (2020) MATLAB scripts, 9 Santa Fe PCDB JSONs, and 13 modern primary files under sources/modern/. Perpetual-inventory pre-sample R&D stock R_0/g (first-decade growth floored at 2%) is used for all ongoing industries, while Stockfish uses exact zero pre-sample stock from repository inception (2008). AI / GPU hardware combines wage-deflated NVIDIA+AMD+Intel SEC 10-K R&D against Epoch AI frontier ML OP/s per Watt; DNA sequencing pairs PubMed sequencing publications against inverted NHGRI cost per human genome; Stockfish pairs cumulative git commits against fixed-hardware win-odds multiplier 10^(ΔElo/400). Modern Wright curves pair OWID/IRENA/Way global cumulative capacity or production against inverse real unit price or LCOE.",

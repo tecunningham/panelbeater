@@ -1,4 +1,6 @@
 import { renderForecastErrorTab } from "./forecast-error.js";
+import { renderPredictionErrorTab } from "./prediction-error.js";
+import { renderLabRdTab } from "./lab-rd.js";
 import * as Plot from "@observablehq/plot";
 import {
   checkboxControl,
@@ -498,6 +500,393 @@ function renderUnifiedFacetPlot({
   });
 }
 
+/**
+ * Stock -> flow for cumulative "counts" series: first differences on the series' own
+ * reporting grid (quarterly or monthly, inferred from the median spacing). Periods the
+ * source skipped because nothing was added become explicit zeros, and a short final
+ * period (data cut mid-quarter / mid-month) is flagged `partial` so it is never read as a drop.
+ */
+function computeDiscoveryFlows(pts) {
+  const sorted = [...pts].filter((p) => Number.isFinite(p.year) && Number.isFinite(p.value)).sort((a, b) => a.year - b.year);
+  if (sorted.length < 3) return { flows: [], step: NaN, unit: "period" };
+  const gaps = sorted.slice(1).map((p, i) => p.year - sorted[i].year).sort((a, b) => a - b);
+  const step = gaps[Math.floor(gaps.length / 2)];
+  const unit = Math.abs(step - 0.25) < 0.03 ? "quarter" : Math.abs(step - 1 / 12) < 0.01 ? "month" : Math.abs(step - 1) < 0.1 ? "year" : "period";
+  const flows = [];
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = sorted[i - 1];
+    const cur = sorted[i];
+    const gap = cur.year - prev.year;
+    const n = Math.round(gap / step);
+    for (let k = 1; k < n; k++) {
+      const y = prev.year + k * step;
+      flows.push({ ...cur, year: y, date: fmtYearDecLabel(y), value: 0, cum: prev.value, partial: false });
+    }
+    flows.push({
+      ...cur,
+      date: cur.date || fmtYearDecLabel(cur.year),
+      value: cur.value - prev.value,
+      cum: cur.value,
+      partial: i === sorted.length - 1 && gap < step * 0.9,
+    });
+  }
+  return { flows, step, unit };
+}
+
+/** "NVD-published CVEs: cumulative" -> "NVD-published CVEs: per quarter" etc. */
+function flowTitle(title, unit) {
+  const t = title.replace(/\bcumulative\s*/i, "").replace(/[:\s]+$/, "");
+  return /:/.test(t) ? `${t} per ${unit}` : `${t}: per ${unit}`;
+}
+function flowYLabel(ylabel, unit) {
+  const base = (ylabel || "Count").replace(/\s+to date$/i, "");
+  return `${base} per ${unit}`;
+}
+
+function makeDiscoveryFlowCard(smeta, pts, tabId) {
+  const primarySub = pts[0]?.subseries || "primary";
+  const { flows, unit } = computeDiscoveryFlows(pts.filter((p) => p.subseries === primarySub && p.status !== "unconfirmed"));
+  const complete = flows.filter((f) => !f.partial);
+  const partial = flows.filter((f) => f.partial);
+  const lastFull = complete[complete.length - 1];
+  const cardTitle = flowTitle(smeta.title, unit);
+  const yLab = flowYLabel(smeta.ylabel, unit);
+  const tipFor = (f) =>
+    `${cardTitle}\n${unit[0].toUpperCase()}${unit.slice(1)} to ${f.date}${f.partial ? " (partial, still filling)" : ""}\n${yLab}: +${fmtCompactVal(f.value)}\nCumulative: ${fmtCompactVal(f.cum)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`;
+  return renderFacetCard({
+    title: cardTitle,
+    subtitle: `New events per ${unit} (first difference of the cumulative count)`,
+    badge: lastFull ? `+${fmtCompactVal(lastFull.value)} / ${unit}` : "live",
+    badgeTone: "live",
+    footerLeft: partial.length ? `flow per ${unit} · hollow = partial ${unit}` : `flow per ${unit}`,
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", tabId, { series: smeta.slug, view: "flow" }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: complete.map((f) => ({ x: f.year, y: f.value, tip: tipFor(f) })),
+        unconfirmedPoints: partial.map((f) => ({ x: f.year, y: f.value, unconfirmed: true, tip: tipFor(f) })),
+        isDate: false,
+        curveType: "linear",
+        yDomain: [0, Math.max(1, ...flows.map((f) => f.value)) * 1.05],
+      }),
+  });
+}
+
+/* ------------------------------------------------------------------------
+ * Cyber severity split (/datasets/cyber-severity/): the same seven ledgers
+ * counted per period and severity level. `sev` URL param: split | critical |
+ * high | medium | low (absent = all severities, the original series).
+ * ---------------------------------------------------------------------- */
+const SEV_LEVELS = ["Critical", "High", "Medium", "Low", "Unrated"];
+// Deliberately no red: crimson is reserved for the 2026+ highlight.
+const SEV_COLORS = { Critical: "#6d28d9", High: "#c2410c", Medium: "#ca8a04", Low: "#0f766e", Unrated: "#94a3b8" };
+const SEV_OPTIONS = [
+  { value: "all", label: "All" },
+  { value: "split", label: "By level" },
+  { value: "critical", label: "Critical" },
+  { value: "high", label: "High" },
+  { value: "medium", label: "Medium" },
+  { value: "low", label: "Low" },
+];
+function parseSev(v) {
+  return ["split", "critical", "high", "medium", "low"].includes(v) ? v : "all";
+}
+function sevLevelName(sel) {
+  return sel[0].toUpperCase() + sel.slice(1);
+}
+
+let cachedCyberSeverity = null;
+async function loadCyberSeverity() {
+  if (cachedCyberSeverity) return cachedCyberSeverity;
+  const [meta, infoRows, rows] = await Promise.all([
+    getMeta("cyber-severity"),
+    loadCsv("cyber-severity", "series.csv"),
+    loadCsv("cyber-severity", "data.csv", (r) => ({
+      slug: r.slug,
+      period: r.period,
+      year: Number(r.year_dec),
+      partial: r.partial === "yes",
+      severity: r.severity,
+      count: Number(r.count),
+    })),
+  ]);
+  const bySlug = new Map();
+  for (const info of infoRows) {
+    bySlug.set(info.slug, { info, unit: info.unit, levels: info.levels.split("|").filter(Boolean), byLevel: new Map() });
+  }
+  for (const r of rows) {
+    const sv = bySlug.get(r.slug);
+    if (!sv) continue;
+    if (!sv.byLevel.has(r.severity)) sv.byLevel.set(r.severity, []);
+    const arr = sv.byLevel.get(r.severity);
+    const prevCum = arr.length ? arr[arr.length - 1].cum : 0;
+    arr.push({ year: r.year, date: r.period, value: r.count, cum: prevCum + r.count, partial: r.partial, level: r.severity });
+  }
+  cachedCyberSeverity = { meta, bySlug };
+  return cachedCyberSeverity;
+}
+
+function sevSeriesTitle(sv, view) {
+  return `${sv.info.title}: ${view === "flow" ? `per ${sv.unit}` : "cumulative"}`;
+}
+
+/** Each level rebased so its 2025 level = 100 (flow: mean 2025 period; stock: end-2025 cumulative). */
+function sevIndexBase(pts, view) {
+  const y25 = pts.filter((p) => p.date.startsWith("2025"));
+  if (!y25.length) return NaN;
+  const base = view === "flow" ? y25.reduce((a, p) => a + p.value, 0) / y25.length : y25[y25.length - 1].cum;
+  return base > 0 ? base : NaN;
+}
+
+/** One line per severity level, shared by the compact cards and the zoomed view. */
+function renderSeverityPlot({ width, compact = false, sv, levels, view, indexed = false }) {
+  const theme = getPlotTheme();
+  const isFlow = view === "flow";
+  const unitCap = sv.unit[0].toUpperCase() + sv.unit.slice(1);
+  const series = [];
+  for (const lv of levels) {
+    const raw = sv.byLevel.get(lv) || [];
+    const base = indexed ? sevIndexBase(raw, view) : 1;
+    if (!raw.length || !Number.isFinite(base)) continue;
+    const pts = raw.map((p) => ({ ...p, y: ((isFlow ? p.value : p.cum) / base) * (indexed ? 100 : 1) }));
+    series.push({ lv, pts, solid: isFlow ? pts.filter((p) => !p.partial) : pts, tail: isFlow ? pts.filter((p) => p.partial) : [] });
+  }
+  const all = series.flatMap((s) => s.pts);
+  const xs = all.map((p) => p.year);
+  const xDom = computeXDomainToNow(xs, false);
+  const span = xDom[1] - xDom[0];
+  const stepYears = Math.max(1, Math.ceil(span / (compact ? 5 : 12)));
+  const xTicks = [];
+  for (let y = Math.ceil(xDom[0] / stepYears) * stepYears; y <= xDom[1]; y += stepYears) xTicks.push(y);
+  const yMax = Math.max(1, ...all.map((p) => p.y));
+  const yLabel = indexed
+    ? `${isFlow ? `Per ${sv.unit}` : "Cumulative"}, each level indexed to 2025 = 100`
+    : isFlow
+      ? `Disclosures per ${sv.unit}`
+      : "Cumulative disclosures";
+  const fmtY = (v) => (indexed ? String(Math.round(v)) : fmtCompactVal(v));
+  const tipFor = (d) =>
+    `${sv.info.title} · ${d.level}\n${unitCap} ${d.date}${d.partial ? " (partial, still filling)" : ""}\nIn ${sv.unit}: +${fmtCompactVal(d.value)}\nCumulative: ${fmtCompactVal(d.cum)}${indexed ? `\nIndex (2025 = 100): ${Math.round(d.y)}` : ""}`;
+  const showDots = !compact && series.length && series[0].pts.length <= 80;
+
+  return Plot.plot({
+    width,
+    height: compact ? 155 : 410,
+    marginLeft: compact ? 44 : 64,
+    marginRight: compact ? 10 : 24,
+    marginTop: compact ? 10 : 18,
+    marginBottom: compact ? 26 : 40,
+    style: plotStyle(compact),
+    x: {
+      domain: xDom,
+      ticks: xTicks,
+      tickFormat: (d) => String(Math.round(d)),
+      label: compact ? null : "Year",
+      labelAnchor: "center",
+      grid: !compact,
+    },
+    y: {
+      domain: [0, yMax * 1.05],
+      label: compact ? null : yLabel,
+      labelAnchor: "center",
+      ticks: compact ? 4 : undefined,
+      tickFormat: fmtY,
+      grid: true,
+    },
+    marks: [
+      ...build2026Marks(all.map((p) => ({ x: p.year })), false),
+      indexed ? Plot.ruleY([100], { stroke: theme.muted, strokeDasharray: "3,3", strokeWidth: 1.1 }) : null,
+      ...series.flatMap((s) => {
+        const col = SEV_COLORS[s.lv];
+        const lastSolid = s.solid[s.solid.length - 1];
+        return [
+          s.solid.length > 1 ? Plot.line(s.solid, { x: "year", y: "y", stroke: col, strokeWidth: compact ? 1.7 : 2.1 }) : null,
+          s.tail.length && lastSolid
+            ? Plot.line([lastSolid, ...s.tail], { x: "year", y: "y", stroke: col, strokeWidth: compact ? 1.5 : 1.9, strokeDasharray: "4,3" })
+            : null,
+          showDots ? Plot.dot(s.solid, { x: "year", y: "y", fill: col, r: 2.4 }) : null,
+          s.tail.length ? Plot.dot(s.tail, { x: "year", y: "y", fill: theme.panel, stroke: col, strokeWidth: 1.7, r: compact ? 2.8 : 4 }) : null,
+        ];
+      }),
+      all.length ? Plot.dot(all, Plot.pointer({ x: "year", y: "y", r: 4.2, fill: theme.panel, stroke: theme.ink || "#334155", strokeWidth: 1.6 })) : null,
+      all.length ? Plot.tip(all, Plot.pointer({ x: "year", y: "y", title: tipFor })) : null,
+    ].filter(Boolean),
+  });
+}
+
+function renderSeverityLegend(levels, withPartial) {
+  return el(
+    "div",
+    { class: "pers-legend" },
+    ...levels.map((lv) =>
+      el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: SEV_COLORS[lv] } }), lv)
+    ),
+    el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026, opacity: 0.35 } }), "2026+ ribbon"),
+    withPartial ? el("span", { class: "pers-legend-item" }, "hollow / dashed = period still in progress") : null
+  );
+}
+
+function makeSeverityCard(sv, slugParam, sevSel, view) {
+  const isFlow = view === "flow";
+  const params = { series: slugParam, sev: sevSel, ...(isFlow ? { view: "flow" } : {}) };
+  const onClick = () => navigate("curve-bending", "cyber", params);
+  const title = sevSeriesTitle(sv, view);
+  if (sevSel === "split") {
+    return renderFacetCard({
+      title,
+      subtitle: sv.info.scheme,
+      badge: `${fmtCompactVal(Number(sv.info.total))} total`,
+      badgeTone: "live",
+      footerLeft: sv.levels.join(" · "),
+      footerRight: "Zoom →",
+      onClick,
+      renderPlot: (width) => renderSeverityPlot({ width, compact: true, sv, levels: sv.levels, view }),
+    });
+  }
+  const level = sevLevelName(sevSel);
+  const pts = sv.byLevel.get(level) || [];
+  if (!sv.levels.includes(level) || !pts.length) {
+    return renderFacetCard({
+      title,
+      subtitle: sv.info.scheme,
+      badge: "n/a",
+      badgeTone: "live",
+      footerLeft: `no ${level} level in this ledger`,
+      footerRight: "Zoom →",
+      onClick: () => navigate("curve-bending", "cyber", { ...params, sev: "split" }),
+      renderPlot: () =>
+        el(
+          "div",
+          { style: { height: "155px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)", fontSize: "12px" } },
+          `This source has no ${level} rating.`
+        ),
+    });
+  }
+  const complete = isFlow ? pts.filter((p) => !p.partial) : pts;
+  const partial = isFlow ? pts.filter((p) => p.partial) : [];
+  const lastFull = complete[complete.length - 1];
+  const unitCap = sv.unit[0].toUpperCase() + sv.unit.slice(1);
+  const toPt = (p) => ({
+    x: p.year,
+    y: isFlow ? p.value : p.cum,
+    unconfirmed: isFlow && p.partial,
+    tip: `${sv.info.title} · ${level}\n${unitCap} ${p.date}${p.partial ? " (partial, still filling)" : ""}\nIn ${sv.unit}: +${fmtCompactVal(p.value)}\nCumulative: ${fmtCompactVal(p.cum)}`,
+  });
+  return renderFacetCard({
+    title,
+    subtitle: `${level} only · ${sv.info.scheme}`,
+    badge: isFlow ? `+${fmtCompactVal(lastFull.value)} / ${sv.unit}` : fmtCompactVal(lastFull.cum),
+    badgeTone: "live",
+    footerLeft: isFlow ? `${level} · flow per ${sv.unit}${partial.length ? " · hollow = partial" : ""}` : `${level} · monotonic ↑`,
+    footerRight: "Zoom →",
+    onClick,
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: complete.map(toPt),
+        unconfirmedPoints: partial.map(toPt),
+        isDate: false,
+        curveType: "linear",
+        yDomain: [0, Math.max(1, ...pts.map((p) => (isFlow ? p.value : p.cum))) * 1.05],
+      }),
+  });
+}
+
+function renderCyberSeverityZoom(container, sv, sevMeta, slugParam, params) {
+  const state = {
+    view: params.view === "flow" ? "flow" : "cumulative",
+    sev: parseSev(params.sev),
+    indexed: params.idx === "1",
+  };
+  let redraw = () => {};
+  let titleEl = null;
+  const paint = () => {
+    if (titleEl) {
+      titleEl.textContent = `${sevSeriesTitle(sv, state.view)} · ${state.sev === "split" ? "by severity" : `${sevLevelName(state.sev)} only`}`;
+    }
+  };
+  const sync = () => {
+    replaceParams({ series: slugParam, sev: state.sev, view: state.view === "flow" ? "flow" : "", idx: state.indexed ? "1" : "" });
+    paint();
+    redraw();
+  };
+  const activeLevels = () => (state.sev === "split" ? sv.levels : sv.levels.filter((lv) => lv === sevLevelName(state.sev)));
+
+  const zoom = renderZoomFrame({
+    title: sevSeriesTitle(sv, state.view),
+    subtitle: `${sv.info.scheme}. ${sv.info.note}`,
+    datasetId: "cyber-severity",
+    primaryFile: "data.csv",
+    meta: sevMeta,
+    series: sv.info.slug,
+    legendNode: renderSeverityLegend(sv.levels, true),
+    footnote: `Snapshot ${sv.info.data_through}`,
+    backAction: {
+      label: "Cyber",
+      onClick: () => navigate("curve-bending", "cyber", { sev: state.sev, ...(state.view === "flow" ? { view: "flow" } : {}) }),
+    },
+    controls: [
+      segmentedControl(
+        "Series",
+        [
+          { value: "cumulative", label: "Cumulative (↑)" },
+          { value: "flow", label: `${sv.unit[0].toUpperCase()}${sv.unit.slice(1)}ly flow` },
+        ],
+        state.view,
+        (v) => {
+          state.view = v;
+          sync();
+        }
+      ),
+      segmentedControl("Severity", SEV_OPTIONS, state.sev, (v) => {
+        if (v === "all") {
+          navigate("curve-bending", "cyber", { series: slugParam, ...(state.view === "flow" ? { view: "flow" } : {}) });
+          return;
+        }
+        state.sev = v;
+        sync();
+      }),
+      checkboxControl("Index each level to 2025 = 100", state.indexed, (c) => {
+        state.indexed = c;
+        sync();
+      }),
+    ],
+    renderPlot: (width) => {
+      const levels = activeLevels();
+      if (!levels.length) {
+        return el(
+          "div",
+          { style: { height: "410px", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)" } },
+          `This source has no ${sevLevelName(state.sev)} rating. Levels available: ${sv.levels.join(", ")}.`
+        );
+      }
+      return renderSeverityPlot({ width, sv, levels, view: state.view, indexed: state.indexed });
+    },
+  });
+  redraw = zoom.redraw;
+  titleEl = zoom.element.querySelector(".figure-head h2");
+  paint();
+  container.appendChild(zoom.element);
+  container.appendChild(
+    el(
+      "div",
+      { class: "annot-strip", style: { marginTop: "10px" } },
+      el("div", { class: "annot-item" }, el("strong", {}, "Rating scheme:"), el("span", {}, `${sv.info.scheme}. ${sv.info.note}`)),
+      el(
+        "div",
+        { class: "annot-item" },
+        el("strong", {}, "Reading it:"),
+        el(
+          "span",
+          {},
+          `Severity schemes differ between ledgers, so compare levels within this chart rather than across charts. The index option rebases each level to its own 2025 value (mean 2025 ${sv.unit} for flows, end-2025 total for cumulative); a level with nothing in 2025 is dropped from the indexed view.`
+        )
+      )
+    )
+  );
+}
+
 function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   const isDown = smeta.better === "down";
   const primarySub = pts[0]?.subseries || "primary";
@@ -546,10 +935,30 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   });
 }
 
-function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundleMeta) {
+function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundleMeta, opts = {}) {
   const isDown = smeta.better === "down";
-  const confirmedPts = pts.filter((p) => p.status !== "unconfirmed");
-  const unconfirmedPts = pts.filter((p) => p.status === "unconfirmed");
+  const stockConfirmed = pts.filter((p) => p.status !== "unconfirmed");
+  const stockUnconfirmed = pts.filter((p) => p.status === "unconfirmed");
+  // Stock/flow switch (Cyber tab): only for cumulative count series with a single confirmed ladder.
+  const canFlow = Boolean(opts.allowFlow) && smeta.kind === "counts" && !stockUnconfirmed.length;
+  let view = canFlow && opts.params && opts.params.view === "flow" ? "flow" : "cumulative";
+  const flowBundle = canFlow
+    ? (() => {
+        const bySub = Array.from(new Set(stockConfirmed.map((p) => p.subseries))).map((sub) =>
+          computeDiscoveryFlows(stockConfirmed.filter((p) => p.subseries === sub))
+        );
+        return { flows: bySub.flatMap((b) => b.flows), unit: bySub[0]?.unit || "period" };
+      })()
+    : { flows: [], unit: "period" };
+  let confirmedPts = stockConfirmed;
+  let unconfirmedPts = stockUnconfirmed;
+  let partialPts = [];
+  const applyView = () => {
+    const isFlow = view === "flow";
+    confirmedPts = isFlow ? flowBundle.flows.filter((f) => !f.partial) : stockConfirmed;
+    partialPts = isFlow ? flowBundle.flows.filter((f) => f.partial) : [];
+  };
+  applyView();
   const hasUnconfirmed = unconfirmedPts.length > 0;
 
   let invertDown = isDown;
@@ -559,8 +968,45 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
   const canLog = pts.every((p) => p.value > 0);
   const subs = Array.from(new Set(confirmedPts.map((p) => p.subseries)));
   const curveType = smeta.kind === "staircase" || smeta.kind === "remaining" ? "step-after" : "linear";
+  const unitCap = flowBundle.unit[0].toUpperCase() + flowBundle.unit.slice(1);
+  let titleEl = null;
+  let captionEl = null;
+  const paintHeadings = () => {
+    const isFlow = view === "flow";
+    if (titleEl) titleEl.textContent = isFlow ? flowTitle(smeta.title, flowBundle.unit) : smeta.title;
+    if (captionEl) {
+      captionEl.textContent = isFlow
+        ? `New events per ${flowBundle.unit} (first difference of the cumulative count)`
+        : smeta.subtitle || "";
+    }
+  };
+  const syncView = () => {
+    applyView();
+    replaceParams({ view: view === "flow" ? "flow" : "" });
+    paintHeadings();
+    redraw();
+  };
 
   const controls = [];
+  if (canFlow) {
+    controls.push(
+      segmentedControl(
+        "Series",
+        [
+          { value: "cumulative", label: "Cumulative (↑)" },
+          { value: "flow", label: `${unitCap}ly flow` },
+        ],
+        view,
+        (v) => {
+          view = v;
+          syncView();
+        }
+      )
+    );
+  }
+  if (opts.onSeverity) {
+    controls.push(segmentedControl("Severity", SEV_OPTIONS, "all", (v) => (v === "all" ? null : opts.onSeverity(v, view))));
+  }
   if (hasUnconfirmed) {
     controls.push(
       checkboxControl(`Include serious unconfirmed (${unconfirmedPts.length})`, includeUnconfirmed, (c) => {
@@ -614,17 +1060,20 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
 
   const zoom = renderZoomFrame({
     title: smeta.title,
-    subtitle: `${smeta.subtitle || ""}${smeta.source_label ? ` Source: ${smeta.source_label}.` : ""}`,
+    subtitle: smeta.subtitle || "",
     datasetId: "curve-bending-series",
     primaryFile: "points.csv",
     meta: bundleMeta,
+    // Credit the series' original publisher; the vendoring route is in the lineage drawer below.
+    sources: smeta.source_label ? [{ name: smeta.source_label, url: smeta.source_url }] : null,
     legendNode,
     controls,
-    backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId) },
-    footnote: smeta.source_url ? `Upstream: ${smeta.source_url}` : "",
+    backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId, view === "flow" ? { view: "flow" } : {}) },
     renderPlot: (width) => {
       const theme = getPlotTheme();
-      const activeUnconf = includeUnconfirmed ? unconfirmedPts : [];
+      const isFlow = view === "flow";
+      // In flow view the short final period reuses the hollow/dashed "provisional" styling.
+      const activeUnconf = isFlow ? partialPts : includeUnconfirmed ? unconfirmedPts : [];
       const activeAll = [...confirmedPts, ...activeUnconf];
       const bg2026 = build2026Marks(activeAll.map((p) => ({ x: p.year, y: p.value })), false);
 
@@ -674,11 +1123,15 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         type: useLog ? "log" : "linear",
         reverse: invertDown,
         tickFormat: fmtCompactVal,
-        label: `${smeta.ylabel || smeta.title}${invertDown ? " (inverted: up = better)" : ""}`,
+        label: isFlow
+          ? flowYLabel(smeta.ylabel, flowBundle.unit)
+          : `${smeta.ylabel || smeta.title}${invertDown ? " (inverted: up = better)" : ""}`,
         labelAnchor: "center",
         grid: true,
       };
-      if (ys.length) {
+      if (isFlow && ys.length && !useLog) {
+        yCfg.domain = [0, Math.max(1, ...ys) * 1.05];
+      } else if (ys.length) {
         const minY = Math.min(...ys);
         const maxY = Math.max(...ys);
         if (minY === maxY && !useLog) {
@@ -722,7 +1175,10 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
             fill: (d) => (d.year >= 2026 ? COLOR_2026 : d.subseries === subs[0] ? SERIES_COLORS.primary : SERIES_COLORS.secondary),
             r: confirmedPts.length <= 60 ? 3.8 : 2.3,
             tip: true,
-            title: (d) => `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}`,
+            title: (d) =>
+              isFlow
+                ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date}\nAdded: +${fmtCompactVal(d.value)}\nCumulative: ${fmtCompactVal(d.cum)}`
+                : `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}`,
           }),
           activeUnconf.length
             ? Plot.dot(activeUnconf, {
@@ -734,7 +1190,9 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
                 r: 5.0,
                 tip: true,
                 title: (d) =>
-                  `${smeta.title} — Unconfirmed (serious*)\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}*${d.note ? `\n${d.note}` : ""}`,
+                  isFlow
+                    ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date} (partial, still filling)\nAdded so far: +${fmtCompactVal(d.value)}\nCumulative: ${fmtCompactVal(d.cum)}`
+                    : `${smeta.title} — Unconfirmed (serious*)\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}*${d.note ? `\n${d.note}` : ""}`,
               })
             : null,
         ].filter(Boolean),
@@ -742,7 +1200,28 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     },
   });
   redraw = zoom.redraw;
+  titleEl = zoom.element.querySelector(".figure-head h2");
+  captionEl = zoom.element.querySelector(".figure-caption");
+  if (view === "flow") paintHeadings();
   container.appendChild(zoom.element);
+  if (canFlow) {
+    container.appendChild(
+      el(
+        "div",
+        { class: "annot-strip", style: { marginTop: "10px" } },
+        el(
+          "div",
+          { class: "annot-item" },
+          el("strong", {}, "Stock vs flow:"),
+          el(
+            "span",
+            {},
+            `The flow view is the first difference of the cumulative count per ${flowBundle.unit}. A hollow, dashed final point is a ${flowBundle.unit} still in progress at the data cut-off, so it undercounts.`
+          )
+        )
+      )
+    );
+  }
 
   if (hasUnconfirmed) {
     container.appendChild(
@@ -1521,6 +2000,72 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
   updateRecentStrip();
 }
 
+function curlQuarterIsPartial(d) {
+  const end = new Date(Date.UTC(d.date.getUTCFullYear(), d.date.getUTCMonth() + 3, 1));
+  return end > NOW_DATE_2026;
+}
+
+/** curl advisories are stored sparse (quarters with none are absent); fill them with zeros for the flow view. */
+function fillCurlQuarters(curlCum, fromYear) {
+  const byQ = new Map(curlCum.map((d) => [d.quarter, d]));
+  const last = curlCum[curlCum.length - 1];
+  const out = [];
+  let prev = [...curlCum].reverse().find((d) => d.date.getUTCFullYear() < fromYear) || null;
+  for (let y = fromYear; y <= last.date.getUTCFullYear(); y++) {
+    for (let q = 1; q <= 4; q++) {
+      const key = `${y}-Q${q}`;
+      const date = parseQuarterToDate(key);
+      if (date > last.date) break;
+      const hit = byQ.get(key);
+      if (hit) prev = hit;
+      out.push(
+        hit || {
+          quarter: key,
+          date,
+          total: 0,
+          ai_attributed: 0,
+          other_attributed: 0,
+          cum_total: prev ? prev.cum_total : 0,
+          cum_ai: prev ? prev.cum_ai : 0,
+          cum_other: prev ? prev.cum_other : 0,
+        }
+      );
+    }
+  }
+  return out;
+}
+
+function makeCurlFlowCard(curlCum) {
+  const filled = fillCurlQuarters(curlCum, 2014);
+  const complete = filled.filter((d) => !curlQuarterIsPartial(d));
+  const partial = filled.filter(curlQuarterIsPartial);
+  const lastFull = complete[complete.length - 1];
+  const toPt = (d, isPartial) => ({
+    x: d.date,
+    y: d.total,
+    unconfirmed: isPartial,
+    tip: `curl advisories (${d.quarter}${isPartial ? ", partial quarter" : ""})\nIn quarter: +${d.total} (AI-attributed: ${d.ai_attributed})\nCumulative: ${d.cum_total}`,
+  });
+  return renderFacetCard({
+    title: "curl vulnerabilities per quarter",
+    subtitle: "Disclosed curl advisories per quarter since 2014",
+    badge: lastFull ? `+${lastFull.total} / quarter` : "live",
+    badgeTone: "live",
+    footerLeft: partial.length ? "cyber-curl · hollow = partial quarter" : `cyber-curl · ${lastFull.quarter}`,
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", "cyber", { series: "curl", view: "flow" }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: complete.map((d) => toPt(d, false)),
+        unconfirmedPoints: partial.map((d) => toPt(d, true)),
+        isDate: true,
+        curveType: "linear",
+        yDomain: [0, Math.max(1, ...filled.map((d) => d.total)) * 1.05],
+      }),
+  });
+}
+
 function makeCurlFacetCard(curlCum) {
   const curlRecent = curlCum.filter((d) => d.date.getUTCFullYear() >= 2014);
   const latestCurl = curlCum[curlCum.length - 1];
@@ -1711,7 +2256,7 @@ async function renderOverviewTab(container) {
         { label: "FRI: How Close Is Recursive Self-Improvement? (Nov 2026)", url: "https://forecastingresearch.org/research/recursive-self-improvement" },
         { label: "Binder: Quantifying the Mathocalypse (Dec 2026)", url: "https://defensesindepth.bio/quantifying-the-mathocalypse/" },
         { label: "New Things Under the Sun: Growth with Incomplete Automation (Dec 2026)", url: "https://www.newthingsunderthesun.com/pub/c8iblevg" },
-        { label: "Cunningham: Has Forecast Error Fallen?", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
+        { label: "Has forecast error fallen? (Forecast Error tab)", url: "#curve-bending/forecast-error" },
       ],
     })
   );
@@ -1796,14 +2341,29 @@ async function renderCyberTab(container, params) {
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
   ]);
   const rows = computeCurlCumulative(rawRows);
+  const sevBundle = await loadCyberSeverity();
+  const sevSlugOf = (seriesParam) => (seriesParam === "curl" ? "cyber-curl" : seriesParam);
+  const goSeverity = (seriesParam) => (v, view) =>
+    navigate("curve-bending", "cyber", { series: seriesParam, sev: v, ...(view === "flow" ? { view: "flow" } : {}) });
+
+  if (params && params.series && parseSev(params.sev) !== "all" && sevBundle.bySlug.has(sevSlugOf(params.series))) {
+    renderCyberSeverityZoom(container, sevBundle.bySlug.get(sevSlugOf(params.series)), sevBundle.meta, params.series, params);
+    return;
+  }
 
   if (params && params.series && params.series !== "curl" && disc.metaBySlug.has(params.series)) {
     const sm = disc.metaBySlug.get(params.series);
-    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "cyber", "Cyber", disc.meta);
+    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "cyber", "Cyber", disc.meta, {
+      allowFlow: true,
+      params,
+      onSeverity: sevBundle.bySlug.has(sm.slug) ? goSeverity(sm.slug) : null,
+    });
     return;
   }
 
   if (!params || params.series !== "curl") {
+    let tabView = params && params.view === "flow" ? "flow" : "cumulative";
+    let tabSev = parseSev(params && params.sev);
     container.appendChild(
       renderInclusionBox({
         criteria: [
@@ -1833,29 +2393,84 @@ async function renderCyberTab(container, params) {
       })
     );
 
-    const makeDisc = (slug) => {
-      const sm = disc.metaBySlug.get(slug);
-      return sm ? makeDiscoveryFacetCard(sm, disc.bySlug.get(slug) || [], "cyber") : null;
-    };
     const generalSlugs = ["cyber-nvd-disclosed", "cyber-kev-exploited", "cyber-oss-fuzz"];
     const targetSlugs = ["cyber-microsoft", "cyber-firefox", "cyber-openssl"];
-    const generalCards = generalSlugs.map(makeDisc).filter(Boolean);
-    const targetCards = [...targetSlugs.map(makeDisc).filter(Boolean), makeCurlFacetCard(rows)];
+    const gridHost = el("div");
+    const legendHost = el("span", {});
+    const redrawGrid = () => {
+      const isFlow = tabView === "flow";
+      legendHost.replaceChildren(
+        tabSev === "split"
+          ? renderSeverityLegend(SEV_LEVELS, isFlow)
+          : el(
+              "span",
+              { style: { fontSize: "12px", color: "var(--muted)" } },
+              tabSev === "all"
+                ? "Flow = new entries per quarter (per month for Microsoft); a hollow final point is a period still in progress."
+                : `${sevLevelName(tabSev)} only. Rating schemes differ by ledger (see each card); Microsoft is an NVD-based proxy from 2021.`
+            )
+      );
+      const makeDisc = (slug) => {
+        if (tabSev !== "all" && sevBundle.bySlug.has(slug)) return makeSeverityCard(sevBundle.bySlug.get(slug), slug, tabSev, tabView);
+        const sm = disc.metaBySlug.get(slug);
+        if (!sm) return null;
+        const pts = disc.bySlug.get(slug) || [];
+        return isFlow && sm.kind === "counts" ? makeDiscoveryFlowCard(sm, pts, "cyber") : makeDiscoveryFacetCard(sm, pts, "cyber");
+      };
+      const generalCards = generalSlugs.map(makeDisc).filter(Boolean);
+      const curlCard =
+        tabSev !== "all" && sevBundle.bySlug.has("cyber-curl")
+          ? makeSeverityCard(sevBundle.bySlug.get("cyber-curl"), "curl", tabSev, tabView)
+          : isFlow
+            ? makeCurlFlowCard(rows)
+            : makeCurlFacetCard(rows);
+      const targetCards = [...targetSlugs.map(makeDisc).filter(Boolean), curlCard];
+      gridHost.replaceChildren(
+        renderFacetGroup({
+          title: "General-purpose vulnerability ledgers",
+          subtitle: `${generalCards.length} cross-ecosystem catalogues · hover points for details · click to zoom`,
+          gridClass: "facet-grid-3",
+          items: generalCards,
+        }),
+        renderFacetGroup({
+          title: "Target-specific disclosure ledgers",
+          subtitle: `${targetCards.length} individual software targets`,
+          gridClass: "facet-grid-3",
+          items: targetCards,
+        })
+      );
+    };
 
+    container.appendChild(
+      el(
+        "div",
+        { class: "cb-controls-bar" },
+        segmentedControl(
+          "Series",
+          [
+            { value: "cumulative", label: "Cumulative (stock)" },
+            { value: "flow", label: "Per-period flow" },
+          ],
+          tabView,
+          (v) => {
+            tabView = v;
+            replaceParams({ view: v === "flow" ? "flow" : "" });
+            redrawGrid();
+          }
+        ),
+        segmentedControl("Severity", SEV_OPTIONS, tabSev, (v) => {
+          tabSev = v;
+          replaceParams({ sev: v === "all" ? "" : v });
+          redrawGrid();
+        }),
+        legendHost
+      )
+    );
+    redrawGrid();
     container.append(
-      renderFacetGroup({
-        title: "General-purpose vulnerability ledgers",
-        subtitle: `${generalCards.length} cross-ecosystem catalogues · hover points for details · click to zoom`,
-        gridClass: "facet-grid-3",
-        items: generalCards,
-      }),
-      renderFacetGroup({
-        title: "Target-specific disclosure ledgers",
-        subtitle: `${targetCards.length} individual software targets`,
-        gridClass: "facet-grid-3",
-        items: targetCards,
-      }),
-      renderLineageDrawer(disc.meta, "curve-bending-series")
+      gridHost,
+      renderLineageDrawer(disc.meta, "curve-bending-series"),
+      renderLineageDrawer(sevBundle.meta, "cyber-severity")
     );
     return;
   }
@@ -1892,7 +2507,7 @@ async function renderCyberTab(container, params) {
     primaryFile: "data.csv",
     meta,
     legendNode,
-    backAction: { label: "Cyber", onClick: () => navigate("curve-bending", "cyber") },
+    backAction: { label: "Cyber", onClick: () => navigate("curve-bending", "cyber", state.view === "flow" ? { view: "flow" } : {}) },
     controls: [
       segmentedControl(
         "Series",
@@ -1923,6 +2538,7 @@ async function renderCyberTab(container, params) {
         state.split = v;
         sync();
       }),
+      segmentedControl("Severity", SEV_OPTIONS, "all", (v) => (v === "all" ? null : goSeverity("curl")(v, state.view))),
     ],
     renderPlot: (width) => {
       const theme = getPlotTheme();
@@ -2635,7 +3251,7 @@ async function renderOtherTab(container, params) {
   container.append(
     renderFacetGroup({
       title: "Secondary reference series",
-      subtitle: `${cards.length} series (ai-discovery-data) · excluded from Overview`,
+      subtitle: `${cards.length} series · excluded from Overview`,
       gridClass: "facet-grid-3",
       items: cards,
     }),
@@ -2646,7 +3262,7 @@ async function renderOtherTab(container, params) {
 export const curveBendingDashboard = {
   id: "curve-bending",
   label: "Curve-Bending",
-  description: "Real-world discovery, security, mathematical, algorithmic, and forecast-error time-series.",
+  description: "Real-world discovery, security, mathematical, algorithmic, forecast-error, prediction-error, and lab R&D time-series.",
   defaultTab: "overview",
   tabs: [
     { id: "overview", label: "Overview", kind: "facet", render: renderOverviewTab },
@@ -2655,6 +3271,8 @@ export const curveBendingDashboard = {
     { id: "math-bounds", label: "Math Bounds", kind: "facet", render: renderMathBoundsTab },
     { id: "optimization", label: "Optimization", kind: "facet", render: renderOptimizationTab },
     { id: "forecast-error", aliases: ["forecasts"], label: "Forecast Error", kind: "facet", render: renderForecastErrorTab },
+    { id: "prediction-error", label: "Prediction Error", kind: "facet", render: renderPredictionErrorTab },
+    { id: "lab-rd", aliases: ["lab-r-and-d"], label: "Lab R&D", kind: "facet", render: renderLabRdTab },
     { id: "other", label: "Other", kind: "facet", render: renderOtherTab },
   ],
 };

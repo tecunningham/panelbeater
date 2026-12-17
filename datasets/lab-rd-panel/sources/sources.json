@@ -1,0 +1,90 @@
+{
+ "schema_version": 1,
+ "sources": [
+  {
+   "filename": "openai_jagged_frontier.json",
+   "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "fa65abdfe284993d973f84fcf24bfce45435749bd09c821bd083e6ec4859186d",
+   "bytes": 31254,
+   "content_type": "application/json",
+   "notes": "Transcription, not the original page: chart data embedded in the page (Vega-Lite specifications), read through a browser because the build environment cannot reach openai.com. Daily series kept at every seventh day; counts and sums checked against the page."
+  },
+  {
+   "filename": "anthropic_rsi.json",
+   "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "33cd413d0349a7610b5e76de8d9ccd3fb87650d04eeb32f8ec7126b9cad046cd",
+   "bytes": 8268,
+   "content_type": "application/json",
+   "notes": "Transcription, not the original page: printed chart labels plus values read off two chart images by pixel position (flagged as estimates)."
+  },
+  {
+   "filename": "anthropic_employment.json",
+   "url": "https://www.anthropic.com/research/employment-at-anthropic",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "1db169938043580cf3a0acd2422dd657f9728313840d1f1298959f2bd1689982",
+   "bytes": 1695,
+   "content_type": "application/json",
+   "notes": "Transcription, not the original page: Figure 3's commits-per-engineer line read off the chart image at monthly points (flagged as estimates)."
+  },
+  {
+   "filename": "gemini_4_argon.json",
+   "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "96a5750d32b1de3a61ad088db4f0bf4b380b6eff47cd0127c4ab8d4905948f48",
+   "bytes": 1725,
+   "content_type": "application/json",
+   "notes": "Transcription of the printed labels of Figure 3.15 (report page 77). Records the SHA-256 of the 17 MB PDF, which is not archived."
+  },
+  {
+   "filename": "gemini_4_argon_p77.png",
+   "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "9ed34868f129fd8f7cd96bd357aa359f4833ea12da2ed383e9a86ab04820014b",
+   "bytes": 166149,
+   "content_type": "image/png",
+   "notes": "Report page 77 rendered at 110 dpi from the PDF, for checking the transcription of Figure 3.15."
+  },
+  {
+   "filename": "../../lab-rd-metrics/uplift.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/lab-rd-metrics/uplift.csv",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "47f3f6d4eaf7684003e05dfe981aeebf517e71e753d83a68bd2825ee7ffd98a7",
+   "bytes": 3117,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../metr-time-horizon/horizons.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/metr-time-horizon/horizons.csv",
+   "retrieved_at": "2026-12-17T23:20:00Z",
+   "sha256": "2e32af8586c193bd3016937113b089c62b5e5a8546f37887b39a20f1fc15bc85",
+   "bytes": 97615,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../perplexity-metrics/data.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/data.csv",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "c6eb1c5961a456f5bc1c17f7a6af3e5f85400916f94e30428bc485ed7b6ad532",
+   "bytes": 5448,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../perplexity-metrics/anthropic_loss.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/anthropic_loss.csv",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "1792753fff36be53cb22520495910255b6a0dfbdbc531036628cf72c1f93807f",
+   "bytes": 3535,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "../../capability-indices/data.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/capability-indices/data.csv",
+   "retrieved_at": "2026-12-17T22:45:00Z",
+   "sha256": "ba1f21f80ae6b999eb21e35601f7a00fcf59596831144580f581e9deb44c3ba0",
+   "bytes": 46186,
+   "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  }
+ ]
+}

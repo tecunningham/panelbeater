@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "aider_polyglot_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "65e7eeea3b35435d5c7bc1ab55fa440b58b8dc0c311c54c140b93fbf01806f92",
+      "bytes": 27739,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "ale_bench_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "f503c4251676053dbdebcf6a23d71725a2b87967e5ea1226117a46ff8dc87c1e",
+      "bytes": 31304,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "arc_agi_2_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "5996362d9b68653d68338d49bd4cd59951de994d70b858c3606cc20034d0197a",
+      "bytes": 60488,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "arc_agi_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "4e7db4b5271576fae2866968043ad9d1ff1b5ae22931aaf282829cb1d9039ef3",
+      "bytes": 74150,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "benchmark_data_README.md",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "a93c1f87f12536180b0a83658d67844b3b4a40146e90b06f0abb71a5800c5e3a",
+      "bytes": 582,
+      "content_type": "text/markdown",
+      "notes": "README.md inside the zip (licence and citation), renamed on extraction. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "benchmark_metadata.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "63c5bb661e02cc2381a9259579343298d82e6e95fc7e1b00090a2aa16cdd1dad",
+      "bytes": 6591,
+      "content_type": "text/csv",
+      "notes": "Per-benchmark source file, score column and whether it feeds the ECI. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "critpt_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "32cfb83fe38936b34be5505807db87249071fc3a89cbef8049074ebb2f1a0b0b",
+      "bytes": 54623,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "critpt_v2_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "b9a9a896cc0d8d3f5d9fe307ed3b96ff245a364020625d1dff0f3ce1ca96fe83",
+      "bytes": 28110,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "cursorbench_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "9ab497831a48dd88f0922074b7ba8becc83c2eff089d88e8daba6460a1a596b2",
+      "bytes": 8941,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "deepswe_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "1cf010b60a9ab513cee9330ad2315b0f766b2854399cd310e7ccb0e52f60f048",
+      "bytes": 20634,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "eci_scores.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "7970157540d322c6443ec6b5ddff5d6a7ebd1027df43b19de194bc0f112dce97",
+      "bytes": 33467,
+      "content_type": "text/csv",
+      "notes": "Per-model ECI; epoch_capabilities_index/eci_scores.csv inside the zip. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "exploitbench_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "f9c9556febdd8975d997636da196fb94b7558f462f7ffdf8470840539353abd9",
+      "bytes": 3123,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "frontierswe_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "cf5a370fea2c4893bc630fef2bb46d9389c823c72e7f8d72991024bc6912a1ea",
+      "bytes": 7814,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "gbaeval_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "cfb1094b212f44e7ee44c11f5ff3a945d850020888a22ac6d98a8233ee66fa54",
+      "bytes": 10939,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "mazebench_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "2b696fbb45fbbb7fb5210d299e5d816a606a5bce09f1b331f537df337293dfed",
+      "bytes": 7023,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "model_metadata.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "130afd115f36bc1819711e51baf56e22cee4af58fadad2a57b10cc479d47486b",
+      "bytes": 140620,
+      "content_type": "text/csv",
+      "notes": "Model version -> model group, release date, organization. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "osworld_2_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "c032d6754876e28792bf654ba9cb3a7cf02b2dadd7b2b9fd0c9e476a37d1a115",
+      "bytes": 2870,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "proofbench_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "0aeaf92deadca216a12af926f941e8e69f318001783ca64341a4d0198df4f43a",
+      "bytes": 30044,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "surface_evolver_bench_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "cd702ba924ec0a799d39f088a297daa0e6c575b27061b55fcfb3cf3c32de6aef",
+      "bytes": 8417,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "the_agent_company_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "fdc459c051a06ba8a4b316f11d291532e18aaa9c9a49b0bd6ff716a0bc83ba20",
+      "bytes": 9425,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "weirdml_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "006eaa35ca352d095dfe164b6dbe069cc5697f58ea4cc721acc6b64fb3ff4cfa",
+      "bytes": 50729,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    },
+    {
+      "filename": "weirdml_v3_external.csv",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-17T22:40:00Z",
+      "sha256": "73b8d9effb7b5dd93979d025a01620344952d6bfb8e6778c763b19a5a9d79c4a",
+      "bytes": 11292,
+      "content_type": "text/csv",
+      "notes": "Benchmark run file; cost, token and step columns read by build.py. Extracted unmodified from benchmark_data.zip (zip sha256 d127848fe69d…). CC BY 4.0."
+    }
+  ]
+}

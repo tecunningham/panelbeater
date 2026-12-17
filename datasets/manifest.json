@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
-  "dataset_count": 19,
+  "dataset_count": 24,
   "by_dashboard": {
     "benchmarks": [
+      "benchmark-run-costs",
       "capability-indices",
       "eci-frontier",
+      "inference-scaling",
       "metr-time-horizon",
       "perplexity-metrics"
     ],
@@ -12,12 +14,15 @@
       "algorithms-nanogpt",
       "curve-bending-series",
       "cyber-curl",
+      "cyber-severity",
       "forecast-error-panel",
       "forecast-skill",
       "forecastbench-error",
+      "lab-rd-panel",
       "math-bounds-tao",
       "math-erdos",
-      "operational-forecasts"
+      "operational-forecasts",
+      "prediction-error-panel"
     ],
     "econ-forecasts": [
       "econ-forecasts"
@@ -228,6 +233,186 @@
       "as_of": "2026-12-14",
       "source_name": "Besiroglu, Erdil & Ho (2024); Ho & Whitfill (2025, Epoch AI); Garicano & Imas (2026); Jones et al. (2026, Anthropic WP 2026-04); Epoch AI Chip Sales, Notable Models & Inference Price Trends; OWID NVIDIA Revenue; Anthropic S-1/A; METR",
       "source_url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+      "sources": [
+        {
+          "name": "Besiroglu, Erdil & Ho (2024)",
+          "url": "https://arxiv.org/abs/2405.10494"
+        },
+        {
+          "name": "Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+          "url": "https://github.com/parkerwhitfill/epoch_RRD"
+        },
+        {
+          "name": "Garicano & Imas (2026)",
+          "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
+        },
+        {
+          "name": "Jones et al. (2026), Anthropic WP 2026-04",
+          "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+        },
+        {
+          "name": "Epoch AI Chip Sales",
+          "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+        },
+        {
+          "name": "Epoch AI Notable AI Models",
+          "url": "https://epoch.ai/data/notable_ai_models.csv"
+        },
+        {
+          "name": "Epoch AI LLM inference price trends",
+          "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+        },
+        {
+          "name": "Our World in Data: NVIDIA revenue",
+          "url": "https://ourworldindata.org/grapher/nvidia-quarterly-revenue-by-segment"
+        },
+        {
+          "name": "Anthropic S-1/A (via METR tom-dashboard)",
+          "url": "https://metr.github.io/tom-dashboard/#anthropic"
+        },
+        {
+          "name": "METR time horizons",
+          "url": "https://metr.org/time-horizons/"
+        }
+      ],
+      "series_sources": {
+        "Anthropic R&D spend vs AECI": [
+          {
+            "name": "Anthropic S-1/A R&D spend (via METR tom-dashboard)",
+            "url": "https://metr.github.io/tom-dashboard/#anthropic"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          },
+          {
+            "name": "Jones et al. (2026), Anthropic WP 2026-04",
+            "url": "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf"
+          }
+        ],
+        "Anthropic tech staff vs AECI": [
+          {
+            "name": "Anthropic S-1/A technical headcount, as reported by Garicano & Imas (2026)",
+            "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          }
+        ],
+        "OpenAI R&D compute vs METR horizon": [
+          {
+            "name": "Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+            "url": "https://github.com/parkerwhitfill/epoch_RRD"
+          },
+          {
+            "name": "METR time horizons",
+            "url": "https://metr.org/time-horizons/"
+          }
+        ],
+        "Language model algorithmic efficiency": [
+          {
+            "name": "OpenAlex paper flows: Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+            "url": "https://github.com/parkerwhitfill/epoch_RRD"
+          },
+          {
+            "name": "Besiroglu, Erdil & Ho (2024)",
+            "url": "https://arxiv.org/abs/2405.10494"
+          }
+        ],
+        "Computer vision algorithmic efficiency": [
+          {
+            "name": "OpenAlex paper flows: Ho & Whitfill (2025), Epoch AI returns-to-R&D repo",
+            "url": "https://github.com/parkerwhitfill/epoch_RRD"
+          },
+          {
+            "name": "Besiroglu, Erdil & Ho (2024)",
+            "url": "https://arxiv.org/abs/2405.10494"
+          }
+        ],
+        "AI / GPU hardware efficiency": [
+          {
+            "name": "Epoch AI ML Hardware dataset",
+            "url": "https://epoch.ai/data/ml_hardware.csv"
+          },
+          {
+            "name": "NVIDIA 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K"
+          },
+          {
+            "name": "AMD 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-K"
+          },
+          {
+            "name": "Intel 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000050863&type=10-K"
+          },
+          {
+            "name": "scientist wage deflator: Bloom et al. (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "AI GPUs (H100e) vs GPT-4 price": [
+          {
+            "name": "Epoch AI Chip Sales",
+            "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+          },
+          {
+            "name": "Epoch AI LLM inference price trends",
+            "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+          }
+        ],
+        "AI GPUs (H100e) vs GPT-3 price": [
+          {
+            "name": "Epoch AI Chip Sales",
+            "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv"
+          },
+          {
+            "name": "Epoch AI LLM inference price trends",
+            "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+          }
+        ],
+        "Training compute vs METR horizon": [
+          {
+            "name": "Epoch AI Notable AI Models",
+            "url": "https://epoch.ai/data/notable_ai_models.csv"
+          },
+          {
+            "name": "METR time horizons",
+            "url": "https://metr.org/time-horizons/"
+          }
+        ],
+        "NVIDIA DC revenue vs AECI": [
+          {
+            "name": "Our World in Data: NVIDIA quarterly revenue by segment",
+            "url": "https://ourworldindata.org/grapher/nvidia-quarterly-revenue-by-segment"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          }
+        ],
+        "Frontier lab revenue vs AECI": [
+          {
+            "name": "OpenAI and Anthropic revenue run rate (via METR tom-dashboard)",
+            "url": "https://metr.github.io/tom-dashboard/#finances"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          }
+        ],
+        "Google tokens processed vs AECI": [
+          {
+            "name": "Google I/O and Alphabet earnings token disclosures",
+            "url": "https://blog.google/technology/ai/google-io-2025-keynote/"
+          },
+          {
+            "name": "AECI: Anthropic, Measuring capabilities and pacing the frontier",
+            "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+          }
+        ]
+      },
       "citation": "Besiroglu, T., Erdil, E., & Ho, A. (2024), 'Do the returns to software R&D point towards a singularity?', arXiv:2405.10494; Ho, A., & Whitfill, P. (2025), Epoch AI Returns to AI R&D (parkerwhitfill/epoch_RRD); Garicano, L., & Imas, A. (2026), 'Are we approaching an intelligence explosion?'; Jones, C. I., Hermle, J., Jones, B. F., Korinek, A., Tonetti, C., & McCrory, P. (2026), 'Recursive Self-Improvement and the Pace of AI Progress', Anthropic Institute WP 2026-04; Tadepalli, S. (2026), GovAI arXiv:2610.33447; Cunningham et al. (2026), arXiv:2609.15802; Epoch AI (2025, 2026); Our World in Data (2026); METR (2026).",
       "license": "Academic papers / CC BY 4.0 (Epoch AI, OWID, METR) / Public SEC & corporate disclosures",
       "method": "Rebuilt deterministically offline from 16 locally archived primary files in sources/ (with SHA-256 verification) plus audited sibling Panelbeater datasets (lab-rd-metrics, capability-indices, metr-time-horizon, ai-financials, rnd-goldmine). Continuous-time R&D spend, technical headcount, lab revenue, and token-volume flows are integrated log-linearly between reported anchors to exact frontier model release dates. AECI scores are converted to a cardinal task-horizon capability multiplier Q = 2^((AECI - 120)/5) following Jones et al. (2026, Eq. 9: 5 AECI points ≈ 1 doubling of task horizon). Fixed-quality inference price curves pair Epoch AI's lowest API price ($/1M tokens) meeting GPT-4 (MMLU >= 86%) or GPT-3 (MMLU >= 43.9%) thresholds against cumulative AI accelerator compute shipped (millions of H100-equivalents) from Epoch AI's AI Chip Sales dataset (complete quarters through 2026-Q3). OLS regressions match rnd-goldmine conventions: Jones curves fit ln(X) ~ β·ln(Y); Wright curves fit ln(Y) ~ b·ln(X) with β = 1/b and learning rate LR = 1 − 2^(−b) for inverse-cost series.",
@@ -518,8 +703,8 @@
       "metric": "Minutes of training on 8xH100 to reach fixed validation loss target (<=3.28) per accepted record.",
       "unit": "minutes (lower is faster)",
       "cadence": "event (accepted record)",
-      "coverage": "2024-05-28 to 2026-08-30 (92 records + open PRs as of 2026-12-05)",
-      "as_of": "2026-12-05",
+      "coverage": "2024-05-28 to 2026-08-30 (92 records + open PRs as of 2026-12-17)",
+      "as_of": "2026-12-17",
       "source_name": "KellerJordan/modded-nanogpt",
       "source_url": "https://github.com/KellerJordan/modded-nanogpt",
       "citation": "Jordan, K. et al. (2026). modded-nanogpt: NanoGPT speedrun record log. https://github.com/KellerJordan/modded-nanogpt",
@@ -543,8 +728,8 @@
             "ai_system",
             "note"
           ],
-          "rows": 103,
-          "bytes": 6386
+          "rows": 105,
+          "bytes": 6911
         }
       ],
       "dashboards": [
@@ -557,7 +742,7 @@
           {
             "filename": "README.md",
             "url": "https://raw.githubusercontent.com/KellerJordan/modded-nanogpt/master/README.md",
-            "retrieved_at": "2026-12-14T00:00:00Z",
+            "retrieved_at": "2026-12-17T00:00:00Z",
             "bytes": 54932,
             "sha256_short": "f6aca8e6ab3e",
             "content_type": "text/markdown"
@@ -565,9 +750,9 @@
           {
             "filename": "annotations.csv",
             "url": "https://github.com/KellerJordan/modded-nanogpt/pulls",
-            "retrieved_at": "2026-12-14T00:00:00Z",
-            "bytes": 3581,
-            "sha256_short": "62d6c853b2bc",
+            "retrieved_at": "2026-12-17T00:00:00Z",
+            "bytes": 4106,
+            "sha256_short": "cfaad1edf80c",
             "content_type": "text/csv"
           }
         ],
@@ -596,6 +781,294 @@
       ]
     },
     {
+      "id": "benchmark-run-costs",
+      "title": "Cost, Tokens & Steps of Benchmark Runs (Epoch AI)",
+      "short_title": "Benchmark run costs",
+      "metric": "Dollar cost, token count and step count or duration that each benchmark run reports, with the run's score and its model's release date; plus a fitted per-model cost index (≈ dollars per task on a typical benchmark).",
+      "unit": "USD / tokens / steps or time (per task, per run or total; varies by benchmark)",
+      "cadence": "event (model release)",
+      "coverage": "2023-06-13 to 2026-12-11 (1,102 runs on 18 benchmarks; cost index for 225 models)",
+      "as_of": "2026-12-17",
+      "source_name": "Epoch AI",
+      "source_url": "https://epoch.ai/benchmarks",
+      "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
+      "citation": "Epoch AI (2026). 'Capabilities & benchmarking'. Retrieved from https://epoch.ai/benchmarks (benchmark_data.zip; 2026-12-17).",
+      "license": "CC BY 4.0 (Epoch AI benchmark data)",
+      "method": "Downloaded https://epoch.ai/data/benchmark_data.zip on 2026-12-17 and extracted, unmodified, the 18 benchmark files that report a cost, token or step column, plus model_metadata.csv, benchmark_metadata.csv and epoch_capabilities_index/eci_scores.csv. build.py (stdlib only) keeps every run with a release date and at least one positive measure and writes runs.csv; column names are carried verbatim into benchmarks.csv. The cost index fits log10(cost) = model effect + benchmark effect by least squares over 712 (model, benchmark) pairs, using the cost of each model's best-scoring run on each benchmark, and reports 10^(model effect + mean benchmark effect). Ported from scripts/cost_time.py in the ECI Explorer repository, with CritPt v2 and MazeBench added.",
+      "limitations": [
+        "A cost is what that benchmark's runner paid: list price × tokens used, with their harness and reasoning setting, at prices on the day. It is not a price per token, and later price cuts are not applied.",
+        "Units differ between benchmarks (per task, per run, or for the whole benchmark), and token columns mix total and output-only counts, so levels compare within a benchmark only.",
+        "Many of the newest runs have a score but no cost yet, and some benchmarks stopped reporting costs partway, so the most recent months are thin.",
+        "A model costed on a single benchmark can have a cost index off by a factor of two or more; a typical reported cost is within a factor of 1.92 of the fit (R² 0.953).",
+        "Epoch regenerates benchmark_data.zip daily, so the live zip will not hash-match this archive."
+      ],
+      "files": [
+        {
+          "path": "runs.csv",
+          "role": "primary",
+          "description": "One row per benchmark run that reports a cost, token or step measure: run label (model at one harness or reasoning setting), model group, lab, model release date, score and the three measures.",
+          "columns": [
+            "benchmark_id",
+            "benchmark",
+            "run",
+            "model",
+            "lab",
+            "date",
+            "score",
+            "cost",
+            "tokens",
+            "steps"
+          ],
+          "rows": 1102,
+          "bytes": 102463
+        },
+        {
+          "path": "cost_index.csv",
+          "role": "secondary",
+          "description": "Per-model cost index (≈ dollars per task on a typical benchmark), the number of benchmarks it is fitted from, the model's ECI and whether it set a new ECI record on release.",
+          "columns": [
+            "model",
+            "lab",
+            "date",
+            "cost_index",
+            "benchmarks",
+            "eci",
+            "eci_record"
+          ],
+          "rows": 225,
+          "bytes": 12379
+        },
+        {
+          "path": "benchmarks.csv",
+          "role": "secondary",
+          "description": "Per-benchmark metadata: whether it feeds the ECI and the verbatim names of the score, cost, token and step columns in Epoch's file.",
+          "columns": [
+            "benchmark_id",
+            "benchmark",
+            "in_eci",
+            "score_column",
+            "cost_column",
+            "tokens_column",
+            "steps_column",
+            "runs"
+          ],
+          "rows": 18,
+          "bytes": 1255
+        },
+        {
+          "path": "cost_index_fit.csv",
+          "role": "secondary",
+          "description": "Fit statistics of the cost-index regression (pairs, models, benchmarks, R², typical residual factor).",
+          "columns": [
+            "stat",
+            "value"
+          ],
+          "rows": 5,
+          "bytes": 73
+        }
+      ],
+      "dashboards": [
+        "benchmarks"
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "aider_polyglot_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 27739,
+            "sha256_short": "65e7eeea3b35",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "ale_bench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 31304,
+            "sha256_short": "f503c4251676",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "arc_agi_2_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 60488,
+            "sha256_short": "5996362d9b68",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "arc_agi_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 74150,
+            "sha256_short": "4e7db4b52715",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "benchmark_data_README.md",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 582,
+            "sha256_short": "a93c1f87f125",
+            "content_type": "text/markdown"
+          },
+          {
+            "filename": "benchmark_metadata.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 6591,
+            "sha256_short": "63c5bb661e02",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "critpt_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 54623,
+            "sha256_short": "32cfb83fe389",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "critpt_v2_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 28110,
+            "sha256_short": "b9a9a896cc0d",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "cursorbench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 8941,
+            "sha256_short": "9ab497831a48",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "deepswe_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 20634,
+            "sha256_short": "1cf010b60a9a",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "eci_scores.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 33467,
+            "sha256_short": "7970157540d3",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "exploitbench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 3123,
+            "sha256_short": "f9c9556febdd",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "frontierswe_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 7814,
+            "sha256_short": "cf5a370fea2c",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "gbaeval_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 10939,
+            "sha256_short": "cfb1094b212f",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "mazebench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 7023,
+            "sha256_short": "2b696fbb45fb",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "model_metadata.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 140620,
+            "sha256_short": "130afd115f36",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "osworld_2_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 2870,
+            "sha256_short": "c032d6754876",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "proofbench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 30044,
+            "sha256_short": "0aeaf92deadc",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "surface_evolver_bench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 8417,
+            "sha256_short": "cd702ba924ec",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "the_agent_company_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 9425,
+            "sha256_short": "fdc459c051a0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "weirdml_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 50729,
+            "sha256_short": "006eaa35ca35",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "weirdml_v3_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 11292,
+            "sha256_short": "73b8d9effb7b",
+            "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      },
+      "description": [
+        "Collects every run in Epoch AI's benchmark files that reports what it cost in dollars, how many tokens it used, or how many steps or hours it took: 1,102 runs on 18 benchmarks (1,069 with a cost, 347 with tokens, 230 with steps or time), each with its score and its model's release date.",
+        "Epoch's download has no price or token table; these numbers come from columns that individual benchmark maintainers publish (ARC-AGI's cost per task, WeirdML's cost per run, DeepSWE's mean cost, output tokens and agent steps, and so on). Because costs differ by orders of magnitude between benchmarks, a two-way fit of log cost on model and benchmark gives one comparable number per model, the cost index.",
+        "Read rising cost at the frontier as partly a choice: labs and benchmark runners now use higher reasoning settings and longer agent runs. The same score usually becomes cheaper over time, which this dataset does not measure."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the [Creative Commons Attribution license](https://creativecommons.org/licenses/by/4.0/).",
+          "source": "Epoch AI benchmark_data.zip README",
+          "location": "README.md, Licensing",
+          "url": "https://epoch.ai/data/benchmark_data.zip",
+          "archived_file": "sources/benchmark_data_README.md"
+        }
+      ]
+    },
+    {
       "id": "capability-indices",
       "title": "Composite AI Capability Indices (ECI, AECI, GCI, OCI, MCI)",
       "short_title": "Composite capability indices",
@@ -606,7 +1079,29 @@
       "as_of": "2026-12-04",
       "source_name": "Epoch AI, Anthropic, OpenAI, Google DeepMind, METR",
       "source_url": "https://epoch.ai/benchmarks/eci",
-      "citation": "Epoch AI (2026-11-18) ECI; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier (AECI Fig. 2); OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI); Google DeepMind (2026-10/11) Gemini 4 Argon & Carbon Safety Reports (GCI v1 & v2); METR (2026-11-20) Q4 2026 Capability Update (MCI).",
+      "sources": [
+        {
+          "name": "Epoch AI (ECI)",
+          "url": "https://epoch.ai/benchmarks/eci"
+        },
+        {
+          "name": "Anthropic (AECI)",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        },
+        {
+          "name": "OpenAI (OCI)",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+        },
+        {
+          "name": "Google DeepMind (GCI)",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf"
+        },
+        {
+          "name": "METR (MCI)",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        }
+      ],
+      "citation": "Epoch AI (2026-12-14) ECI; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier (AECI Fig. 2); OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI); Google DeepMind (2026-10/11) Gemini 4 Argon & Carbon Safety Reports (GCI v1 & v2); METR (2026-11-20) Q4 2026 Capability Update (MCI).",
       "license": "Mixed public research publications & CC BY 4.0 (Epoch AI)",
       "method": "ECI copied from /datasets/eci-frontier/models.csv; AECI extracted from embedded Figure 2 CSV on anthropic.com/research/measuring-capabilities-pacing-frontier; OCI (OECI) extracted from embedded Vega-Lite JSON on openai.com/index/research-acceleration-jagged-frontier; MCI downloaded from official JSON (irt-ability-vs-release-date.json) on metr.org/blog/2026-11-20-q4-2026-capability-update; GCI v2 and v1 digitized at sub-pixel precision from original PDF figures (Gemini 4 Carbon Safety Report Fig. 3.1 and Gemini 4 Argon Safety Report Fig. 3.13).",
       "limitations": [
@@ -630,8 +1125,8 @@
             "is_internal",
             "source"
           ],
-          "rows": 388,
-          "bytes": 44994
+          "rows": 400,
+          "bytes": 46186
         }
       ],
       "dashboards": [
@@ -736,6 +1231,112 @@
       "source_name": "Original publishers: NVD, CISA, OSV/OSS-Fuzz, OpenSSL, Mozilla, Microsoft MSRC, Epoch AI, Clay Institute, Wikipedia, arXiv, Gurobi, MIPLIB, CVRPLIB, Hutter Prize, Stockfish, teorth/optimizationproblems, arXiv stats, Crossref, GitHub Innovation Graph",
       "source_url": "https://nvd.nist.gov/",
       "citation": "Each series is built from its original publisher's data (see sources/sources.json and acquisition/<group>/REPORT.md). Series definitions follow Cunningham (2026), ai-discovery-data.",
+      "sources": [
+        {
+          "name": "NVD API",
+          "url": "https://nvd.nist.gov/developers/vulnerabilities"
+        },
+        {
+          "name": "CISA KEV feed",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "OSV OSS-Fuzz archive",
+          "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz"
+        },
+        {
+          "name": "OpenSSL release-metadata",
+          "url": "https://github.com/openssl/release-metadata/tree/main/secjson"
+        },
+        {
+          "name": "Mozilla foundation-security-advisories",
+          "url": "https://github.com/mozilla/foundation-security-advisories"
+        },
+        {
+          "name": "MSRC Security Update Guide",
+          "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates"
+        },
+        {
+          "name": "Epoch AI FrontierMath open problems",
+          "url": "https://epoch.ai/frontiermath/open-problems"
+        },
+        {
+          "name": "Clay Mathematics Institute",
+          "url": "https://www.claymath.org/millennium-problems/"
+        },
+        {
+          "name": "Wikipedia: Hilbert's problems",
+          "url": "https://en.wikipedia.org/wiki/Hilbert%27s_problems"
+        },
+        {
+          "name": "Wikipedia: Smale's problems",
+          "url": "https://en.wikipedia.org/wiki/Smale%27s_problems"
+        },
+        {
+          "name": "Wikipedia: Landau's problems",
+          "url": "https://en.wikipedia.org/wiki/Landau%27s_problems"
+        },
+        {
+          "name": "Sphere-packing bound records (arXiv 1105.3779 and follow-ons)",
+          "url": "https://arxiv.org/abs/1105.3779"
+        },
+        {
+          "name": "Sums and autoconvolution records (arXiv 2511.02864)",
+          "url": "https://arxiv.org/abs/2511.02864"
+        },
+        {
+          "name": "Wikipedia: matrix multiplication exponent chronology",
+          "url": "https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm#Sub-cubic_algorithms"
+        },
+        {
+          "name": "Google DeepMind AlphaEvolve repository of problems",
+          "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems"
+        },
+        {
+          "name": "teorth/optimizationproblems",
+          "url": "https://github.com/teorth/optimizationproblems"
+        },
+        {
+          "name": "MIPLIB 2017 News Log",
+          "url": "https://miplib.zib.de/news.html"
+        },
+        {
+          "name": "Gurobi release announcements",
+          "url": "https://www.gurobi.com/whats-new-gurobi-10-0/"
+        },
+        {
+          "name": "Hutter Prize (enwik9)",
+          "url": "https://prize.hutter1.net/"
+        },
+        {
+          "name": "KellerJordan/cifar10-airbench",
+          "url": "https://github.com/KellerJordan/cifar10-airbench"
+        },
+        {
+          "name": "nextchessmove.com Stockfish development builds",
+          "url": "https://nextchessmove.com/dev-builds"
+        },
+        {
+          "name": "CVRPLIB Updates",
+          "url": "https://galgos.inf.puc-rio.br/cvrplib/index.php/en/updates/"
+        },
+        {
+          "name": "arXiv monthly submission statistics",
+          "url": "https://arxiv.org/stats/monthly_submissions"
+        },
+        {
+          "name": "Crossref REST API",
+          "url": "https://api.crossref.org/works"
+        },
+        {
+          "name": "GitHub Innovation Graph",
+          "url": "https://github.com/github/innovationgraph"
+        },
+        {
+          "name": "Wikipedia: RSA numbers (factoring records)",
+          "url": "https://en.wikipedia.org/wiki/RSA_numbers"
+        }
+      ],
       "license": "CC-BY-4.0 / Public research compilation",
       "method": "Offline derivation of 26 cumulative step series from original upstream data archived under sources/upstream/{cyber,records,ledgers}/ (fetch scripts in acquisition/<group>/fetch.py; derivation in derive/<group>.py; large raw downloads kept as reduced extracts with the original URL, SHA-256 and size recorded). Hand-compiled ledgers (Hilbert, Landau, Millennium, Smale, sphere packing, autoconvolution, matrix ω, CIFAR-10, Gurobi, factorization) are rebuilt row by row, each row checked against a verbatim quote from an archived original document. Plus audited serious unconfirmed/active entries (unconfirmed_supplements.json). Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality.",
       "limitations": [
@@ -768,7 +1369,7 @@
             "unconfirmed_value"
           ],
           "rows": 26,
-          "bytes": 7922
+          "bytes": 7910
         },
         {
           "path": "points.csv",
@@ -2491,6 +3092,211 @@
       ]
     },
     {
+      "id": "cyber-severity",
+      "title": "Cyber Vulnerability Ledgers by Severity Level",
+      "short_title": "Cyber ledgers by severity",
+      "metric": "Vulnerabilities disclosed per period (quarter; month for Microsoft) in seven public ledgers, split by each ledger's severity rating.",
+      "unit": "disclosures / period, by severity level",
+      "cadence": "quarterly",
+      "coverage": "2000-2026 (ledger-specific start; snapshot 2026-12-06, curl 2026-12-09)",
+      "as_of": "2026-12-06",
+      "source_name": "NVD, CISA KEV, OSV OSS-Fuzz, Mozilla, OpenSSL, curl",
+      "source_url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "sources": [
+        {
+          "name": "NVD (via fkie-cad/nvd-json-data-feeds)",
+          "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+        },
+        {
+          "name": "CISA KEV catalogue",
+          "url": "https://github.com/cisagov/kev-data"
+        },
+        {
+          "name": "OSV OSS-Fuzz archive",
+          "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz"
+        },
+        {
+          "name": "Mozilla foundation-security-advisories",
+          "url": "https://github.com/mozilla/foundation-security-advisories"
+        },
+        {
+          "name": "OpenSSL release-metadata",
+          "url": "https://github.com/openssl/release-metadata/tree/main/secjson"
+        },
+        {
+          "name": "curl project vuln.json",
+          "url": "https://curl.se/docs/vuln.json"
+        }
+      ],
+      "series_sources": {
+        "cyber-nvd-disclosed": [
+          {
+            "name": "NVD (via fkie-cad/nvd-json-data-feeds)",
+            "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+          }
+        ],
+        "cyber-kev-exploited": [
+          {
+            "name": "CISA KEV catalogue",
+            "url": "https://github.com/cisagov/kev-data"
+          },
+          {
+            "name": "NVD CVSS (via fkie-cad/nvd-json-data-feeds)",
+            "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+          }
+        ],
+        "cyber-oss-fuzz": [
+          {
+            "name": "OSV OSS-Fuzz archive",
+            "url": "https://osv.dev/list?q=ecosystem%3AOSS-Fuzz"
+          }
+        ],
+        "cyber-microsoft": [
+          {
+            "name": "NVD records assigned by Microsoft (via fkie-cad/nvd-json-data-feeds)",
+            "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+          }
+        ],
+        "cyber-firefox": [
+          {
+            "name": "Mozilla foundation-security-advisories",
+            "url": "https://github.com/mozilla/foundation-security-advisories"
+          }
+        ],
+        "cyber-openssl": [
+          {
+            "name": "OpenSSL release-metadata",
+            "url": "https://github.com/openssl/release-metadata/tree/main/secjson"
+          }
+        ],
+        "cyber-curl": [
+          {
+            "name": "curl project vuln.json",
+            "url": "https://curl.se/docs/vuln.json"
+          }
+        ]
+      },
+      "citation": "NIST National Vulnerability Database; CISA Known Exploited Vulnerabilities catalogue; OSV OSS-Fuzz; Mozilla Foundation Security Advisories; OpenSSL release-metadata; curl vuln.json (all retrieved December 2026).",
+      "license": "Public security advisories and US-government public-domain data; see each upstream.",
+      "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and vendors the per-CVE Firefox and OpenSSL ledgers from tecunningham/ai-discovery-data; build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Unknown -> Unrated).",
+      "description": [
+        "Splits the seven Cyber-tab vulnerability ledgers by severity level so their timelines can be compared at each level, in both cumulative and per-period form.",
+        "Three ledgers use CVSS base-severity bands taken from NVD (NVD itself, CISA KEV entries joined to NVD, and CVEs assigned by Microsoft); three use the maintainer's own rating (Mozilla impact, OpenSSL severity, curl severity); OSS-Fuzz uses ClusterFuzz's automatic crash-type rating.",
+        "The rating schemes are not commensurable across ledgers, and severity ratings shift with scoring practice: NVD scores CVEs with a lag, so the most recent quarters carry more Unrated records."
+      ],
+      "source_quotes": [
+        {
+          "quote": "CVE-2016-5256,2016,2016-Q3,2016-09-20,Critical,other,Mozilla developers",
+          "source": "tecunningham/ai-discovery-data — firefox-cves.csv",
+          "location": "row 4",
+          "url": "https://github.com/tecunningham/ai-discovery-data/blob/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-firefox/firefox-cves.csv",
+          "archived_file": "sources/firefox-cves.csv"
+        }
+      ],
+      "limitations": [
+        "Severity schemes differ by ledger (CVSS bands, vendor ratings, automatic crash-type ratings); compare levels within a ledger, not across ledgers.",
+        "NVD scores with a lag: recent quarters have more Unrated CVEs, which understates recent Critical/High/Medium/Low counts.",
+        "Microsoft is a proxy: CVSS bands of NVD records assigned by Microsoft, from 2021, rather than MSRC's own Critical/Important rating or the MSRC ledger count.",
+        "OpenSSL recorded no severity before 2014; OSS-Fuzz has no Critical level and its rating is automatic.",
+        "NVD, KEV and OSS-Fuzz originals are too large to vendor; sources/ holds count tables derived by fetch.py.",
+        "The final period of each ledger is partial (snapshot 2026-12-06; curl 2026-12-09)."
+      ],
+      "files": [
+        {
+          "path": "data.csv",
+          "role": "primary",
+          "description": "Disclosures per period and severity level for each ledger, dense grid with zeros.",
+          "columns": [
+            "slug",
+            "period",
+            "year_dec",
+            "partial",
+            "severity",
+            "count"
+          ],
+          "rows": 1887,
+          "bytes": 84419
+        },
+        {
+          "path": "series.csv",
+          "role": "metadata",
+          "description": "One row per ledger: unit, snapshot, rating scheme, levels used, total, source and caveat.",
+          "columns": [
+            "slug",
+            "title",
+            "unit",
+            "data_through",
+            "scheme",
+            "levels",
+            "total",
+            "source_label",
+            "source_url",
+            "note"
+          ],
+          "rows": 7,
+          "bytes": 2446
+        }
+      ],
+      "dashboards": [
+        "curve-bending"
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "firefox-cves.csv",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-firefox/firefox-cves.csv",
+            "retrieved_at": "2026-12-17T22:25:06Z",
+            "bytes": 197837,
+            "sha256_short": "dbfc7b179894",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "kev-cves.csv",
+            "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json",
+            "retrieved_at": "2026-12-17T22:25:06Z",
+            "bytes": 58636,
+            "sha256_short": "6c3f9ca45686",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "nvd-microsoft-severity-by-month.csv",
+            "url": "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-<1999..2026>.json.xz",
+            "retrieved_at": "2026-12-17T22:25:06Z",
+            "bytes": 4170,
+            "sha256_short": "e75e7ac3cbfe",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "nvd-severity-by-quarter.csv",
+            "url": "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-<1999..2026>.json.xz",
+            "retrieved_at": "2026-12-17T22:25:06Z",
+            "bytes": 4315,
+            "sha256_short": "afe2e90617eb",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "openssl-cves.csv",
+            "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-openssl/openssl-cves.csv",
+            "retrieved_at": "2026-12-17T22:25:06Z",
+            "bytes": 98178,
+            "sha256_short": "145aa35b64b3",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "ossfuzz-severity-by-quarter.csv",
+            "url": "https://osv-vulnerabilities.storage.googleapis.com/OSS-Fuzz/all.zip",
+            "retrieved_at": "2026-12-17T22:25:06Z",
+            "bytes": 1777,
+            "sha256_short": "5ccfd50c086a",
+            "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
       "id": "eci-frontier",
       "title": "Epoch Capabilities Index (ECI) & Benchmark Scores",
       "short_title": "ECI frontier & scores",
@@ -2951,22 +3757,22 @@
     },
     {
       "id": "forecast-error-panel",
-      "title": "Forecast error panel: one inclusion rule and one trend test for every series",
+      "title": "Forecast error panel: one inclusion rule and one 2026 trend test for every series",
       "short_title": "Forecast error panel",
-      "metric": "Forecast error of each series relative to its pre-2023 geometric mean, with a log-linear pre-2023 trend and the mean 2023+ deviation from that trend (%)",
-      "unit": "ratio to pre-2023 level; % deviation from trend",
+      "metric": "Forecast error of each series (relative to a naive baseline where available), with a log-linear pre-2026 trend, the mean 2026 deviation from that trend and a 2026 versus 2023-25 level comparison (%)",
+      "unit": "ratio to pre-2026 level; % deviation from trend",
       "cadence": "monthly",
-      "coverage": "131 series across 7 domains, 1920–2026; 29 meet the inclusion rule, 23 enter the summary",
-      "as_of": "2026-12-14",
+      "coverage": "147 series across 7 domains, 1920–2026; 32 meet the inclusion rule, 22 enter the summary",
+      "as_of": "2026-12-16",
       "source_name": "Compiled from the forecast-skill and operational-forecasts datasets",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-error-panel",
-      "citation": "See the forecast-skill and operational-forecasts datasets and each acquisition folder's NOTES.md for upstream citations (EIA-930, NESO/Elexon, NOAA SWPC, NHC, ECMWF, EIA STEO, NWS CNRFC, AirNow, CDC FluSight, USDA WASDE, OPSD/ENTSO-E, Forex Factory, sovai).",
+      "citation": "See the forecast-skill and operational-forecasts datasets and each acquisition folder's NOTES.md for upstream citations (EIA-930, NESO/Elexon, NOAA SWPC, NHC, ECMWF (annual, and monthly from the WMO Lead Centre for Deterministic NWP Verification), EIA STEO, NWS CNRFC, AirNow, CDC FluSight, USDA WASDE, OPSD/ENTSO-E, Forex Factory, sovai, dawum.de and wahlrecht.de, Kalshi).",
       "license": "Derived aggregates. Upstream terms vary; see the source datasets.",
-      "method": "build.py reads the processed series from ../forecast-skill and ../operational-forecasts (offline), applies the same inclusion rule to every series (prospective, evolving forecaster, lead ≤183 days, ≥100 forecasts/yr, ≥5 years before 2023, data in 2025 or later), fits log(error) on time before 2023, and measures the mean log deviation of 2023+ periods from the extrapolated trend. 95% intervals use a circular moving-block bootstrap of pre-2023 residuals (block 12 months or 2 years) with refitting.",
+      "method": "build.py reads the processed series from ../forecast-skill and ../operational-forecasts (offline) and applies the same inclusion rule to every series (prospective, evolving forecaster, lead ≤183 days, ≥100 forecasts/yr, ≥5 years before 2026, data in 2026). The headline measure is error divided by the error of a naive baseline on the same outcomes where the source has one, otherwise the native error. It fits log(measure) on time before 2026, with calendar-month effects for monthly series, and measures the mean log deviation of 2026 periods from the extrapolated trend. 95% intervals use a circular moving-block bootstrap of pre-2026 residuals (block 12 months or 2 years) with refitting. A level comparison (2026 against the same calendar months of 2023–25) is reported beside it, and the same statistics for native error.",
       "description": [
-        "Each series is one forecaster forecasting one target at a fixed lead, scored by its own error metric. Values are divided by the series' pre-2023 geometric mean so that every card reads 1 at the old level and lower is better.",
-        "The summary statistic is the average percentage by which 2023+ errors sit above (positive) or below (negative) the extrapolated pre-2023 trend. Negative values mean errors fell faster than the earlier trend.",
-        "Series with a documented comparability break (definition, footprint or measurement change) are shown but left out of the summary."
+        "Each series is one forecaster forecasting one target at a fixed lead. Where the source has a naive baseline (for example last week's demand, or persistence), the series is the forecaster's error divided by the baseline's error on the same outcomes, which removes swings in how hard the period was to forecast. Values are divided by the series' pre-2026 geometric mean so that every card reads 1 at the old level and lower is better.",
+        "The summary statistic is the average percentage by which 2026 sits above (positive) or below (negative) the extrapolated pre-2026 trend. Because that statistic leans on the fitted slope, the change from the same months of 2023–25 is shown beside it.",
+        "Series with a documented comparability break (definition, footprint, coverage or measurement change) are shown but left out of the summary."
       ],
       "source_quotes": [
         {
@@ -2979,9 +3785,10 @@
       ],
       "limitations": [
         "Realizations per year are approximate and come from each source's design, not counted observations.",
-        "Deviations from short (5–11 year) pre-trends are imprecise, and annual series have only two or three post-2023 points.",
+        "One year of data against a short (5–11 year) pre-trend is imprecise. The trend deviation is strongly tied to the fitted slope, so read it with the level comparison.",
+        "Annual series (NHC, football odds, annual ECMWF) have no 2026 value until their verification is published. Weather enters the 2026 test through monthly scores for ECMWF (four leads, not independent) and nine other centres at day 5, which share the same atmosphere and so the same month-to-month predictability.",
         "Series differ in metric, so only relative changes are comparable across cards.",
-        "Several series share forecasters (e.g. NHC and ECMWF leads), so summary dots are not independent."
+        "The level comparison has no interval."
       ],
       "files": [
         {
@@ -2994,6 +3801,7 @@
             "domain_label",
             "title",
             "short",
+            "about",
             "forecaster",
             "target",
             "lead",
@@ -3015,15 +3823,24 @@
             "fails",
             "break_note",
             "note",
+            "measure",
+            "n_post",
             "slope_pct_yr",
             "dev_pct",
             "dev_lo_pct",
             "dev_hi_pct",
+            "level_pct",
+            "raw_slope_pct_yr",
+            "raw_dev_pct",
+            "raw_dev_lo_pct",
+            "raw_dev_hi_pct",
+            "raw_level_pct",
             "source",
-            "source_url"
+            "source_url",
+            "upstream_url"
           ],
-          "rows": 127,
-          "bytes": 128254
+          "rows": 143,
+          "bytes": 173362
         },
         {
           "path": "points.csv",
@@ -3041,8 +3858,8 @@
             "ratio",
             "n"
           ],
-          "rows": 4792,
-          "bytes": 327921
+          "rows": 7069,
+          "bytes": 455456
         }
       ],
       "dashboards": [
@@ -4360,6 +5177,217 @@
       ]
     },
     {
+      "id": "inference-scaling",
+      "title": "Inference-Time Scaling with Agent Swarms: Published Results",
+      "short_title": "Swarm scaling results",
+      "metric": "Outcome (share solved, score, speedup) against inference spent on one task through more agents, dollars or tokens, for published multi-agent experiments and their single-agent or independent-attempt baselines.",
+      "unit": "varies by result (share solved, score, speedup) vs agents, USD or tokens",
+      "cadence": "event (publication)",
+      "coverage": "2026-07-09 to 2026-12-16 (20 results from 6 publishers; 707 points)",
+      "as_of": "2026-12-17",
+      "source_name": "Epoch AI · Anthropic · METR · OpenAI · Paradigm 3 · Park et al.",
+      "source_url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "sources": [
+        {
+          "name": "Epoch AI",
+          "url": "https://epoch.ai/publications/inference-scaling-research-mathematics"
+        },
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        },
+        {
+          "name": "METR",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments"
+        },
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/gpt-5-6/"
+        },
+        {
+          "name": "Paradigm 3",
+          "url": "https://www.paradigm3.org/research/swarms"
+        },
+        {
+          "name": "Park et al. (arXiv 2609.21032)",
+          "url": "https://arxiv.org/abs/2609.21032"
+        }
+      ],
+      "citation": "Epoch AI (Adamczewski 2026), 'Testing the limits of inference scaling for research mathematics'; The Anthropic Institute (2026), 'Evidence from scaling agents at Anthropic'; METR (2026), 'Q4 2026 capability update', Appendix J; OpenAI (2026), 'GPT-5.6: Frontier intelligence that scales with your ambition'; Paradigm 3 (Zanichelli and Leech 2026), 'Swarms do not yet raise the roof'; Park et al. (2026), arXiv:2609.21032. Retrieved 2026-12-17.",
+      "license": "Mixed: Epoch AI CC BY 4.0; Paradigm 3 data MIT; other publishers' pages © their owners, archived for provenance with numeric facts extracted.",
+      "method": "Archived each publisher's page or data file on 2026-12-17. build.py (stdlib only) reads METR's chart-data JSON, the Vega-Lite specs embedded in OpenAI's page, the labelled chart values in Anthropic's page (SVG aria-labels), Paradigm 3's per-run CSV (means of final score over counted git-to-zig runs) and a hand transcription of two tables in arXiv 2609.21032. Epoch's figures have no data download, so its curves are rebuilt from a per-run file compiled from Epoch's LeanOpenProblems-results repository (compile_epoch_runs.py): cumulative share solved by spend for single runs, and the expected share solved by the best of k runs for repeated ones, following the article's stated rules. build.py asserts that the rebuilt curves reproduce the article's headline shares and that quoted sentences appear in the archived pages. Each point is marked 'published' or 'derived'.",
+      "limitations": [
+        "Results are not comparable across cards: tasks, harnesses, budgets and the definition of the x-axis all differ, and several hold different things fixed (per-agent budget, total tokens, wall-clock time).",
+        "Anthropic's and OpenAI's results are self-reported on their own models; Anthropic's are internal tests with only the labelled chart points available.",
+        "Epoch's curves are a reconstruction from per-run files, not Epoch's published series; GPT-6.2 Astra spend is repriced from logged tokens at release prices, as the article does.",
+        "Most swarm configurations were run once or a few times, so single points are noisy; METR and Epoch both say so.",
+        "Not exhaustive: single-scale demonstrations (e.g. OpenAI's Navier–Stokes run, Anthropic's C compiler and Fermat formalization) and sources without extractable numbers are omitted."
+      ],
+      "files": [
+        {
+          "path": "points.csv",
+          "role": "primary",
+          "description": "One row per plotted point: result, series, kind (swarm, independent attempts, or single agent/run), mark, lab, model, x, y, number of runs behind it, and whether it is published or derived.",
+          "columns": [
+            "result_id",
+            "series",
+            "kind",
+            "mark",
+            "lab",
+            "model",
+            "x",
+            "y",
+            "runs",
+            "basis",
+            "note"
+          ],
+          "rows": 707,
+          "bytes": 93230
+        },
+        {
+          "path": "results.csv",
+          "role": "secondary",
+          "description": "One row per result (chart): publisher, benchmark, source link and date, axis labels and scales, what the x-axis measures (x_kind: spend, tokens, agents or time), caption and caveat.",
+          "columns": [
+            "result_id",
+            "group",
+            "publisher",
+            "title",
+            "benchmark",
+            "source_title",
+            "source_url",
+            "pub_date",
+            "x_label",
+            "x_scale",
+            "x_kind",
+            "y_label",
+            "y_format",
+            "caption",
+            "caveat"
+          ],
+          "rows": 20,
+          "bytes": 13571
+        }
+      ],
+      "dashboards": [
+        "benchmarks"
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "anthropic_scaling_agents.html",
+            "url": "https://www.anthropic.com/institute/scaling-agents",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 834456,
+            "sha256_short": "77c58bed02fa",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "arxiv_2609.21032.pdf",
+            "url": "https://arxiv.org/pdf/2609.21032",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 2011092,
+            "sha256_short": "9fd89cd851d0",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "epoch_frontiermath_erdos_runs.csv",
+            "url": "https://github.com/epoch-research/LeanOpenProblems-results",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 1053270,
+            "sha256_short": "34df01b59f18",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "epoch_inference_scaling_research_math.html",
+            "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 218227,
+            "sha256_short": "f3d3fdd9dc5f",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "metr_swarm_team_size.json",
+            "url": "https://metr.org/assets/images/q4-2026-capability-update/520b8c86ea1b56fb.json",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 53700,
+            "sha256_short": "f7a3c1fb74e1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "openai_gpt-5-6.html",
+            "url": "https://openai.com/index/gpt-5-6/",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 1343261,
+            "sha256_short": "06a40a446db0",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "paradigm3_runs.csv",
+            "url": "https://raw.githubusercontent.com/paradigm-3-institute/raising-the-roof/f2f1825df20344d0bb352e7c03ade1c38633d347/data/runs.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 285868,
+            "sha256_short": "fdf058884f03",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "paradigm3_swarms.html",
+            "url": "https://www.paradigm3.org/research/swarms",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 98176,
+            "sha256_short": "c3948ba60c96",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "transcribed_points.csv",
+            "url": "https://arxiv.org/abs/2609.21032",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 953,
+            "sha256_short": "d87f1020240d",
+            "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      },
+      "description": [
+        "Collects 20 published comparisons of how outcomes change as more inference is spent on a single task through teams of agents: Epoch AI on FrontierMath Erdős, Anthropic's internal agent-team tests, METR's swarm experiments, OpenAI's multi-agent GPT-5.6 charts, Paradigm 3's matched-budget replication and one academic paper on ARC-AGI-3.",
+        "Where the source provides it, each result carries its baseline for the same spend: the best of k independent attempts, a single agent given the whole budget, or one long trajectory. That comparison, not the raw level, is what distinguishes coordination gains from simply buying more samples.",
+        "The sources disagree: Epoch and Anthropic report gains that keep rising with swarm size; METR finds no clean relationship with size; Paradigm 3 finds teams roughly match or trail a single agent at a matched token budget."
+      ],
+      "source_quotes": [
+        {
+          "quote": "With GPT-6.2 Astra, the swarm solved 25% of problems, and the long trajectory 21%",
+          "source": "Epoch AI, Testing the limits of inference scaling for research mathematics",
+          "location": "Results",
+          "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+          "archived_file": "sources/epoch_inference_scaling_research_math.html"
+        },
+        {
+          "quote": "This is not the same as what runs given a cost limit of x would have done.",
+          "source": "Epoch AI, Testing the limits of inference scaling for research mathematics",
+          "location": "Figure 1 notes",
+          "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+          "archived_file": "sources/epoch_inference_scaling_research_math.html"
+        },
+        {
+          "quote": "Swarms against the best of k independents, by swarm size",
+          "source": "METR, Q4 2026 capability update",
+          "location": "Data Figure 61 title (chart-data JSON)",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments",
+          "archived_file": "sources/metr_swarm_team_size.json"
+        },
+        {
+          "quote": "Communicating team@k 4.6% (k=3), 8.0% (k=5)",
+          "source": "Park et al., arXiv 2609.21032",
+          "location": "Table 1",
+          "url": "https://arxiv.org/abs/2609.21032",
+          "archived_file": "sources/arxiv_2609.21032.pdf"
+        }
+      ]
+    },
+    {
       "id": "lab-rd-metrics",
       "title": "Frontier Lab AI R&D Spend, Compute Composition & Staff Productivity Uplift",
       "short_title": "Lab AI R&D & Uplift Metrics",
@@ -4512,6 +5540,266 @@
           "archived_file": "sources/uplift.json"
         }
       ]
+    },
+    {
+      "id": "lab-rd-panel",
+      "title": "Lab R&D panel: what AI labs have published about AI's effect on their own research and engineering",
+      "short_title": "Lab R&D panel",
+      "metric": "Eight measures of AI use and output inside AI labs (code output per engineer, self-reported productivity, experiments run, spending on agents, agent spend relative to pay, time horizon of delegated tasks, share of work done by AI, pretraining loss), each with the lab's public frontier ECI and AECI score at the observation date",
+      "unit": "varies by panel (multiples of a baseline, US$, minutes, %, loss per token)",
+      "cadence": "weekly, monthly, quarterly and event",
+      "coverage": "2021-05 to 2026-11; 28 series in 8 panels; OpenAI, Anthropic and Google DeepMind",
+      "as_of": "2026-12-17",
+      "source_name": "Compiled from OpenAI, Anthropic, Google DeepMind and METR publications",
+      "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/lab-rd-panel",
+      "sources": [
+        {
+          "name": "OpenAI, Research acceleration: The jagged frontier (Nov 2026)",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+        },
+        {
+          "name": "Anthropic Institute, When AI builds itself (2026)",
+          "url": "https://www.anthropic.com/institute/recursive-self-improvement"
+        },
+        {
+          "name": "Anthropic, How employment is changing at Anthropic (Oct 2026)",
+          "url": "https://www.anthropic.com/research/employment-at-anthropic"
+        },
+        {
+          "name": "Google DeepMind, Gemini 4 Argon Safety & Security Report (Oct 2026)",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf"
+        },
+        {
+          "name": "METR, assessment of AI R&D acceleration at Anthropic (Nov 2026)",
+          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+        },
+        {
+          "name": "METR, Q4 2026 capability update",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        },
+        {
+          "name": "OpenAI, Perplexity and Intelligence (Nov 2026)",
+          "url": "https://openai.com/index/perplexity-and-intelligence/"
+        },
+        {
+          "name": "Anthropic, Measuring model capabilities for pacing the frontier (Dec 2026)",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        }
+      ],
+      "citation": "OpenAI (2026-11-18) Research acceleration: The jagged frontier; Anthropic Institute (2026, updated 2026-09-18) When AI builds itself; Anthropic (2026-10-16) How employment is changing at Anthropic; Google DeepMind (2026-10) Gemini 4 Argon Safety & Security Report, section 3.4.2; METR (2026-11-05) Independent assessment of AI R&D acceleration at Anthropic; METR (2026-11-20) Q4 2026 capability update; OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier; Epoch AI, Epoch Capabilities Index.",
+      "license": "Compiled figures from public reports. Upstream terms vary by publisher.",
+      "method": "build.py reads transcriptions of the labs' published charts (sources/*.json) and processed series from four sibling datasets, and writes one row per panel, series and observation. OpenAI's values are the data embedded in its page's chart specifications; Anthropic's charts are images, so printed labels are transcribed and other values are read off by pixel position and flagged as estimates; Google's are printed bar labels. Each observation is joined to the lab's highest ECI and AECI score among publicly released models on or before that date (month end for series dated to the month). No value is interpolated.",
+      "description": [
+        "Each panel collects what the labs themselves have published on one way AI is changing their own research and development: how much code each engineer ships, how much more staff say they get done, how many experiments they run, what their agent use would cost, how long the tasks they hand to agents are, how much of the work AI does without correction, and how well their base models predict text.",
+        "The series come from different labs with different definitions and baselines, so they are shown side by side and not combined. OpenAI's November 2026 report supplies most of the weekly series; Anthropic's two reports supply quarterly lines of code, a smoothed commits index and weekly session success rates; Google DeepMind's safety report supplies six months of pull-request shares.",
+        "Charts can be drawn against time or against capability. The capability axis is the lab's own public frontier on the Epoch Capabilities Index (ECI) or on Anthropic's version of it (AECI); internal models, which staff actually use, are ahead of that frontier by an unpublished margin."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Over the four weeks ending October 18, logged experiments per active experimenter averaged 1.68 times the 2025 baseline.",
+          "source": "OpenAI, Research acceleration: The jagged frontier",
+          "location": "Outputs: Research experiments",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/#research-experiments",
+          "archived_file": "sources/openai_jagged_frontier.json"
+        },
+        {
+          "quote": "At API list prices, the median researcher now uses around $2,400 USD per day on agentic AI tools, and the 90th percentile researcher now around $23,000 USD per day",
+          "source": "OpenAI, Research acceleration: The jagged frontier",
+          "location": "Inputs: Internal agent usage",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/#internal-agent-usage",
+          "archived_file": "sources/openai_jagged_frontier.json"
+        },
+        {
+          "quote": "In the second quarter of 2026, the typical engineer was merging 8× as much code per day as they were in 2024.",
+          "source": "Anthropic Institute, When AI builds itself",
+          "location": "Evidence from within Anthropic",
+          "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+          "archived_file": "sources/anthropic_rsi.json"
+        },
+        {
+          "quote": "code commits per engineer have risen the fastest, coming in at 5x their velocity as six months ago",
+          "source": "Anthropic, How employment is changing at Anthropic",
+          "location": "Is AI driving productivity increases at Anthropic? (Figure 3)",
+          "url": "https://www.anthropic.com/research/employment-at-anthropic",
+          "archived_file": "sources/anthropic_employment.json"
+        },
+        {
+          "quote": "the share of fully delegated pull requests increased from 7.5% in April to 11.9% in September 2026, about 88% of pull requests still require iterative multi-turn human steering or human code authorship",
+          "source": "Google DeepMind, Gemini 4 Argon Safety & Security Report",
+          "location": "Section 3.4.2.3, page 77",
+          "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+          "archived_file": "sources/gemini_4_argon_p77.png"
+        }
+      ],
+      "limitations": [
+        "Every series is self-reported by the lab concerned, with its own definition, baseline and sample; levels are not comparable across labs.",
+        "Most series start in 2025 or 2026, so there is little pre-2026 history against which to judge a change in trend.",
+        "Anthropic's lines of code before 2025, its commits index and its session success rates are read off chart images (about 0.02x and 0.5 percentage points).",
+        "OpenAI's time horizon and task success cover only tasks researchers chose to delegate; the task pool changes from month to month.",
+        "The ECI and AECI positions use each lab's public frontier; staff use internal models that are ahead of it. Under those views a series moves vertically while the frontier model is unchanged.",
+        "No lab has published pull requests per engineer over time; commits are published by Anthropic only."
+      ],
+      "files": [
+        {
+          "path": "points.csv",
+          "role": "primary",
+          "description": "One row per series and observation: date, value, interval where published, estimate flag, and the lab's public frontier ECI and AECI score and model at that date.",
+          "columns": [
+            "slug",
+            "date",
+            "value",
+            "lo",
+            "hi",
+            "label",
+            "estimate",
+            "eci",
+            "eci_model",
+            "aeci",
+            "aeci_model"
+          ],
+          "rows": 790,
+          "bytes": 59239
+        },
+        {
+          "path": "series.csv",
+          "role": "supporting",
+          "description": "One row per series: panel, lab, label, unit, coverage, estimate and derived flags, caveat, note, original source and its URL.",
+          "columns": [
+            "slug",
+            "panel",
+            "lab",
+            "label",
+            "kind",
+            "unit",
+            "n",
+            "first",
+            "last",
+            "estimate",
+            "derived",
+            "caveat",
+            "note",
+            "source_name",
+            "upstream_url",
+            "source_url"
+          ],
+          "rows": 28,
+          "bytes": 15216
+        },
+        {
+          "path": "panels.csv",
+          "role": "supporting",
+          "description": "One row per chart: title, plain-language description, axis, and what has not been published.",
+          "columns": [
+            "panel",
+            "order",
+            "title",
+            "about",
+            "y_label",
+            "scale",
+            "reverse",
+            "split",
+            "missing",
+            "n_series",
+            "labs",
+            "first",
+            "last"
+          ],
+          "rows": 8,
+          "bytes": 2924
+        }
+      ],
+      "dashboards": [
+        "curve-bending"
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "openai_jagged_frontier.json",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 31254,
+            "sha256_short": "fa65abdfe284",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "anthropic_rsi.json",
+            "url": "https://www.anthropic.com/institute/recursive-self-improvement",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 8268,
+            "sha256_short": "33cd413d0349",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "anthropic_employment.json",
+            "url": "https://www.anthropic.com/research/employment-at-anthropic",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 1695,
+            "sha256_short": "1db169938043",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "gemini_4_argon.json",
+            "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 1725,
+            "sha256_short": "96a5750d32b1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "gemini_4_argon_p77.png",
+            "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 166149,
+            "sha256_short": "9ed34868f129",
+            "content_type": "image/png"
+          },
+          {
+            "filename": "../../lab-rd-metrics/uplift.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/lab-rd-metrics/uplift.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 3117,
+            "sha256_short": "47f3f6d4eaf7",
+            "content_type": ""
+          },
+          {
+            "filename": "../../metr-time-horizon/horizons.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/metr-time-horizon/horizons.csv",
+            "retrieved_at": "2026-12-17T23:20:00Z",
+            "bytes": 97615,
+            "sha256_short": "2e32af8586c1",
+            "content_type": ""
+          },
+          {
+            "filename": "../../perplexity-metrics/data.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/data.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 5448,
+            "sha256_short": "c6eb1c5961a4",
+            "content_type": ""
+          },
+          {
+            "filename": "../../perplexity-metrics/anthropic_loss.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/anthropic_loss.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 3535,
+            "sha256_short": "1792753fff36",
+            "content_type": ""
+          },
+          {
+            "filename": "../../capability-indices/data.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/capability-indices/data.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 46186,
+            "sha256_short": "ba1f21f80ae6",
+            "content_type": ""
+          }
+        ],
+        "audit_artifacts": [
+          "sources/gemini_4_argon_p77.png"
+        ]
+      }
     },
     {
       "id": "math-bounds-tao",
@@ -4704,21 +5992,104 @@
     {
       "id": "metr-time-horizon",
       "title": "Task-Completion Time Horizons Across Domains & Benchmarks",
-      "short_title": "Time Horizons (17 Metrics)",
-      "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability across 17 autonomous, R&D, cyber, coding, math, GUI, robotics & driving benchmarks",
+      "short_title": "Time Horizons (20 Metrics)",
+      "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability across 20 autonomous, R&D, cyber, coding, math, GUI, robotics & driving benchmarks",
       "unit": "minutes (log scale)",
       "cadence": "event (model evaluation)",
-      "coverage": "2019-02 to 2026-10 (17 time-horizon series: METR TH1.1/TH2/MirrorCode/High-Cost, OpenAI delegated research, UK AISI cyber, and METR cross-domain suite)",
+      "coverage": "2019-02 to 2026-10 (20 time-horizon series: METR TH1.1/TH2/MirrorCode/High-Cost, OpenAI delegated research, UK AISI cyber, Lyptus offensive cyber p50/p80, a LessWrong maths-benchmark estimate, and METR cross-domain suite)",
       "as_of": "2026-12-13",
-      "source_name": "METR (TH1.1, Q4 2026 Update, Cross-Domain), OpenAI, Epoch AI (MirrorCode), UK AISI",
+      "source_name": "METR (TH1.1, Q4 2026 Update, Cross-Domain), OpenAI, Epoch AI (MirrorCode), UK AISI, Lyptus Research, A. Barry (LessWrong)",
       "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-      "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability.",
+      "sources": [
+        {
+          "name": "METR TH1.1",
+          "url": "https://metr.org/time-horizons/"
+        },
+        {
+          "name": "METR Q4 2026 Update",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        },
+        {
+          "name": "OpenAI, Research acceleration: The jagged frontier",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+        },
+        {
+          "name": "METR Cross-Domain",
+          "url": "https://metr.org/blog/2025-07-14-how-does-time-horizon-vary-across-domains/"
+        },
+        {
+          "name": "Epoch AI & METR (MirrorCode)",
+          "url": "https://arxiv.org/abs/2606.30182"
+        },
+        {
+          "name": "UK AISI",
+          "url": "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing"
+        },
+        {
+          "name": "Lyptus Research, Offensive Cybersecurity Time Horizons",
+          "url": "https://lyptusresearch.org/research/offensive-cyber-time-horizons"
+        },
+        {
+          "name": "Alexander Barry, LessWrong comment (maths benchmarks)",
+          "url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5"
+        }
+      ],
+      "series_sources": {
+        "openai_delegated_p50": [
+          {
+            "name": "OpenAI, Research acceleration: The jagged frontier (Nov 2026)",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "name": "METR Q4 2026 Update (50% horizon fit)",
+            "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+          }
+        ],
+        "lyptus_cyber_p50": [
+          {
+            "name": "Lyptus Research, Offensive Cybersecurity Time Horizons (Apr 2026)",
+            "url": "https://lyptusresearch.org/research/offensive-cyber-time-horizons"
+          },
+          {
+            "name": "Lyptus, GPT-5.5 update (May 2026)",
+            "url": "https://lyptusresearch.org/research/gpt-5-5-saturates-offensive-cyber-time-horizons"
+          },
+          {
+            "name": "Lyptus data repository",
+            "url": "https://github.com/lyptus-research/cyber-task-horizons-data"
+          }
+        ],
+        "lyptus_cyber_p80": [
+          {
+            "name": "Lyptus Research, Offensive Cybersecurity Time Horizons (Apr 2026)",
+            "url": "https://lyptusresearch.org/research/offensive-cyber-time-horizons"
+          },
+          {
+            "name": "Lyptus, GPT-5.5 update (May 2026)",
+            "url": "https://lyptusresearch.org/research/gpt-5-5-saturates-offensive-cyber-time-horizons"
+          },
+          {
+            "name": "Lyptus data repository",
+            "url": "https://github.com/lyptus-research/cyber-task-horizons-data"
+          }
+        ],
+        "math_benchmarks_barry": [
+          {
+            "name": "Alexander Barry, comment on Jacob Hilton's Shortform (LessWrong)",
+            "url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5"
+          }
+        ]
+      },
+      "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability. Payne, Miller & Peters (Lyptus Research, 2026) Offensive Cybersecurity Time Horizons. A. Barry (2026), LessWrong comment on maths benchmark horizons.",
       "license": "CC-BY-4.0 / Public research data",
-      "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png).",
+      "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png). Lyptus offensive-cyber p50/p80 horizons and 95% bootstrap bounds are taken from model_summaries_human_2M.parquet in Lyptus's data repository (commit 178c0da, includes GPT-5.5), converted once to CSV. The maths-benchmark series is a hand transcription of five points listed in a LessWrong comment.",
       "limitations": [
+        "OpenAI Delegated Research is not a fixed benchmark: each month covers the tasks OpenAI researchers chose to hand to agents, so the pool of tasks is not held constant over time. OpenAI notes that researchers may have changed the types of tasks delegated within each duration bucket, so the trend mixes capability gains with changing task selection. METR fitted the 50% horizon from OpenAI's published monthly success rates by estimated human duration.",
         "Cross-domain horizons from METR (Jul 2025) use imputed logistic slopes (0.60) where only aggregate benchmark scores were available and end in mid-2025.",
         "UK AISI cyber p80 horizons are evaluated under a 2.5M token cap; Claude Mythos Preview and GPT-5.5 saturate the 6 longest (>8h) tasks.",
-        "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6–7 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites."
+        "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6–7 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites.",
+        "Lyptus Offensive Cyber: runs are capped at 2M tokens with one attempt per task, which Lyptus describes as a lower bound; with a 10M budget GPT-5.3 Codex's p50 rises from about 3.1 to 10.5 hours. Lyptus reports that GPT-5.5 has saturated the task set, and the upper 95% bounds for Opus 4.6 and GPT-5.5 run to days because the fit extrapolates beyond the hardest tasks. Human times mix expert completions, expert estimates and CTF first-blood times.",
+        "Maths Benchmarks at 50% (Barry estimate) is an informal estimate from a forum comment, not a fitted horizon: five points, each the date the best model first reached 50% on a benchmark, paired with a rough guess of the human time its problems take (one guess was suggested by an AI model and not checked). The commenter's own caveat is that there are very few data points."
       ],
       "dashboards": [
         "benchmarks",
@@ -4750,7 +6121,7 @@
         {
           "path": "horizons.csv",
           "role": "auxiliary",
-          "description": "Unified 17-metric multi-domain time-horizon panel (343 model/date observations) with frontier flags and 95% CIs where available.",
+          "description": "Unified 20-metric multi-domain time-horizon panel (380 model/date observations) with frontier flags and 95% CIs where available.",
           "columns": [
             "metric_id",
             "metric_name",
@@ -4768,8 +6139,8 @@
             "source_url",
             "note"
           ],
-          "rows": 343,
-          "bytes": 85219
+          "rows": 380,
+          "bytes": 97615
         }
       ],
       "pipeline": {
@@ -4847,6 +6218,30 @@
             "bytes": 798573,
             "sha256_short": "2c3ae170b20a",
             "content_type": ""
+          },
+          {
+            "filename": "lyptus/model_summaries_human_2M.parquet",
+            "url": "https://raw.githubusercontent.com/lyptus-research/cyber-task-horizons-data/178c0da1800f9c07311e1b8d6c61dd8104e7b4ae/analysis/figures/data/model_summaries_human_2M.parquet",
+            "retrieved_at": "",
+            "bytes": 10831,
+            "sha256_short": "a1e18ed2ffde",
+            "content_type": ""
+          },
+          {
+            "filename": "lyptus/model_summaries_human_2M.csv",
+            "url": "https://raw.githubusercontent.com/lyptus-research/cyber-task-horizons-data/178c0da1800f9c07311e1b8d6c61dd8104e7b4ae/analysis/figures/data/model_summaries_human_2M.parquet",
+            "retrieved_at": "",
+            "bytes": 1508,
+            "sha256_short": "1a5937b262b7",
+            "content_type": ""
+          },
+          {
+            "filename": "lesswrong_barry_math_horizons.json",
+            "url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5",
+            "retrieved_at": "",
+            "bytes": 1405,
+            "sha256_short": "9192f4d32200",
+            "content_type": ""
           }
         ],
         "audit_artifacts": [
@@ -4854,8 +6249,8 @@
         ]
       },
       "description": [
-        "Compiles 17 autonomous task-completion time-horizon metrics measuring the human-equivalent task duration (in minutes, at 50% or 80% success probability) that dated AI models can complete reliably across software engineering, ML research, cyber CTF, mathematics, science, desktop GUI, robotics, and autonomous driving.",
-        "Primary data combine METR's official benchmark_results_1_1.yaml, METR's Q4 2026 Capability Update JSON releases (pooled TH1.1+TH2, TH2 verifiable, MirrorCode CLI replication, High-Lifecycle-Cost tasks, OpenAI internal delegated research), UK AISI autonomous cyber CTF horizons, and METR's Cross-Domain Suite (SWE-bench Verified, LiveCodeBench, MATH, Mock AIME, GPQA Diamond, OSWorld, WebArena, RLBench, Tesla FSD).",
+        "Compiles 20 autonomous task-completion time-horizon metrics measuring the human-equivalent task duration (in minutes, at 50% or 80% success probability) that dated AI models can complete reliably across software engineering, ML research, cyber CTF, mathematics, science, desktop GUI, robotics, and autonomous driving.",
+        "Primary data combine METR's official benchmark_results_1_1.yaml, METR's Q4 2026 Capability Update JSON releases (pooled TH1.1+TH2, TH2 verifiable, MirrorCode CLI replication, High-Lifecycle-Cost tasks, OpenAI internal delegated research), UK AISI autonomous cyber CTF horizons, and METR's Cross-Domain Suite (SWE-bench Verified, LiveCodeBench, MATH, Mock AIME, GPQA Diamond, OSWorld, WebArena, RLBench, Tesla FSD). Added December 2026: Lyptus Research's offensive-cyber horizons at 50% and 80% (291 tasks from seven cyber benchmarks), and a five-point maths-benchmark estimate from a LessWrong comment.",
         "For every metric, Panelbeater fits log-linear doubling times over comparable windows (defaulting to the trailing 12 months of each suite, with toggles for 2024+ frontier and full span) so readers can compare whether doubling times are shortening across verifiable versus open-ended domains."
       ],
       "source_quotes": [
@@ -5185,6 +6580,20 @@
       "as_of": "2026-12-13",
       "source_name": "OpenAI (Nov 2026), Anthropic (Dec 2026), Microsoft AI, UncheatableEval (Oct 2026), METR tom-dashboard",
       "source_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "sources": [
+        {
+          "name": "OpenAI and Microsoft AI series (via METR tom-dashboard)",
+          "url": "https://metr.github.io/tom-dashboard/#overview"
+        },
+        {
+          "name": "Anthropic (Dec 2026)",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        },
+        {
+          "name": "UncheatableEval (Oct 2026)",
+          "url": "https://huggingface.co/spaces/Jellyfish042/UncheatableEval"
+        }
+      ],
       "citation": "OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic / Jared Kaplan (2026-12-04) Measuring model capabilities for pacing the frontier; Mustafa Suleyman / Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); METR (2026-11-24).",
       "license": "Public research compilation",
       "method": "Deterministic offline parse of three distinct, non-pooled primary sources: (1) OpenAI codebase log-perplexity + Microsoft MAI on the identical eval/tokenizer (perplexity.json), (2) Anthropic's 22 released & internal models on Anthropic's own codebase plus paired AECI scores (anthropic_pacing.html), and (3) 48 open-weight base models (1B–36B, 2023–2026) evaluated in tokenizer-invariant bits-per-byte on identical freshly published Oct 2026 texts across 15 domains (UncheatableEval 2026-10).",
@@ -5487,7 +6896,7 @@
             "notes"
           ],
           "rows": 73,
-          "bytes": 9147
+          "bytes": 9151
         },
         {
           "path": "extraction_log.csv",
@@ -5871,6 +7280,187 @@
       ]
     },
     {
+      "id": "prediction-error-panel",
+      "title": "Prediction error panel: supervised-learning errors on fixed held-out test sets, with one inclusion rule and one 2026 trend test",
+      "short_title": "Prediction error panel",
+      "metric": "Lowest error among released models on each fixed held-out test set (language-model perplexity as loss per token or bits per byte; tabular prediction as odds of losing to a default random forest, from TabArena Elo), with a pre-2026 trend and the 2026 deviation from it (%)",
+      "unit": "ratio to pre-2026 level; % deviation from trend",
+      "cadence": "event (model release)",
+      "coverage": "8 series of 2 kinds (perplexity 2022-03 to 2026-12; tabular 2014-03 to 2026-12); 5 meet the inclusion rule",
+      "as_of": "2026-12-16",
+      "source_name": "Compiled from the perplexity-metrics dataset and the TabArena leaderboard (autogluon/tabarena)",
+      "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/prediction-error-panel",
+      "citation": "See the perplexity-metrics dataset for upstream citations: OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier; Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); Anpaure Pretraining Index; Xinming Tu perplexity-bridge. Tabular: Erickson, Purucker, Tschalzev, Holzmüller, Desai, Salinas and Hutter, TabArena: A Living Benchmark for Machine Learning on Tabular Data (NeurIPS 2025 Datasets and Benchmarks), with the leaderboard pinned in github.com/autogluon/tabarena at commit ca1c1f8 (2026-12-15).",
+      "license": "Derived aggregates. Upstream terms vary; see the source dataset.",
+      "method": "build.py reads the processed series from ../perplexity-metrics (offline) and applies the same inclusion rule to every series (held-out test data, fixed test set and unit, measured directly, at least 4 record-setting released models spanning at least 2 years before 2026, a model released in 2026). The series is the frontier: the lowest error among released models so far. It fits log(error) on release date by least squares over the record-setting models before 2026 and measures the mean log deviation of the 2026 record-setting models from the extrapolated trend, with the least-squares 95% prediction interval for that mean. The change in the frontier during 2026 is reported beside the pre-2026 rate. Tabular series use TabArena's Elo (default random forest = 1000, 400 points = a factor of 10 in odds) converted to the odds of losing to a default random forest, 10^((1000 - Elo)/400), fitted in logs so the trend is linear in Elo; each method is dated by TabArena's own date_introduced and takes its best listed configuration. Perplexity series are fitted in levels of loss.",
+      "description": [
+        "Each series is one fixed test set scored with one metric; each point is a model, dated by its release. Prediction error is the error of a model trained on examples and scored on held-out examples of the same task. It differs from forecast error (the Forecast Error tab) in that the outcomes already exist when the model is scored, so one test set can be rescored by every later model.",
+        "The first kind of series is language-model perplexity: next-token prediction loss on text the model was not trained on. Levels are comparable only within a series, because test sets and tokenizers differ. A relative change in loss per token is the same relative change in the bits needed to encode the test set, so relative changes are comparable across series; values are divided by the series' pre-2026 geometric mean so every card reads 1 at the old level and lower is better.",
+        "The second kind is tabular prediction on TabArena-v0.1 (51 datasets). TabArena's Elo is used rather than its improvability score, because improvability is the gap to the best method in the pool and so falls towards zero for the newest leader by construction. A new kind is one loader in build.py."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Base-model log-perplexity on a fixed snapshot of OpenAI's internal codebase. Lower is better. Microsoft's models were evaluated on the same set, with the same tokenizer, with OpenAI's permission.",
+          "source": "METR tom-dashboard — Pretraining loss, OpenAI code eval",
+          "location": "perplexity.json subtitle",
+          "url": "https://metr.github.io/tom-dashboard/#overview",
+          "archived_file": "../perplexity-metrics/sources/perplexity.json"
+        },
+        {
+          "quote": "Every headline TabArena number is *pool-relative*. Elo is pairwise over the participants, improvability is ``1 - best_error_in_pool / error``, and rank / harmonic rank are positions within the field.",
+          "source": "autogluon/tabarena",
+          "location": "packages/tabarena/src/tabarena/evaluation/entrants.py, module docstring",
+          "url": "https://github.com/autogluon/tabarena/blob/ca1c1f815085e7f4fcc48200bc9279aadd105c50/packages/tabarena/src/tabarena/evaluation/entrants.py"
+        }
+      ],
+      "limitations": [
+        "Points are the best released models, not one forecaster's continuous record: they are few (4 to 6 before 2026), irregularly spaced and monotone by construction, so the interval is indicative only.",
+        "Pre-2026 history is under four years for every series, against five or more on the Forecast Error tab.",
+        "Loss has a floor (the entropy of the text), so a constant percentage decline cannot continue indefinitely.",
+        "The two lab series are self-reported on private test sets and cannot be checked; release dates are mid-month approximations.",
+        "UncheatableEval scores every model on text from October 2026, so older models are also further in time from the test text, which favours newer models; its all-sizes frontier mixes better training with larger models.",
+        "Base-model loss does not capture gains from post-training or reasoning at test time.",
+        "TabArena's datasets are public, so models pretrained on real tables may have seen them; TabArena documents one confirmed case (the first LimiX-2 checkpoint, not on this leaderboard). Elo values are fitted on the pool of 75 methods and shift when methods are added.",
+        "TabArena dates a method by its paper or first release; some dates are known only to the month or year, and AutoGluon 1.4 'best' is dated by upstream to the preset's 2023 introduction.",
+        "The tabular pre-2026 trend rests on 5 record-setting methods over 12 years, most of them gradient-boosted trees, and the break visibly begins in late 2025, so the 2026 comparison understates how long the faster regime has run."
+      ],
+      "files": [
+        {
+          "path": "series.csv",
+          "role": "primary",
+          "description": "One row per series: metadata, inclusion tests and failures, pre-2026 slope, 2026 deviation with 95% interval, and frontier change during 2026.",
+          "columns": [
+            "slug",
+            "kind",
+            "kind_label",
+            "title",
+            "short",
+            "about",
+            "test_set",
+            "metric",
+            "scored",
+            "held_out",
+            "fixed",
+            "measured",
+            "first",
+            "last",
+            "n_models",
+            "n_records_pre",
+            "n_records_post",
+            "pre_years",
+            "included",
+            "fails",
+            "note",
+            "base",
+            "slope_pct_yr",
+            "dev_pct",
+            "dev_lo_pct",
+            "dev_hi_pct",
+            "chg_2026_pct",
+            "transform",
+            "slope_2026_pct_yr",
+            "accel",
+            "accel_all",
+            "source_url",
+            "upstream_url"
+          ],
+          "rows": 8,
+          "bytes": 9268
+        },
+        {
+          "path": "points.csv",
+          "role": "supporting",
+          "description": "One row per series and model: release date, error, error relative to the pre-2026 level, running frontier, and record and released flags.",
+          "columns": [
+            "slug",
+            "date",
+            "t",
+            "model",
+            "lab",
+            "y",
+            "rel",
+            "frontier_rel",
+            "record",
+            "released"
+          ],
+          "rows": 254,
+          "bytes": 27681
+        },
+        {
+          "path": "trend.csv",
+          "role": "supporting",
+          "description": "Monthly grid of the fitted pre-2026 trend and its 95% prediction band for 2026, relative to the pre-2026 level.",
+          "columns": [
+            "slug",
+            "t",
+            "trend_rel",
+            "low_rel",
+            "high_rel"
+          ],
+          "rows": 347,
+          "bytes": 14119
+        }
+      ],
+      "dashboards": [
+        "curve-bending"
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "../../perplexity-metrics/data.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/data.csv",
+            "retrieved_at": "2026-12-16T23:30:00Z",
+            "bytes": 5448,
+            "sha256_short": "c6eb1c5961a4",
+            "content_type": ""
+          },
+          {
+            "filename": "../../perplexity-metrics/anthropic_loss.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/anthropic_loss.csv",
+            "retrieved_at": "2026-12-16T23:30:00Z",
+            "bytes": 3535,
+            "sha256_short": "1792753fff36",
+            "content_type": ""
+          },
+          {
+            "filename": "../../perplexity-metrics/open_weight_bpb.csv",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/perplexity-metrics/open_weight_bpb.csv",
+            "retrieved_at": "2026-12-16T23:30:00Z",
+            "bytes": 6065,
+            "sha256_short": "25a92f166383",
+            "content_type": ""
+          },
+          {
+            "filename": "tabarena_leaderboard_full.csv",
+            "url": "https://github.com/autogluon/tabarena/blob/ca1c1f815085e7f4fcc48200bc9279aadd105c50/packages/tabarena/src/tabarena/contexts/tabarena/golden/leaderboard_full.csv",
+            "retrieved_at": "2026-12-16T23:55:00Z",
+            "bytes": 64030,
+            "sha256_short": "c3ca6bd69885",
+            "content_type": ""
+          },
+          {
+            "filename": "tabarena_method_dates.csv",
+            "url": "https://github.com/autogluon/tabarena/tree/ca1c1f815085e7f4fcc48200bc9279aadd105c50/packages/tabarena/src/tabarena",
+            "retrieved_at": "2026-12-16T23:55:00Z",
+            "bytes": 8393,
+            "sha256_short": "5879c5b5e598",
+            "content_type": ""
+          },
+          {
+            "filename": "extract_tabarena_dates.py",
+            "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/prediction-error-panel/sources/extract_tabarena_dates.py",
+            "retrieved_at": "2026-12-16T23:55:00Z",
+            "bytes": 2797,
+            "sha256_short": "f94a11b9cbd0",
+            "content_type": ""
+          }
+        ],
+        "audit_artifacts": []
+      }
+    },
+    {
       "id": "rnd-goldmine",
       "title": "Cumulative R&D Effort vs Technological Progress (Jones Law & Wright's Law, 24 Series)",
       "short_title": "R&D vs Progress (Jones & Wright)",
@@ -5881,6 +7471,214 @@
       "as_of": "2026-12-14",
       "source_name": "Bloom et al. (2020) AER Replication, Santa Fe PCDB, SEC EDGAR, Epoch AI, NCBI PubMed, NHGRI, official-stockfish, and Our World in Data / IRENA / Way (2026)",
       "source_url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip",
+      "sources": [
+        {
+          "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+          "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+        },
+        {
+          "name": "Santa Fe Performance Curve Database",
+          "url": "https://github.com/noanabeshima/performance-curve-database"
+        },
+        {
+          "name": "SEC EDGAR",
+          "url": "https://www.sec.gov/edgar/search/"
+        },
+        {
+          "name": "Epoch AI ML Hardware dataset",
+          "url": "https://epoch.ai/data/ml_hardware.csv"
+        },
+        {
+          "name": "NCBI PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/"
+        },
+        {
+          "name": "NHGRI (via Our World in Data)",
+          "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome"
+        },
+        {
+          "name": "official-stockfish",
+          "url": "https://github.com/official-stockfish/Stockfish"
+        },
+        {
+          "name": "Our World in Data / IRENA / Way (2026)",
+          "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity"
+        }
+      ],
+      "series_sources": {
+        "Moore's law": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Corn yields": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Cotton yields": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Soybeans yields": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Wheat yields": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Heart disease mortality": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "Cancer mortality": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "New molecular entities": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "US TFP": [
+          {
+            "name": "Bloom, Jones, Van Reenen & Webb (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "AI / GPU hardware": [
+          {
+            "name": "Epoch AI ML Hardware dataset",
+            "url": "https://epoch.ai/data/ml_hardware.csv"
+          },
+          {
+            "name": "NVIDIA 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K"
+          },
+          {
+            "name": "AMD 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&type=10-K"
+          },
+          {
+            "name": "Intel 10-K R&D (SEC EDGAR)",
+            "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000050863&type=10-K"
+          },
+          {
+            "name": "scientist wage deflator: Bloom et al. (2020) replication package",
+            "url": "https://web.stanford.edu/~chadj/IdeaPFPrograms.zip"
+          }
+        ],
+        "DNA sequencing": [
+          {
+            "name": "NHGRI cost per genome (via Our World in Data)",
+            "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome"
+          },
+          {
+            "name": "PubMed publication counts (NCBI E-utilities)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/"
+          }
+        ],
+        "Stockfish chess engine": [
+          {
+            "name": "nextchessmove.com development-build Elo",
+            "url": "https://nextchessmove.com/dev-builds"
+          },
+          {
+            "name": "official-stockfish/Stockfish commit history",
+            "url": "https://github.com/official-stockfish/Stockfish"
+          }
+        ],
+        "Transistors": [
+          {
+            "name": "Santa Fe Performance Curve Database: Transistor.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Transistor.json"
+          }
+        ],
+        "DRAM": [
+          {
+            "name": "Santa Fe Performance Curve Database: DRAM.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/DRAM.json"
+          }
+        ],
+        "Hard disk drives": [
+          {
+            "name": "Santa Fe Performance Curve Database: Hard_Disk_Drive.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Hard_Disk_Drive.json"
+          }
+        ],
+        "Solar PV": [
+          {
+            "name": "Santa Fe Performance Curve Database: Photovoltaics.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Photovoltaics.json"
+          }
+        ],
+        "Laser diodes": [
+          {
+            "name": "Santa Fe Performance Curve Database: Laser_Diode.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Laser_Diode.json"
+          }
+        ],
+        "Low-density polyethylene": [
+          {
+            "name": "Santa Fe Performance Curve Database: Low_Density_Polyethylene.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Low_Density_Polyethylene.json"
+          }
+        ],
+        "Ford Model-T": [
+          {
+            "name": "Santa Fe Performance Curve Database: Ford_Model-T.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Ford_Model-T.json"
+          }
+        ],
+        "Primary aluminum": [
+          {
+            "name": "Santa Fe Performance Curve Database: Primary_Aluminum.json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Primary_Aluminum.json"
+          }
+        ],
+        "Wind turbines (Denmark)": [
+          {
+            "name": "Santa Fe Performance Curve Database: Wind_Turbine_(Denmark).json",
+            "url": "https://github.com/noanabeshima/performance-curve-database/blob/master/all-technologies/Wind_Turbine_%28Denmark%29.json"
+          }
+        ],
+        "Solar PV modules (1975–2025)": [
+          {
+            "name": "Our World in Data: solar PV prices vs cumulative capacity (Nemet; Farmer & Lafond; IRENA)",
+            "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity"
+          }
+        ],
+        "Lithium-ion battery cells": [
+          {
+            "name": "Our World in Data: battery price vs cumulative production (Way; Ziegler & Trancik)",
+            "url": "https://ourworldindata.org/grapher/battery-price-vs-cumulative-production"
+          }
+        ],
+        "Global onshore wind (2000–2025)": [
+          {
+            "name": "Our World in Data / IRENA: levelized cost of energy",
+            "url": "https://ourworldindata.org/grapher/levelized-cost-of-energy"
+          },
+          {
+            "name": "Our World in Data / IRENA: cumulative installed wind capacity",
+            "url": "https://ourworldindata.org/grapher/cumulative-installed-wind-energy-capacity-gigawatts"
+          }
+        ]
+      },
       "citation": "Bloom, N., Jones, C. I., Van Reenen, J., & Webb, M. (2020), 'Are Ideas Getting Harder to Find?', AER; Nagy, Farmer, Bui & Trancik (2013), Santa Fe Performance Curve Database; SEC EDGAR 10-K XBRL (NVIDIA, AMD, Intel); Epoch AI ML Hardware (2026); NCBI PubMed & NHGRI (2022); official-stockfish/Stockfish & NCM Elo; OWID / IRENA (2025, 2026) / Nemet (2009) / Farmer & Lafond (2016) / Way (2026, based on Ziegler & Trancik 2021, BNEF, Avicenne Energy).",
       "license": "Academic replication package / CC BY 4.0 (OWID, Epoch AI) / Public domain (SEC EDGAR, NCBI, NHGRI)",
       "method": "Rebuilt deterministically offline from 31 archived primary sources: 9 Bloom et al. (2020) MATLAB scripts, 9 Santa Fe PCDB JSONs, and 13 modern primary files under sources/modern/. Perpetual-inventory pre-sample R&D stock R_0/g (first-decade growth floored at 2%) is used for all ongoing industries, while Stockfish uses exact zero pre-sample stock from repository inception (2008). AI / GPU hardware combines wage-deflated NVIDIA+AMD+Intel SEC 10-K R&D against Epoch AI frontier ML OP/s per Watt; DNA sequencing pairs PubMed sequencing publications against inverted NHGRI cost per human genome; Stockfish pairs cumulative git commits against fixed-hardware win-odds multiplier 10^(ΔElo/400). Modern Wright curves pair OWID/IRENA/Way global cumulative capacity or production against inverse real unit price or LCOE.",

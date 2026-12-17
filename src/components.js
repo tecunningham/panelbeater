@@ -270,6 +270,29 @@ export function renderSourceQuotes(quotes = [], datasetId = "") {
   );
 }
 
+/**
+ * Sources to credit for a view. Order of preference:
+ *   1. meta.series_sources[series]  (the inputs of one series in a composite dataset)
+ *   2. meta.sources                 (each publisher of a multi-source dataset, with its own link)
+ *   3. meta.source_name / meta.source_url
+ */
+export function sourceList(meta, series = "") {
+  if (!meta) return [];
+  const per = series && meta.series_sources ? meta.series_sources[series] : null;
+  if (Array.isArray(per) && per.length) return per;
+  if (Array.isArray(meta.sources) && meta.sources.length) return meta.sources;
+  return meta.source_name ? [{ name: meta.source_name, url: meta.source_url }] : [];
+}
+
+export function renderSourceLinks(list) {
+  return list.map((s, i) => [
+    i > 0 ? " · " : "",
+    /^https?:\/\//.test(s.url || "")
+      ? el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)
+      : el("span", {}, s.name),
+  ]);
+}
+
 export function renderLineageDrawer(meta, datasetId) {
   if (!meta) return null;
   const ghUrl = datasetGithubUrl(datasetId);
@@ -310,7 +333,7 @@ export function renderLineageDrawer(meta, datasetId) {
       el(
         "dd",
         {},
-        el("a", { href: meta.source_url, target: "_blank", rel: "noopener" }, meta.source_name),
+        renderSourceLinks(sourceList(meta)),
         meta.upstream_repo
           ? [" · vendored via ", el("a", { href: meta.upstream_repo, target: "_blank", rel: "noopener" }, meta.upstream_repo.replace(/^https?:\/\//, ""))]
           : null
@@ -396,7 +419,13 @@ export function renderZoomFrame({
   renderPlot,
   backAction = null,
   footnote = "",
+  series = "", // series name (or a function returning it): credits meta.series_sources[series]
+  sources = null, // explicit [{ name, url }] for this figure; overrides the dataset credit in the bar
 }) {
+  const currentSources = () =>
+    Array.isArray(sources) && sources.length
+      ? sources
+      : sourceList(meta, typeof series === "function" ? series() : series);
   const plotHost = el("div", { class: "figure-canvas" });
 
   const copyBtn = el(
@@ -417,9 +446,17 @@ export function renderZoomFrame({
     "Copy link"
   );
 
-  const provenanceText = meta
-    ? `Source: ${meta.source_name} · /datasets/${datasetId}/ · As of ${meta.as_of} · panelbeater`
-    : `panelbeater`;
+  const provenanceText = () =>
+    meta
+      ? `Source: ${currentSources().map((x) => x.name).join(" · ")} · /datasets/${datasetId}/ · As of ${meta.as_of} · panelbeater`
+      : `panelbeater`;
+
+  const sourceHost = el("span", {});
+  const drawSources = () => {
+    sourceHost.replaceChildren();
+    for (const n of renderSourceLinks(currentSources()).flat()) sourceHost.append(n);
+  };
+  drawSources();
 
   const frameEl = el(
     "section",
@@ -441,7 +478,7 @@ export function renderZoomFrame({
         meta
           ? [
               "Source: ",
-              el("a", { href: meta.source_url, target: "_blank", rel: "noopener" }, meta.source_name),
+              sourceHost,
               " · ",
               el("code", {}, `/datasets/${datasetId}/`),
               ` · As of ${meta.as_of}`,
@@ -458,7 +495,7 @@ export function renderZoomFrame({
     {
       type: "button",
       class: "action-btn",
-      onclick: () => exportFigurePng(frameEl, datasetId || "panelbeater-chart", title, subtitle, provenanceText),
+      onclick: () => exportFigurePng(frameEl, datasetId || "panelbeater-chart", title, subtitle, provenanceText()),
     },
     "PNG"
   );
@@ -514,6 +551,7 @@ export function renderZoomFrame({
   );
 
   const redraw = () => {
+    drawSources();
     const w = Math.max(520, Math.floor(plotHost.clientWidth || 1040));
     try {
       const svg = renderPlot(w);

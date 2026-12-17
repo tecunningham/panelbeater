@@ -1,0 +1,102 @@
+{
+  "id": "benchmark-run-costs",
+  "title": "Cost, Tokens & Steps of Benchmark Runs (Epoch AI)",
+  "short_title": "Benchmark run costs",
+  "metric": "Dollar cost, token count and step count or duration that each benchmark run reports, with the run's score and its model's release date; plus a fitted per-model cost index (≈ dollars per task on a typical benchmark).",
+  "unit": "USD / tokens / steps or time (per task, per run or total; varies by benchmark)",
+  "cadence": "event (model release)",
+  "coverage": "2023-06-13 to 2026-12-11 (1,102 runs on 18 benchmarks; cost index for 225 models)",
+  "as_of": "2026-12-17",
+  "source_name": "Epoch AI",
+  "source_url": "https://epoch.ai/benchmarks",
+  "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
+  "citation": "Epoch AI (2026). 'Capabilities & benchmarking'. Retrieved from https://epoch.ai/benchmarks (benchmark_data.zip; 2026-12-17).",
+  "license": "CC BY 4.0 (Epoch AI benchmark data)",
+  "method": "Downloaded https://epoch.ai/data/benchmark_data.zip on 2026-12-17 and extracted, unmodified, the 18 benchmark files that report a cost, token or step column, plus model_metadata.csv, benchmark_metadata.csv and epoch_capabilities_index/eci_scores.csv. build.py (stdlib only) keeps every run with a release date and at least one positive measure and writes runs.csv; column names are carried verbatim into benchmarks.csv. The cost index fits log10(cost) = model effect + benchmark effect by least squares over 712 (model, benchmark) pairs, using the cost of each model's best-scoring run on each benchmark, and reports 10^(model effect + mean benchmark effect). Ported from scripts/cost_time.py in the ECI Explorer repository, with CritPt v2 and MazeBench added.",
+  "limitations": [
+    "A cost is what that benchmark's runner paid: list price × tokens used, with their harness and reasoning setting, at prices on the day. It is not a price per token, and later price cuts are not applied.",
+    "Units differ between benchmarks (per task, per run, or for the whole benchmark), and token columns mix total and output-only counts, so levels compare within a benchmark only.",
+    "Many of the newest runs have a score but no cost yet, and some benchmarks stopped reporting costs partway, so the most recent months are thin.",
+    "A model costed on a single benchmark can have a cost index off by a factor of two or more; a typical reported cost is within a factor of 1.92 of the fit (R² 0.953).",
+    "Epoch regenerates benchmark_data.zip daily, so the live zip will not hash-match this archive."
+  ],
+  "files": [
+    {
+      "path": "runs.csv",
+      "role": "primary",
+      "description": "One row per benchmark run that reports a cost, token or step measure: run label (model at one harness or reasoning setting), model group, lab, model release date, score and the three measures.",
+      "columns": [
+        "benchmark_id",
+        "benchmark",
+        "run",
+        "model",
+        "lab",
+        "date",
+        "score",
+        "cost",
+        "tokens",
+        "steps"
+      ]
+    },
+    {
+      "path": "cost_index.csv",
+      "role": "secondary",
+      "description": "Per-model cost index (≈ dollars per task on a typical benchmark), the number of benchmarks it is fitted from, the model's ECI and whether it set a new ECI record on release.",
+      "columns": [
+        "model",
+        "lab",
+        "date",
+        "cost_index",
+        "benchmarks",
+        "eci",
+        "eci_record"
+      ]
+    },
+    {
+      "path": "benchmarks.csv",
+      "role": "secondary",
+      "description": "Per-benchmark metadata: whether it feeds the ECI and the verbatim names of the score, cost, token and step columns in Epoch's file.",
+      "columns": [
+        "benchmark_id",
+        "benchmark",
+        "in_eci",
+        "score_column",
+        "cost_column",
+        "tokens_column",
+        "steps_column",
+        "runs"
+      ]
+    },
+    {
+      "path": "cost_index_fit.csv",
+      "role": "secondary",
+      "description": "Fit statistics of the cost-index regression (pairs, models, benchmarks, R², typical residual factor).",
+      "columns": [
+        "stat",
+        "value"
+      ]
+    }
+  ],
+  "dashboards": [
+    "benchmarks"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  },
+  "description": [
+    "Collects every run in Epoch AI's benchmark files that reports what it cost in dollars, how many tokens it used, or how many steps or hours it took: 1,102 runs on 18 benchmarks (1,069 with a cost, 347 with tokens, 230 with steps or time), each with its score and its model's release date.",
+    "Epoch's download has no price or token table; these numbers come from columns that individual benchmark maintainers publish (ARC-AGI's cost per task, WeirdML's cost per run, DeepSWE's mean cost, output tokens and agent steps, and so on). Because costs differ by orders of magnitude between benchmarks, a two-way fit of log cost on model and benchmark gives one comparable number per model, the cost index.",
+    "Read rising cost at the frontier as partly a choice: labs and benchmark runners now use higher reasoning settings and longer agent runs. The same score usually becomes cheaper over time, which this dataset does not measure."
+  ],
+  "source_quotes": [
+    {
+      "quote": "Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the [Creative Commons Attribution license](https://creativecommons.org/licenses/by/4.0/).",
+      "source": "Epoch AI benchmark_data.zip README",
+      "location": "README.md, Licensing",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "archived_file": "sources/benchmark_data_README.md"
+    }
+  ]
+}

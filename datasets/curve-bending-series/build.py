@@ -56,6 +56,16 @@ SERIES_CATALOG = [
 ]
 
 
+# The archived upstream JSON gives a publisher name (not a link) as source_url for these series.
+# Point each at the original publisher's page so series pages can link straight to it.
+SOURCE_URL_OVERRIDES = {
+    "math-millennium": "https://www.claymath.org/millennium-problems/",
+    "math-hilbert": "https://en.wikipedia.org/wiki/Hilbert%27s_problems",
+    "math-smale": "https://en.wikipedia.org/wiki/Smale%27s_problems",
+    "math-landau": "https://en.wikipedia.org/wiki/Landau%27s_problems",
+    "math-sums-autoconvolution": "https://arxiv.org/abs/2511.02864",
+}
+
 def fmt(v: float) -> str:
     return f"{float(v):.6g}"
 
@@ -118,7 +128,7 @@ def build(out_dir: Path) -> None:
         kind = str(d.get("kind") or "counts")
         ylabel = str(d.get("ylabel") or "")
         source_label = str(d.get("source_label") or "")
-        source_url = str(d.get("source_url") or "")
+        source_url = SOURCE_URL_OVERRIDES.get(slug) or str(d.get("source_url") or "")
 
         total_pts = 0
         latest_x = None
