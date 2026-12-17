@@ -1,10 +1,12 @@
 {
   "schema_version": 1,
-  "dataset_count": 21,
+  "dataset_count": 23,
   "by_dashboard": {
     "benchmarks": [
+      "benchmark-run-costs",
       "capability-indices",
       "eci-frontier",
+      "inference-scaling",
       "metr-time-horizon",
       "perplexity-metrics"
     ],
@@ -774,6 +776,294 @@
           "location": "README.md",
           "url": "https://github.com/KellerJordan/modded-nanogpt",
           "archived_file": "sources/README.md"
+        }
+      ]
+    },
+    {
+      "id": "benchmark-run-costs",
+      "title": "Cost, Tokens & Steps of Benchmark Runs (Epoch AI)",
+      "short_title": "Benchmark run costs",
+      "metric": "Dollar cost, token count and step count or duration that each benchmark run reports, with the run's score and its model's release date; plus a fitted per-model cost index (≈ dollars per task on a typical benchmark).",
+      "unit": "USD / tokens / steps or time (per task, per run or total; varies by benchmark)",
+      "cadence": "event (model release)",
+      "coverage": "2023-06-13 to 2026-12-11 (1,102 runs on 18 benchmarks; cost index for 225 models)",
+      "as_of": "2026-12-17",
+      "source_name": "Epoch AI",
+      "source_url": "https://epoch.ai/benchmarks",
+      "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
+      "citation": "Epoch AI (2026). 'Capabilities & benchmarking'. Retrieved from https://epoch.ai/benchmarks (benchmark_data.zip; 2026-12-17).",
+      "license": "CC BY 4.0 (Epoch AI benchmark data)",
+      "method": "Downloaded https://epoch.ai/data/benchmark_data.zip on 2026-12-17 and extracted, unmodified, the 18 benchmark files that report a cost, token or step column, plus model_metadata.csv, benchmark_metadata.csv and epoch_capabilities_index/eci_scores.csv. build.py (stdlib only) keeps every run with a release date and at least one positive measure and writes runs.csv; column names are carried verbatim into benchmarks.csv. The cost index fits log10(cost) = model effect + benchmark effect by least squares over 712 (model, benchmark) pairs, using the cost of each model's best-scoring run on each benchmark, and reports 10^(model effect + mean benchmark effect). Ported from scripts/cost_time.py in the ECI Explorer repository, with CritPt v2 and MazeBench added.",
+      "limitations": [
+        "A cost is what that benchmark's runner paid: list price × tokens used, with their harness and reasoning setting, at prices on the day. It is not a price per token, and later price cuts are not applied.",
+        "Units differ between benchmarks (per task, per run, or for the whole benchmark), and token columns mix total and output-only counts, so levels compare within a benchmark only.",
+        "Many of the newest runs have a score but no cost yet, and some benchmarks stopped reporting costs partway, so the most recent months are thin.",
+        "A model costed on a single benchmark can have a cost index off by a factor of two or more; a typical reported cost is within a factor of 1.92 of the fit (R² 0.953).",
+        "Epoch regenerates benchmark_data.zip daily, so the live zip will not hash-match this archive."
+      ],
+      "files": [
+        {
+          "path": "runs.csv",
+          "role": "primary",
+          "description": "One row per benchmark run that reports a cost, token or step measure: run label (model at one harness or reasoning setting), model group, lab, model release date, score and the three measures.",
+          "columns": [
+            "benchmark_id",
+            "benchmark",
+            "run",
+            "model",
+            "lab",
+            "date",
+            "score",
+            "cost",
+            "tokens",
+            "steps"
+          ],
+          "rows": 1102,
+          "bytes": 102463
+        },
+        {
+          "path": "cost_index.csv",
+          "role": "secondary",
+          "description": "Per-model cost index (≈ dollars per task on a typical benchmark), the number of benchmarks it is fitted from, the model's ECI and whether it set a new ECI record on release.",
+          "columns": [
+            "model",
+            "lab",
+            "date",
+            "cost_index",
+            "benchmarks",
+            "eci",
+            "eci_record"
+          ],
+          "rows": 225,
+          "bytes": 12379
+        },
+        {
+          "path": "benchmarks.csv",
+          "role": "secondary",
+          "description": "Per-benchmark metadata: whether it feeds the ECI and the verbatim names of the score, cost, token and step columns in Epoch's file.",
+          "columns": [
+            "benchmark_id",
+            "benchmark",
+            "in_eci",
+            "score_column",
+            "cost_column",
+            "tokens_column",
+            "steps_column",
+            "runs"
+          ],
+          "rows": 18,
+          "bytes": 1255
+        },
+        {
+          "path": "cost_index_fit.csv",
+          "role": "secondary",
+          "description": "Fit statistics of the cost-index regression (pairs, models, benchmarks, R², typical residual factor).",
+          "columns": [
+            "stat",
+            "value"
+          ],
+          "rows": 5,
+          "bytes": 73
+        }
+      ],
+      "dashboards": [
+        "benchmarks"
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "aider_polyglot_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 27739,
+            "sha256_short": "65e7eeea3b35",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "ale_bench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 31304,
+            "sha256_short": "f503c4251676",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "arc_agi_2_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 60488,
+            "sha256_short": "5996362d9b68",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "arc_agi_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 74150,
+            "sha256_short": "4e7db4b52715",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "benchmark_data_README.md",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 582,
+            "sha256_short": "a93c1f87f125",
+            "content_type": "text/markdown"
+          },
+          {
+            "filename": "benchmark_metadata.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 6591,
+            "sha256_short": "63c5bb661e02",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "critpt_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 54623,
+            "sha256_short": "32cfb83fe389",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "critpt_v2_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 28110,
+            "sha256_short": "b9a9a896cc0d",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "cursorbench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 8941,
+            "sha256_short": "9ab497831a48",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "deepswe_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 20634,
+            "sha256_short": "1cf010b60a9a",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "eci_scores.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 33467,
+            "sha256_short": "7970157540d3",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "exploitbench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 3123,
+            "sha256_short": "f9c9556febdd",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "frontierswe_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 7814,
+            "sha256_short": "cf5a370fea2c",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "gbaeval_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 10939,
+            "sha256_short": "cfb1094b212f",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "mazebench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 7023,
+            "sha256_short": "2b696fbb45fb",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "model_metadata.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 140620,
+            "sha256_short": "130afd115f36",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "osworld_2_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 2870,
+            "sha256_short": "c032d6754876",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "proofbench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 30044,
+            "sha256_short": "0aeaf92deadc",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "surface_evolver_bench_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 8417,
+            "sha256_short": "cd702ba924ec",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "the_agent_company_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 9425,
+            "sha256_short": "fdc459c051a0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "weirdml_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 50729,
+            "sha256_short": "006eaa35ca35",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "weirdml_v3_external.csv",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-17T22:40:00Z",
+            "bytes": 11292,
+            "sha256_short": "73b8d9effb7b",
+            "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      },
+      "description": [
+        "Collects every run in Epoch AI's benchmark files that reports what it cost in dollars, how many tokens it used, or how many steps or hours it took: 1,102 runs on 18 benchmarks (1,069 with a cost, 347 with tokens, 230 with steps or time), each with its score and its model's release date.",
+        "Epoch's download has no price or token table; these numbers come from columns that individual benchmark maintainers publish (ARC-AGI's cost per task, WeirdML's cost per run, DeepSWE's mean cost, output tokens and agent steps, and so on). Because costs differ by orders of magnitude between benchmarks, a two-way fit of log cost on model and benchmark gives one comparable number per model, the cost index.",
+        "Read rising cost at the frontier as partly a choice: labs and benchmark runners now use higher reasoning settings and longer agent runs. The same score usually becomes cheaper over time, which this dataset does not measure."
+      ],
+      "source_quotes": [
+        {
+          "quote": "Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the [Creative Commons Attribution license](https://creativecommons.org/licenses/by/4.0/).",
+          "source": "Epoch AI benchmark_data.zip README",
+          "location": "README.md, Licensing",
+          "url": "https://epoch.ai/data/benchmark_data.zip",
+          "archived_file": "sources/benchmark_data_README.md"
         }
       ]
     },
@@ -2391,6 +2681,216 @@
           "source": "Forecasting Research Institute — ForecastBench",
           "location": "forecastbench/README.md",
           "url": "https://github.com/forecastingresearch/forecastbench-datasets"
+        }
+      ]
+    },
+    {
+      "id": "inference-scaling",
+      "title": "Inference-Time Scaling with Agent Swarms: Published Results",
+      "short_title": "Swarm scaling results",
+      "metric": "Outcome (share solved, score, speedup) against inference spent on one task through more agents, dollars or tokens, for published multi-agent experiments and their single-agent or independent-attempt baselines.",
+      "unit": "varies by result (share solved, score, speedup) vs agents, USD or tokens",
+      "cadence": "event (publication)",
+      "coverage": "2026-07-09 to 2026-12-16 (20 results from 6 publishers; 707 points)",
+      "as_of": "2026-12-17",
+      "source_name": "Epoch AI · Anthropic · METR · OpenAI · Paradigm 3 · Park et al.",
+      "source_url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "sources": [
+        {
+          "name": "Epoch AI",
+          "url": "https://epoch.ai/publications/inference-scaling-research-mathematics"
+        },
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        },
+        {
+          "name": "METR",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments"
+        },
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/gpt-5-6/"
+        },
+        {
+          "name": "Paradigm 3",
+          "url": "https://www.paradigm3.org/research/swarms"
+        },
+        {
+          "name": "Park et al. (arXiv 2609.21032)",
+          "url": "https://arxiv.org/abs/2609.21032"
+        }
+      ],
+      "citation": "Epoch AI (Adamczewski 2026), 'Testing the limits of inference scaling for research mathematics'; The Anthropic Institute (2026), 'Evidence from scaling agents at Anthropic'; METR (2026), 'Q4 2026 capability update', Appendix J; OpenAI (2026), 'GPT-5.6: Frontier intelligence that scales with your ambition'; Paradigm 3 (Zanichelli and Leech 2026), 'Swarms do not yet raise the roof'; Park et al. (2026), arXiv:2609.21032. Retrieved 2026-12-17.",
+      "license": "Mixed: Epoch AI CC BY 4.0; Paradigm 3 data MIT; other publishers' pages © their owners, archived for provenance with numeric facts extracted.",
+      "method": "Archived each publisher's page or data file on 2026-12-17. build.py (stdlib only) reads METR's chart-data JSON, the Vega-Lite specs embedded in OpenAI's page, the labelled chart values in Anthropic's page (SVG aria-labels), Paradigm 3's per-run CSV (means of final score over counted git-to-zig runs) and a hand transcription of two tables in arXiv 2609.21032. Epoch's figures have no data download, so its curves are rebuilt from a per-run file compiled from Epoch's LeanOpenProblems-results repository (compile_epoch_runs.py): cumulative share solved by spend for single runs, and the expected share solved by the best of k runs for repeated ones, following the article's stated rules. build.py asserts that the rebuilt curves reproduce the article's headline shares and that quoted sentences appear in the archived pages. Each point is marked 'published' or 'derived'.",
+      "limitations": [
+        "Results are not comparable across cards: tasks, harnesses, budgets and the definition of the x-axis all differ, and several hold different things fixed (per-agent budget, total tokens, wall-clock time).",
+        "Anthropic's and OpenAI's results are self-reported on their own models; Anthropic's are internal tests with only the labelled chart points available.",
+        "Epoch's curves are a reconstruction from per-run files, not Epoch's published series; GPT-6.2 Astra spend is repriced from logged tokens at release prices, as the article does.",
+        "Most swarm configurations were run once or a few times, so single points are noisy; METR and Epoch both say so.",
+        "Not exhaustive: single-scale demonstrations (e.g. OpenAI's Navier–Stokes run, Anthropic's C compiler and Fermat formalization) and sources without extractable numbers are omitted."
+      ],
+      "files": [
+        {
+          "path": "points.csv",
+          "role": "primary",
+          "description": "One row per plotted point: result, series, kind (swarm, independent attempts, or single agent/run), mark, lab, model, x, y, number of runs behind it, and whether it is published or derived.",
+          "columns": [
+            "result_id",
+            "series",
+            "kind",
+            "mark",
+            "lab",
+            "model",
+            "x",
+            "y",
+            "runs",
+            "basis",
+            "note"
+          ],
+          "rows": 707,
+          "bytes": 93230
+        },
+        {
+          "path": "results.csv",
+          "role": "secondary",
+          "description": "One row per result (chart): publisher, benchmark, source link and date, axis labels and scales, caption and caveat.",
+          "columns": [
+            "result_id",
+            "group",
+            "publisher",
+            "title",
+            "benchmark",
+            "source_title",
+            "source_url",
+            "pub_date",
+            "x_label",
+            "x_scale",
+            "y_label",
+            "y_format",
+            "caption",
+            "caveat"
+          ],
+          "rows": 20,
+          "bytes": 13431
+        }
+      ],
+      "dashboards": [
+        "benchmarks"
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "anthropic_scaling_agents.html",
+            "url": "https://www.anthropic.com/institute/scaling-agents",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 834456,
+            "sha256_short": "77c58bed02fa",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "arxiv_2609.21032.pdf",
+            "url": "https://arxiv.org/pdf/2609.21032",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 2011092,
+            "sha256_short": "9fd89cd851d0",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "epoch_frontiermath_erdos_runs.csv",
+            "url": "https://github.com/epoch-research/LeanOpenProblems-results",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 1053270,
+            "sha256_short": "34df01b59f18",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "epoch_inference_scaling_research_math.html",
+            "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 218227,
+            "sha256_short": "f3d3fdd9dc5f",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "metr_swarm_team_size.json",
+            "url": "https://metr.org/assets/images/q4-2026-capability-update/520b8c86ea1b56fb.json",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 53700,
+            "sha256_short": "f7a3c1fb74e1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "openai_gpt-5-6.html",
+            "url": "https://openai.com/index/gpt-5-6/",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 1343261,
+            "sha256_short": "06a40a446db0",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "paradigm3_runs.csv",
+            "url": "https://raw.githubusercontent.com/paradigm-3-institute/raising-the-roof/f2f1825df20344d0bb352e7c03ade1c38633d347/data/runs.csv",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 285868,
+            "sha256_short": "fdf058884f03",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "paradigm3_swarms.html",
+            "url": "https://www.paradigm3.org/research/swarms",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 98176,
+            "sha256_short": "c3948ba60c96",
+            "content_type": "text/html"
+          },
+          {
+            "filename": "transcribed_points.csv",
+            "url": "https://arxiv.org/abs/2609.21032",
+            "retrieved_at": "2026-12-17T22:45:00Z",
+            "bytes": 953,
+            "sha256_short": "d87f1020240d",
+            "content_type": "text/csv"
+          }
+        ],
+        "audit_artifacts": []
+      },
+      "description": [
+        "Collects 20 published comparisons of how outcomes change as more inference is spent on a single task through teams of agents: Epoch AI on FrontierMath Erdős, Anthropic's internal agent-team tests, METR's swarm experiments, OpenAI's multi-agent GPT-5.6 charts, Paradigm 3's matched-budget replication and one academic paper on ARC-AGI-3.",
+        "Where the source provides it, each result carries its baseline for the same spend: the best of k independent attempts, a single agent given the whole budget, or one long trajectory. That comparison, not the raw level, is what distinguishes coordination gains from simply buying more samples.",
+        "The sources disagree: Epoch and Anthropic report gains that keep rising with swarm size; METR finds no clean relationship with size; Paradigm 3 finds teams roughly match or trail a single agent at a matched token budget."
+      ],
+      "source_quotes": [
+        {
+          "quote": "With GPT-6.2 Astra, the swarm solved 25% of problems, and the long trajectory 21%",
+          "source": "Epoch AI, Testing the limits of inference scaling for research mathematics",
+          "location": "Results",
+          "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+          "archived_file": "sources/epoch_inference_scaling_research_math.html"
+        },
+        {
+          "quote": "This is not the same as what runs given a cost limit of x would have done.",
+          "source": "Epoch AI, Testing the limits of inference scaling for research mathematics",
+          "location": "Figure 1 notes",
+          "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+          "archived_file": "sources/epoch_inference_scaling_research_math.html"
+        },
+        {
+          "quote": "Swarms against the best of k independents, by swarm size",
+          "source": "METR, Q4 2026 capability update",
+          "location": "Data Figure 61 title (chart-data JSON)",
+          "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments",
+          "archived_file": "sources/metr_swarm_team_size.json"
+        },
+        {
+          "quote": "Communicating team@k 4.6% (k=3), 8.0% (k=5)",
+          "source": "Park et al., arXiv 2609.21032",
+          "location": "Table 1",
+          "url": "https://arxiv.org/abs/2609.21032",
+          "archived_file": "sources/arxiv_2609.21032.pdf"
         }
       ]
     },

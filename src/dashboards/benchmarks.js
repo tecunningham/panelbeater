@@ -11,6 +11,8 @@ import {
   segmentedControl,
   selectControl,
 } from "../components.js";
+import { renderCostTab } from "./benchmark-costs.js";
+import { renderInferenceScalingTab } from "./inference-scaling.js";
 import { getMeta, loadAnnotations, loadCsv } from "../data.js";
 import { navigate, replaceParams } from "../router.js";
 import {
@@ -4001,13 +4003,15 @@ async function renderPerplexityTab(container, params) {
 export const benchmarksDashboard = {
   id: "benchmarks",
   label: "Benchmarks",
-  description: "Aggregate and benchmark-level model capability series (ECI log-odds, composite indices, time horizons, facets, perplexity).",
+  description: "Aggregate and benchmark-level model capability series (ECI log-odds, composite indices, time horizons, facets, run costs, inference scaling, perplexity).",
   defaultTab: "eci",
   tabs: [
     { id: "eci", label: "ECI Log-Odds", kind: "zoom", render: renderEciTab },
     { id: "indices", label: "Composite Indices", kind: "zoom", render: renderIndicesTab },
     { id: "time-horizon", label: "Time Horizon", kind: "facet", render: renderTimeHorizonTab },
     { id: "facets", label: "All Benchmarks", kind: "facet", render: renderBenchmarkFacets },
+    { id: "costs", label: "Cost & Tokens", kind: "facet", render: renderCostTab },
+    { id: "scaling", label: "Inference Scaling", kind: "facet", render: renderInferenceScalingTab },
     { id: "perplexity", label: "Perplexity", kind: "facet", render: renderPerplexityTab },
   ],
 };

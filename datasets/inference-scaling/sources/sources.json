@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "anthropic_scaling_agents.html",
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "77c58bed02fa66d3249549c3b24fd7654aae821afa42238210081500c5e6c204",
+      "bytes": 834456,
+      "content_type": "text/html",
+      "notes": "Anthropic Institute report page, \"Evidence from scaling agents at Anthropic\" (2026-12-15). Labelled chart values are read from SVG aria-labels."
+    },
+    {
+      "filename": "arxiv_2609.21032.pdf",
+      "url": "https://arxiv.org/pdf/2609.21032",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "9fd89cd851d047fd3e8f2c8ebd31e0e0b4492f8513d1d7cb1b6f81ef2d3c101d",
+      "bytes": 2011092,
+      "content_type": "application/pdf",
+      "notes": "Park et al., \"Scaling Discovery through Test-Time Communication\" (2026-09-17). Tables 1 and 2 transcribed by hand into transcribed_points.csv."
+    },
+    {
+      "filename": "epoch_frontiermath_erdos_runs.csv",
+      "url": "https://github.com/epoch-research/LeanOpenProblems-results",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "34df01b59f1897d8eeb18b92c15f6750c20e8841321100cc2c88c2bef6e97df6",
+      "bytes": 1053270,
+      "content_type": "text/csv",
+      "notes": "Not an upstream file: one row per run (tokens, logged cost, cost at GPT-6.2 Astra release prices, accepted or not), compiled by ../compile_epoch_runs.py from the info.json and scores.json files of the inference-scaling experiments in Epoch's results repository at commit 92d87bf2d98fbdde7027ff6ad7e0bdaddcd1a4fb."
+    },
+    {
+      "filename": "epoch_inference_scaling_research_math.html",
+      "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "f3d3fdd9dc5f47b9f5163b018240d0a4967af7d8b89714694d1e09d823dc7cf8",
+      "bytes": 218227,
+      "content_type": "text/html",
+      "notes": "Epoch AI article (Tom Adamczewski, 2026-12-16). Used for quotes and consistency checks; its figures have no data download. CC BY."
+    },
+    {
+      "filename": "metr_swarm_team_size.json",
+      "url": "https://metr.org/assets/images/q4-2026-capability-update/520b8c86ea1b56fb.json",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "f7a3c1fb74e16397cd1d9f0dbd546797d05b334d51b719e2b19e3232a724e45c",
+      "bytes": 53700,
+      "content_type": "application/json",
+      "notes": "Chart data for Data Figure 61, \"Swarms against the best of k independents, by swarm size\", in METR's Q4 2026 capability update (2026-11-20), Appendix J."
+    },
+    {
+      "filename": "openai_gpt-5-6.html",
+      "url": "https://openai.com/index/gpt-5-6/",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "06a40a446db0b8c199bc49be449fe02f4bb10ee7851400533ded1277290e3898",
+      "bytes": 1343261,
+      "content_type": "text/html",
+      "notes": "OpenAI GPT-5.6 launch post (2026-07-09). Multi-agent chart data are read from the embedded Vega-Lite specs."
+    },
+    {
+      "filename": "paradigm3_runs.csv",
+      "url": "https://raw.githubusercontent.com/paradigm-3-institute/raising-the-roof/f2f1825df20344d0bb352e7c03ade1c38633d347/data/runs.csv",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "fdf058884f03f94041643d0ca0badc4bbf0c11ad9aaaebfca60ced894ab26e40",
+      "bytes": 285868,
+      "content_type": "text/csv",
+      "notes": "Per-run data for Paradigm 3, \"Swarms do not yet raise the roof\" (2026-11-24). MIT licence."
+    },
+    {
+      "filename": "paradigm3_swarms.html",
+      "url": "https://www.paradigm3.org/research/swarms",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "c3948ba60c96529b6384e23d75cdcd75d57ecc3762f5adcac369f078d4c6ed0f",
+      "bytes": 98176,
+      "content_type": "text/html",
+      "notes": "Paradigm 3 post (Zanichelli and Leech, 2026-11-24). Used for task definitions and quotes."
+    },
+    {
+      "filename": "transcribed_points.csv",
+      "url": "https://arxiv.org/abs/2609.21032",
+      "retrieved_at": "2026-12-17T22:45:00Z",
+      "sha256": "d87f1020240d64e4889df402ab6245afc39e51f77037cc73af42076f6fd17c08",
+      "bytes": 953,
+      "content_type": "text/csv",
+      "notes": "Hand transcription (not an online file) of the ARC-AGI-3 success rates in Tables 1 and 2 of arXiv 2609.21032, with the quoted table text."
+    }
+  ]
+}
