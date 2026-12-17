@@ -1713,7 +1713,7 @@ async function renderOverviewTab(container) {
         { label: "FRI: How Close Is Recursive Self-Improvement? (Nov 2026)", url: "https://forecastingresearch.org/research/recursive-self-improvement" },
         { label: "Binder: Quantifying the Mathocalypse (Dec 2026)", url: "https://defensesindepth.bio/quantifying-the-mathocalypse/" },
         { label: "New Things Under the Sun: Growth with Incomplete Automation (Dec 2026)", url: "https://www.newthingsunderthesun.com/pub/c8iblevg" },
-        { label: "Cunningham: Has Forecast Error Fallen?", url: "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html" },
+        { label: "Has forecast error fallen? (Forecast Error tab)", url: "#curve-bending/forecast-error" },
       ],
     })
   );
@@ -2637,7 +2637,7 @@ async function renderOtherTab(container, params) {
   container.append(
     renderFacetGroup({
       title: "Secondary reference series",
-      subtitle: `${cards.length} series (ai-discovery-data) · excluded from Overview`,
+      subtitle: `${cards.length} series · excluded from Overview`,
       gridClass: "facet-grid-3",
       items: cards,
     }),
