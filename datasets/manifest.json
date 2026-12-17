@@ -2478,18 +2478,18 @@
     },
     {
       "id": "forecast-skill",
-      "title": "Long-Run Forecast Error Verification Series Across Domains (ai-discovery-data)",
+      "title": "Long-Run Forecast Error Verification Series Across Domains",
       "short_title": "Forecast Error Trends",
       "metric": "Published forecast error at fixed lead times (lower = better), annualized % error change (OLS on log10 or mean-normalized error), and midpoint acceleration",
       "unit": "native error units, × series median, and %/year",
       "cadence": "annual / election-cycle / vintage",
       "coverage": "1920–2026 (110 verification series across 7 domains: Weather, Macroeconomics, Elections, Actuarial, Medicine, Sport, Epidemiology; 80 evolving regular-span series; 22 curated headline enterprises; 1,722 observations)",
       "as_of": "2026-12-04",
-      "source_name": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-      "source_url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
-      "citation": "Cunningham, T. (2026), Has forecast error fallen? ai-discovery-data, https://tecunningham.github.io/ai-discovery-data/forecast-skill.html.",
+      "source_name": "Publishers' own verification statistics (NHC, ECMWF, SPF, IMF, UN WPP, ONS, SSA, Eurostat and others), one file per series",
+      "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill/sources/skill",
+      "citation": "Compiled from each forecaster's published verification statistics; every row of sources/skill/<slug>.csv carries its own source_url and every sources/skill/<slug>.json lists the upstream documents.",
       "license": "CC-BY / Public research compilation (upstream verification records from NHC, ECMWF, Philadelphia Fed SPF, IMF WEO, UN WPP, UK ONS, SSA Trustees, MIMIC-III/PhysioNet/EHRSHOT, and election polling archives)",
-      "method": "Deterministic offline parse of the archived forecast-skill.html DATA payload (as of 2026-12-04). Recomputes exact OLS slopes on log10(error) for log-scaled series (or mean-normalized linear error for linear-scaled series) to produce comparable annualized percentage change rates (%/yr ± 1 SE), R², and first-half vs. second-half acceleration splits for series with >=12 observations and >=5 points per half. Curates 22 non-redundant headline series (one primary representative per forecasting enterprise/group) while preserving all 110 series including short-span series and fixed-formula controls (Elo and naive trend rules).",
+      "method": "Each series is a CSV of dated values and a JSON of metadata under sources/skill/ (data as of 2026-12-04), with per-series overrides in sources/curation.json; skill_series.py loads them and build.py computes OLS slopes on log10(error) for log-scaled series (or mean-normalized linear error for linear-scaled series) to produce comparable annualized percentage change rates (%/yr ± 1 SE), R², and first-half vs. second-half acceleration splits for series with >=12 observations and >=5 points per half. Curates 22 non-redundant headline series (one primary representative per forecasting enterprise/group) while preserving all 110 series including short-span series and fixed-formula controls (Elo and naive trend rules).",
       "limitations": [
         "Realised forecast error conflates forecaster skill with how predictable the world happened to be (e.g., 2008 and 2020 macro shocks); only naive-rule skill ratios and cross-sectional rankings separate the two.",
         "Standard errors assume independent annual residuals, which understates uncertainty when shocks affect an entire domain or election cycle simultaneously.",
@@ -2568,39 +2568,1955 @@
         "sources_manifest": "sources/sources.json",
         "archived_sources": [
           {
-            "filename": "forecast_skill.html",
-            "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html",
-            "retrieved_at": "",
-            "bytes": 922986,
-            "sha256_short": "4cdbfe418dd4",
-            "content_type": ""
+            "filename": "skill/act-europop-qx-5y.csv",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1907,
+            "sha256_short": "9c9e7c0ab5b5",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-europop-qx-5y.json",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7469,
+            "sha256_short": "485ebbda2b00",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-europop-qx-naive-5y.csv",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1915,
+            "sha256_short": "0e7cf2406696",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-europop-qx-naive-5y.json",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7474,
+            "sha256_short": "4f4bba948da5",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-europop-qx-rank-5y.csv",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1906,
+            "sha256_short": "7ac46593c121",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-europop-qx-rank-5y.json",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7730,
+            "sha256_short": "2b1b74ba8e6f",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-europop-qx-rel-5y.csv",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1907,
+            "sha256_short": "1daeb1272752",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-europop-qx-rel-5y.json",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7752,
+            "sha256_short": "3c196bab8cde",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-europop-qx-skill-5y.csv",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1906,
+            "sha256_short": "0a7ee32ff9a1",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-europop-qx-skill-5y.json",
+            "url": "https://ec.europa.eu/eurostat/databrowser/view/proj_19naasmr/default/table",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7703,
+            "sha256_short": "609572f91d13",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-le-onsuk-female-10y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6982,
+            "sha256_short": "09ffbe2ef857",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-le-onsuk-female-10y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2726,
+            "sha256_short": "b2590e39a5b1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-le-onsuk-female-20y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5407,
+            "sha256_short": "217995a795b7",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-le-onsuk-female-20y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2676,
+            "sha256_short": "6ac6755f2c9b",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-le-onsuk-male-10y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6982,
+            "sha256_short": "39cedd88cefe",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-le-onsuk-male-10y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2678,
+            "sha256_short": "658b80ac7e73",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-le-onsuk-male-20y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5407,
+            "sha256_short": "b2d00177ad05",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-le-onsuk-male-20y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonoflifeexpectancyestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2668,
+            "sha256_short": "e5485a9153ca",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-10y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2598,
+            "sha256_short": "1f25071d54e0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-10y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6652,
+            "sha256_short": "3a4ac748fc86",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-5y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3784,
+            "sha256_short": "e5ea769086ae",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-5y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6637,
+            "sha256_short": "292c5574814d",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-naive-10y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2606,
+            "sha256_short": "9ad4ba3d2835",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-naive-10y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6480,
+            "sha256_short": "a13cea796793",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-naive-5y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3795,
+            "sha256_short": "134664e59da2",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-naive-5y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6535,
+            "sha256_short": "916de696c9f7",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-rank-10y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2594,
+            "sha256_short": "4811937d16cb",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-rank-10y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6683,
+            "sha256_short": "ee732f58a071",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-rank-5y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3779,
+            "sha256_short": "e8dead6ad550",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-rank-5y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6836,
+            "sha256_short": "33cb1e3c84cc",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-rel-10y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2595,
+            "sha256_short": "cd78f580d85a",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-rel-10y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6942,
+            "sha256_short": "9235c020c991",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-rel-5y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3779,
+            "sha256_short": "0a536555be8b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-rel-5y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6862,
+            "sha256_short": "dd17db1afae8",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-skill-10y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2594,
+            "sha256_short": "85564fbd01c0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-skill-10y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6543,
+            "sha256_short": "437470aac9d3",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-skill-5y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3779,
+            "sha256_short": "6d52784e503e",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-onsuk-qx-skill-5y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/datasets/mortalityratesqxprincipalprojectionunitedkingdom",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6672,
+            "sha256_short": "aaf6fddc76a9",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-population-onsuk-10y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7290,
+            "sha256_short": "97914fe7ffb4",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-population-onsuk-10y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2392,
+            "sha256_short": "36b6e4b1559e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-population-onsuk-20y.csv",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5645,
+            "sha256_short": "09b4bc2bb638",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-population-onsuk-20y.json",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationprojections/datasets/comparisonofmidyearpopulationestimateswithprojectionsukandconstituentcountries",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2250,
+            "sha256_short": "794ce0529af0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-ssa-benefits-4y.csv",
+            "url": "https://www.ssa.gov/OACT/TR/TR03/III_cyoper.html",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3144,
+            "sha256_short": "add318238343",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-ssa-benefits-4y.json",
+            "url": "https://www.ssa.gov/OACT/TR/TR03/III_cyoper.html",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3097,
+            "sha256_short": "3c933b1336d8",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-ssa-cost-4y.csv",
+            "url": "https://www.ssa.gov/OACT/TR/2026/III_A_cyoper.html",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5697,
+            "sha256_short": "1a660035a377",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-ssa-cost-4y.json",
+            "url": "https://www.ssa.gov/OACT/TR/2026/III_A_cyoper.html",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3317,
+            "sha256_short": "926acbe1d27c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7061,
+            "sha256_short": "857ec36cfb72",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8061,
+            "sha256_short": "7102b0a3937c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-20y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3921,
+            "sha256_short": "8b34a7610f39",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-20y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7987,
+            "sha256_short": "0c11e09ed722",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8295,
+            "sha256_short": "147f83a714d6",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8505,
+            "sha256_short": "05be37999e13",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-chgskill-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7061,
+            "sha256_short": "02f038b5efa9",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-chgskill-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7972,
+            "sha256_short": "2da497d6b0e0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-chgskill-20y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3921,
+            "sha256_short": "0c1c5a445b96",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-chgskill-20y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7859,
+            "sha256_short": "ab7d37b33c56",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-chgskill-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8295,
+            "sha256_short": "1a43c331c319",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-chgskill-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8138,
+            "sha256_short": "b70e58b8b033",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-naive-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7083,
+            "sha256_short": "f36bff0484b1",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-naive-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7668,
+            "sha256_short": "3ec0ba347f93",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-naive-20y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3933,
+            "sha256_short": "f660c24e51c9",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-naive-20y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7599,
+            "sha256_short": "e9ebf4bb6af6",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-naive-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8321,
+            "sha256_short": "a7f627d029ef",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-naive-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7843,
+            "sha256_short": "2b6f4fcaabad",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rank-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7061,
+            "sha256_short": "caf227b1b8d9",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rank-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8377,
+            "sha256_short": "0eb3e006e3a8",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rank-20y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3921,
+            "sha256_short": "f5786f4fef69",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rank-20y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8249,
+            "sha256_short": "28e44c735dc8",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rank-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8295,
+            "sha256_short": "283e0ed74bd4",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rank-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8422,
+            "sha256_short": "f2bd761432da",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rel-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7061,
+            "sha256_short": "dad230ee38f8",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rel-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8380,
+            "sha256_short": "012d4e785b81",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rel-20y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3921,
+            "sha256_short": "66267ce3ca38",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rel-20y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8225,
+            "sha256_short": "79abc408f9e5",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rel-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8295,
+            "sha256_short": "d8009d82680b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-rel-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8645,
+            "sha256_short": "aa41146cf8b9",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-skill-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7061,
+            "sha256_short": "518fa8942e92",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-skill-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8496,
+            "sha256_short": "fdc4583f5e63",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-skill-20y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3921,
+            "sha256_short": "8fc022c962fd",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-skill-20y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8028,
+            "sha256_short": "b536d816e3e2",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-e0-skill-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8295,
+            "sha256_short": "10f7c40e14d7",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-e0-skill-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8281,
+            "sha256_short": "26f2fe419c27",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5120,
+            "sha256_short": "f360abafd84d",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6926,
+            "sha256_short": "2899355bd292",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6347,
+            "sha256_short": "3cb5f3306d6c",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7075,
+            "sha256_short": "7fbcb8052fd4",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-naive-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5136,
+            "sha256_short": "848e3146cf61",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-naive-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6656,
+            "sha256_short": "3db12c844639",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-naive-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6367,
+            "sha256_short": "f8f8061acea7",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-naive-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6709,
+            "sha256_short": "1f8793fa135b",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-rank-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5112,
+            "sha256_short": "111951139528",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-rank-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7055,
+            "sha256_short": "d31f88b444b7",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-rank-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6337,
+            "sha256_short": "561e6743757c",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-rank-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7222,
+            "sha256_short": "21a598955137",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-rel-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5120,
+            "sha256_short": "b9448b27db2d",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-rel-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7133,
+            "sha256_short": "27d8a25a5180",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-rel-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6347,
+            "sha256_short": "b54c1500fb1e",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-rel-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7265,
+            "sha256_short": "fbad89828057",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-skill-10y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5112,
+            "sha256_short": "f9c864b9019b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-skill-10y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6944,
+            "sha256_short": "14e99f3e9106",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/act-wpp-imr-skill-5y.csv",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6337,
+            "sha256_short": "18778b735aa3",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/act-wpp-imr-skill-5y.json",
+            "url": "https://population.un.org/wpp/downloads?folder=Archive&group=Standard%20Projections",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7141,
+            "sha256_short": "44608d466d4e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/elec-generic-ballot.csv",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5820,
+            "sha256_short": "e44cbb1e3cec",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/elec-generic-ballot.json",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5013,
+            "sha256_short": "f3961bf01e9d",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/elec-polling-error-us.csv",
+            "url": "https://doi.org/10.7910/DVN/8421DX",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7753,
+            "sha256_short": "035eab8c1e2e",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/elec-polling-error-us.json",
+            "url": "https://doi.org/10.7910/DVN/8421DX",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2487,
+            "sha256_short": "e18ff65f3040",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/elec-polling-error-world.csv",
+            "url": "https://doi.org/10.7910/DVN/8421DX",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 29579,
+            "sha256_short": "b8599b58c2b2",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/elec-polling-error-world.json",
+            "url": "https://doi.org/10.7910/DVN/8421DX",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3474,
+            "sha256_short": "a93c1419c320",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/elec-sengov-polling-avg.csv",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6204,
+            "sha256_short": "7c21185a8c82",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/elec-sengov-polling-avg.json",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/pollster-ratings",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3994,
+            "sha256_short": "5c00fcae4b11",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/elec-us-pres-aapor.csv",
+            "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3222,
+            "sha256_short": "92e105587a03",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/elec-us-pres-aapor.json",
+            "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3129,
+            "sha256_short": "20b6b3dc41c4",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/elec-us-pres-gallup.csv",
+            "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 10447,
+            "sha256_short": "f5e39e4317c5",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/elec-us-pres-gallup.json",
+            "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3017,
+            "sha256_short": "8a1068ea3798",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/elec-us-pres-rcp.csv",
+            "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2300,
+            "sha256_short": "2765c49e05a8",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/elec-us-pres-rcp.json",
+            "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4100,
+            "sha256_short": "01035deb2fca",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/epi-covid-relwis-1wk.csv",
+            "url": "https://delphi.cmu.edu/forecast-eval/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5303,
+            "sha256_short": "48ac2090232e",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/epi-covid-relwis-1wk.json",
+            "url": "https://delphi.cmu.edu/forecast-eval/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2884,
+            "sha256_short": "911a0877258c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/epi-covid-relwis-4wk.csv",
+            "url": "https://delphi.cmu.edu/forecast-eval/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4833,
+            "sha256_short": "d0a6d38c6c78",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/epi-covid-relwis-4wk.json",
+            "url": "https://delphi.cmu.edu/forecast-eval/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2886,
+            "sha256_short": "8c9cd7858691",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/epi-flusight-relwis-h0to3.csv",
+            "url": "https://github.com/cdcepi/FluSight-manuscripts",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1213,
+            "sha256_short": "611caf629ecb",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/epi-flusight-relwis-h0to3.json",
+            "url": "https://github.com/cdcepi/FluSight-manuscripts",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2714,
+            "sha256_short": "ba223e7d1a46",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/epi-flusight-relwis-h1to4.csv",
+            "url": "https://www.nature.com/articles/s41467-024-50601-9",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 895,
+            "sha256_short": "2eab76748054",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/epi-flusight-relwis-h1to4.json",
+            "url": "https://www.nature.com/articles/s41467-024-50601-9",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2628,
+            "sha256_short": "474babf0363d",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5080,
+            "sha256_short": "c028c6e9e8c4",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6365,
+            "sha256_short": "021923eea081",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-mean-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5473,
+            "sha256_short": "a0360ab646ae",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-mean-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6069,
+            "sha256_short": "ba786eacbd38",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-rank-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4192,
+            "sha256_short": "928204457653",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-rank-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5911,
+            "sha256_short": "83cd16c0f6ea",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-rank-spring-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4207,
+            "sha256_short": "b46ad710eaf0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-rank-spring-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5167,
+            "sha256_short": "c554042b046c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-rel-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 7470,
+            "sha256_short": "30bbe05c688c",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-rel-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6199,
+            "sha256_short": "a83089b21213",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-rel-spring-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5169,
+            "sha256_short": "51df00ae20aa",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-rel-spring-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5213,
+            "sha256_short": "db938073dbf9",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-skill-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5872,
+            "sha256_short": "0de556ff44ff",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-skill-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6656,
+            "sha256_short": "2cfb8005a3c1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-skill-spring-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4676,
+            "sha256_short": "1e221cf3b7c8",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-skill-spring-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5728,
+            "sha256_short": "c7691b68226e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-country-spring-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5062,
+            "sha256_short": "c4b7278a4fa2",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-country-spring-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5945,
+            "sha256_short": "505b1ef85a68",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-g7-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5407,
+            "sha256_short": "af1a87a81e4d",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-g7-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6028,
+            "sha256_short": "6738d91dc447",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-world-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4359,
+            "sha256_short": "764a96d609d9",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-world-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6931,
+            "sha256_short": "a895afcebf1e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-imf-world-spring-1y.csv",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4581,
+            "sha256_short": "c9400b2ed10b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-imf-world-spring-1y.json",
+            "url": "https://www.imf.org/en/Publications/SPROLLs/world-economic-outlook-databases",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5691,
+            "sha256_short": "98aeb9a652c4",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-spf-cpi-1y.csv",
+            "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8389,
+            "sha256_short": "91a4b43ed16c",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-spf-cpi-1y.json",
+            "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5381,
+            "sha256_short": "07fb6d693161",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-spf-rgdp-1y.csv",
+            "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 14227,
+            "sha256_short": "e2b4ab75e266",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-spf-rgdp-1y.json",
+            "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6238,
+            "sha256_short": "fb051f12a9bf",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-spf-rgdp-q1.csv",
+            "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 15280,
+            "sha256_short": "7a7e8239f6c7",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-spf-rgdp-q1.json",
+            "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5547,
+            "sha256_short": "51fb7653a8f6",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/macro-spf-unemployment-1y.csv",
+            "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 14489,
+            "sha256_short": "b6500b6ab903",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/macro-spf-unemployment-1y.json",
+            "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5400,
+            "sha256_short": "3fe97537ee1a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-af-stroke-friberg2012.csv",
+            "url": "https://doi.org/10.1093/eurheartj/ehr488",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 451,
+            "sha256_short": "1762446c24b7",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-af-stroke-friberg2012.json",
+            "url": "https://doi.org/10.1093/eurheartj/ehr488",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1657,
+            "sha256_short": "46b3e590abf7",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-cardiac-ad2016-auroc.csv",
+            "url": "https://doi.org/10.1016/j.athoracsur.2016.01.105",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 744,
+            "sha256_short": "bcbe6ca49439",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-cardiac-ad2016-auroc.json",
+            "url": "https://doi.org/10.1016/j.athoracsur.2016.01.105",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1982,
+            "sha256_short": "964af726859a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-cardiac-ad2016-calib.csv",
+            "url": "https://doi.org/10.1016/j.athoracsur.2016.01.105",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 704,
+            "sha256_short": "c08a902ff8c1",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-cardiac-ad2016-calib.json",
+            "url": "https://doi.org/10.1016/j.athoracsur.2016.01.105",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2389,
+            "sha256_short": "ead140c24769",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-cvd-kpsc-pce-prevent.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074788/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 839,
+            "sha256_short": "4e016721649e",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-cvd-kpsc-pce-prevent.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074788/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1858,
+            "sha256_short": "f885edd6dcca",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-cvd-qr4-england-women40.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 730,
+            "sha256_short": "665a4dbc80b9",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-cvd-qr4-england-women40.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1983,
+            "sha256_short": "e8e369ed079f",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-cvd-qrisk3-qr4-england-women.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 514,
+            "sha256_short": "0547000bbbaf",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-cvd-qrisk3-qr4-england-women.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11108771/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1773,
+            "sha256_short": "a228ed3b271b",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-cvd-thin-men.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 699,
+            "sha256_short": "da31aa8af0ad",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-cvd-thin-men.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2012,
+            "sha256_short": "f13354290269",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-cvd-thin-women.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 706,
+            "sha256_short": "c86534808509",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-cvd-thin-women.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2869403/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2019,
+            "sha256_short": "9b7ecf5f7ee0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-ehrshot-mean14-best.csv",
+            "url": "https://arxiv.org/abs/2412.16178v1",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 614,
+            "sha256_short": "87ad07135632",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-ehrshot-mean14-best.json",
+            "url": "https://arxiv.org/abs/2412.16178v1",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1955,
+            "sha256_short": "c4660d5abcc5",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-ehrshot-operational-all.csv",
+            "url": "https://arxiv.org/abs/2502.17403v6",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3998,
+            "sha256_short": "b3db9805036b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-ehrshot-operational-all.json",
+            "url": "https://arxiv.org/abs/2502.17403v6",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2983,
+            "sha256_short": "5c12f075553a",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-ehrshot-rerun-2026.csv",
+            "url": "https://arxiv.org/abs/2611.41419v1",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3889,
+            "sha256_short": "9a93e9aedaab",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-ehrshot-rerun-2026.json",
+            "url": "https://arxiv.org/abs/2611.41419v1",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2056,
+            "sha256_short": "683ca8b5570b",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-euroscore-drift-calib.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3655624/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 521,
+            "sha256_short": "d9b6e25af74b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-euroscore-drift-calib.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3655624/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2024,
+            "sha256_short": "36340aefb8da",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-ews-pimentel2019.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6995996/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 492,
+            "sha256_short": "cd5b8b99fc14",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-ews-pimentel2019.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6995996/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1841,
+            "sha256_short": "bc454feef5b1",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-icu-keegan2012-auroc.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 885,
+            "sha256_short": "d45628ed76a6",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-icu-keegan2012-auroc.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1968,
+            "sha256_short": "30cff15558de",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-icu-keegan2012-brier.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 805,
+            "sha256_short": "322adedab4b1",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-icu-keegan2012-brier.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3465106/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1947,
+            "sha256_short": "12dc8cf6ee83",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-icu-kuzniewicz2008-auroc.csv",
+            "url": "https://doi.org/10.1378/chest.07-3061",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 562,
+            "sha256_short": "880a137c5876",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-icu-kuzniewicz2008-auroc.json",
+            "url": "https://doi.org/10.1378/chest.07-3061",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1820,
+            "sha256_short": "e4ad6c8178bc",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-liver-meld-kim2021.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 511,
+            "sha256_short": "1983fcaaba23",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-liver-meld-kim2021.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8608337/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1826,
+            "sha256_short": "cc48ffdcc904",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-mimic3-ihm-all.csv",
+            "url": "https://arxiv.org/abs/1703.07771",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 5051,
+            "sha256_short": "7af60901593b",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-mimic3-ihm-all.json",
+            "url": "https://arxiv.org/abs/1703.07771",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3049,
+            "sha256_short": "2214ef491457",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-mimic3-ihm-best.csv",
+            "url": "https://arxiv.org/abs/1703.07771",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1614,
+            "sha256_short": "4e588a6d42a0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-mimic3-ihm-best.json",
+            "url": "https://arxiv.org/abs/1703.07771",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 3081,
+            "sha256_short": "c86e4f7eeb44",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-physionet2012-auc-all.csv",
+            "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6212,
+            "sha256_short": "52c6542350f0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-physionet2012-auc-all.json",
+            "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2626,
+            "sha256_short": "14d2b596deb2",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-physionet2012-auc-best.csv",
+            "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1391,
+            "sha256_short": "3b6d18778c09",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-physionet2012-auc-best.json",
+            "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2340,
+            "sha256_short": "0ae9f880639d",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-physionet2012-rerun-2026.csv",
+            "url": "https://arxiv.org/abs/2608.10969v1",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4154,
+            "sha256_short": "0a9cf581d40f",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-physionet2012-rerun-2026.json",
+            "url": "https://arxiv.org/abs/2608.10969v1",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2072,
+            "sha256_short": "7a9c41359c4c",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-sepsis-raith-icu.csv",
+            "url": "https://doi.org/10.1001/jama.2016.20328",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 637,
+            "sha256_short": "9806eef24739",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-sepsis-raith-icu.json",
+            "url": "https://doi.org/10.1001/jama.2016.20328",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1691,
+            "sha256_short": "655b11ffb230",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-sepsis-seymour-icu.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 804,
+            "sha256_short": "5ff690de3036",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-sepsis-seymour-icu.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 1992,
+            "sha256_short": "0566afa7bdd6",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/med-sepsis-seymour-nonicu.csv",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 813,
+            "sha256_short": "5da22a524811",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/med-sepsis-seymour-nonicu.json",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433435/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2021,
+            "sha256_short": "fc7efb144429",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/sport-football-closing-brier.csv",
+            "url": "https://www.football-data.co.uk/data.php",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4797,
+            "sha256_short": "bccf5da206f4",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/sport-football-closing-brier.json",
+            "url": "https://www.football-data.co.uk/data.php",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2307,
+            "sha256_short": "a4494adb0343",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/sport-football-odds-brier.csv",
+            "url": "https://www.football-data.co.uk/data.php",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 8426,
+            "sha256_short": "a082b5761fbc",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/sport-football-odds-brier.json",
+            "url": "https://www.football-data.co.uk/data.php",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2907,
+            "sha256_short": "427c750cca85",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/sport-nba-brier.csv",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/nba-elo",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 35885,
+            "sha256_short": "8d130171abbd",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/sport-nba-brier.json",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/nba-elo",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2242,
+            "sha256_short": "d66392da821f",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/sport-nfl-brier.csv",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/nfl-elo",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 49164,
+            "sha256_short": "4d5b6594648e",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/sport-nfl-brier.json",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/nfl-elo",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2674,
+            "sha256_short": "3b7e1950549e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/sport-spi-brier.csv",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/soccer-spi",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2614,
+            "sha256_short": "674b815b2d45",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/sport-spi-brier.json",
+            "url": "https://github.com/fivethirtyeight/data/tree/master/soccer-spi",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2056,
+            "sha256_short": "df79c4dade06",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-ecmwf-acc-d10.csv",
+            "url": "https://wmolcdnv.ecmwf.int/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4867,
+            "sha256_short": "ab4df4ef8a73",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-ecmwf-acc-d10.json",
+            "url": "https://wmolcdnv.ecmwf.int/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6805,
+            "sha256_short": "95406877740e",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-ecmwf-acc-d3.csv",
+            "url": "https://wmolcdnv.ecmwf.int/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4854,
+            "sha256_short": "ef5d713ac334",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-ecmwf-acc-d3.json",
+            "url": "https://wmolcdnv.ecmwf.int/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6799,
+            "sha256_short": "fe1cd6146fdd",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-ecmwf-acc-d5.csv",
+            "url": "https://wmolcdnv.ecmwf.int/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4867,
+            "sha256_short": "b5746c5bd621",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-ecmwf-acc-d5.json",
+            "url": "https://wmolcdnv.ecmwf.int/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6800,
+            "sha256_short": "99faaa2c4fa7",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-ecmwf-acc-d7.csv",
+            "url": "https://wmolcdnv.ecmwf.int/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4868,
+            "sha256_short": "f56299de22a2",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-ecmwf-acc-d7.json",
+            "url": "https://wmolcdnv.ecmwf.int/",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6800,
+            "sha256_short": "80f2ce8ef5ea",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-nhc-intensity-120h.csv",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4691,
+            "sha256_short": "77ca16b8e620",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-nhc-intensity-120h.json",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2537,
+            "sha256_short": "c2b9e7ae7f78",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-nhc-intensity-24h.csv",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6361,
+            "sha256_short": "5fd6c4a24b0a",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-nhc-intensity-24h.json",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2730,
+            "sha256_short": "be221fed98ab",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-nhc-intensity-48h.csv",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6378,
+            "sha256_short": "24c84c9bec13",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-nhc-intensity-48h.json",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2580,
+            "sha256_short": "ffaf1825f554",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-nhc-intensity-72h.csv",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 6378,
+            "sha256_short": "b0f32e1744d1",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-nhc-intensity-72h.json",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2549,
+            "sha256_short": "bf6298baf785",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-nhc-track-120h.csv",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 4864,
+            "sha256_short": "d3d6283a5e5c",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-nhc-track-120h.json",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2523,
+            "sha256_short": "6ecc67cf4b61",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-nhc-track-24h.csv",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 10067,
+            "sha256_short": "156e655939b0",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-nhc-track-24h.json",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2646,
+            "sha256_short": "b92d7d5a576d",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-nhc-track-48h.csv",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 10078,
+            "sha256_short": "84bbee55cf31",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-nhc-track-48h.json",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2512,
+            "sha256_short": "b250a81154bc",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "skill/wx-nhc-track-72h.csv",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 10080,
+            "sha256_short": "bdd1bf931af7",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "skill/wx-nhc-track-72h.json",
+            "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 2482,
+            "sha256_short": "94c1a6bf42ff",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "curation.json",
+            "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill/sources",
+            "retrieved_at": "2026-12-04T00:00:00Z",
+            "bytes": 10152,
+            "sha256_short": "549711731b63",
+            "content_type": "application/json"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
-        "Tracks whether whole forecasting enterprises have reduced their prediction error over decades, assembling 110 published fixed-lead verification series across seven domains (weather, macroeconomics, elections, actuarial/demography, clinical risk prediction, sport, and epidemiology) from Tom Cunningham's ai-discovery-data project.",
+        "Tracks whether whole forecasting enterprises have reduced their prediction error over decades, assembling 110 published fixed-lead verification series across seven domains (weather, macroeconomics, elections, actuarial/demography, clinical risk prediction, sport, and epidemiology).",
         "The core empirical finding is stark asymmetry across domains: steady multi-decade improvement is the exception, and the exception is weather (all 12 long weather series improve at a median of ~2%/yr; NHC 48-hour hurricane track error falls 3.4%/yr over 56 years from 186 nm to 53 nm, R² = 0.89). By contrast, macroeconomic forecasts (SPF GDP/CPI/unemployment, IMF WEO), national election polls across 45 countries, European football closing odds, and national population projections show near-zero or slightly worsening long-run error trends.",
         "Where cross-sectional or naive-rule controls are available (IMF country-level skill ratios, UN WPP life expectancy vs. trend rules) and in clinical risk prediction benchmarks (MIMIC-III, PhysioNet 2012, EHRSHOT), the database separates forecaster skill from macro shocks and highlights where ML produced a one-time step followed by a plateau rather than ongoing acceleration."
       ],
       "source_quotes": [
         {
-          "quote": "Over decades, steady improvement is the exception, and the exception is weather. All twelve long weather series improve, at a median of 2% a year; the hurricane centre's 48-hour track error has fallen 3.4% a year for fifty-six years.",
-          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-          "location": "Main findings",
-          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
+          "quote": "Annual mean great-circle error of the National Hurricane Center official (OFCL) track forecast at 48 h lead, Atlantic basin tropical storms and hurricanes (tropical depressions excluded), verified against the NHC best track.",
+          "source": "Series definition: NHC Atlantic track forecast error, 48 h",
+          "location": "sources/skill/wx-nhc-track-48h.json (subtitle)",
+          "url": "https://www.nhc.noaa.gov/verification/verify5.shtml",
+          "archived_file": "sources/skill/wx-nhc-track-48h.json"
         },
         {
-          "quote": "Each series is one published verification statistic, at one fixed lead time, over one fixed population, one row per year or season. Lead time is held fixed within a series because it dominates everything else",
-          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-          "location": "Method",
-          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
-        },
-        {
-          "quote": "Realised error measures how predictable the world was as much as how good the forecaster is. The single most important caveat, and it cuts both ways: an improving series may be facing an easier world, and a flat one may be holding its own against a harder one.",
-          "source": "Tom Cunningham — ai-discovery-data (Has forecast error fallen?)",
-          "location": "What this cannot tell you",
-          "url": "https://tecunningham.github.io/ai-discovery-data/forecast-skill.html"
+          "quote": "Mean absolute error of the SPF MEDIAN forecast of the annualised quarter-over-quarter growth rate of US real GNP/GDP at a fixed horizon of four quarters ahead (Philadelphia Fed H=5: the forecast for quarter T made in the survey of quarter T-4), averaged over the four quarters of each target year. Scored against the initial (first) release of the actual. Target years 1972-2024.",
+          "source": "Series definition: SPF forecast error for US real GDP growth, four quarters ahead",
+          "location": "sources/skill/macro-spf-rgdp-1y.json (subtitle)",
+          "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/error-statistics",
+          "archived_file": "sources/skill/macro-spf-rgdp-1y.json"
         }
       ]
     },
