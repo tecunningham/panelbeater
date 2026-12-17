@@ -2555,8 +2555,12 @@
           "url": "https://metr.org/time-horizons/"
         },
         {
-          "name": "METR Q4 2026 Update (incl. OpenAI delegated research)",
+          "name": "METR Q4 2026 Update",
           "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+        },
+        {
+          "name": "OpenAI, Research acceleration: The jagged frontier",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
         },
         {
           "name": "METR Cross-Domain",
@@ -2571,10 +2575,23 @@
           "url": "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing"
         }
       ],
+      "series_sources": {
+        "openai_delegated_p50": [
+          {
+            "name": "OpenAI, Research acceleration: The jagged frontier (Nov 2026)",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+          },
+          {
+            "name": "METR Q4 2026 Update (50% horizon fit)",
+            "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+          }
+        ]
+      },
       "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability.",
       "license": "CC-BY-4.0 / Public research data",
       "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png).",
       "limitations": [
+        "OpenAI Delegated Research is not a fixed benchmark: each month covers the tasks OpenAI researchers chose to hand to agents, so the pool of tasks is not held constant over time. OpenAI notes that researchers may have changed the types of tasks delegated within each duration bucket, so the trend mixes capability gains with changing task selection. METR fitted the 50% horizon from OpenAI's published monthly success rates by estimated human duration.",
         "Cross-domain horizons from METR (Jul 2025) use imputed logistic slopes (0.60) where only aggregate benchmark scores were available and end in mid-2025.",
         "UK AISI cyber p80 horizons are evaluated under a 2.5M token cap; Claude Mythos Preview and GPT-5.5 saturate the 6 longest (>8h) tasks.",
         "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6–7 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites."
@@ -2628,7 +2645,7 @@
             "note"
           ],
           "rows": 343,
-          "bytes": 85219
+          "bytes": 85843
         }
       ],
       "pipeline": {

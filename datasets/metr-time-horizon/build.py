@@ -449,9 +449,9 @@ def build(out_dir: Path) -> None:
                         "ci_low_min": fmt(r.get("horizon_minutes_low_95")),
                         "ci_high_min": fmt(r.get("horizon_minutes_high_95")),
                         "is_frontier": "true",
-                        "source_name": "OpenAI / METR Q4 2026",
+                        "source_name": "OpenAI (horizon fitted by METR, Q4 2026 Update)",
                         "source_url": q4_url,
-                        "note": "Zero-intervention task success horizon across OpenAI researchers",
+                        "note": "Zero-intervention success on tasks OpenAI researchers chose to delegate; task pool not held constant across months",
                     }
                 )
     all_h.extend(mark_frontier(hi_cost_rows, preserve_existing=True))
