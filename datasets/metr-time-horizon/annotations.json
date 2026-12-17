@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "annotations": [
+    {
+      "id": "openai-task-pool-not-constant",
+      "series": "openai_delegated_p50",
+      "scope": "series",
+      "label": "Task pool not held constant",
+      "note": "Each monthly point covers whatever tasks OpenAI researchers chose to delegate to agents that month, not a fixed benchmark. OpenAI says researchers may have changed the types of tasks delegated within each duration bucket, so the rise mixes capability gains with changing task selection. The other series here re-run a fixed task suite on each model.",
+      "source_url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+    }
+  ]
+}

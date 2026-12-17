@@ -11,7 +11,7 @@ import {
   segmentedControl,
   selectControl,
 } from "../components.js";
-import { getMeta, loadCsv } from "../data.js";
+import { getMeta, loadAnnotations, loadCsv } from "../data.js";
 import { navigate, replaceParams } from "../router.js";
 import {
   AREA_COLORS,
@@ -2318,9 +2318,186 @@ function computeDoublingFit(rows, windowMode = "12m") {
   return { doublingMo, r2, fitPts: sub, curve, windowLabel, spanMo };
 }
 
+/* Fixed colour per time-horizon metric for the overlaid panel (series identity, not lab). */
+const HORIZON_COLORS = Object.freeze({
+  metr_pooled_p50: "#2563eb",
+  metr_th11_p50: "#7c3aed",
+  metr_th11_p80: "#a78bfa",
+  metr_th2_verif_p50: "#0891b2",
+  mirrorcode_p50: "#ca8a04",
+  metr_high_cost_p50: "#ea580c",
+  openai_delegated_p50: "#10a37f",
+  aisi_cyber_p80: "#b91c1c",
+  swe_bench_verified: "#0f766e",
+  livecodebench: "#65a30d",
+  hendrycks_math: "#9333ea",
+  mock_aime: "#c026d3",
+  gpqa_diamond: "#0284c7",
+  osworld: "#d97706",
+  webarena: "#78716c",
+  rlbench: "#475569",
+  tesla_fsd: "#e11d48",
+});
+
+/**
+ * All selected time-horizon metrics on one log axis. Each line joins a metric's frontier points;
+ * 80%-reliability series are dashed; series with a caveat (hollow points, dagger in the label)
+ * are not measured on a fixed task pool.
+ */
+function buildHorizonOverlayPlot({ width, height = 470, metrics, xStart = null, caveatIds = new Set() }) {
+  const theme = getPlotTheme();
+  const series = metrics
+    .map((m) => {
+      const fr = m.seq.filter((r) => r.is_frontier);
+      const pts = (fr.length ? fr : m.seq)
+        .filter((r) => !xStart || r.date >= xStart)
+        .map((r) => ({ ...r, color: HORIZON_COLORS[m.id] || theme.muted, metric: m.name }));
+      return { id: m.id, name: m.name, color: HORIZON_COLORS[m.id] || theme.muted, pts, p80: m.reliability === "80%", caveat: caveatIds.has(m.id) };
+    })
+    .filter((s) => s.pts.length);
+  if (!series.length) return null;
+
+  const all = series.flatMap((s) => s.pts);
+  const yMin = Math.min(...all.map((r) => r.horizon_min));
+  const yMax = Math.max(...all.map((r) => r.horizon_min));
+  const yDom = [Math.max(0.005, yMin * 0.6), yMax * 1.7];
+  const xMin = xStart || new Date(Math.min(...all.map((r) => r.date.getTime())));
+  const xMax = new Date(Math.max(...all.map((r) => r.date.getTime())) + 45 * 86400e3);
+
+  const marginTop = 14;
+  const marginBottom = 52;
+  // End-of-line labels in the right margin, relaxed vertically in log space so they never collide.
+  const logSpan = Math.log(yDom[1] / yDom[0]);
+  const minGap = (logSpan * 13.5) / (height - marginTop - marginBottom);
+  const labels = series
+    .map((s) => {
+      const last = s.pts[s.pts.length - 1];
+      return {
+        x: last.date,
+        y: last.horizon_min,
+        ly: Math.log(last.horizon_min),
+        color: s.color,
+        text: `${s.name} · ${fmtMinutes(last.horizon_min)}${s.caveat ? " †" : ""}`,
+      };
+    })
+    .sort((a, b) => a.ly - b.ly);
+  for (let iter = 0; iter < 60; iter++) {
+    let moved = false;
+    for (let i = 1; i < labels.length; i++) {
+      const diff = labels[i].ly - labels[i - 1].ly;
+      if (diff < minGap - 1e-9) {
+        const push = (minGap - diff) / 2;
+        labels[i - 1].ly -= push;
+        labels[i].ly += push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const hiCap = Math.log(yDom[1]) - minGap * 0.4;
+  const loCap = Math.log(yDom[0]) + minGap * 0.4;
+  if (labels.length && labels[labels.length - 1].ly > hiCap) {
+    const shift = labels[labels.length - 1].ly - hiCap;
+    for (const l of labels) l.ly -= shift;
+  }
+  if (labels.length && labels[0].ly < loCap) {
+    const shift = loCap - labels[0].ly;
+    for (const l of labels) l.ly += shift;
+  }
+  for (const l of labels) l.yLbl = Math.exp(l.ly);
+
+  const tipTitle = (d) =>
+    `${d.metric}\n${d.model} (${d.lab})\nDate: ${d.dateStr}\nHorizon (${d.reliability}): ${fmtMinutes(d.horizon_min)}${
+      caveatIds.has(d.metric_id) ? "\n† Task pool not held constant over time" : ""
+    }`;
+
+  const yTicks = horizonLogTicks(yDom[0] / 0.7, yDom[1] / 1.4, 8);
+  const marks = [Plot.gridY({ ticks: yTicks, stroke: theme.grid, strokeOpacity: 0.7 }), Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 })];
+  for (const s of series) {
+    marks.push(
+      Plot.line(s.pts, {
+        x: "date",
+        y: "horizon_min",
+        stroke: s.color,
+        strokeWidth: 1.9,
+        strokeOpacity: 0.92,
+        strokeDasharray: s.p80 ? "6,4" : null,
+      }),
+      Plot.dot(s.pts, {
+        x: "date",
+        y: "horizon_min",
+        r: 3,
+        fill: s.caveat ? theme.panel : s.color,
+        stroke: s.caveat ? s.color : theme.panel,
+        strokeWidth: s.caveat ? 1.5 : 0.7,
+        tip: true,
+        title: tipTitle,
+      })
+    );
+  }
+  marks.push(
+    Plot.link(labels, {
+      x1: "x",
+      y1: "y",
+      x2: () => xMax,
+      y2: "yLbl",
+      stroke: "color",
+      strokeOpacity: 0.4,
+      strokeWidth: 1,
+      strokeDasharray: "2,2",
+    }),
+    Plot.text(labels, {
+      x: () => xMax,
+      y: "yLbl",
+      text: "text",
+      dx: 5,
+      textAnchor: "start",
+      fontSize: 10.5,
+      fontWeight: 600,
+      fill: "color",
+      stroke: theme.panel,
+      strokeWidth: 3,
+      paintOrder: "stroke",
+    })
+  );
+
+  return Plot.plot({
+    width,
+    height,
+    marginLeft: 66,
+    marginRight: 268,
+    marginTop,
+    marginBottom,
+    style: plotStyle(),
+    x: { type: "utc", domain: [xMin, xMax], label: "Model release / evaluation date", labelAnchor: "center" },
+    y: { type: "log", domain: yDom, axis: null },
+    marks: [
+      Plot.axisY({ ticks: yTicks, text: fmtMinutes, label: "Human-equivalent task horizon (log scale)", labelAnchor: "center" }),
+      ...marks,
+    ],
+  });
+}
+
+/** Key for the overlaid panel: line styles, then each caveat in pink. */
+function renderHorizonOverlayKey(caveats) {
+  return el(
+    "div",
+    { class: "pers-legend", style: { flexWrap: "wrap" } },
+    el("span", { class: "pers-legend-item" }, "Solid line: 50% reliability · dashed: 80% · each line joins the best result to date on that suite"),
+    ...caveats.map((a) =>
+      el(
+        "span",
+        { class: "pers-legend-item", style: { flexBasis: "100%" } },
+        el("span", {}, el("span", { class: "fe-fail" }, `† ${a.seriesName}: ${a.label.toLowerCase()}. `), a.note)
+      )
+    )
+  );
+}
+
 async function renderTimeHorizonTab(container, params) {
-  const [meta, allRows] = await Promise.all([
+  const [meta, annotations, allRows] = await Promise.all([
     getMeta("metr-time-horizon"),
+    loadAnnotations("metr-time-horizon"),
     loadCsv("metr-time-horizon", "horizons.csv", (r) => ({
       metric_id: r.metric_id,
       metric_name: r.metric_name,
@@ -2349,6 +2526,95 @@ async function renderTimeHorizonTab(container, params) {
     byMetric.get(r.metric_id).push(r);
   }
   const metricIds = Array.from(byMetric.keys());
+
+  // Series-level caveats (annotations.json), keyed by metric id.
+  const caveatByMetric = new Map();
+  for (const a of annotations) {
+    if (a.scope === "series" && byMetric.has(a.series)) {
+      caveatByMetric.set(a.series, { ...a, seriesName: byMetric.get(a.series)[0].metric_name.replace(/ \(p\d+\)$/, "") });
+    }
+  }
+  const caveatIds = new Set(caveatByMetric.keys());
+  const overlaySets = {
+    frontier: metricIds.filter((id) => byMetric.get(id)[0].group === "frontier"),
+    cross_domain: metricIds.filter((id) => byMetric.get(id)[0].group === "cross_domain"),
+    all: metricIds,
+  };
+  const overlayMetrics = (setId) =>
+    overlaySets[setId].map((id) => {
+      const seq = byMetric.get(id);
+      return { id, name: seq[0].metric_name, reliability: seq[0].reliability, seq };
+    });
+  const overlayCaveats = (setId) => overlaySets[setId].filter((id) => caveatIds.has(id)).map((id) => caveatByMetric.get(id));
+  const OVERLAY_X = { 2019: null, 2022: new Date("2022-01-01T00:00:00Z"), 2024: new Date("2024-01-01T00:00:00Z") };
+
+  /* ------------------------------------------------------------------------
+     ZOOMED OVERLAY VIEW (?metric=overlay): all selected metrics on one axis
+     ------------------------------------------------------------------------ */
+  if (params.metric === "overlay") {
+    const state = {
+      set: ["frontier", "cross_domain", "all"].includes(params.ov) ? params.ov : "frontier",
+      from: ["2019", "2022", "2024"].includes(params.from) ? params.from : "2022",
+    };
+    let redrawFn = () => {};
+    const keyHost = el("div");
+    const drawKey = () => keyHost.replaceChildren(renderHorizonOverlayKey(overlayCaveats(state.set)));
+    drawKey();
+    const sync = () => {
+      replaceParams({ metric: "overlay", ov: state.set === "frontier" ? "" : state.set, from: state.from === "2022" ? "" : state.from });
+      drawKey();
+      redrawFn();
+    };
+    const zoom = renderZoomFrame({
+      title: "Time Horizons Overlaid — Prominent Metrics on One Axis",
+      subtitle:
+        "Each line joins the frontier (best-to-date) points of one time-horizon metric: the human-equivalent task length a model completes at the stated reliability. Suites differ in task mix, reliability level and human baseline, so levels are not strictly commensurable; slopes (doubling times) compare more safely.",
+      datasetId: "metr-time-horizon",
+      primaryFile: "horizons.csv",
+      meta,
+      legendNode: keyHost,
+      backAction: { label: "All 17 time-horizon metrics", onClick: () => navigate("benchmarks", "time-horizon", {}) },
+      controls: [
+        segmentedControl(
+          "Series",
+          [
+            { value: "frontier", label: `Frontier 2024–26 (${overlaySets.frontier.length})` },
+            { value: "cross_domain", label: `Cross-Domain (${overlaySets.cross_domain.length})` },
+            { value: "all", label: `All ${metricIds.length}` },
+          ],
+          state.set,
+          (v) => {
+            state.set = v;
+            sync();
+          }
+        ),
+        segmentedControl(
+          "From",
+          [
+            { value: "2019", label: "2019" },
+            { value: "2022", label: "2022" },
+            { value: "2024", label: "2024" },
+          ],
+          state.from,
+          (v) => {
+            state.from = v;
+            sync();
+          }
+        ),
+      ],
+      renderPlot: (width) =>
+        buildHorizonOverlayPlot({
+          width,
+          height: state.set === "all" ? 560 : 480,
+          metrics: overlayMetrics(state.set),
+          xStart: OVERLAY_X[state.from],
+          caveatIds,
+        }),
+    });
+    redrawFn = zoom.redraw;
+    container.appendChild(zoom.element);
+    return;
+  }
 
   /* ------------------------------------------------------------------------
      ZOOMED SINGLE-METRIC VIEW (?metric=<metric_id>)
@@ -2383,7 +2649,25 @@ async function renderTimeHorizonTab(container, params) {
       primaryFile: "horizons.csv",
       // Each metric row carries its own publisher and link.
       meta,
-      sources: curRows()[0].source_name ? [{ name: curRows()[0].source_name, url: curRows()[0].source_url }] : null,
+      sources:
+        meta?.series_sources?.[state.metricId] ||
+        (curRows()[0].source_name ? [{ name: curRows()[0].source_name, url: curRows()[0].source_url }] : null),
+      legendNode: caveatByMetric.has(state.metricId)
+        ? el(
+            "div",
+            { class: "pers-legend" },
+            el(
+              "span",
+              { class: "pers-legend-item" },
+              el(
+                "span",
+                {},
+                el("span", { class: "fe-fail" }, `${caveatByMetric.get(state.metricId).label}. `),
+                caveatByMetric.get(state.metricId).note
+              )
+            )
+          )
+        : null,
       backAction: {
         label: "All 17 time-horizon metrics",
         onClick: () => navigate("benchmarks", "time-horizon", state.windowMode === "12m" ? {} : { win: state.windowMode }),
@@ -2451,7 +2735,7 @@ async function renderTimeHorizonTab(container, params) {
         const ticks = horizonLogTicks(minLo, maxHi, 6);
 
         const marks = [
-          Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
+          Plot.gridY({ ticks: isLog ? ticks : undefined, stroke: theme.grid, strokeOpacity: 0.7 }),
           Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 }),
         ];
 
@@ -2583,21 +2867,25 @@ async function renderTimeHorizonTab(container, params) {
           style: plotStyle(),
           x: { type: "utc", label: "Model release / evaluation date", labelAnchor: "center" },
           y: isLog
-            ? {
-                type: "log",
-                domain: [Math.max(0.01, minLo * 0.65), maxHi * 1.5],
-                ticks,
-                tickFormat: fmtMinutes,
-                label: `Human-equivalent task horizon (${rowsAll[0].reliability}, log scale)`,
-                labelAnchor: "center",
-              }
+            ? { type: "log", domain: [Math.max(0.01, minLo * 0.65), maxHi * 1.5], axis: null }
             : {
                 domain: [0, maxHi * 1.1],
                 tickFormat: fmtMinutes,
                 label: `Human-equivalent task horizon (${rowsAll[0].reliability})`,
                 labelAnchor: "center",
               },
-          marks,
+          // Explicit axis mark on the log scale: a y.tickFormat function leaves some of these ticks unlabelled.
+          marks: isLog
+            ? [
+                Plot.axisY({
+                  ticks,
+                  text: fmtMinutes,
+                  label: `Human-equivalent task horizon (${rowsAll[0].reliability}, log scale)`,
+                  labelAnchor: "center",
+                }),
+                ...marks,
+              ]
+            : marks,
         });
       },
     });
@@ -2707,7 +2995,10 @@ async function renderTimeHorizonTab(container, params) {
 
       return renderFacetCard({
         title: `${m.name} · ${dtStr}`,
-        subtitle: `${m.domain} · ${m.startStr}..${m.endStr} · fit: ${m.fit.windowLabel}${m.fit.r2 !== null ? ` (R²=${m.fit.r2.toFixed(2)})` : ""}`,
+        subtitle: [
+          `${m.domain} · ${m.startStr}..${m.endStr} · fit: ${m.fit.windowLabel}${m.fit.r2 !== null ? ` (R²=${m.fit.r2.toFixed(2)})` : ""}`,
+          caveatByMetric.has(m.id) ? el("span", { class: "fe-fail" }, ` ${caveatByMetric.get(m.id).label}.`) : "",
+        ],
         badge: `→ ${fmtMinutes(m.latestMin)}`,
         badgeTone: m.group === "frontier" ? "live" : "",
         footerLeft: `${m.source_name} (n=${m.n}${preClipCount ? ` · ${preClipCount} pre-2022` : ""})`,
@@ -2811,6 +3102,49 @@ async function renderTimeHorizonTab(container, params) {
           ? "shared full axes (2019–2026 · 1s–7d log)"
           : "independent per-panel axes";
 
+    const overlaySet = groupFilter === "cross_domain" ? "cross_domain" : "frontier";
+    const overlayHost = el("div", { class: "figure-canvas" });
+    const openOverlay = () => navigate("benchmarks", "time-horizon", { metric: "overlay", ov: overlaySet === "frontier" ? "" : overlaySet });
+    const overlayCard = el(
+      "section",
+      { class: "figure-frame", style: { marginBottom: "14px" } },
+      el(
+        "div",
+        { class: "figure-head" },
+        el("h2", {}, "Time Horizons Overlaid"),
+        el(
+          "span",
+          { class: "figure-subtitle" },
+          `${overlaySets[overlaySet].length} ${overlaySet === "frontier" ? "frontier autonomous, R&D and cyber" : "cross-domain"} metrics on one log axis · `,
+          el(
+            "a",
+            {
+              href: "#",
+              onclick: (e) => {
+                e.preventDefault();
+                openOverlay();
+              },
+            },
+            "Zoom →"
+          )
+        )
+      ),
+      renderHorizonOverlayKey(overlayCaveats(overlaySet)),
+      overlayHost
+    );
+    host.appendChild(overlayCard);
+    requestAnimationFrame(() => {
+      const w = Math.max(520, Math.floor(overlayHost.clientWidth || 1080));
+      overlayHost.replaceChildren(
+        buildHorizonOverlayPlot({
+          width: w,
+          height: 440,
+          metrics: overlayMetrics(overlaySet),
+          xStart: axesMode === "shared" ? OVERLAY_X[2022] : null,
+          caveatIds,
+        }) || ""
+      );
+    });
     host.appendChild(summaryCard);
     if (frontierList.length) {
       host.appendChild(
