@@ -1,12 +1,12 @@
 /**
  * Benchmarks → "Inference Scaling": how score rises as more inference is spent on the same task.
- *  1. Published multi-agent ("swarm") and effort-sweep results (/datasets/inference-scaling/).
+ *  1. Published results with spend or tokens on the x-axis (/datasets/inference-scaling/); those with
+ *     the number of agents on the x-axis are on the "Swarm Scaling" tab (inference-swarm.js).
  *  2. Reasoning-effort sweeps: one model run at several settings on one benchmark, from the cost,
  *     token and step columns of Epoch AI's benchmark files (/datasets/benchmark-run-costs/).
  */
 import * as Plot from "@observablehq/plot";
 import {
-  checkboxControl,
   el,
   renderFacetCard,
   renderFacetGroup,
@@ -18,7 +18,7 @@ import {
 import { navigate, replaceParams } from "../router.js";
 import { fmtLogitPct, getLabColor, getPlotTheme, logit, logitTicks, normalizeLab, plotStyle } from "../theme.js";
 import { COST_DATASET, MEASURES, fmtLogTick, fmtQty, labsWithRuns, lineKey, loadCostData, logTicks, notes } from "./benchmark-costs.js";
-import { SWARM_DATASET, loadSwarmData, renderSwarmSection, renderSwarmZoom } from "./inference-swarm.js";
+import { SWARM_DATASET, Y_SCALE_OPTIONS, isLogitParam, loadSwarmData, renderSwarmSection, renderSwarmZoom, resultTab, yScaleBar } from "./inference-swarm.js";
 
 const TAB = "scaling";
 const median = (xs) => {
@@ -154,7 +154,7 @@ function sweepPlot(panel, { width, height, compact, lab, logOdds, eciOf, since }
       tickFormat: fmtLogTick(M.prefix),
     },
     y: useLogit
-      ? { domain: [logit(0.008), logit(0.992)], label: compact ? null : `${panel.b.score_column} (log-odds scale)`, labelAnchor: "center", labelArrow: "none", ticks: yTicks, tickFormat: fmtLogitPct }
+      ? { domain: [logit(0.008), logit(0.992)], label: compact ? null : `${panel.b.score_column} (logit scale)`, labelAnchor: "center", labelArrow: "none", ticks: yTicks, tickFormat: fmtLogitPct }
       : {
           label: compact ? null : panel.b.score_column,
           labelAnchor: "center",
@@ -233,13 +233,16 @@ export async function renderInferenceScalingTab(container, params) {
   const [data, swarm] = await Promise.all([loadCostData(), loadSwarmData()]);
   const { meta, benches, byBench, eciOf } = data;
 
+  // older links to agent-count charts (?result=…) land on the Swarm Scaling tab they moved to
+  const linked = params.result && swarm?.results.find((r) => r.result_id === params.result);
+  if (linked && resultTab(linked) === "swarm") return navigate("benchmarks", "swarm", params);
   if (params.result && renderSwarmZoom(container, swarm, params)) return;
 
   const labs = labsWithRuns(data.runs);
   const state = {
     measure: MEASURES[params.x] ? params.x : "cost",
     lab: labs.includes(normalizeLab(params.lab)) ? normalizeLab(params.lab) : "",
-    logOdds: params.scale === "logodds",
+    logOdds: isLogitParam(params.scale),
     since: ["2025", "2026"].includes(params.from) ? params.from : "",
   };
   const labOptions = [{ value: "", label: "None" }, ...labs.map((l) => ({ value: l, label: l }))];
@@ -253,7 +256,7 @@ export async function renderInferenceScalingTab(container, params) {
     ...extra,
     x: state.measure === "cost" ? "" : state.measure,
     lab: state.lab,
-    scale: state.logOdds ? "logodds" : "",
+    scale: state.logOdds ? "logit" : "",
     from: state.since,
   });
   const panelsFor = (measure) =>
@@ -306,8 +309,8 @@ export async function renderInferenceScalingTab(container, params) {
           sync();
         }),
         panel.scale
-          ? checkboxControl("Log-odds scale", state.logOdds, (c) => {
-              state.logOdds = c;
+          ? segmentedControl("Y-axis", Y_SCALE_OPTIONS, state.logOdds ? "logit" : "", (v) => {
+              state.logOdds = v === "logit";
               sync();
             })
           : null,
@@ -363,7 +366,7 @@ export async function renderInferenceScalingTab(container, params) {
         subtitle: `${panel.b.score_column} vs ${panel.column} · ${panel.sweeps.length} model${panel.sweeps.length === 1 ? "" : "s"} swept`,
         badge: `${fmtGain(panel, panel.medSlope)} / 10×`,
         badgeTone: "live",
-        footerLeft: state.logOdds && panel.scale ? "log x · log-odds y" : "log x",
+        footerLeft: state.logOdds && panel.scale ? "log x · logit y" : "log x",
         footerRight: "Zoom →",
         onClick: () => navigate("benchmarks", TAB, urlState({ bench: panel.b.id })),
         renderPlot: (width) => sweepPlot(panel, { width, height: 170, compact: true, lab: state.lab, logOdds: state.logOdds, eciOf, since: sinceDate() }),
@@ -419,16 +422,22 @@ export async function renderInferenceScalingTab(container, params) {
         sync();
         if (stripRedraw) stripRedraw();
         drawGrid();
-      }),
-      checkboxControl("Log-odds scale", state.logOdds, (c) => {
-        state.logOdds = c;
-        sync();
-        drawGrid();
       })
     )
   );
+  // one switch for every share-scored chart on the page, swarm results and effort sweeps alike
+  const drawSwarm = () => {
+    swarmHost.replaceChildren();
+    renderSwarmSection(swarmHost, swarm, { logOdds: state.logOdds });
+  };
+  const scaleBar = yScaleBar(state.logOdds, (on) => {
+    state.logOdds = on;
+    sync();
+    drawSwarm();
+    drawGrid();
+  });
 
-  renderSwarmSection(swarmHost, swarm);
+  drawSwarm();
   const sweepIntro = el(
     "p",
     { class: "figure-caption", style: { margin: "22px 0 0", maxWidth: "110ch" } },
@@ -437,6 +446,7 @@ export async function renderInferenceScalingTab(container, params) {
   );
   container.append(
     ...[
+      scaleBar,
       swarmHost,
       sweepIntro,
       controlsBar,
