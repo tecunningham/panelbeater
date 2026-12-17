@@ -2664,6 +2664,7 @@ async function renderTimeHorizonTab(container, params) {
       sources:
         meta?.series_sources?.[state.metricId] ||
         (curRows()[0].source_name ? [{ name: curRows()[0].source_name, url: curRows()[0].source_url }] : null),
+      lineage: { label: curRows()[0].metric_name },
       legendNode: caveatByMetric.has(state.metricId)
         ? el(
             "div",

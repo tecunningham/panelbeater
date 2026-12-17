@@ -1066,6 +1066,16 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     meta: bundleMeta,
     // Credit the series' original publisher; the vendoring route is in the lineage drawer below.
     sources: smeta.source_label ? [{ name: smeta.source_label, url: smeta.source_url }] : null,
+    lineage: {
+      label: smeta.title,
+      metric: smeta.ylabel,
+      file: `sources/${smeta.slug}.json`,
+      steps:
+        "The publisher's records are counted or transcribed into a cumulative series by the scripts in " +
+        "tecunningham/ai-discovery-data. Panelbeater keeps a checksummed copy of that output file (the archived " +
+        "copy above) and build.py reshapes it into points.csv without changing any values. Panelbeater does not " +
+        "fetch from the publisher itself.",
+    },
     legendNode,
     controls,
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId, view === "flow" ? { view: "flow" } : {}) },

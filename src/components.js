@@ -293,8 +293,55 @@ export function renderSourceLinks(list) {
   ]);
 }
 
-export function renderLineageDrawer(meta, datasetId) {
+/**
+ * Lineage drawer for one series of a dataset: only that series' original source, its archived
+ * copy and the steps that bring it to the page. `series` = { label, sources, metric?, file?, steps? }.
+ */
+function renderSeriesLineageDrawer(meta, datasetId, series) {
+  const ghUrl = datasetGithubUrl(datasetId);
+  const row = (dt, dd) => (dd ? [el("dt", {}, dt), el("dd", {}, dd)] : null);
+  return el(
+    "details",
+    { class: "lineage-drawer" },
+    el(
+      "summary",
+      {},
+      el("span", {}, `Data lineage · ${series.label}`),
+      el("span", { class: "summary-hint" }, `as of ${meta.as_of} · expand`)
+    ),
+    el(
+      "dl",
+      { class: "lineage-grid" },
+      row("Original source", renderSourceLinks(series.sources)),
+      row("Metric", series.metric),
+      row(
+        "Archived copy",
+        series.file
+          ? el("a", { href: datasetGithubUrl(datasetId, series.file), target: "_blank", rel: "noopener" }, series.file)
+          : null
+      ),
+      row("How it gets here", series.steps || meta.method),
+      row(
+        "Processed data",
+        (meta.files || []).map((f, idx) => [
+          idx > 0 ? " · " : "",
+          el("a", { href: datasetFileUrl(datasetId, f.path), download: `${datasetId}-${f.path}` }, f.path),
+        ])
+      ),
+      row("Dataset", [
+        "One series of ",
+        el("a", { href: ghUrl, target: "_blank", rel: "noopener" }, `/datasets/${datasetId}/`),
+        ". The lineage of the whole dataset is on the tab overview.",
+      ])
+    )
+  );
+}
+
+export function renderLineageDrawer(meta, datasetId, series = null) {
   if (!meta) return null;
+  if (series && Array.isArray(series.sources) && series.sources.length) {
+    return renderSeriesLineageDrawer(meta, datasetId, series);
+  }
   const ghUrl = datasetGithubUrl(datasetId);
   const descParas = Array.isArray(meta.description) ? meta.description : [];
   const quotes = Array.isArray(meta.source_quotes) ? meta.source_quotes : [];
@@ -421,7 +468,20 @@ export function renderZoomFrame({
   footnote = "",
   series = "", // series name (or a function returning it): credits meta.series_sources[series]
   sources = null, // explicit [{ name, url }] for this figure; overrides the dataset credit in the bar
+  lineage = null, // optional { label, metric, file, steps } (or a function returning it) for the per-series drawer
 }) {
+  const seriesName = () => (typeof series === "function" ? series() : series);
+  // Per-series drawer whenever this figure credits one series' own sources rather than the dataset's.
+  const seriesLineage = () => {
+    const name = seriesName();
+    const own =
+      Array.isArray(sources) && sources.length
+        ? sources
+        : name && meta && meta.series_sources && meta.series_sources[name];
+    if (!own) return null;
+    const extra = (typeof lineage === "function" ? lineage() : lineage) || {};
+    return { label: name || title, ...extra, sources: own };
+  };
   const currentSources = () =>
     Array.isArray(sources) && sources.length
       ? sources
@@ -546,12 +606,25 @@ export function renderZoomFrame({
     { class: "zoom-shell" },
     frameEl,
     belowBar,
-    captionNode,
-    renderLineageDrawer(meta, datasetId)
+    captionNode
   );
+  let drawer = null;
+  const drawLineage = () => {
+    const next = renderLineageDrawer(meta, datasetId, seriesLineage());
+    if (!next) return;
+    if (drawer) {
+      next.open = drawer.open;
+      drawer.replaceWith(next);
+    } else {
+      shell.appendChild(next);
+    }
+    drawer = next;
+  };
+  drawLineage();
 
   const redraw = () => {
     drawSources();
+    drawLineage();
     const w = Math.max(520, Math.floor(plotHost.clientWidth || 1040));
     try {
       const svg = renderPlot(w);
