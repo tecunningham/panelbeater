@@ -2166,6 +2166,14 @@ async function renderAiExplorer(container, params) {
           Plot.line(idxPts, { x: "year", y: "yIdx", stroke: color, strokeWidth: 2.5 }),
           Plot.dot(idxPts, {
             x: "year",
+            y: "xIdx",
+            fill: theme.muted,
+            r: 3.1,
+            tip: true,
+            title: (r) => `${state.series} · ${r.date}\nInput (${labels.xShort}): ${fmtMult(r.xIdx)} vs ${startLabel}`,
+          }),
+          Plot.dot(idxPts, {
+            x: "year",
             y: "yIdx",
             fill: color,
             r: 3.5,
