@@ -124,3 +124,132 @@ ppl-tu-open-weight,2026-08-20,2026.6329,GLM-5.3 Flash,Z.ai (Zhipu AI),0.86100,1.
 ppl-tu-open-weight,2026-10-15,2026.7863,Muse Spark Open,Other,0.82900,0.99295,0.98337,False,True
 ppl-tu-open-weight,2026-10-23,2026.8082,Kimi K3.1 Pro,Moonshot,0.82200,0.98457,0.98337,False,True
 ppl-tu-open-weight,2026-11-05,2026.8438,Inkling 2 Small,Other,0.83900,1.00493,0.98337,False,True
+tab-tabarena-all,2014-03-15,2014.2000,XGB (tuned + ensemble) · Elo 1355,—,0.12964,2.17746,2.17746,True,True
+tab-tabarena-all,2016-09-15,2016.7049,GBM (tuned + ensemble) · Elo 1406,—,0.09688,1.62723,1.62723,True,True
+tab-tabarena-all,2017-06-15,2017.4521,CAT (tuned + ensemble) · Elo 1398,—,0.10116,1.69903,1.62723,False,True
+tab-tabarena-all,2017-09-15,2017.7041,FASTAI (tuned + ensemble) · Elo 1196,fast.ai,0.32378,5.43814,1.62723,False,True
+tab-tabarena-all,2019-09-15,2019.7041,EBM (tuned + ensemble) · Elo 1256,Microsoft,0.22856,3.83884,1.62723,False,True
+tab-tabarena-all,2019-12-15,2019.9534,NN_TORCH (tuned + ensemble) · Elo 1268,Amazon,0.21417,3.59708,1.62723,False,True
+tab-tabarena-all,2022-07-01,2022.4959,TA-APLR (tuned + ensemble) · Elo 1188,—,0.33865,5.68787,1.62723,False,True
+tab-tabarena-all,2023-11-15,2023.8712,"AutoGluon 1.4 (best, 4h) · Elo 1482",Amazon,0.06252,1.05003,1.05003,True,True
+tab-tabarena-all,2024-05-15,2024.3689,PB (tuned + ensemble) · Elo 1092,Perpetual ML,0.58918,9.89578,1.05003,False,True
+tab-tabarena-all,2024-07-15,2024.5355,REALMLP_GPU (tuned + ensemble) · Elo 1476,University of Stuttgart & Inria,0.06438,1.08131,1.05003,False,True
+tab-tabarena-all,2024-07-15,2024.5355,MNCA_GPU (tuned + ensemble) · Elo 1370,Nanjing University,0.11899,1.99848,1.05003,False,True
+tab-tabarena-all,2024-10-15,2024.7869,TABDPT_GPU (tuned + ensemble) · Elo 1434,Layer 6 AI,0.08232,1.38261,1.05003,False,True
+tab-tabarena-all,2024-10-15,2024.7869,TA-TABM (tuned + ensemble) · Elo 1423,Yandex Research,0.08765,1.47214,1.05003,False,True
+tab-tabarena-all,2025-01-15,2025.0384,TABPFNV2_GPU (tuned + ensemble) · Elo 1338,University of Freiburg,0.14330,2.40686,1.05003,False,True
+tab-tabarena-all,2025-02-15,2025.1233,TABICL_GPU (default) · Elo 1308,Inria,0.17031,2.86055,1.05003,False,True
+tab-tabarena-all,2025-02-15,2025.1233,BETA_GPU (default) · Elo 1277,—,0.20312,3.41154,1.05003,False,True
+tab-tabarena-all,2025-06-15,2025.4521,SAP-RPT-OSS (default) · Elo 1276,SAP,0.20359,3.41940,1.05003,False,True
+tab-tabarena-all,2025-06-15,2025.4521,TABFLEX_GPU (default) · Elo 1014,Microsoft,0.92204,15.48638,1.05003,False,True
+tab-tabarena-all,2025-07-15,2025.5342,MITRA_GPU (default) · Elo 1326,Amazon,0.15346,2.57751,1.05003,False,True
+tab-tabarena-all,2025-08-15,2025.6192,XRFM_GPU (tuned + ensemble) · Elo 1338,UC San Diego,0.14322,2.40547,1.05003,False,True
+tab-tabarena-all,2025-09-15,2025.7041,TA-LIMIX (default) · Elo 1353,Stable AI & Tsinghua University,0.13130,2.20521,1.05003,False,True
+tab-tabarena-all,2025-11-15,2025.8712,REALTABPFN-V2.5 (tuned + ensemble) · Elo 1562,Prior Labs,0.03926,0.65948,0.65948,True,True
+tab-tabarena-all,2025-11-15,2025.8712,TA-ILTM (tuned + ensemble) · Elo 1381,Stanford University,0.11137,1.87047,0.65948,False,True
+tab-tabarena-all,2025-11-15,2025.8712,TA-ORION-MSP (default) · Elo 1088,Lexsi Labs,0.60187,10.10881,0.65948,False,True
+tab-tabarena-all,2025-12-15,2025.9534,"AutoGluon 1.5 (extreme, 4h) · Elo 1646",Amazon,0.02427,0.40757,0.40757,True,True
+tab-tabarena-all,2026-02-12,2026.1151,TABICLV2 (default) · Elo 1567,Inria,0.03828,0.64298,0.40757,False,True
+tab-tabarena-all,2026-03-15,2026.2000,TABPFN-V2.6 (default) · Elo 1575,Prior Labs,0.03658,0.61440,0.40757,False,True
+tab-tabarena-all,2026-04-10,2026.2712,CTB (tuned + ensemble) · Elo 1327,—,0.15214,2.55535,0.40757,False,True
+tab-tabarena-all,2026-05-15,2026.3671,TA-TABPFN-3 (default) · Elo 1626,Prior Labs,0.02720,0.45677,0.40757,False,True
+tab-tabarena-all,2026-05-26,2026.3973,CHIMERA (tuned + ensemble) · Elo 1366,—,0.12169,2.04385,0.40757,False,True
+tab-tabarena-all,2026-06-01,2026.4137,TABH2O (default) · Elo 1566,H2O.ai,0.03853,0.64707,0.40757,False,True
+tab-tabarena-all,2026-06-05,2026.4247,TABDPT_TURBO (default) · Elo 1437,Layer 6 AI,0.08068,1.35503,0.40757,False,True
+tab-tabarena-all,2026-06-05,2026.4247,TA-TABSWIFT (default) · Elo 1337,Nanjing University,0.14371,2.41379,0.40757,False,True
+tab-tabarena-all,2026-06-12,2026.4438,TA-NORI (default) · Elo 1160,Synthefy,0.39788,6.68267,0.40757,False,True
+tab-tabarena-all,2026-06-30,2026.4932,TabFM+ · Elo 1842,Google Research,0.00784,0.13166,0.13166,True,True
+tab-tabarena-all,2026-06-30,2026.4932,TABFM (default) · Elo 1802,Google Research,0.00987,0.16584,0.13166,False,True
+tab-tabarena-all,2026-07-06,2026.5096,TABPACK (default) · Elo 1358,Yandex Research,0.12764,2.14388,0.13166,False,True
+tab-tabarena-all,2026-07-21,2026.5507,TA-NORI-30M (default) · Elo 1173,Synthefy,0.36940,6.20440,0.13166,False,True
+tab-tabarena-all,2026-07-31,2026.5781,TA-EXAONE-TABULAR (default) · Elo 1739,LG AI Research,0.01422,0.23889,0.13166,False,True
+tab-tabarena-all,2026-08-15,2026.6192,"AutoGluon 1.6 (noncommercial, 4h) · Elo 1777",Amazon,0.01140,0.19151,0.13166,False,True
+tab-tabarena-all,2026-08-15,2026.6192,"AutoGluon 1.6 (extreme, 4h) · Elo 1734",Amazon,0.01462,0.24558,0.13166,False,True
+tab-tabarena-all,2026-09-03,2026.6712,MITRA_V2 (default) · Elo 1770,Amazon,0.01189,0.19962,0.13166,False,True
+tab-tabarena-all,2026-09-08,2026.6849,TABDPT-1.3 (default) · Elo 1524,Layer 6 AI,0.04898,0.82262,0.13166,False,True
+tab-tabarena-all,2026-09-13,2026.6986,CAUSILO (default) · Elo 1779,—,0.01129,0.18965,0.13166,False,True
+tab-tabarena-all,2026-09-15,2026.7041,TA-TABPFN-3.5 (default) · Elo 1862,Prior Labs,0.00699,0.11734,0.11734,True,True
+tab-tabarena-all,2026-09-15,2026.7041,TA-TABPFN-3.5-FAST (default) · Elo 1776,Prior Labs,0.01150,0.19317,0.11734,False,True
+tab-tabarena-all,2026-09-15,2026.7041,TABM-A (tuned + ensemble) · Elo 1511,Yandex Research,0.05291,0.88859,0.11734,False,True
+tab-tabarena-all,2026-09-15,2026.7041,MLP-A (tuned + ensemble) · Elo 1422,Yandex Research,0.08805,1.47894,0.11734,False,True
+tab-tabarena-all,2026-09-15,2026.7041,PRISMBOOST (tuned + ensemble) · Elo 1213,—,0.29275,4.91700,0.11734,False,True
+tab-tabarena-all,2026-09-25,2026.7315,TA-KUMO-TABULAR (default) · Elo 1982,—,0.00351,0.05898,0.05898,True,True
+tab-tabarena-all,2026-09-25,2026.7315,TA-KUMO-TABULAR-MEDIUM (default) · Elo 1909,—,0.00535,0.08984,0.05898,False,True
+tab-tabarena-all,2026-09-25,2026.7315,TA-KUMO-TABULAR-SMALL (default) · Elo 1795,—,0.01032,0.17326,0.05898,False,True
+tab-tabarena-all,2026-10-03,2026.7534,FTFM (default) · Elo 1509,University of Technology Nuremberg,0.05336,0.89629,0.05898,False,True
+tab-tabarena-all,2026-10-05,2026.7589,LIGHTPFN (default) · Elo 1426,—,0.08585,1.44195,0.05898,False,True
+tab-tabarena-all,2026-10-15,2026.7863,Chakra-Tab (full) · Elo 1919,Yhat Labs,0.00504,0.08462,0.05898,False,True
+tab-tabarena-all,2026-10-15,2026.7863,Chakra-Tab (medium) · Elo 1910,Yhat Labs,0.00531,0.08922,0.05898,False,True
+tab-tabarena-all,2026-10-15,2026.7863,Xiaomi-TabLDM+ · Elo 1637,Xiaomi,0.02557,0.42949,0.05898,False,True
+tab-tabarena-all,2026-10-15,2026.7863,TA-TABSTAR-V1.1 (default) · Elo 1186,Technion,0.34356,5.77032,0.05898,False,True
+tab-tabarena-all,2026-10-28,2026.8219,TABABAX (default) · Elo 1674,TabAbax,0.02069,0.34750,0.05898,False,True
+tab-tabarena-all,2026-11-02,2026.8356,TA-SELDON (default) · Elo 1910,—,0.00530,0.08906,0.05898,False,True
+tab-tabarena-all,2026-11-02,2026.8356,TA-SELDON-MINI (default) · Elo 1812,—,0.00933,0.15675,0.05898,False,True
+tab-tabarena-all,2026-11-11,2026.8603,TA-LIMIX-2 (default) · Elo 2012,—,0.00295,0.04954,0.04954,True,True
+tab-tabarena-all,2026-11-15,2026.8712,TabPFN-3.5-Thinking (xhigh) · Elo 2000,—,0.00316,0.05314,0.04954,False,True
+tab-tabarena-all,2026-11-15,2026.8712,INPRIORA (default) · Elo 1836,Ant Group,0.00815,0.13691,0.04954,False,True
+tab-tabarena-all,2026-11-15,2026.8712,TA-LATTICE (default) · Elo 1794,—,0.01038,0.17426,0.04954,False,True
+tab-tabarena-all,2026-11-15,2026.8712,TA-LATTICE-TINY (default) · Elo 1676,—,0.02042,0.34293,0.04954,False,True
+tab-tabarena-all,2026-11-24,2026.8959,TA-TABSIL (default) · Elo 1727,Aiden-Jeon,0.01521,0.25553,0.04954,False,True
+tab-tabarena-all,2026-11-25,2026.8986,CAUSILO-1.5 (default) · Elo 2040,Nums AI,0.00251,0.04209,0.04209,True,True
+tab-tabarena-all,2026-12-15,2026.9534,TabPFN-4-Thinking (xhigh) · Elo 2081,—,0.00199,0.03340,0.03340,True,True
+tab-tabarena-all,2026-12-15,2026.9534,TabPFN-4-Plus · Elo 2002,—,0.00312,0.05238,0.03340,False,True
+tab-tabarena-default,2014-03-15,2014.2000,XGB (default) · Elo 1205,—,0.30708,2.38278,2.38278,True,True
+tab-tabarena-default,2016-09-15,2016.7049,GBM (default) · Elo 1181,—,0.35359,2.74368,2.38278,False,True
+tab-tabarena-default,2017-06-15,2017.4521,CAT (default) · Elo 1361,—,0.12539,0.97293,0.97293,True,True
+tab-tabarena-default,2017-09-15,2017.7041,FASTAI (default) · Elo 1004,fast.ai,0.97443,7.56107,0.97293,False,True
+tab-tabarena-default,2019-09-15,2019.7041,EBM (default) · Elo 1196,Microsoft,0.32434,2.51671,0.97293,False,True
+tab-tabarena-default,2019-12-15,2019.9534,NN_TORCH (default) · Elo 1069,Amazon,0.67259,5.21895,0.97293,False,True
+tab-tabarena-default,2022-07-01,2022.4959,TA-APLR (default) · Elo 1080,—,0.63023,4.89028,0.97293,False,True
+tab-tabarena-default,2024-05-15,2024.3689,PB (default) · Elo 935,Perpetual ML,1.45128,11.26117,0.97293,False,True
+tab-tabarena-default,2024-07-15,2024.5355,MNCA_GPU (default) · Elo 1241,Nanjing University,0.24932,1.93457,0.97293,False,True
+tab-tabarena-default,2024-07-15,2024.5355,REALMLP_GPU (default) · Elo 1217,University of Stuttgart & Inria,0.28675,2.22502,0.97293,False,True
+tab-tabarena-default,2024-10-15,2024.7869,TABDPT_GPU (default) · Elo 1317,Layer 6 AI,0.16088,1.24834,0.97293,False,True
+tab-tabarena-default,2024-10-15,2024.7869,TA-TABM (default) · Elo 1285,Yandex Research,0.19364,1.50257,0.97293,False,True
+tab-tabarena-default,2025-01-15,2025.0384,TABPFNV2_GPU (default) · Elo 1257,University of Freiburg,0.22738,1.76434,0.97293,False,True
+tab-tabarena-default,2025-02-15,2025.1233,TABICL_GPU (default) · Elo 1308,Inria,0.17031,1.32155,0.97293,False,True
+tab-tabarena-default,2025-02-15,2025.1233,BETA_GPU (default) · Elo 1277,—,0.20312,1.57610,0.97293,False,True
+tab-tabarena-default,2025-06-15,2025.4521,SAP-RPT-OSS (default) · Elo 1276,SAP,0.20359,1.57973,0.97293,False,True
+tab-tabarena-default,2025-06-15,2025.4521,TABFLEX_GPU (default) · Elo 1014,Microsoft,0.92204,7.15457,0.97293,False,True
+tab-tabarena-default,2025-07-15,2025.5342,MITRA_GPU (default) · Elo 1326,Amazon,0.15346,1.19078,0.97293,False,True
+tab-tabarena-default,2025-08-15,2025.6192,XRFM_GPU (default) · Elo 1044,UC San Diego,0.77446,6.00943,0.97293,False,True
+tab-tabarena-default,2025-09-15,2025.7041,TA-LIMIX (default) · Elo 1353,Stable AI & Tsinghua University,0.13130,1.01879,0.97293,False,True
+tab-tabarena-default,2025-11-15,2025.8712,REALTABPFN-V2.5 (default) · Elo 1502,Prior Labs,0.05559,0.43135,0.43135,True,True
+tab-tabarena-default,2025-11-15,2025.8712,TA-ORION-MSP (default) · Elo 1088,Lexsi Labs,0.60187,4.67018,0.43135,False,True
+tab-tabarena-default,2025-11-15,2025.8712,TA-ILTM (default) · Elo 1086,Stanford University,0.60814,4.71882,0.43135,False,True
+tab-tabarena-default,2026-02-12,2026.1151,TABICLV2 (default) · Elo 1567,Inria,0.03828,0.29705,0.29705,True,True
+tab-tabarena-default,2026-03-15,2026.2000,TABPFN-V2.6 (default) · Elo 1575,Prior Labs,0.03658,0.28385,0.28385,True,True
+tab-tabarena-default,2026-04-10,2026.2712,CTB (default) · Elo 1179,—,0.35707,2.77066,0.28385,False,True
+tab-tabarena-default,2026-05-15,2026.3671,TA-TABPFN-3 (default) · Elo 1626,Prior Labs,0.02720,0.21102,0.21102,True,True
+tab-tabarena-default,2026-05-26,2026.3973,CHIMERA (default) · Elo 1306,—,0.17179,1.33301,0.21102,False,True
+tab-tabarena-default,2026-06-01,2026.4137,TABH2O (default) · Elo 1566,H2O.ai,0.03853,0.29894,0.21102,False,True
+tab-tabarena-default,2026-06-05,2026.4247,TABDPT_TURBO (default) · Elo 1437,Layer 6 AI,0.08068,0.62601,0.21102,False,True
+tab-tabarena-default,2026-06-05,2026.4247,TA-TABSWIFT (default) · Elo 1337,Nanjing University,0.14371,1.11515,0.21102,False,True
+tab-tabarena-default,2026-06-12,2026.4438,TA-NORI (default) · Elo 1160,Synthefy,0.39788,3.08733,0.21102,False,True
+tab-tabarena-default,2026-06-30,2026.4932,TABFM (default) · Elo 1802,Google Research,0.00987,0.07662,0.07662,True,True
+tab-tabarena-default,2026-07-06,2026.5096,TABPACK (default) · Elo 1358,Yandex Research,0.12764,0.99045,0.07662,False,True
+tab-tabarena-default,2026-07-21,2026.5507,TA-NORI-30M (default) · Elo 1173,Synthefy,0.36940,2.86638,0.07662,False,True
+tab-tabarena-default,2026-07-31,2026.5781,TA-EXAONE-TABULAR (default) · Elo 1739,LG AI Research,0.01422,0.11037,0.07662,False,True
+tab-tabarena-default,2026-09-03,2026.6712,MITRA_V2 (default) · Elo 1770,Amazon,0.01189,0.09222,0.07662,False,True
+tab-tabarena-default,2026-09-08,2026.6849,TABDPT-1.3 (default) · Elo 1524,Layer 6 AI,0.04898,0.38004,0.07662,False,True
+tab-tabarena-default,2026-09-13,2026.6986,CAUSILO (default) · Elo 1779,—,0.01129,0.08762,0.07662,False,True
+tab-tabarena-default,2026-09-15,2026.7041,TA-TABPFN-3.5 (default) · Elo 1862,Prior Labs,0.00699,0.05421,0.05421,True,True
+tab-tabarena-default,2026-09-15,2026.7041,TA-TABPFN-3.5-FAST (default) · Elo 1776,Prior Labs,0.01150,0.08924,0.05421,False,True
+tab-tabarena-default,2026-09-15,2026.7041,TABM-A (default) · Elo 1268,Yandex Research,0.21429,1.66277,0.05421,False,True
+tab-tabarena-default,2026-09-15,2026.7041,MLP-A (default) · Elo 1206,Yandex Research,0.30620,2.37593,0.05421,False,True
+tab-tabarena-default,2026-09-15,2026.7041,PRISMBOOST (default) · Elo 1125,—,0.48641,3.77427,0.05421,False,True
+tab-tabarena-default,2026-09-25,2026.7315,TA-KUMO-TABULAR (default) · Elo 1982,—,0.00351,0.02725,0.02725,True,True
+tab-tabarena-default,2026-09-25,2026.7315,TA-KUMO-TABULAR-MEDIUM (default) · Elo 1909,—,0.00535,0.04150,0.02725,False,True
+tab-tabarena-default,2026-09-25,2026.7315,TA-KUMO-TABULAR-SMALL (default) · Elo 1795,—,0.01032,0.08004,0.02725,False,True
+tab-tabarena-default,2026-10-03,2026.7534,FTFM (default) · Elo 1509,University of Technology Nuremberg,0.05336,0.41408,0.02725,False,True
+tab-tabarena-default,2026-10-05,2026.7589,LIGHTPFN (default) · Elo 1426,—,0.08585,0.66617,0.02725,False,True
+tab-tabarena-default,2026-10-15,2026.7863,TA-TABSTAR-V1.1 (default) · Elo 1186,Technion,0.34356,2.66584,0.02725,False,True
+tab-tabarena-default,2026-10-28,2026.8219,TABABAX (default) · Elo 1674,TabAbax,0.02069,0.16054,0.02725,False,True
+tab-tabarena-default,2026-11-02,2026.8356,TA-SELDON (default) · Elo 1910,—,0.00530,0.04115,0.02725,False,True
+tab-tabarena-default,2026-11-02,2026.8356,TA-SELDON-MINI (default) · Elo 1812,—,0.00933,0.07242,0.02725,False,True
+tab-tabarena-default,2026-11-11,2026.8603,TA-LIMIX-2 (default) · Elo 2012,—,0.00295,0.02289,0.02289,True,True
+tab-tabarena-default,2026-11-15,2026.8712,INPRIORA (default) · Elo 1836,Ant Group,0.00815,0.06325,0.02289,False,True
+tab-tabarena-default,2026-11-15,2026.8712,TA-LATTICE (default) · Elo 1794,—,0.01038,0.08051,0.02289,False,True
+tab-tabarena-default,2026-11-15,2026.8712,TA-LATTICE-TINY (default) · Elo 1676,—,0.02042,0.15843,0.02289,False,True
+tab-tabarena-default,2026-11-24,2026.8959,TA-TABSIL (default) · Elo 1727,Aiden-Jeon,0.01521,0.11805,0.02289,False,True
+tab-tabarena-default,2026-11-25,2026.8986,CAUSILO-1.5 (default) · Elo 2040,Nums AI,0.00251,0.01945,0.01945,True,True

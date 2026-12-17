@@ -5,6 +5,8 @@ model's release. The headline is the frontier: the lowest error among released m
 
 Inputs (offline, already in this repository):
   ../perplexity-metrics/data.csv, anthropic_loss.csv, open_weight_bpb.csv
+  sources/tabarena_leaderboard_full.csv   TabArena-v0.1 pinned leaderboard (autogluon/tabarena)
+  sources/tabarena_method_dates.csv       date each method was introduced, from TabArena's metadata
 Outputs: series.csv (one row per series), points.csv (one row per series x model),
          trend.csv (monthly grid of the fitted pre-2026 trend and its 2026 prediction band).
 
@@ -47,7 +49,11 @@ MIN_PRE_RECORDS = 4
 MIN_PRE_YEARS = 2.0
 REPO = "https://github.com/tecunningham/panelbeater/tree/main/datasets/"
 
-KINDS = {"perplexity": "Language-model perplexity (next-token prediction loss)"}
+KINDS = {
+    "perplexity": "Language-model perplexity (next-token prediction loss)",
+    "tabular": "Tabular prediction (classification and regression on tables)",
+}
+SRC = ROOT / "sources"
 
 # Two-sided 95% Student t critical values by degrees of freedom.
 T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262,
@@ -149,7 +155,64 @@ def load_perplexity():
     ]
 
 
-LOADERS = [load_perplexity]
+def pad_date(d):
+    """TabArena gives 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD'; a bare year is placed mid-year, a month mid-month."""
+    return d + "-07-01" if len(d) == 4 else d + "-15" if len(d) == 7 else d
+
+
+def load_tabular():
+    with open(SRC / "tabarena_method_dates.csv", newline="", encoding="utf-8") as f:
+        dates = {r["ta_name"]: r for r in csv.DictReader(f)}
+    with open(SRC / "tabarena_leaderboard_full.csv", newline="", encoding="utf-8") as f:
+        board = list(csv.DictReader(f))
+    since = "2014-01-01"  # the gradient-boosting era; k-nearest neighbours (1951) to extra trees (2006) are left out
+
+    def points(keep):
+        best = {}
+        for r in board:
+            d = dates[r["ta_name"]]
+            if not d["date_introduced"] or pad_date(d["date_introduced"]) < since or not keep(r):
+                continue
+            elo = float(r["elo"])
+            # Elo is fitted so that a default random forest is 1000 and 400 points are 10x odds, so this
+            # is the odds of losing a head-to-head on a dataset split against that fixed reference. Its
+            # log is linear in Elo. Improvability is not used: it is the gap to the best method in the
+            # pool, so it falls towards zero for the newest leader by construction.
+            p = {"date": pad_date(d["date_introduced"]), "model": f"{r['method']} · Elo {elo:.0f}",
+                 "lab": d["organization"] or "—", "y": 10 ** ((1000 - elo) / 400), "released": True}
+            if r["ta_name"] not in best or p["y"] < best[r["ta_name"]]["y"]:
+                best[r["ta_name"]] = p
+        return list(best.values())
+
+    common = dict(
+        kind="tabular", transform="log", held_out=True, fixed=True, measured=True,
+        source_url=REPO + "prediction-error-panel",
+        upstream_url="https://github.com/autogluon/tabarena",
+        test_set="TabArena-v0.1: 51 curated tabular datasets (classification and regression), 816 train/test splits. The measure is TabArena's Elo rating (default random forest = 1000; 400 points = a factor of 10 in odds) restated as odds of losing a head-to-head against that default random forest",
+        metric="Odds of losing to a default random forest")
+    caveat = ("Elo is fitted from pairwise wins among the 75 methods on the leaderboard pinned on 15 December 2026, so values shift a little when a method is added. "
+              "The datasets are public, so models pretrained on real tables may have seen them (TabArena documents one such case, the first LimiX-2 checkpoint, which is not on this leaderboard). "
+              "Dates are TabArena's date_introduced for each method (paper or release), mid-month or mid-year where only a month or year is given. "
+              "Only methods introduced since 2014 are shown; Xiaomi-TabLDM has no date upstream and is left out.")
+    return [
+        dict(common, slug="tab-tabarena-all",
+             title="TabArena-v0.1 Elo, best configuration of every model and system",
+             short="TabArena · all entrants",
+             about="TabArena is a living benchmark of machine-learning methods on 51 tables. Each point is a method at the date it was introduced, with its best listed setting (default, tuned, or tuned and ensembled); it includes multi-model systems such as AutoGluon (an AutoML package) and TabPFN-Thinking",
+             scored="74 dated methods: tree ensembles, neural networks, tabular foundation models and AutoML systems, scored by the TabArena maintainers",
+             note=caveat + " Some systems run behind a closed API (Chakra-Tab).",
+             points=points(lambda r: True)),
+        dict(common, slug="tab-tabarena-default",
+             title="TabArena-v0.1 Elo, single models at default settings",
+             short="TabArena · single models, default",
+             about="The same benchmark restricted to single models run once at their default settings, with no tuning, ensembling or multi-model systems; this is the cleanest comparison of the models themselves",
+             scored="Single models at default settings (no AutoML systems), scored by the TabArena maintainers",
+             note=caveat,
+             points=points(lambda r: r["method_type"] == "config")),
+    ]
+
+
+LOADERS = [load_perplexity, load_tabular]
 
 
 def ols(xs, ys):

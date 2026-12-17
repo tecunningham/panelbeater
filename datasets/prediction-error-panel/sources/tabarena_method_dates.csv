@@ -1,0 +1,76 @@
+ta_name,date_introduced,organization,reference_url,upstream_file,how
+AutoGluon_16_extreme,2026-08,Amazon,,systems/autogluon/info.py,extract_tabarena_dates.py
+AutoGluon_16_noncommercial,2026-08,Amazon,,systems/autogluon/info.py,extract_tabarena_dates.py
+AutoGluon_v140_bq_4h8c,2023-11,Amazon,,systems/autogluon/info.py,extract_tabarena_dates.py
+AutoGluon_v150_eq_4h8c,2025-12,Amazon,,systems/autogluon/info.py,extract_tabarena_dates.py
+BetaTabPFN_GPU,2025-02,,https://arxiv.org/abs/2502.02527,contexts/tabarena/_tabarena_method_metadata_2025_09_03.py,extract_tabarena_dates.py
+CTBoost,2026-04-10,,https://github.com/captnmarkus/ctboost,models/ctboost/info.py,extract_tabarena_dates.py
+CatBoost,2017-06,,,models/catboost/info.py,read by hand
+Causilo,2026-09-13,,,models/causilo/info.py,read by hand
+Causilo-1.5,2026-11-25,Nums AI,https://github.com/nums-ai/causilo,models/causilo/info.py,extract_tabarena_dates.py
+Chakra-Tab_full,2026-10,Yhat Labs,https://yhatlabs.com,systems/chakra_tab/info.py,extract_tabarena_dates.py
+Chakra-Tab_medium,2026-10,Yhat Labs,https://yhatlabs.com,systems/chakra_tab/info.py,extract_tabarena_dates.py
+ChimeraBoost,2026-05-26,,https://github.com/bbstats/chimeraboost,models/chimeraboost/info.py,extract_tabarena_dates.py
+EXAONE-Tabular,2026-07-31,LG AI Research,https://github.com/LGAI-Research/EXAONE-Tabular,models/exaone_tabular/info.py,extract_tabarena_dates.py
+ExplainableBM,2019-09,Microsoft,https://www.cs.cornell.edu/~yinlou/papers/lou-kdd13.pdf,contexts/tabarena/_tabarena_method_metadata_2025_06_12.py,extract_tabarena_dates.py
+ExtraTrees,2006,,,models/extra_trees/info.py,read by hand
+FTFM,2026-10-03,University of Technology Nuremberg,https://github.com/machinelearningnuremberg/ftfm-official,models/ftfm/info.py,extract_tabarena_dates.py
+Inpriora,2026-11,Ant Group,https://github.com/ai-for-data/inpriora,models/inpriora/info.py,extract_tabarena_dates.py
+KNeighbors,1951,scikit-learn,https://scikit-learn.org/stable/modules/neighbors.html,contexts/tabarena/_tabarena_method_metadata_2025_06_12.py,extract_tabarena_dates.py
+Kumo-Tabular,2026-09-25,,,models/kumo_tabular/info.py,read by hand
+Kumo-Tabular-Medium,2026-09-25,,,models/kumo_tabular/info.py,read by hand
+Kumo-Tabular-Small,2026-09-25,,,models/kumo_tabular/info.py,read by hand
+Lattice,2026-11,,,models/lattice/info.py,read by hand
+Lattice-tiny,2026-11,,,models/lattice/info.py,read by hand
+LightGBM,2016-09,,,models/lightgbm/info.py,read by hand
+LightPFN,2026-10-05,,https://github.com/GioOtto/LightPFN,models/lightpfn/info.py,extract_tabarena_dates.py
+LimiX,2025-09,Stable AI & Tsinghua University,https://arxiv.org/abs/2509.03505,models/limix/info.py,extract_tabarena_dates.py
+LimiX-2-1016,2026-11-11,,,models/limix_2/info.py,extract_tabarena_dates.py
+LinearModel,1958,scikit-learn,https://scikit-learn.org/stable/modules/linear_model.html,contexts/beyondarena/methods.py,extract_tabarena_dates.py
+MLP-A,2026-09,Yandex Research,https://arxiv.org/abs/2609.16309,models/agentic_mlp/info.py,extract_tabarena_dates.py
+Mitra-v2,2026-09-03,Amazon,https://arxiv.org/abs/2609.04540,models/mitra_v2/info.py,extract_tabarena_dates.py
+Mitra_GPU,2025-07,Amazon,https://arxiv.org/abs/2510.21204,models/mitra/info.py,extract_tabarena_dates.py
+ModernNCA_GPU,2024-07,Nanjing University,https://arxiv.org/abs/2407.03257,models/modernnca/info.py,extract_tabarena_dates.py
+NeuralNetFastAI,2017-09,fast.ai,https://arxiv.org/abs/2003.06505,models/fastai/info.py,extract_tabarena_dates.py
+NeuralNetTorch,2019-12,Amazon,https://arxiv.org/abs/2003.06505,models/nn_torch/info.py,extract_tabarena_dates.py
+Nori,2026-06-12,Synthefy,https://github.com/Synthefy/synthefy-nori,models/nori/info.py,extract_tabarena_dates.py
+Nori-30M,2026-07-21,Synthefy,https://huggingface.co/Synthefy/Nori-30M,models/nori/info.py,extract_tabarena_dates.py
+OrionMSP,2025-11,Lexsi Labs,https://arxiv.org/abs/2511.02818,models/orionmsp/info.py,extract_tabarena_dates.py
+PerpetualBooster,2024-05,Perpetual ML,https://perpetual-ml.com/,models/perpetual_booster/info.py,extract_tabarena_dates.py
+PrismBoost,2026-09,,https://github.com/PrismBoost/PrismBoost,models/prismboost/info.py,extract_tabarena_dates.py
+RandomForest,2001-10,,,models/random_forest/info.py,read by hand
+RealMLP_GPU,2024-07,University of Stuttgart & Inria,https://arxiv.org/abs/2407.04491,contexts/tabarena/_tabarena_method_metadata_2025_06_12.py,extract_tabarena_dates.py
+RealTabPFN-v2.5,2025-11,Prior Labs,https://arxiv.org/abs/2511.08667,models/tabpfnv2_5/info.py,extract_tabarena_dates.py
+SAP-RPT-OSS,2025-06,SAP,https://arxiv.org/abs/2506.10707,models/sap_rpt_oss/info.py,extract_tabarena_dates.py
+Seldon,2026-11-02,,,models/seldon/info.py,read by hand
+Seldon-Mini,2026-11-02,,,models/seldon/info.py,read by hand
+TabAbax,2026-10-28,TabAbax,https://arxiv.org/abs/2611.00562,models/tababax/info.py,extract_tabarena_dates.py
+TabDPT-1.3,2026-09-08,Layer 6 AI,https://github.com/layer6ai-labs/TabDPT-inference/releases/tag/v1.3.0,models/tabdpt/info.py,extract_tabarena_dates.py
+TabDPT-Turbo,2026-06-05,Layer 6 AI,https://openreview.net/pdf?id=Y00pwFyrHR,models/tabdpt/info.py,extract_tabarena_dates.py
+TabDPT_GPU,2024-10,Layer 6 AI,https://arxiv.org/abs/2410.18164,contexts/tabarena/_tabarena_method_metadata_2025_06_12.py,extract_tabarena_dates.py
+TabFM,2026-06-30,Google Research,https://github.com/google-research/tabfm,models/tabfm/info.py,extract_tabarena_dates.py
+TabFM+,2026-06-30,Google Research,https://github.com/google-research/tabfm,systems/tabfm_plus/info.py,extract_tabarena_dates.py
+TabFlex_GPU,2025-06,Microsoft,https://arxiv.org/abs/2506.05584,contexts/tabarena/_tabarena_method_metadata_2025_09_03.py,extract_tabarena_dates.py
+TabH2O,2026-06-01,H2O.ai,https://huggingface.co/h2oai/tabh2o-v1.1,models/tabh2o/info.py,extract_tabarena_dates.py
+TabICL_GPU,2025-02,Inria,https://arxiv.org/abs/2502.05564,models/tabicl/info.py,extract_tabarena_dates.py
+TabICLv2,2026-02-12,Inria,https://arxiv.org/abs/2602.11139,models/tabicl/info.py,extract_tabarena_dates.py
+TabM,2024-10,Yandex Research,https://arxiv.org/abs/2410.24210,models/tabm/info.py,extract_tabarena_dates.py
+TabM-A,2026-09,Yandex Research,https://arxiv.org/abs/2609.16309,models/agentic_tabm/info.py,extract_tabarena_dates.py
+TabPFN-3,2026-05,Prior Labs,https://arxiv.org/abs/2605.13986,models/tabpfn_3/info.py,extract_tabarena_dates.py
+TabPFN-3.5,2026-09-15,Prior Labs,https://arxiv.org/abs/2609.17895,models/tabpfn_3_5/info.py,extract_tabarena_dates.py
+TabPFN-3.5-Fast,2026-09-15,Prior Labs,https://arxiv.org/abs/2609.17895,models/tabpfn_3_5/info.py,extract_tabarena_dates.py
+TabPFN-3.5-Thinking_xhigh,2026-11,,https://docs.priorlabs.ai/capabilities/thinking-mode,systems/tabpfn_thinking/info.py,extract_tabarena_dates.py
+TabPFN-4-Plus,2026-12,,https://github.com/PriorLabs/tabpfn-client/blob/v0.11.1/CHANGELOG.md,systems/tabpfn_plus/info.py,extract_tabarena_dates.py
+TabPFN-4-Thinking_xhigh,2026-12,,https://docs.priorlabs.ai/capabilities/thinking-mode,systems/tabpfn_thinking/info.py,extract_tabarena_dates.py
+TabPFN-v2.6,2026-03,Prior Labs,https://arxiv.org/abs/2511.08667,models/tabpfnv2_5/info.py,extract_tabarena_dates.py
+TabPFNv2_GPU,2025-01,University of Freiburg,https://www.nature.com/articles/s41586-024-08328-6,contexts/tabarena/_tabarena_method_metadata_2025_06_12.py,extract_tabarena_dates.py
+TabPack,2026-07-06,Yandex Research,https://arxiv.org/abs/2607.05380,models/tabpack/info.py,extract_tabarena_dates.py
+TabSTAR-v1.1,2026-10,Technion,https://arxiv.org/abs/2505.18125,models/tabstar_v1p1/info.py,extract_tabarena_dates.py
+TabSil,2026-11-24,Aiden-Jeon,https://github.com/Aiden-Jeon/tabsil,models/tabsil/info.py,extract_tabarena_dates.py
+TabSwift,2026-06-05,Nanjing University,https://github.com/LAMDA-Tabular/TabSwift,models/tabswift/info.py,extract_tabarena_dates.py
+XGBoost,2014-03,,,models/xgboost/info.py,read by hand
+Xiaomi-TabLDM,,Xiaomi,https://huggingface.co/occams/Xiaomi-TabLDM,models/tabldm/info.py,no date upstream
+Xiaomi-TabLDM+,2026-10,Xiaomi,https://huggingface.co/occams/Xiaomi-TabLDM,systems/tabldm_plus/info.py,extract_tabarena_dates.py
+aplr,2022,,https://github.com/ottenbreit-data-science/aplr,models/aplr/info.py,extract_tabarena_dates.py
+iLTM,2025-11,Stanford University,https://arxiv.org/abs/2511.15941,models/iltm/info.py,extract_tabarena_dates.py
+xRFM_GPU,2025-08,UC San Diego,https://arxiv.org/abs/2508.10053,models/xrfm/info.py,extract_tabarena_dates.py
