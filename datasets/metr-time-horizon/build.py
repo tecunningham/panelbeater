@@ -37,6 +37,9 @@ SRC_YAML = SRC_DIR / "benchmark_results_1_1.yaml"
 SRC_Q4 = SRC_DIR / "q4_2026"
 SRC_CD = SRC_DIR / "cross_domain" / "all_data.csv"
 SRC_AISI_PNG = SRC_DIR / "aisi_cyber_horizon_2026_05.png"
+SRC_OPENAI = SRC_DIR / "openai" / "openai_jagged_frontier.json"
+SRC_LYPTUS = SRC_DIR / "lyptus" / "model_summaries_human_2M.csv"
+SRC_BARRY = SRC_DIR / "lesswrong_barry_math_horizons.json"
 
 MODEL_CLEAN = {
     "gpt2": ("GPT-2", "OpenAI"),
@@ -457,6 +460,52 @@ def build(out_dir: Path) -> None:
     all_h.extend(mark_frontier(hi_cost_rows, preserve_existing=True))
     all_h.extend(mark_frontier(oai_res_rows, preserve_existing=True))
 
+    # 2d-bis. OpenAI delegated research, 80% horizon: Panelbeater's own fit (not published by OpenAI or METR).
+    # Per month, a logistic curve in log2(task minutes) is fitted to OpenAI's zero-intervention success
+    # rate in seven task-length buckets, weighted by each bucket's share of tasks. Buckets are placed at
+    # their geometric midpoints, with 7.5 min for "<15m" and 12 h for "8+h". The same fit reproduces
+    # METR's published 50% horizons to within about 1.5% on average, which is why these choices were made.
+    oai_buckets = {"<15m": 7.5, "15–30m": 21.2132, "30m–1h": 42.4264, "1–2h": 84.8528, "2–4h": 169.7056, "4–8h": 339.4113, "8+h": 720.0}
+    oai_ts = json.loads(SRC_OPENAI.read_text(encoding="utf-8"))["task_success"]["values"]
+    logit80 = float(np.log(0.8 / 0.2))
+
+    def oai_p80(ps, xs, ws):
+        ys = np.log(ps / (1 - ps))
+        X = np.c_[np.ones_like(xs), xs]
+        a, b = np.linalg.solve(X.T @ (ws[:, None] * X), X.T @ (ws * ys))
+        return float(2 ** ((logit80 - a) / b)) if b < 0 else float("nan")
+
+    rng = np.random.default_rng(20261217)
+    oai_p80_rows = []
+    for month in sorted({r["month"] for r in oai_ts}):
+        rows_m = [r for r in oai_ts if r["month"] == month]
+        xs = np.log2([oai_buckets[r["duration"]] for r in rows_m])
+        ps = np.array([r["midpoint"] for r in rows_m])
+        ws = np.array([r["share_of_tasks"] for r in rows_m])
+        ses = np.array([(r["upper"] - r["lower"]) / 3.92 for r in rows_m])
+        draws = [oai_p80(np.clip(rng.normal(ps, ses), 0.01, 0.99), xs, ws) for _ in range(2000)]
+        lo, hi = np.nanpercentile(draws, [2.5, 97.5])
+        oai_p80_rows.append(
+            {
+                "metric_id": "openai_delegated_p80",
+                "metric_name": "OpenAI Delegated Research (p80, own fit)",
+                "group": "frontier",
+                "reliability": "80%",
+                "domain": "Internal AI R&D Usage",
+                "model": f"OpenAI fleet ({month})",
+                "lab": "OpenAI",
+                "date": f"{month}-15",
+                "horizon_min": fmt(oai_p80(ps, xs, ws)),
+                "ci_low_min": fmt(lo),
+                "ci_high_min": fmt(hi),
+                "is_frontier": "true",
+                "source_name": "Panelbeater fit to OpenAI data",
+                "source_url": "https://openai.com/index/research-acceleration-jagged-frontier/#tasks-delegated-to-models-and-success-rates",
+                "note": "Not a published figure: share-weighted logistic fit to OpenAI's monthly success rates in seven task-length buckets; interval from resampling the bucket rates only",
+            }
+        )
+    all_h.extend(oai_p80_rows)
+
     # 2e. UK AISI Autonomous Cyber CTF (p80)
     all_h.extend(extract_aisi_cyber_rows())
 
@@ -507,6 +556,59 @@ def build(out_dir: Path) -> None:
                 }
             )
         all_h.extend(mark_frontier(seq, preserve_existing=False))
+
+    # 2g. Lyptus Research offensive-cyber horizons (p50 and p80), 291 tasks, 2M-token budget
+    lyptus_url = "https://lyptusresearch.org/research/offensive-cyber-time-horizons"
+    lyptus_labs = {
+        "Claude 3 Opus": "Anthropic", "Opus 4": "Anthropic", "Opus 4.6": "Anthropic", "Sonnet 4.6": "Anthropic",
+        "Gemini 2.5 Pro": "Google DeepMind", "DeepSeek V3.1": "DeepSeek", "GLM-5": "Zhipu AI",
+    }
+    lyptus_raw = list(csv.DictReader(SRC_LYPTUS.open(encoding="utf-8")))
+    for key, rel in (("p50", "50%"), ("p80", "80%")):
+        seq = [
+            {
+                "metric_id": f"lyptus_cyber_{key}",
+                "metric_name": f"Lyptus Offensive Cyber ({key})",
+                "group": "frontier",
+                "reliability": rel,
+                "domain": "Offensive Cyber (7 Benchmarks)",
+                "model": r["agent"],
+                "lab": lyptus_labs.get(r["agent"], "OpenAI"),
+                "date": r["release_date"],
+                "horizon_min": fmt(r[key]),
+                "ci_low_min": fmt(r[f"{key}q0.025"]),
+                "ci_high_min": fmt(r[f"{key}q0.975"]),
+                "is_frontier": "false",
+                "source_name": "Lyptus Research (2026)",
+                "source_url": lyptus_url,
+                "note": f"{r['n_tasks']} tasks from 7 cyber benchmarks; 2M-token budget, one run per task",
+            }
+            for r in lyptus_raw
+        ]
+        all_h.extend(mark_frontier(seq, preserve_existing=False))
+
+    # 2h. Maths benchmark horizons listed in a LessWrong comment (Alexander Barry)
+    barry = json.loads(SRC_BARRY.read_text(encoding="utf-8"))
+    all_h.extend(
+        {
+            "metric_id": "math_benchmarks_barry",
+            "metric_name": "Maths Benchmarks at 50% (Barry estimate)",
+            "group": "cross_domain",
+            "reliability": "50%",
+            "domain": "Maths (Word Problems to Research Level)",
+            "model": f"{pt['benchmark']}{' · ' + pt['model'] if pt['model'] else ''}",
+            "lab": infer_lab(pt["model"]) if pt["model"] else "Other",
+            "date": pt["date"],
+            "horizon_min": fmt(pt["horizon_minutes"]),
+            "ci_low_min": "",
+            "ci_high_min": "",
+            "is_frontier": "true",
+            "source_name": "Alexander Barry (LessWrong comment)",
+            "source_url": barry["url"],
+            "note": f"Date the best model first reached 50% on {pt['benchmark']}; human time as written: {pt['as_written']}",
+        }
+        for pt in barry["points"]
+    )
 
     h_fields = [
         "metric_id", "metric_name", "group", "reliability", "domain",

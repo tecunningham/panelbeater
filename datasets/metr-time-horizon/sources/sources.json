@@ -71,6 +71,38 @@
       "bytes": 798573,
       "description": "UK AISI May 2026 Autonomous Cyber p80 horizon chart PNG",
       "filename": "aisi_cyber_horizon_2026_05.png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lyptus-research/cyber-task-horizons-data/178c0da1800f9c07311e1b8d6c61dd8104e7b4ae/analysis/figures/data/model_summaries_human_2M.parquet",
+      "fetched_at": "2026-12-17",
+      "sha256": "a1e18ed2ffdef2e617cf19160645dd22fae69f4fc1c34f7fd034a986ffdb7a95",
+      "bytes": 10831,
+      "description": "Lyptus Research per-model IRT summaries (p50, p80 with 95% bootstrap bounds), human-derived difficulty, 2M-token budget; repo commit 178c0da (2026-05-27), includes GPT-5.5",
+      "filename": "lyptus/model_summaries_human_2M.parquet"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/lyptus-research/cyber-task-horizons-data/178c0da1800f9c07311e1b8d6c61dd8104e7b4ae/analysis/figures/data/model_summaries_human_2M.parquet",
+      "fetched_at": "2026-12-17",
+      "sha256": "1a5937b262b7b18e563ebfbd1e2cf9255519ee4417eff68a84f49bd6cc5c67d0",
+      "bytes": 1508,
+      "description": "CSV conversion of the parquet above (pandas/pyarrow, 6 decimals, columns agent, release_date, is_sota, n_tasks, p50/p80 and bounds in minutes) so build.py needs no parquet reader; not an upstream file",
+      "filename": "lyptus/model_summaries_human_2M.csv"
+    },
+    {
+      "url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5",
+      "fetched_at": "2026-12-17",
+      "sha256": "9192f4d322004be002f106b5e4ac8ec41def78801fe7f3af8da2c5e058821855",
+      "bytes": 1405,
+      "description": "Hand transcription of five maths benchmark data points from a LessWrong comment; not an upstream file",
+      "filename": "lesswrong_barry_math_horizons.json"
+    },
+    {
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+      "fetched_at": "2026-12-17",
+      "sha256": "fa65abdfe284993d973f84fcf24bfce45435749bd09c821bd083e6ec4859186d",
+      "bytes": 31254,
+      "description": "Transcription of the chart data embedded in OpenAI's post (same file as datasets/lab-rd-panel/sources/openai_jagged_frontier.json); task_success gives monthly zero-intervention success by task-length bucket; not an upstream file",
+      "filename": "openai/openai_jagged_frontier.json"
     }
   ]
 }

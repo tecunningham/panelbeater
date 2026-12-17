@@ -3274,9 +3274,9 @@
           {
             "filename": "../../metr-time-horizon/horizons.csv",
             "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/metr-time-horizon/horizons.csv",
-            "retrieved_at": "2026-12-17T22:45:00Z",
-            "bytes": 85843,
-            "sha256_short": "6a2b1e578c40",
+            "retrieved_at": "2026-12-17T23:20:00Z",
+            "bytes": 101362,
+            "sha256_short": "16552f72f8a5",
             "content_type": ""
           },
           {
@@ -3508,13 +3508,13 @@
     {
       "id": "metr-time-horizon",
       "title": "Task-Completion Time Horizons Across Domains & Benchmarks",
-      "short_title": "Time Horizons (17 Metrics)",
-      "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability across 17 autonomous, R&D, cyber, coding, math, GUI, robotics & driving benchmarks",
+      "short_title": "Time Horizons (21 Metrics)",
+      "metric": "Human-equivalent task length (minutes) completed at 50% (p50) or 80% (p80) reliability across 21 autonomous, R&D, cyber, coding, math, GUI, robotics & driving benchmarks",
       "unit": "minutes (log scale)",
       "cadence": "event (model evaluation)",
-      "coverage": "2019-02 to 2026-10 (17 time-horizon series: METR TH1.1/TH2/MirrorCode/High-Cost, OpenAI delegated research, UK AISI cyber, and METR cross-domain suite)",
+      "coverage": "2019-02 to 2026-10 (21 time-horizon series: METR TH1.1/TH2/MirrorCode/High-Cost, OpenAI delegated research, UK AISI cyber, Lyptus offensive cyber p50/p80, a LessWrong maths-benchmark estimate, and METR cross-domain suite)",
       "as_of": "2026-12-13",
-      "source_name": "METR (TH1.1, Q4 2026 Update, Cross-Domain), OpenAI, Epoch AI (MirrorCode), UK AISI",
+      "source_name": "METR (TH1.1, Q4 2026 Update, Cross-Domain), OpenAI, Epoch AI (MirrorCode), UK AISI, Lyptus Research, A. Barry (LessWrong)",
       "source_url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
       "sources": [
         {
@@ -3540,6 +3540,14 @@
         {
           "name": "UK AISI",
           "url": "https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing"
+        },
+        {
+          "name": "Lyptus Research, Offensive Cybersecurity Time Horizons",
+          "url": "https://lyptusresearch.org/research/offensive-cyber-time-horizons"
+        },
+        {
+          "name": "Alexander Barry, LessWrong comment (maths benchmarks)",
+          "url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5"
         }
       ],
       "series_sources": {
@@ -3552,16 +3560,59 @@
             "name": "METR Q4 2026 Update (50% horizon fit)",
             "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
           }
+        ],
+        "lyptus_cyber_p50": [
+          {
+            "name": "Lyptus Research, Offensive Cybersecurity Time Horizons (Apr 2026)",
+            "url": "https://lyptusresearch.org/research/offensive-cyber-time-horizons"
+          },
+          {
+            "name": "Lyptus, GPT-5.5 update (May 2026)",
+            "url": "https://lyptusresearch.org/research/gpt-5-5-saturates-offensive-cyber-time-horizons"
+          },
+          {
+            "name": "Lyptus data repository",
+            "url": "https://github.com/lyptus-research/cyber-task-horizons-data"
+          }
+        ],
+        "lyptus_cyber_p80": [
+          {
+            "name": "Lyptus Research, Offensive Cybersecurity Time Horizons (Apr 2026)",
+            "url": "https://lyptusresearch.org/research/offensive-cyber-time-horizons"
+          },
+          {
+            "name": "Lyptus, GPT-5.5 update (May 2026)",
+            "url": "https://lyptusresearch.org/research/gpt-5-5-saturates-offensive-cyber-time-horizons"
+          },
+          {
+            "name": "Lyptus data repository",
+            "url": "https://github.com/lyptus-research/cyber-task-horizons-data"
+          }
+        ],
+        "math_benchmarks_barry": [
+          {
+            "name": "Alexander Barry, comment on Jacob Hilton's Shortform (LessWrong)",
+            "url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5"
+          }
+        ],
+        "openai_delegated_p80": [
+          {
+            "name": "OpenAI, Research acceleration: The jagged frontier (Nov 2026), success rates by task length",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/#tasks-delegated-to-models-and-success-rates"
+          }
         ]
       },
-      "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability.",
+      "citation": "METR (2025/2026), Measuring AI Ability to Complete Long Tasks (TH1.1), How Does Time Horizon Vary Across Domains (Jul 2025), Q4 2026 Capability Update (Nov 2026); Epoch AI & METR (2026) MirrorCode; OpenAI (Nov 2026) delegated research usage; UK AISI (May 2026) Autonomous AI Cyber Capability. Payne, Miller & Peters (Lyptus Research, 2026) Offensive Cybersecurity Time Horizons. A. Barry (2026), LessWrong comment on maths benchmark horizons.",
       "license": "CC-BY-4.0 / Public research data",
-      "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png).",
+      "method": "Deterministic offline build combining METR's official benchmark_results_1_1.yaml, METR Q4 2026 JSON chart datasets (pooled TH1.1+TH2, TH2 verifiable, MirrorCode, high-lifecycle-cost, OpenAI internal delegated tasks), METR/cross-domain-horizon CSVs (converting seconds to minutes and filtering degenerate MLE slopes <0.25), and sub-pixel log-axis calibration of UK AISI's May 2026 cyber p80 PNG (verified via sources/audit_aisi_cyber.png). Lyptus offensive-cyber p50/p80 horizons and 95% bootstrap bounds are taken from model_summaries_human_2M.parquet in Lyptus's data repository (commit 178c0da, includes GPT-5.5), converted once to CSV. The maths-benchmark series is a hand transcription of five points listed in a LessWrong comment. The OpenAI 80% horizon is Panelbeater's own fit, not a published figure: per month, a logistic curve in log task length fitted to OpenAI's zero-intervention success rates in seven task-length buckets, weighted by bucket share, with buckets at geometric midpoints (7.5 min for under 15 minutes, 12 h for 8 hours or more). The same fit reproduces METR's 50% horizons to within about 1.5% on average.",
       "limitations": [
         "OpenAI Delegated Research is not a fixed benchmark: each month covers the tasks OpenAI researchers chose to hand to agents, so the pool of tasks is not held constant over time. OpenAI notes that researchers may have changed the types of tasks delegated within each duration bucket, so the trend mixes capability gains with changing task selection. METR fitted the 50% horizon from OpenAI's published monthly success rates by estimated human duration.",
+        "OpenAI Delegated Research (p80, own fit) is not published by OpenAI or METR. It sits at the edge of the data: success in the shortest bucket (under 15 minutes) is 77–82%, so the 80% horizon depends heavily on the length assumed for that bucket (7.5 minutes here; assuming 3 minutes roughly halves it). Its interval reflects only the uncertainty OpenAI reports for each bucket's rate. The task-pool caveat of the 50% series applies equally.",
         "Cross-domain horizons from METR (Jul 2025) use imputed logistic slopes (0.60) where only aggregate benchmark scores were available and end in mid-2025.",
         "UK AISI cyber p80 horizons are evaluated under a 2.5M token cap; Claude Mythos Preview and GPT-5.5 saturate the 6 longest (>8h) tasks.",
-        "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6–7 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites."
+        "METR Q4 2026 TH2 verifiable and MirrorCode suites span ~6–7 months, so trailing doubling-time estimates carry wider bootstrap intervals than multi-year suites.",
+        "Lyptus Offensive Cyber: runs are capped at 2M tokens with one attempt per task, which Lyptus describes as a lower bound; with a 10M budget GPT-5.3 Codex's p50 rises from about 3.1 to 10.5 hours. Lyptus reports that GPT-5.5 has saturated the task set, and the upper 95% bounds for Opus 4.6 and GPT-5.5 run to days because the fit extrapolates beyond the hardest tasks. Human times mix expert completions, expert estimates and CTF first-blood times.",
+        "Maths Benchmarks at 50% (Barry estimate) is an informal estimate from a forum comment, not a fitted horizon: five points, each the date the best model first reached 50% on a benchmark, paired with a rough guess of the human time its problems take (one guess was suggested by an AI model and not checked). The commenter's own caveat is that there are very few data points."
       ],
       "dashboards": [
         "benchmarks",
@@ -3593,7 +3644,7 @@
         {
           "path": "horizons.csv",
           "role": "auxiliary",
-          "description": "Unified 17-metric multi-domain time-horizon panel (343 model/date observations) with frontier flags and 95% CIs where available.",
+          "description": "Unified 21-metric multi-domain time-horizon panel (388 model/date observations) with frontier flags and 95% CIs where available.",
           "columns": [
             "metric_id",
             "metric_name",
@@ -3611,8 +3662,8 @@
             "source_url",
             "note"
           ],
-          "rows": 343,
-          "bytes": 85843
+          "rows": 388,
+          "bytes": 101362
         }
       ],
       "pipeline": {
@@ -3690,6 +3741,38 @@
             "bytes": 798573,
             "sha256_short": "2c3ae170b20a",
             "content_type": ""
+          },
+          {
+            "filename": "lyptus/model_summaries_human_2M.parquet",
+            "url": "https://raw.githubusercontent.com/lyptus-research/cyber-task-horizons-data/178c0da1800f9c07311e1b8d6c61dd8104e7b4ae/analysis/figures/data/model_summaries_human_2M.parquet",
+            "retrieved_at": "",
+            "bytes": 10831,
+            "sha256_short": "a1e18ed2ffde",
+            "content_type": ""
+          },
+          {
+            "filename": "lyptus/model_summaries_human_2M.csv",
+            "url": "https://raw.githubusercontent.com/lyptus-research/cyber-task-horizons-data/178c0da1800f9c07311e1b8d6c61dd8104e7b4ae/analysis/figures/data/model_summaries_human_2M.parquet",
+            "retrieved_at": "",
+            "bytes": 1508,
+            "sha256_short": "1a5937b262b7",
+            "content_type": ""
+          },
+          {
+            "filename": "lesswrong_barry_math_horizons.json",
+            "url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5",
+            "retrieved_at": "",
+            "bytes": 1405,
+            "sha256_short": "9192f4d32200",
+            "content_type": ""
+          },
+          {
+            "filename": "openai/openai_jagged_frontier.json",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "retrieved_at": "",
+            "bytes": 31254,
+            "sha256_short": "fa65abdfe284",
+            "content_type": ""
           }
         ],
         "audit_artifacts": [
@@ -3697,8 +3780,8 @@
         ]
       },
       "description": [
-        "Compiles 17 autonomous task-completion time-horizon metrics measuring the human-equivalent task duration (in minutes, at 50% or 80% success probability) that dated AI models can complete reliably across software engineering, ML research, cyber CTF, mathematics, science, desktop GUI, robotics, and autonomous driving.",
-        "Primary data combine METR's official benchmark_results_1_1.yaml, METR's Q4 2026 Capability Update JSON releases (pooled TH1.1+TH2, TH2 verifiable, MirrorCode CLI replication, High-Lifecycle-Cost tasks, OpenAI internal delegated research), UK AISI autonomous cyber CTF horizons, and METR's Cross-Domain Suite (SWE-bench Verified, LiveCodeBench, MATH, Mock AIME, GPQA Diamond, OSWorld, WebArena, RLBench, Tesla FSD).",
+        "Compiles 21 autonomous task-completion time-horizon metrics measuring the human-equivalent task duration (in minutes, at 50% or 80% success probability) that dated AI models can complete reliably across software engineering, ML research, cyber CTF, mathematics, science, desktop GUI, robotics, and autonomous driving.",
+        "Primary data combine METR's official benchmark_results_1_1.yaml, METR's Q4 2026 Capability Update JSON releases (pooled TH1.1+TH2, TH2 verifiable, MirrorCode CLI replication, High-Lifecycle-Cost tasks, OpenAI internal delegated research), UK AISI autonomous cyber CTF horizons, and METR's Cross-Domain Suite (SWE-bench Verified, LiveCodeBench, MATH, Mock AIME, GPQA Diamond, OSWorld, WebArena, RLBench, Tesla FSD). Added December 2026: Lyptus Research's offensive-cyber horizons at 50% and 80% (291 tasks from seven cyber benchmarks), and a five-point maths-benchmark estimate from a LessWrong comment.",
         "For every metric, Panelbeater fits log-linear doubling times over comparable windows (defaulting to the trailing 12 months of each suite, with toggles for 2024+ frontier and full span) so readers can compare whether doubling times are shortening across verifiable versus open-ended domains."
       ],
       "source_quotes": [

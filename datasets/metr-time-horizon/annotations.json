@@ -8,6 +8,38 @@
       "label": "Task pool not held constant",
       "note": "Each monthly point covers whatever tasks OpenAI researchers chose to delegate to agents that month, not a fixed benchmark. OpenAI says researchers may have changed the types of tasks delegated within each duration bucket, so the rise mixes capability gains with changing task selection. The other series here re-run a fixed task suite on each model.",
       "source_url": "https://openai.com/index/research-acceleration-jagged-frontier/"
+    },
+    {
+      "id": "openai-p80-own-fit",
+      "series": "openai_delegated_p80",
+      "scope": "series",
+      "label": "Panelbeater's own fit, not a published figure; task pool not held constant",
+      "note": "Fitted here from OpenAI's monthly success rates by task-length bucket; neither OpenAI nor METR publishes an 80% horizon. It sits at the edge of the data, so it depends heavily on the length assumed for the under-15-minute bucket. As with the 50% series, each month covers whatever tasks researchers chose to delegate.",
+      "source_url": "https://openai.com/index/research-acceleration-jagged-frontier/#tasks-delegated-to-models-and-success-rates"
+    },
+    {
+      "id": "lyptus-saturated-p50",
+      "series": "lyptus_cyber_p50",
+      "scope": "series",
+      "label": "Task set saturated at the top",
+      "note": "Lyptus reports that GPT-5.5 has saturated this task set: the top models solve most of the hardest tasks, so their horizons extrapolate beyond the task range and the upper confidence bounds run to days. Runs are capped at 2M tokens with one attempt per task, which Lyptus calls a lower bound.",
+      "source_url": "https://lyptusresearch.org/research/gpt-5-5-saturates-offensive-cyber-time-horizons"
+    },
+    {
+      "id": "lyptus-saturated-p80",
+      "series": "lyptus_cyber_p80",
+      "scope": "series",
+      "label": "Task set saturated at the top",
+      "note": "Lyptus reports that GPT-5.5 has saturated this task set: the top models solve most of the hardest tasks, so their horizons extrapolate beyond the task range and the upper confidence bounds run to days. Runs are capped at 2M tokens with one attempt per task, which Lyptus calls a lower bound.",
+      "source_url": "https://lyptusresearch.org/research/gpt-5-5-saturates-offensive-cyber-time-horizons"
+    },
+    {
+      "id": "barry-informal",
+      "series": "math_benchmarks_barry",
+      "scope": "series",
+      "label": "Informal estimate, not a fitted horizon",
+      "note": "Five points from a forum comment: the date the best model first reached 50% on each maths benchmark, paired with a rough guess of the human time its problems take. Not comparable in rigour to the fitted series.",
+      "source_url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5"
     }
   ]
 }
