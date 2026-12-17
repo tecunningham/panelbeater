@@ -38,7 +38,7 @@ let bundle;
 function load() {
   bundle ??= Promise.all([
     getMeta(ID),
-    loadCsv(ID, "panels.csv", r => ({ ...r, reverse: r.reverse === "True" })),
+    loadCsv(ID, "panels.csv", r => ({ ...r, reverse: r.reverse === "True", baseline: r.baseline === "" || r.baseline == null ? null : +r.baseline })),
     loadCsv(ID, "series.csv", r => ({ ...r, n: +r.n, estimate: r.estimate === "True", derived: r.derived === "True" })),
     loadCsv(ID, "points.csv", r => ({
       slug: r.slug, date: new Date(r.date + "T00:00:00Z"), value: +r.value, lo: num(r.lo), hi: num(r.hi), label: r.label,
@@ -121,7 +121,9 @@ function onePlot(panel, list, { width, height, compact, x, hideX = false, yLabel
   };
   // Dense series get a line only on cards; detail pages also show every data point.
   const dotR = d => (d.pts.length > 60 ? (compact ? 0 : 1.3) : compact ? 2 : 3);
-  const vals = all.flatMap(p => [p.value, p.lo, p.hi]).filter(v => v !== null && v > 0);
+  // A panel can name a reference value (1× = no gain) that the axis always includes.
+  const base = panel.baseline;
+  const vals = all.flatMap(p => [p.value, p.lo, p.hi]).concat(base ?? []).filter(v => v !== null && v > 0);
   const isLog = panel.scale === "log";
   const yTicks = isLog ? logTicks(Math.min(...vals), Math.max(...vals)) : null;
   const yAxis = isLog
@@ -141,6 +143,8 @@ function onePlot(panel, list, { width, height, compact, x, hideX = false, yLabel
       ...yAxis,
       isTime && Plot.rectX([0], { x1: first > CUT_2026 ? first : CUT_2026, x2: NOW, fill: COLOR_2026, fillOpacity: 0.12 }),
       isTime && first < CUT_2026 && Plot.ruleX([CUT_2026], { stroke: COLOR_2026, strokeOpacity: 0.65, strokeDasharray: "3,3", strokeWidth: 1.25 }),
+      base !== null && Plot.ruleY([base], { stroke: theme.text ?? "currentColor", strokeOpacity: 0.7, strokeWidth: 1 }),
+      base !== null && Plot.text([base], { y: d => d, frameAnchor: "left", dx: 4, dy: -7, textAnchor: "start", text: () => panel.baseline_label, fontSize: compact ? 9 : 11, fillOpacity: 0.75 }),
       ...drawn.map(d => Plot.ruleX(d.pts.filter(p => p.lo !== null), { x: xv, y1: "lo", y2: "hi", stroke: d.s.color, strokeOpacity: isTime ? 0.35 : 0.15, strokeWidth: compact ? 1 : 1.5 })),
       // Time axis: filled dots are published values, hollow dots values read off a chart image.
       ...drawn.map(d => isTime && d.pts.length > 1 && Plot.lineY(d.pts, { x: xv, y: "value", stroke: d.s.color, strokeWidth: compact ? 1.3 : 1.7, strokeDasharray: d.s.dash })),
