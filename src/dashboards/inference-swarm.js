@@ -65,6 +65,21 @@ function fmtY(res) {
         : (v) => String(+v.toPrecision(3));
 }
 
+/**
+ * Plot `spec`, with a darker rule at y = 0 when the (linear) y-axis reaches zero, so the baseline
+ * stands out from the gridlines. The rule goes just above the grid (first mark), below the data,
+ * and is added only when zero is already in the domain, so it never stretches the axis.
+ */
+export function plotWithZeroLine(spec, linear = true) {
+  const plot = Plot.plot(spec);
+  if (!linear) return plot;
+  const [lo, hi] = plot.scale("y")?.domain ?? [];
+  if (!(lo <= 0 && hi >= 0)) return plot;
+  const theme = getPlotTheme();
+  const [grid, ...rest] = spec.marks;
+  return Plot.plot({ ...spec, marks: [grid, Plot.ruleY([0], { stroke: theme.ink, strokeOpacity: 0.6, strokeWidth: 1.1 }), ...rest] });
+}
+
 /** Divisor that puts a result's y on 0-1 when it is a bounded share (so a logit axis applies), else null. */
 export function swarmShareScale(res) {
   const div = res.y_format === "pct" ? 100 : res.y_format === "share" ? 1 : null;
@@ -126,7 +141,7 @@ function swarmPlot(res, { width, height, compact, logOdds = false }) {
       })
     );
   }
-  return Plot.plot({
+  return plotWithZeroLine({
     width,
     height,
     marginLeft: compact ? 44 : 64,
@@ -155,7 +170,7 @@ function swarmPlot(res, { width, height, compact, logOdds = false }) {
       tickFormat: res.y_format === "pct" ? (v) => `${v}%` : res.y_format === "share" ? (v) => `${Math.round(v * 100)}%` : res.y_format === "times" ? (v) => `${v}×` : undefined,
     },
     marks,
-  });
+  }, !lg);
 }
 
 function seriesSwatch(s) {
