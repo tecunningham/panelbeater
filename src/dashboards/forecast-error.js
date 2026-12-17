@@ -227,6 +227,9 @@ function detail(container, s, pts, meta, back) {
     title: s.short + " · " + title, subtitle, meta: credit, datasetId: ID, primaryFile: "points.csv",
     renderPlot: width => seriesPlot(s, pts, { width, height: 380, compact: false, field }),
   }).element;
+  // Some series carry the publisher's page as source_url; the dataset folder is then named by s.source.
+  const folder = s.source_url.includes("/datasets/") ? s.source_url
+    : "https://github.com/tecunningham/panelbeater/tree/main/datasets/" + s.source;
   const link = (url, text) => el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text + " ↗");
   const facts = [
     ["About", s.about + "."],
@@ -243,7 +246,7 @@ function detail(container, s, pts, meta, back) {
     s.break_note && ["Comparability break", s.break_note + " (not in the summary)"],
     s.note && ["Note", s.note_url ? [s.note + ". ", link(s.note_url, host(s.note_url))] : s.note],
     s.upstream_url && ["Original source", link(s.upstream_url, host(s.upstream_url))],
-    ["Data and code", link(s.source_url, "GitHub: datasets/" + s.source_url.split("/datasets/")[1])],
+    ["Data and code", link(folder, "GitHub: datasets/" + folder.split("/datasets/")[1])],
   ].filter(Boolean);
   container.replaceChildren(
     el("div", { class: "cb-controls-bar" }, el("button", { class: "cb-domain-link", type: "button", onclick: back }, "← All forecast-error series")),
