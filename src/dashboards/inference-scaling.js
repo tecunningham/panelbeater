@@ -18,7 +18,7 @@ import {
 import { navigate, replaceParams } from "../router.js";
 import { fmtLogitPct, getLabColor, getPlotTheme, logit, logitTicks, normalizeLab, plotStyle } from "../theme.js";
 import { COST_DATASET, MEASURES, fmtLogTick, fmtQty, labsWithRuns, lineKey, loadCostData, logTicks, notes } from "./benchmark-costs.js";
-import { SWARM_DATASET, Y_SCALE_OPTIONS, isLogitParam, loadSwarmData, renderSwarmSection, renderSwarmZoom, resultTab, yScaleBar } from "./inference-swarm.js";
+import { SWARM_DATASET, Y_SCALE_OPTIONS, isLogitParam, loadSwarmData, plotWithZeroLine, renderSwarmSection, renderSwarmZoom, resultTab, yScaleBar } from "./inference-swarm.js";
 
 const TAB = "scaling";
 const median = (xs) => {
@@ -136,7 +136,7 @@ function sweepPlot(panel, { width, height, compact, lab, logOdds, eciOf, since }
         .slice(0, width < 640 ? 6 : 12)
         .map((s) => ({ ...s.pts[s.pts.length - 1], y: yOf(s.pts[s.pts.length - 1]), label: s.model }));
   const yTicks = useLogit ? logitTicks(compact) : undefined;
-  return Plot.plot({
+  return plotWithZeroLine({
     width,
     height,
     marginLeft: compact ? 44 : 62,
@@ -186,7 +186,7 @@ function sweepPlot(panel, { width, height, compact, lab, logOdds, eciOf, since }
           })
         : null,
     ].filter(Boolean),
-  });
+  }, !useLogit);
 }
 
 /* Headline: within-model score gain per 10× spend, one strip per benchmark */
