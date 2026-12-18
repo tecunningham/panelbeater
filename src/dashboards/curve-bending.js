@@ -315,6 +315,7 @@ function renderUnifiedFacetPlot({
   yDomain = undefined,
   yTickFormat = fmtCompactVal,
   refLine = null,
+  xMin = null, // optional shared left edge (year), so sibling cards start at the same date
 }) {
   const theme = getPlotTheme();
   let useDate = isDate;
@@ -336,6 +337,7 @@ function renderUnifiedFacetPlot({
 
   const allPtsForDom = [...sorted, ...sortedUnconf];
   const xDom = computeXDomainToNow(allPtsForDom.map((p) => p.x), useDate);
+  if (xMin != null) xDom[0] = useDate ? yearDecToDate(xMin) : xMin;
   const bg2026 = build2026Marks(allPtsForDom, useDate);
   const showPreDots = sorted.length <= 45 && pre.length > 0;
   const showPostDots = post.length > 0 && post.length <= 30;
@@ -527,7 +529,7 @@ function computeDiscoveryFlows(pts) {
       date: cur.date || fmtYearDecLabel(cur.year),
       value: cur.value - prev.value,
       cum: cur.value,
-      partial: i === sorted.length - 1 && gap < step * 0.9,
+      partial: i === sorted.length - 1 && (gap < step * 0.9 || cur.status === "provisional"),
     });
   }
   return { flows, step, unit };
@@ -543,7 +545,7 @@ function flowYLabel(ylabel, unit) {
   return `${base} per ${unit}`;
 }
 
-function makeDiscoveryFlowCard(smeta, pts, tabId) {
+function makeDiscoveryFlowCard(smeta, pts, tabId, opts = {}) {
   const primarySub = pts[0]?.subseries || "primary";
   const { flows, unit } = computeDiscoveryFlows(pts.filter((p) => p.subseries === primarySub && p.status !== "unconfirmed"));
   const complete = flows.filter((f) => !f.partial);
@@ -555,7 +557,7 @@ function makeDiscoveryFlowCard(smeta, pts, tabId) {
     `${cardTitle}\n${unit[0].toUpperCase()}${unit.slice(1)} to ${f.date}${f.partial ? " (partial, still filling)" : ""}\n${yLab}: +${fmtCompactVal(f.value)}\nCumulative: ${fmtCompactVal(f.cum)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`;
   return renderFacetCard({
     title: cardTitle,
-    subtitle: `New events per ${unit} (first difference of the cumulative count)`,
+    subtitle: opts.subtitle || `New events per ${unit} (first difference of the cumulative count)`,
     badge: lastFull ? `+${fmtCompactVal(lastFull.value)} / ${unit}` : "live",
     badgeTone: "live",
     footerLeft: partial.length ? `flow per ${unit} · hollow = partial ${unit}` : `flow per ${unit}`,
@@ -569,6 +571,7 @@ function makeDiscoveryFlowCard(smeta, pts, tabId) {
         isDate: false,
         curveType: "linear",
         yDomain: [0, Math.max(1, ...flows.map((f) => f.value)) * 1.05],
+        xMin: opts.xMin,
       }),
   });
 }
@@ -911,7 +914,7 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
     subtitle: opts.subtitle || smeta.subtitle || `${smeta.source_label}`,
     badge,
     badgeTone: "live",
-    footerLeft: lastUnconf ? `${footerBase} · *incl. unconfirmed` : footerBase,
+    footerLeft: opts.footerLeft || (lastUnconf ? `${footerBase} · *incl. unconfirmed` : footerBase),
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", tabId, { series: smeta.slug }),
     renderPlot: (width) =>
@@ -920,7 +923,7 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
         points: confirmed.map((p) => ({
           x: p.year,
           y: p.value,
-          tip: `${cardTitle}\nDate: ${p.date || fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`,
+          tip: `${cardTitle}\nDate: ${p.date || fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}${p.status === "provisional" && p.note ? `\n${p.note}` : ""}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`,
         })),
         unconfirmedPoints: unconfirmed.map((p) => ({
           x: p.year,
@@ -931,6 +934,7 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
         isDate: false,
         curveType,
         yReverse: isDown,
+        xMin: opts.xMin,
       }),
   });
 }
@@ -1077,7 +1081,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
   const zoom = renderZoomFrame({
     title: smeta.title,
     subtitle: smeta.subtitle || "",
-    datasetId: "curve-bending-series",
+    datasetId: opts.datasetId || "curve-bending-series",
     primaryFile: "points.csv",
     meta: bundleMeta,
     // Credit the series' original publisher; the vendoring route is in the lineage drawer below.
@@ -1087,6 +1091,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
       metric: smeta.ylabel,
       file: `sources/${smeta.slug}/`,
       steps:
+        opts.lineageSteps ||
         "The publisher's records are kept as a ledger (CSV) in the folder above, rebuilt by its fetch.py where the " +
         "publisher can be read by script and transcribed by hand otherwise (see NOTES.md there). series.py counts " +
         "the ledger into a cumulative series and build.py writes it to points.csv.",
@@ -1174,7 +1179,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         marginBottom: 40,
         style: plotStyle(),
         x: {
-          domain: computeXDomainToNow(activeAll.map((p) => p.year), false),
+          domain: computeXDomainToNow([...activeAll.map((p) => p.year), ...(opts.xMin != null ? [opts.xMin] : [])], false),
           label: "Year",
           labelAnchor: "center",
           // Label whole years only, so half-year ticks do not repeat a year.
@@ -1204,7 +1209,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
             title: (d) =>
               isFlow
                 ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date}\nAdded: +${fmtCompactVal(d.value)}\nCumulative: ${fmtCompactVal(d.cum)}`
-                : `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}`,
+                : `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}${d.status === "provisional" && d.note ? `\n${d.note}` : ""}`,
           }),
           activeUnconf.length
             ? Plot.dot(activeUnconf, {
@@ -1244,6 +1249,18 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
             {},
             `The flow view is the first difference of the cumulative count per ${flowBundle.unit}. A hollow, dashed final point is a ${flowBundle.unit} still in progress at the data cut-off, so it undercounts.`
           )
+        )
+      )
+    );
+  }
+
+  if (opts.notes && opts.notes.length) {
+    container.appendChild(
+      el(
+        "div",
+        { class: "annot-strip", style: { marginTop: "10px" } },
+        ...opts.notes.map((n) =>
+          el("div", { class: "annot-item" }, el("strong", {}, n.label), el("span", n.fail ? { class: "fe-fail" } : {}, n.text))
         )
       )
     );
@@ -3293,10 +3310,167 @@ async function renderOtherTab(container, params) {
   );
 }
 
+/* ------------------------------------------------------------------------
+ * Scientific discoveries (/datasets/scientific-discoveries/): catalogue
+ * counts of planets, asteroids and species, in the points.csv/series_meta.csv
+ * layout of curve-bending-series so the discovery cards and zoom are reused.
+ * ---------------------------------------------------------------------- */
+let cachedSciDiscoveries = null;
+async function loadSciDiscoveryBundle() {
+  if (cachedSciDiscoveries) return cachedSciDiscoveries;
+  const [meta, smetaRows, ptRows] = await Promise.all([
+    getMeta("scientific-discoveries"),
+    loadCsv("scientific-discoveries", "series_meta.csv"),
+    loadCsv("scientific-discoveries", "points.csv", (r) => ({
+      slug: r.slug,
+      category: r.category,
+      subseries: r.subseries,
+      date: r.date || "",
+      year: Number(r.year_dec),
+      value: Number(r.value),
+      status: r.status || "confirmed",
+      note: r.note || "",
+    })),
+  ]);
+  const bySlug = new Map();
+  for (const p of ptRows) {
+    if (!bySlug.has(p.slug)) bySlug.set(p.slug, []);
+    bySlug.get(p.slug).push(p);
+  }
+  cachedSciDiscoveries = { meta, smetaRows, metaBySlug: new Map(smetaRows.map((m) => [m.slug, m])), bySlug };
+  return cachedSciDiscoveries;
+}
+
+const SCI_X_MIN = 2000; // shared left edge of every chart on the tab
+const SCI_GROUPS = [
+  { title: "Astronomy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids"] },
+  { title: "Species", slugs: ["sci-mammals", "sci-amphibians", "sci-reptiles"] },
+];
+
+async function renderDiscoveriesTab(container, params) {
+  const sci = await loadSciDiscoveryBundle();
+  const TAB = "discoveries";
+
+  if (params && params.series && sci.metaBySlug.has(params.series)) {
+    const sm = sci.metaBySlug.get(params.series);
+    renderDiscoverySeriesZoom(container, sm, sci.bySlug.get(sm.slug) || [], TAB, "Scientific Discoveries", sci.meta, {
+      allowFlow: true,
+      params,
+      xMin: SCI_X_MIN,
+      datasetId: "scientific-discoveries",
+      lineageSteps:
+        "The catalogue's counts are kept as a ledger (CSV) in the folder above; NOTES.md there gives the exact query or " +
+        "page, the retrieval date and the checks made, and fetch.py rebuilds the ledger where the publisher can be read " +
+        "by script. build.py adds the ledger up into a cumulative series and writes it to points.csv.",
+      notes: [
+        sm.flag ? { label: "Caveat:", text: sm.flag, fail: true } : null,
+        {
+          label: `Data through ${sm.through}:`,
+          text:
+            sm.kind === "counts"
+              ? "2026 is a part year and is provisional. Catalogues also add discoveries to past years as papers are ingested, so the last year or two are lower bounds."
+              : "Each point is the published total at one release of the database.",
+        },
+      ].filter(Boolean),
+    });
+    return;
+  }
+
+  let tabView = params && params.view === "flow" ? "flow" : "cumulative";
+  container.appendChild(
+    renderInclusionBox({
+      criteria: [
+        {
+          title: "Authoritative public catalogue",
+          text: "Each series is a count published by, or counted directly from, the field's reference catalogue. No series rests on our own estimate.",
+        },
+        {
+          title: "Dated by discovery",
+          text: "Counts are assigned to the year of discovery or first description, not the year a record entered the catalogue.",
+        },
+        {
+          title: "Pre-2026 baseline",
+          text: "At least fifteen earlier years, so 2026 can be compared with the catalogue's own history.",
+        },
+        {
+          title: "Measurement caveat",
+          text: "Catalogues fill in recent years late, so the newest points are lower bounds, and 2026 is a part year. Telescopes, surveys and taxonomic practice move these counts as much as any change in method.",
+        },
+      ],
+      links: [
+        { label: "NASA Exoplanet Archive", url: "https://exoplanetarchive.ipac.caltech.edu/" },
+        { label: "JPL Small-Body Database", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" },
+        { label: "Mammal Diversity Database", url: "https://www.mammaldiversity.org/" },
+        { label: "AmphibiaWeb", url: "https://amphibiaweb.org/amphibian/newspecies.html" },
+        { label: "The Reptile Database", url: "https://www.reptile-database.com/db-info/SpeciesStat.html" },
+      ],
+    })
+  );
+
+  const gridHost = el("div");
+  const redrawGrid = () => {
+    const isFlow = tabView === "flow";
+    const makeCard = (slug) => {
+      const sm = sci.metaBySlug.get(slug);
+      if (!sm) return null;
+      const pts = sci.bySlug.get(slug) || [];
+      // Plain-language description first, then the reason a series falls short of a criterion in pink.
+      const subtitle = [sm.subtitle + ".", sm.flag ? el("span", { class: "fe-fail" }, " " + sm.flag) : ""];
+      const through = `data through ${sm.through}`;
+      return isFlow && sm.kind === "counts"
+        ? makeDiscoveryFlowCard(sm, pts, TAB, { subtitle, xMin: SCI_X_MIN })
+        : makeDiscoveryFacetCard(sm, pts, TAB, {
+            subtitle,
+            xMin: SCI_X_MIN,
+            footerLeft: sm.kind === "counts" ? `cumulative · 2026 part year · ${through}` : `release totals · ${through}`,
+          });
+    };
+    gridHost.replaceChildren(
+      ...SCI_GROUPS.map((g) => {
+        const items = g.slugs.map(makeCard).filter(Boolean);
+        return renderFacetGroup({
+          title: g.title,
+          subtitle: `${items.length} catalogues · hover points for details · click to zoom`,
+          gridClass: "facet-grid-3",
+          items,
+        });
+      })
+    );
+  };
+
+  container.appendChild(
+    el(
+      "div",
+      { class: "cb-controls-bar" },
+      segmentedControl(
+        "Series",
+        [
+          { value: "cumulative", label: "Cumulative (stock)" },
+          { value: "flow", label: "Per-year flow" },
+        ],
+        tabView,
+        (v) => {
+          tabView = v;
+          replaceParams({ view: v === "flow" ? "flow" : "" });
+          redrawGrid();
+        }
+      ),
+      el(
+        "span",
+        { style: { fontSize: "12px", color: "var(--muted)" } },
+        "Flow = new entries per year; a hollow final point is the 2026 part year. Charts start in 2000 where the catalogue reaches back that far."
+      )
+    )
+  );
+  container.appendChild(gridHost);
+  redrawGrid();
+  container.appendChild(renderLineageDrawer(sci.meta, "scientific-discoveries"));
+}
+
 export const curveBendingDashboard = {
   id: "curve-bending",
   label: "Curve-Bending",
-  description: "Real-world discovery, security, mathematical, algorithmic, forecast-error, prediction-error, and lab R&D time-series.",
+  description: "Real-world discovery, security, mathematical, algorithmic, scientific-catalogue, forecast-error, prediction-error, and lab R&D time-series.",
   defaultTab: "overview",
   tabs: [
     { id: "overview", label: "Overview", kind: "facet", render: renderOverviewTab },
@@ -3304,6 +3478,7 @@ export const curveBendingDashboard = {
     { id: "math-problems", label: "Math Problems", kind: "facet", render: renderMathProblemsTab },
     { id: "math-bounds", label: "Math Bounds", kind: "facet", render: renderMathBoundsTab },
     { id: "optimization", label: "Optimization", kind: "facet", render: renderOptimizationTab },
+    { id: "discoveries", aliases: ["scientific-discoveries"], label: "Scientific Discoveries", kind: "facet", render: renderDiscoveriesTab },
     { id: "forecast-error", aliases: ["forecasts"], label: "Forecast Error", kind: "facet", render: renderForecastErrorTab },
     { id: "prediction-error", label: "Prediction Error", kind: "facet", render: renderPredictionErrorTab },
     { id: "lab-rd", aliases: ["lab-r-and-d"], label: "Lab R&D", kind: "facet", render: renderLabRdTab },
