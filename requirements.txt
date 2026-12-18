@@ -1,0 +1,8 @@
+# Needed by build.py scripts when running scripts/audit.py (the site itself has no build step).
+pymupdf
+pillow
+numpy
+xlrd
+openpyxl
+pdfplumber
+pyyaml

@@ -123,6 +123,7 @@ Datasets may include an optional `annotations.json` file to record structured em
   ```
 - **Offline downstream pipeline audit (zero network — verifies SHA-256 hashes of all archived originals + re-runs every `build.py` into a temp dir and byte-diffs against committed CSVs):**
   ```bash
+  pip install -r requirements.txt
   python3 scripts/audit.py --offline
   ```
 - **Online upstream drift audit (occasional async check — compares live URLs against archived SHA-256s without overwriting local files):**
