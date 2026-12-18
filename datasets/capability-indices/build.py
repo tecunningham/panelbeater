@@ -8,6 +8,8 @@ Reads ONLY local archived files under sources/ (plus ../eci-frontier/models.csv)
   - sources/metr_mci.json                 -> MCI (METR Nov 20, 2026 official Figure 12 JSON)
   - sources/gemini_4_carbon.pdf (p.14)    -> GCI v2 (digitized directly from embedded PDF figure)
   - sources/gemini_4_argon.pdf (p.76)     -> GCI v1 (digitized directly from embedded PDF figure)
+  - sources/artificial_analysis_progress_index.csv -> AAPI (Artificial Analysis Progress Index v1,
+                                             the rows behind the "Over Time" chart on artificialanalysis.ai/trends)
 
 When --write-overlays is passed (or when building into the dataset directory), also writes
 visual audit overlays:
@@ -199,6 +201,47 @@ def extract_mci() -> list[dict]:
                 "source": "METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)",
             }
         )
+    return out
+
+
+AA_LAB = {
+    "Google": "Google DeepMind",
+    "Meta": "Meta AI",
+    "Mistral": "Mistral AI",
+    "Z.ai": "Z.ai (Zhipu AI)",
+    "Kimi": "Moonshot",
+    "SpaceXAI": "xAI",
+}
+
+
+def extract_aapi() -> list[dict]:
+    """Artificial Analysis Progress Index v1: each creator's successive leading models.
+
+    The source file holds the rows behind the chart "Artificial Analysis Progress Index, Over Time"
+    as read from the page on 2026-12-18 (scores are whole numbers there). Rows whose date_type is
+    "Availability Change Date" repeat a model at a later date and are skipped. The eci_model column
+    is this site's own hand-made crosswalk to Epoch's model names (blank = no confident match); the
+    dashboard uses it only to fit the linear map onto the ECI scale.
+    """
+    out = []
+    with (SOURCES / "artificial_analysis_progress_index.csv").open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["date_type"] != "Release Date":
+                continue
+            out.append(
+                {
+                    "index": "AAPI",
+                    "model": r["model"],
+                    "lab": AA_LAB.get(r["creator"], r["creator"]),
+                    "date": r["date"],
+                    "score": f"{float(r['progress_index_v1']):.2f}",
+                    "ci_low": "",
+                    "ci_high": "",
+                    "is_internal": "false",
+                    "source": "Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+                    "eci_model": r["eci_model"],
+                }
+            )
     return out
 
 
@@ -489,7 +532,12 @@ def build(out_dir: Path, write_overlays: bool = False) -> None:
             }
         )
 
-    cols = ["index", "model", "lab", "date", "score", "ci_low", "ci_high", "is_internal", "source"]
+    # 5. Artificial Analysis Progress Index v1
+    rows.extend(extract_aapi())
+
+    cols = ["index", "model", "lab", "date", "score", "ci_low", "ci_high", "is_internal", "source", "eci_model"]
+    for r in rows:
+        r.setdefault("eci_model", "")
     with (out_dir / "data.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
         w.writeheader()

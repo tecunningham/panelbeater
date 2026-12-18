@@ -1,0 +1,164 @@
+creator,model,short_name,slug,date,date_type,progress_index_v1,eci_model
+OpenAI,GPT-3.5 Turbo,GPT-3.5 Turbo,gpt-35-turbo,2022-11-30,Release Date,127,
+OpenAI,GPT-4,GPT-4,gpt-4,2023-03-14,Release Date,142,GPT-4 (Mar 2023)
+OpenAI,GPT-4 Turbo,GPT-4 Turbo,gpt-4-turbo,2023-11-06,Release Date,162,GPT-4 Turbo (Nov 2023)
+OpenAI,GPT-4o (May '24),GPT-4o (May),gpt-4o-2024-05-13,2024-05-13,Release Date,165,GPT-4o (May 2024)
+OpenAI,GPT-4o (Aug '24),GPT-4o (Aug),gpt-4o-2024-08-06,2024-08-06,Release Date,172,GPT-4o (Aug 2024)
+OpenAI,o1-preview,o1-preview,o1-preview,2024-09-12,Release Date,226,o1-preview
+OpenAI,o1,o1,o1,2024-12-05,Release Date,228,o1
+OpenAI,o3,o3,o3,2025-04-16,Release Date,258,o3
+OpenAI,GPT-5 (High),GPT-5 (high),gpt-5,2025-08-07,Release Date,271,GPT-5
+OpenAI,GPT-5 Codex (High),GPT-5 Codex (high),gpt-5-codex,2025-09-23,Release Date,274,
+OpenAI,GPT-5.1 (High),GPT-5.1 (high),gpt-5-1,2025-11-13,Release Date,275,GPT-5.1
+OpenAI,GPT-5.2 (Xhigh),GPT-5.2 (xhigh),gpt-5-2,2025-12-11,Release Date,294,GPT-5.2
+OpenAI,GPT-5.3 Codex (Xhigh),GPT-5.3 Codex (xhigh),gpt-5-3-codex,2026-02-05,Release Date,301,
+OpenAI,GPT-5.4 (Xhigh),GPT-5.4 (xhigh),gpt-5-4,2026-03-05,Release Date,309,GPT-5.4
+OpenAI,GPT-5.5 (Xhigh),GPT-5.5 (xhigh),gpt-5-5,2026-04-23,Release Date,320,GPT-5.5
+OpenAI,GPT-5.6 Sol (Max),GPT-5.6 Sol (max),gpt-5-6-sol,2026-07-09,Release Date,332,GPT-5.6 Sol
+OpenAI,GPT-6 Astra (Max),GPT-6 Astra (max),gpt-6-astra,2026-09-03,Release Date,352,GPT-6 Astra
+OpenAI,GPT-6.2 Astra (Xhigh),GPT-6.2 Astra (xhigh),gpt-6-2-astra-xhigh,2026-11-17,Release Date,363,GPT-6.2 Astra
+OpenAI,GPT-6.3 Astra (Max),GPT-6.3 Astra (max),gpt-6-3-astra,2026-12-11,Release Date,368,
+Anthropic,Claude Instant,Claude Instant,claude-instant,2023-03-14,Release Date,101,
+Anthropic,Claude 2.0,Claude 2.0,claude-2,2023-07-11,Release Date,130,Claude 2
+Anthropic,Claude 3 Opus,Claude 3 Opus,claude-3-opus,2024-03-04,Release Date,153,Claude 3 Opus
+Anthropic,Claude 3.5 Sonnet (June '24),Claude 3.5 Sonnet (June),claude-35-sonnet-june-24,2024-06-21,Release Date,161,Claude 3.5 Sonnet
+Anthropic,Claude 3.5 Sonnet (Oct '24),Claude 3.5 Sonnet (Oct),claude-35-sonnet,2024-10-22,Release Date,170,Claude 3.5 Sonnet (October 2024)
+Anthropic,Claude 3.7 Sonnet (Reasoning),Claude 3.7 Sonnet,claude-3-7-sonnet-thinking,2025-02-24,Release Date,207,Claude 3.7 Sonnet
+Anthropic,Claude 4 Sonnet (Reasoning),Claude 4 Sonnet,claude-4-sonnet-thinking,2025-05-22,Release Date,238,Claude Sonnet 4
+Anthropic,Claude 4.1 Opus (Reasoning),Claude 4.1 Opus,claude-4-1-opus-thinking,2025-08-05,Release Date,242,Claude Opus 4.1
+Anthropic,Claude 4.5 Sonnet (Reasoning),Claude 4.5 Sonnet,claude-4-5-sonnet-thinking,2025-09-29,Release Date,262,Claude Sonnet 4.5
+Anthropic,Claude Opus 4.5 (Reasoning),Claude Opus 4.5,claude-opus-4-5-thinking,2025-11-24,Release Date,284,Claude Opus 4.5
+Anthropic,Claude Opus 4.6 (Max),Claude Opus 4.6 (max),claude-opus-4-6-adaptive,2026-02-05,Release Date,295,Claude Opus 4.6
+Anthropic,Claude Opus 4.7 (Max),Claude Opus 4.7 (max),claude-opus-4-7,2026-04-16,Release Date,311,Claude Opus 4.7
+Anthropic,Claude Opus 4.8 (Max),Claude Opus 4.8 (max),claude-opus-4-8,2026-05-28,Release Date,317,Claude Opus 4.8
+Anthropic,"Claude Fable 5 (Max, Opus 4.8 Fallback)",Claude Fable 5,claude-fable-5,2026-06-09,Release Date,330,Claude Fable 5
+Anthropic,Claude Opus 4.8 (Max),Claude Opus 4.8 (max),claude-opus-4-8,2026-06-13,Availability Change Date,317,Claude Opus 4.8
+Anthropic,"Claude Fable 5 (Max, Opus 4.8 Fallback)",Claude Fable 5,claude-fable-5,2026-07-01,Availability Change Date,330,Claude Fable 5
+Anthropic,Claude Opus 5 (Max),Claude Opus 5 (max),claude-opus-5,2026-07-24,Release Date,335,Claude Opus 5
+Anthropic,"Claude Fable 5.1 (Max, Default Fallback)",Claude Fable 5.1 (max),claude-fable-5-1,2026-09-01,Release Date,343,Claude Fable 5.1
+Anthropic,"Claude Opus 5.5 (Xhigh, Default Fallback)",Claude Opus 5.5 (xhigh),claude-opus-5-5-xhigh,2026-09-22,Release Date,354,Claude Opus 5.5
+Anthropic,"Claude Fable 5.2 (Max, Default Fallback)",Claude Fable 5.2 (max),claude-fable-5-2,2026-11-09,Release Date,366,Claude Fable 5.2
+Google,Gemini 1.0 Pro,Gemini 1.0 Pro,gemini-1-0-pro,2023-12-06,Release Date,106,
+Google,Gemini 1.5 Flash (May '24),Gemini 1.5 Flash (May),gemini-1-5-flash-may-2024,2024-05-14,Release Date,141,Gemini 1.5 Flash (May 2024)
+Google,Gemini 1.5 Pro (May '24),Gemini 1.5 Pro (May),gemini-1-5-pro-may-2024,2024-05-15,Release Date,151,Gemini 1.5 Pro (May 2024)
+Google,Gemini 1.5 Pro (Sep '24),Gemini 1.5 Pro (Sep),gemini-1-5-pro,2024-09-24,Release Date,173,Gemini 1.5 Pro (Sept 2024)
+Google,Gemini 2.0 Flash (experimental),Gemini 2.0 Flash (exp),gemini-2-0-flash-experimental,2024-12-11,Release Date,176,
+Google,Gemini 2.0 Flash Thinking Experimental (Jan '25),Gemini 2.0 Flash Thinking exp. (Jan),gemini-2-0-flash-thinking-exp-0121,2025-01-21,Release Date,191,Gemini 2.0 Flash Thinking (Jan 2025)
+Google,Gemini 2.5 Pro Preview (Mar' 25),Gemini 2.5 Pro (Mar),gemini-2-5-pro-03-25,2025-03-25,Release Date,246,Gemini 2.5 Pro (Mar 2025)
+Google,Gemini 3 Pro Preview (High),Gemini 3 Pro Preview (high),gemini-3-pro,2025-11-18,Release Date,290,Gemini 3 Pro
+Google,Gemini 3.1 Pro Preview,Gemini 3.1 Pro Preview,gemini-3-1-pro-preview,2026-02-19,Release Date,299,Gemini 3.1 Pro
+Google,Gemini 3.5 Flash (High),Gemini 3.5 Flash (high),gemini-3-5-flash,2026-05-19,Release Date,304,Gemini 3.5 Flash
+Google,Gemini 3.6 Flash (High),Gemini 3.6 Flash (high),gemini-3-6-flash,2026-07-21,Release Date,305,Gemini 3.6 Flash
+Google,Gemini 3.7 Flash (High),Gemini 3.7 Flash (high),gemini-3-7-flash,2026-08-13,Release Date,317,Gemini 3.7 Flash
+Google,Gemini 3.8 Flash (High),Gemini 3.8 Flash (high),gemini-3-8-flash,2026-09-02,Release Date,321,Gemini 3.8 Flash
+Google,Gemini 4 Argon (High),Gemini 4 Argon (high),gemini-4-argon,2026-09-30,Release Date,345,Gemini 4 Argon
+Google,Gemini 4 Carbon (High),Gemini 4 Carbon (high),gemini-4-carbon,2026-10-28,Release Date,354,Gemini 4 Carbon
+Google,Gemini 4 Neon (Xhigh),Gemini 4 Neon (xhigh),gemini-4-neon,2026-11-18,Release Date,359,Gemini 4 Neon
+Meta,Llama 2 Chat 70B,Llama 2 Chat 70B,llama-2-chat-70b,2023-07-18,Release Date,111,Llama 2-70B
+Meta,Llama 3 Instruct 70B,Llama 3 70B,llama-3-instruct-70b,2024-04-18,Release Date,138,Llama 3-70B
+Meta,Llama 3.1 Instruct 405B,Llama 3.1 405B,llama-3-1-instruct-405b,2024-07-23,Release Date,164,Llama 3.1-405B
+Meta,Llama 4 Maverick,Llama 4 Maverick,llama-4-maverick,2025-04-05,Release Date,183,Llama 4 Maverick
+Meta,Muse Spark,Muse Spark,muse-spark,2026-04-08,Release Date,289,Muse Spark
+Meta,Muse Spark 1.1 (Xhigh),Muse Spark 1.1 (xhigh),muse-spark-1-1,2026-07-09,Release Date,303,Muse Spark 1.1
+Meta,Muse Spark 1.2 (Xhigh),Muse Spark 1.2 (xhigh),muse-spark-1-2,2026-08-05,Release Date,308,Muse Spark 1.2
+Meta,Muse Spark 1.3 (Max),Muse Spark 1.3 (max),muse-spark-1-3,2026-09-02,Release Date,324,Muse Spark 1.3
+Meta,Muse Wonder Full (Max),Muse Wonder Full (max),muse-wonder-full,2026-10-12,Release Date,342,
+MiniMax,MiniMax M1 80k,MiniMax M1 80k,minimax-m1-80k,2025-06-17,Release Date,219,
+MiniMax,MiniMax-M2,MiniMax-M2,minimax-m2,2025-10-26,Release Date,248,
+MiniMax,MiniMax-M2.1,MiniMax-M2.1,minimax-m2-1,2025-12-23,Release Date,254,
+MiniMax,MiniMax-M2.5,MiniMax-M2.5,minimax-m2-5,2026-02-12,Release Date,265,
+MiniMax,MiniMax-M2.7,MiniMax-M2.7,minimax-m2-7,2026-03-18,Release Date,271,
+MiniMax,MiniMax-M3,MiniMax-M3,minimax-m3,2026-06-01,Release Date,292,MiniMax-M3
+MiniMax,MiniMax-M3.1-Flash,MiniMax-M3.1-Flash,minimax-m3-1-flash,2026-10-19,Release Date,317,
+MiniMax,MiniMax-M4 (Max),MiniMax-M4 (max),minimax-m4,2026-12-03,Release Date,339,
+Kimi,Kimi K2,Kimi K2,kimi-k2,2025-07-11,Release Date,212,Kimi K2 (Jul 2025)
+Kimi,Kimi K2 0905,Kimi K2 0905,kimi-k2-0905,2025-09-05,Release Date,221,
+Kimi,Kimi K2 Thinking,Kimi K2 Thinking,kimi-k2-thinking,2025-11-06,Release Date,264,Kimi K2 Thinking
+Kimi,Kimi K2.5 (Reasoning),Kimi K2.5,kimi-k2-5,2026-01-27,Release Date,270,Kimi K2.5
+Kimi,Kimi K2.6 (Reasoning),Kimi K2.6,kimi-k2-6,2026-04-20,Release Date,284,Kimi K2.6
+Kimi,Kimi K2.7 Code,Kimi K2.7 Code,kimi-k2-7-code,2026-06-12,Release Date,286,Kimi K2.7 Code
+Kimi,Kimi K3 (Max),Kimi K3 (max),kimi-k3,2026-07-16,Release Date,320,Kimi K3
+Kimi,Kimi K3.1 Pro,Kimi K3.1 Pro,kimi-k3-1-pro,2026-10-23,Release Date,337,Kimi K3.1 Pro
+Alibaba,Qwen2 Instruct 72B,Qwen2 72B,qwen2-72b-instruct,2024-06-07,Release Date,150,Qwen2-72B
+Alibaba,Qwen2.5 Instruct 72B,Qwen2.5 72B,qwen2-5-72b-instruct,2024-09-19,Release Date,165,Qwen2.5-72B
+Alibaba,QwQ 32B-Preview,QwQ 32B-Preview,QwQ-32B-Preview,2024-11-27,Release Date,175,
+Alibaba,QwQ 32B,QwQ-32B,qwq-32b,2025-03-05,Release Date,203,QwQ-32B
+Alibaba,Qwen3 235B A22B (Reasoning),Qwen3 235B,qwen3-235b-a22b-instruct-reasoning,2025-04-28,Release Date,209,
+Alibaba,Qwen3 235B A22B 2507 Instruct,Qwen3 235B 2507,qwen3-235b-a22b-instruct-2507,2025-07-21,Release Date,215,Qwen3-235B-A22B-Instruct (Jul 2025)
+Alibaba,Qwen3 235B A22B 2507 (Reasoning),Qwen3 235B A22B 2507,qwen3-235b-a22b-instruct-2507-reasoning,2025-07-25,Release Date,237,Qwen3-235B-A22B-Thinking (Jul 2025)
+Alibaba,Qwen3 Max Thinking,Qwen3 Max Thinking,qwen3-max-thinking,2026-01-26,Release Date,265,
+Alibaba,Qwen3.5 397B A17B (Reasoning),Qwen3.5 397B A17B,qwen3-5-397b-a17b,2026-02-16,Release Date,271,Qwen3.5 397B-A17B
+Alibaba,Qwen3.6 Plus,Qwen3.6 Plus,qwen3-6-plus,2026-04-02,Release Date,282,Qwen 3.6 Plus
+Alibaba,Qwen3.6 Max Preview,Qwen3.6 Max Preview,qwen3-6-max,2026-04-20,Release Date,296,Qwen 3.6 Max (Preview)
+Alibaba,Qwen3.8 Max,Qwen3.8 Max,qwen3-8-max-0803,2026-08-03,Release Date,319,Qwen 3.8 Max
+Alibaba,Qwen3.8 Max (0902),Qwen3.8 Max (0902),qwen3-8-max,2026-09-02,Release Date,322,Qwen3.8 Max (0902)
+Alibaba,Qwen4 Max,Qwen4 Max,qwen4-max,2026-11-16,Release Date,334,Qwen4-Max
+Mistral,Mistral 7B Instruct,Mistral 7B,mistral-7b-instruct,2023-09-27,Release Date,95,Mistral 7B v0.1
+Mistral,Mistral Medium,Mistral Medium,mistral-medium,2023-12-11,Release Date,124,
+Mistral,Mistral Large (Feb '24),Mistral Large (Feb),mistral-large,2024-02-26,Release Date,134,Mistral Large
+Mistral,Mistral Large 2 (Jul '24),Mistral Large 2 (Jul),mistral-large-2407,2024-07-24,Release Date,157,Mistral Large 2 (Jul 2024)
+Mistral,Mistral Large 2 (Nov '24),Mistral Large 2 (Nov),mistral-large-2,2024-11-18,Release Date,161,
+Mistral,Mistral Medium 3,Mistral Medium 3,mistral-medium-3,2025-05-07,Release Date,183,Mistral Medium 3
+Mistral,Magistral Medium 1,Magistral Medium 1,magistral-medium,2025-06-10,Release Date,194,
+Mistral,Magistral Small 1.2,Magistral Small 1.2,magistral-small-2509,2025-09-17,Release Date,202,
+Mistral,Magistral Medium 1.2,Magistral Medium 1.2,magistral-medium-2509,2025-09-18,Release Date,221,
+Mistral,Mistral Medium 3.5,Mistral Medium 3.5,mistral-medium-3-5,2026-04-29,Release Date,255,Mistral Medium 3.5
+Mistral,Mistral Large 4 Preview,Mistral Large 4 Preview,mistral-large-4-preview,2026-10-06,Release Date,308,Mistral Large 4 Preview
+Mistral,Mistral Large 4 (High),Mistral Large 4 (high),mistral-large-4,2026-10-29,Release Date,311,Mistral Large 4
+Mistral,Mistral 5 Flash (Max),Mistral 5 Flash (max),mistral-5-0-flash,2026-12-17,Release Date,330,
+Z.ai,GLM-4.5 (Reasoning),GLM-4.5,glm-4.5,2025-07-28,Release Date,228,
+Z.ai,GLM-4.6 (Reasoning),GLM-4.6,glm-4-6-reasoning,2025-09-30,Release Date,243,
+Z.ai,GLM-4.7 (Reasoning),GLM-4.7,glm-4-7,2025-12-22,Release Date,267,GLM-4.7
+Z.ai,GLM-5 (Reasoning),GLM-5,glm-5,2026-02-11,Release Date,280,GLM-5
+Z.ai,GLM-5.1 (Reasoning),GLM-5.1,glm-5-1,2026-04-07,Release Date,285,GLM-5.1
+Z.ai,GLM-5.2 (Max),GLM-5.2 (max),glm-5-2,2026-06-16,Release Date,301,GLM-5.2
+Z.ai,GLM-5.3 (Max),GLM-5.3 (max),glm-5-3,2026-08-18,Release Date,320,GLM-5.3
+Z.ai,GLM-5.4 (Max),GLM-5.4 (max),glm-5-4,2026-12-02,Release Date,329,GLM-5.4
+Tencent,Hy3-preview (Reasoning),Hy3-preview,hy3-preview,2026-04-23,Release Date,267,
+Tencent,Hy3,Hy3,hy3,2026-07-06,Release Date,284,
+Tencent,Tencent Hy4,Tencent Hy4,tencent-hy4,2026-11-03,Release Date,326,
+SpaceXAI,Grok Beta,Grok Beta,grok-beta,2024-08-13,Release Date,157,
+SpaceXAI,Grok 2 (Dec '24),Grok 2,grok-2-1212,2024-12-12,Release Date,162,Grok-2 (Dec 2024)
+SpaceXAI,Grok 3 mini Reasoning (High),Grok 3 mini Reasoning (high),grok-3-mini-reasoning,2025-02-19,Release Date,236,
+SpaceXAI,Grok 4,Grok 4,grok-4,2025-07-10,Release Date,262,Grok 4
+SpaceXAI,Grok 4.20 0309 (Reasoning),Grok 4.20 0309,grok-4-20-0309,2026-03-10,Release Date,276,
+SpaceXAI,Grok 4.20 0309 v2 (Reasoning),Grok 4.20 0309 v2,grok-4-20,2026-04-07,Release Date,281,
+SpaceXAI,Grok 4.5 (High),Grok 4.5 (high),grok-4-5,2026-07-08,Release Date,311,Grok 4.5
+SpaceXAI,Grok 4.6 (High),Grok 4.6 (high),grok-4-6,2026-08-12,Release Date,321,Grok 4.6
+DeepSeek,DeepSeek Coder V2 Lite Instruct,DeepSeek Coder V2 Lite,deepseek-coder-v2-lite,2024-06-17,Release Date,131,
+DeepSeek,DeepSeek-V2.5 (Dec '24),DeepSeek-V2.5 (Dec),deepseek-v2-5,2024-12-10,Release Date,161,
+DeepSeek,DeepSeek V3 (Dec '24),DeepSeek V3 (Dec),deepseek-v3,2024-12-26,Release Date,178,DeepSeek-V3
+DeepSeek,DeepSeek R1 (Jan '25),DeepSeek R1 (Jan),deepseek-r1-0120,2025-01-20,Release Date,209,DeepSeek-R1
+DeepSeek,DeepSeek R1 0528 (May '25),DeepSeek R1 0528,deepseek-r1,2025-05-28,Release Date,231,DeepSeek-R1 (May 2025)
+DeepSeek,DeepSeek V3.1 (Reasoning),DeepSeek V3.1,deepseek-v3-1-reasoning,2025-08-21,Release Date,234,DeepSeek-V3.1
+DeepSeek,DeepSeek V3.1 Terminus (Reasoning),DeepSeek V3.1 Terminus,deepseek-v3-1-terminus-reasoning,2025-09-22,Release Date,248,
+DeepSeek,DeepSeek V3.2 (Reasoning),DeepSeek V3.2,deepseek-v3-2-reasoning,2025-12-01,Release Date,264,DeepSeek-V3.2
+DeepSeek,DeepSeek V4 Pro 0424 (Max),DeepSeek V4 Pro (max),deepseek-v4-pro-0424,2026-04-24,Release Date,292,DeepSeek-V4-Pro
+DeepSeek,DeepSeek V4 Flash 0731 (Max),DeepSeek V4 Flash 0731 (max),deepseek-v4-flash,2026-07-31,Release Date,308,DeepSeek V4 Flash 0731
+DeepSeek,DeepSeek V4 Pro 0813 (Max),DeepSeek V4 Pro 0813 (max),deepseek-v4-pro,2026-08-13,Release Date,309,DeepSeek V4 Pro 0813
+DeepSeek,DeepSeek V4.1 Flash (Max),DeepSeek V4.1 Flash (max),deepseek-v4-1-flash-0910,2026-09-10,Release Date,318,DeepSeek V4.1 Flash
+DeepSeek,DeepSeek V4.1 Flash 1017 (Max),DeepSeek V4.1 Flash 1017 (max),deepseek-v4-1-flash-1017,2026-10-17,Release Date,321,DeepSeek V4.1 Flash 1017
+Reflection,Beam 1.0,Beam 1.0,reflection-beam,2026-10-16,Release Date,296,Beam 1.0
+Reflection,Beam 2.0 (Pre-RL Checkpoint),Beam 2.0 (Pre-RL Checkpoint),reflection-beam-2-0-pre-rl-checkpoint,2026-12-11,Release Date,321,
+InclusionAI,Ling-mini-2.0,Ling-mini-2.0,ling-mini-2-0,2025-09-09,Release Date,175,
+InclusionAI,Ling-flash-2.0,Ling-flash-2.0,ling-flash-2-0,2025-09-17,Release Date,196,
+InclusionAI,Ring-flash-2.0,Ring-flash-2.0,ring-flash-2-0,2025-09-19,Release Date,210,
+InclusionAI,Ring-1T,Ring-1T,ring-1t,2025-10-13,Release Date,222,
+InclusionAI,Ling-2.6-1T,Ling-2.6-1T,ling-2-6-1t,2026-04-23,Release Date,238,
+InclusionAI,Ring-2.6-1T,Ring-2.6-1T,ring-2-6-1t,2026-05-08,Release Date,254,
+InclusionAI,Ling 3.0 Flash,Ling 3.0 Flash,ling-3-0-flash,2026-08-04,Release Date,266,
+InclusionAI,Ling-3.0-flash-VL,Ling-3.0-flash-VL,ling-3-0-flash-vl,2026-09-10,Release Date,278,
+InclusionAI,Ling 3.1 Flash,Ling 3.1 Flash,ling-3-1-flash-1001,2026-10-01,Release Date,318,
+InclusionAI,Ling 3.2 Flash,Ling 3.2 Flash,ling-3-2-flash,2026-12-05,Release Date,320,
+Thinking Machines,Inkling (Xhigh),Inkling (xhigh),inkling,2026-07-15,Release Date,282,Inkling
+Thinking Machines,Inkling 2 Small,Inkling 2 Small,inkling-2-small,2026-11-05,Release Date,317,Inkling 2 Small
+Upstage,Solar Mini,Solar Mini,solar-mini,2024-01-25,Release Date,120,
+Upstage,Solar Pro 2 (Preview) (Reasoning),Solar Pro 2 (Preview),solar-pro-2-preview-reasoning,2025-05-20,Release Date,192,
+Upstage,Solar Pro 2 (Reasoning),Solar Pro 2,solar-pro-2-reasoning,2025-07-09,Release Date,199,
+Upstage,Solar Open 100B (Reasoning),Solar Open 100B,solar-open-100b-reasoning,2025-12-17,Release Date,208,
+Upstage,Solar Pro 3,Solar Pro 3,solar-pro-3,2026-04-06,Release Date,215,
+Upstage,Solar Pro 4,Solar Pro 4,solar-pro4,2026-08-06,Release Date,278,
+Upstage,Solar Mini 4.5,Solar Mini 4.5,solar-mini-4-5,2026-12-08,Release Date,305,
+Institute of Foundation Models,K2-V2 (High),K2-V2 (high),k2-v2,2025-12-05,Release Date,214,
+Institute of Foundation Models,K2 Think V2,K2 Think V2,k2-think-v2,2025-12-15,Release Date,216,
+Institute of Foundation Models,K2 Horizon 375B A23B,K2 Horizon 375B A23B,k2-horizon-375b-a23b,2026-09-03,Release Date,291,
