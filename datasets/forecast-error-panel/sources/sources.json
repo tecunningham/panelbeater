@@ -120,6 +120,14 @@
    "sha256": "43058abf3ba1cf111b99ec2b35e769bf9d24b161a198d28a65d8be0cf01def3c",
    "bytes": 10739,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
+  },
+  {
+   "filename": "nhc_2026_provisional.csv",
+   "url": "https://ftp.nhc.noaa.gov/atcf/",
+   "retrieved_at": "2026-12-17T18:40:00Z",
+   "sha256": "ebd3f572adca566bb8f66431bd373c79c896ec7a36615dc66daaae303ab7183c",
+   "bytes": 2763,
+   "notes": "Derived, not a verbatim upstream file: per-storm counts and summed errors of NHC official (OFCL) forecasts against the working best track, computed from aid_public/aalNN2026.dat.gz and btk/balNN2026.dat (storms 01-10) with the method of nhc_provisional.py. Read through a browser because the build container cannot reach the host; the raw ATCF files are not archived. Replace when NHC publishes its 2026 tables (spring 2027)."
   }
  ]
 }

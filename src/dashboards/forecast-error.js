@@ -60,7 +60,7 @@ function load() {
       low: r.low_rel === "" ? NaN : +r.low_rel,
       high: r.high_rel === "" ? NaN : +r.high_rel,
       ratio: r.ratio === "" ? NaN : +r.ratio,
-      n: r.n,
+      n: r.n, provisional: r.flag === "provisional",
     })),
   ]).then(([meta, series, points]) => {
     const bySlug = new Map();
@@ -129,15 +129,18 @@ function seriesPlot(s, pts, { width, height, compact, field = "rel" }) {
       field === "rel" && Plot.ruleY([1], { stroke: theme.muted, strokeDasharray: "3,4" }),
       post.length > 0 && Plot.areaY(post, { x: "date", y1: "low", y2: "high", fill: theme.ink, fillOpacity: 0.12 }),
       trend.length > 0 && Plot.lineY(trend, { x: "date", y: "trend", stroke: theme.ink, strokeDasharray: "4,3", strokeWidth: 1 }),
-      Plot.dot(data, { x: "date", y: "v", fill: p => (isPost(p) ? COLOR_2026 : SERIES_COLORS.primary),
+      Plot.dot(data.filter(p => !p.provisional), { x: "date", y: "v", fill: p => (isPost(p) ? COLOR_2026 : SERIES_COLORS.primary),
                        fillOpacity: p => (monthly && !isPost(p) ? 0.35 : 0.9), r: p => (monthly && !isPost(p) ? 1.3 : 2.4) }),
       Plot.lineY(smooth, { x: "date", y: "v", stroke: SERIES_COLORS.primary, strokeWidth: monthly ? 2 : 1.2 }),
       // Redraw the 2026 stretch in crimson, joined to the last pre-2026 point so there is no gap.
       Plot.lineY(smooth.filter((p, i) => isPost(p) || (smooth[i + 1] && isPost(smooth[i + 1]))),
-        { x: "date", y: "v", stroke: COLOR_2026, strokeWidth: monthly ? 2 : 1.2 }),
+        { x: "date", y: "v", stroke: COLOR_2026, strokeWidth: monthly ? 2 : 1.2,
+          strokeDasharray: data.some(p => p.provisional) ? "3,3" : null }),
+      // Provisional values (not yet published by the source) are hollow and joined by a dashed line.
+      Plot.dot(data.filter(p => p.provisional), { x: "date", y: "v", r: 3, fill: "white", stroke: COLOR_2026, strokeWidth: 1.5 }),
       !compact && Plot.tip(data, Plot.pointerX({
         x: "date", y: "v",
-        title: p => [p.period + (p.n ? " · n = " + Number(p.n).toLocaleString() : ""),
+        title: p => [p.period + (p.provisional ? " (provisional)" : "") + (p.n ? " · n = " + Number(p.n).toLocaleString() : ""),
           s.metric + ": " + fmt(p.y),
           Number.isFinite(p.ratio) && "Error ÷ naive baseline: " + fmt(p.ratio),
           Number.isFinite(p.rel) && MEASURE[s.measure] + " relative to pre-2026 level: " + fmt(p.rel),
@@ -224,6 +227,9 @@ function detail(container, s, pts, meta, back) {
     title: s.short + " · " + title, subtitle, meta: credit, datasetId: ID, primaryFile: "points.csv",
     renderPlot: width => seriesPlot(s, pts, { width, height: 380, compact: false, field }),
   }).element;
+  // Some series carry the publisher's page as source_url; the dataset folder is then named by s.source.
+  const folder = s.source_url.includes("/datasets/") ? s.source_url
+    : "https://github.com/tecunningham/panelbeater/tree/main/datasets/" + s.source;
   const link = (url, text) => el("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text + " ↗");
   const facts = [
     ["About", s.about + "."],
@@ -238,9 +244,9 @@ function detail(container, s, pts, meta, back) {
     ratioHeadline && s.rawDev !== null && ["Native error, 2026", fmtPct(s.rawDev) + " [" + fmtPct(s.rawLo) + ", " + fmtPct(s.rawHi) + "] vs trend"
       + (s.rawLevel === null ? "" : "; " + fmtPct(s.rawLevel) + " vs 2023–25")],
     s.break_note && ["Comparability break", s.break_note + " (not in the summary)"],
-    s.note && ["Note", s.note],
+    s.note && ["Note", s.note_url ? [s.note + ". ", link(s.note_url, host(s.note_url))] : s.note],
     s.upstream_url && ["Original source", link(s.upstream_url, host(s.upstream_url))],
-    ["Data and code", link(s.source_url, "GitHub: datasets/" + s.source_url.split("/datasets/")[1])],
+    ["Data and code", link(folder, "GitHub: datasets/" + folder.split("/datasets/")[1])],
   ].filter(Boolean);
   container.replaceChildren(
     el("div", { class: "cb-controls-bar" }, el("button", { class: "cb-domain-link", type: "button", onclick: back }, "← All forecast-error series")),
