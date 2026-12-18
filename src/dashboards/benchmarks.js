@@ -2345,7 +2345,6 @@ const HORIZON_COLORS = Object.freeze({
   aisi_cyber_p80: "#b91c1c",
   lyptus_cyber_p50: "#92400e",
   lyptus_cyber_p80: "#c8925a",
-  math_benchmarks_barry: "#1e3a8a",
   pi_physical_p50: "#4d7c0f",
   swe_bench_verified: "#0f766e",
   livecodebench: "#65a30d",

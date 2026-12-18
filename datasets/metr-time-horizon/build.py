@@ -39,7 +39,6 @@ SRC_CD = SRC_DIR / "cross_domain" / "all_data.csv"
 SRC_AISI_PNG = SRC_DIR / "aisi_cyber_horizon_2026_05.png"
 SRC_LYPTUS = SRC_DIR / "lyptus" / "model_summaries_human_2M.csv"
 SRC_PI = SRC_DIR / "physical_intelligence" / "pi1_physical_task_horizon.json"
-SRC_BARRY = SRC_DIR / "lesswrong_barry_math_horizons.json"
 
 MODEL_CLEAN = {
     "gpt2": ("GPT-2", "OpenAI"),
@@ -540,29 +539,6 @@ def build(out_dir: Path) -> None:
             for r in lyptus_raw
         ]
         all_h.extend(mark_frontier(seq, preserve_existing=False))
-
-    # 2h. Maths benchmark horizons listed in a LessWrong comment (Alexander Barry)
-    barry = json.loads(SRC_BARRY.read_text(encoding="utf-8"))
-    all_h.extend(
-        {
-            "metric_id": "math_benchmarks_barry",
-            "metric_name": "Maths Benchmarks at 50% (Barry estimate)",
-            "group": "cross_domain",
-            "reliability": "50%",
-            "domain": "Maths (Word Problems to Research Level)",
-            "model": f"{pt['benchmark']}{' · ' + pt['model'] if pt['model'] else ''}",
-            "lab": infer_lab(pt["model"]) if pt["model"] else "Other",
-            "date": pt["date"],
-            "horizon_min": fmt(pt["horizon_minutes"]),
-            "ci_low_min": "",
-            "ci_high_min": "",
-            "is_frontier": "true",
-            "source_name": "Alexander Barry (LessWrong comment)",
-            "source_url": barry["url"],
-            "note": f"Date the best model first reached 50% on {pt['benchmark']}; human time as written: {pt['as_written']}",
-        }
-        for pt in barry["points"]
-    )
 
     # 2i. Physical Intelligence "physical task horizon" (pi1 paper, Dec 2026)
     pi = json.loads(SRC_PI.read_text(encoding="utf-8"))

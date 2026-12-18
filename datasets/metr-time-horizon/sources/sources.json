@@ -89,14 +89,6 @@
       "filename": "lyptus/model_summaries_human_2M.csv"
     },
     {
-      "url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5",
-      "fetched_at": "2026-12-17",
-      "sha256": "9192f4d322004be002f106b5e4ac8ec41def78801fe7f3af8da2c5e058821855",
-      "bytes": 1405,
-      "description": "Hand transcription of five maths benchmark data points from a LessWrong comment; not an upstream file",
-      "filename": "lesswrong_barry_math_horizons.json"
-    },
-    {
       "url": "https://www.pi.website/download/pi1.pdf",
       "fetched_at": "2026-12-17",
       "sha256": "246a3fb83e9f44a03b71613f4d1ba75ecbcc153e68981b364a8ea911c8ace3df",
