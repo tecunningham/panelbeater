@@ -6,11 +6,11 @@ Retrieved 2026-12-16. Two derived tables, both read through a browser because th
 
 - **Polls:** dawum.de API, `https://api.dawum.de/` (ODC Open Database License; database last updated 2026-12-15). 4,041 polls from 22 institutes for the Bundestag, 16 state parliaments and the European Parliament, 2017-01 to 2026-12.
 - **Results:** wahlrecht.de result tables, `https://www.wahlrecht.de/ergebnisse/<parliament>.htm` (index at `https://www.wahlrecht.de/ergebnisse/index.htm`).
-- **Election dates:** typed into the script. Each was matched to a result column for that year on the wahlrecht page; the day and month were not checked against a source.
+- **Election dates:** typed into the script. Each was matched to a result column for that year on the wahlrecht page. Checked 2026-12-18: all 33 state election dates match the election rows ("Landtagswahl am …") of wahlrecht's poll pages `https://www.wahlrecht.de/umfragen/landtage/<state>.htm`, and the 2021 and 2025 Bundestag and 2019 and 2024 European dates match wahlrecht's result pages. The 2017 Bundestag date (24 September) is not printed on those pages and was not checked there.
 - **Forecasts scored:** for each election, the last poll from each institute published 1 to 21 days before polling day. Eight party families: CDU/CSU, SPD, Greens, FDP, Left, AfD, Free Voters, BSW. One observation is one poll's figure for one party.
 - **Columns:** `n_polls` institutes, `n_obs` poll-party observations, `mae_poll` mean absolute error in percentage points, `mae_prev` the error of the party's share at the previous election to the same parliament on the same observations (zero for a party that did not stand), `mean_lag_days` mean days from publication to the election.
-- **Coverage:** 37 elections, 2017-03 to 2026-09, 1,201 observations. By year: 162, 59, 135, 36, 224, 130, 126, 132, 77, 120.
-- **Gap:** Hamburg 2025-03-02 is missing because wahlrecht's Hamburg page stopped at 2020 when read.
+- **Coverage:** 38 elections, 2017-03 to 2026-09, 1,227 observations. By year: 162, 59, 135, 36, 224, 130, 126, 132, 103, 120.
+- **Hamburg 2025-03-02:** wahlrecht's result table for Hamburg still stopped at 2020 on 2026-12-18, so the result (CDU 19.8, SPD 33.5, Greens 18.5, FDP 2.3, Left 11.2, AfD 7.5, BSW 1.8) is typed into the script from the election row of `https://www.wahlrecht.de/umfragen/landtage/hamburg.htm`. Four institutes polled in the window (Wahlkreisprognose, INSA, Forschungsgruppe Wahlen, Infratest dimap), 26 observations. Added 2026-12-18; a rerun of the script reproduced every other row unchanged (dawum database last updated 2026-12-15).
 - The dashboard pools observations within a calendar year.
 
 ## Kalshi weekly RCP approval markets (`data/kalshi_rcp_approval_weekly.csv`)

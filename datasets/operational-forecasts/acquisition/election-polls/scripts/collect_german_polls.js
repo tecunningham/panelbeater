@@ -22,6 +22,11 @@ const fam = (n, page) => { n = n.replace(/\u00ad/g, '');
   if (/FREIE WÄHLER|^FW|Freie Wähler/.test(n)) return 'FW'; return null; };
 const pf = {1:'U',101:'U',102:'U',2:'SPD',3:'FDP',4:'G',5:'L',7:'AfD',8:'FW',14:'FW',23:'BSW'};
 
+// Results missing from wahlrecht's result table, typed from the election row of its poll page.
+// Hamburg 2025: https://www.wahlrecht.de/umfragen/landtage/hamburg.htm ("Bürgerschaftswahl am 02.03.2025";
+// the result table at ergebnisse/hamburg.htm still ended at 2020 on 2026-12-18).
+const LATE = {'hamburg 2025-03-02': {U: 19.8, SPD: 33.5, G: 18.5, FDP: 2.3, L: 11.2, AfD: 7.5, BSW: 1.8}};
+
 const W = {};
 for (const page of new Set(EL.map(e => e[0]))) {
   const buf = await (await fetch(page + '.htm')).arrayBuffer();
@@ -46,9 +51,11 @@ const table = page => { if (tabs[page]) return tabs[page];
   return tabs[page] = {years, res}; };
 const S = Object.values(D.Surveys); const out = [];
 for (const [page, pid, date] of EL) {
-  const T = table(page); const yi = T.years.findIndex(l => l.startsWith(date.slice(0, 4)));
+  const T = table(page); let yi = T.years.findIndex(l => l.startsWith(date.slice(0, 4)));
+  const late = LATE[page + ' ' + date];  // result not yet in the wahlrecht table: previous election is its last column
+  if (yi < 0 && late) yi = T.years.length;
   if (yi < 0) { console.warn('no result column', page, date); continue; }
-  const act = T.res[T.years[yi]], prev = yi > 0 ? T.res[T.years[yi - 1]] : {};
+  const act = late || T.res[T.years[yi]], prev = yi > 0 ? T.res[T.years[yi - 1]] : {};
   const t = new Date(date).getTime();
   // Last poll per institute published 1-21 days before the election.
   const cand = S.filter(s => +s.Parliament_ID === pid).map(s => ({s, lag: (t - new Date(s.Date).getTime()) / 864e5}))

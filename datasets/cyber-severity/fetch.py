@@ -13,8 +13,8 @@ then reads offline. Every reduction rule lives here:
             over a CNA "Secondary" one. No CVSS metric at all -> Unrated.
             Rejected records are kept (the NVD `totalResults` count that the
             curve-bending series uses keeps them too); they are Unrated.
-  Microsoft the same NVD records restricted to sourceIdentifier
-            secure@microsoft.com, by publication month.
+  Microsoft not fetched here: sources/msrc-severity-by-month.csv is written by
+            collect_msrc_severity.js, run in a browser on api.msrc.microsoft.com.
   KEV       cisagov/kev-data catalogue, each CVE joined to its NVD severity.
   OSS-Fuzz  OSV OSS-Fuzz archive; severity is `affected[].ecosystem_specific.severity`
             (ClusterFuzz's automatic crash-type rating). Records whose OSV id
@@ -95,7 +95,6 @@ def main() -> int:
 
     sev_of: dict[str, str] = {}
     nvd_q: collections.Counter = collections.Counter()
-    ms_m: collections.Counter = collections.Counter()
     for year in range(1999, int(CUT[:4]) + 1):
         feed = json.loads(lzma.decompress(get(NVD_URL.format(year=year), cache, f"CVE-{year}.json.xz")))
         for c in feed["cve_items"]:
@@ -104,17 +103,10 @@ def main() -> int:
             pub = c["published"][:10]
             if "2016-01-01" <= pub <= CUT:
                 nvd_q[(quarter(pub), s)] += 1
-            if "2021-01-01" <= pub <= CUT and c.get("sourceIdentifier") == "secure@microsoft.com":
-                ms_m[(pub[:7], s)] += 1
     out["nvd-severity-by-quarter.csv"] = (
         table(["quarter", "severity", "count"], [[q, s, n] for (q, s), n in sorted(nvd_q.items())]),
         NVD_URL.format(year="<1999..2026>"),
         f"Derived by fetch.py: NVD records by publication quarter and CVSS base severity, published 2016-01-01..{CUT}.",
-    )
-    out["nvd-microsoft-severity-by-month.csv"] = (
-        table(["month", "severity", "count"], [[m, s, n] for (m, s), n in sorted(ms_m.items())]),
-        NVD_URL.format(year="<1999..2026>"),
-        f"Derived by fetch.py: NVD records with sourceIdentifier secure@microsoft.com by publication month and CVSS base severity, 2021-01-01..{CUT}.",
     )
 
     kev = json.loads(get(KEV_URL, cache, "kev.json"))["vulnerabilities"]
