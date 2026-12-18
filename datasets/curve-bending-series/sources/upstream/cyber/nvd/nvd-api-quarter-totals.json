@@ -1,0 +1,270 @@
+{
+ "retrieved_at": "2026-12-14T21:41:22Z",
+ "api": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+ "quarters": [
+  {
+   "quarter": "2016-Q1",
+   "pubStartDate": "2016-01-01T00:00:00+00:00",
+   "pubEndDate": "2016-03-31T23:59:59.999000+00:00",
+   "totalResults": 1397
+  },
+  {
+   "quarter": "2016-Q2",
+   "pubStartDate": "2016-04-01T00:00:00+00:00",
+   "pubEndDate": "2016-06-30T23:59:59.999000+00:00",
+   "totalResults": 1791
+  },
+  {
+   "quarter": "2016-Q3",
+   "pubStartDate": "2016-07-01T00:00:00+00:00",
+   "pubEndDate": "2016-09-30T23:59:59.999000+00:00",
+   "totalResults": 1725
+  },
+  {
+   "quarter": "2016-Q4",
+   "pubStartDate": "2016-10-01T00:00:00+00:00",
+   "pubEndDate": "2016-12-31T23:59:59.999000+00:00",
+   "totalResults": 1604
+  },
+  {
+   "quarter": "2017-Q1",
+   "pubStartDate": "2017-01-01T00:00:00+00:00",
+   "pubEndDate": "2017-03-31T23:59:59.999000+00:00",
+   "totalResults": 3587
+  },
+  {
+   "quarter": "2017-Q2",
+   "pubStartDate": "2017-04-01T00:00:00+00:00",
+   "pubEndDate": "2017-06-30T23:59:59.999000+00:00",
+   "totalResults": 6790
+  },
+  {
+   "quarter": "2017-Q3",
+   "pubStartDate": "2017-07-01T00:00:00+00:00",
+   "pubEndDate": "2017-09-30T23:59:59.999000+00:00",
+   "totalResults": 4108
+  },
+  {
+   "quarter": "2017-Q4",
+   "pubStartDate": "2017-10-01T00:00:00+00:00",
+   "pubEndDate": "2017-12-31T23:59:59.999000+00:00",
+   "totalResults": 3628
+  },
+  {
+   "quarter": "2018-Q1",
+   "pubStartDate": "2018-01-01T00:00:00+00:00",
+   "pubEndDate": "2018-03-31T23:59:59.999000+00:00",
+   "totalResults": 5359
+  },
+  {
+   "quarter": "2018-Q2",
+   "pubStartDate": "2018-04-01T00:00:00+00:00",
+   "pubEndDate": "2018-06-30T23:59:59.999000+00:00",
+   "totalResults": 4678
+  },
+  {
+   "quarter": "2018-Q3",
+   "pubStartDate": "2018-07-01T00:00:00+00:00",
+   "pubEndDate": "2018-09-30T23:59:59.999000+00:00",
+   "totalResults": 4452
+  },
+  {
+   "quarter": "2018-Q4",
+   "pubStartDate": "2018-10-01T00:00:00+00:00",
+   "pubEndDate": "2018-12-31T23:59:59.999000+00:00",
+   "totalResults": 3665
+  },
+  {
+   "quarter": "2019-Q1",
+   "pubStartDate": "2019-01-01T00:00:00+00:00",
+   "pubEndDate": "2019-03-31T23:59:59.999000+00:00",
+   "totalResults": 4156
+  },
+  {
+   "quarter": "2019-Q2",
+   "pubStartDate": "2019-04-01T00:00:00+00:00",
+   "pubEndDate": "2019-06-30T23:59:59.999000+00:00",
+   "totalResults": 4163
+  },
+  {
+   "quarter": "2019-Q3",
+   "pubStartDate": "2019-07-01T00:00:00+00:00",
+   "pubEndDate": "2019-09-30T23:59:59.999000+00:00",
+   "totalResults": 5237
+  },
+  {
+   "quarter": "2019-Q4",
+   "pubStartDate": "2019-10-01T00:00:00+00:00",
+   "pubEndDate": "2019-12-31T23:59:59.999000+00:00",
+   "totalResults": 5382
+  },
+  {
+   "quarter": "2020-Q1",
+   "pubStartDate": "2020-01-01T00:00:00+00:00",
+   "pubEndDate": "2020-03-31T23:59:59.999000+00:00",
+   "totalResults": 5140
+  },
+  {
+   "quarter": "2020-Q2",
+   "pubStartDate": "2020-04-01T00:00:00+00:00",
+   "pubEndDate": "2020-06-30T23:59:59.999000+00:00",
+   "totalResults": 5123
+  },
+  {
+   "quarter": "2020-Q3",
+   "pubStartDate": "2020-07-01T00:00:00+00:00",
+   "pubEndDate": "2020-09-30T23:59:59.999000+00:00",
+   "totalResults": 4329
+  },
+  {
+   "quarter": "2020-Q4",
+   "pubStartDate": "2020-10-01T00:00:00+00:00",
+   "pubEndDate": "2020-12-31T23:59:59.999000+00:00",
+   "totalResults": 4630
+  },
+  {
+   "quarter": "2021-Q1",
+   "pubStartDate": "2021-01-01T00:00:00+00:00",
+   "pubEndDate": "2021-03-31T23:59:59.999000+00:00",
+   "totalResults": 5030
+  },
+  {
+   "quarter": "2021-Q2",
+   "pubStartDate": "2021-04-01T00:00:00+00:00",
+   "pubEndDate": "2021-06-30T23:59:59.999000+00:00",
+   "totalResults": 5375
+  },
+  {
+   "quarter": "2021-Q3",
+   "pubStartDate": "2021-07-01T00:00:00+00:00",
+   "pubEndDate": "2021-09-30T23:59:59.999000+00:00",
+   "totalResults": 5779
+  },
+  {
+   "quarter": "2021-Q4",
+   "pubStartDate": "2021-10-01T00:00:00+00:00",
+   "pubEndDate": "2021-12-31T23:59:59.999000+00:00",
+   "totalResults": 5766
+  },
+  {
+   "quarter": "2022-Q1",
+   "pubStartDate": "2022-01-01T00:00:00+00:00",
+   "pubEndDate": "2022-03-31T23:59:59.999000+00:00",
+   "totalResults": 6316
+  },
+  {
+   "quarter": "2022-Q2",
+   "pubStartDate": "2022-04-01T00:00:00+00:00",
+   "pubEndDate": "2022-06-30T23:59:59.999000+00:00",
+   "totalResults": 6429
+  },
+  {
+   "quarter": "2022-Q3",
+   "pubStartDate": "2022-07-01T00:00:00+00:00",
+   "pubEndDate": "2022-09-30T23:59:59.999000+00:00",
+   "totalResults": 6888
+  },
+  {
+   "quarter": "2022-Q4",
+   "pubStartDate": "2022-10-01T00:00:00+00:00",
+   "pubEndDate": "2022-12-31T23:59:59.999000+00:00",
+   "totalResults": 6798
+  },
+  {
+   "quarter": "2023-Q1",
+   "pubStartDate": "2023-01-01T00:00:00+00:00",
+   "pubEndDate": "2023-03-31T23:59:59.999000+00:00",
+   "totalResults": 7822
+  },
+  {
+   "quarter": "2023-Q2",
+   "pubStartDate": "2023-04-01T00:00:00+00:00",
+   "pubEndDate": "2023-06-30T23:59:59.999000+00:00",
+   "totalResults": 7502
+  },
+  {
+   "quarter": "2023-Q3",
+   "pubStartDate": "2023-07-01T00:00:00+00:00",
+   "pubEndDate": "2023-09-30T23:59:59.999000+00:00",
+   "totalResults": 7709
+  },
+  {
+   "quarter": "2023-Q4",
+   "pubStartDate": "2023-10-01T00:00:00+00:00",
+   "pubEndDate": "2023-12-31T23:59:59.999000+00:00",
+   "totalResults": 7916
+  },
+  {
+   "quarter": "2024-Q1",
+   "pubStartDate": "2024-01-01T00:00:00+00:00",
+   "pubEndDate": "2024-03-31T23:59:59.999000+00:00",
+   "totalResults": 8905
+  },
+  {
+   "quarter": "2024-Q2",
+   "pubStartDate": "2024-04-01T00:00:00+00:00",
+   "pubEndDate": "2024-06-30T23:59:59.999000+00:00",
+   "totalResults": 12011
+  },
+  {
+   "quarter": "2024-Q3",
+   "pubStartDate": "2024-07-01T00:00:00+00:00",
+   "pubEndDate": "2024-09-30T23:59:59.999000+00:00",
+   "totalResults": 8659
+  },
+  {
+   "quarter": "2024-Q4",
+   "pubStartDate": "2024-10-01T00:00:00+00:00",
+   "pubEndDate": "2024-12-31T23:59:59.999000+00:00",
+   "totalResults": 11129
+  },
+  {
+   "quarter": "2025-Q1",
+   "pubStartDate": "2025-01-01T00:00:00+00:00",
+   "pubEndDate": "2025-03-31T23:59:59.999000+00:00",
+   "totalResults": 12412
+  },
+  {
+   "quarter": "2025-Q2",
+   "pubStartDate": "2025-04-01T00:00:00+00:00",
+   "pubEndDate": "2025-06-30T23:59:59.999000+00:00",
+   "totalResults": 12205
+  },
+  {
+   "quarter": "2025-Q3",
+   "pubStartDate": "2025-07-01T00:00:00+00:00",
+   "pubEndDate": "2025-09-30T23:59:59.999000+00:00",
+   "totalResults": 12207
+  },
+  {
+   "quarter": "2025-Q4",
+   "pubStartDate": "2025-10-01T00:00:00+00:00",
+   "pubEndDate": "2025-12-31T23:59:59.999000+00:00",
+   "totalResults": 13148
+  },
+  {
+   "quarter": "2026-Q1",
+   "pubStartDate": "2026-01-01T00:00:00+00:00",
+   "pubEndDate": "2026-03-31T23:59:59.999000+00:00",
+   "totalResults": 16255
+  },
+  {
+   "quarter": "2026-Q2",
+   "pubStartDate": "2026-04-01T00:00:00+00:00",
+   "pubEndDate": "2026-06-30T23:59:59.999000+00:00",
+   "totalResults": 20871
+  },
+  {
+   "quarter": "2026-Q3",
+   "pubStartDate": "2026-07-01T00:00:00+00:00",
+   "pubEndDate": "2026-09-30T23:59:59.999000+00:00",
+   "totalResults": 37712
+  },
+  {
+   "quarter": "2026-Q4",
+   "pubStartDate": "2026-10-01T00:00:00+00:00",
+   "pubEndDate": "2026-12-14T21:41:22.334924+00:00",
+   "totalResults": 46082
+  }
+ ]
+}

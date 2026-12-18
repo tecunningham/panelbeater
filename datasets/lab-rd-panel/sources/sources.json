@@ -82,8 +82,8 @@
    "filename": "../../capability-indices/data.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/capability-indices/data.csv",
    "retrieved_at": "2026-12-17T22:45:00Z",
-   "sha256": "b8957b4720919971d96318692824b01ef784f1840827a0f1fe1b2ef9f0f3ae61",
-   "bytes": 44994,
+   "sha256": "ba1f21f80ae6b999eb21e35601f7a00fcf59596831144580f581e9deb44c3ba0",
+   "bytes": 46186,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   }
  ]

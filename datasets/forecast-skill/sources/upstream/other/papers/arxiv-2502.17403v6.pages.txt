@@ -1,0 +1,106 @@
+===== arxiv-2502.17403v6.pdf page 7 =====
+Table 3 Performance for All Examples on EHRSHOT. Mean area under the receiver
+operating characteristic curve (AUROC) performance and approximate 95% confidence intervals
+across tasks of selected models for four task groups. The macro-averaged performance across all task
+groups is given in the right-most column. The LLM embedding model Qwen3-Emb-8B with a
+context size of 8,192 tokens and a logistic regression (LR) classification head performs on par with
+the EHR foundation model CLMBR-T-Base. Combining the embeddings of the LLM embedding
+model and CLMBR-T-Base by concatenation leads to an increase in performance. Additional model
+variants can be found in Table S4.
+
+Model                    Operational       Anticipating      Assignment        Anticipating      Macro Avg.
+                         Outcomes          Lab Test          of New            Chest X-ray       Across Task
+                                           Results           Diagnosis         Findings          Groups
+Baselines [45]
+CLMBR-T-Base             0.824 .803-.845   0.832 .824-.840   0.707 .667-.746   0.713 .702-.724   0.769 .746-.792
+Count-based + GBM        0.824 .804-.844   0.841 .833-.849   0.758 .724-.793   0.686 .674-.699   0.777 .756-.799
+LLM Embedding Models
+Qwen3-Emb-8B             0.797 .773-.820   0.842 .835-.850   0.714 .672-.757   0.722 .711-.733   0.769 .744-.794
+Qwen3-Emb-4B             0.787 .764-.810   0.824 .816-.831   0.718 .667-.768   0.708 .696-.719   0.759 .730-.787
+Qwen3-Emb-0.6B           0.778 .753-.803   0.742 .732-.753   0.684 .631-.737   0.705 .694-.716   0.727 .697-.758
+LLM Embedding Model + EHR Foundation Model [45]
+Qwen3-Emb-8B +           0.821 .800-.842   0.864 .858-.871   0.736 .695-.777   0.731 .721-.742   0.788 .764-.812
+CLMBR-T-Base
+Multiple Embedding Model for EHR (MEME) [34] with Linear Head
+Qwen3-Emb-8B MEME    0.814 .793-.834       0.845 .837-.852   0.728 .673-.784   0.717 .705-.728   0.776 .746-.806
+BioClinicalBERT MEME 0.756 .733-.778       0.699 .686-.713   0.704 .651-.758   0.648 .635-.661   0.702 .671-.732
+Encoder Language Models with Chunked Inputs
+BioClinicalBERT          0.738 .712-.763   0.698 .685-.711   0.707 .668-.746   0.679 .666-.691   0.705 .680-.730
+MedBERT                  0.742 .718-.767   0.694 .683-.706   0.663 .614-.713   0.683 .671-.696   0.696 .667-.725
+
+
+
+2.2 General-Purpose LLM Embeddings Rival Domain-Specific
+    EHR Models
+Using all available training and validation examples, Qwen3-Emb-8B matched the
+in-domain EHR foundation model CLMBR-T-Base on EHRSHOT, with an over-
+all macro-area under the receiver operating characteristic curve (AUROC) of 0.769
+(0.744–0.794) versus 0.769 (0.746–0.792) (Table 3). Qwen3-Emb-8B performed slightly
+better in three of four task categories, namely lab prediction, assignment of new
+diagnoses, and chest X-ray prediction. Task-level statistical testing showed that
+Qwen3-Emb-8B significantly outperformed CLMBR-T-Base on thrombocytopenia,
+hyponatremia, and hyperkalemia, whereas CLMBR-T-Base performed significantly
+better on anemia and hypoglycemia (Table 4 and Table S5). No significant differences
+were observed for the remaining tasks, indicating that most task-level differences were
+small within statistical uncertainty. Concatenating Qwen3-Emb-8B and CLMBR-T-
+Base embeddings improved performance to 0.788 (0.764–0.812), suggesting that the
+two models capture complementary information (Table 3). Smaller Qwen3 variants
+performed worse, with 0.759 (0.730–0.787) for Qwen3-Emb-4B and 0.727 (0.697–0.758)
+for Qwen3-Emb-0.6B.
+
+
+
+
+                                                    7
+
+===== arxiv-2502.17403v6.pdf page 44 =====
+1.2 Full Results on EHRSHOT
+
+
+Table S4 Performance for All Examples on EHRSHOT. Mean area under the receiver
+operating characteristic curve (AUROC) performance with approximate 95% confidence intervals of
+all included models for four task groups. The macro-averaged performance across all task groups is
+given in the right-most column. All LLM embedding models use a context size of 8,192 tokens.
+
+Model                    Operational       Anticipating      Assignment        Anticipating      Macro Avg.
+                         Outcomes          Lab Test          of New            Chest X-ray       Across Task
+                                           Results           Diagnosis         Findings          Groups
+Baselines [45]
+CLMBR-T-Base             0.824 .803-.845   0.832 .824-.840   0.707 .667-.746   0.713 .702-.724   0.769 .746-.792
+Count-based + GBM        0.824 .804-.844   0.841 .833-.849   0.758 .724-.793   0.686 .674-.699   0.777 .756-.799
+Count-based + LR         0.764 .741-.787   0.742 .729-.756   0.734 .687-.782   0.673 .656-.690   0.728 .700-.757
+LLM Embedding Models
+Qwen3-Emb-8B             0.797 .773-.820   0.842 .835-.850   0.714 .672-.757   0.722 .711-.733   0.769 .744-.794
+Qwen3-Emb-4B             0.787 .764-.810   0.824 .816-.831   0.718 .667-.768   0.708 .696-.719   0.759 .730-.787
+Qwen3-Emb-0.6B           0.778 .753-.803   0.742 .732-.753   0.684 .631-.737   0.705 .694-.716   0.727 .697-.758
+Qwen2-Emb-7B             0.772 .749-.796   0.746 .735-.757   0.744 .705-.784   0.685 .671-.699   0.737 .712-.761
+Qwen2-Emb-1.5B           0.756 .735-.778   0.710 .699-.721   0.696 .647-.744   0.680 .668-.691   0.710 .683-.738
+Llama3.1-LLM2Vec-8B      0.763 .738-.787   0.726 .714-.738   0.727 .688-.766   0.686 .673-.699   0.725 .701-.750
+LLM Embedding Model + EHR Foundation Model [45]
+Qwen3-Emb-8B +           0.821 .800-.842   0.864 .858-.871   0.736 .695-.777   0.731 .721-.742   0.788 .764-.812
+CLMBR-T-Base
+LLM Embedding Model + GBM Head
+Qwen3-Emb-8B + GBM       0.774 .749-.799   0.812 .804-.820   0.685 .644-.727   0.696 .686-.706   0.742 .717-.767
+Multiple Embedding Model for EHR (MEME) [34] with Linear Head
+Qwen3-Emb-8B MEME    0.814 .793-.834       0.845 .837-.852   0.728 .673-.784   0.717 .705-.728   0.776 .746-.806
+BioClinicalBERT MEME 0.756 .733-.778       0.699 .686-.713   0.704 .651-.758   0.648 .635-.661   0.702 .671-.732
+MedBERT MEME         0.759 .736-.782       0.695 .682-.708   0.715 .676-.755   0.620 .605-.635   0.697 .673-.722
+Encoder Language Models with Mean Embeddings of Chunked Inputs
+BioClinicalBERT          0.738 .712-.763   0.698 .685-.711   0.707 .668-.746   0.679 .666-.691   0.705 .680-.730
+MedBERT                  0.742 .718-.767   0.694 .683-.706   0.663 .614-.713   0.683 .671-.696   0.696 .667-.725
+DeBERTaV3 large          0.737 .713-.762   0.694 .681-.706   0.676 .629-.724   0.660 .648-.673   0.692 .664-.720
+DeBERTaV3 base           0.727 .701-.753   0.680 .668-.693   0.672 .635-.710   0.659 .647-.672   0.685 .660-.709
+BERT large               0.748 .725-.771   0.688 .675-.700   0.671 .625-.718   0.669 .656-.682   0.694 .667-.722
+BERT base                0.748 .724-.772   0.693 .681-.706   0.685 .641-.729   0.677 .664-.690   0.701 .674-.727
+Encoder Language Models with Concatenated Embeddings of Chunked Inputs
+BioClinicalBERT          0.740 .715-.764   0.707 .696-.718   0.690 .651-.730   0.653 .641-.665   0.698 .673-.722
+MedBERT                  0.751 .726-.775   0.712 .701-.723   0.658 .618-.698   0.658 .646-.670   0.695 .670-.720
+DeBERTaV3 large          0.714 .687-.742   0.690 .679-.701   0.632 .595-.669   0.624 .612-.636   0.665 .641-.690
+DeBERTaV3 base           0.675 .647-.703   0.680 .670-.690   0.623 .583-.662   0.615 .603-.628   0.648 .623-.674
+BERT large               0.736 .710-.762   0.697 .686-.708   0.657 .613-.701   0.643 .631-.655   0.683 .657-.710
+BERT base                0.752 .728-.776   0.705 .695-.716   0.657 .613-.701   0.650 .639-.662   0.691 .665-.717
+
+
+
+
+                                                    4

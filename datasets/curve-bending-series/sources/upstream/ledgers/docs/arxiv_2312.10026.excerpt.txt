@@ -1,0 +1,13 @@
+Here the trivial lower bound
+                                           is θ(d) ⩾ 2−d , which follows by considering any saturated collection of disjoint spheres. In
+                                           1905, this was improved by a factor of 2 + o(1) by Minkowski [28]. In 1947, Rogers [33]
+                                           made the first asymptotically growing improvement to the trivial lower bound showing that
+                                           θ(d) ⩾ (1 + o(1))cd2−d where c = 2/e. Since then, a number of improvements have been
+                                           made to the constant factor c. Davenport and Rogers [11] showed c = 1.68; Ball [3], some 45
+                                           years later, improved the bound to c = 2; and Vance [39] showed c = 6/e when d is divisible
+                                           by 4. The most recent improvement was made by Venkatesh [40] who showed that one can
+                                           take c = 65963. Moreover he showed that one can obtain an additional log log d factor along
+                                           a sparse sequence of dimensions. On surveying this sequence of results Venkatesh writes: ‘It
+                                           is striking that the quoted papers use quite different methods and yet all arrive at the same
+                                           linear improvement on Minkowski’s bound.’ In this paper, we go beyond this barrier and
+                                           improve Minkowski’s bound by a factor of order d log d in all dimensions.
