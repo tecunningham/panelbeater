@@ -47,6 +47,24 @@
    "notes": "Report page 77 rendered at 110 dpi from the PDF, for checking the transcription of Figure 3.15."
   },
   {
+   "filename": "openai_agent_use.json",
+   "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+   "retrieved_at": "2026-12-18T13:40:00Z",
+   "sha256": "d76a791169e613fa17133044a3b3dbed67a71b9730cf278fe27e95285d06ed62",
+   "bytes": 6153,
+   "content_type": "application/json",
+   "notes": "Transcription, not the original page: agent workdays and agent concurrency chart data embedded in the page (Vega-Lite specifications), read through a browser because the build environment cannot reach openai.com. Daily series kept at every seventh day; counts and sums checked against the page."
+  },
+  {
+   "filename": "anthropic_agent_hours.json",
+   "url": "https://www.anthropic.com/research/employment-at-anthropic",
+   "retrieved_at": "2026-12-18T13:45:00Z",
+   "sha256": "67073276fce3bc7f829d0143799908cd43f863fc135a4f1904b3450a8dff5bc8",
+   "bytes": 2706,
+   "content_type": "application/json",
+   "notes": "Transcription, not the original page: Figure 2's two lines read off the chart image at four points a month (flagged as estimates)."
+  },
+  {
    "filename": "../../lab-rd-metrics/uplift.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/lab-rd-metrics/uplift.csv",
    "retrieved_at": "2026-12-17T22:45:00Z",

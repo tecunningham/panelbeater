@@ -13,6 +13,8 @@ Inputs (offline):
   sources/openai_jagged_frontier.json   OpenAI, Research acceleration: The jagged frontier (18 Nov 2026)
   sources/anthropic_rsi.json            Anthropic Institute, When AI builds itself (charts read off images)
   sources/anthropic_employment.json     Anthropic, How employment is changing at Anthropic, Figure 3
+  sources/anthropic_agent_hours.json    the same report, Figure 2 (agent hours per human work-hour)
+  sources/openai_agent_use.json         OpenAI, the same report as above: agent workdays and concurrency
   sources/gemini_4_argon.json           Google DeepMind, Gemini 4 Argon Safety & Security Report, Fig. 3.15
   ../lab-rd-metrics/uplift.csv          Anthropic staff self-reported uplift (METR's figure)
   ../metr-time-horizon/horizons.csv     OpenAI delegated-task 50% horizon (fitted by METR)
@@ -55,7 +57,7 @@ N_METR_Q4 = "METR, Q4 2026 capability update (horizon fitted to OpenAI's data)"
 # id, title, plain-language subtitle, y label, scale, reversed, missing. The pretraining-loss panel is
 # drawn as one chart per lab (split = "lab") because the labs use different test sets.
 # A reference value the y axis always includes, drawn as a labelled line: (value, label).
-BASELINES = {"uplift": (1, "1× = no gain from AI")}
+BASELINES = {"uplift": (1, "1× = no gain from AI"), "agent-hours": (1, "1 = agents work as long as people")}
 
 PANELS = [
     ("code", "Code output per engineer",
@@ -77,6 +79,14 @@ PANELS = [
     ("spend-ratio", "Spending on agents relative to researcher pay",
      "Agent use valued at API list prices, divided by researchers' cash pay and benefits (equity, 70 to 80% of target pay, is excluded).",
      "Agent spend ÷ non-equity pay", "linear", False,
+     "OpenAI only."),
+    ("agent-hours", "Agent working time relative to human working time",
+     "How long AI agents run for each hour, or each day, that staff work. Above 1, agents put in more working time than the people directing them. The two labs count differently, so compare shapes, not levels.",
+     "Agent time per unit of human time", "log", False,
+     "Google DeepMind has not published agent running time."),
+    ("concurrency", "Concurrent agents per researcher",
+     "Share of researchers whose busiest moment of a typical day has at least 4, 8 or 16 AI agents working for them at once (subagents and parallel sessions included).",
+     "% of researchers with recorded activity", "linear", False,
      "OpenAI only."),
     ("horizon", "Time horizon of delegated tasks",
      "Length of task, in human working time, that agents complete without help half the time (the “50% time horizon”), on tasks researchers chose to hand over.",
@@ -152,6 +162,8 @@ def build_series():
     rsi = load_json("anthropic_rsi.json")
     emp = load_json("anthropic_employment.json")
     gdm = load_json("gemini_4_argon.json")
+    use = load_json("openai_agent_use.json")
+    hrs = load_json("anthropic_agent_hours.json")
     out = []
 
     # --- code output
@@ -211,6 +223,37 @@ def build_series():
                      "ratio", N_OAI, OAI + "#internal-agent-usage-relative-to-human-labor-costs", asof="month",
                      note="Monthly, published to one decimal (values near zero show as 0). Labour cost is a three-month trailing average.",
                      points=[P(r["month"] + "-15", r["ratio"]) for r in oai["agent_to_labor_ratio"]["values"] if r["area"] == area]))
+
+    # --- agent working time against human working time
+    ah = hrs["agent_hours"]
+    ah_cav = "Interactive sessions that employees direct only; fleets of autonomous agents are left out. Human hours are headcount times an assumed 40-hour week, not measured."
+    ah_note = ("Agent runtime (inference and active tool use, waits over 30 minutes excluded) divided by human work-hours. Read at four points a month; "
+               "month ticks on the image are evenly spaced, so dates are good to about three days. ")
+    for col, slug, label, printed in [(1, "anthropic-agent-hours-research", "Anthropic: research organizations", "19×"),
+                                      (2, "anthropic-agent-hours-all", "Anthropic: all employees", "6×")]:
+        out.append(S(slug, "agent-hours", "Anthropic", label, "team" if col == 1 else "overall", "agent hours per human work-hour", N_EMP, ANT_EMP,
+                     estimate=True, caveat=ah_cav, note=ah_note + f"The chart prints the end value as {printed}.",
+                     points=[P(r[0], r[col], estimate=True) for r in ah["values"]]))
+    wd = use["agent_workdays"]
+    ends = wd["other_series_end_values"]
+    out.append(S("openai-agent-workdays", "agent-hours", "OpenAI", "OpenAI: agent workdays per researcher per day", "overall",
+                 "agent workdays (8 hours) per researcher per day", N_OAI, wd["anchor"],
+                 caveat="A different ratio from Anthropic's: eight hours of agent use per researcher per calendar day, not agent hours per human work-hour. Interactive use only, so automations are undercounted.",
+                 note="All research, 28-day moving average, kept at every seventh day. By team on 18 October 2026: "
+                      + ", ".join(f"{k.lower()} {v}" for k, v in ends.items() if k != "date") + ".",
+                 points=[P(d, v) for d, v in wd["values"]]))
+
+    # --- concurrent agents
+    cc = use["concurrency"]
+    buckets = cc["columns"][1:]
+    for n in (4, 8, 16):
+        first = next(i for i, b in enumerate(buckets) if b.startswith(f"[{n},"))
+        out.append(S(f"openai-concurrency-{n}plus", "concurrency", "OpenAI", f"OpenAI: {n} or more agents at once", f"at least {n}",
+                     "% of researchers with recorded activity", N_OAI, cc["anchor"], derived=True,
+                     caveat="Sum of OpenAI's published buckets, each rounded to 0.1 of a point, so the total can be off by a few tenths.",
+                     note="Researchers are grouped by their average daily peak number of concurrent agents over the trailing 28 days; kept at every seventh window. "
+                          + cc["gap"],
+                     points=[P(r[0], round(100 * sum(r[1 + first:]), 1)) for r in cc["values"]]))
 
     # --- horizon
     hz = [r for r in read_csv(DS / "metr-time-horizon" / "horizons.csv") if r["metric_id"] == "openai_delegated_p50"]
