@@ -14,18 +14,18 @@ HERE = Path(__file__).resolve().parent
 
 
 def cumulative() -> None:
-    # The same columns the annual bars stack — better incumbents, first feasible
-    # solutions, and both kinds of optimality update — summed per release date.
-    rows = sorted(read_csv(HERE / "miplib-solution-releases.csv"),
+    # Headline: problems whose status moved forward in each release (solved,
+    # proven infeasible, or moved from hard to easy), hand-tallied from the
+    # News Log into the status_advances column. Releases with none add no step.
+    rows = sorted((row for row in read_csv(HERE / "miplib-solution-releases.csv")
+                   if int(row["status_advances"])),
                   key=lambda row: row["release_date"])
     events_chart(
         HERE / "cumulative-algorithms-miplib.png",
-        title="MIPLIB 2017 solution updates: cumulative",
-        ylabel="Solution updates to date",
+        title="MIPLIB 2017: problems with a status advance",
+        ylabel="Count to date",
         dates=[row["release_date"] for row in rows],
-        weights=[int(row["better_incumbents"]) + int(row["first_known_feasible"])
-                 + int(row["new_optimal_solutions"]) + int(row["optimal_status_only"])
-                 for row in rows],
+        weights=[int(row["status_advances"]) for row in rows],
         source_label="MIPLIB 2017 News Log",
         source_url="https://miplib.zib.de/news.html",
         built_by=__file__,

@@ -275,7 +275,9 @@ def enwik9(src: Path) -> dict:
 
 
 # ------------------------------------------------------------ MIPLIB
-MIPLIB_START = "2019-08-26"  # scope: from solufile version 8, the first release with per-kind counts
+MIPLIB_START = "2019-08-26"  # solution counts: from solufile version 8, the first release with per-kind counts
+MIPLIB_STATUS = "Problems with a status advance"
+MIPLIB_SOLUTIONS = "Improved best-known solutions"
 
 
 def miplib_releases(src: Path) -> list[dict]:
@@ -293,50 +295,79 @@ def miplib_releases(src: Path) -> list[dict]:
                 break
             except ValueError:
                 day = None
-        if day is None or day < MIPLIB_START:
+        if day is None:
             continue
 
         def grab(*patterns):
             return sum(int(m) for p in patterns for m in re.findall(p, text, re.I))
 
-        better = grab(r"(\d+) better incumbent", r"(\d+) updated incumbent solutions",
-                      r"(\d+) incumbent solution submissions", r"another (\d+) instances have improving",
-                      r"(\d+) improved incumbent solutions", r"(\d+) new solutions have been added")
-        optimal = grab(r"(\d+) new optimal solution", r"(\d+) additional optimal",
-                       r"(\d+) are proven optimal")
-        first = grab(r"(\d+) instances have been reported solved for the first time",
-                     r"(\d+) of which on instances for which no solution was known",
-                     r"(\d+) are the first known solutions")
-        # Method rule: open-to-hard/easy status changes count as first feasible
-        # solutions, unless the same clause says the instances were shown
-        # infeasible/unbounded (no finite incumbent).
-        for n, tail in re.findall(r"(\d+) instances? updated from open to (?:hard|easy)((?:, with [^.,]*?(?: and [^.,]*?)?)?)(?=[.,])", text, re.I):
-            no_incumbent = sum(int(x) for x in re.findall(r"(\d+) (?:infeasible|unbounded)", tail))
-            first += int(n) - no_incumbent
-        # "Instance X previously tagged infeasible was found feasible": a first feasible solution.
-        first += len(re.findall(r"previously tagged infeasible was found feasible", text, re.I))
-        status_only = grab(r"(\d+) previous solutions have been marked as optimal")
-        # "N improved incumbents, of which F are first known and O proven optimal"
-        # and "N new solutions, F of which on instances with none": make disjoint.
-        if re.search(r"of which", text):
-            better -= first + (optimal if re.search(r"are proven optimal", text) else 0)
-        total = better + optimal + first + status_only
-        if total == 0:
-            continue  # announcements without solution counts (tools, maintainers, ...)
+        # Status advances: one count per problem per release whose status moved
+        # forward. A problem leaves "open" when it is solved to proven optimality
+        # or proven infeasible/unbounded (the log's wording for this changed in
+        # 2024 from "new optimal solutions" to "updated from open to hard/easy"),
+        # and moves from "hard" to "easy" once a solver finishes it within the
+        # library's time limit. Backward moves and corrections ("easy to hard",
+        # "corrected from hard to open", "optimal to easy") are not counted, and
+        # are not subtracted.
+        status = grab(r"(\d+) (?:previously open|additional) instances have been solved",
+                      r"(\d+) instances have been reported solved for the first time",
+                      r"(\d+) are proven optimal", r"(\d+) new optimal solution",
+                      r"(\d+) additional optimal",
+                      r"(\d+) previous solutions have been marked as optimal",
+                      r"(\d+) instances? updated from (?:open to (?:hard|easy)|hard to easy)",
+                      r"(\d+) instances? updated to (?:easy|infeasible)")
+        status += len(re.findall(r"moved from .hard. to .easy.", text))
+        # "a new optimal solution for the previously known optimal objective
+        # value" is another solution to a problem already solved: no status change.
+        status -= len(re.findall(r"new optimal solution for the previously known optimal", text, re.I))
+
+        better = optimal = first = first_solution = status_only = 0
+        if day >= MIPLIB_START:
+            better = grab(r"(\d+) better incumbent", r"(\d+) updated incumbent solutions",
+                          r"(\d+) incumbent solution submissions", r"another (\d+) instances have improving",
+                          r"(\d+) improved incumbent solutions", r"(\d+) new solutions have been added")
+            optimal = grab(r"(\d+) new optimal solution", r"(\d+) additional optimal",
+                           r"(\d+) are proven optimal")
+            # First known solutions announced as solutions (the problem stays open).
+            first_solution = grab(r"(\d+) of which on instances for which no solution was known",
+                                  r"(\d+) are the first known solutions")
+            # "Instance X previously tagged infeasible was found feasible": a first feasible solution.
+            first_solution += len(re.findall(r"previously tagged infeasible was found feasible", text, re.I))
+            first = first_solution + grab(r"(\d+) instances have been reported solved for the first time")
+            # Ledger rule: open-to-hard/easy status changes count as first feasible
+            # solutions, unless the same clause says the instances were shown
+            # infeasible/unbounded (no finite incumbent).
+            for n, tail in re.findall(r"(\d+) instances? updated from open to (?:hard|easy)((?:, with [^.,]*?(?: and [^.,]*?)?)?)(?=[.,])", text, re.I):
+                no_incumbent = sum(int(x) for x in re.findall(r"(\d+) (?:infeasible|unbounded)", tail))
+                first += int(n) - no_incumbent
+            status_only = grab(r"(\d+) previous solutions have been marked as optimal")
+            # "N improved incumbents, of which F are first known and O proven optimal"
+            # and "N new solutions, F of which on instances with none": make disjoint.
+            if re.search(r"of which", text):
+                sub = first_solution + (optimal if re.search(r"are proven optimal", text) else 0)
+                better -= sub
+        if better + optimal + first + status_only + status == 0:
+            continue  # announcements without solution or status counts (tools, maintainers, ...)
         out.append({"release_date": day, "better_incumbents": better, "new_optimal_solutions": optimal,
-                    "first_known_feasible": first, "optimal_status_only": status_only, "text": text})
+                    "first_known_feasible": first, "first_solution": first_solution,
+                    "optimal_status_only": status_only, "status_advances": status, "text": text})
     return sorted(out, key=lambda r: r["release_date"])
 
 
 def miplib(src: Path) -> dict:
     rows = miplib_releases(src)
-    xs, ys = events([r["release_date"] for r in rows],
-                    [r["better_incumbents"] + r["first_known_feasible"] + r["new_optimal_solutions"]
-                     + r["optimal_status_only"] for r in rows])
-    return sidecar(kind="events", better="up", title="MIPLIB 2017 solution updates: cumulative",
-                   subtitle="Cumulative count of events to date", ylabel="Solution updates to date",
-                   now=max(xs), source_label="MIPLIB 2017 News Log",
-                   source_url="https://miplib.zib.de/news.html", series=[("", xs, ys)])
+    moved = [r for r in rows if r["status_advances"]]
+    sx, sy = events([r["release_date"] for r in moved], [r["status_advances"] for r in moved])
+    sol = [r for r in rows if r["better_incumbents"] + r["first_solution"]]
+    ix, iy = events([r["release_date"] for r in sol],
+                    [r["better_incumbents"] + r["first_solution"] for r in sol])
+    return sidecar(kind="events", better="up", title="MIPLIB 2017: problems with a status advance",
+                   subtitle="Mixed-integer programming test problems (MIPLIB 2017, about 1,065) newly solved "
+                            "or moved from hard to easy; cumulative",
+                   ylabel="Count to date",
+                   now=max(sx + ix), source_label="MIPLIB 2017 News Log",
+                   source_url="https://miplib.zib.de/news.html",
+                   series=[(MIPLIB_STATUS, sx, sy), (MIPLIB_SOLUTIONS, ix, iy)])
 
 
 # ------------------------------------------------------------ Stockfish

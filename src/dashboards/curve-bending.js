@@ -1040,6 +1040,22 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     );
   }
 
+  // Series with more than one line (and no unconfirmed points) get a legend naming each line.
+  const subsLegendNode =
+    subs.length > 1
+      ? el(
+          "div",
+          { class: "pers-legend" },
+          ...subs.map((sub, i) =>
+            el(
+              "span",
+              { class: "pers-legend-item" },
+              el("span", { class: "pers-swatch", style: { background: i === 0 ? SERIES_COLORS.primary : SERIES_COLORS.secondary } }),
+              sub
+            )
+          )
+        )
+      : null;
   const legendNode = hasUnconfirmed
     ? el(
         "div",
@@ -1056,7 +1072,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           "Unconfirmed (serious*, dashed)"
         )
       )
-    : null;
+    : subsLegendNode;
 
   const zoom = renderZoomFrame({
     title: smeta.title,
@@ -1161,7 +1177,8 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           domain: computeXDomainToNow(activeAll.map((p) => p.year), false),
           label: "Year",
           labelAnchor: "center",
-          tickFormat: (d) => String(Math.round(d)),
+          // Label whole years only, so half-year ticks do not repeat a year.
+          tickFormat: (d) => (Math.abs(d - Math.round(d)) < 1e-6 ? String(Math.round(d)) : ""),
           grid: true,
         },
         y: yCfg,

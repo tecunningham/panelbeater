@@ -46,7 +46,7 @@ SERIES_CATALOG = [
     ("math-bounds", "math-alphaevolve-records", "AlphaEvolve math records"),
     ("math-bounds", "math-optimization-constants", "Optimization constant records"),
     # Optimization
-    ("optimization", "algorithms-miplib", "MIPLIB solved instances"),
+    ("optimization", "algorithms-miplib", "MIPLIB problems with a status advance"),
     ("optimization", "algorithms-gurobi", "Gurobi MILP solver speedup"),
     ("optimization", "algorithms-enwik9", "Hutter Prize (enwik9 compression)"),
     ("optimization", "algorithms-cifar10", "CIFAR-10 airbench speedrun"),

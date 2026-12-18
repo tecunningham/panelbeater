@@ -67,6 +67,42 @@ the classification depends on prose; it checks whether the live log has
 advanced beyond the last vendored solufile. [`check.py`](check.py) recomputes the fact lines
 above from the CSV.
 
+## Status advances (headline since 2026-12-18)
+
+The dashboard's headline line is no longer the count of announced solution
+updates. It is the cumulative number of **problems whose status moved
+forward**, tallied per release in the `status_advances` column and derived
+independently from the archived News Log in `derive/records.py` (the two
+agree release by release: 172 through solufile 38).
+
+A status advance is one problem, in one release, that left "open" (solved to
+proven optimality, or shown infeasible or unbounded) or moved from "hard" to
+"easy". The log's wording for leaving "open" changed over time: "N additional
+instances have been solved" (2018–2019), "N new optimal solutions" and "N
+previous solutions marked as optimal" (2020–2023), then "N instances updated
+from open to hard/easy" (2024 on). All are counted. Rules:
+
+- "a new optimal solution for the previously known optimal objective value"
+  (solufiles 27 and 28) is not a status change and is not counted.
+- "N instances updated to easy" without an origin (solufiles 37 and 38) is
+  counted: either origin is a forward move.
+- solufile 38's "2 instances updated from open to hard, with 1 infeasible and
+  1 unbounded" is read as two problems, not four.
+- backward moves and corrections (easy to hard in solufile 29, "corrected from
+  hard to open" in 31, "optimal to easy" in 36, bmocbd2 in solufile 7) are
+  neither counted nor subtracted.
+- first known feasible solutions (November 2019, February 2020, supportcase22)
+  leave the problem open, so they go to the second line, not this one.
+
+Of the 172, 63 are explicit hard-to-easy moves (30 each in solufiles 28 and
+36), which follow the maintainers re-running solvers and so arrive in batches.
+Rows for solufiles 2 to 7 carry only this column; their other columns are 0
+because those announcements give no per-kind solution counts.
+
+The second line, "Improved best-known solutions", is better incumbents plus
+first known feasible solutions (759 through solufile 38). One problem can be
+counted there many times, and the count ignores the size of the improvement.
+
 ## Limitations
 
 - **publication dates, not discovery dates.** A year with one large release

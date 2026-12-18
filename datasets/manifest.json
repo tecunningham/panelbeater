@@ -1265,7 +1265,7 @@
             "provenance"
           ],
           "rows": 26,
-          "bytes": 8129
+          "bytes": 8207
         },
         {
           "path": "points.csv",
@@ -1281,8 +1281,8 @@
             "status",
             "note"
           ],
-          "rows": 4009,
-          "bytes": 306507
+          "rows": 4036,
+          "bytes": 309810
         },
         {
           "path": "reconciliation.csv",
@@ -1304,7 +1304,7 @@
             "final_ledger"
           ],
           "rows": 26,
-          "bytes": 1733
+          "bytes": 1724
         }
       ],
       "pipeline": {
@@ -1563,8 +1563,8 @@
             "filename": "algorithms-miplib/miplib-solution-releases.csv",
             "url": "https://miplib.zib.de/news.html",
             "retrieved_at": "2026-12-07T00:00:00Z",
-            "bytes": 1755,
-            "sha256_short": "a94ec0879f94",
+            "bytes": 2165,
+            "sha256_short": "73d1d0a98010",
             "content_type": "text/csv"
           },
           {
