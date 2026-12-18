@@ -32,6 +32,14 @@
       "label": "Informal estimate, not a fitted horizon",
       "note": "Five points from a forum comment: the date the best model first reached 50% on each maths benchmark, paired with a rough guess of the human time its problems take. Not comparable in rigour to the fitted series.",
       "source_url": "https://www.lesswrong.com/posts/iEkksmar6mtuQtdsR?commentId=AFohhYuuwLiaF7dW5"
+    },
+    {
+      "id": "pi-half-finished",
+      "series": "pi_physical_p50",
+      "scope": "series",
+      "label": "Counts half-finished tasks; lab's own evaluation",
+      "note": "The horizon is the task length at which a model has a 50% chance of completing more than half of a task's steps, not of finishing it as in METR's horizons. Task length is expert teleoperation time on the same robot. Physical Intelligence evaluated its own models and publishes no intervals or data file; two values and the model dates are read from its chart.",
+      "source_url": "https://www.pi.website/download/pi1.pdf"
     }
   ]
 }

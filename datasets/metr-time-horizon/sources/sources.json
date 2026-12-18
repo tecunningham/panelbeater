@@ -95,6 +95,22 @@
       "bytes": 1405,
       "description": "Hand transcription of five maths benchmark data points from a LessWrong comment; not an upstream file",
       "filename": "lesswrong_barry_math_horizons.json"
+    },
+    {
+      "url": "https://www.pi.website/download/pi1.pdf",
+      "fetched_at": "2026-12-17",
+      "sha256": "246a3fb83e9f44a03b71613f4d1ba75ecbcc153e68981b364a8ea911c8ace3df",
+      "bytes": 2814,
+      "description": "Hand transcription of the physical task horizons in Physical Intelligence's \u03c01 paper (Section 5.1 text; two values and the model dates read from Figure 7); not an upstream file. The 20 MB PDF is not archived.",
+      "filename": "physical_intelligence/pi1_physical_task_horizon.json"
+    },
+    {
+      "url": "https://www.pi.website/download/pi1.pdf",
+      "fetched_at": "2026-12-17",
+      "sha256": "cabb2165c2436401130042948f0e489d93fd53f44064a40e1672a2481f086847",
+      "bytes": 57693,
+      "description": "Crop of Figure 7 (top-right panel, PDF page 9 rendered at 400 dpi) used to read \u03c00, \u03c00.6 and the model dates",
+      "filename": "physical_intelligence/pi1_fig7_horizon_by_model_date.png"
     }
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "source": "Physical Intelligence, π1: Action-native pre-training for long-horizon reasoning and dexterous control (16 December 2026), Section 5.1 and Figure 7",
+  "url": "https://www.pi.website/download/pi1.pdf",
+  "blog_url": "https://www.pi.website/blog/pi1",
+  "transcribed": "2026-12-17",
+  "how": "Horizon values are those stated in Section 5.1 where the text gives one. π0 and π0.6 have no value in the text and are read from the top-right panel of Figure 7 (archived crop, 400 dpi render of PDF page 9) by fitting the log axis to its eight gridlines and locating each marker's centre; the same reading reproduces the seven stated values to within 1% except Fable 5.2 (18 s read against 20 s stated). Model dates are the x-positions in that panel, taking the 12/24 tick as 1 December 2024 (this puts π0 on its 31 October 2024 release date); π1 is dated to the paper. The figure's error bars are not transcribed because the paper does not say what interval they show.",
+  "points": [
+    {
+      "model": "π0",
+      "lab": "Physical Intelligence",
+      "date": "2024-10-31",
+      "horizon_seconds": 7.0,
+      "value_from": "chart",
+      "kind": "policy"
+    },
+    {
+      "model": "π0.5",
+      "lab": "Physical Intelligence",
+      "date": "2025-04-22",
+      "horizon_seconds": 8,
+      "value_from": "text: 8 seconds",
+      "kind": "policy"
+    },
+    {
+      "model": "π0.6",
+      "lab": "Physical Intelligence",
+      "date": "2025-10-14",
+      "horizon_seconds": 26.3,
+      "value_from": "chart",
+      "kind": "policy"
+    },
+    {
+      "model": "π0.7",
+      "lab": "Physical Intelligence",
+      "date": "2026-04-12",
+      "horizon_seconds": 39,
+      "value_from": "text: 39 seconds",
+      "kind": "policy"
+    },
+    {
+      "model": "π1-dev1",
+      "lab": "Physical Intelligence",
+      "date": "2026-07-29",
+      "horizon_seconds": 71,
+      "value_from": "text: 1 min 11 seconds",
+      "kind": "policy"
+    },
+    {
+      "model": "π1-dev2",
+      "lab": "Physical Intelligence",
+      "date": "2026-10-30",
+      "horizon_seconds": 130,
+      "value_from": "text: 2 min 10 seconds",
+      "kind": "policy"
+    },
+    {
+      "model": "π1",
+      "lab": "Physical Intelligence",
+      "date": "2026-12-16",
+      "horizon_seconds": 413,
+      "value_from": "text: 6 min 53 seconds",
+      "kind": "policy"
+    },
+    {
+      "model": "Fable 5.2",
+      "lab": "Anthropic",
+      "date": "2026-11-09",
+      "horizon_seconds": 20,
+      "value_from": "text: 20 seconds",
+      "kind": "language model via inspect-robots harness"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "lab": "OpenAI",
+      "date": "2026-11-17",
+      "horizon_seconds": 32,
+      "value_from": "text: 32 seconds",
+      "kind": "language model via inspect-robots harness"
+    }
+  ]
+}

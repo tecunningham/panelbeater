@@ -58,8 +58,8 @@
    "filename": "../../metr-time-horizon/horizons.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/metr-time-horizon/horizons.csv",
    "retrieved_at": "2026-12-17T23:20:00Z",
-   "sha256": "2e32af8586c193bd3016937113b089c62b5e5a8546f37887b39a20f1fc15bc85",
-   "bytes": 97615,
+   "sha256": "02b54d84d14c9ffbc4befc8a227f770cdd21d586a356d265bc474a373b6b7501",
+   "bytes": 100340,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {

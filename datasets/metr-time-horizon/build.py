@@ -38,6 +38,7 @@ SRC_Q4 = SRC_DIR / "q4_2026"
 SRC_CD = SRC_DIR / "cross_domain" / "all_data.csv"
 SRC_AISI_PNG = SRC_DIR / "aisi_cyber_horizon_2026_05.png"
 SRC_LYPTUS = SRC_DIR / "lyptus" / "model_summaries_human_2M.csv"
+SRC_PI = SRC_DIR / "physical_intelligence" / "pi1_physical_task_horizon.json"
 SRC_BARRY = SRC_DIR / "lesswrong_barry_math_horizons.json"
 
 MODEL_CLEAN = {
@@ -561,6 +562,33 @@ def build(out_dir: Path) -> None:
             "note": f"Date the best model first reached 50% on {pt['benchmark']}; human time as written: {pt['as_written']}",
         }
         for pt in barry["points"]
+    )
+
+    # 2i. Physical Intelligence "physical task horizon" (pi1 paper, Dec 2026)
+    pi = json.loads(SRC_PI.read_text(encoding="utf-8"))
+    all_h.extend(
+        {
+            "metric_id": "pi_physical_p50",
+            "metric_name": "Physical Intelligence Robot Task Horizon (p50)",
+            "group": "cross_domain",
+            "reliability": "50%",
+            "domain": "Robot Manipulation (Real-World, Unseen Scenes)",
+            "model": pt["model"],
+            "lab": pt["lab"],
+            "date": pt["date"],
+            "horizon_min": fmt(pt["horizon_seconds"] / 60.0),
+            "ci_low_min": "",
+            "ci_high_min": "",
+            "is_frontier": "true" if pt["kind"] == "policy" else "false",
+            "source_name": "Physical Intelligence (Dec 2026)",
+            "source_url": pi["blog_url"],
+            "note": (
+                "Language model driving the robot through the inspect-robots harness; not on the line"
+                if pt["kind"] != "policy"
+                else f"Horizon from {pt['value_from']}; date from Figure 7"
+            ),
+        }
+        for pt in pi["points"]
     )
 
     h_fields = [
