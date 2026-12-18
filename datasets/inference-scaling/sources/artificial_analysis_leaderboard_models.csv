@@ -1,0 +1,88 @@
+aa_model_id,release_slug,release,name,setting,creator,is_reasoning,intelligence_index,cost_per_task_usd,time_per_task_s,price_1m_input_usd,price_1m_output_usd
+016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a,minimax-m4,MiniMax-M4,MiniMax-M4 (Max),Max,MiniMax,true,42.7127,1.907,2120.21,0.8,3.1
+042e8a37-fcd0-40f4-8f41-99215fb68eda,claude-sonnet-5-5,Claude Sonnet 5.5,"Claude Sonnet 5.5 (Medium, Default Fallback)","Medium, Default Fallback",Anthropic,true,27.8701,0.941224,267.985,2,10
+09fea5f5-7217-452d-b693-fcca01e07bdf,gemini-4-neon,Gemini 4 Neon,Gemini 4 Neon (Low),Low,Google,true,38.7965,1.01644,201.138,3,15
+0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8,claude-fable-5-2,Claude Fable 5.2,"Claude Fable 5.2 (Medium, Default Fallback)","Medium, Default Fallback",Anthropic,true,53.5376,4.61161,495.908,8,40
+0cb139e2-02de-4c49-b7b4-b174937a83fc,ernie-5-5-flash,ERNIE 5.5 Flash Preview,ERNIE 5.5 Flash Preview,,Baidu,true,28.9112,1.29342,977.828,0.28,1.13
+0d39b2e4-5c40-4357-a086-3e13895cfadc,gpt-6-3-astra,GPT-6.3 Astra,GPT-6.3 Astra (Low),Low,OpenAI,true,38.6283,0.407715,71.9595,8,40
+0d3c777f-6817-42d7-9bb9-223314bc5a57,gpt-6-1-terra,GPT-6.1 Terra,GPT-6.1 Terra (Non-reasoning),Non-reasoning,OpenAI,false,28.2089,0.269397,214.32,1,5
+0d3eaafd-54ed-4f78-bdd7-05a2db883986,gemini-4-carbon,Gemini 4 Carbon,Gemini 4 Carbon (Medium),Medium,Google,true,53.3947,7.52625,1403.54,4,20
+17822bbd-acfc-4d8f-8a6a-2fdd8296c259,step-5,Step 5,Step 5,,StepFun,true,36.4501,1.92948,469.819,1,2.7
+19496b81-9f41-4214-a77a-1df803b3c5ae,glm-5-3-flash,GLM-5.3-Flash,GLM-5.3-Flash (Max),Max,Z.ai,true,25.8964,0.808064,2139.94,0.15,0.5
+19813eb2-460a-475c-af65-810bb8660fec,gpt-6-luna,GPT-6 Luna,GPT-6 Luna (Xhigh),Xhigh,OpenAI,true,20.5706,0.160023,413.683,0.1,0.5
+1bb40beb-8574-4b7a-94ed-501ebca201d2,gpt-6-3-astra,GPT-6.3 Astra,GPT-6.3 Astra (Max),Max,OpenAI,true,61.4583,8.06472,908.411,8,40
+1e9907e0-ffac-4595-b006-962e4f1da7cf,north-mini-code,North Mini Code,North Mini Code,,Cohere,true,3.27174,0,139.53,0,0
+20829974-af06-497e-9f42-77fb958d43b9,claude-haiku-5-5,Claude Haiku 5.5,Claude Haiku 5.5 (High),High,Anthropic,true,26.2634,0.836454,460.084,0.1,0.5
+208c16f0-8c5b-4524-ac8a-ac74c02e80a9,grok-4-7,Grok 4.7,Grok 4.7 (Low),Low,SpaceXAI,true,27.8133,4.27615,495.373,2,6
+24d8fdfe-6241-424e-b7b7-1b6efb06e4fb,mimo-v2-6-pro,MiMo-V2.6-Pro,MiMo-V2.6-Pro,,Xiaomi,true,27.4264,0.322917,3067.26,0.435,0.87
+259b56fc-e0f5-47e6-9021-6ee474af7520,gpt-6-3-astra,GPT-6.3 Astra,GPT-6.3 Astra (Xhigh),Xhigh,OpenAI,true,58.9294,3.36667,412.834,8,40
+268525e2-f873-4178-bc07-e6a0ee1f002d,claude-sonnet-5-5,Claude Sonnet 5.5,"Claude Sonnet 5.5 (High, Default Fallback)","High, Default Fallback",Anthropic,true,37.6669,1.9796,487.437,2,10
+272f5f03-aea9-4675-a244-2b753b618cdf,grok-4-7,Grok 4.7,Grok 4.7 (High),High,SpaceXAI,true,33.3071,11.3119,1050.85,2,6
+27c326a6-ec9b-415f-a29e-b1f4927484dc,gpt-6-2-sol,GPT-6.2 Sol,GPT-6.2 Sol (Xhigh),Xhigh,OpenAI,true,51.7941,0.732619,450.37,2,10
+2a3c5c25-033f-441e-aa6b-6c0b6154b3f7,glm-5-4,GLM-5.4,GLM-5.4 (Low),Low,Z.ai,true,26.5482,3.46578,592.158,1.4,4.4
+2ba1a8f6-e052-4a33-b178-4db1e86157e4,gemini-4-neon,Gemini 4 Neon,Gemini 4 Neon (Medium),Medium,Google,true,50.5079,2.1793,447.152,3,15
+2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e,command-a-plus,Command A+,Command A+,,Cohere,true,5.90826,0,215.467,0,0
+2f3c4dc9-a450-4303-8697-0237257cf08f,claude-opus-5-5,Claude Opus 5.5,"Claude Opus 5.5 (Max, Default Fallback)","Max, Default Fallback",Anthropic,true,55.1326,12.2221,1736.79,4,20
+36667da0-9222-4967-adbb-f7efa15ad213,gpt-6-luna,GPT-6 Luna,GPT-6 Luna (Medium),Medium,OpenAI,true,16.2769,0.0523681,192.095,0.1,0.5
+38a98e3d-779b-49ec-b005-230a3a72088a,muse-wonder,Muse Wonder,Muse Wonder (High),High,Meta,true,36.1363,5.20964,605.589,4,20
+41b5bf5e-daf6-42d9-b8d1-60e340a3028d,claude-haiku-5-5,Claude Haiku 5.5,Claude Haiku 5.5 (Xhigh),Xhigh,Anthropic,true,31.2065,1.32887,680.131,0.1,0.5
+42908ae3-d3bd-4934-be19-fbff93d3fde8,claude-haiku-5-5,Claude Haiku 5.5,Claude Haiku 5.5 (Low),Low,Anthropic,true,17.1696,0.184424,174.292,0.1,0.5
+4416ca93-fde6-4b7b-abbc-3a6be109cc3d,claude-opus-5-5,Claude Opus 5.5,"Claude Opus 5.5 (Low, Default Fallback)","Low, Default Fallback",Anthropic,true,31.7665,1.16432,217.814,4,20
+44cb7922-27b5-4333-b054-108e6178a519,mistral-5-0-flash,Mistral 5 Flash,Mistral 5 Flash (Max),Max,Mistral,true,36.6653,0.98274,567.816,0.21,0.6
+50945556-858a-4154-83e5-8a9d0a211eae,mistral-5-0-nano,Mistral 5 Nano,Mistral 5 Nano (Max),Max,Mistral,true,33.2798,0.562254,372.749,0.105,0.3
+593f2d23-247b-41c9-a679-cebd225f0a9a,claude-fable-5-2,Claude Fable 5.2,"Claude Fable 5.2 (Max, Default Fallback)","Max, Default Fallback",Anthropic,true,61.621,32.6296,3063.6,8,40
+59627802-1546-422c-9a65-65b61c022d36,grok-4-7,Grok 4.7,Grok 4.7 (Xhigh),Xhigh,SpaceXAI,true,34.0058,14.8861,1228.92,2,6
+63cb48ea-0b0c-4e07-8ded-6d28dec4fa28,gpt-6-luna,GPT-6 Luna,GPT-6 Luna (Non-reasoning),Non-reasoning,OpenAI,false,8.99642,0.160265,134.079,0.1,0.5
+665c67ca-09eb-48f0-a7a3-0096e1d5de51,kimi-k3-1-pro,Kimi K3.1 Pro,Kimi K3.1 Pro,,Kimi,true,43.0565,4.59364,2266.73,2,10
+69468cce-7b5c-414a-b498-41df4c34df85,reflection-beam,Beam 1.0,Beam 1.0,,Reflection,true,15.3988,0.406131,103.378,0.4,1.2
+6fb13851-40ce-4bda-ad3f-6b38e0c5daa7,gpt-6-luna,GPT-6 Luna,GPT-6 Luna (Max),Max,OpenAI,true,24.3862,0.269571,635.947,0.1,0.5
+76111b32-7646-4ecc-8b47-441b4cac4103,gpt-6-3-astra,GPT-6.3 Astra,GPT-6.3 Astra (High),High,OpenAI,true,57.64,2.39162,288.599,8,40
+76942526-cc96-46b0-bc27-29561c53ed70,claude-fable-5-2,Claude Fable 5.2,"Claude Fable 5.2 (Xhigh, Default Fallback)","Xhigh, Default Fallback",Anthropic,true,58.985,18.26,1808.22,8,40
+77d3633a-0341-4326-965b-6dd3fc23cb55,muse-ember-1-1,Muse Ember 1.1,Muse Ember 1.1 (Max),Max,Meta,true,37.0874,0.0881711,496.051,0.07,0.35
+7c667f2d-0149-4eb1-864c-7e66c166ad88,gemini-4-neon,Gemini 4 Neon,Gemini 4 Neon (Xhigh),Xhigh,Google,true,59.1047,7.52099,1295.19,3,15
+7d064a11-6e78-4030-b535-cdf940615041,claude-haiku-5-5,Claude Haiku 5.5,Claude Haiku 5.5 (Max),Max,Anthropic,true,34.0514,2.28063,1081.87,0.1,0.5
+7d1229bc-deea-4717-ba5b-f59a35d991e3,gpt-6-luna,GPT-6 Luna,GPT-6 Luna (High),High,OpenAI,true,18.7715,0.105925,309.854,0.1,0.5
+80ecf181-9035-4955-b4b1-5fe885ebeb1d,deepseek-v4-1-flash,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214 (Max),Max,DeepSeek,true,37.6697,0.974727,1002.77,0.3,1.2
+82b37079-56d9-4451-8a1a-22b0a921f4f8,gpt-6-2-sol,GPT-6.2 Sol,GPT-6.2 Sol (Medium),Medium,OpenAI,true,47.8942,0.473636,267.308,2,10
+88c68c50-03c1-458a-9292-bd398c27adc5,gemini-4-hydrogen,Gemini 4 Hydrogen,Gemini 4 Hydrogen (Low),Low,Google,true,22.0303,0.410495,89.2574,1.5,7.5
+8bab92b8-d8af-4816-acd1-0e8620b7612c,gpt-6-3-astra,GPT-6.3 Astra,GPT-6.3 Astra (Medium),Medium,OpenAI,true,53.6788,1.20464,172.335,8,40
+909ed0ba-bcc5-4f38-8162-08a4e187a772,gemini-4-carbon,Gemini 4 Carbon,Gemini 4 Carbon (High),High,Google,true,55.1225,8.79981,1642.79,4,20
+975aeaef-50bd-4a65-9c73-f1015adcd4d4,claude-sonnet-5-5,Claude Sonnet 5.5,"Claude Sonnet 5.5 (Xhigh, Default Fallback)","Xhigh, Default Fallback",Anthropic,true,46.3952,4.9636,1059.55,2,10
+9b696f5b-b5d2-4b1f-9ed5-7c1446ec8421,gemini-4-neon,Gemini 4 Neon,Gemini 4 Neon (High),High,Google,true,56.8318,4.38868,815.446,3,15
+a1a84b18-e8c9-48fb-8e04-6003bd9f6ff4,gpt-6-2-sol,GPT-6.2 Sol,GPT-6.2 Sol (Max),Max,OpenAI,true,53.8089,1.1421,716.453,2,10
+a6f93165-e4d1-4fee-a20b-eb0e966e4478,tencent-hy4-flash,Tencent Hy4 Flash,Tencent Hy4 Flash,,Tencent,true,22.2506,0.0674607,387.408,0.07,0.281
+a77965fb-2117-4e2c-bd8b-80b5579a7e7e,gpt-6-2-sol,GPT-6.2 Sol,GPT-6.2 Sol (Low),Low,OpenAI,true,35.9126,0.220118,138.124,2,10
+af26fff4-8120-41be-a5f0-86aaea023f20,claude-haiku-5-5,Claude Haiku 5.5,Claude Haiku 5.5 (Medium),Medium,Anthropic,true,22.105,0.46257,302.383,0.1,0.5
+b0c462cf-f2d0-4126-9434-28db9502219f,gpt-6-1-terra,GPT-6.1 Terra,GPT-6.1 Terra (Max),Max,OpenAI,true,46.9859,1.08236,1239.44,1,5
+b171d979-5ec1-45de-b8b9-db1ee65e77ec,claude-sonnet-5-5,Claude Sonnet 5.5,"Claude Sonnet 5.5 (Max, Default Fallback)","Max, Default Fallback",Anthropic,true,51.958,12.2482,2329.52,2,10
+b3866703-a9f7-4ea2-8f3f-b361c90aaf0e,gemini-4-carbon,Gemini 4 Carbon,Gemini 4 Carbon (Low),Low,Google,true,50.2172,8.01083,1183.48,4,20
+bbc2ffea-cf6b-43be-8c41-1769347e234d,claude-sonnet-5-5,Claude Sonnet 5.5,"Claude Sonnet 5.5 (Low, Default Fallback)","Low, Default Fallback",Anthropic,true,23.0915,0.628405,199.311,2,10
+bf9708d8-933d-44f6-affa-b696a7a650c9,gpt-6-luna,GPT-6 Luna,GPT-6 Luna (Low),Low,OpenAI,true,8.92493,0.00483402,29.3318,0.1,0.5
+c441e158-a87d-4116-911b-93325e4b4f1c,gpt-6-1-terra,GPT-6.1 Terra,GPT-6.1 Terra (Medium),Medium,OpenAI,true,33.6983,0.203669,262.186,1,5
+c59f8f9b-343a-4baf-9ac9-1845f16232b7,solar-mini-4-5,Solar Mini 4.5,Solar Mini 4.5,,Upstage,true,22.7056,1.16029,1010.23,0.1,0.4
+c955b262-a17f-4f1a-b097-6860b866295b,gpt-6-1-terra,GPT-6.1 Terra,GPT-6.1 Terra (Low),Low,OpenAI,true,25.0242,0.078271,106.59,1,5
+cd85e412-c43f-4535-bf8e-5ba113d97ca3,gpt-6-2-sol,GPT-6.2 Sol,GPT-6.2 Sol (High),High,OpenAI,true,51.0595,0.648327,372.926,2,10
+cfc7acb1-d903-4858-9b6c-6c7776caf8f9,claude-fable-5-2,Claude Fable 5.2,"Claude Fable 5.2 (Low, Default Fallback)","Low, Default Fallback",Anthropic,true,50.6422,3.74007,411.707,8,40
+d17d37b6-218d-4933-a82e-02a44da5d142,amazon-ergo,Amazon Ergo,Amazon Ergo,,Amazon,true,34.8304,2.1222,562.725,1,3
+d274918e-ea82-4951-8b37-8ed9ab898dbc,tencent-hy4,Tencent Hy4,Tencent Hy4,,Tencent,true,32.2165,1.18835,891.288,0.834,2.501
+d3592abd-9b12-48be-abef-69e77074771c,qwen4-35b-a3b,Qwen4 35B A3B,Qwen4 35B A3B (Non-reasoning),Non-reasoning,Alibaba,false,14.0167,0.941921,1131.35,0.06,0.36
+da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402,inkling-2-mini,Inkling 2 Mini,Inkling 2 Mini,,Thinking Machines,true,19.008,0.708797,2494.47,0.15,0.5
+dad0e3b1-e3e7-477a-99f9-c14457a91114,gemini-4-hydrogen,Gemini 4 Hydrogen,Gemini 4 Hydrogen (Xhigh),Xhigh,Google,true,49.9286,3.60609,893.89,1.5,7.5
+dae0262d-26a4-44d1-925a-6f2731cbda6a,gemini-4-hydrogen,Gemini 4 Hydrogen,Gemini 4 Hydrogen (High),High,Google,true,46.7728,2.16538,510.519,1.5,7.5
+ddfa876f-ec7d-4b90-8d60-24b6dde38328,qwen4-35b-a3b,Qwen4 35B A3B,Qwen4 35B A3B (Xhigh),Xhigh,Alibaba,true,23.9178,0.708255,2742.1,0.06,0.36
+df5bf99d-d228-4715-b41b-19ca86118777,claude-opus-5-5,Claude Opus 5.5,"Claude Opus 5.5 (Xhigh, Default Fallback)","Xhigh, Default Fallback",Anthropic,true,53.5729,7.39802,1120.08,4,20
+e2c0623e-c855-4a61-bb66-be1f1ed43234,nemotron-3-5-super-vl,Nemotron 3.5 Super VL,Nemotron 3.5 Super VL,,NVIDIA,true,12.5096,0.87298,310.328,0.15,0.5
+e2ed7885-d46b-4da7-a873-f12f88af0081,inkling-2-small,Inkling 2 Small,Inkling 2 Small,,Thinking Machines,true,27.7608,1.37309,1421.93,0.3,1
+e7a54873-24ad-4b27-b49e-b8f3c6a4d7b0,deepseek-v4-1-flash,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214 (High),High,DeepSeek,true,35.5896,,,,
+e8d443ba-8aca-4830-a186-ae869bb9c6fe,gpt-6-1-terra,GPT-6.1 Terra,GPT-6.1 Terra (Xhigh),Xhigh,OpenAI,true,41.0687,0.459187,603.517,1,5
+e994a6e0-d36b-4dab-8ae1-c1b469e4d9e2,muse-wonder-full,Muse Wonder Full,Muse Wonder Full (Max),Max,Meta,true,46.4893,,,,
+ea3e1f50-f62d-41d2-849a-9af0413e4d37,gpt-6-1-terra,GPT-6.1 Terra,GPT-6.1 Terra (High),High,OpenAI,true,37.9313,0.312065,373.032,1,5
+ea5019ae-b0b7-49a5-80b3-0e584807af0f,mistral-large-4,Mistral Large 4,Mistral Large 4 (High),High,Mistral,true,24.4039,2.77158,975.232,0.7,2.1
+ea9e0da6-169f-43c6-92f5-730a10d6ff8d,claude-opus-5-5,Claude Opus 5.5,"Claude Opus 5.5 (Medium, Default Fallback)","Medium, Default Fallback",Anthropic,true,44.7076,2.9117,489.053,4,20
+f0537484-af30-4a8a-bf34-368c552e5cfd,gemini-4-hydrogen,Gemini 4 Hydrogen,Gemini 4 Hydrogen (Medium),Medium,Google,true,35.9804,0.902517,243.464,1.5,7.5
+f0e05550-97c8-4e5f-ba99-9bc4ac45f77b,minimax-m4,MiniMax-M4,MiniMax-M4 (Low),Low,MiniMax,true,36.8818,1.49285,1503.48,0.8,3.1
+f314eade-2232-44bf-a3ab-9b326bc67de6,claude-opus-5-5,Claude Opus 5.5,"Claude Opus 5.5 (High, Default Fallback)","High, Default Fallback",Anthropic,true,47.642,4.16662,664.274,4,20
+fb2872e1-cd16-4f4d-8ef1-fcd7682ec0b5,glm-5-4,GLM-5.4,GLM-5.4 (Max),Max,Z.ai,true,37.173,6.62437,929.443,1.4,4.4
+fdc1913b-9497-45ef-83f7-17dae756f37e,claude-fable-5-2,Claude Fable 5.2,"Claude Fable 5.2 (High, Default Fallback)","High, Default Fallback",Anthropic,true,58.0534,11.0031,1106.77,8,40
+fef6625d-9097-45f6-95c0-bcaa06e3d8e1,qwen4-max,Qwen4 Max,Qwen4 Max,,Alibaba,true,39.2375,3.71535,1395.2,1.5,4.5
+ff2f3f3d-783f-4e27-8a39-47237501a313,muse-wonder,Muse Wonder,Muse Wonder (Max),Max,Meta,true,39.8817,7.82608,843.47,4,20

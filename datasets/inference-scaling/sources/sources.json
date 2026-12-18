@@ -11,6 +11,15 @@
       "notes": "Anthropic Institute report page, \"Evidence from scaling agents at Anthropic\" (2026-12-15). Labelled chart values are read from SVG aria-labels."
     },
     {
+      "filename": "artificial_analysis_leaderboard_models.csv",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "retrieved_at": "2026-12-18T15:05:00Z",
+      "sha256": "e0e8ebd66b694aabbe079608edbd1796a90176cbbea0bb5ef9477a5c2b2b8c5c",
+      "bytes": 12473,
+      "content_type": "text/csv",
+      "notes": "Not an upstream file: the 87 model settings with an Intelligence Index in the model list embedded in Artificial Analysis's LLM leaderboard page (index, cost per task, time per task, list prices), numbers rounded to 6 significant figures. Read in a browser on 2026-12-18; the page itself is not archived. © Artificial Analysis; its Terms of Use restrict automated collection and republication."
+    },
+    {
       "filename": "arxiv_2609.21032.pdf",
       "url": "https://arxiv.org/pdf/2609.21032",
       "retrieved_at": "2026-12-17T22:45:00Z",
