@@ -1,13 +1,13 @@
 {
   "id": "capability-indices",
-  "title": "Composite AI Capability Indices (ECI, AECI, GCI, OCI, MCI)",
+  "title": "Composite AI Capability Indices (ECI, AECI, GCI, OCI, MCI, AA Progress Index)",
   "short_title": "Composite capability indices",
-  "metric": "Latent composite capability scores across five IRT capability indices: Epoch ECI, Anthropic AECI, Google DeepMind GCI (v1 & v2), OpenAI OECI (OCI), and METR MCI.",
+  "metric": "Latent composite capability scores across six IRT capability indices: Epoch ECI, Anthropic AECI, Google DeepMind GCI (v1 & v2), OpenAI OECI (OCI), METR MCI, and the Artificial Analysis Progress Index v1 (AAPI).",
   "unit": "index points (native or ECI-aligned)",
   "cadence": "event (model release / report)",
-  "coverage": "2023-02-24 to 2026-11-17 (388 model-index observations across 5 indices)",
-  "as_of": "2026-12-04",
-  "source_name": "Epoch AI, Anthropic, OpenAI, Google DeepMind, METR",
+  "coverage": "2022-11-30 to 2026-12-17 (561 model-index observations across 6 indices)",
+  "as_of": "2026-12-18",
+  "source_name": "Epoch AI, Anthropic, OpenAI, Google DeepMind, METR, Artificial Analysis",
   "source_url": "https://epoch.ai/benchmarks/eci",
   "sources": [
     {
@@ -29,21 +29,26 @@
     {
       "name": "METR (MCI)",
       "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+      "name": "Artificial Analysis (Progress Index)",
+      "url": "https://artificialanalysis.ai/trends"
     }
   ],
-  "citation": "Epoch AI (2026-12-14) ECI; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier (AECI Fig. 2); OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI); Google DeepMind (2026-10/11) Gemini 4 Argon & Carbon Safety Reports (GCI v1 & v2); METR (2026-11-20) Q4 2026 Capability Update (MCI).",
-  "license": "Mixed public research publications & CC BY 4.0 (Epoch AI)",
-  "method": "ECI copied from /datasets/eci-frontier/models.csv; AECI extracted from embedded Figure 2 CSV on anthropic.com/research/measuring-capabilities-pacing-frontier; OCI (OECI) extracted from embedded Vega-Lite JSON on openai.com/index/research-acceleration-jagged-frontier; MCI downloaded from official JSON (irt-ability-vs-release-date.json) on metr.org/blog/2026-11-20-q4-2026-capability-update; GCI v2 and v1 digitized at sub-pixel precision from original PDF figures (Gemini 4 Carbon Safety Report Fig. 3.1 and Gemini 4 Argon Safety Report Fig. 3.13).",
+  "citation": "Epoch AI (2026-12-14) ECI; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier (AECI Fig. 2); OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI); Google DeepMind (2026-10/11) Gemini 4 Argon & Carbon Safety Reports (GCI v1 & v2); METR (2026-11-20) Q4 2026 Capability Update (MCI).; Artificial Analysis (read 2026-12-18) Progress Index v1, artificialanalysis.ai/trends.",
+  "license": "Mixed public research publications & CC BY 4.0 (Epoch AI). Artificial Analysis rows: © Artificial Analysis, whose Terms of Use restrict automated collection and republication; shown with attribution to https://artificialanalysis.ai/",
+  "method": "ECI copied from /datasets/eci-frontier/models.csv; AECI extracted from embedded Figure 2 CSV on anthropic.com/research/measuring-capabilities-pacing-frontier; OCI (OECI) extracted from embedded Vega-Lite JSON on openai.com/index/research-acceleration-jagged-frontier; MCI downloaded from official JSON (irt-ability-vs-release-date.json) on metr.org/blog/2026-11-20-q4-2026-capability-update; GCI v2 and v1 digitized at sub-pixel precision from original PDF figures (Gemini 4 Carbon Safety Report Fig. 3.1 and Gemini 4 Argon Safety Report Fig. 3.13). AAPI: the rows behind the chart 'Artificial Analysis Progress Index, Over Time' on artificialanalysis.ai/trends (each model creator's successive leading models; whole-number scores), read from the page on 2026-12-18; the index is not in the Artificial Analysis API.",
   "limitations": [
-    "Only ECI, AECI, and OCI are published in ECI-style points. Epoch pins ECI at Claude 3.5 Sonnet = 130 and GPT-5 = 150; neither Anthropic nor OpenAI states how its index is anchored (AECI has Claude 3.5 Sonnet at 130.0 but GPT-5 at 151.6; OCI has GPT-5 at 151.2), so a shared scale is an assumption. GCI (v1/v2) and MCI use distinct native scales and require linear OLS alignment on shared models for direct overlay.",
+    "Only ECI, AECI, and OCI are published in ECI-style points. Epoch pins ECI at Claude 3.5 Sonnet = 130 and GPT-5 = 150; neither Anthropic nor OpenAI states how its index is anchored (AECI has Claude 3.5 Sonnet at 130.0 but GPT-5 at 151.6; OCI has GPT-5 at 151.2), so a shared scale is an assumption. GCI (v1/v2), MCI and the Artificial Analysis Progress Index use distinct native scales and require linear OLS alignment on shared models for direct overlay.",
     "Anthropic's AECI uses internal release dates and best internal settings for Claude models vs public release dates and public settings for OpenAI models.",
-    "GCI v1 and v2 values and CIs were digitized from PDF raster figures (~±0.2 GCI v2 points / ±1 day)."
+    "GCI v1 and v2 values and CIs were digitized from PDF raster figures (~±0.2 GCI v2 points / ±1 day).",
+    "Artificial Analysis Progress Index rows cover only each creator's successive leading models (161 of roughly 800 scored models), are rounded to whole points, and score each release at its highest-scoring reasoning effort. Artificial Analysis pins o3-mini (high) = 220 and GPT-5.5 (xhigh) = 320. The eci_model column is this site's hand-made name crosswalk to Epoch's models, used only to fit the linear map onto ECI."
   ],
   "files": [
     {
       "path": "data.csv",
       "role": "primary",
-      "description": "Long-format table of model capability scores across ECI, AECI, OCI (OECI), GCI (v2 & v1), and MCI with confidence intervals and per-row source attribution.",
+      "description": "Long-format table of model capability scores across ECI, AECI, OCI (OECI), GCI (v2 & v1), MCI and AAPI with confidence intervals and per-row source attribution. eci_model (AAPI rows only) names the matching Epoch model.",
       "columns": [
         "index",
         "model",
@@ -53,7 +58,8 @@
         "ci_low",
         "ci_high",
         "is_internal",
-        "source"
+        "source",
+        "eci_model"
       ]
     }
   ],
@@ -70,7 +76,7 @@
     ]
   },
   "description": [
-    "Compiles five latent composite AI capability indices built on Item Response Theory (IRT) or logistic benchmark-aggregation methodologies: Epoch AI's Epoch Capabilities Index (ECI), Anthropic's AECI, OpenAI's OECI (OCI), Google DeepMind's General Capability Index (GCI v1 and v2), and METR's Capability Index (MCI).",
+    "Compiles six latent composite AI capability indices built on Item Response Theory (IRT) or logistic benchmark-aggregation methodologies: Epoch AI's Epoch Capabilities Index (ECI), Anthropic's AECI, OpenAI's OECI (OCI), Google DeepMind's General Capability Index (GCI v1 and v2), METR's Capability Index (MCI), and the Artificial Analysis Progress Index v1 (AAPI).",
     "Each index is preserved on its native published scale alongside cross-index model overlaps so Panelbeater can linearly align each series to ECI (via overlapping public models) and directly test whether labs' internal indices exhibit different acceleration rates or systematically favor their own models.",
     "Primary data are extracted offline from archived HTML/JSON publications and PDF safety reports (with visual overlay audits for PDF-digitized GCI figures). Because each organization selects a different mixture of public and private benchmarks—and includes unreleased internal checkpoints on AECI—native scores are not directly commensurable without overlap alignment."
   ],
@@ -102,6 +108,12 @@
       "location": "metr_mci.json subtitle",
       "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
       "archived_file": "sources/metr_mci.json"
+    },
+    {
+      "quote": "We scale capabilities and difficulties so that o3-mini (high) scores 220 and GPT-5.5 (xhigh) scores 320.",
+      "source": "Artificial Analysis — Progress Index v1 Methodology",
+      "location": "Model and Estimation",
+      "url": "https://artificialanalysis.ai/methodology/progress-index"
     }
   ]
 }

@@ -45,6 +45,15 @@
       "bytes": 17378918,
       "content_type": "application/pdf",
       "notes": "Google DeepMind Gemini 4 Argon Safety Report; page 76 Fig. 3.13 (GCI v1, 11 models) digitized via build.py."
+    },
+    {
+      "filename": "artificial_analysis_progress_index.csv",
+      "url": "https://artificialanalysis.ai/trends",
+      "retrieved_at": "2026-12-18T15:30:00Z",
+      "sha256": "664b7c93f061a4e1e3c19d0264723eb60f7fbebc1941634dd2b7fc0440d1a80d",
+      "bytes": 16371,
+      "content_type": "text/csv",
+      "notes": "Artificial Analysis Progress Index v1: the 163 rows behind the chart 'Artificial Analysis Progress Index, Over Time' (each creator's successive leading models, whole-number scores), read from the page in a browser on 2026-12-18. Not available in the Artificial Analysis API. The eci_model column was added by this site (hand-made crosswalk to Epoch model names). Artificial Analysis's Terms of Use restrict automated collection and republication of site content; credit Artificial Analysis (https://artificialanalysis.ai/)."
     }
   ]
 }

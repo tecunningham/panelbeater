@@ -39,8 +39,11 @@ const INDEX_META = Object.freeze({
   OCI:  { label: "OCI (OpenAI)",     color: "#10a37f", darkColor: "#34d399", nativeUnit: "OECI pts" },
   GCI:  { label: "GCI v2 (Google)",  color: "#2563eb", darkColor: "#60a5fa", nativeUnit: "GCI v2 pts" },
   MCI:  { label: "MCI (METR)",       color: "#7c3aed", darkColor: "#a78bfa", nativeUnit: "MCI pts" },
+  AAPI: { label: "AAPI (Artificial Analysis)", color: "#0891b2", darkColor: "#22d3ee", nativeUnit: "Progress Index pts" },
 });
-const MAIN_INDICES = ["ECI", "AECI", "OCI", "GCI", "MCI"];
+const MAIN_INDICES = ["ECI", "AECI", "OCI", "GCI", "MCI", "AAPI"];
+// Indices published in their own units, which this site maps onto ECI by regression.
+const OLS_INDICES = ["GCI", "MCI", "AAPI"];
 // The two reference models Epoch fixes to set the ECI scale.
 const ECI_ANCHORS = [
   { score: 130, model: "Claude 3.5 Sonnet" },
@@ -92,6 +95,10 @@ function parseIndexRow(r) {
     ci_high: r.ci_high ? Number(r.ci_high) : NaN,
     is_internal: r.is_internal === "true",
     source: r.source,
+    // Key used to pair a row with the same model on another index. Artificial Analysis names
+    // models with their reasoning setting, so its rows pair only through the hand-made
+    // eci_model crosswalk in the data, never by name.
+    matchKey: r.index === "AAPI" ? (r.eci_model ? canonicalModelKey(r.eci_model) : null) : canonicalModelKey(r.model),
   };
 }
 
@@ -520,6 +527,7 @@ const INDEX_HOME_LAB = Object.freeze({
   OCI: "OpenAI",
   GCI: "Google DeepMind",
   MCI: null,
+  AAPI: null,
 });
 
 function dateToYear(d) {
@@ -599,8 +607,8 @@ function fitLinearToEci(rows, targetIndex) {
   const pairs = [];
   for (const r of rows) {
     if (r.index !== targetIndex) continue;
-    const key = canonicalModelKey(r.model);
-    if (eciMap.has(key)) pairs.push([r.score, eciMap.get(key)]);
+    const key = r.matchKey;
+    if (key && eciMap.has(key)) pairs.push([r.score, eciMap.get(key)]);
   }
   const fit = olsLinear(pairs);
   if (!fit) return { a: 0, b: 1, n: pairs.length, r2: NaN };
@@ -627,10 +635,11 @@ async function renderIndicesTab(container, params) {
     OCI: fitLinearToEci(allRows, "OCI"),
     GCI: fitLinearToEci(allRows, "GCI"),
     MCI: fitLinearToEci(allRows, "MCI"),
+    AAPI: fitLinearToEci(allRows, "AAPI"),
   };
 
   const alignScore = (r, forceOls = false) => {
-    if (r.index === "GCI" || r.index === "MCI" || forceOls) {
+    if (OLS_INDICES.includes(r.index) || forceOls) {
       const f = olsFits[r.index] || { a: 0, b: 1 };
       return f.a + f.b * r.score;
     }
@@ -643,7 +652,8 @@ async function renderIndicesTab(container, params) {
     const m = new Map();
     for (const r of allRows) {
       if (r.index !== idx) continue;
-      const k = canonicalModelKey(r.model);
+      const k = r.matchKey;
+      if (!k) continue;
       // Prefer non-internal if duplicate key exists
       if (!m.has(k) || (!r.is_internal && m.get(k).is_internal)) {
         m.set(k, r);
@@ -673,7 +683,7 @@ async function renderIndicesTab(container, params) {
 
   const isOlsMapped = (idx) => {
     if (state.scale === "all-ols") return idx !== "ECI";
-    if (state.scale === "aligned") return idx === "GCI" || idx === "MCI";
+    if (state.scale === "aligned") return OLS_INDICES.includes(idx);
     return false;
   };
   const fmtOlsEq = (idx) => {
@@ -764,19 +774,19 @@ async function renderIndicesTab(container, params) {
   rebuildLegend();
 
   const zoom = renderZoomFrame({
-    title: "Composite Capability Indices: ECI · AECI · OCI · GCI · MCI",
-    subtitle: `How the Y-axis is aligned: ECI (Epoch), AECI (Anthropic's internal version of ECI) and OCI (OpenAI's internal version, which OpenAI calls OECI) are published in ECI-style points and plotted untransformed (solid lines). Epoch pins its scale at Claude 3.5 Sonnet = 130 and GPT-5 = 150 (dotted lines); neither lab says how its own index is pinned, so a shared scale is an assumption (see the anchor table below). GCI v2 (Google, native ~78–135) and MCI (METR, native ~−84–859) use different native units and are linearly mapped onto ECI by this site, via an ordinary least squares (OLS) fit on overlapping models (dashed lines): ${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}. Use "All OLS→ECI" to also OLS-realign AECI/OCI, or "Native ECI only" to hide rescaled indices. Scroll below for pairwise scatters and Q1–Q3 diagnostics.`,
+    title: "Composite Capability Indices: ECI · AECI · OCI · GCI · MCI · AAPI",
+    subtitle: `How the Y-axis is aligned: ECI (Epoch), AECI (Anthropic's internal version of ECI) and OCI (OpenAI's internal version, which OpenAI calls OECI) are published in ECI-style points and plotted untransformed (solid lines). Epoch pins its scale at Claude 3.5 Sonnet = 130 and GPT-5 = 150 (dotted lines); neither lab says how its own index is pinned, so a shared scale is an assumption (see the anchor table below). GCI v2 (Google, native ~78–135), MCI (METR, native ~−84–859) and AAPI (the Artificial Analysis Progress Index, native ~95–368, shown only for each lab's successive leading models) use different native units and are linearly mapped onto ECI by this site, via an ordinary least squares (OLS) fit on overlapping models (dashed lines): ${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}; ${fmtOlsEq("AAPI")}. Use "All OLS→ECI" to also OLS-realign AECI/OCI, or "Native ECI only" to hide rescaled indices. Scroll below for pairwise scatters and Q1–Q3 diagnostics.`,
     datasetId: "capability-indices",
     primaryFile: "data.csv",
     meta,
     legendNode: legendWrap,
-    footnote: `Solid = native ECI scale (untransformed) · Dotted lines = Epoch's anchors (130, 150) · Dashed = OLS-mapped to ECI (${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}) · Unfilled circles = unreleased internal models`,
+    footnote: `Solid = native ECI scale (untransformed) · Dotted lines = Epoch's anchors (130, 150) · Dashed = OLS-mapped to ECI (${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}; ${fmtOlsEq("AAPI")}) · AAPI data: Artificial Analysis (artificialanalysis.ai) · Unfilled circles = unreleased internal models`,
     controls: [
       segmentedControl(
         "Scale",
         [
-          { value: "aligned", label: "Native ECI + OLS (all 5)" },
-          { value: "all-ols", label: "All OLS→ECI (5)" },
+          { value: "aligned", label: "Native ECI + OLS (all 6)" },
+          { value: "all-ols", label: "All OLS→ECI (6)" },
           { value: "eci-native", label: "Native ECI only (3)" },
         ],
         state.scale,
@@ -1126,6 +1136,13 @@ async function renderIndicesTab(container, params) {
       pinned: "Own scale: GPT-4o = 0 and Claude Opus 4.6 = 633, flagged as scale anchors in METR's published data.",
       same: "own units",
       chart: `Rescaled by this site: ${fmtOlsEq("MCI")}. Not METR's own scaling.`,
+    },
+    {
+      idx: "AAPI",
+      src: srcLink("Artificial Analysis"),
+      pinned: "Own scale: o3-mini (high) = 220 and GPT-5.5 (xhigh) = 320, stated in Artificial Analysis's methodology. An item response theory fit over Artificial Analysis's own evaluations only, with each release scored at its best reasoning setting.",
+      same: `${scoreOf("AAPI", "3.5 sonnet old")} / ${scoreOf("AAPI", "gpt 5")} (own units)`,
+      chart: `Rescaled by this site: ${fmtOlsEq("AAPI")}. Not Artificial Analysis's own scaling. Models are paired with Epoch's by a hand-made name list. Only each lab's successive leading models are shown, as on Artificial Analysis's chart.`,
     },
   ];
   container.appendChild(
@@ -2160,7 +2177,7 @@ async function renderIndicesTab(container, params) {
       footerRight: "Isolate ↑",
       onClick: () => {
         state.active = new Set([idx]);
-        if (idx === "GCI" || idx === "MCI") state.scale = "aligned";
+        if (OLS_INDICES.includes(idx)) state.scale = "aligned";
         rebuildLegend();
         syncUrl();
         redrawMain();
