@@ -1,0 +1,120 @@
+{
+  "id": "scientific-discoveries",
+  "title": "Scientific Discovery Counts (planets, asteroids, species)",
+  "short_title": "Scientific discoveries",
+  "metric": "Cumulative number of natural-science discoveries recorded in public catalogues: confirmed exoplanets, near-Earth asteroids, and described mammal, amphibian and reptile species.",
+  "unit": "count (cumulative)",
+  "cadence": "annual",
+  "coverage": "2000-2026 (amphibians and reptiles from 2008); 2026 is a part year",
+  "as_of": "2026-12-18",
+  "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database",
+  "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/scientific-discoveries/sources",
+  "sources_note": "5 series, each from its own catalogue. Open a series for its source link.",
+  "series_sources": {
+    "Confirmed exoplanets: cumulative": [
+      {
+        "name": "NASA Exoplanet Archive, Planetary Systems Composite Parameters table (pscomppars), counted by disc_year",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+      }
+    ],
+    "Near-Earth asteroids: cumulative": [
+      {
+        "name": "NASA JPL Small-Body Database Query API, near-Earth asteroids counted by first_obs year",
+        "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html"
+      }
+    ],
+    "Mammal species: cumulative descriptions": [
+      {
+        "name": "Mammal Diversity Database (American Society of Mammalogists), species counted by authoritySpeciesYear",
+        "url": "https://www.mammaldiversity.org/"
+      }
+    ],
+    "Amphibian species described since 2008: cumulative": [
+      {
+        "name": "AmphibiaWeb, Newly Described Species By Year",
+        "url": "https://amphibiaweb.org/amphibian/newspecies.html"
+      }
+    ],
+    "Reptile species recognised": [
+      {
+        "name": "The Reptile Database, Species Numbers",
+        "url": "https://www.reptile-database.com/db-info/SpeciesStat.html"
+      }
+    ]
+  },
+  "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database.",
+  "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit.",
+  "method": "Each series has a ledger under sources/<slug>/ with a NOTES.md stating the exact query or page, the retrieval date and the checks made. build.py counts each annual ledger into a cumulative series dated at year ends, from a shared first year (2000) where the catalogue reaches back that far; the baseline point holds everything earlier. The year in progress is dated at the ledger's cut-off and tagged status=provisional. The reptile series is the published total at each database release. Only the mammal ledger is a script-built extract of a downloaded file; the other four were read from the publisher through a web fetch service and transcribed, with totals checked against a second published figure or a second read.",
+  "limitations": [
+    "Catalogues ingest discoveries with a lag and keep adding to past years, so the last one or two years are lower bounds and 2026 is a part year.",
+    "Exoplanet counts are dominated by batch validations of Kepler candidates in 2014 and 2016.",
+    "Near-Earth asteroids are dated by first observation in the orbit fit, not by announced discovery date, and follow survey telescope capacity.",
+    "The reptile series counts recognised species, which taxonomic splits and merges move without a new find.",
+    "Four of the five ledgers are transcriptions; their raw upstream responses are not archived."
+  ],
+  "dashboards": [
+    "curve-bending"
+  ],
+  "files": [
+    {
+      "path": "points.csv",
+      "role": "primary",
+      "description": "Cumulative count per series and date; status=provisional marks the part year.",
+      "columns": [
+        "slug",
+        "category",
+        "subseries",
+        "date",
+        "year_dec",
+        "value",
+        "status",
+        "note"
+      ]
+    },
+    {
+      "path": "series_meta.csv",
+      "role": "auxiliary",
+      "description": "Title, plain-language subtitle, caveat flag, source and data cut-off per series.",
+      "columns": [
+        "slug",
+        "category",
+        "title",
+        "subtitle",
+        "flag",
+        "better",
+        "kind",
+        "ylabel",
+        "source_label",
+        "source_url",
+        "through",
+        "n_points",
+        "latest_year",
+        "latest_value"
+      ]
+    }
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": []
+  },
+  "description": [
+    "Counts of new natural-science discoveries recorded in authoritative public catalogues, drawn as cumulative totals so a change in the pace of discovery shows as a change in slope.",
+    "Planets and asteroids come from NASA catalogues counted by discovery or first-observation year; mammal and amphibian species are counted by the year each species was first described; the reptile series is the total number of recognised species at each release of The Reptile Database.",
+    "None of these catalogues records whether AI contributed to a discovery, and each is shaped by instruments, surveys and taxonomic practice. They are a baseline for whether 2026 departs from earlier years, not a measure of AI's contribution."
+  ],
+  "source_quotes": [
+    {
+      "quote": "All Exoplanets 6488",
+      "source": "NASA Exoplanet Archive, Exoplanet and Candidate Statistics",
+      "location": "Summary Counts table, read 2026-12-18",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html"
+    },
+    {
+      "quote": "Newly Described Species By Year",
+      "source": "AmphibiaWeb",
+      "location": "table heading",
+      "url": "https://amphibiaweb.org/amphibian/newspecies.html"
+    }
+  ]
+}
