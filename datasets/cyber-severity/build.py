@@ -13,7 +13,7 @@ vuln.json already archived in ../cyber-curl/sources/. Writes:
   series.csv  one row per ledger: rating scheme, levels used, source, caveat.
 
 Levels are normalised to Critical / High / Medium / Low / Unrated ("Moderate"
--> Medium, "Unknown" -> Unrated). The schemes are NOT commensurable across
+-> Medium, Microsoft's "Important" -> High, "Unknown" -> Unrated). The schemes are NOT commensurable across
 ledgers (CVSS bands vs vendor ratings vs crash-type ratings).
 """
 
@@ -30,7 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "sources"
 LEVELS = ["Critical", "High", "Medium", "Low", "Unrated"]
-NORM = {"Moderate": "Medium", "Unknown": "Unrated", "": "Unrated"}
+NORM = {"Moderate": "Medium", "Important": "High", "Unknown": "Unrated", "": "Unrated"}
 CUT = "2026-12-06"  # snapshot of the cumulative series in curve-bending-series
 CURL_CUT = "2026-12-09"  # as_of of /datasets/cyber-curl/
 
@@ -106,10 +106,10 @@ SERIES = [
      "An automatic rating from the crash type, not a human assessment; there is no Critical level.",
      lambda: from_counts("ossfuzz-severity-by-quarter.csv", "quarter")),
     ("cyber-microsoft", "Microsoft-assigned CVEs", "month", CUT,
-     "CVSS base severity in NVD for CVEs assigned by Microsoft (proxy)",
-     "NVD records with source secure@microsoft.com", "https://github.com/fkie-cad/nvd-json-data-feeds",
-     "Proxy: not MSRC's own Critical/Important rating, and counted from NVD rather than the MSRC ledger. Starts 2021, where the two counts agree within about 3% a year.",
-     lambda: from_counts("nvd-microsoft-severity-by-month.csv", "month")),
+     "Microsoft's own maximum severity rating (Critical / Important / Moderate / Low)",
+     "Microsoft Security Update Guide (MSRC CVRF API)", "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+     "Microsoft rates each CVE per affected product; the most severe rating is kept. Important is shown as High and Moderate as Medium. Counted and dated by the same rule as the cumulative Microsoft series.",
+     lambda: from_counts("msrc-severity-by-month.csv", "month")),
     ("cyber-firefox", "Firefox vulnerabilities (distinct CVEs)", "quarter", CUT,
      "Mozilla impact rating (Critical / High / Moderate / Low)",
      "Mozilla foundation-security-advisories", "https://github.com/mozilla/foundation-security-advisories",
