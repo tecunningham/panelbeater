@@ -2,13 +2,15 @@
 """Deterministic offline builder for datasets/ai-financials/.
 
 Reads archived tom-dashboard financial JSONs (revenue.json, capex.json,
-valuations.json, ai-topline.json) and eci-benchmark-logodds cost_time.json
-and emits 5 clean CSVs:
+valuations.json, ai-topline.json) and emits 4 clean CSVs:
   - revenue.csv
   - capex.csv
   - valuations.csv
   - topline.csv
-  - inference_costs.csv
+
+The model inference cost index that the Financials and Labs pages show lives in
+/datasets/benchmark-run-costs/ (cost_index.csv), fitted there from Epoch AI's
+benchmark files.
 """
 
 from __future__ import annotations
@@ -52,38 +54,12 @@ def extract_time_series(filename: str) -> list[dict[str, str]]:
     return rows
 
 
-def extract_inference_costs() -> list[dict[str, str]]:
-    raw = json.loads((SRC / "cost_time.json").read_text(encoding="utf-8"))
-    models = raw.get("index", {}).get("models", [])
-    rows = []
-    for item in models:
-        # [model_name, lab, date, cost_index, n_benchmarks]
-        if len(item) < 4:
-            continue
-        rows.append(
-            {
-                "model": str(item[0]),
-                "lab": str(item[1]),
-                "date": str(item[2]),
-                "cost_index": f"{float(item[3]):.6g}",
-                "n_benchmarks": str(int(item[4])) if len(item) > 4 else "",
-            }
-        )
-    rows.sort(key=lambda r: (r["date"], r["model"]))
-    return rows
-
-
 def build(out_dir: Path) -> None:
     ts_fields = ["date", "series", "value_usd_b", "period", "is_estimate", "note"]
     write_csv(out_dir / "revenue.csv", ts_fields, extract_time_series("revenue.json"))
     write_csv(out_dir / "capex.csv", ts_fields, extract_time_series("capex.json"))
     write_csv(out_dir / "valuations.csv", ts_fields, extract_time_series("valuations.json"))
     write_csv(out_dir / "topline.csv", ts_fields, extract_time_series("ai-topline.json"))
-    write_csv(
-        out_dir / "inference_costs.csv",
-        ["model", "lab", "date", "cost_index", "n_benchmarks"],
-        extract_inference_costs(),
-    )
 
 
 def main() -> int:

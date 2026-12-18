@@ -21,7 +21,6 @@ Inputs under sources/ (all extracted unmodified from benchmark_data.zip):
   eci_scores.csv             per-model ECI (epoch_capabilities_index/eci_scores.csv)
 
 Writes runs.csv, benchmarks.csv, cost_index.csv and cost_index_fit.csv.
-Ported from scripts/cost_time.py in github.com/tecunningham/eci-benchmark-logodds.
 Stdlib only.
 """
 

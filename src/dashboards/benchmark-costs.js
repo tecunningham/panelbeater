@@ -1,8 +1,6 @@
 /**
  * Benchmarks → "Cost & Tokens": what benchmark runs cost, and how many tokens and steps they used,
  * against each model's release date. Data: /datasets/benchmark-run-costs/ (Epoch AI benchmark files).
- * Ported from the "Cost and tokens over time" tab of the ECI Explorer
- * (github.com/tecunningham/eci-benchmark-logodds).
  */
 import * as Plot from "@observablehq/plot";
 import {
