@@ -12,9 +12,9 @@
   {
    "filename": "data/wmo_centres_z500_acc_d5_monthly_summary.csv",
    "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=120&runningMean=1",
-   "retrieved_at": "2026-12-16T22:00:00Z",
-   "sha256": "b852dcd1cc2377c02ae77876f2f402917ff974a8606794316523cb8a3ab77e50",
-   "bytes": 54905,
+   "retrieved_at": "2026-12-18T15:30:00Z",
+   "sha256": "4ba75e9b3f02433521080343ae55c51ac674fbad7656edf3af8fd7f950d1f73b",
+   "bytes": 54943,
    "notes": "Derived table, not an upstream original: ten non-ECMWF centres from the steps=120 API response, read in a browser. Raw JSON not archived; see NOTES.md."
   }
  ]
