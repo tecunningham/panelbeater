@@ -706,3 +706,63 @@ park-arc-agi-3,Best of k independent agents (best@k),independent,line,Anthropic,
 park-arc-agi-3,Best of k independent agents (best@k),independent,line,Anthropic,Claude Sonnet 4.6,5.0,2.2,,published,"Table 1; Table 2 row (Solved) 0: ""Independent best@k 1.4% (k=3), 2.2% (k=5)"""
 park-arc-agi-3,Best of k independent agents (best@k),independent,line,Anthropic,Claude Sonnet 4.6,13.0,4.7,,published,"Table 2, columns team@3 best@3 best@13 team@5 best@5 best@33: ""(Solved) 0 4.6 1.4 4.7 8.0 2.2 8.1"""
 park-arc-agi-3,Best of k independent agents (best@k),independent,line,Anthropic,Claude Sonnet 4.6,33.0,8.1,,published,"Table 2, columns team@3 best@3 best@13 team@5 best@5 best@33: ""(Solved) 0 4.6 1.4 4.7 8.0 2.2 8.1"""
+aa-intelligence-index-anthropic,Claude Sonnet 5.5,single,line,Anthropic,Claude Sonnet 5.5,0.6284,23.0915,,published,setting: low; time per task 3.3 min
+aa-intelligence-index-anthropic,Claude Sonnet 5.5,single,line,Anthropic,Claude Sonnet 5.5,0.9412,27.8701,,published,setting: medium; time per task 4.5 min
+aa-intelligence-index-anthropic,Claude Sonnet 5.5,single,line,Anthropic,Claude Sonnet 5.5,1.9796,37.6669,,published,setting: high; time per task 8.1 min
+aa-intelligence-index-anthropic,Claude Sonnet 5.5,single,line,Anthropic,Claude Sonnet 5.5,4.9636,46.3952,,published,setting: xhigh; time per task 17.7 min
+aa-intelligence-index-anthropic,Claude Sonnet 5.5,single,line,Anthropic,Claude Sonnet 5.5,12.2482,51.958,,published,setting: max; time per task 38.8 min
+aa-intelligence-index-anthropic,Claude Fable 5.2,single,line,Anthropic,Claude Fable 5.2,3.7401,50.6422,,published,setting: low; time per task 6.9 min
+aa-intelligence-index-anthropic,Claude Fable 5.2,single,line,Anthropic,Claude Fable 5.2,4.6116,53.5376,,published,setting: medium; time per task 8.3 min
+aa-intelligence-index-anthropic,Claude Fable 5.2,single,line,Anthropic,Claude Fable 5.2,11.0031,58.0534,,published,setting: high; time per task 18.4 min
+aa-intelligence-index-anthropic,Claude Fable 5.2,single,line,Anthropic,Claude Fable 5.2,18.26,58.985,,published,setting: xhigh; time per task 30.1 min
+aa-intelligence-index-anthropic,Claude Fable 5.2,single,line,Anthropic,Claude Fable 5.2,32.6296,61.621,,published,setting: max; time per task 51.1 min
+aa-intelligence-index-anthropic,Claude Haiku 5.5,single,line,Anthropic,Claude Haiku 5.5,0.1844,17.1696,,published,setting: low; time per task 2.9 min
+aa-intelligence-index-anthropic,Claude Haiku 5.5,single,line,Anthropic,Claude Haiku 5.5,0.4626,22.105,,published,setting: medium; time per task 5.0 min
+aa-intelligence-index-anthropic,Claude Haiku 5.5,single,line,Anthropic,Claude Haiku 5.5,0.8365,26.2634,,published,setting: high; time per task 7.7 min
+aa-intelligence-index-anthropic,Claude Haiku 5.5,single,line,Anthropic,Claude Haiku 5.5,1.3289,31.2065,,published,setting: xhigh; time per task 11.3 min
+aa-intelligence-index-anthropic,Claude Haiku 5.5,single,line,Anthropic,Claude Haiku 5.5,2.2806,34.0514,,published,setting: max; time per task 18.0 min
+aa-intelligence-index-anthropic,Claude Opus 5.5,single,line,Anthropic,Claude Opus 5.5,1.1643,31.7665,,published,setting: low; time per task 3.6 min
+aa-intelligence-index-anthropic,Claude Opus 5.5,single,line,Anthropic,Claude Opus 5.5,2.9117,44.7076,,published,setting: medium; time per task 8.2 min
+aa-intelligence-index-anthropic,Claude Opus 5.5,single,line,Anthropic,Claude Opus 5.5,4.1666,47.642,,published,setting: high; time per task 11.1 min
+aa-intelligence-index-anthropic,Claude Opus 5.5,single,line,Anthropic,Claude Opus 5.5,7.398,53.5729,,published,setting: xhigh; time per task 18.7 min
+aa-intelligence-index-anthropic,Claude Opus 5.5,single,line,Anthropic,Claude Opus 5.5,12.2221,55.1326,,published,setting: max; time per task 28.9 min
+aa-intelligence-index-openai,GPT-6.3 Astra,single,line,OpenAI,GPT-6.3 Astra,0.4077,38.6283,,published,setting: low; time per task 1.2 min
+aa-intelligence-index-openai,GPT-6.3 Astra,single,line,OpenAI,GPT-6.3 Astra,1.2046,53.6788,,published,setting: medium; time per task 2.9 min
+aa-intelligence-index-openai,GPT-6.3 Astra,single,line,OpenAI,GPT-6.3 Astra,2.3916,57.64,,published,setting: high; time per task 4.8 min
+aa-intelligence-index-openai,GPT-6.3 Astra,single,line,OpenAI,GPT-6.3 Astra,3.3667,58.9294,,published,setting: xhigh; time per task 6.9 min
+aa-intelligence-index-openai,GPT-6.3 Astra,single,line,OpenAI,GPT-6.3 Astra,8.0647,61.4583,,published,setting: max; time per task 15.1 min
+aa-intelligence-index-openai,GPT-6 Luna,single,line,OpenAI,GPT-6 Luna,0.0048,8.9249,,published,setting: low; time per task 0.5 min
+aa-intelligence-index-openai,GPT-6 Luna,single,line,OpenAI,GPT-6 Luna,0.0524,16.2769,,published,setting: medium; time per task 3.2 min
+aa-intelligence-index-openai,GPT-6 Luna,single,line,OpenAI,GPT-6 Luna,0.1059,18.7715,,published,setting: high; time per task 5.2 min
+aa-intelligence-index-openai,GPT-6 Luna,single,line,OpenAI,GPT-6 Luna,0.16,20.5706,,published,setting: xhigh; time per task 6.9 min
+aa-intelligence-index-openai,GPT-6 Luna,single,line,OpenAI,GPT-6 Luna,0.2696,24.3862,,published,setting: max; time per task 10.6 min
+aa-intelligence-index-openai,GPT-6.2 Sol,single,line,OpenAI,GPT-6.2 Sol,0.2201,35.9126,,published,setting: low; time per task 2.3 min
+aa-intelligence-index-openai,GPT-6.2 Sol,single,line,OpenAI,GPT-6.2 Sol,0.4736,47.8942,,published,setting: medium; time per task 4.5 min
+aa-intelligence-index-openai,GPT-6.2 Sol,single,line,OpenAI,GPT-6.2 Sol,0.6483,51.0595,,published,setting: high; time per task 6.2 min
+aa-intelligence-index-openai,GPT-6.2 Sol,single,line,OpenAI,GPT-6.2 Sol,0.7326,51.7941,,published,setting: xhigh; time per task 7.5 min
+aa-intelligence-index-openai,GPT-6.2 Sol,single,line,OpenAI,GPT-6.2 Sol,1.1421,53.8089,,published,setting: max; time per task 11.9 min
+aa-intelligence-index-openai,GPT-6.1 Terra,single,line,OpenAI,GPT-6.1 Terra,0.0783,25.0242,,published,setting: low; time per task 1.8 min
+aa-intelligence-index-openai,GPT-6.1 Terra,single,line,OpenAI,GPT-6.1 Terra,0.2037,33.6983,,published,setting: medium; time per task 4.4 min
+aa-intelligence-index-openai,GPT-6.1 Terra,single,line,OpenAI,GPT-6.1 Terra,0.3121,37.9313,,published,setting: high; time per task 6.2 min
+aa-intelligence-index-openai,GPT-6.1 Terra,single,line,OpenAI,GPT-6.1 Terra,0.4592,41.0687,,published,setting: xhigh; time per task 10.1 min
+aa-intelligence-index-openai,GPT-6.1 Terra,single,line,OpenAI,GPT-6.1 Terra,1.0824,46.9859,,published,setting: max; time per task 20.7 min
+aa-intelligence-index-google,Gemini 4 Neon,single,line,Google,Gemini 4 Neon,1.0164,38.7965,,published,setting: low; time per task 3.4 min
+aa-intelligence-index-google,Gemini 4 Neon,single,line,Google,Gemini 4 Neon,2.1793,50.5079,,published,setting: medium; time per task 7.5 min
+aa-intelligence-index-google,Gemini 4 Neon,single,line,Google,Gemini 4 Neon,4.3887,56.8318,,published,setting: high; time per task 13.6 min
+aa-intelligence-index-google,Gemini 4 Neon,single,line,Google,Gemini 4 Neon,7.521,59.1047,,published,setting: xhigh; time per task 21.6 min
+aa-intelligence-index-google,Gemini 4 Carbon,single,line,Google,Gemini 4 Carbon,8.0108,50.2172,,published,setting: low; time per task 19.7 min
+aa-intelligence-index-google,Gemini 4 Carbon,single,line,Google,Gemini 4 Carbon,7.5263,53.3947,,published,setting: medium; time per task 23.4 min
+aa-intelligence-index-google,Gemini 4 Carbon,single,line,Google,Gemini 4 Carbon,8.7998,55.1225,,published,setting: high; time per task 27.4 min
+aa-intelligence-index-google,Gemini 4 Hydrogen,single,line,Google,Gemini 4 Hydrogen,0.4105,22.0303,,published,setting: low; time per task 1.5 min
+aa-intelligence-index-google,Gemini 4 Hydrogen,single,line,Google,Gemini 4 Hydrogen,0.9025,35.9804,,published,setting: medium; time per task 4.1 min
+aa-intelligence-index-google,Gemini 4 Hydrogen,single,line,Google,Gemini 4 Hydrogen,2.1654,46.7728,,published,setting: high; time per task 8.5 min
+aa-intelligence-index-google,Gemini 4 Hydrogen,single,line,Google,Gemini 4 Hydrogen,3.6061,49.9286,,published,setting: xhigh; time per task 14.9 min
+aa-intelligence-index-other,MiniMax-M4,single,line,MiniMax,MiniMax-M4,1.4929,36.8818,,published,setting: low; time per task 25.1 min
+aa-intelligence-index-other,MiniMax-M4,single,line,MiniMax,MiniMax-M4,1.907,42.7127,,published,setting: max; time per task 35.3 min
+aa-intelligence-index-other,Grok 4.7,single,line,SpaceXAI,Grok 4.7,4.2762,27.8133,,published,setting: low; time per task 8.3 min
+aa-intelligence-index-other,Grok 4.7,single,line,SpaceXAI,Grok 4.7,11.3119,33.3071,,published,setting: high; time per task 17.5 min
+aa-intelligence-index-other,Grok 4.7,single,line,SpaceXAI,Grok 4.7,14.8861,34.0058,,published,setting: xhigh; time per task 20.5 min
+aa-intelligence-index-other,GLM-5.4,single,line,Z.ai,GLM-5.4,3.4658,26.5482,,published,setting: low; time per task 9.9 min
+aa-intelligence-index-other,GLM-5.4,single,line,Z.ai,GLM-5.4,6.6244,37.173,,published,setting: max; time per task 15.5 min
+aa-intelligence-index-other,Muse Wonder,single,line,Meta,Muse Wonder,5.2096,36.1363,,published,setting: high; time per task 10.1 min
+aa-intelligence-index-other,Muse Wonder,single,line,Meta,Muse Wonder,7.8261,39.8817,,published,setting: max; time per task 14.1 min

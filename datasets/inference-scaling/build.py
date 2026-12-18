@@ -19,6 +19,9 @@ Inputs under sources/:
                                               embedded Vega-Lite specs
   paradigm3_runs.csv                          Paradigm 3 per-run data
   transcribed_points.csv                      hand transcription (arXiv 2609.21032)
+  artificial_analysis_leaderboard_models.csv  Artificial Analysis LLM leaderboard: one row
+                                              per model setting with an Intelligence Index
+                                              (read from the page's embedded model list)
 
 Writes results.csv (one row per result) and points.csv (one row per point).
 `basis` on each point is "published" (a number the source prints or embeds as
@@ -338,6 +341,41 @@ def build_paradigm3() -> None:
 
 
 # --------------------------------------------------------------------------------------
+# Artificial Analysis: Intelligence Index against cost per task, one model at several settings
+# --------------------------------------------------------------------------------------
+AA_EFFORT = ["Minimal", "Low", "Medium", "High", "Xhigh", "Max"]
+AA_CARDS = [("anthropic", "Anthropic", "Claude models"), ("openai", "OpenAI", "GPT models"),
+            ("google", "Google", "Gemini models"), ("other", None, "other labs’ models")]
+
+
+def build_artificial_analysis() -> None:
+    by_release: dict[str, list[dict]] = defaultdict(list)
+    for r in read_csv("artificial_analysis_leaderboard_models.csv"):
+        # non-reasoning is a different mode, not a point on the effort ladder, so it stays off the lines
+        if r["cost_per_task_usd"] and float(r["cost_per_task_usd"]) > 0 and r["setting"] != "Non-reasoning":
+            by_release[r["release"]].append(r)
+    sweeps = {k: v for k, v in by_release.items() if len(v) > 1}
+    assert len(sweeps) == 15 and sum(map(len, sweeps.values())) == 60, (len(sweeps), sum(map(len, sweeps.values())))
+    named = {c[1] for c in AA_CARDS}
+    for key, creator, what in AA_CARDS:
+        rid = f"aa-intelligence-index-{key}"
+        result(result_id=rid, group="Artificial Analysis", publisher="Artificial Analysis",
+               title=f"Intelligence Index — {what} at each reasoning setting",
+               benchmark="Artificial Analysis Intelligence Index (composite of Artificial Analysis’s evaluations, 0–100)",
+               source_title="LLM Leaderboard", source_url="https://artificialanalysis.ai/leaderboards/models", pub_date="2026-12-18",
+               x_label="Cost per Intelligence Index task (USD, log scale)", x_scale="log",
+               y_label="Artificial Analysis Intelligence Index", y_format="index",
+               caption="Each line is one model; points along it are the reasoning settings Artificial Analysis ran, from low to max.",
+               caveat="Data: Artificial Analysis (artificialanalysis.ai), read from its leaderboard on 2026-12-18; a snapshot that the publisher revises. Cost per task is its weighted average cost of one index task at list prices. Only models with two or more costed reasoning settings are shown; non-reasoning modes are left out.")
+        for release, rows in sweeps.items():
+            if (rows[0]["creator"] != creator) if creator else (rows[0]["creator"] in named):
+                continue
+            for r in sorted(rows, key=lambda r: AA_EFFORT.index(r["setting"].split(",")[0])):
+                point(rid, release, "single", "line", r["creator"], release, r["cost_per_task_usd"], r["intelligence_index"],
+                      note=f'setting: {r["setting"].split(",")[0].lower()}; time per task {float(r["time_per_task_s"]) / 60:.1f} min')
+
+
+# --------------------------------------------------------------------------------------
 # Hand-transcribed table values
 # --------------------------------------------------------------------------------------
 def build_transcribed() -> None:
@@ -359,6 +397,7 @@ def build(out_dir: Path) -> None:
     build_openai()
     build_paradigm3()
     build_transcribed()
+    build_artificial_analysis()
     ids = [r["result_id"] for r in results]
     assert len(ids) == len(set(ids)) and {p["result_id"] for p in points} == set(ids)
     for name, cols, rows in (("results.csv", RESULT_COLS, results), ("points.csv", POINT_COLS, points)):
