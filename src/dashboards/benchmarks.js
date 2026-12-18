@@ -41,6 +41,11 @@ const INDEX_META = Object.freeze({
   MCI:  { label: "MCI (METR)",       color: "#7c3aed", darkColor: "#a78bfa", nativeUnit: "MCI pts" },
 });
 const MAIN_INDICES = ["ECI", "AECI", "OCI", "GCI", "MCI"];
+// The two reference models Epoch fixes to set the ECI scale.
+const ECI_ANCHORS = [
+  { score: 130, model: "Claude 3.5 Sonnet" },
+  { score: 150, model: "GPT-5" },
+];
 
 function getIndexColor(idx) {
   const dark = getPlotTheme().bg.toLowerCase() !== "#ffffff";
@@ -629,7 +634,7 @@ async function renderIndicesTab(container, params) {
       const f = olsFits[r.index] || { a: 0, b: 1 };
       return f.a + f.b * r.score;
     }
-    return r.score; // ECI, AECI, OCI share Epoch's 130/150 anchor scale
+    return r.score; // ECI, AECI, OCI are published in ECI-style points (a shared anchor is assumed, not documented)
   };
 
   // Pre-index canonical rows by (index, key) for fast pairwise joins
@@ -760,12 +765,12 @@ async function renderIndicesTab(container, params) {
 
   const zoom = renderZoomFrame({
     title: "Composite Capability Indices: ECI · AECI · OCI · GCI · MCI",
-    subtitle: `How the Y-axis is aligned: ECI (Epoch), AECI (Anthropic), and OCI (OpenAI) are published natively on Epoch's shared ECI scale (anchored at 130/150 on shared reference models) and plotted untransformed (solid lines). GCI v2 (Google, native ~78–135) and MCI (METR, native ~−84–859) use different native units and are linearly mapped onto ECI via OLS on overlapping models (dashed lines): ${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}. Use "All OLS→ECI" to also OLS-realign AECI/OCI, or "Native ECI only" to hide rescaled indices. Scroll below for pairwise scatters and Q1–Q3 diagnostics.`,
+    subtitle: `How the Y-axis is aligned: ECI (Epoch), AECI (Anthropic's internal version of ECI) and OCI (OpenAI's internal version, which OpenAI calls OECI) are published in ECI-style points and plotted untransformed (solid lines). Epoch pins its scale at Claude 3.5 Sonnet = 130 and GPT-5 = 150 (dotted lines); neither lab says how its own index is pinned, so a shared scale is an assumption (see the anchor table below). GCI v2 (Google, native ~78–135) and MCI (METR, native ~−84–859) use different native units and are linearly mapped onto ECI by this site, via an ordinary least squares (OLS) fit on overlapping models (dashed lines): ${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}. Use "All OLS→ECI" to also OLS-realign AECI/OCI, or "Native ECI only" to hide rescaled indices. Scroll below for pairwise scatters and Q1–Q3 diagnostics.`,
     datasetId: "capability-indices",
     primaryFile: "data.csv",
     meta,
     legendNode: legendWrap,
-    footnote: `Solid = native ECI scale (untransformed) · Dashed = OLS-mapped to ECI (${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}) · Unfilled circles = unreleased internal models`,
+    footnote: `Solid = native ECI scale (untransformed) · Dotted lines = Epoch's anchors (130, 150) · Dashed = OLS-mapped to ECI (${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}) · Unfilled circles = unreleased internal models`,
     controls: [
       segmentedControl(
         "Scale",
@@ -828,6 +833,24 @@ async function renderIndicesTab(container, params) {
         Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
         Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.45 }),
       ];
+
+      // Epoch's two scale anchors, drawn under the series.
+      marks.push(
+        Plot.ruleY(ECI_ANCHORS, { y: "score", stroke: theme.muted, strokeDasharray: "1,4", strokeOpacity: 0.9 }),
+        Plot.text(ECI_ANCHORS, {
+          y: "score",
+          frameAnchor: "left",
+          dx: 6,
+          dy: -7,
+          textAnchor: "start",
+          text: (d) => `Epoch anchor: ${d.model} = ${d.score}`,
+          fontSize: 10,
+          fill: theme.muted,
+          stroke: theme.panel,
+          strokeWidth: 3,
+          paintOrder: "stroke",
+        })
+      );
 
       if (state.showPiecewise) {
         const splitDate = new Date(Date.UTC(Math.floor(state.splitYear), Math.round((state.splitYear % 1) * 12), 1));
@@ -1032,7 +1055,7 @@ async function renderIndicesTab(container, params) {
 
       const yAxisLabel =
         state.scale === "eci-native"
-          ? "Native ECI points (130/150 anchor; untransformed)"
+          ? "Native ECI points (untransformed)"
           : state.scale === "all-ols"
           ? "ECI points (all non-ECI indices OLS-mapped to ECI)"
           : "ECI points (solid: native ECI · dashed: OLS-mapped)";
@@ -1057,6 +1080,106 @@ async function renderIndicesTab(container, params) {
 
   redrawMain = zoom.redraw;
   container.appendChild(zoom.element);
+
+  /* Anchor table: what pins each index's scale, and what is documented versus assumed. */
+  const scoreOf = (idx, key) => {
+    const r = byIndexKey.get(idx)?.get(key);
+    return r ? r.score.toFixed(1) : "not published";
+  };
+  const srcLink = (name) => {
+    const src = (meta?.sources || []).find((x) => x.name.startsWith(name));
+    return src ? el("a", { href: src.url, target: "_blank", rel: "noopener" }, src.name) : name;
+  };
+  const pink = (txt) => el("span", { class: "fe-fail" }, txt);
+  const anchorRows = [
+    {
+      idx: "ECI",
+      src: srcLink("Epoch AI"),
+      pinned: "Claude 3.5 Sonnet (June 2024) = 130 and GPT-5 = 150. Both are exact in Epoch's data.",
+      same: `${scoreOf("ECI", "3.5 sonnet old")} / ${scoreOf("ECI", "gpt 5")}`,
+      chart: "As published (solid).",
+    },
+    {
+      idx: "AECI",
+      src: srcLink("Anthropic"),
+      pinned: ["Anthropic calls it its internal version of ECI. ", pink("Anchors not stated."), " Claude 3.5 Sonnet sits at exactly 130, but GPT-5 is not at 150, so only the lower anchor visibly matches Epoch's."],
+      same: `${scoreOf("AECI", "3.5 sonnet old")} / ${scoreOf("AECI", "gpt 5")}`,
+      chart: "As published (solid). Claude models carry Anthropic's internal dates and settings.",
+    },
+    {
+      idx: "OCI",
+      src: srcLink("OpenAI"),
+      pinned: ["OpenAI calls its method very similar to Epoch's, with internal benchmarks added. ", pink("Anchors not stated."), " The series starts in August 2025, so the lower anchor cannot be checked."],
+      same: `${scoreOf("OCI", "3.5 sonnet old")} / ${scoreOf("OCI", "gpt 5")}`,
+      chart: "As published (solid).",
+    },
+    {
+      idx: "GCI",
+      src: srcLink("Google DeepMind"),
+      pinned: ["Own scale, with no relation to 130 or 150. Google said of GCI v1 that its scores are not comparable to ECI scores, and v2 changed the score scaling without saying how. ", pink("Anchors not stated.")],
+      same: "own units",
+      chart: `Rescaled by this site: ${fmtOlsEq("GCI")}. Not Google's own scaling.`,
+    },
+    {
+      idx: "MCI",
+      src: srcLink("METR"),
+      pinned: "Own scale: GPT-4o = 0 and Claude Opus 4.6 = 633, flagged as scale anchors in METR's published data.",
+      same: "own units",
+      chart: `Rescaled by this site: ${fmtOlsEq("MCI")}. Not METR's own scaling.`,
+    },
+  ];
+  container.appendChild(
+    el(
+      "section",
+      { class: "figure-frame", style: { marginBottom: "14px" } },
+      el(
+        "div",
+        { class: "figure-head" },
+        el("h2", {}, "How each index's scale is anchored"),
+        el(
+          "span",
+          { class: "figure-subtitle" },
+          "These indices come from item response theory (IRT) fits, which fix a model ranking but not a unit. Each publisher pins its scale by giving two reference models fixed scores. Indices pinned on the same two models agree at those points by construction and are free to differ everywhere else, most of all above the upper anchor, where every 2026 frontier model sits."
+        )
+      ),
+      el(
+        "div",
+        { class: "pers-table-wrap", style: { margin: "0 10px 10px" } },
+        el(
+          "table",
+          { class: "pers-table" },
+          el(
+            "thead",
+            {},
+            el(
+              "tr",
+              {},
+              el("th", {}, "Index"),
+              el("th", {}, "Source"),
+              el("th", {}, "What pins the scale"),
+              el("th", { class: "num" }, "Claude 3.5 Sonnet / GPT-5 score"),
+              el("th", {}, "On this chart")
+            )
+          ),
+          el(
+            "tbody",
+            {},
+            anchorRows.map((r) =>
+              el(
+                "tr",
+                {},
+                el("td", { style: { color: getIndexColor(r.idx), fontWeight: 600, whiteSpace: "nowrap" } }, INDEX_META[r.idx].label),
+                el("td", {}, r.src),
+                el("td", { style: { whiteSpace: "normal" } }, r.pinned),
+                el("td", { class: "num", style: { whiteSpace: "nowrap" } }, r.same),
+                el("td", { style: { whiteSpace: "normal" } }, r.chart)
+              )
+            )
+          )
+        )
+      )
+    )
+  );
 
   /* ------------------------------------------------------------------------
      SECTION 2: PAIRWISE SCATTER PLOT OF INDICES (ECI / AECI / OCI / MCI / GCI)

@@ -1105,7 +1105,7 @@
       "license": "Mixed public research publications & CC BY 4.0 (Epoch AI)",
       "method": "ECI copied from /datasets/eci-frontier/models.csv; AECI extracted from embedded Figure 2 CSV on anthropic.com/research/measuring-capabilities-pacing-frontier; OCI (OECI) extracted from embedded Vega-Lite JSON on openai.com/index/research-acceleration-jagged-frontier; MCI downloaded from official JSON (irt-ability-vs-release-date.json) on metr.org/blog/2026-11-20-q4-2026-capability-update; GCI v2 and v1 digitized at sub-pixel precision from original PDF figures (Gemini 4 Carbon Safety Report Fig. 3.1 and Gemini 4 Argon Safety Report Fig. 3.13).",
       "limitations": [
-        "Only ECI, AECI, and OCI share Epoch's 130/150 anchor scale; GCI (v1/v2) and MCI use distinct native scales and require linear OLS alignment on shared models for direct overlay.",
+        "Only ECI, AECI, and OCI are published in ECI-style points. Epoch pins ECI at Claude 3.5 Sonnet = 130 and GPT-5 = 150; neither Anthropic nor OpenAI states how its index is anchored (AECI has Claude 3.5 Sonnet at 130.0 but GPT-5 at 151.6; OCI has GPT-5 at 151.2), so a shared scale is an assumption. GCI (v1/v2) and MCI use distinct native scales and require linear OLS alignment on shared models for direct overlay.",
         "Anthropic's AECI uses internal release dates and best internal settings for Claude models vs public release dates and public settings for OpenAI models.",
         "GCI v1 and v2 values and CIs were digitized from PDF raster figures (~±0.2 GCI v2 points / ±1 day)."
       ],
