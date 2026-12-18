@@ -837,6 +837,21 @@ async function renderIndicesTab(container, params) {
       }
 
       const endLabels = [];
+      // Every hoverable point goes in one list, so a single pointer picks the
+      // nearest point across all indices and only one tooltip shows at a time.
+      const hoverPts = [];
+      const hoverTitle = (d) =>
+        d.is_internal
+          ? `${INDEX_META[d.index].label} (INTERNAL) — ${d.model}\nDate: ${d.dateStr}\n${
+              d.olsMapped
+                ? `Native ${d.index}: ${d.score.toFixed(1)} → ECI-aligned: ${d.yPlot.toFixed(1)} (OLS)`
+                : `Native ECI score: ${d.score.toFixed(1)} (untransformed)`
+            }\nSource: ${d.source}`
+          : `${INDEX_META[d.index].label} — ${d.model} (${d.lab})\nDate: ${d.dateStr}\n${
+              d.olsMapped
+                ? `Native ${d.index}: ${d.score.toFixed(2)} → ECI-aligned: ${d.yPlot.toFixed(1)} (OLS: ${fmtOlsEq(d.index)})`
+                : `Native ECI score: ${d.score.toFixed(2)} (untransformed)`
+            }\nSource: ${d.source}`;
       let maxDateMs = minDate.getTime();
       for (const r of base) {
         if (r.date.getTime() > maxDateMs) maxDateMs = r.date.getTime();
@@ -870,15 +885,9 @@ async function renderIndicesTab(container, params) {
             stroke: theme.bg,
             strokeWidth: 0.9,
             r: idx === "ECI" ? 4.0 : 3.6,
-            tip: true,
-            title: (d) =>
-              `${INDEX_META[d.index].label} — ${d.model} (${d.lab})\nDate: ${d.dateStr}\n${
-                d.olsMapped
-                  ? `Native ${d.index}: ${d.score.toFixed(2)} → ECI-aligned: ${d.yPlot.toFixed(1)} (OLS: ${fmtOlsEq(d.index)})`
-                  : `Native ECI score: ${d.score.toFixed(2)} (untransformed)`
-              }\nSource: ${d.source}`,
           })
         );
+        for (const d of pts) hoverPts.push({ ...d, hoverColor: color });
 
         let postSlopeVal = null;
         if (state.showPiecewise) {
@@ -929,15 +938,9 @@ async function renderIndicesTab(container, params) {
               stroke: color,
               strokeWidth: 2,
               r: 4.5,
-              tip: true,
-              title: (d) =>
-                `${INDEX_META[d.index].label} (INTERNAL) — ${d.model}\nDate: ${d.dateStr}\n${
-                  d.olsMapped
-                    ? `Native ${d.index}: ${d.score.toFixed(1)} → ECI-aligned: ${d.yPlot.toFixed(1)} (OLS)`
-                    : `Native ECI score: ${d.score.toFixed(1)} (untransformed)`
-                }\nSource: ${d.source}`,
             })
           );
+          for (const d of intl) hoverPts.push({ ...d, hoverColor: color });
         }
       }
 
@@ -992,6 +995,38 @@ async function renderIndicesTab(container, params) {
             strokeWidth: 3,
             paintOrder: "stroke",
           })
+        );
+      }
+
+      if (hoverPts.length) {
+        const marginRight = state.showPiecewise ? 216 : 178;
+        marks.push(
+          Plot.dot(
+            hoverPts,
+            Plot.pointer({
+              x: "date",
+              y: "yPlot",
+              maxRadius: 24,
+              r: 6.5,
+              fill: "none",
+              stroke: "hoverColor",
+              strokeWidth: 2,
+            })
+          ),
+          Plot.tip(
+            hoverPts,
+            Plot.pointer({
+              x: "date",
+              y: "yPlot",
+              maxRadius: 24,
+              title: hoverTitle,
+              lineWidth: 26,
+              // Tell the tip the frame ends where the end-of-line labels start,
+              // so it opens to the left of late points instead of covering them.
+              render: (index, scales, values, dimensions, context, next) =>
+                next(index, scales, values, { ...dimensions, width: dimensions.width - marginRight }, context),
+            })
+          )
         );
       }
 
