@@ -54,6 +54,9 @@ N_METR_Q4 = "METR, Q4 2026 capability update (horizon fitted to OpenAI's data)"
 
 # id, title, plain-language subtitle, y label, scale, reversed, missing. The pretraining-loss panel is
 # drawn as one chart per lab (split = "lab") because the labs use different test sets.
+# A reference value the y axis always includes, drawn as a labelled line: (value, label).
+BASELINES = {"uplift": (1, "1× = no gain from AI")}
+
 PANELS = [
     ("code", "Code output per engineer",
      "Lines of code changed or merged per active contributor, and code commits per engineer, each as a multiple of that series' own baseline period.",
@@ -284,7 +287,8 @@ def build():
     fr = frontiers()
     series = build_series()
     panel_ids = [p[0] for p in PANELS]
-    p_cols = ["panel", "order", "title", "about", "y_label", "scale", "reverse", "split", "missing", "n_series", "labs", "first", "last"]
+    p_cols = ["panel", "order", "title", "about", "y_label", "scale", "reverse", "split", "missing", "n_series", "labs", "first", "last",
+              "baseline", "baseline_label"]
     s_cols = ["slug", "panel", "lab", "label", "kind", "unit", "n", "first", "last", "estimate", "derived", "caveat", "note",
               "source_name", "upstream_url", "source_url"]
     o_cols = ["slug", "date", "value", "lo", "hi", "label", "estimate", "eci", "eci_model", "aeci", "aeci_model"]
@@ -306,7 +310,8 @@ def build():
         mine = [s for s in series if s["panel"] == pid]
         labs = sorted({s["lab"] for s in mine})
         p_rows.append([pid, i, title, about, ylab, scale, rev, "lab" if pid == "perplexity" else "", missing, len(mine), "; ".join(labs),
-                       min(s["points"][0]["date"] for s in mine), max(s["points"][-1]["date"] for s in mine)])
+                       min(s["points"][0]["date"] for s in mine), max(s["points"][-1]["date"] for s in mine),
+                       *BASELINES.get(pid, ("", ""))])
     return {"panels.csv": (p_cols, p_rows), "series.csv": (s_cols, s_rows), "points.csv": (o_cols, o_rows)}
 
 

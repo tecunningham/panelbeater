@@ -7919,10 +7919,12 @@
             "n_series",
             "labs",
             "first",
-            "last"
+            "last",
+            "baseline",
+            "baseline_label"
           ],
           "rows": 8,
-          "bytes": 2924
+          "bytes": 2986
         }
       ],
       "dashboards": [
