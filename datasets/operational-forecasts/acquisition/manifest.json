@@ -739,8 +739,10 @@
     "flusight/data/flusight_weekly_summary.csv",
     "flusight/data/flusight_monthly_summary.csv",
     "flusight/data/flusight_season_summary.csv",
+    "flusight/data/flusight_state_season_summary.csv",
     "flusight/scripts/download.sh",
     "flusight/scripts/process.py",
+    "flusight/scripts/state_relative.py",
     "flusight/raw/raw_manifest_hub.csv.gz",
     "flusight/raw/raw_manifest_old.csv.gz"
    ],

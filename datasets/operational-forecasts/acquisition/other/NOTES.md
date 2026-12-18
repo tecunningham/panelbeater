@@ -28,6 +28,12 @@ realized value, units, and at least one **fixed naive baseline** computed from i
   median), absolute error of the median, and 95% coverage.
 * **Summaries:** weekly, monthly and per-season files. They pair ensemble and baseline on identical
   (issue, target, horizon, location) and report `rel_wis = WIS_ensemble / WIS_baseline`.
+* **State-averaged season summary:** `data/flusight_state_season_summary.csv`, written by `scripts/state_relative.py`
+  from the clean table. For each season, horizon and state it takes summed ensemble WIS over summed baseline WIS, then
+  the geometric mean across the 52 states and territories (the US row is left out). Raw WIS tracks the size of the
+  epidemic: 71% of the within-state variation in log WIS at 1 week is common to all states, and that common part
+  correlates 0.94 with log national admissions. The state-level ratio removes it and weights states equally. The
+  forecast-error panel uses this file at horizon 1.
 * **Coverage:** issues from 2022-01-10 to 2026-12-12, in-season only (roughly Oct/Nov to May/Jun). There are about
   6,400 ensemble forecast-outcome pairs per season (53 locations × 4 horizons × about 30 weeks).
 * **Horizon alignment:** in the old repo, "k wk ahead" (forecast made on a Monday) is mapped to hub horizon k-1. In

@@ -4096,7 +4096,7 @@
             "note_url"
           ],
           "rows": 130,
-          "bytes": 165843
+          "bytes": 166373
         },
         {
           "path": "points.csv",
@@ -4115,8 +4115,8 @@
             "n",
             "flag"
           ],
-          "rows": 7110,
-          "bytes": 464727
+          "rows": 7078,
+          "bytes": 462738
         }
       ],
       "dashboards": [

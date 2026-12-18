@@ -337,16 +337,33 @@ def acq_series():
                                 lambda rs: 1 - float(rs[0]["cat_accuracy"]),
                                 lambda rs: (1 - float(rs[0]["cat_accuracy"])) / (1 - float(rs[0]["cat_accuracy_naive"])) if float(rs[0]["cat_accuracy_naive"]) < 1 else None,
                                 lambda rs: rs[0]["n"], rowf=lambda r, p=pol: r["pollutant"] == p and num(r["cat_accuracy"]) is not None)))
+    # FluSight is scored by season and relative to the FluSight-baseline model within each state, then
+    # averaged across states in logs. Raw WIS moves with the size of the epidemic (a 25-fold range across
+    # months); the state-level ratio removes that. The 2026/27 season is still running.
+    flu = []
+    with (ACQ / "other/flusight/data/flusight_state_season_summary.csv").open() as f:
+        for r in csv.DictReader(f):
+            if r["horizon_weeks"] == "1":
+                flu.append({"t": float(r["season_start"]), "y": float(r["wis_ensemble"]),
+                            "ratio": float(r["rel_wis_state_geomean"]), "n": int(r["n"]),
+                            **({"flag": "provisional"} if float(r["season_start"]) >= CUT else {})})
+                if float(r["season_start"]) >= CUT:
+                    flu_now = f"{r['season']} covers only {r['n_issue_dates']} forecast weeks so far ({r['first_issue']} to {r['last_issue']})"
     out.append(dict(base, slug="flusight-1wk", domain="health", about="US Centers for Disease Control and Prevention (CDC) FluSight: an ensemble of submitted models forecasting weekly flu hospital admissions",
         upstream_url="https://github.com/cdcepi/FluSight-forecast-hub",
         title="CDC FluSight ensemble, 1-week-ahead flu admissions",
-        short="FluSight · 1 week", forecaster="CDC FluSight ensemble", target="Weekly influenza hospital admissions, 53 locations",
-        lead="1 week", lead_days=7, cadence="monthly", metric="Mean weighted interval score (WIS)", unit="WIS",
-        baseline="FluSight-baseline model", n_per_year=2700, source="acquisition/other/flusight",
-        note="In-season months only; admissions source changed from HHS Protect to NHSN.",
-        points=monthly_from(ACQ / "other/flusight/data/flusight_monthly_summary.csv", lambda r: mdate(r["month"]),
-                            lambda rs: float(rs[0]["wis_ensemble"]), lambda rs: num(rs[0]["rel_wis"]), lambda rs: rs[0]["n"],
-                            rowf=lambda r: r["horizon_weeks"] == "1")))
+        short="FluSight · 1 week", forecaster="CDC FluSight ensemble", target="Weekly influenza hospital admissions, 52 states and territories",
+        lead="1 week", lead_days=7, cadence="annual", metric="Mean weighted interval score (WIS) across states, by flu season", unit="WIS",
+        baseline="FluSight-baseline model (last week's value carried forward), compared state by state and averaged across states",
+        n_per_year=1500, source="acquisition/other/flusight", headline="ratio",
+        # Forecasts of this target start in January 2022, so the first season is a half season.
+        pre_years=4.4,
+        note="Each point is a flu season, dated by the year it starts (2021 is January to June 2022 only). "
+             "The headline is the ensemble's WIS divided by the baseline model's WIS within each state, averaged across states "
+             "so that every state counts equally and the size of the epidemic cancels. "
+             + flu_now + ", which are early-season weeks and not like-for-like with a full season. "
+             "The admissions source changed from HHS Protect to NHSN.",
+        points=flu))
     out.append(dict(base, slug="wasde", domain="economy", about="US Department of Agriculture (USDA) World Agricultural Supply and Demand Estimates (WASDE): monthly forecasts of the US harvest",
         upstream_url="https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates",
         title="USDA WASDE US crop production forecasts",
@@ -572,6 +589,7 @@ def build(out_dir):
         monthly = s["cadence"] == "monthly"
         pre = [p for p in pts if p["t"] < CUT]
         pre_years = (pre[-1]["t"] - pre[0]["t"] + (1 / 12 if monthly else 1)) if pre else 0
+        pre_years = s.pop("pre_years", pre_years)  # a series can state a shorter true span
         fails = []
         if not s["prospective"]:
             fails.append("retrospective")
@@ -593,6 +611,8 @@ def build(out_dir):
         with_ratio = [p for p in pts if p.get("ratio")]
         rel = trend(pts, monthly, "ratio") if len(with_ratio) >= 0.8 * len(pts) else None
         use_ratio = rel is not None and (raw is None or ("dev" in rel) == ("dev" in raw))
+        # A series too short for a trend can still ask for the ratio as its headline.
+        use_ratio = use_ratio or (s.pop("headline", "") == "ratio" and len(with_ratio) == len(pts))
         tr, key = (rel, "ratio") if use_ratio else (raw, "y")
         vals = [p[key] for p in (pre if len(pre) >= 3 else pts) if p.get(key)]
         norm = tr["norm"] if tr else math.exp(mean(math.log(v) for v in vals))
