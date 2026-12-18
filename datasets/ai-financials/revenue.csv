@@ -1,36 +1,72 @@
-date,series,value_usd_b,period,is_estimate,note
-2024-12-31,Anthropic,1,,false,
-2025-07-15,Anthropic,5,,false,
-2025-12-31,Anthropic,9,,false,
-2026-03-31,Anthropic,30,,true,Implied by Epoch's combined figure less OpenAI
-2026-05-15,Anthropic,47,,false,
-2026-07-31,Anthropic,65,,false,
-2026-09-30,Anthropic,71,,false,"Implied by the S-1/A: $81B at 31 October is ""up $10 billion from September 30, 2026"""
-2026-10-31,Anthropic,81,,false,"S-1/A, run-rate revenue at 31 October"
-2025-03-31,Anthropic booked revenue x4,1.5,Quarter revenue $376 million,false,
-2025-06-30,Anthropic booked revenue x4,3.1,Quarter revenue $787 million,false,
-2025-09-30,Anthropic booked revenue x4,5.5,"Quarter revenue $1,382 million",false,
-2025-12-31,Anthropic booked revenue x4,8.2,"Quarter revenue $2,040 million",false,
-2026-03-31,Anthropic booked revenue x4,18.9,"Quarter revenue $4,731 million",false,
-2026-06-30,Anthropic booked revenue x4,46.2,"Quarter revenue $11,555 million",false,
-2026-09-30,Anthropic booked revenue x4,67.8,"Quarter revenue $16,956 million",false,
-2023-07-01,Enterprise gen-AI spend (Menlo),1.7,2023 total,false,
-2024-07-01,Enterprise gen-AI spend (Menlo),8.5,2024 total,false,
-2025-07-01,Enterprise gen-AI spend (Menlo),33,2025 total,false,
-2026-09-15,Enterprise gen-AI spend (Menlo),176.8,Sep 2026 run rate,false,
-2023-12-31,OpenAI,2,,false,
-2024-12-31,OpenAI,5.5,,false,
-2025-06-15,OpenAI,10,,false,
-2025-08-01,OpenAI,13,,false,
-2025-12-31,OpenAI,21,,false,
-2026-06-15,OpenAI,25,,false,
-2026-08-13,OpenAI,40,,false,
-2026-09-30,OpenAI,50,,false,
-2024-01-01,OpenAI + Anthropic,2.1,,false,
-2025-01-01,OpenAI + Anthropic,6.5,,false,
-2025-08-01,OpenAI + Anthropic,18,,false,
-2026-01-01,OpenAI + Anthropic,30,,false,
-2026-03-31,OpenAI + Anthropic,55,,false,
-2026-08-15,OpenAI + Anthropic,105,,false,
-2026-09-30,OpenAI + Anthropic,121,,false,OpenAI $50B (press) plus Anthropic $71B (implied by its filing)
-2026-10-31,OpenAI + Anthropic,137,,true,Anthropic $81B reported; OpenAI interpolated between $50B (end September) and its $70B year-end target
+date,series,value_usd_b,period,is_estimate,note,source_url
+2023-10-01,Anthropic,0.1,October 2023 100M,false,Epoch AI (Likely),https://www.theinformation.com/articles/openai-rival-anthropic-in-talks-to-raise-2-billion-from-google-others-as-ai-arms-race-accelerates?rc=4ylmkj
+2024-01-01,Anthropic,0.087,2024 87M,false,Epoch AI (Confident),https://www.anthropic.com/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of
+2024-12-31,Anthropic,1,December 2024 1B,false,Epoch AI (Likely),https://www.cnbc.com/2025/01/22/google-agrees-to-new-1-billion-investment-in-anthropic.html
+2025-03-01,Anthropic,1.4,March 2025 1.4B,false,Epoch AI (Likely),https://www.theinformation.com/articles/anthropics-claude-drives-strong-revenue-growth-while-powering-manus-sensation?rc=9mzoog 
+2025-03-31,Anthropic,2,March 2025 2B,false,Epoch AI (Confident),https://www.cnbc.com/2025/05/16/anthropic-ai-credit-facility.html
+2025-05-30,Anthropic,3,May 2025 3B,false,Epoch AI (Likely),https://www.cnbc.com/2025/05/30/anthropic-hits-3-billion-in-annualized-revenue-on-business-demand-for-ai.html
+2025-07-01,Anthropic,4,July 2025 4B,false,Epoch AI (Likely),https://www.theinformation.com/articles/anthropic-revenue-hits-4-billion-annual-pace-competition-cursor-intensifies?rc=9mzoog
+2025-07-29,Anthropic,5,July 2025 5B,false,Epoch AI (Likely),https://www.bloomberg.com/news/articles/2025-07-29/anthropic-nears-deal-to-raise-funding-at-170-billion-valuation
+2025-10-21,Anthropic,7,Oct 2025 7B,false,Epoch AI (Confident),https://www.anthropic.com/news/statement-dario-amodei-american-ai-leadership
+2025-12-31,Anthropic,9,end-2025 9B,false,Epoch AI (Likely),https://www.bloomberg.com/news/articles/2026-01-21/anthropic-s-revenue-run-rate-tops-9-billion-as-vcs-pile-in
+2026-02-12,Anthropic,14,Feb 2026 14B,false,Epoch AI (Confident),https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation
+2026-03-03,Anthropic,19,March 2026 19B,false,Epoch AI (Confident),https://x.com/apoorv03/status/2029018856342290550?s=20
+2026-04-06,Anthropic,30,Anthropic 30B April,false,Epoch AI (Confident),https://www.anthropic.com/news/google-broadcom-partnership-compute
+2026-05-15,Anthropic,47,May 2026 47B,false,Epoch AI (Likely),https://www.anthropic.com/news/series-h
+2026-07-31,Anthropic,65,July 2026 65B,false,Epoch AI (Likely),https://www.bloomberg.com/news/articles/2026-08-17/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo
+2026-09-30,Anthropic,71,September 2026 71B,false,Epoch AI (Confident),https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
+2026-10-31,Anthropic,81,October 2026 81B,false,Epoch AI (Confident),https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
+2025-03-31,Anthropic booked revenue x4,1.504,2025 Q1,false,"Quarter revenue $376 million. Copied, not yet re-derived: quarterly revenue from Anthropic's Form S-1 as transcribed in the tom-dashboard revenue chart (3 Dec 2026); sec.gov filing pages return 403 to this build environment",https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm
+2025-06-30,Anthropic booked revenue x4,3.148,2025 Q2,false,"Quarter revenue $787 million. Copied, not yet re-derived: quarterly revenue from Anthropic's Form S-1 as transcribed in the tom-dashboard revenue chart (3 Dec 2026); sec.gov filing pages return 403 to this build environment",https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm
+2025-09-30,Anthropic booked revenue x4,5.528,2025 Q3,false,"Quarter revenue $1,382 million. Copied, not yet re-derived: quarterly revenue from Anthropic's Form S-1 as transcribed in the tom-dashboard revenue chart (3 Dec 2026); sec.gov filing pages return 403 to this build environment",https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm
+2025-12-31,Anthropic booked revenue x4,8.16,2025 Q4,false,"Quarter revenue $2,040 million. Copied, not yet re-derived: quarterly revenue from Anthropic's Form S-1 as transcribed in the tom-dashboard revenue chart (3 Dec 2026); sec.gov filing pages return 403 to this build environment",https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm
+2026-03-31,Anthropic booked revenue x4,18.924,2026 Q1,false,"Quarter revenue $4,731 million. Copied, not yet re-derived: quarterly revenue from Anthropic's Form S-1 as transcribed in the tom-dashboard revenue chart (3 Dec 2026); sec.gov filing pages return 403 to this build environment",https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm
+2026-06-30,Anthropic booked revenue x4,46.22,2026 Q2,false,"Quarter revenue $11,555 million. Copied, not yet re-derived: quarterly revenue from Anthropic's Form S-1 as transcribed in the tom-dashboard revenue chart (3 Dec 2026); sec.gov filing pages return 403 to this build environment",https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm
+2026-09-30,Anthropic booked revenue x4,67.824,2026 Q3,false,"Quarter revenue $16,956 million. Copied, not yet re-derived: quarterly revenue from Anthropic's Form S-1 as transcribed in the tom-dashboard revenue chart (3 Dec 2026); sec.gov filing pages return 403 to this build environment",https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm
+2023-07-01,Enterprise gen-AI spend (Menlo),1.7,,false,"2023 total, plotted mid-year",https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf
+2024-07-01,Enterprise gen-AI spend (Menlo),8.5,,false,"2024 total, plotted mid-year",https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf
+2025-07-01,Enterprise gen-AI spend (Menlo),33,,false,"2025 total, plotted mid-year",https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf
+2026-09-15,Enterprise gen-AI spend (Menlo),176.8,,false,Sep 2026 run rate,https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf
+2023-03-01,OpenAI,0.2,March 2023 100Ms,false,Epoch AI (Likely),https://www.theinformation.com/articles/openais-losses-doubled-to-540-million-as-it-developed-chatgpt?rc=9mzoog
+2023-08-29,OpenAI,1,Aug 2023 1B,false,Epoch AI (Likely),https://www.theinformation.com/articles/openai-passes-1-billion-revenue-pace-as-big-companies-boost-ai-spending?rc=4ylmkj
+2023-10-10,OpenAI,1.3,1.3B Oct 2023,false,Epoch AI (Likely),https://www.theinformation.com/articles/openais-revenue-crossed-1-3-billion-annualized-rate-ceo-tells-staff?rc=9mzoog
+2023-12-30,OpenAI,1.6,1.6B Dec 2023,false,Epoch AI (Confident),https://www.theinformation.com/articles/openais-annualized-revenue-tops-1-6-billion-as-customers-shrug-off-ceo-drama?rc=9mzoog
+2023-12-31,OpenAI,2,Dec 2023 2B,false,Epoch AI (Likely),https://www.ft.com/content/81ac0e78-5b9b-43c2-b135-d11c47480119
+2024-06-12,OpenAI,3.4,June 2024 3.4B,false,Epoch AI (Likely),https://www.theinformation.com/articles/openais-annualized-revenue-doubles-to-3-4-billion-since-late-2023?rc=9mzoog
+2024-08-15,OpenAI,3.6,August 2024 3.6B,false,Epoch AI (Likely),https://www.nytimes.com/2024/09/27/technology/openai-chatgpt-investors-funding.html
+2024-09-12,OpenAI,4,Sep 2024 4B,false,Epoch AI (Likely),https://www.wsj.com/tech/ai/united-arab-emirates-fund-in-talks-to-invest-in-openai-fd4e4977?
+2024-12-31,OpenAI,5.5,Dec 2024 5.5B,false,Epoch AI (Likely),https://www.cnbc.com/2025/06/09/openai-hits-10-billion-in-annualized-revenue-fueled-by-chatgpt-growth.html
+2025-06-09,OpenAI,10,June 2025 10B,false,Epoch AI (Likely),https://www.cnbc.com/2025/06/09/openai-hits-10-billion-in-annualized-revenue-fueled-by-chatgpt-growth.html
+2025-07-30,OpenAI,12,July 2025 12B,false,Epoch AI (Confident),https://www.cnbc.com/2025/08/20/openai-compute-ai.html 
+2025-08-01,OpenAI,13,August 2025 13B,false,Epoch AI (Likely),https://www.nytimes.com/2025/08/01/business/dealbook/openai-ai-mega-funding-deal.html
+2025-12-18,OpenAI,19,Dec 2025 19B,false,Epoch AI (Likely),https://www.theinformation.com/articles/openais-organizational-problems-hurt-chatgpt?rc=9mzoog
+2025-12-31,OpenAI,21.4,21B end-2025,false,Epoch AI (Likely),https://www.theinformation.com/articles/openai-tops-25-billion-annualized-revenue-anthropic-narrows-gap?rc=9mzoog
+2026-02-28,OpenAI,25,March 2026 25B,false,Epoch AI (Likely),https://www.theinformation.com/articles/openai-tops-25-billion-annualized-revenue-anthropic-narrows-gap?rc=9mzoog
+2026-07-15,OpenAI,30,OpenAI 30B July,false,Epoch AI (Likely),https://www.ft.com/content/b66a9858-f8fb-46cb-b506-44bfe26fca2a?syn-25a6b1a6=1
+2026-09-30,OpenAI,50,OpenAI September 50B,false,Epoch AI (Likely),https://www.ft.com/content/b66a9858-f8fb-46cb-b506-44bfe26fca2a?syn-25a6b1a6=1
+2026-11-30,OpenAI,50,Nov 50B,false,Epoch AI (Likely),https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56
+2024-01-01,OpenAI + Anthropic,2.0935,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2024-06-12,OpenAI + Anthropic,3.6589,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2024-08-15,OpenAI + Anthropic,3.9972,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2024-09-12,OpenAI + Anthropic,4.4791,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2024-12-31,OpenAI + Anthropic,6.5,,false,Sum of OpenAI and Anthropic run rates (Epoch AI),https://epoch.ai/data/ai-companies
+2025-03-01,OpenAI + Anthropic,8.2822,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-03-31,OpenAI + Anthropic,9.6985,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-05-30,OpenAI + Anthropic,12.6332,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-06-09,OpenAI + Anthropic,13.2822,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-07-01,OpenAI + Anthropic,14.8182,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-07-29,OpenAI + Anthropic,16.9572,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-07-30,OpenAI + Anthropic,17.0201,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-08-01,OpenAI + Anthropic,18.0604,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-10-21,OpenAI + Anthropic,23.2175,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-12-18,OpenAI + Anthropic,27.5952,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2025-12-31,OpenAI + Anthropic,30.4,,false,Sum of OpenAI and Anthropic run rates (Epoch AI),https://epoch.ai/data/ai-companies
+2026-02-12,OpenAI + Anthropic,37.9678,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2026-02-28,OpenAI + Anthropic,43.1056,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2026-03-03,OpenAI + Anthropic,44.1,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2026-04-06,OpenAI + Anthropic,56.2618,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2026-05-15,OpenAI + Anthropic,74.6608,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2026-07-15,OpenAI + Anthropic,90.7649,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); Anthropic interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2026-07-31,OpenAI + Anthropic,98.3595,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies
+2026-09-30,OpenAI + Anthropic,121,,false,Sum of OpenAI and Anthropic run rates (Epoch AI),https://epoch.ai/data/ai-companies
+2026-10-31,OpenAI + Anthropic,131,,false,Sum of OpenAI and Anthropic run rates (Epoch AI); OpenAI interpolated log-linearly between reports,https://epoch.ai/data/ai-companies

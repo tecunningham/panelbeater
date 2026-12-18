@@ -1,0 +1,15 @@
+{
+  "group": "menlo",
+  "sources": [
+    {
+      "filename": "menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+      "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+      "retrieved_at": "2026-12-18T00:13:50Z",
+      "sha256": "ef8b0ee541a6f90ddac70a2ac141747c7a1b9b7b36968838cf028583119c1365",
+      "bytes": 3826467,
+      "content_type": "application/pdf",
+      "license": "All rights reserved (Menlo Ventures); archived for citation of four published figures",
+      "notes": "Menlo Ventures, 2026: The State of Enterprise AI (3 November 2026)."
+    }
+  ]
+}

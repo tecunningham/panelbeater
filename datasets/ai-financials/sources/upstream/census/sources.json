@@ -1,0 +1,12 @@
+[
+ {
+  "filename": "privsatime.xlsx",
+  "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
+  "retrieved_at": "2026-12-18T00:15:57Z",
+  "sha256": "909d4d485e2cda72d871fc33690950c9a92af56b7b231a6ec2f6773f51abb3c3",
+  "bytes": 197624,
+  "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "license": "US Census Bureau, public domain (US government work).",
+  "notes": "C30 Value of Private Construction Put in Place, seasonally adjusted annual rate, millions of dollars, monthly time series (sheet 'Private SA'); 'Data center' column. Latest months preliminary (p) or revised (r). Linked from https://www.census.gov/construction/c30/data/index.html"
+ }
+]

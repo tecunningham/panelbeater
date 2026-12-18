@@ -54,13 +54,13 @@
       "metric": "Frontier lab ARR ($B), quarterly hyperscaler capex ($B), post-money valuations ($B), AI topline investment vs revenue, and model benchmark inference cost index",
       "unit": "USD billions ($B) & relative cost index",
       "cadence": "quarterly / event-driven",
-      "coverage": "2021-05 to 2026-12 (revenue, capex, valuations, topline, 217-model inference cost index)",
-      "as_of": "2026-12-13",
-      "source_name": "METR tom-dashboard (SEC filings & press disclosures) & tecunningham/eci-benchmark-logodds",
-      "source_url": "https://metr.github.io/tom-dashboard/#finances",
-      "citation": "Compiled from METR tom-dashboard (updated 3 Dec 2026: OpenAI, Anthropic, xAI disclosures; SEC 10-Q/10-K filings for Amazon, Alphabet, Microsoft, Meta, Oracle; Nvidia data center revenue; US Census data-center construction) and Cunningham (2026-12-04) eci-benchmark-logodds cost_time.json.",
-      "license": "Public research compilation",
-      "method": "Deterministic offline extraction from archived JSONs. Excludes fitted trend overlays so all trend/growth calculations are performed transparently from primary observations. Inference cost index fits a log-linear model across 659 model-benchmark cost pairs (15 benchmarks, R²=0.952).",
+      "coverage": "2021-05 to 2026-12 (lab revenue and valuations from Epoch AI; quarterly capex 2022 Q1 to 2026 Q3, Oracle to its Nov 2026 quarter; Nvidia data-center revenue; US data-center construction; 219-model inference cost index)",
+      "as_of": "2026-12-18",
+      "source_name": "Epoch AI (Data on AI companies; Benchmarking hub), SEC XBRL filings, Nvidia quarterly results, US Census Bureau, Menlo Ventures",
+      "source_url": "https://epoch.ai/data/ai-companies",
+      "citation": "Epoch AI, 'Data on AI companies' and Benchmarking hub (CC BY 4.0, retrieved 2026-12-18); SEC XBRL company concepts for Amazon, Alphabet, Microsoft, Meta and Oracle; Nvidia quarterly financial results press releases; US Census Bureau Value of Construction Put in Place (privsatime.xlsx, 1 Dec 2026 release); Menlo Ventures, 2026: The State of Enterprise AI (3 Nov 2026).",
+      "license": "Mixed: Epoch AI data CC BY 4.0; SEC and Census data US public domain; Nvidia and Menlo documents archived for citation of published figures.",
+      "method": "Every series is derived offline from original files archived under sources/upstream/<group>/ by acquisition/fetch_labs.py and acquisition/fetch_capex.py (each group has a sources.json with URL, retrieval time and SHA-256). Lab revenue: Epoch revenue reports for OpenAI and Anthropic (full company, run rate or ARR, 2023 on); OpenAI + Anthropic is their sum, each interpolated log-linearly between its own reports. Valuations: Epoch funding rounds for OpenAI, Anthropic and xAI that closed with a post-money valuation that changed from the previous round. Capex: SEC XBRL cash capex, quarters from year-to-date differences (derive/capex.py; acquisition/REPORT_capex.md). Topline: 4x the Big-4 quarterly capex, 4x Nvidia data-center quarterly revenue from its results releases, Census data-center construction (SAAR). Menlo: four figures parsed from the report text. Inference cost index: the fit of Cunningham's cost_time.py (log10 cost = model effect + benchmark effect, best-scoring version of each model per benchmark) run on Epoch's benchmark_data.zip. One exception: Anthropic's quarterly booked revenue (x4) is copied from sources/copied/anthropic_booked_revenue.csv because the S-1 on sec.gov could not be fetched; those rows say 'Copied, not yet re-derived' in their note.",
       "limitations": [
         "Private lab ARR and post-money valuations rely on press and investor disclosures (tagged is_estimate=true where uncertain or secondary).",
         "Hyperscaler capex reflects total company capital expenditure (dominated by, but not exclusively, AI data centers).",
@@ -74,17 +74,18 @@
         {
           "path": "revenue.csv",
           "role": "primary",
-          "description": "Frontier lab annualized revenue run-rates (OpenAI, Anthropic, combined, and Menlo enterprise spend) in USD billions.",
+          "description": "Lab annualized revenue run rates from Epoch AI (OpenAI, Anthropic, their interpolated sum), Menlo enterprise spend, and Anthropic booked revenue x4 (copied), in USD billions, each row with its source URL.",
           "columns": [
             "date",
             "series",
             "value_usd_b",
             "period",
             "is_estimate",
-            "note"
+            "note",
+            "source_url"
           ],
-          "rows": 35,
-          "bytes": 2048
+          "rows": 71,
+          "bytes": 13323
         },
         {
           "path": "capex.csv",
@@ -96,10 +97,11 @@
             "value_usd_b",
             "period",
             "is_estimate",
-            "note"
+            "note",
+            "source_url"
           ],
-          "rows": 95,
-          "bytes": 2991
+          "rows": 96,
+          "bytes": 6609
         },
         {
           "path": "valuations.csv",
@@ -111,10 +113,11 @@
             "value_usd_b",
             "period",
             "is_estimate",
-            "note"
+            "note",
+            "source_url"
           ],
           "rows": 23,
-          "bytes": 1293
+          "bytes": 3685
         },
         {
           "path": "topline.csv",
@@ -126,15 +129,16 @@
             "value_usd_b",
             "period",
             "is_estimate",
-            "note"
+            "note",
+            "source_url"
           ],
-          "rows": 104,
-          "bytes": 5175
+          "rows": 121,
+          "bytes": 10951
         },
         {
           "path": "inference_costs.csv",
           "role": "auxiliary",
-          "description": "Model-level benchmark inference cost index across 217 models from eci-benchmark-logodds.",
+          "description": "Model-level benchmark inference cost index across 219 models, fitted on Epoch AI's Benchmarking hub cost columns.",
           "columns": [
             "model",
             "lab",
@@ -142,8 +146,8 @@
             "cost_index",
             "n_benchmarks"
           ],
-          "rows": 217,
-          "bytes": 9437
+          "rows": 219,
+          "bytes": 9516
         }
       ],
       "pipeline": {
@@ -151,74 +155,299 @@
         "sources_manifest": "sources/sources.json",
         "archived_sources": [
           {
-            "filename": "ai-topline.json",
-            "url": "https://metr.github.io/tom-dashboard/data/charts/ai-topline.json",
-            "retrieved_at": "",
-            "bytes": 14746,
-            "sha256_short": "d45805b8100a",
-            "content_type": ""
+            "filename": "upstream/census/privsatime.xlsx",
+            "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
+            "retrieved_at": "2026-12-18T00:15:57Z",
+            "bytes": 197624,
+            "sha256_short": "909d4d485e2c",
+            "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           },
           {
-            "filename": "capex.json",
-            "url": "https://metr.github.io/tom-dashboard/data/charts/capex.json",
-            "retrieved_at": "",
-            "bytes": 10409,
-            "sha256_short": "33226950419a",
-            "content_type": ""
+            "filename": "upstream/census/sources.json",
+            "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/census",
+            "retrieved_at": "2026-12-18T00:15:57Z",
+            "bytes": 707,
+            "sha256_short": "b75986112279",
+            "content_type": "application/json"
           },
           {
-            "filename": "cost_time.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/cost_time.json",
-            "retrieved_at": "",
-            "bytes": 106468,
-            "sha256_short": "3f78b94d09f6",
-            "content_type": ""
+            "filename": "upstream/epoch/ai_companies.zip",
+            "url": "https://epoch.ai/data/ai_companies.zip",
+            "retrieved_at": "2026-12-18T00:13:49Z",
+            "bytes": 48057,
+            "sha256_short": "974b1fc69be7",
+            "content_type": "application/zip"
           },
           {
-            "filename": "revenue.json",
-            "url": "https://metr.github.io/tom-dashboard/data/charts/revenue.json",
-            "retrieved_at": "",
-            "bytes": 10399,
-            "sha256_short": "20b733061a22",
-            "content_type": ""
+            "filename": "upstream/epoch/benchmark_data.zip",
+            "url": "https://epoch.ai/data/benchmark_data.zip",
+            "retrieved_at": "2026-12-18T00:13:49Z",
+            "bytes": 2432642,
+            "sha256_short": "aa91123cea66",
+            "content_type": "application/zip"
           },
           {
-            "filename": "valuations.json",
-            "url": "https://metr.github.io/tom-dashboard/data/charts/valuations.json",
-            "retrieved_at": "",
-            "bytes": 6207,
-            "sha256_short": "64a3004e1a11",
-            "content_type": ""
+            "filename": "upstream/epoch/sources.json",
+            "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/epoch",
+            "retrieved_at": "2026-12-18T00:13:49Z",
+            "bytes": 1040,
+            "sha256_short": "b6c18aa4ce7d",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/menlo/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+            "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+            "retrieved_at": "2026-12-18T00:13:50Z",
+            "bytes": 3826467,
+            "sha256_short": "ef8b0ee541a6",
+            "content_type": "application/pdf"
+          },
+          {
+            "filename": "upstream/menlo/sources.json",
+            "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/menlo",
+            "retrieved_at": "2026-12-18T00:13:50Z",
+            "bytes": 629,
+            "sha256_short": "eec284b02aa4",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2023.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2023",
+            "retrieved_at": "2026-12-18T00:15:44Z",
+            "bytes": 310304,
+            "sha256_short": "0f079f5b4d66",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2023.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2023",
+            "retrieved_at": "2026-12-18T00:15:44Z",
+            "bytes": 331430,
+            "sha256_short": "3131bab838b2",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2023.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2023",
+            "retrieved_at": "2026-12-18T00:15:45Z",
+            "bytes": 379625,
+            "sha256_short": "b2acc81595ce",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023",
+            "retrieved_at": "2026-12-18T00:15:46Z",
+            "bytes": 453596,
+            "sha256_short": "0aaffc7a81ce",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2024.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2024",
+            "retrieved_at": "2026-12-18T00:15:46Z",
+            "bytes": 270647,
+            "sha256_short": "2fec8deff39e",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2024.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2024",
+            "retrieved_at": "2026-12-18T00:15:47Z",
+            "bytes": 385087,
+            "sha256_short": "700abc272313",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2024.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2024",
+            "retrieved_at": "2026-12-18T00:15:48Z",
+            "bytes": 418694,
+            "sha256_short": "b855b4b0dc90",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024",
+            "retrieved_at": "2026-12-18T00:15:48Z",
+            "bytes": 447728,
+            "sha256_short": "bd39774375ec",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2025.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+            "retrieved_at": "2026-12-18T00:15:49Z",
+            "bytes": 305245,
+            "sha256_short": "cb113840fb54",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2025.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025",
+            "retrieved_at": "2026-12-18T00:15:50Z",
+            "bytes": 383444,
+            "sha256_short": "d9feb6092a9b",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2025.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2025",
+            "retrieved_at": "2026-12-18T00:15:50Z",
+            "bytes": 368824,
+            "sha256_short": "7514c952acae",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
+            "retrieved_at": "2026-12-18T00:15:51Z",
+            "bytes": 400367,
+            "sha256_short": "4bd006988cc3",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2026.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026",
+            "retrieved_at": "2026-12-18T00:15:52Z",
+            "bytes": 365116,
+            "sha256_short": "12d10f470c04",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2026.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+            "retrieved_at": "2026-12-18T00:15:52Z",
+            "bytes": 426926,
+            "sha256_short": "2712f4fe6e32",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2026.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
+            "retrieved_at": "2026-12-18T00:15:53Z",
+            "bytes": 430833,
+            "sha256_short": "2af357c1c31b",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+            "retrieved_at": "2026-12-18T00:15:54Z",
+            "bytes": 458456,
+            "sha256_short": "2192ac662150",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2027.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027",
+            "retrieved_at": "2026-12-18T00:15:54Z",
+            "bytes": 293014,
+            "sha256_short": "946497cccb12",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2027.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+            "retrieved_at": "2026-12-18T00:15:55Z",
+            "bytes": 370658,
+            "sha256_short": "0b45cde53b6c",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2027.html",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+            "retrieved_at": "2026-12-18T00:15:56Z",
+            "bytes": 398670,
+            "sha256_short": "7b6d449e2d8b",
+            "content_type": "text/html; charset=utf-8"
+          },
+          {
+            "filename": "upstream/nvidia/sources.json",
+            "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/nvidia",
+            "retrieved_at": "2026-12-18T00:15:44Z",
+            "bytes": 13239,
+            "sha256_short": "f7129b1f5ed0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/sec/CIK0001018724_PaymentsToAcquireProductiveAssets.json",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json",
+            "retrieved_at": "2026-12-18T00:15:40Z",
+            "bytes": 23963,
+            "sha256_short": "0dfad42ac2af",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/sec/CIK0001652044_PaymentsToAcquirePropertyPlantAndEquipment.json",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+            "retrieved_at": "2026-12-18T00:15:41Z",
+            "bytes": 19073,
+            "sha256_short": "baa3f1b8c8cb",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/sec/CIK0000789019_PaymentsToAcquirePropertyPlantAndEquipment.json",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+            "retrieved_at": "2026-12-18T00:15:41Z",
+            "bytes": 35280,
+            "sha256_short": "2a63b3699e93",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/sec/CIK0001326801_PaymentsToAcquirePropertyPlantAndEquipment.json",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+            "retrieved_at": "2026-12-18T00:15:42Z",
+            "bytes": 19785,
+            "sha256_short": "389927a37e2d",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/sec/CIK0001341439_PaymentsToAcquirePropertyPlantAndEquipment.json",
+            "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+            "retrieved_at": "2026-12-18T00:15:43Z",
+            "bytes": 21059,
+            "sha256_short": "dba138760dc0",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "upstream/sec/sources.json",
+            "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/sec",
+            "retrieved_at": "2026-12-18T00:15:40Z",
+            "bytes": 3929,
+            "sha256_short": "0770002e36a7",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "copied/anthropic_booked_revenue.csv",
+            "url": "https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm",
+            "retrieved_at": "2026-12-03T00:00:00Z",
+            "bytes": 2029,
+            "sha256_short": "1fd5a53a5791",
+            "content_type": "text/csv"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
         "Tracks five core financial indicators for the AI ecosystem: annualized revenue run-rates (ARR) for OpenAI and Anthropic, quarterly cash capital expenditure across the five major hyperscalers (Amazon, Alphabet, Microsoft, Meta, Oracle), macro AI investment versus revenue series (Big-4 capex, Nvidia data-center revenue, U.S. Census data-center construction), post-money private valuations for OpenAI, Anthropic, and xAI, and a cross-benchmark inference cost index across frontier models.",
-        "Revenue, capex, topline, and valuation tables are compiled from SEC filings (10-Q/10-K/S-1), press disclosures, U.S. Census construction releases, and Epoch AI transaction records, archived locally from METR's tom-dashboard JSON exports. The inference cost series fits a log-additive model of API benchmark-run cost across 15 benchmarks from tecunningham/eci-benchmark-logodds.",
+        "Lab revenue and valuations come from Epoch AI's Data on AI companies (each report with its own source and confidence rating); capex from SEC XBRL filings; Nvidia data-center revenue from Nvidia's quarterly results releases; data-center construction from the US Census Bureau; enterprise spend from Menlo Ventures' 2026 report. The inference cost series fits a log-additive model of benchmark-run cost across 15 benchmarks in Epoch AI's Benchmarking hub. Anthropic's quarterly booked revenue is the one series still copied rather than re-derived.",
         "All series retain raw reported observations without pre-fitted trend overlays so Panelbeater computes growth rates transparently. Users should note that hyperscaler capex reflects total firmwide capital spending (including non-AI logistics or cloud infrastructure), lab ARR represents annualized recent-month run-rates rather than booked GAAP revenue, and private valuations come from heterogeneous primary, secondary, and IPO transactions."
       ],
       "source_quotes": [
         {
-          "quote": "Run rate is a recent month or four weeks scaled to a year, not revenue already booked. Booked calendar-year revenue for the two labs is about $4.1B (2024), about $18B (2025) and about $91B (2026, part forecast), which gives the same growth factors.",
-          "source": "METR tom-dashboard — OpenAI + Anthropic revenue run rate",
-          "location": "revenue.json notes",
-          "url": "https://metr.github.io/tom-dashboard/#finances",
-          "archived_file": "sources/revenue.json"
+          "quote": "Enterprise generative AI deployment spending has grown roughly 100x in three years, from $1.7B in 2023 to $8.5B in 2024 (5.0x) and $33B in 2025 (3.9x). By September 2026, spending reached $176.8B, up 5.4x from last year.",
+          "source": "Menlo Ventures, 2026: The State of Enterprise AI",
+          "location": "Part I",
+          "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+          "archived_file": "sources/upstream/menlo/menlo_ventures_enterprise_ai_report-2026-110326.pdf"
         },
         {
-          "quote": "This is all capital expenditure, not AI only. Amazon's figure covers the whole company, including warehouses and logistics.",
-          "source": "METR tom-dashboard — Hyperscaler capex by company",
-          "location": "capex.json notes",
-          "url": "https://metr.github.io/tom-dashboard/#finances",
-          "archived_file": "sources/capex.json"
-        },
-        {
-          "quote": "Each point is a valuation set at a single transaction, compiled by Epoch AI with a source for each. Between rounds the value is unknown; lines only join the points.",
-          "source": "METR tom-dashboard — AI lab valuations",
-          "location": "valuations.json notes",
-          "url": "https://metr.github.io/tom-dashboard/#finances",
-          "archived_file": "sources/valuations.json"
+          "quote": "Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons Attribution license.",
+          "source": "Epoch AI, Data on AI companies (README)",
+          "location": "Licensing",
+          "url": "https://epoch.ai/data/ai-companies",
+          "archived_file": "sources/upstream/epoch/ai_companies.zip"
         }
       ]
     },

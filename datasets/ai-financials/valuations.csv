@@ -1,24 +1,24 @@
-date,series,value_usd_b,period,is_estimate,note
-2021-05-28,Anthropic,0.67,Series A,false,
-2022-04-29,Anthropic,3.7,Series B,false,
-2023-05-23,Anthropic,4.5,Series C,false,
-2024-01-11,Anthropic,18.4,"Series D, CNBC",false,
-2025-03-03,Anthropic,61.5,Series E,false,
-2025-09-02,Anthropic,183,Series F,false,
-2026-02-12,Anthropic,380,Series G,false,
-2026-05-28,Anthropic,965,Series H,false,
-2026-11-19,Anthropic,1500,,true,"Initial public offering at $83.00 a share; the $1.5 trillion valuation is Epoch's figure, which we did not check against a share count"
-2021-07-01,OpenAI,14,,true,Employee share sale reported by the Wall Street Journal; Epoch rates it uncertain
-2023-04-26,OpenAI,27,Reuters,false,
-2024-02-16,OpenAI,80,"Share sale, New York Times",false,
-2024-10-02,OpenAI,157,OpenAI announcement,false,
-2025-03-31,OpenAI,300,CNBC,false,
-2025-10-01,OpenAI,500,"Share sale, Wall Street Journal",false,
-2026-02-27,OpenAI,840,OpenAI announcement,false,
-2026-03-31,OpenAI,852,OpenAI announcement,false,
-2026-11-12,OpenAI,1250,,true,"CNBC report of a $15B raise; Epoch rates it likely, not confirmed by OpenAI"
-2024-05-27,xAI,24,Series B,false,
-2024-11-20,xAI,45,Series C,false,
-2025-03-28,xAI,113,"Combined with X, CNBC",false,
-2025-06-30,xAI,150,CNBC,false,
-2026-01-06,xAI,230,Series E,false,
+date,series,value_usd_b,period,is_estimate,note,source_url
+2021-05-28,Anthropic,0.674,May 2021 Series A,false,Epoch AI (Confident); Primary,https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems
+2022-04-29,Anthropic,3.7,Apr 2022 Series B,false,Epoch AI (Confident); Primary,https://www.anthropic.com/news/anthropic-raises-series-b-to-build-safe-reliable-ai 
+2023-05-23,Anthropic,4.5,May 2023 Series C,false,Epoch AI (Likely); Primary,https://www.anthropic.com/news/anthropic-series-c 
+2024-01-11,Anthropic,18.4,Dec 2023 18.4B Series D,false,Epoch AI (Likely); Primary,https://www.cnbc.com/2023/12/21/openai-rival-anthropic-in-talks-to-raise-750-million-funding-round.html
+2025-03-03,Anthropic,61.5,Mar 2025 61.5B Series E,false,Epoch AI (Confident); Primary,https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation
+2025-09-02,Anthropic,183,Sep 2025 183B Series F,false,Epoch AI (Confident); Primary,https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation
+2026-02-12,Anthropic,380,Feb 2026 380B Series G,false,Epoch AI (Confident); Primary,https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation
+2026-05-28,Anthropic,965,May 2026 965B Series H,false,Epoch AI (Confident); Primary,	https://www.anthropic.com/news/series-h
+2026-11-19,Anthropic,1500,Anthropic IPO,false,Epoch AI (Confident); Primary,https://www.anthropic.com/news/ipo-close
+2021-07-01,OpenAI,14,14B tender,true,Epoch AI (Uncertain); Secondary,https://www.wsj.com/articles/chatgpt-creator-openai-is-in-talks-for-tender-offer-that-would-value-it-at-29-billion-11672949279b
+2023-04-26,OpenAI,27,Apr 2023 27B,false,Epoch AI (Confident); Primary,https://www.reuters.com/markets/deals/openai-closes-10-bln-funding-round-27-bln-29-bln-valuation-techcrunch-2023-04-28/
+2024-02-16,OpenAI,80,Feb 2024 80B,false,Epoch AI (Likely); Secondary,https://www.nytimes.com/2024/02/16/technology/openai-artificial-intelligence-deal-valuation.html 
+2024-10-02,OpenAI,157,Oct 2024 157B,false,Epoch AI (Confident); Primary,https://openai.com/index/scale-the-benefits-of-ai/
+2025-03-31,OpenAI,300,Mar 2025 300B Stage 1,false,Epoch AI (Likely); Primary,https://www.cnbc.com/2025/03/31/openai-closes-40-billion-in-funding-the-largest-private-fundraise-in-history-softbank-chatgpt.html
+2025-10-01,OpenAI,500,2025 500B tender,false,Epoch AI (Confident); Secondary,https://www.wsj.com/tech/ai/openai-valuation-hits-500-billion-while-altman-signs-more-deals-in-asia-59b47a0d
+2026-02-27,OpenAI,840,840B Feb 2026,false,Epoch AI (Confident); Primary,https://openai.com/index/scaling-ai-for-everyone/
+2026-03-31,OpenAI,852,852B March 2026,false,Epoch AI (Confident); Primary,https://openai.com/index/accelerating-the-next-phase-ai/
+2026-11-12,OpenAI,1250,1.25T November 2026,false,Epoch AI (Likely); Primary,https://www.cnbc.com/video/2026/11/12/openai-raises-15b-at-a-1-point-25t-valuation-what-it-means-for-the-ipo.html
+2024-05-27,xAI,24,May 2024 24B Series B,false,Epoch AI (Confident); Primary,https://x.ai/news/series-b
+2024-11-20,xAI,45,Dec 2024 Series C,false,Epoch AI (Confident); Primary,https://x.ai/news/series-c
+2025-03-28,xAI,113,Mar 2025 80B X merger,false,Epoch AI (Confident); Other,https://www.cnbc.com/2025/03/28/elon-musk-says-xai-has-acquired-x-in-deal-that-values-social-media-site-at-33-billion.html
+2025-06-30,xAI,150,June 2025 10B Raise,false,"Epoch AI (Likely); Primary,Debt",https://www.cnbc.com/2025/07/01/elon-musk-xai-raises-10-billion-in-debt-and-equity.html
+2026-01-06,xAI,230,Jan 2026 20B Series E,false,Epoch AI (Likely); Primary,https://x.ai/news/series-e

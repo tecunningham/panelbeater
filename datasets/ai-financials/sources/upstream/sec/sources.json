@@ -1,0 +1,52 @@
+[
+ {
+  "filename": "CIK0001018724_PaymentsToAcquireProductiveAssets.json",
+  "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json",
+  "retrieved_at": "2026-12-18T00:15:40Z",
+  "sha256": "0dfad42ac2af2e13b19da250d5983928cc0c15587684f914b57ca2ef49a902c7",
+  "bytes": 23963,
+  "content_type": "application/json",
+  "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+  "notes": "Amazon: us-gaap:PaymentsToAcquireProductiveAssets (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+ },
+ {
+  "filename": "CIK0001652044_PaymentsToAcquirePropertyPlantAndEquipment.json",
+  "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+  "retrieved_at": "2026-12-18T00:15:41Z",
+  "sha256": "baa3f1b8c8cb4c85e54a7990a70c0feeb834017658ca18525bca9768bffc7b8c",
+  "bytes": 19073,
+  "content_type": "application/json",
+  "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+  "notes": "Alphabet: us-gaap:PaymentsToAcquirePropertyPlantAndEquipment (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+ },
+ {
+  "filename": "CIK0000789019_PaymentsToAcquirePropertyPlantAndEquipment.json",
+  "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+  "retrieved_at": "2026-12-18T00:15:41Z",
+  "sha256": "2a63b3699e93e391c691936a869087197a20f89ec3a0503cbe84d13c2bc36756",
+  "bytes": 35280,
+  "content_type": "application/json",
+  "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+  "notes": "Microsoft: us-gaap:PaymentsToAcquirePropertyPlantAndEquipment (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+ },
+ {
+  "filename": "CIK0001326801_PaymentsToAcquirePropertyPlantAndEquipment.json",
+  "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+  "retrieved_at": "2026-12-18T00:15:42Z",
+  "sha256": "389927a37e2d9b0cc71f88af98379abc1e793a9ba74ae4eb08f36b10a3498a6b",
+  "bytes": 19785,
+  "content_type": "application/json",
+  "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+  "notes": "Meta: us-gaap:PaymentsToAcquirePropertyPlantAndEquipment (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+ },
+ {
+  "filename": "CIK0001341439_PaymentsToAcquirePropertyPlantAndEquipment.json",
+  "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+  "retrieved_at": "2026-12-18T00:15:43Z",
+  "sha256": "dba138760dc067e8fd383dfd9ddf283a044562a03791a2726af1f2d15a5d29e3",
+  "bytes": 21059,
+  "content_type": "application/json",
+  "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+  "notes": "Oracle: us-gaap:PaymentsToAcquirePropertyPlantAndEquipment (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+ }
+]

@@ -5,13 +5,13 @@
   "metric": "Frontier lab ARR ($B), quarterly hyperscaler capex ($B), post-money valuations ($B), AI topline investment vs revenue, and model benchmark inference cost index",
   "unit": "USD billions ($B) & relative cost index",
   "cadence": "quarterly / event-driven",
-  "coverage": "2021-05 to 2026-12 (revenue, capex, valuations, topline, 217-model inference cost index)",
-  "as_of": "2026-12-13",
-  "source_name": "METR tom-dashboard (SEC filings & press disclosures) & tecunningham/eci-benchmark-logodds",
-  "source_url": "https://metr.github.io/tom-dashboard/#finances",
-  "citation": "Compiled from METR tom-dashboard (updated 3 Dec 2026: OpenAI, Anthropic, xAI disclosures; SEC 10-Q/10-K filings for Amazon, Alphabet, Microsoft, Meta, Oracle; Nvidia data center revenue; US Census data-center construction) and Cunningham (2026-12-04) eci-benchmark-logodds cost_time.json.",
-  "license": "Public research compilation",
-  "method": "Deterministic offline extraction from archived JSONs. Excludes fitted trend overlays so all trend/growth calculations are performed transparently from primary observations. Inference cost index fits a log-linear model across 659 model-benchmark cost pairs (15 benchmarks, R²=0.952).",
+  "coverage": "2021-05 to 2026-12 (lab revenue and valuations from Epoch AI; quarterly capex 2022 Q1 to 2026 Q3, Oracle to its Nov 2026 quarter; Nvidia data-center revenue; US data-center construction; 219-model inference cost index)",
+  "as_of": "2026-12-18",
+  "source_name": "Epoch AI (Data on AI companies; Benchmarking hub), SEC XBRL filings, Nvidia quarterly results, US Census Bureau, Menlo Ventures",
+  "source_url": "https://epoch.ai/data/ai-companies",
+  "citation": "Epoch AI, 'Data on AI companies' and Benchmarking hub (CC BY 4.0, retrieved 2026-12-18); SEC XBRL company concepts for Amazon, Alphabet, Microsoft, Meta and Oracle; Nvidia quarterly financial results press releases; US Census Bureau Value of Construction Put in Place (privsatime.xlsx, 1 Dec 2026 release); Menlo Ventures, 2026: The State of Enterprise AI (3 Nov 2026).",
+  "license": "Mixed: Epoch AI data CC BY 4.0; SEC and Census data US public domain; Nvidia and Menlo documents archived for citation of published figures.",
+  "method": "Every series is derived offline from original files archived under sources/upstream/<group>/ by acquisition/fetch_labs.py and acquisition/fetch_capex.py (each group has a sources.json with URL, retrieval time and SHA-256). Lab revenue: Epoch revenue reports for OpenAI and Anthropic (full company, run rate or ARR, 2023 on); OpenAI + Anthropic is their sum, each interpolated log-linearly between its own reports. Valuations: Epoch funding rounds for OpenAI, Anthropic and xAI that closed with a post-money valuation that changed from the previous round. Capex: SEC XBRL cash capex, quarters from year-to-date differences (derive/capex.py; acquisition/REPORT_capex.md). Topline: 4x the Big-4 quarterly capex, 4x Nvidia data-center quarterly revenue from its results releases, Census data-center construction (SAAR). Menlo: four figures parsed from the report text. Inference cost index: the fit of Cunningham's cost_time.py (log10 cost = model effect + benchmark effect, best-scoring version of each model per benchmark) run on Epoch's benchmark_data.zip. One exception: Anthropic's quarterly booked revenue (x4) is copied from sources/copied/anthropic_booked_revenue.csv because the S-1 on sec.gov could not be fetched; those rows say 'Copied, not yet re-derived' in their note.",
   "limitations": [
     "Private lab ARR and post-money valuations rely on press and investor disclosures (tagged is_estimate=true where uncertain or secondary).",
     "Hyperscaler capex reflects total company capital expenditure (dominated by, but not exclusively, AI data centers).",
@@ -25,7 +25,7 @@
     {
       "path": "revenue.csv",
       "role": "primary",
-      "description": "Frontier lab annualized revenue run-rates (OpenAI, Anthropic, combined, and Menlo enterprise spend) in USD billions."
+      "description": "Lab annualized revenue run rates from Epoch AI (OpenAI, Anthropic, their interpolated sum), Menlo enterprise spend, and Anthropic booked revenue x4 (copied), in USD billions, each row with its source URL."
     },
     {
       "path": "capex.csv",
@@ -45,7 +45,7 @@
     {
       "path": "inference_costs.csv",
       "role": "auxiliary",
-      "description": "Model-level benchmark inference cost index across 217 models from eci-benchmark-logodds."
+      "description": "Model-level benchmark inference cost index across 219 models, fitted on Epoch AI's Benchmarking hub cost columns."
     }
   ],
   "pipeline": {
@@ -55,30 +55,23 @@
   },
   "description": [
     "Tracks five core financial indicators for the AI ecosystem: annualized revenue run-rates (ARR) for OpenAI and Anthropic, quarterly cash capital expenditure across the five major hyperscalers (Amazon, Alphabet, Microsoft, Meta, Oracle), macro AI investment versus revenue series (Big-4 capex, Nvidia data-center revenue, U.S. Census data-center construction), post-money private valuations for OpenAI, Anthropic, and xAI, and a cross-benchmark inference cost index across frontier models.",
-    "Revenue, capex, topline, and valuation tables are compiled from SEC filings (10-Q/10-K/S-1), press disclosures, U.S. Census construction releases, and Epoch AI transaction records, archived locally from METR's tom-dashboard JSON exports. The inference cost series fits a log-additive model of API benchmark-run cost across 15 benchmarks from tecunningham/eci-benchmark-logodds.",
+    "Lab revenue and valuations come from Epoch AI's Data on AI companies (each report with its own source and confidence rating); capex from SEC XBRL filings; Nvidia data-center revenue from Nvidia's quarterly results releases; data-center construction from the US Census Bureau; enterprise spend from Menlo Ventures' 2026 report. The inference cost series fits a log-additive model of benchmark-run cost across 15 benchmarks in Epoch AI's Benchmarking hub. Anthropic's quarterly booked revenue is the one series still copied rather than re-derived.",
     "All series retain raw reported observations without pre-fitted trend overlays so Panelbeater computes growth rates transparently. Users should note that hyperscaler capex reflects total firmwide capital spending (including non-AI logistics or cloud infrastructure), lab ARR represents annualized recent-month run-rates rather than booked GAAP revenue, and private valuations come from heterogeneous primary, secondary, and IPO transactions."
   ],
   "source_quotes": [
     {
-      "quote": "Run rate is a recent month or four weeks scaled to a year, not revenue already booked. Booked calendar-year revenue for the two labs is about $4.1B (2024), about $18B (2025) and about $91B (2026, part forecast), which gives the same growth factors.",
-      "source": "METR tom-dashboard — OpenAI + Anthropic revenue run rate",
-      "location": "revenue.json notes",
-      "url": "https://metr.github.io/tom-dashboard/#finances",
-      "archived_file": "sources/revenue.json"
+      "quote": "Enterprise generative AI deployment spending has grown roughly 100x in three years, from $1.7B in 2023 to $8.5B in 2024 (5.0x) and $33B in 2025 (3.9x). By September 2026, spending reached $176.8B, up 5.4x from last year.",
+      "source": "Menlo Ventures, 2026: The State of Enterprise AI",
+      "location": "Part I",
+      "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+      "archived_file": "sources/upstream/menlo/menlo_ventures_enterprise_ai_report-2026-110326.pdf"
     },
     {
-      "quote": "This is all capital expenditure, not AI only. Amazon's figure covers the whole company, including warehouses and logistics.",
-      "source": "METR tom-dashboard — Hyperscaler capex by company",
-      "location": "capex.json notes",
-      "url": "https://metr.github.io/tom-dashboard/#finances",
-      "archived_file": "sources/capex.json"
-    },
-    {
-      "quote": "Each point is a valuation set at a single transaction, compiled by Epoch AI with a source for each. Between rounds the value is unknown; lines only join the points.",
-      "source": "METR tom-dashboard — AI lab valuations",
-      "location": "valuations.json notes",
-      "url": "https://metr.github.io/tom-dashboard/#finances",
-      "archived_file": "sources/valuations.json"
+      "quote": "Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons Attribution license.",
+      "source": "Epoch AI, Data on AI companies (README)",
+      "location": "Licensing",
+      "url": "https://epoch.ai/data/ai-companies",
+      "archived_file": "sources/upstream/epoch/ai_companies.zip"
     }
   ]
 }

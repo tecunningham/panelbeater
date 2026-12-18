@@ -2,44 +2,338 @@
   "dataset": "ai-financials",
   "sources": [
     {
-      "filename": "ai-topline.json",
-      "url": "https://metr.github.io/tom-dashboard/data/charts/ai-topline.json",
-      "fetched_at": "2026-12-13T17:56:23Z",
-      "bytes": 14746,
-      "sha256": "d45805b8100a0f7638103efc6cbb90078ccb133d673f2f0c4a659951198069b5",
-      "notes": "Archived primary source (ai-topline.json)"
+      "filename": "upstream/census/privsatime.xlsx",
+      "url": "https://www.census.gov/construction/c30/xlsx/privsatime.xlsx",
+      "retrieved_at": "2026-12-18T00:15:57Z",
+      "sha256": "909d4d485e2cda72d871fc33690950c9a92af56b7b231a6ec2f6773f51abb3c3",
+      "bytes": 197624,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "license": "US Census Bureau, public domain (US government work).",
+      "notes": "C30 Value of Private Construction Put in Place, seasonally adjusted annual rate, millions of dollars, monthly time series (sheet 'Private SA'); 'Data center' column. Latest months preliminary (p) or revised (r). Linked from https://www.census.gov/construction/c30/data/index.html"
     },
     {
-      "filename": "capex.json",
-      "url": "https://metr.github.io/tom-dashboard/data/charts/capex.json",
-      "fetched_at": "2026-12-13T17:56:23Z",
-      "bytes": 10409,
-      "sha256": "33226950419a7eba4ddaaa7c8e42a81aa8b129884ad35ceb2424cf2f3a5c78d9",
-      "notes": "Archived primary source (capex.json)"
+      "filename": "upstream/census/sources.json",
+      "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/census",
+      "retrieved_at": "2026-12-18T00:15:57Z",
+      "content_type": "application/json",
+      "notes": "Retrieval manifest for the census group, written by the acquisition script.",
+      "sha256": "b759861122794a166433fa729ef6477f1062b7d4d1032c7a674fc21aef65b9cd",
+      "bytes": 707
     },
     {
-      "filename": "cost_time.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/cost_time.json",
-      "fetched_at": "2026-12-13T17:56:23Z",
-      "bytes": 106468,
-      "sha256": "3f78b94d09f6743154bff45b2be6b0cc32397ce86b90e3ef1fff493eb28d1715",
-      "notes": "Archived primary source (cost_time.json)"
+      "filename": "upstream/epoch/ai_companies.zip",
+      "url": "https://epoch.ai/data/ai_companies.zip",
+      "retrieved_at": "2026-12-18T00:13:49Z",
+      "sha256": "974b1fc69be74ed2c3bde611dbf83994ee3f37e089409cd345d0b9761a6cc750",
+      "bytes": 48057,
+      "content_type": "application/zip",
+      "license": "CC BY 4.0 (Epoch AI)",
+      "notes": "Epoch AI, Data on AI companies: revenue reports and funding rounds for each lab, each row with its own sources and a confidence rating."
     },
     {
-      "filename": "revenue.json",
-      "url": "https://metr.github.io/tom-dashboard/data/charts/revenue.json",
-      "fetched_at": "2026-12-13T17:56:23Z",
-      "bytes": 10399,
-      "sha256": "20b733061a22c92f3a07583bafd92bc34970c2aebc5f499e8007a600b2da4bac",
-      "notes": "Archived primary source (revenue.json)"
+      "filename": "upstream/epoch/benchmark_data.zip",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-18T00:13:49Z",
+      "sha256": "aa91123cea66388553b34f24cfe4f49765a2620fbed0212939b94ab2d8f4f2fb",
+      "bytes": 2432642,
+      "content_type": "application/zip",
+      "license": "CC BY 4.0 (Epoch AI)",
+      "notes": "Epoch AI Benchmarking hub download; 16 of its external benchmark files report the dollar cost of each run, used for the inference cost index."
     },
     {
-      "filename": "valuations.json",
-      "url": "https://metr.github.io/tom-dashboard/data/charts/valuations.json",
-      "fetched_at": "2026-12-13T17:56:23Z",
-      "bytes": 6207,
-      "sha256": "64a3004e1a1123f341d5315d38a3f13d4a186ac4602d7d8d8b8dd239cbae0b41",
-      "notes": "Archived primary source (valuations.json)"
+      "filename": "upstream/epoch/sources.json",
+      "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/epoch",
+      "retrieved_at": "2026-12-18T00:13:49Z",
+      "content_type": "application/json",
+      "notes": "Retrieval manifest for the epoch group, written by the acquisition script.",
+      "sha256": "b6c18aa4ce7d6b36b7edbe14b84d3cbd3597818b65d76bbf0b7ff15ccf03aff4",
+      "bytes": 1040
+    },
+    {
+      "filename": "upstream/menlo/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+      "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+      "retrieved_at": "2026-12-18T00:13:50Z",
+      "sha256": "ef8b0ee541a6f90ddac70a2ac141747c7a1b9b7b36968838cf028583119c1365",
+      "bytes": 3826467,
+      "content_type": "application/pdf",
+      "license": "All rights reserved (Menlo Ventures); archived for citation of four published figures",
+      "notes": "Menlo Ventures, 2026: The State of Enterprise AI (3 November 2026)."
+    },
+    {
+      "filename": "upstream/menlo/sources.json",
+      "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/menlo",
+      "retrieved_at": "2026-12-18T00:13:50Z",
+      "content_type": "application/json",
+      "notes": "Retrieval manifest for the menlo group, written by the acquisition script.",
+      "sha256": "eec284b02aa42cbc38d8f96f77be9234ef62c7fa71c68a8d53cc00652e2dd567",
+      "bytes": 629
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2023.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2023",
+      "retrieved_at": "2026-12-18T00:15:44Z",
+      "sha256": "0f079f5b4d66a79289717160c035dae099d4fd2086698e59617e80ed8b3d8686",
+      "bytes": 310304,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q1 fiscal 2023; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2023.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2023",
+      "retrieved_at": "2026-12-18T00:15:44Z",
+      "sha256": "3131bab838b25e5596be08187710e77772f5500374a1e36be8f3a66825624418",
+      "bytes": 331430,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q2 fiscal 2023; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2023.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2023",
+      "retrieved_at": "2026-12-18T00:15:45Z",
+      "sha256": "b2acc81595cebb70f6d5cc11099eeb6a0d3f2ee371346a48e98d62d3029b674c",
+      "bytes": 379625,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q3 fiscal 2023; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2023",
+      "retrieved_at": "2026-12-18T00:15:46Z",
+      "sha256": "0aaffc7a81ceb79ca600cb68337c0c50405e3db1f6f3084e9cc63ce8ecec6ff5",
+      "bytes": 453596,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q4 fiscal 2023; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2024.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2024",
+      "retrieved_at": "2026-12-18T00:15:46Z",
+      "sha256": "2fec8deff39ede60d7080b54f8cdc2bd601d6c71a506012e7e3249b7b81c29cd",
+      "bytes": 270647,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q1 fiscal 2024; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2024.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2024",
+      "retrieved_at": "2026-12-18T00:15:47Z",
+      "sha256": "700abc272313fd9af52e8074b062e718e8a5cf51aa1b4108099e12d1e2f510ad",
+      "bytes": 385087,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q2 fiscal 2024; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2024.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2024",
+      "retrieved_at": "2026-12-18T00:15:48Z",
+      "sha256": "b855b4b0dc901184c466502ac5df6347f8930bfd03a893deec588f149c01d423",
+      "bytes": 418694,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q3 fiscal 2024; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2024",
+      "retrieved_at": "2026-12-18T00:15:48Z",
+      "sha256": "bd39774375ec7cf0bfe24c3195519ed3a7165e260d34a1e19f2155b181298c73",
+      "bytes": 447728,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q4 fiscal 2024; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2025.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+      "retrieved_at": "2026-12-18T00:15:49Z",
+      "sha256": "cb113840fb541c620b6a1e3f6ae117fef06131244ece6cd9f8ffa9afafe2d00e",
+      "bytes": 305245,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q1 fiscal 2025; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2025.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2025",
+      "retrieved_at": "2026-12-18T00:15:50Z",
+      "sha256": "d9feb6092a9b33bb2264bed3021505ad82fb77cf2a529ef3cdd97952f74a6dff",
+      "bytes": 383444,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q2 fiscal 2025; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2025.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2025",
+      "retrieved_at": "2026-12-18T00:15:50Z",
+      "sha256": "7514c952acaeac5cddbdfca8f936a24ea0314082579abc1e65fa73824305e90f",
+      "bytes": 368824,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q3 fiscal 2025; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025",
+      "retrieved_at": "2026-12-18T00:15:51Z",
+      "sha256": "4bd006988cc3ce9938df95f9bd20adb4b9be6b9f86b3b9b412dfa94714ff7881",
+      "bytes": 400367,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q4 fiscal 2025; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2026.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026",
+      "retrieved_at": "2026-12-18T00:15:52Z",
+      "sha256": "12d10f470c04fb478345e1eccc7be4f8861a99de7171cb362f1d0b14011250d6",
+      "bytes": 365116,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q1 fiscal 2026; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2026.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2026",
+      "retrieved_at": "2026-12-18T00:15:52Z",
+      "sha256": "2712f4fe6e3228e9110d3b72b50cc92b1b491d3091ae89089b03a35f69aa3fe6",
+      "bytes": 426926,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q2 fiscal 2026; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2026.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
+      "retrieved_at": "2026-12-18T00:15:53Z",
+      "sha256": "2af357c1c31b14807bf3f44915af8503c9d75c3799dab3abf6daa8def9f12808",
+      "bytes": 430833,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q3 fiscal 2026; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+      "retrieved_at": "2026-12-18T00:15:54Z",
+      "sha256": "2192ac6621509a96df4804b034eb4c1eab41520f3dac427c2b9f02ef791f7d51",
+      "bytes": 458456,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q4 fiscal 2026; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-first-quarter-fiscal-2027.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2027",
+      "retrieved_at": "2026-12-18T00:15:54Z",
+      "sha256": "946497cccb124da621fa58d566ae0842307923c3b820d8fabd1e6c7675d93527",
+      "bytes": 293014,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q1 fiscal 2027; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-second-quarter-fiscal-2027.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027",
+      "retrieved_at": "2026-12-18T00:15:55Z",
+      "sha256": "0b45cde53b6ca9bc1c71707638c0764dc72b4c167e4c764d7d98cd77f1db206d",
+      "bytes": 370658,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q2 fiscal 2027; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/nvidia-announces-financial-results-for-third-quarter-fiscal-2027.html",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "retrieved_at": "2026-12-18T00:15:56Z",
+      "sha256": "7b6d449e2d8b9f772907a631e180cb1e12f3b963b039514b6b92c852691bbc10",
+      "bytes": 398670,
+      "content_type": "text/html; charset=utf-8",
+      "license": "NVIDIA Corporation press release (nvidianews.nvidia.com); (c) NVIDIA, public company disclosure, factual figures quoted for research.",
+      "notes": "NVIDIA quarterly results press release, Q3 fiscal 2027; the 'Data Center' highlights paragraph states that quarter's Data Center revenue."
+    },
+    {
+      "filename": "upstream/nvidia/sources.json",
+      "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/nvidia",
+      "retrieved_at": "2026-12-18T00:15:44Z",
+      "content_type": "application/json",
+      "notes": "Retrieval manifest for the nvidia group, written by the acquisition script.",
+      "sha256": "f7129b1f5ed00291b49d73d9219bb38fff37a514233ba2f268bc8c40c0440d9e",
+      "bytes": 13239
+    },
+    {
+      "filename": "upstream/sec/CIK0001018724_PaymentsToAcquireProductiveAssets.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json",
+      "retrieved_at": "2026-12-18T00:15:40Z",
+      "sha256": "0dfad42ac2af2e13b19da250d5983928cc0c15587684f914b57ca2ef49a902c7",
+      "bytes": 23963,
+      "content_type": "application/json",
+      "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+      "notes": "Amazon: us-gaap:PaymentsToAcquireProductiveAssets (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+    },
+    {
+      "filename": "upstream/sec/CIK0001652044_PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "retrieved_at": "2026-12-18T00:15:41Z",
+      "sha256": "baa3f1b8c8cb4c85e54a7990a70c0feeb834017658ca18525bca9768bffc7b8c",
+      "bytes": 19073,
+      "content_type": "application/json",
+      "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+      "notes": "Alphabet: us-gaap:PaymentsToAcquirePropertyPlantAndEquipment (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+    },
+    {
+      "filename": "upstream/sec/CIK0000789019_PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "retrieved_at": "2026-12-18T00:15:41Z",
+      "sha256": "2a63b3699e93e391c691936a869087197a20f89ec3a0503cbe84d13c2bc36756",
+      "bytes": 35280,
+      "content_type": "application/json",
+      "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+      "notes": "Microsoft: us-gaap:PaymentsToAcquirePropertyPlantAndEquipment (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+    },
+    {
+      "filename": "upstream/sec/CIK0001326801_PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "retrieved_at": "2026-12-18T00:15:42Z",
+      "sha256": "389927a37e2d9b0cc71f88af98379abc1e793a9ba74ae4eb08f36b10a3498a6b",
+      "bytes": 19785,
+      "content_type": "application/json",
+      "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+      "notes": "Meta: us-gaap:PaymentsToAcquirePropertyPlantAndEquipment (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+    },
+    {
+      "filename": "upstream/sec/CIK0001341439_PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+      "retrieved_at": "2026-12-18T00:15:43Z",
+      "sha256": "dba138760dc067e8fd383dfd9ddf283a044562a03791a2726af1f2d15a5d29e3",
+      "bytes": 21059,
+      "content_type": "application/json",
+      "license": "US SEC EDGAR data (company filings); public domain US government distribution of public filings, no usage restrictions (sec.gov privacy & fair-access policy applies to access).",
+      "notes": "Oracle: us-gaap:PaymentsToAcquirePropertyPlantAndEquipment (cash flow statement, investing activities), all reported durations from all 10-Q/10-K filings, raw XBRL companyconcept API response."
+    },
+    {
+      "filename": "upstream/sec/sources.json",
+      "url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/ai-financials/sources/upstream/sec",
+      "retrieved_at": "2026-12-18T00:15:40Z",
+      "content_type": "application/json",
+      "notes": "Retrieval manifest for the sec group, written by the acquisition script.",
+      "sha256": "0770002e36a74eafb9af38ab27675bf43e682434f9e358c0eef632b141ba7448",
+      "bytes": 3929
+    },
+    {
+      "filename": "copied/anthropic_booked_revenue.csv",
+      "url": "https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm",
+      "retrieved_at": "2026-12-03T00:00:00Z",
+      "content_type": "text/csv",
+      "notes": "COPIED, not yet re-derived: Anthropic's quarterly booked revenue from its Form S-1, as transcribed in the tom-dashboard revenue chart. sec.gov filing pages return 403 to the build environment; replace with a parse of the archived S-1 when it can be fetched.",
+      "sha256": "1fd5a53a57917104e8822003b0179efdea750b7474b0d1a1b07417ab588f7ba7",
+      "bytes": 2029
     }
   ]
 }

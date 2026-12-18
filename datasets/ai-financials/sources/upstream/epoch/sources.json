@@ -1,0 +1,25 @@
+{
+  "group": "epoch",
+  "sources": [
+    {
+      "filename": "ai_companies.zip",
+      "url": "https://epoch.ai/data/ai_companies.zip",
+      "retrieved_at": "2026-12-18T00:13:49Z",
+      "sha256": "974b1fc69be74ed2c3bde611dbf83994ee3f37e089409cd345d0b9761a6cc750",
+      "bytes": 48057,
+      "content_type": "application/zip",
+      "license": "CC BY 4.0 (Epoch AI)",
+      "notes": "Epoch AI, Data on AI companies: revenue reports and funding rounds for each lab, each row with its own sources and a confidence rating."
+    },
+    {
+      "filename": "benchmark_data.zip",
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "retrieved_at": "2026-12-18T00:13:49Z",
+      "sha256": "aa91123cea66388553b34f24cfe4f49765a2620fbed0212939b94ab2d8f4f2fb",
+      "bytes": 2432642,
+      "content_type": "application/zip",
+      "license": "CC BY 4.0 (Epoch AI)",
+      "notes": "Epoch AI Benchmarking hub download; 16 of its external benchmark files report the dollar cost of each run, used for the inference cost index."
+    }
+  ]
+}
