@@ -158,6 +158,10 @@ def forecast_skill():
     out = []
     with (DS / "forecast-skill" / "series_meta.csv").open() as f:
         for r in csv.DictReader(f):
+            # Retrospective medical series (a fixed cohort or test split scored by successive methods)
+            # are supervised-learning error, not forecasts; they live in ../prediction-error-panel.
+            if r["domain"] == "medicine":
+                continue
             n, prosp = FS_GROUP.get(r["group"], (200, True))
             note = ""
             m = re.fullmatch(r"wx-nhc-(track|intensity)-(\d+)h", r["slug"])

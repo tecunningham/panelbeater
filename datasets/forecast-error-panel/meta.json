@@ -5,7 +5,7 @@
   "metric": "Forecast error of each series (relative to a naive baseline where available), with a log-linear pre-2026 trend, the mean 2026 deviation from that trend and a 2026 versus 2023-25 level comparison (%)",
   "unit": "ratio to pre-2026 level; % deviation from trend",
   "cadence": "monthly",
-  "coverage": "147 series across 7 domains, 1920–2026; 32 meet the inclusion rule, 22 enter the summary",
+  "coverage": "130 series across 7 domains, 1920–2026; 32 meet the inclusion rule, 22 enter the summary",
   "as_of": "2026-12-17",
   "source_name": "Compiled from the forecast-skill and operational-forecasts datasets",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-error-panel",
@@ -31,7 +31,8 @@
     "One year of data against a short (5–11 year) pre-trend is imprecise. The trend deviation is strongly tied to the fitted slope, so read it with the level comparison.",
     "Annual series (football odds, annual ECMWF) have no 2026 value until their verification is published. NHC publishes its annual tables the following spring, so the 2026 NHC values are provisional: computed here from NHC's public forecast and working best-track files (the same calculation reproduces the published 2025 values to within 0.1). The 2026 Atlantic season was very quiet, so they rest on 7 to 69 forecasts against 100 or more in a usual year, fail the inclusion rule and stay out of the summary; no 120-hour forecast could be verified at all. Weather enters the 2026 test through monthly scores for ECMWF (four leads, not independent) and nine other centres at day 5, which share the same atmosphere and so the same month-to-month predictability.",
     "Series differ in metric, so only relative changes are comparable across cards.",
-    "The level comparison has no interval."
+    "The level comparison has no interval.",
+    "The 17 retrospective medical series of forecast-skill (fixed cohorts or test splits rescored by successive methods) are not forecasts and were moved to the prediction-error-panel dataset on 2026-12-17."
   ],
   "files": [
     {

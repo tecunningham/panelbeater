@@ -2180,7 +2180,8 @@ function fmtRateBadge(rate, sig) {
   return `${sign}${Math.abs(rate).toFixed(1)}%/yr`;
 }
 
-function makeForecastOverviewCard(fs, slug, title, subtitle) {
+// `target` says where the card opens: the Forecast Error tab by default, or another tab and series.
+function makeForecastOverviewCard(fs, slug, title, subtitle, target = { tab: "forecast-error", series: "fs-" + slug }) {
   const sm = fs.metaBySlug.get(slug);
   const pts = (fs.bySlug.get(slug) || []).filter((p) => p.fitted && Number.isFinite(p.y));
   if (!sm || !pts.length) return null;
@@ -2192,7 +2193,7 @@ function makeForecastOverviewCard(fs, slug, title, subtitle) {
     badgeTone,
     footerLeft: `${sm.significant ? "sig. trend" : "flat / noisy"} · inverted ↑`,
     footerRight: "Zoom →",
-    onClick: () => navigate("curve-bending", "forecast-error", { series: slug }),
+    onClick: () => navigate("curve-bending", target.tab, { series: target.series }),
     renderPlot: (width) =>
       renderUnifiedFacetPlot({
         width,
@@ -2331,7 +2332,13 @@ async function renderOverviewTab(container) {
   const forecastCards = [
     makeForecastOverviewCard(fs, "wx-nhc-track-48h", "NHC hurricane track error · 48h", "Atlantic official track error in nm (1970–2025, inverted ↑)"),
     makeForecastOverviewCard(fs, "sport-football-odds-brier", "Football pre-match odds · Brier", "Hours–days before kick-off across thousands of matches (2002–2025, inverted ↑)"),
-    makeForecastOverviewCard(fs, "med-physionet2012-rerun-2026", "ICU 48h mortality · PhysioNet 2012", "1 − AUROC on 48h in-hospital mortality (2016–2026, inverted ↑)"),
+    makeForecastOverviewCard(fs, "wx-ecmwf-acc-d5", "ECMWF 500 hPa height · day 5", "European Centre for Medium-Range Weather Forecasts: 1 − anomaly correlation, northern hemisphere (2012–2025, inverted ↑)"),
+  ].filter(Boolean);
+
+  // 6. PREDICTION ERROR (supervised learning on a fixed held-out test set; successive methods)
+  const predictionCards = [
+    makeForecastOverviewCard(fs, "med-physionet2012-rerun-2026", "ICU 48h mortality · PhysioNet 2012", "1 − AUROC (area under the ROC curve) for in-hospital death, methods of 2016–2026 rerun on one test split (inverted ↑)",
+      { tab: "prediction-error", series: "clin-physionet2012-rerun-2026" }),
   ].filter(Boolean);
 
   container.append(
@@ -2339,7 +2346,8 @@ async function renderOverviewTab(container) {
     renderDomainSection("Math Problems", "math-problems", mathProblemCards),
     renderDomainSection("Math Bounds", "math-bounds", mathBoundCards),
     renderDomainSection("Optimization", "optimization", optimizationCards),
-    ...(forecastCards.length ? [renderDomainSection("Forecast Error", "forecast-error", forecastCards)] : [])
+    ...(forecastCards.length ? [renderDomainSection("Forecast Error", "forecast-error", forecastCards)] : []),
+    ...(predictionCards.length ? [renderDomainSection("Prediction Error", "prediction-error", predictionCards)] : [])
   );
 }
 
