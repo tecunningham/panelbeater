@@ -7768,7 +7768,7 @@
       "metric": "Eight measures of AI use and output inside AI labs (code output per engineer, self-reported productivity, experiments run, spending on agents, agent spend relative to pay, time horizon of delegated tasks, share of work done by AI, pretraining loss), each with the lab's public frontier ECI and AECI score at the observation date",
       "unit": "varies by panel (multiples of a baseline, US$, minutes, %, loss per token)",
       "cadence": "weekly, monthly, quarterly and event",
-      "coverage": "2021-05 to 2026-11; 28 series in 8 panels; OpenAI, Anthropic and Google DeepMind",
+      "coverage": "2021-05 to 2026-11; 34 series in 10 panels; OpenAI, Anthropic and Google DeepMind",
       "as_of": "2026-12-17",
       "source_name": "Compiled from OpenAI, Anthropic, Google DeepMind and METR publications",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/lab-rd-panel",
@@ -7877,8 +7877,8 @@
             "aeci",
             "aeci_model"
           ],
-          "rows": 790,
-          "bytes": 59239
+          "rows": 945,
+          "bytes": 72667
         },
         {
           "path": "series.csv",
@@ -7902,8 +7902,8 @@
             "upstream_url",
             "source_url"
           ],
-          "rows": 28,
-          "bytes": 15216
+          "rows": 34,
+          "bytes": 19605
         },
         {
           "path": "panels.csv",
@@ -7926,8 +7926,8 @@
             "baseline",
             "baseline_label"
           ],
-          "rows": 8,
-          "bytes": 2986
+          "rows": 10,
+          "bytes": 3744
         }
       ],
       "dashboards": [
@@ -7976,6 +7976,22 @@
             "bytes": 166149,
             "sha256_short": "9ed34868f129",
             "content_type": "image/png"
+          },
+          {
+            "filename": "openai_agent_use.json",
+            "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+            "retrieved_at": "2026-12-18T13:40:00Z",
+            "bytes": 6153,
+            "sha256_short": "d76a791169e6",
+            "content_type": "application/json"
+          },
+          {
+            "filename": "anthropic_agent_hours.json",
+            "url": "https://www.anthropic.com/research/employment-at-anthropic",
+            "retrieved_at": "2026-12-18T13:45:00Z",
+            "bytes": 2706,
+            "sha256_short": "67073276fce3",
+            "content_type": "application/json"
           },
           {
             "filename": "../../lab-rd-metrics/uplift.csv",

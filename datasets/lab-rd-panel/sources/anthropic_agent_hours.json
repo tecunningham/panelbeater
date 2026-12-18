@@ -1,0 +1,168 @@
+{
+ "source": "Anthropic, How employment is changing at Anthropic (16 October 2026), Figure 2",
+ "url": "https://www.anthropic.com/research/employment-at-anthropic",
+ "retrieved_at": "2026-12-18T13:45:00Z",
+ "how": "Figure 2 is published as an image. Both lines were read at the 1st, 8th, 15th and 22nd of each month and at the right-hand end, against the log gridlines (271 px per factor of ten; 1 at y = 628 on the 1920 x 1080 image). Month ticks are evenly spaced (196 px) on the image, so dates within a month are good to about three days. The end points are printed on the chart as 19x (research organizations) and 6x (all employees); the reads there are 19.0 and 6.25.",
+ "agent_hours": {
+  "figure": "Agent hours overtake human hours",
+  "image": "https://assets.claude.com/042b829f8c8850b596dfb6feaa323d1e911b21bb.png",
+  "unit": "agent hours per human work-hour",
+  "definition": "Employee-directed interactive sessions, subagents pooled. Agent time is runtime including inference and active tool use, excluding any wait longer than 30 minutes. Human hours are headcount times an assumed 40 hours a week.",
+  "printed_end_labels": {
+   "research_organizations": 19,
+   "all_employees": 6
+  },
+  "columns": [
+   "date",
+   "research_organizations",
+   "all_employees"
+  ],
+  "values": [
+   [
+    "2026-02-01",
+    0.196,
+    0.129
+   ],
+   [
+    "2026-02-08",
+    0.194,
+    0.137
+   ],
+   [
+    "2026-02-15",
+    0.221,
+    0.153
+   ],
+   [
+    "2026-02-22",
+    0.254,
+    0.165
+   ],
+   [
+    "2026-03-01",
+    0.303,
+    0.195
+   ],
+   [
+    "2026-03-08",
+    0.341,
+    0.216
+   ],
+   [
+    "2026-03-15",
+    0.422,
+    0.279
+   ],
+   [
+    "2026-03-22",
+    0.582,
+    0.366
+   ],
+   [
+    "2026-04-01",
+    0.913,
+    0.527
+   ],
+   [
+    "2026-04-08",
+    1.12,
+    0.595
+   ],
+   [
+    "2026-04-15",
+    1.44,
+    0.702
+   ],
+   [
+    "2026-04-22",
+    1.72,
+    0.802
+   ],
+   [
+    "2026-05-01",
+    2.1,
+    0.915
+   ],
+   [
+    "2026-05-08",
+    2.43,
+    1.03
+   ],
+   [
+    "2026-05-15",
+    2.72,
+    1.12
+   ],
+   [
+    "2026-05-22",
+    3.29,
+    1.34
+   ],
+   [
+    "2026-06-01",
+    4.17,
+    1.62
+   ],
+   [
+    "2026-06-08",
+    5.05,
+    1.98
+   ],
+   [
+    "2026-06-15",
+    5.85,
+    2.3
+   ],
+   [
+    "2026-06-22",
+    6.76,
+    2.58
+   ],
+   [
+    "2026-07-01",
+    7.89,
+    2.93
+   ],
+   [
+    "2026-07-08",
+    8.69,
+    3.1
+   ],
+   [
+    "2026-07-15",
+    10,
+    3.55
+   ],
+   [
+    "2026-07-22",
+    11.8,
+    4.38
+   ],
+   [
+    "2026-08-01",
+    13.5,
+    5.05
+   ],
+   [
+    "2026-08-08",
+    14.9,
+    5.35
+   ],
+   [
+    "2026-08-15",
+    17.6,
+    6.1
+   ],
+   [
+    "2026-08-22",
+    19,
+    6.24
+   ],
+   [
+    "2026-08-25",
+    19,
+    6.25
+   ]
+  ]
+ }
+}
