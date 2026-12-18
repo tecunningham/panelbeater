@@ -297,7 +297,7 @@ export async function renderForecastErrorTab(container, params = {}) {
       body = [rule,
         el("h3", { class: "fe-h" }, `Does 2026 depart from the earlier trend? ${summary.length} series`),
         el("p", { class: "figure-caption" },
-          `Median across series: ${fmtPct(med)} versus trend, ${fmtPct(medLevel)} versus the same months of 2023–25. Annual series (NHC, football odds) have no 2026 value yet and are listed below with the other series that do not meet the rule; weather enters through monthly scores for ECMWF (four leads) and nine other centres at day 5. Those series share the same atmosphere, so they are not independent and they dominate the median. `,
+          `Median across series: ${fmtPct(med)} versus trend, ${fmtPct(medLevel)} versus the same months of 2023–25. Football odds enter with a provisional 2026 value (the part of the 2026-27 season played so far). The NHC hurricane values for 2026 are provisional and rest on too few forecasts, so they are listed below with the other series that do not meet the rule. Weather enters through monthly scores for ECMWF (four leads) and nine other centres at day 5. Those series share the same atmosphere, so they are not independent and they dominate the median. `,
           breaks.length ? "Not in this chart because of documented comparability breaks: " + breaks.map(s => s.short).join(", ") + "." : ""),
         devChart(summary),
         el("h3", { class: "fe-h" }, `Series meeting the rule, by domain (${included.length})`),

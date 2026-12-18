@@ -3407,8 +3407,8 @@
         ],
         "cyber-microsoft": [
           {
-            "name": "NVD records assigned by Microsoft (via fkie-cad/nvd-json-data-feeds)",
-            "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+            "name": "Microsoft Security Update Guide (MSRC CVRF API)",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates"
           }
         ],
         "cyber-firefox": [
@@ -3430,12 +3430,12 @@
           }
         ]
       },
-      "citation": "NIST National Vulnerability Database; CISA Known Exploited Vulnerabilities catalogue; OSV OSS-Fuzz; Mozilla Foundation Security Advisories; OpenSSL release-metadata; curl vuln.json (all retrieved December 2026).",
+      "citation": "NIST National Vulnerability Database; Microsoft Security Update Guide; CISA Known Exploited Vulnerabilities catalogue; OSV OSS-Fuzz; Mozilla Foundation Security Advisories; OpenSSL release-metadata; curl vuln.json (all retrieved December 2026).",
       "license": "Public security advisories and US-government public-domain data; see each upstream.",
-      "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and copies the per-CVE Firefox and OpenSSL ledgers from datasets/curve-bending-series/sources/ (built there from Mozilla's advisories and OpenSSL's release metadata); build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Unknown -> Unrated).",
+      "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and copies the per-CVE Firefox and OpenSSL ledgers from datasets/curve-bending-series/sources/ (built there from Mozilla's advisories and OpenSSL's release metadata); build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Microsoft's own ratings come from the MSRC CVRF API, read in a browser by collect_msrc_severity.js with the counting rule of the cumulative Microsoft series (annual totals match that ledger exactly for 2016-2025). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Microsoft's Important -> High, Unknown -> Unrated).",
       "description": [
         "Splits the seven Cyber-tab vulnerability ledgers by severity level so their timelines can be compared at each level, in both cumulative and per-period form.",
-        "Three ledgers use CVSS base-severity bands taken from NVD (NVD itself, CISA KEV entries joined to NVD, and CVEs assigned by Microsoft); three use the maintainer's own rating (Mozilla impact, OpenSSL severity, curl severity); OSS-Fuzz uses ClusterFuzz's automatic crash-type rating.",
+        "Two ledgers use CVSS base-severity bands taken from NVD (NVD itself and CISA KEV entries joined to NVD); four use the vendor's or maintainer's own rating (Microsoft maximum severity, Mozilla impact, OpenSSL severity, curl severity); OSS-Fuzz uses ClusterFuzz's automatic crash-type rating.",
         "The rating schemes are not commensurable across ledgers, and severity ratings shift with scoring practice: NVD scores CVEs with a lag, so the most recent quarters carry more Unrated records."
       ],
       "source_quotes": [
@@ -3450,7 +3450,7 @@
       "limitations": [
         "Severity schemes differ by ledger (CVSS bands, vendor ratings, automatic crash-type ratings); compare levels within a ledger, not across ledgers.",
         "NVD scores with a lag: recent quarters have more Unrated CVEs, which understates recent Critical/High/Medium/Low counts.",
-        "Microsoft is a proxy: CVSS bands of NVD records assigned by Microsoft, from 2021, rather than MSRC's own Critical/Important rating or the MSRC ledger count.",
+        "Microsoft rates a CVE separately for each affected product; the most severe of those ratings is kept, and Important is shown as High. The monthly documents were read through a browser and only the count table is archived.",
         "OpenSSL recorded no severity before 2014; OSS-Fuzz has no Critical level and its rating is automatic.",
         "NVD, KEV and OSS-Fuzz originals are too large to vendor; sources/ holds count tables derived by fetch.py.",
         "The final period of each ledger is partial (snapshot 2026-12-06; curl 2026-12-09)."
@@ -3468,8 +3468,8 @@
             "severity",
             "count"
           ],
-          "rows": 1887,
-          "bytes": 84419
+          "rows": 2187,
+          "bytes": 98149
         },
         {
           "path": "series.csv",
@@ -3488,7 +3488,7 @@
             "note"
           ],
           "rows": 7,
-          "bytes": 2446
+          "bytes": 2501
         }
       ],
       "dashboards": [
@@ -3515,11 +3515,11 @@
             "content_type": "text/csv"
           },
           {
-            "filename": "nvd-microsoft-severity-by-month.csv",
-            "url": "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-<1999..2026>.json.xz",
-            "retrieved_at": "2026-12-17T22:25:06Z",
-            "bytes": 4170,
-            "sha256_short": "e75e7ac3cbfe",
+            "filename": "msrc-severity-by-month.csv",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+            "retrieved_at": "2026-12-18T15:40:00Z",
+            "bytes": 7365,
+            "sha256_short": "eff0cda6213c",
             "content_type": "text/csv"
           },
           {
@@ -4016,8 +4016,8 @@
       "metric": "Forecast error of each series (relative to a naive baseline where available), with a log-linear pre-2026 trend, the mean 2026 deviation from that trend and a 2026 versus 2023-25 level comparison (%)",
       "unit": "ratio to pre-2026 level; % deviation from trend",
       "cadence": "monthly",
-      "coverage": "130 series across 7 domains, 1920–2026; 32 meet the inclusion rule, 22 enter the summary",
-      "as_of": "2026-12-17",
+      "coverage": "130 series across 7 domains, 1920–2026; 33 meet the inclusion rule, 23 enter the summary",
+      "as_of": "2026-12-18",
       "source_name": "Compiled from the forecast-skill and operational-forecasts datasets",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-error-panel",
       "citation": "See the forecast-skill and operational-forecasts datasets and each acquisition folder's NOTES.md for upstream citations (EIA-930, NESO/Elexon, NOAA SWPC, NHC, ECMWF (annual, and monthly from the WMO Lead Centre for Deterministic NWP Verification), EIA STEO, NWS CNRFC, AirNow, CDC FluSight, USDA WASDE, OPSD/ENTSO-E, Forex Factory, sovai, dawum.de and wahlrecht.de, Kalshi).",
@@ -4040,7 +4040,7 @@
       "limitations": [
         "Realizations per year are approximate and come from each source's design, not counted observations.",
         "One year of data against a short (5–11 year) pre-trend is imprecise. The trend deviation is strongly tied to the fitted slope, so read it with the level comparison.",
-        "Annual series (football odds, annual ECMWF) have no 2026 value until their verification is published. NHC publishes its annual tables the following spring, so the 2026 NHC values are provisional: computed here from NHC's public forecast and working best-track files (the same calculation reproduces the published 2025 values to within 0.1). The 2026 Atlantic season was very quiet, so they rest on 7 to 69 forecasts against 100 or more in a usual year, fail the inclusion rule and stay out of the summary; no 120-hour forecast could be verified at all. Weather enters the 2026 test through monthly scores for ECMWF (four leads, not independent) and nine other centres at day 5, which share the same atmosphere and so the same month-to-month predictability.",
+        "The annual ECMWF series has no 2026 value until its verification is published. Football seasons are dated by the year they start, so the 2026 football value is provisional: it scores the matches of the 2026-27 season played up to early December 2026 from the same archived match files (in past seasons the score to that date was within 4% of the full-season score), and it enters the summary. Pinnacle closing odds stop partway through 2025-26 in those files, so the closing-odds series ends at 2024-25. NHC publishes its annual tables the following spring, so the 2026 NHC values are provisional: computed here from NHC's public forecast and working best-track files (the same calculation reproduces the published 2025 values to within 0.1). The 2026 Atlantic season was very quiet, so they rest on 7 to 69 forecasts against 100 or more in a usual year, fail the inclusion rule and stay out of the summary; no 120-hour forecast could be verified at all. Weather enters the 2026 test through monthly scores for ECMWF (four leads, not independent) and nine other centres at day 5, which share the same atmosphere and so the same month-to-month predictability.",
         "Series differ in metric, so only relative changes are comparable across cards.",
         "The level comparison has no interval.",
         "The 17 retrospective medical series of forecast-skill (fixed cohorts or test splits rescored by successive methods) are not forecasts and were moved to the prediction-error-panel dataset on 2026-12-17."
@@ -4096,7 +4096,7 @@
             "note_url"
           ],
           "rows": 130,
-          "bytes": 166373
+          "bytes": 166855
         },
         {
           "path": "points.csv",
@@ -4115,8 +4115,8 @@
             "n",
             "flag"
           ],
-          "rows": 7078,
-          "bytes": 462738
+          "rows": 7080,
+          "bytes": 462923
         }
       ],
       "dashboards": [

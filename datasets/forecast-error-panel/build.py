@@ -30,6 +30,7 @@ over the same calendar months of 2023-2025 (no trend assumed).
 """
 import argparse
 import csv
+import gzip
 import math
 import random
 import re
@@ -47,6 +48,33 @@ LEVEL_YEARS = 3  # the level comparison uses this many years before CUT
 # by nhc_provisional.py from NHC's public forecast and working best-track files (ATCF).
 NHC_PROVISIONAL = ROOT / "sources" / "nhc_2026_provisional.csv"
 NHC_ATCF_URL = "https://ftp.nhc.noaa.gov/atcf/"
+# Football seasons are dated by the year they start, and forecast-skill only scores complete seasons.
+# The season in progress is scored here from the same archived match files, as a provisional value.
+FOOTBALL_MATCHES = DS / "forecast-skill" / "sources" / "upstream" / "other" / "football-data" / "big5_season_files_reduced.csv.gz"
+FOOTBALL_URL = "https://www.football-data.co.uk/data.php"
+
+
+def football_provisional(year):
+    """(Brier, matches, leagues, last match date) for the big-five season starting in `year`.
+
+    Same rule as forecast-skill/derive/other.py: Bet365 pre-match odds, overround removed
+    proportionally, three-outcome Brier averaged over played matches.
+    """
+    code = f"{year % 100:02d}{(year + 1) % 100:02d}"
+    scores, leagues, last = [], set(), ""
+    with gzip.open(FOOTBALL_MATCHES, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["season"] != code or r["FTR"] not in ("H", "D", "A"):
+                continue
+            try:
+                inv = [1 / float(r[c]) for c in ("B365H", "B365D", "B365A")]
+            except (ValueError, ZeroDivisionError):
+                continue
+            scores.append(sum((v / sum(inv) - (r["FTR"] == k)) ** 2 for v, k in zip(inv, "HDA")))
+            leagues.add(r["league"])
+            d, m, y = r["Date"].split("/")
+            last = max(last, f"{int(y) % 100 + 2000}-{m}-{d}")
+    return (mean(scores), len(scores), len(leagues), last) if scores else None
 
 DOMAINS = {
     "energy": "Energy", "weather": "Weather & environment", "space": "Space weather",
@@ -163,7 +191,7 @@ def forecast_skill():
             if r["domain"] == "medicine":
                 continue
             n, prosp = FS_GROUP.get(r["group"], (200, True))
-            note = ""
+            note, note_url = "", ""
             m = re.fullmatch(r"wx-nhc-(track|intensity)-(\d+)h", r["slug"])
             if m and pts[r["slug"]] and max(p["t"] for p in pts[r["slug"]]) < CUT:
                 cases, total, storms = prov[m.group(1), m.group(2)]
@@ -176,6 +204,16 @@ def forecast_skill():
                 else:
                     note = (f"No {CUT:.0f} value is possible from NHC's working best-track files: no storm lasted long "
                             f"enough for a {m.group(2)}-hour forecast to be verified")
+            if r["slug"] == "sport-football-odds-brier" and pts[r["slug"]] and max(p["t"] for p in pts[r["slug"]]) < CUT:
+                prov_fb = football_provisional(int(CUT))
+                if prov_fb:
+                    brier, matches, leagues, last = prov_fb
+                    pts[r["slug"]].append({"t": CUT, "y": round(brier, 5), "n": matches, "flag": "provisional"})
+                    note = (f"Seasons are dated by the year they start, so {CUT - 1:.0f} is the {CUT - 1:.0f}-{(CUT) % 100:02.0f} season. "
+                            f"The {CUT:.0f} value is provisional: the {CUT:.0f}-{(CUT + 1) % 100:02.0f} season is still being played, "
+                            f"so it covers the {matches} matches played up to {last} in the same {leagues} leagues. "
+                            f"In past seasons the score over matches to the same date was within 4% of the full-season score")
+                    note_url = FOOTBALL_URL
             # Link the exact upstream file when every point comes from one; otherwise the landing page.
             direct = urls[r["slug"]] - {""}
             about = next((text for prefix, text in FS_ABOUT if r["slug"].startswith(prefix)), r["title"])
@@ -186,7 +224,7 @@ def forecast_skill():
                 lead_days=lead_days(r["lead"], r["group"]), cadence="annual", metric=r["unit"],
                 unit=r["unit"], baseline="", prospective=prosp, evolving=r["forecaster"] != "fixed",
                 n_per_year=n, break_note="", note=note or PROVENANCE_NOTE.get(r.get("provenance", ""), ""),
-                note_url=NHC_ATCF_URL if note else "", source="forecast-skill",
+                note_url=note_url or (NHC_ATCF_URL if note else ""), source="forecast-skill",
                 source_url=r["upstream_url"] or "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill",
                 points=sorted(pts[r["slug"]], key=lambda p: p["t"])))
     return out
@@ -466,13 +504,14 @@ def acq_series():
         upstream_url="https://dawum.de/",
         title="German federal and state election polls, final three weeks",
         short="German election polls", forecaster="German polling institutes (via dawum.de)",
-        target="Party vote shares in 37 federal, state and European elections",
+        target="Party vote shares in 38 federal, state and European elections",
         lead="About 5 days", lead_days=5, cadence="annual", metric="Mean absolute error on party vote shares, percentage points",
         unit="percentage points", baseline="The party's share at the previous election to the same parliament",
         n_per_year=120, source="acquisition/election-polls",
         note="The last poll from each institute published 1 to 21 days before each election, eight party families. "
              "Elections per year vary from one to six, so the count of poll-party forecasts runs from 36 (2020) to 224 (2021); 120 is the mean. "
-             "Hamburg 2025 is missing because the results page had not been updated.",
+             "Election dates were checked against the election listings on wahlrecht.de. The Hamburg 2025 result is taken "
+             "from wahlrecht's poll page because its result table for Hamburg still ends at 2020.",
         points=monthly_from(ACQ / "election-polls/data/german_polls_election_summary.csv", lambda r: float(r["date"][:4]),
                             lambda rs: pooled(rs, "mae_poll"),
                             lambda rs: pooled(rs, "mae_poll") / pooled(rs, "mae_prev"),
