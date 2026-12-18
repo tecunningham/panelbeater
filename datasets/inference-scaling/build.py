@@ -42,7 +42,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "sources"
 
 RESULT_COLS = ["result_id", "group", "publisher", "title", "benchmark", "source_title", "source_url", "pub_date",
-               "x_label", "x_scale", "y_label", "y_format", "caption", "caveat"]
+               "x_label", "x_scale", "x_kind", "y_label", "y_format", "caption", "caveat"]
 POINT_COLS = ["result_id", "series", "kind", "mark", "lab", "model", "x", "y", "runs", "basis", "note"]
 
 results: list[dict] = []
@@ -50,6 +50,12 @@ points: list[dict] = []
 
 
 def result(**kw) -> str:
+    # what the x-axis measures; the dashboard puts "agents" and "time" charts on Swarm Scaling,
+    # "spend" and "tokens" charts on Inference Scaling
+    xl = kw["x_label"].lower()
+    kw["x_kind"] = ("agents" if xl.startswith("agents") else "time" if "hours" in xl
+                    else "tokens" if "tokens" in xl else "spend" if "usd" in xl else None)
+    assert kw["x_kind"], kw["x_label"]
     results.append(kw)
     return kw["result_id"]
 

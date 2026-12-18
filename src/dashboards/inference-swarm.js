@@ -1,15 +1,24 @@
 /**
- * Published multi-agent ("swarm") inference-scaling results for Benchmarks → "Inference Scaling".
+ * Published inference-scaling results: charts with spend or tokens on the x-axis go on Benchmarks →
+ * "Inference Scaling", charts with the number of agents on the x-axis on Benchmarks → "Swarm Scaling".
  * Data: /datasets/inference-scaling/ (results.csv = one row per chart, points.csv = one row per point).
  */
 import * as Plot from "@observablehq/plot";
-import { el, renderFacetCard, renderFacetGroup, renderZoomFrame } from "../components.js";
+import { el, renderFacetCard, renderFacetGroup, renderLineageDrawer, renderZoomFrame, segmentedControl } from "../components.js";
 import { getMeta, loadCsv } from "../data.js";
-import { navigate } from "../router.js";
-import { getPlotTheme, plotStyle } from "../theme.js";
+import { navigate, replaceParams } from "../router.js";
+import { getPlotTheme, logitAxis, plotStyle } from "../theme.js";
 import { fmtLogTick, fmtQty, logTicks, notes } from "./benchmark-costs.js";
 
 export const SWARM_DATASET = "inference-scaling";
+/** Tab a result lives on: spend or tokens on x → Inference Scaling; agent counts (or team wall-clock) → Swarm Scaling. */
+export const resultTab = (res) => (res.x_kind === "agents" || res.x_kind === "time" ? "swarm" : "scaling");
+export const Y_SCALE_OPTIONS = [
+  { value: "", label: "Linear" },
+  { value: "logit", label: "Logit" },
+];
+/** `?scale=logit` (and the older `?scale=logodds`) puts share scores on a logit y-axis. */
+export const isLogitParam = (v) => v === "logit" || v === "logodds";
 const PALETTE = ["#2452c7", "#d96b27", "#0f766e", "#7c3aed", "#dc2626", "#ca8a04", "#0891b2", "#64748b"];
 const KIND = {
   swarm: { label: "Agent team / swarm", dash: null },
@@ -56,7 +65,15 @@ function fmtY(res) {
         : (v) => String(+v.toPrecision(3));
 }
 
-function swarmPlot(res, { width, height, compact }) {
+/** Divisor that puts a result's y on 0-1 when it is a bounded share (so a logit axis applies), else null. */
+export function swarmShareScale(res) {
+  const div = res.y_format === "pct" ? 100 : res.y_format === "share" ? 1 : null;
+  if (!div) return null;
+  // "share of a reference score" can pass 100%: not a bounded share, so it stays linear
+  return res.series.every((s) => s.pts.every((p) => p.y >= 0 && p.y <= div)) ? div : null;
+}
+
+function swarmPlot(res, { width, height, compact, logOdds = false }) {
   const theme = getPlotTheme();
   const isLog = res.x_scale === "log";
   const prefix = /USD/.test(res.x_label) ? "$" : "";
@@ -68,6 +85,9 @@ function swarmPlot(res, { width, height, compact }) {
   const agentAxis = /^Agents/.test(res.x_label) || (isLog && sizes.length <= 6 && sizes.every(Number.isInteger));
   const agentTicks = sizes.length <= 8 ? sizes : [1, 2, 5, 10, 20, 40, 100].filter((t) => t >= sizes[0] && t <= sizes[sizes.length - 1]);
   const fy = fmtY(res);
+  const div = logOdds ? swarmShareScale(res) : null;
+  const lg = div ? logitAxis(all.map((p) => p.y / div), { compact }) : null;
+  const yv = lg ? (p) => lg.y(p.y / div) : "y";
   const tip = (p) =>
     [
       p.series,
@@ -79,23 +99,23 @@ function swarmPlot(res, { width, height, compact }) {
     ]
       .filter(Boolean)
       .join("\n");
-  const marks = [Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65 })];
+  const marks = [Plot.gridY({ ticks: lg?.ticks, stroke: theme.grid, strokeOpacity: 0.65 })];
   if (res.y_format === "times") marks.push(Plot.ruleY([1], { stroke: theme.muted, strokeDasharray: "2,3", strokeOpacity: 0.6 }));
   for (const s of res.series) {
     const dash = KIND[s.kind]?.dash || undefined;
     const w = compact ? 1.5 : 2.2;
     if (s.mark === "dots") {
-      marks.push(Plot.dot(s.pts, { x: "x", y: "y", r: compact ? 2.6 : 4.5, fill: s.color, fillOpacity: 0.85, stroke: theme.bg, strokeWidth: 0.8, tip: true, title: tip }));
+      marks.push(Plot.dot(s.pts, { x: "x", y: yv, r: compact ? 2.6 : 4.5, fill: s.color, fillOpacity: 0.85, stroke: theme.bg, strokeWidth: 0.8, tip: true, title: tip }));
       continue;
     }
     if (s.pts.length > 1) {
-      marks.push(Plot.line(s.pts, { x: "x", y: "y", stroke: s.color, strokeWidth: w, strokeDasharray: dash, curve: s.mark === "step" ? "step-after" : "linear" }));
+      marks.push(Plot.line(s.pts, { x: "x", y: yv, stroke: s.color, strokeWidth: w, strokeDasharray: dash, curve: s.mark === "step" ? "step-after" : "linear" }));
     }
     const dense = s.pts.length > 12 || s.mark === "step";
     marks.push(
       Plot.dot(s.pts, {
         x: "x",
-        y: "y",
+        y: yv,
         r: dense ? (compact ? 1 : 2) : compact ? 2.4 : 4,
         fill: s.color,
         fillOpacity: dense ? 0.55 : 1,
@@ -123,7 +143,9 @@ function swarmPlot(res, { width, height, compact }) {
       ticks: agentAxis ? agentTicks : isLog ? logTicks(...xDom, compact ? 4 : 8) : compact ? 4 : undefined,
       tickFormat: agentAxis ? (v) => String(v) : isLog ? fmtLogTick(prefix) : undefined,
     },
-    y: {
+    y: lg
+      ? { domain: lg.domain, label: compact ? null : `${res.y_label} (logit scale)`, labelAnchor: "center", labelArrow: "none", ticks: lg.ticks, tickFormat: lg.fmt }
+      : {
       label: compact ? null : res.y_label,
       labelAnchor: "center",
       labelArrow: "none",
@@ -163,6 +185,9 @@ function seriesKey(res, { compact = false } = {}) {
 export function renderSwarmZoom(container, swarm, params) {
   const res = swarm?.results.find((r) => r.result_id === params.result);
   if (!res) return false;
+  const state = { logOdds: isLogitParam(params.scale) };
+  const scaleParam = () => (state.logOdds ? { scale: "logit" } : {});
+  let redrawFn = () => {};
   const zoom = renderZoomFrame({
     title: res.title,
     subtitle: `${res.caption} ${res.caveat} Source: ${res.publisher}, “${res.source_title}” (${res.pub_date}).`,
@@ -171,30 +196,47 @@ export function renderSwarmZoom(container, swarm, params) {
     meta: { ...swarm.meta, unit: res.benchmark },
     sources: [{ name: res.publisher, url: res.source_url }],
     legendNode: seriesKey(res),
-    backAction: { label: "All inference-scaling results", onClick: () => navigate("benchmarks", "scaling", {}) },
+    backAction: { label: resultTab(res) === "swarm" ? "All swarm-scaling results" : "All inference-scaling results", onClick: () => navigate("benchmarks", resultTab(res), scaleParam()) },
     footnote: `published ${res.pub_date}`,
-    renderPlot: (width) => swarmPlot(res, { width, height: 480, compact: false }),
+    controls: swarmShareScale(res)
+      ? [
+          segmentedControl("Y-axis", Y_SCALE_OPTIONS, state.logOdds ? "logit" : "", (v) => {
+            state.logOdds = v === "logit";
+            replaceParams({ result: res.result_id, ...scaleParam() });
+            redrawFn();
+          }),
+        ]
+      : [],
+    renderPlot: (width) => swarmPlot(res, { width, height: 480, compact: false, logOdds: state.logOdds }),
   });
+  redrawFn = zoom.redraw;
   container.appendChild(zoom.element);
   return true;
 }
 
-/** Facet groups of published results, one group per publisher. */
-export function renderSwarmSection(host, swarm) {
+/** Facet groups of the published results that belong on `tab`, one group per publisher. */
+export function renderSwarmSection(host, swarm, { logOdds = false, tab = "scaling" } = {}) {
   if (!swarm) return;
-  const groups = [...new Set(swarm.results.map((r) => r.group))];
-  const nPts = swarm.results.reduce((n, r) => n + r.series.reduce((m, s) => m + s.pts.length, 0), 0);
+  const results = swarm.results.filter((r) => resultTab(r) === tab);
+  const groups = [...new Set(results.map((r) => r.group))];
+  const nPts = results.reduce((n, r) => n + r.series.reduce((m, s) => m + s.pts.length, 0), 0);
+  const lines = "solid lines are agent teams, dashed lines the best of k independent runs, dotted lines a single agent or one long run. Axes and tasks differ between cards, so compare shapes within a card, not levels across them.";
   host.append(
-    el(
+    // wrapper keeps the paragraph on its own row (sibling facet groups flow as a flex row)
+    el("div", {}, el(
       "p",
       { class: "figure-caption", style: { margin: "2px 0 10px", maxWidth: "110ch" } },
-      el("strong", {}, "Agent teams and swarms. "),
-      `${swarm.results.length} published comparisons (${nPts} points) of what more agents on one task buy, each with its own baseline where the source gives one: `,
-      "solid lines are agent teams, dashed lines the best of k independent runs, dotted lines a single agent or one long run. Axes and tasks differ between cards, so compare shapes within a card, not levels across them."
-    )
+      el("strong", {}, tab === "swarm" ? "Agent teams and swarms, by number of agents. " : "Published results, by spend or tokens. "),
+      tab === "swarm"
+        ? `${results.length} published comparisons (${nPts} points) of what more agents on one task buy, with the number of agents on the x-axis (one chart uses the teams’ elapsed hours), each with its own baseline where the source gives one: `
+        : `${results.length} published charts (${nPts} points) of score against dollars or tokens spent on one task, comparing ways to spend the same budget where the source gives them: `,
+      lines,
+      " ",
+      el("a", { href: `#benchmarks/${tab === "swarm" ? "scaling" : "swarm"}${logOdds ? "?scale=logit" : ""}` }, tab === "swarm" ? "Charts with spend or tokens on the x-axis are on Inference Scaling →" : "Charts with the number of agents on the x-axis are on Swarm Scaling →")
+    ))
   );
   for (const g of groups) {
-    const rs = swarm.results.filter((r) => r.group === g);
+    const rs = results.filter((r) => r.group === g);
     host.appendChild(
       renderFacetGroup({
         title: g,
@@ -206,10 +248,10 @@ export function renderSwarmSection(host, swarm) {
             subtitle: res.title.includes(" — ") ? res.title.split(" — ").slice(1).join(" — ") : res.benchmark,
             badge: res.series.some((s) => s.pts.some((p) => p.basis === "derived")) ? "derived" : "",
             badgeTone: "placeholder",
-            footerLeft: res.x_scale === "log" ? "log x" : "linear x",
+            footerLeft: `${res.x_scale === "log" ? "log x" : "linear x"}${logOdds && swarmShareScale(res) ? " · logit y" : ""}`,
             footerRight: "Zoom →",
-            onClick: () => navigate("benchmarks", "scaling", { result: res.result_id }),
-            renderPlot: (width) => swarmPlot(res, { width, height: 170, compact: true }),
+            onClick: () => navigate("benchmarks", tab, { result: res.result_id, ...(logOdds ? { scale: "logit" } : {}) }),
+            renderPlot: (width) => swarmPlot(res, { width, height: 170, compact: true, logOdds }),
           });
           if (res.series.length <= 10) card.querySelector(".facet-plot")?.after(seriesKey(res, { compact: true }));
           return card;
@@ -225,4 +267,40 @@ export function renderSwarmSection(host, swarm) {
       ],
     ])
   );
+}
+
+/** One "Y-axis: Linear | Logit" bar with its explanation. */
+export function yScaleBar(logOdds, onChange) {
+  return el(
+    "div",
+    { class: "zoom-chrome", style: { margin: "4px 0 10px" } },
+    el(
+      "div",
+      { class: "zoom-chrome-left" },
+      segmentedControl("Y-axis", Y_SCALE_OPTIONS, logOdds ? "logit" : "", (v) => onChange(v === "logit")),
+      el("span", { class: "figure-caption" }, "Logit spreads out scores near 0% and 100%; tick labels stay raw percentages. Charts whose score is not a share of 100% stay linear.")
+    )
+  );
+}
+
+/** Benchmarks → "Swarm Scaling": published results with the number of agents on the x-axis. */
+export async function renderSwarmScalingTab(container, params) {
+  const swarm = await loadSwarmData();
+  if (params.result && renderSwarmZoom(container, swarm, params)) return;
+  const state = { logOdds: isLogitParam(params.scale) };
+  const host = el("div", {});
+  const draw = () => {
+    host.replaceChildren();
+    renderSwarmSection(host, swarm, { logOdds: state.logOdds, tab: "swarm" });
+  };
+  container.append(
+    yScaleBar(state.logOdds, (on) => {
+      state.logOdds = on;
+      replaceParams(on ? { scale: "logit" } : {});
+      draw();
+    }),
+    host,
+    renderLineageDrawer(swarm.meta, SWARM_DATASET)
+  );
+  draw();
 }

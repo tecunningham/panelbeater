@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>News Log</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.7.1/jquery-3.7.1.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/textmate.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="miplib.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">MIPLIB 2017</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    About
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="history.html">History</a>
+    </li>
+    <li>
+      <a href="news.html">News Log</a>
+    </li>
+    <li>
+      <a href="CHANGELOG.html">Changelog</a>
+    </li>
+    <li>
+      <a href="links.html">Links</a>
+    </li>
+    <li>
+      <a href="involved_people.html">Involved People</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="tag_benchmark.html">Benchmark</a>
+</li>
+<li>
+  <a href="tag_collection.html">Collection</a>
+</li>
+<li>
+  <a href="download.html">Download</a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Help
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="Selection_Methodology.html">Selection Methodology</a>
+    </li>
+    <li>
+      <a href="statistics.html">Instance Statistics Guide</a>
+    </li>
+  </ul>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">News Log</h1>
+
+</div>
+
+
+<p>What has happened since your last visit to the MIPLIB? Find below the
+news log since the release of MIPLIB 2017. Please visit also the <a
+href="CHANGELOG.html">Changelog</a>.</p>
+<table class="table table-striped table-hover" style="margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td style="text-align:right;">
+Dec 06, 2026
+</td>
+<td style="text-align:left;">
+Release of solufile 38 with 101 better incumbents, 7 instances updated
+to easy, and 2 instances updated from open to hard, with 1 infeasible
+and 1 unbounded.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Sep 24, 2026
+</td>
+<td style="text-align:left;">
+Release of solufile 37 with 51 better incumbents, 2 instances updated to
+easy, and 3 instances updated from open to hard, and 1 instance updated
+to infeasible.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jan 26, 2026
+</td>
+<td style="text-align:left;">
+Release of solufile 36 with 40 better incumbents, 2 instances updated
+from optimal to easy, 2 instances updated from open to hard, and 30
+instance updated from hard to easy.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Mar 07, 2025
+</td>
+<td style="text-align:left;">
+Release of solufile 35 with 1 better incumbents, and 1 instance updated
+from hard to easy.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jan 20, 2025
+</td>
+<td style="text-align:left;">
+Release of solufile 34 with 8 better incumbents, and 4 instance updated
+from open to hard.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Nov 14, 2024
+</td>
+<td style="text-align:left;">
+Release of solufile 33 with 15 better incumbents, and 1 instance updated
+from open to easy.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Oct 07, 2024
+</td>
+<td style="text-align:left;">
+Release of solufile 32 with 28 better incumbents, 1 instance updated
+from open to hard, and 1 instance updated from hard to easy.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jul 18, 2024
+</td>
+<td style="text-align:left;">
+Release of solufile 31 with 22 better incumbents, 1 instance updated
+from open to hard, 1 instance updated from open to easy, and 1 instance
+corrected from hard to open.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jul 09, 2024
+</td>
+<td style="text-align:left;">
+Release of solufile 30 with 18 better incumbents, and 2 instance updated
+from open to hard.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jun 18, 2024
+</td>
+<td style="text-align:left;">
+Release of solufile 29 with 6 better incumbents, and 1 instance updated
+from easy to hard.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Apr 17, 2024
+</td>
+<td style="text-align:left;">
+Release of solufile 28 with 1 new optimal solution, 44 better incumbents
+and 30 instances updated from hard to easy. For instance <a
+href="instance_details_pb-market-split8-70-4.html">pb-market-split8-70-4</a>
+we added a new optimal solution for the previously known optimal
+objective value.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Feb 29, 2024
+</td>
+<td style="text-align:left;">
+Release of solufile 27 with 1 new optimal solution and 4 better
+incumbents. For instance <a
+href="instance_details_sorrell3.html">sorrell3</a> we added a new
+optimal solution for the previously known optimal objective value.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jul 28, 2023
+</td>
+<td style="text-align:left;">
+Release of solufile 26 with 5 new optimal solutions and 34 better
+incumbents. Instance <a
+href="instance_details_supportcase22.html">supportcase22</a> previously
+tagged infeasible was found feasible. Furthermore reverted generic to
+original variable names for the versions of glass4 and tr12-30 found in
+<a href="downloads/benchmark.zip">benchmark.zip</a> and <a
+href="downloads/collection.zip">collection.zip</a>. Replaced a wrong
+version of bley_xl1 that was provided for download on <a
+href="instance_details_bley_xl1.html">its instance page</a>.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Nov 25, 2022
+</td>
+<td style="text-align:left;">
+Release of solufile 25 with 1 new optimal solution and 5 better
+incumbents.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Sep 28, 2022
+</td>
+<td style="text-align:left;">
+Release of solufile 24 with 7 better incumbents.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jul 21, 2022
+</td>
+<td style="text-align:left;">
+Release of solufile 23 with 4 new optimal solutions and 12 better
+incumbents.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Mar 08, 2022
+</td>
+<td style="text-align:left;">
+Release of solufile 22 with 2 new optimal solutions and 1 better
+incumbent. 3 previous solutions have been marked as optimal.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Feb 24, 2022
+</td>
+<td style="text-align:left;">
+Release of solufile 21 with 14 better incumbents. New maintainer <a
+href="https://www.zib.de/members/krueger">Jan Krueger</a> joins the
+team.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+May 20, 2021
+</td>
+<td style="text-align:left;">
+Release of solufile 19 with 11 better incumbents.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Oct 27, 2020
+</td>
+<td style="text-align:left;">
+Release of solufile 18 with 11 better incumbents. New maintainer <a
+href="https://www.zib.de/members/wellner">Philipp Wellner</a> joins the
+team.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Aug 03, 2020
+</td>
+<td style="text-align:left;">
+Release of solufile version 17 with 14 better incumbents! Additionally a
+section for all <a href="involved_people.html">solution submitters</a>
+was added.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+June 22, 2020
+</td>
+<td style="text-align:left;">
+Release of solufile version 16 with 2 new optimal solutions and 11
+better incumbents!
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+May 24, 2020
+</td>
+<td style="text-align:left;">
+The new solutionfile version 15 has been released with 2 new optimal
+solutions, and 49 better incumbents! Importantly, the Benchmark.zip now
+includes correctly the instances from the benchmark-v2 testset, instead
+of benchmark-v1.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+May 19, 2020
+</td>
+<td style="text-align:left;">
+Thiago Serra and Ryan J. O’Neil have launched their Python tool <a
+href="https://github.com/thserra/MIPLIBing/">MIPLIBing</a> to query
+feature data and download instances from benchmark libraries MIPLIB,
+QPLIB, and MINLPLib.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Mar 25, 2020
+</td>
+<td style="text-align:left;">
+Another month, another update! This time, we have 5 additional optimal
+and 20 incumbent solution submissions.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+February 24, 2020
+</td>
+<td style="text-align:left;">
+With the biggest update regarding optimal solutions so far, the realease
+of solution file version 13 includes 15 new optimal solutions and 7
+better incumbent solutions. Additionally, b1c1s1 was solved within one
+hour and thus moved from ‘hard’ to ‘easy’.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+February 11, 2020
+</td>
+<td style="text-align:left;">
+A new year - a new decade - starts, and with that come some changes. We
+are sad to announce long time maintainer Gregor Hendel will no longer be
+responsible for MIPLIB 2017. We are very grateful for his significant
+contributions to the creation of MIPLIB 2017 and the fantastic job he
+did in maintaining this web page and all information listed on it! From
+now on, Gabriel Kressin will maintain the MIPLIB 2017 web page.
+Additionally, this update brings 91 improved incumbent solutions, of
+which 2 are the first known solutions for their respective instances and
+3 are proven optimal solutions.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+December 19, 2019
+</td>
+<td style="text-align:left;">
+MIPLIB 2017 celebrates its largest update so far. 10 instances have been
+reported solved for the first time, and another 115 instances have
+improving solutions.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+November 20, 2019
+</td>
+<td style="text-align:left;">
+With the 1st anniversary of MIPLIB 2017, it is time for another update.
+13 new solutions have been added, 5 of which on instances for which no
+solution was known so far. Please see the <a
+href="CHANGELOG.html">CHANGELOG</a> for details. We would like to warmly
+thank all contributors of new/improving solutions for their continuous
+effort.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Sep 30, 2019
+</td>
+<td style="text-align:left;">
+To the start of October, we punctually release an updated version of the
+test script that makes it easier to run tests. Also, we release version
+9 of the solution file with 4 updated incumbent solutions for following
+instances: circ10-3, genus-g31-8, genus-g61-25, siena1.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Aug 26, 2019
+</td>
+<td style="text-align:left;">
+Release of Version 8 of the solution file with 4 updated incumbent
+solutions for following instances: ivu06, ivu06-big, ds-big, t1717.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jul 12, 2019
+</td>
+<td style="text-align:left;">
+Release of a <a
+href="http://www.optimization-online.org/DB_HTML/2019/07/7285.html">technical
+report</a> that describes the selection methodology used for MIPLIB 2017
+in detail.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jun 24, 2019
+</td>
+<td style="text-align:left;">
+The MIPLIB 2017 benchmark set has been updated after the two instances
+neos-5075914-elvire and neos-3754224-navua were labeled as numerically
+unstable and could no longer be part of the benchmark set. In order to
+meet our balancedness criteria regarding feature and performance
+coverage, the new version 2 of the MIPLIB 2017 benchmark set exchanges 5
+instances in total, see <a href="CHANGELOG.html">CHANGELOG</a> for
+details. Release of version 7 of the Solution file as well as updates to
+different tagged sets after 5 additional instances have been solved!
+Furthermore there was the correction of a curious case of the instance
+bmocbd2, which now is properly tagged as easy.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jun 6, 2019
+</td>
+<td style="text-align:left;">
+Release of version 6 of the Solution file as well as updates to
+different tagged sets after 4 additional instances have been solved, one
+by a rigorous proof without any additional software.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Apr 8, 2019
+</td>
+<td style="text-align:left;">
+The feature extractor application and the raw data used for the
+selection process are now available on the <a
+href="download.html">Download Page</a>.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Mar 15, 2019
+</td>
+<td style="text-align:left;">
+Introduction of <strong>instance tags</strong>, which replace the notion
+of sets used so far. All instances carry a status tag, but they may also
+be tagged regarding special properties. In order to see all instances of
+a specific tag, simply click on the tag. Tags are also searchable, in
+order to find all instances that are labeled by both the binary and
+decomposition tag, as an example.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Feb 28, 2019
+</td>
+<td style="text-align:left;">
+Release of version 5 of the Solution file as well as updates to
+different subsets after 3 additional instances have been solved, and 3
+others have been updated.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jan 29, 2019
+</td>
+<td style="text-align:left;">
+Release of version 4 of the Solution file as well as updates to
+different subsets after 3 additional instances have been solved, and 3
+others have been updated.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Jan 28, 2019
+</td>
+<td style="text-align:left;">
+Important update of 29 instances in the collection set that were
+different from the MIPLIB2010 and MIPLIB2003 instances with the same
+name. The instance files differed from the previous MIPLIBs either
+within the comment section, and/or rarely represented permuted versions
+of the original instances. This has been corrected. All solutions or
+optimal/best known solutions still apply.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Nov 30, 2018
+</td>
+<td style="text-align:left;">
+Release of version 3 of the Solution file as well as updates to
+different subsets after 9 additional instances have been solved, and 8
+others have been updated.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Nov 09, 2018
+</td>
+<td style="text-align:left;">
+Release of versions 2 of the hard, open, and infeasible sets as well as
+the Solution file after 6 previously open instances have been solved.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Nov 05, 2018
+</td>
+<td style="text-align:left;">
+Release of MIPLIB 2017, the 6th edition of the Mixed Integer Programming
+library.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Aug 2017
+</td>
+<td style="text-align:left;">
+Start of performance evaluation on submissions.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Apr 2017
+</td>
+<td style="text-align:left;">
+Submission deadline for the new library.
+</td>
+</tr>
+<tr>
+<td style="text-align:right;">
+Nov 2016
+</td>
+<td style="text-align:left;">
+Public call for submissions for a new and challenging MIPLIB.
+</td>
+</tr>
+</tbody>
+</table>
+
+<hr /><address>Last Update 2026 by <a href="https://www.zib.de/de/members/turner">Mark Turner</a>
+<br /> generated with <a href="https://rmarkdown.rstudio.com/index.html">R Markdown</a>
+<br />&copy;  by Zuse Institute Berlin (ZIB)<br />
+<a href="https://www.zib.de/impressum_datenschutz">Imprint</a> </address>
+<!-- Piwik -->
+<script type="text/javascript">
+  var _paq = _paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u=(("https:" == document.location.protocol) ? "https" : "http") + "://stat.kobv.de/piwik/";
+    _paq.push(['setTrackerUrl', u+'piwik.php']);
+    _paq.push(['setSiteId', 39]);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0]; g.type='text/javascript';
+    g.defer=true; g.async=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<noscript><p><img src="https://stat.kobv.de/piwik/piwik.php?idsite=39" style="border:0;" alt="" /></p></noscript>
+<!-- End Piwik Code -->
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

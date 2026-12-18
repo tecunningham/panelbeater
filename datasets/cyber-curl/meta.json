@@ -11,7 +11,7 @@
   "source_url": "https://curl.se/docs/vuln.json",
   "citation": "curl project (2026). Security vulnerability database (vuln.json). https://curl.se/docs/vuln.json",
   "license": "curl / MIT-like (public security advisories)",
-  "method": "Fetched directly from https://curl.se/docs/vuln.json and archived in sources/. build.py counts advisories by `published` quarter; a CVE is AI-attributed if any FINDER credit matches an explicit AI-method marker (GPT, Big Sleep, Mythos, Gemini, LLM, agent, 'using AI'; Claude/Codex from 2024) or an AI-lab/AI-security affiliation (Anthropic, OpenAI, Aisle, XBOW, ZeroPath, AntAISecurityLab, Autonomous Code Security). Marker rules follow lib/credits.py in tecunningham/ai-discovery-data.",
+  "method": "Fetched directly from https://curl.se/docs/vuln.json and archived in sources/. build.py counts advisories by `published` quarter; a CVE is AI-attributed if any FINDER credit matches an explicit AI-method marker (GPT, Big Sleep, Mythos, Gemini, LLM, agent, 'using AI'; Claude/Codex from 2024) or an AI-lab/AI-security affiliation (Anthropic, OpenAI, Aisle, XBOW, ZeroPath, AntAISecurityLab, Autonomous Code Security). Marker rules follow lib/credits.py in datasets/curve-bending-series.",
   "limitations": [
     "Measures disclosed vulnerabilities rather than bugs introduced or remaining.",
     "AI attribution relies on self-reported finder credits and likely undercounts uncredited AI-assisted reports.",

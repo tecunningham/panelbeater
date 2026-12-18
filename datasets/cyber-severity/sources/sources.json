@@ -3,12 +3,12 @@
   "sources": [
     {
       "filename": "firefox-cves.csv",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-firefox/firefox-cves.csv",
+      "url": "https://github.com/mozilla/foundation-security-advisories",
       "retrieved_at": "2026-12-17T22:25:06Z",
       "sha256": "dbfc7b1798946671d4c321237ef29e59437a4728658eb54d32e99762bf3c023d",
       "bytes": 197837,
       "content_type": "text/csv",
-      "notes": "Unmodified per-CVE ledger from tecunningham/ai-discovery-data (pinned commit)."
+      "notes": "Per-CVE ledger copied unmodified from datasets/curve-bending-series/sources/cyber-firefox/, where fetch.py builds it from the publisher."
     },
     {
       "filename": "kev-cves.csv",
@@ -39,12 +39,12 @@
     },
     {
       "filename": "openssl-cves.csv",
-      "url": "https://raw.githubusercontent.com/tecunningham/ai-discovery-data/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-openssl/openssl-cves.csv",
+      "url": "https://github.com/openssl/release-metadata/tree/main/secjson",
       "retrieved_at": "2026-12-17T22:25:06Z",
       "sha256": "145aa35b64b3fd1bb47c131b15e8498c1ba874a952795ecd393cd64b547e2ea4",
       "bytes": 98178,
       "content_type": "text/csv",
-      "notes": "Unmodified per-CVE ledger from tecunningham/ai-discovery-data (pinned commit)."
+      "notes": "Per-CVE ledger copied unmodified from datasets/curve-bending-series/sources/cyber-openssl/, where fetch.py builds it from the publisher."
     },
     {
       "filename": "ossfuzz-severity-by-quarter.csv",

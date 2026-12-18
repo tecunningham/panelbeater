@@ -1,0 +1,82 @@
+[
+  {
+    "filename": "nhc_1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf",
+    "url": "https://www.nhc.noaa.gov/verification/pdfs/1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf",
+    "retrieved_at": "2026-12-14T21:40:19Z",
+    "sha256": "9f8cda88572925b4f5202baa8065f37a084990bf185e017c30eb1d9096b93a95",
+    "bytes": 167451,
+    "content_type": "application/pdf",
+    "license": "US Government work (NOAA/NWS National Hurricane Center), public domain in the US",
+    "notes": "Raw PDF table; NHC publishes no machine-readable version of these annual tables (verification page https://www.nhc.noaa.gov/verification/verify5.shtml links PDFs only)."
+  },
+  {
+    "filename": "nhc_1990-present_OFCL_ATL_annual_int_errors.pdf",
+    "url": "https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf",
+    "retrieved_at": "2026-12-14T21:40:19Z",
+    "sha256": "0f61129e0ea1181ae5eb91a9425743661fbb534212c4344152860c32282f7c3e",
+    "bytes": 163420,
+    "content_type": "application/pdf",
+    "license": "US Government work (NOAA/NWS National Hurricane Center), public domain in the US",
+    "notes": "Raw PDF table; NHC publishes no machine-readable version of these annual tables (verification page https://www.nhc.noaa.gov/verification/verify5.shtml links PDFs only)."
+  },
+  {
+    "filename": "ecmwf_wmolcdnv_z500_ccaf_nhem_an_T72.json",
+    "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=72&runningMean=1",
+    "retrieved_at": "2026-12-14T21:40:19Z",
+    "sha256": "56cd78c357700bbe352a97f176c8f631ab452f9e8b25ed010b0a300ad181f825",
+    "bytes": 115926,
+    "content_type": "application/json",
+    "license": "ECMWF / WMO Lead Centre for Deterministic NWP Verification; ECMWF terms of use https://www.ecmwf.int/en/terms-use (ECMWF web content is published under CC BY 4.0; attribute ECMWF/WMO LC-DNV)",
+    "notes": "Plotly JSON behind https://wmolcdnv.ecmwf.int/plot?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=72&runningMean=1 ; monthly ACC (%) per centre and run (00/12 UTC); the 'ECMWF 00' trace is used."
+  },
+  {
+    "filename": "ecmwf_wmolcdnv_z500_ccaf_nhem_an_T120.json",
+    "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=120&runningMean=1",
+    "retrieved_at": "2026-12-14T21:40:19Z",
+    "sha256": "396c548b43ecb329fd940ae6bcffef43c1f589b595bbd954d503de1816745073",
+    "bytes": 103065,
+    "content_type": "application/json",
+    "license": "ECMWF / WMO Lead Centre for Deterministic NWP Verification; ECMWF terms of use https://www.ecmwf.int/en/terms-use (ECMWF web content is published under CC BY 4.0; attribute ECMWF/WMO LC-DNV)",
+    "notes": "Plotly JSON behind https://wmolcdnv.ecmwf.int/plot?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=120&runningMean=1 ; monthly ACC (%) per centre and run (00/12 UTC); the 'ECMWF 00' trace is used."
+  },
+  {
+    "filename": "ecmwf_wmolcdnv_z500_ccaf_nhem_an_T168.json",
+    "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=168&runningMean=1",
+    "retrieved_at": "2026-12-14T21:40:19Z",
+    "sha256": "91ed236a871401423239bf7df0d0e4e548f29c8c3a2a8571c99285728ee6d238",
+    "bytes": 85294,
+    "content_type": "application/json",
+    "license": "ECMWF / WMO Lead Centre for Deterministic NWP Verification; ECMWF terms of use https://www.ecmwf.int/en/terms-use (ECMWF web content is published under CC BY 4.0; attribute ECMWF/WMO LC-DNV)",
+    "notes": "Plotly JSON behind https://wmolcdnv.ecmwf.int/plot?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=168&runningMean=1 ; monthly ACC (%) per centre and run (00/12 UTC); the 'ECMWF 00' trace is used."
+  },
+  {
+    "filename": "ecmwf_wmolcdnv_z500_ccaf_nhem_an_T240.json",
+    "url": "https://wmolcdnv.ecmwf.int/api/plot-data/?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=240&runningMean=1",
+    "retrieved_at": "2026-12-14T21:40:19Z",
+    "sha256": "9525eed7717613db0c78cf56fca2ed14a6552b9be478f7584cc485aa9645842f",
+    "bytes": 75386,
+    "content_type": "application/json",
+    "license": "ECMWF / WMO Lead Centre for Deterministic NWP Verification; ECMWF terms of use https://www.ecmwf.int/en/terms-use (ECMWF web content is published under CC BY 4.0; attribute ECMWF/WMO LC-DNV)",
+    "notes": "Plotly JSON behind https://wmolcdnv.ecmwf.int/plot?field=z500&score=ccaf&domain=n.hem&reference=an&plotType=timeseries&steps=240&runningMean=1 ; monthly ACC (%) per centre and run (00/12 UTC); the 'ECMWF 00' trace is used."
+  },
+  {
+    "filename": "nhc_atl_track_transcription.csv",
+    "url": "https://www.nhc.noaa.gov/verification/pdfs/1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf",
+    "retrieved_at": "2026-12-14T21:40:19Z",
+    "sha256": "edf6bbecf3ec2636a7c01413ebe01d6c4f5d610c67572555e8f48ddb7f6ab4da",
+    "bytes": 7370,
+    "content_type": "text/csv",
+    "license": "US Government work (NOAA/NWS National Hurricane Center), public domain in the US",
+    "notes": "Transcription of nhc_1970-present_OFCL_ATL_annual_trk_errors_noTDs.pdf: every per-year (Error, N) cell, extracted from the PDF text layer with pdfplumber (no OCR); 'page' is the 1-based PDF page. Multi-year summary rows (e.g. 1970-79) are excluded. derive/weather.py re-checks this CSV against the PDF when pdfplumber is installed."
+  },
+  {
+    "filename": "nhc_atl_intensity_transcription.csv",
+    "url": "https://www.nhc.noaa.gov/verification/pdfs/1990-present_OFCL_ATL_annual_int_errors.pdf",
+    "retrieved_at": "2026-12-14T21:40:19Z",
+    "sha256": "9451b25b2c49310c73ae0aa017124268fe88d5841f8dfd137c2459d3d1fc6ca7",
+    "bytes": 5183,
+    "content_type": "text/csv",
+    "license": "US Government work (NOAA/NWS National Hurricane Center), public domain in the US",
+    "notes": "Transcription of nhc_1990-present_OFCL_ATL_annual_int_errors.pdf: every per-year (Error, N) cell, extracted from the PDF text layer with pdfplumber (no OCR); 'page' is the 1-based PDF page. Multi-year summary rows (e.g. 1970-79) are excluded. derive/weather.py re-checks this CSV against the PDF when pdfplumber is installed."
+  }
+]

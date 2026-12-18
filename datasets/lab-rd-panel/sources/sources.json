@@ -57,9 +57,9 @@
   {
    "filename": "../../metr-time-horizon/horizons.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/metr-time-horizon/horizons.csv",
-   "retrieved_at": "2026-12-17T22:45:00Z",
-   "sha256": "6a2b1e578c40d8520b218a285d44d1ca02c30bb6034cc0ac3b33327370435928",
-   "bytes": 85843,
+   "retrieved_at": "2026-12-17T23:20:00Z",
+   "sha256": "2e32af8586c193bd3016937113b089c62b5e5a8546f37887b39a20f1fc15bc85",
+   "bytes": 97615,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {
@@ -82,8 +82,8 @@
    "filename": "../../capability-indices/data.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/capability-indices/data.csv",
    "retrieved_at": "2026-12-17T22:45:00Z",
-   "sha256": "b8957b4720919971d96318692824b01ef784f1840827a0f1fe1b2ef9f0f3ae61",
-   "bytes": 44994,
+   "sha256": "ba1f21f80ae6b999eb21e35601f7a00fcf59596831144580f581e9deb44c3ba0",
+   "bytes": 46186,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   }
  ]

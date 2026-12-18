@@ -20,15 +20,6 @@
       "notes": "Aghion & Bunel (2024) AI and Growth: Where Do We Stand."
     },
     {
-      "filename": "aldasoro_2024_bis.pdf",
-      "url": "https://www.bis.org/publ/work1179.pdf",
-      "retrieved_at": "2026-12-13T17:26:00Z",
-      "bytes": 132624,
-      "sha256": "8102b6bfe16845f00a8bf1dc171017c73e7532f75078db046bbe3b4bcbec09a7",
-      "content_type": "application/pdf",
-      "notes": "Aldasoro et al. (2024) BIS Working Paper 1179 / Bulletin 85."
-    },
-    {
       "filename": "amodei_2024_mlg.html",
       "url": "https://www.darioamodei.com/essay/machines-of-loving-grace",
       "retrieved_at": "2026-12-13T17:26:00Z",
@@ -56,13 +47,52 @@
       "notes": "Arnon / Penn Wharton Budget Model (Sept 2025)."
     },
     {
-      "filename": "cunningham_2025_seed_post.html",
-      "url": "https://tecunningham.github.io/posts/2025-10-19-forecasts-of-AI-growth.html",
-      "retrieved_at": "2026-12-13T17:26:00Z",
-      "bytes": 139451,
-      "sha256": "94849f8d010b65300425563d3e4038b32fe991a546bc433417e5de1328967d79",
+      "filename": "aschenbrenner_2024.txt",
+      "url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "36bec5e92354aa982d37e3a655d11a7be35a3278e42eb68f3fe8d8489dddd9ef",
+      "bytes": 313485,
+      "content_type": "text/plain",
+      "notes": "Text layer (PyMuPDF get_text) of the 21 MB original PDF, kept instead of the PDF for size; used only for quote verification.",
+      "original_url": "https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf",
+      "original_sha256": "68735f1b5a3d30fb276e42493389d016d4afb46fef922b44ed7ebf7ad55189d3",
+      "original_bytes": 21371840
+    },
+    {
+      "filename": "baily_brynjolfsson_korinek_2023.html",
+      "url": "https://www.brookings.edu/articles/machines-of-mind-the-case-for-an-ai-powered-productivity-boom/",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "e558facae5f6f81dc77aca4a023d2df594e07cebd8fb7f38e154a08636cd7142",
+      "bytes": 229765,
       "content_type": "text/html",
-      "notes": "Cunningham (Nov 2025, rev Dec 2026) seed compilation & parsing taxonomy."
+      "notes": "Original publication for baily_brynjolfsson_korinek_2023."
+    },
+    {
+      "filename": "bergeaud_ecb_2025.pdf",
+      "url": "https://www.ecb.europa.eu/pub/pdf/sintra/ecb.forumcentbankpub2024_Bergeaud_paper.en.pdf",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "b1ef8cfb7c9869a595f242a0d53e4b2178ddaf4459eaed463d922c6ae6a22cf8",
+      "bytes": 1376167,
+      "content_type": "application/pdf",
+      "notes": "Original publication for bergeaud_ecb_2025."
+    },
+    {
+      "filename": "briggs_kodnani_2023.html",
+      "url": "https://www.gspublishing.com/content/research/en/reports/2023/03/27/d64e052b-0f6e-45d7-967b-d7be35fabd16.html",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "0cc7c4a248a94db1408519b7178541e8740f8966bc9fa1d02b76b10cb57f8be2",
+      "bytes": 443030,
+      "content_type": "text/html",
+      "notes": "Original publication for briggs_kodnani_2023."
+    },
+    {
+      "filename": "clark_2025.html",
+      "url": "https://conversationswithtyler.com/episodes/jack-clark/",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "0cdcfff9864e16d126b6ec4291b8ec0f3ea1f6b57c93d232443cf8f6b5d8a5d9",
+      "bytes": 164422,
+      "content_type": "text/html",
+      "notes": "Original publication for clark_2025."
     },
     {
       "filename": "econvitals_2026_fiscal_authorities.pdf",
@@ -81,6 +111,24 @@
       "sha256": "79dbbba5e49e1ea37edbf5bfc6698594bace798761a841b642fbb6ea6fe01dc1",
       "content_type": "application/pdf",
       "notes": "Erdil et al. / Epoch AI (2025) GATE integrated assessment model."
+    },
+    {
+      "filename": "filippucci_oecd_2024.pdf",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/11/miracle-or-myth-assessing-the-macroeconomic-productivity-gains-from-artificial-intelligence_fde2a597/b524a072-en.pdf",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "e2bc37e1b85bf8886fcc2952776e8e8b73fd27941892defd29f6a7a9f4dc3965",
+      "bytes": 4850030,
+      "content_type": "application/pdf",
+      "notes": "Original publication for filippucci_oecd_2024."
+    },
+    {
+      "filename": "goldman_india_2026.html",
+      "url": "https://www.businesstoday.in/technology/artificial-intelligence/story/ai-could-boost-indias-productivity-more-than-it-cuts-jobs-says-goldman-sachs-546115-2026-07-30",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "1bf9eac8b6a563d075fd91f7e70361fa8ccc89c17dd34c40da6e590dd1990992",
+      "bytes": 782145,
+      "content_type": "text/html",
+      "notes": "Original publication for goldman_india_2026."
     },
     {
       "filename": "jones_tonetti_2026.pdf",
@@ -162,6 +210,15 @@
       "sha256": "ba47871fb31f71b968fda08e622d1aaff61a05882dd988ecbe21914ce1e30e90",
       "content_type": "application/pdf",
       "notes": "Filippucci et al. / OECD (May 2026) SUERF Policy Brief 1463."
+    },
+    {
+      "filename": "wiseman_mcclements_2025.html",
+      "url": "https://inferencemagazine.substack.com/p/how-much-economic-growth-from-ai",
+      "retrieved_at": "2026-12-14T00:00:00Z",
+      "sha256": "e04d8bf0f9b4ab4db4cc119f29dee8e261c9f5cbc17fe3d40b56b45aaeefe0b6",
+      "bytes": 506454,
+      "content_type": "text/html",
+      "notes": "Original publication for wiseman_mcclements_2025."
     },
     {
       "filename": "world_bank_2026_gep_box11.pdf",

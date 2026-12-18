@@ -85,7 +85,7 @@
   },
   "citation": "NIST National Vulnerability Database; CISA Known Exploited Vulnerabilities catalogue; OSV OSS-Fuzz; Mozilla Foundation Security Advisories; OpenSSL release-metadata; curl vuln.json (all retrieved December 2026).",
   "license": "Public security advisories and US-government public-domain data; see each upstream.",
-  "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and vendors the per-CVE Firefox and OpenSSL ledgers from tecunningham/ai-discovery-data; build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Unknown -> Unrated).",
+  "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and copies the per-CVE Firefox and OpenSSL ledgers from datasets/curve-bending-series/sources/ (built there from Mozilla's advisories and OpenSSL's release metadata); build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Unknown -> Unrated).",
   "description": [
     "Splits the seven Cyber-tab vulnerability ledgers by severity level so their timelines can be compared at each level, in both cumulative and per-period form.",
     "Three ledgers use CVSS base-severity bands taken from NVD (NVD itself, CISA KEV entries joined to NVD, and CVEs assigned by Microsoft); three use the maintainer's own rating (Mozilla impact, OpenSSL severity, curl severity); OSS-Fuzz uses ClusterFuzz's automatic crash-type rating.",
@@ -94,9 +94,9 @@
   "source_quotes": [
     {
       "quote": "CVE-2016-5256,2016,2016-Q3,2016-09-20,Critical,other,Mozilla developers",
-      "source": "tecunningham/ai-discovery-data — firefox-cves.csv",
+      "source": "firefox-cves.csv (ledger built from Mozilla foundation-security-advisories)",
       "location": "row 4",
-      "url": "https://github.com/tecunningham/ai-discovery-data/blob/c2235e44ed6375b461b601e33776360a4677edaf/problems/cyber-firefox/firefox-cves.csv",
+      "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/curve-bending-series/sources/cyber-firefox/firefox-cves.csv",
       "archived_file": "sources/firefox-cves.csv"
     }
   ],

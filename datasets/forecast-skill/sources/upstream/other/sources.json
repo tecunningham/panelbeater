@@ -1,0 +1,1187 @@
+{
+ "group": "other",
+ "dataset": "forecast-skill",
+ "files": [
+  {
+   "filename": "epi/score_cards_nation_deaths.csv.gz",
+   "url": "https://forecast-eval.s3.us-east-2.amazonaws.com/score_cards_nation_deaths.csv.gz",
+   "retrieved_at": "2026-12-14T22:09:20Z",
+   "sha256": "97d23b8f7fdfeda2a348bf784f5de709347e8aba32a798fc077a036a1cc137d7",
+   "bytes": 990966,
+   "content_type": "text/csv",
+   "license": "forecast-eval outputs (cmu-delphi/forecast-eval, MIT); underlying hub forecasts per-team licences",
+   "notes": "per-forecast WIS for every COVID-19 Forecast Hub model; last built Sep 2023"
+  },
+  {
+   "filename": "football-data/big5_season_files_reduced.csv.gz",
+   "url": "https://www.football-data.co.uk/data.php",
+   "retrieved_at": "2026-12-14T22:18:34Z",
+   "sha256": "08c614b9d3a1f95e1f14d789f079b92c2fc97e094aaf8a8fc5817abe7f4a9343",
+   "bytes": 620573,
+   "content_type": "application/gzip",
+   "license": "free to use (football-data.co.uk); see https://www.football-data.co.uk/notes.txt",
+   "notes": "all big-five season files concatenated; one row per played match",
+   "originals": [
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0203/E0.csv",
+     "sha256": "32cb2daf8b3a121ad61601506e855a47f646df97252efed1ef83ffa1883c32a1",
+     "bytes": 72322,
+     "retrieved_at": "2026-12-14T22:16:58Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0203/D1.csv",
+     "sha256": "31a4df9dfc87f8f982b257eb4a4f35f6556af0aaf570f2c0a9c527df9e2ea6c3",
+     "bytes": 44858,
+     "retrieved_at": "2026-12-14T22:16:59Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0203/I1.csv",
+     "sha256": "1fc6637e302d0f1dde769ed09750b0ba1057619fe25948cbc1a2d93ba8eac4b8",
+     "bytes": 41324,
+     "retrieved_at": "2026-12-14T22:16:59Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0203/SP1.csv",
+     "sha256": "1b0d97dec3e3c13e5fdcc215f47d64e4fc0398f47f29780638ca37a62e9cb518",
+     "bytes": 54790,
+     "retrieved_at": "2026-12-14T22:17:00Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0203/F1.csv",
+     "sha256": "57c60715fd85914d292702c27f27b0c19b4c290fb69f26c736b3c2c24397076d",
+     "bytes": 45768,
+     "retrieved_at": "2026-12-14T22:17:00Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0304/E0.csv",
+     "sha256": "29daeb6ded985034f4cce391e476cf2639e9cff78ad8bf9792794b06de346464",
+     "bytes": 85438,
+     "retrieved_at": "2026-12-14T22:17:01Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0304/D1.csv",
+     "sha256": "22d7ee79daa48e8acd49bae320ccae9ff5d1721486fafec7a98ece2e03af9a86",
+     "bytes": 66831,
+     "retrieved_at": "2026-12-14T22:17:02Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0304/I1.csv",
+     "sha256": "f947b69ea30b6f04e86c077e3beb3193dd722c56edb9ff90eb34fe5daa9adae0",
+     "bytes": 53721,
+     "retrieved_at": "2026-12-14T22:17:02Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0304/SP1.csv",
+     "sha256": "f3868b69214a3cdf6fbcf7c85743a57670c2a887822cd99df279744b564ed16f",
+     "bytes": 72830,
+     "retrieved_at": "2026-12-14T22:17:04Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0304/F1.csv",
+     "sha256": "11553a22c529bcf1ff6ccbec5113eba2191c08bcf0314f09262474f23c37dd65",
+     "bytes": 58843,
+     "retrieved_at": "2026-12-14T22:17:04Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0405/E0.csv",
+     "sha256": "85241d09c572dfdf0f03817ceebd9a07d113fd45b7dead1ab6e5a329fd920b2c",
+     "bytes": 85894,
+     "retrieved_at": "2026-12-14T22:17:05Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0405/D1.csv",
+     "sha256": "44b81302c2223ee81fc7b2d3d3a80eb0404fb5dd8645ffb79685b3c7420a6a7f",
+     "bytes": 67857,
+     "retrieved_at": "2026-12-14T22:17:06Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0405/I1.csv",
+     "sha256": "6b0dacc8ad92703f73eafa37fb07c89b427acbef866c0044f02594cead3e191d",
+     "bytes": 69503,
+     "retrieved_at": "2026-12-14T22:17:06Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0405/SP1.csv",
+     "sha256": "517d2e41b374a4172e7215fe37ba6bf95226b88ee66e0b9b5c1f40880ae23ae9",
+     "bytes": 73451,
+     "retrieved_at": "2026-12-14T22:17:07Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0405/F1.csv",
+     "sha256": "5b07503f54cf3d397bbfad4388e4427db0af80eeaf0b62a12395793cfa381ae2",
+     "bytes": 65249,
+     "retrieved_at": "2026-12-14T22:17:08Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0506/E0.csv",
+     "sha256": "b497db70d969f2370f1b09d354ca23880e62f0e9b9a641b02591c40b22ab7971",
+     "bytes": 102129,
+     "retrieved_at": "2026-12-14T22:17:09Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0506/D1.csv",
+     "sha256": "d8e5d7967c8151b2bb88df85aa12f95e77f232205197ed8f73779a35ab8c2d81",
+     "bytes": 79148,
+     "retrieved_at": "2026-12-14T22:17:09Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0506/I1.csv",
+     "sha256": "80458af45e2b0320e7e946b32f3c6861b3e04409fe4aa7f55e5f4e0f3ef73ed3",
+     "bytes": 99857,
+     "retrieved_at": "2026-12-14T22:17:10Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0506/SP1.csv",
+     "sha256": "97efa44580837ee9b50c3a89e667d36908a8f9b1b1ff5b6ee698c3984a9fbe79",
+     "bytes": 98942,
+     "retrieved_at": "2026-12-14T22:17:11Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0506/F1.csv",
+     "sha256": "2803806bb3c4bf597b5aaa8f5144c3a78b63066186764dfe069080307d133359",
+     "bytes": 93075,
+     "retrieved_at": "2026-12-14T22:17:11Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0607/E0.csv",
+     "sha256": "947b2c56da7837ccd0d31fa65cf7bca7b78851ce32f7b820c98da0e9d8ee5ca8",
+     "bytes": 102043,
+     "retrieved_at": "2026-12-14T22:17:12Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0607/D1.csv",
+     "sha256": "8d23ea432695f7cca747a15d6c8af5538be73383a319ae7d2c914febc3b1793e",
+     "bytes": 80296,
+     "retrieved_at": "2026-12-14T22:17:12Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0607/I1.csv",
+     "sha256": "e036aa5c27916f3bb3730c337792a09362e97798e3deb258569d3b07f4572702",
+     "bytes": 100110,
+     "retrieved_at": "2026-12-14T22:17:13Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0607/SP1.csv",
+     "sha256": "80674f6a96b154105965778073abd2cadd2d6cbb9d8956f984351d0f5a05c4fe",
+     "bytes": 98966,
+     "retrieved_at": "2026-12-14T22:17:14Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0607/F1.csv",
+     "sha256": "aaf29a1df791c08497632d522a36ee66beaca709cbee74169a1520f66ab8a5bf",
+     "bytes": 95042,
+     "retrieved_at": "2026-12-14T22:17:14Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0708/E0.csv",
+     "sha256": "5945e40bef4334a98f73e71b2e3fa9d075c2c2205d96eb611a1ae8e98511d7f2",
+     "bytes": 105683,
+     "retrieved_at": "2026-12-14T22:17:15Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0708/D1.csv",
+     "sha256": "e17a76b1827937afd21b76eea3c77ba3c93da8961fe848910d69989292528681",
+     "bytes": 83700,
+     "retrieved_at": "2026-12-14T22:17:15Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0708/I1.csv",
+     "sha256": "f175d4cf31aa0ff83d7942ea755af6c02cd119077eb9098ba145d57817df5611",
+     "bytes": 99808,
+     "retrieved_at": "2026-12-14T22:17:16Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0708/SP1.csv",
+     "sha256": "fb3d7863f65dac78d5cf8af01b432b674bbd9e2084d058224deb8546bad2fe5c",
+     "bytes": 102708,
+     "retrieved_at": "2026-12-14T22:17:17Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0708/F1.csv",
+     "sha256": "7158eba86b436a0c2a5c2e9d900eaca7a538164497e83767e85742e3f6cba8fe",
+     "bytes": 100311,
+     "retrieved_at": "2026-12-14T22:17:17Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0809/E0.csv",
+     "sha256": "b78dcd1c522feafb44bcce1c459eb09911618460787cfe9ab478b2957c7ae294",
+     "bytes": 106205,
+     "retrieved_at": "2026-12-14T22:17:18Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0809/D1.csv",
+     "sha256": "7480cb2117cf16142b07daa88a5592ef4c1da0c957114903226e1fed76d1f61b",
+     "bytes": 84127,
+     "retrieved_at": "2026-12-14T22:17:19Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0809/I1.csv",
+     "sha256": "008dc2a31931bcf9f8dc5215a4b5be1b7a26bedf5af5c2faeb180af0f03a5edf",
+     "bytes": 100586,
+     "retrieved_at": "2026-12-14T22:17:37Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0809/SP1.csv",
+     "sha256": "e463e61cc73a05cb129fe64de18bc5a2174c851d116615be08469bc111bc8c93",
+     "bytes": 103886,
+     "retrieved_at": "2026-12-14T22:17:38Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0809/F1.csv",
+     "sha256": "29ae1dd85e689c007d9aecdd7649702ced921ac5db3c52eb455bde5cecb9f41f",
+     "bytes": 101205,
+     "retrieved_at": "2026-12-14T22:17:38Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0910/E0.csv",
+     "sha256": "e8349af783aa262dddb1dbb84de088c15bf43e4fae85f6da4ec30a5c4d62c324",
+     "bytes": 105752,
+     "retrieved_at": "2026-12-14T22:17:39Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0910/D1.csv",
+     "sha256": "a9ba192848c4bd27fa0bdd216d2feb3ded3ae0e1bc8ee6d743efc30c32995a09",
+     "bytes": 83642,
+     "retrieved_at": "2026-12-14T22:17:39Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0910/I1.csv",
+     "sha256": "c6f33499663003ee2e25393b4d976b7a22c976c996b89ebd97cf32423732b7f3",
+     "bytes": 100607,
+     "retrieved_at": "2026-12-14T22:17:40Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0910/SP1.csv",
+     "sha256": "a7893cdd88d66afea2cfa22f1b14b43cd6da0723159070324828fded3d444f17",
+     "bytes": 103451,
+     "retrieved_at": "2026-12-14T22:17:41Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/0910/F1.csv",
+     "sha256": "7021d41c5e3baff0232dd634ee2b40a572a6e07f5ecdd5a9fa8e79591976842c",
+     "bytes": 100639,
+     "retrieved_at": "2026-12-14T22:17:41Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1011/E0.csv",
+     "sha256": "8f5d37651aca8498d8041088835e3a734b79e2fcc34f66ca8516c650970810ce",
+     "bytes": 106586,
+     "retrieved_at": "2026-12-14T22:17:42Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1011/D1.csv",
+     "sha256": "c7bce1d15ac317919bf2dda199159f1851594d9ba60eb5a9ad67c81ecf784545",
+     "bytes": 84990,
+     "retrieved_at": "2026-12-14T22:17:42Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1011/I1.csv",
+     "sha256": "1a43e865b9a6aa205bbece872ab7c2badb760ccddedacd27a628f14f07c8ab69",
+     "bytes": 102028,
+     "retrieved_at": "2026-12-14T22:17:43Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1011/SP1.csv",
+     "sha256": "5b62bf130a0a851502b424a79a77900bc3ef3977ca4b9a1e261ca25b79d92454",
+     "bytes": 103698,
+     "retrieved_at": "2026-12-14T22:17:44Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1011/F1.csv",
+     "sha256": "6204aeea389e0328f1322b547d35ba5fba71f8e75ddb72859f4462a4dafd85da",
+     "bytes": 100690,
+     "retrieved_at": "2026-12-14T22:17:44Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1112/E0.csv",
+     "sha256": "6cdb9963c311ca2e7d07eb429df721a2593cbd9c9fec55b9af82bca1a457b987",
+     "bytes": 106303,
+     "retrieved_at": "2026-12-14T22:17:45Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1112/D1.csv",
+     "sha256": "0db0353831457728f0131bab24e7844a5492c5fec13bda30fbcaca701ac13f62",
+     "bytes": 85125,
+     "retrieved_at": "2026-12-14T22:17:46Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1112/I1.csv",
+     "sha256": "ed14582a9bb622c0e41720a5e6032693a26580d7d57f66111500183d113e2b75",
+     "bytes": 102400,
+     "retrieved_at": "2026-12-14T22:17:46Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1112/SP1.csv",
+     "sha256": "283709eca574d8d22a7f4ed915dbe0b4c7566b698e6c45562c6c2dc0a3ef01fe",
+     "bytes": 103977,
+     "retrieved_at": "2026-12-14T22:17:47Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1112/F1.csv",
+     "sha256": "44694ed0ab21a382536575723a9254a260259b23b78bb41a2d0e22e9c4d5b93e",
+     "bytes": 102658,
+     "retrieved_at": "2026-12-14T22:17:47Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1213/E0.csv",
+     "sha256": "1df561d34a9b79ff8cb1fccd4fd279d183e74cd871063a307ecf18f01e0d622f",
+     "bytes": 113085,
+     "retrieved_at": "2026-12-14T22:17:48Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1213/D1.csv",
+     "sha256": "4b721cb2f866132c05699c737066d3fef975075d331c42a3e84ab7c3f3b428cc",
+     "bytes": 89983,
+     "retrieved_at": "2026-12-14T22:17:49Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1213/I1.csv",
+     "sha256": "83eb3f73f43f58aa0b6c23619198912a16bbbc37ebee10adf2e6ba7d8f903365",
+     "bytes": 109491,
+     "retrieved_at": "2026-12-14T22:17:49Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1213/SP1.csv",
+     "sha256": "d06f76e576cde8d6f4dfa51fc70a1fb6bf01e700e5bb2808838cf685a644d1d7",
+     "bytes": 110545,
+     "retrieved_at": "2026-12-14T22:17:50Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1213/F1.csv",
+     "sha256": "ad0b860861f6f6c98fad129b1ec2d8a6cd342a107180030fdf863ec3c250ceaf",
+     "bytes": 110075,
+     "retrieved_at": "2026-12-14T22:17:50Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1314/E0.csv",
+     "sha256": "3cf16078fde2e0e6c6cb07ebdb20ca98d1a755c9508a18bbeb4ad6837fad2b42",
+     "bytes": 103642,
+     "retrieved_at": "2026-12-14T22:17:51Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1314/D1.csv",
+     "sha256": "3563a6ce007a17f6a27545c9b6ec32664ef176c5ef98e0cc7076658fd539b133",
+     "bytes": 81743,
+     "retrieved_at": "2026-12-14T22:17:52Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1314/I1.csv",
+     "sha256": "ef27733c3875aaf7f6627d571c99e1751e180d678469325ca54028597bc2d450",
+     "bytes": 99710,
+     "retrieved_at": "2026-12-14T22:17:52Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1314/SP1.csv",
+     "sha256": "d7a71640628bced0fef0d38c4ccf20cb96f6b9cc433df01a1b613b644ca9dc19",
+     "bytes": 100249,
+     "retrieved_at": "2026-12-14T22:17:53Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1314/F1.csv",
+     "sha256": "5463359066969333dcf00a415325f65190ca79a52076d6bf297f303014ee9ace",
+     "bytes": 100451,
+     "retrieved_at": "2026-12-14T22:17:54Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1415/E0.csv",
+     "sha256": "76b7858051ff6b17f46f49f26fdc70c1f29537270492606f5cc63d67fad5d149",
+     "bytes": 100899,
+     "retrieved_at": "2026-12-14T22:17:54Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1415/D1.csv",
+     "sha256": "b1804b37586c92d3148084c9eb9759b2d834a210917819d3c8999f2e6a2ad723",
+     "bytes": 79194,
+     "retrieved_at": "2026-12-14T22:17:55Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1415/I1.csv",
+     "sha256": "6fc7f4f4f9da99f15d60487ca64ebddcda98e4b86edd1a1f134cf89b48720f06",
+     "bytes": 96108,
+     "retrieved_at": "2026-12-14T22:17:55Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1415/SP1.csv",
+     "sha256": "28c64013605cde831af022c4192616464550afd0ed9ca96cc59afe67ca5a9009",
+     "bytes": 97119,
+     "retrieved_at": "2026-12-14T22:17:56Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1415/F1.csv",
+     "sha256": "af3e0896d952066bd52567824993bc05b8b1faa2021b5de06265f76e6ef2e17b",
+     "bytes": 96761,
+     "retrieved_at": "2026-12-14T22:17:57Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1516/E0.csv",
+     "sha256": "bd3502a18c38a1597fd9af62e2366b4015006d3528dd4d18b311bd6237bbc085",
+     "bytes": 100656,
+     "retrieved_at": "2026-12-14T22:17:57Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1516/D1.csv",
+     "sha256": "a9d8689660cf7fe0290ab3de3e00d6fc5ec5fcf90683ee5b84fc229c0923d168",
+     "bytes": 78179,
+     "retrieved_at": "2026-12-14T22:17:58Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1516/I1.csv",
+     "sha256": "438649d651be61b4acfbe8feee90256cc5493df431e219ce411086dfad554a81",
+     "bytes": 95127,
+     "retrieved_at": "2026-12-14T22:17:58Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1516/SP1.csv",
+     "sha256": "f8e59217c158bd1bac302bcfc8555b88661dfe065571809bf51c1df69753d977",
+     "bytes": 96045,
+     "retrieved_at": "2026-12-14T22:17:59Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1516/F1.csv",
+     "sha256": "a5470505e6691d94b044eeed59eb3f6447aa41c51dcafb4d0abd92ad1fa6be80",
+     "bytes": 95146,
+     "retrieved_at": "2026-12-14T22:18:00Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1617/E0.csv",
+     "sha256": "9625a7652b5f98fbd3e2e4d378c851fc246693f3343e34a72428d5b6e864d3e0",
+     "bytes": 99990,
+     "retrieved_at": "2026-12-14T22:18:00Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1617/D1.csv",
+     "sha256": "15b7a41eacde5fcd130d1cd0954c8fe8371fbbfc815c1ce2dd329cf3b27c2d5c",
+     "bytes": 78466,
+     "retrieved_at": "2026-12-14T22:18:01Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1617/I1.csv",
+     "sha256": "39eb2bc1812897e01c280b711b3b8f5c15d3dee111aa09fbdf2e4abd7404bca3",
+     "bytes": 95048,
+     "retrieved_at": "2026-12-14T22:18:02Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1617/SP1.csv",
+     "sha256": "6f5794a69decfb863ecb6a0b865ffd3241eb5028035d9f19c48a299c5baa8f9a",
+     "bytes": 96226,
+     "retrieved_at": "2026-12-14T22:18:02Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1617/F1.csv",
+     "sha256": "3039aecaf3de6e6ef95450b3349bf0337a118b6ed47fc234509953aaee23b4c5",
+     "bytes": 94928,
+     "retrieved_at": "2026-12-14T22:18:03Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1718/E0.csv",
+     "sha256": "4f3389365ef3f7ac966764ed8ba67cf3b79f5aebed18dd224099c4b2c98bc67b",
+     "bytes": 100734,
+     "retrieved_at": "2026-12-14T22:18:03Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1718/D1.csv",
+     "sha256": "033227408247769568111af49de2a50f6951c87e6d43f9e1a01e73d647bced3e",
+     "bytes": 78641,
+     "retrieved_at": "2026-12-14T22:18:04Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1718/I1.csv",
+     "sha256": "664a8874d3a33923036120c4162e72f13887e0897b51effe27f89969c79c335d",
+     "bytes": 95137,
+     "retrieved_at": "2026-12-14T22:18:05Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1718/SP1.csv",
+     "sha256": "5786719e06d1a5387cb90fac71597c890f496df19e8e1aa868bbc852f7e730fd",
+     "bytes": 96801,
+     "retrieved_at": "2026-12-14T22:18:05Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1718/F1.csv",
+     "sha256": "95997fd3c3e13be3101b216fe9b26a9ce6715ac6b76b115e44926c12b90977e6",
+     "bytes": 95353,
+     "retrieved_at": "2026-12-14T22:18:06Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1819/E0.csv",
+     "sha256": "7c096b3c2ecd54c6993d22eeea73450c2bde11e3457238b226b8f43c62dfc35e",
+     "bytes": 96144,
+     "retrieved_at": "2026-12-14T22:18:06Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1819/D1.csv",
+     "sha256": "f03ee41b741aca9c43cbafb800bbc6f01ca9d7ed19c1a9dd4c309389280cfe11",
+     "bytes": 75587,
+     "retrieved_at": "2026-12-14T22:18:07Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1819/I1.csv",
+     "sha256": "2baea8a1fb31096960b5f5797d31dbb6b454eb41b00845e6b0b79feb82a0e3d0",
+     "bytes": 91392,
+     "retrieved_at": "2026-12-14T22:18:08Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1819/SP1.csv",
+     "sha256": "9b8cece2c85e90e382b30dc4fc5046534f12c6d2b0efa74cd7d1d52e90a0c201",
+     "bytes": 92914,
+     "retrieved_at": "2026-12-14T22:18:08Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1819/F1.csv",
+     "sha256": "31559a4d8b52eff6f78e13a9b33d7b844e4f41d823dd1cf5c1aaa61c51eaaf9c",
+     "bytes": 91888,
+     "retrieved_at": "2026-12-14T22:18:09Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1920/E0.csv",
+     "sha256": "100037618b94f94057400bb02bf6bac4ef74ddaa58cde4b38370839c39caee61",
+     "bytes": 175475,
+     "retrieved_at": "2026-12-14T22:18:10Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1920/D1.csv",
+     "sha256": "0a032b1adc75f7fa018dcfeff7fcdcc0a89014e3fe69f44534f538b6f931aef5",
+     "bytes": 138965,
+     "retrieved_at": "2026-12-14T22:18:10Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1920/I1.csv",
+     "sha256": "f33233e0c428ebe4f7cb854c4a504e0b59c4e009ee8b679269486e26afdc575b",
+     "bytes": 170130,
+     "retrieved_at": "2026-12-14T22:18:11Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1920/SP1.csv",
+     "sha256": "a05d5d60eee0b1414c56d6d6817f860cdc620e206234069a1886c98a8cb318da",
+     "bytes": 171484,
+     "retrieved_at": "2026-12-14T22:18:11Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/1920/F1.csv",
+     "sha256": "bda566f6aea24bc2f08cceac8f7d6c81d7f9c64cfda9fdae7eb9be2b84dddd2a",
+     "bytes": 125011,
+     "retrieved_at": "2026-12-14T22:18:12Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2021/E0.csv",
+     "sha256": "5afe63f69401457b8354eaacee24f9a3e520b3c3af6329564a9783e20d789c62",
+     "bytes": 175815,
+     "retrieved_at": "2026-12-14T22:18:13Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2021/D1.csv",
+     "sha256": "48ec5d53d2452b6ebdbc07bd78a836d6a4686f99fc020439ee3292e685315e61",
+     "bytes": 139075,
+     "retrieved_at": "2026-12-14T22:18:13Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2021/I1.csv",
+     "sha256": "c09196fa18877547442807d375317299947abdd6d51a5e0df044cc6026e13f36",
+     "bytes": 170667,
+     "retrieved_at": "2026-12-14T22:18:14Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2021/SP1.csv",
+     "sha256": "b4137db923101f464e8403c4973acbfaf7d71724ce93b4336fad580e894d9591",
+     "bytes": 171721,
+     "retrieved_at": "2026-12-14T22:18:15Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2021/F1.csv",
+     "sha256": "124560ab39a1c256eb6ee5ad2dd1eed250c9780d0cbb34525d9abee41fbf7f70",
+     "bytes": 170539,
+     "retrieved_at": "2026-12-14T22:18:15Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2122/E0.csv",
+     "sha256": "335afcbabeb2939fa10ab39ba3e8215072d0b577cb8d0705c1e44c56e934e703",
+     "bytes": 175363,
+     "retrieved_at": "2026-12-14T22:18:16Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2122/D1.csv",
+     "sha256": "034d0e1296e944dddf25e3c91b85ef5bd1ad25661b89d73878f5c73bfea4b9fc",
+     "bytes": 139177,
+     "retrieved_at": "2026-12-14T22:18:16Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2122/I1.csv",
+     "sha256": "6a9555d5a90e652a883fd2862a52545c06e264016cd770347c067a6d7c993170",
+     "bytes": 171204,
+     "retrieved_at": "2026-12-14T22:18:17Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2122/SP1.csv",
+     "sha256": "2d9e619700712823d15716c07715133f8c3b1a09046930dcfc785a38633dee2e",
+     "bytes": 172174,
+     "retrieved_at": "2026-12-14T22:18:18Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2122/F1.csv",
+     "sha256": "9e9eaefb8704264f8d55a718a119d940de4af7d7b4217ac4097b957406e16213",
+     "bytes": 171274,
+     "retrieved_at": "2026-12-14T22:18:18Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2223/E0.csv",
+     "sha256": "8442792d3b614c94ea3cf381bd2736805889cc1713169035368fff19c3d02380",
+     "bytes": 176180,
+     "retrieved_at": "2026-12-14T22:18:19Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2223/D1.csv",
+     "sha256": "b716517b25033ce8e0243e967aa961876425a4c41e97c8aa8fa59f2aca061341",
+     "bytes": 139302,
+     "retrieved_at": "2026-12-14T22:18:19Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2223/I1.csv",
+     "sha256": "9960837f37a97ae700f876c87b85a8b7a2f5a5d05a53077830c21b9db8880c45",
+     "bytes": 171573,
+     "retrieved_at": "2026-12-14T22:18:20Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2223/SP1.csv",
+     "sha256": "53348112526b5165539df240be350083989bb258f30c0ff7cacbc0165ca7e4b3",
+     "bytes": 172199,
+     "retrieved_at": "2026-12-14T22:18:21Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2223/F1.csv",
+     "sha256": "18ea07d922e8b6360b81189637efd5aaf44779765db856bff208d5b1acf69b2f",
+     "bytes": 171165,
+     "retrieved_at": "2026-12-14T22:18:21Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2324/E0.csv",
+     "sha256": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3",
+     "bytes": 172196,
+     "retrieved_at": "2026-12-14T22:18:22Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2324/D1.csv",
+     "sha256": "1de8bc12a133dbbf71bc6ffda62082642f087f61b1b7c15ae9f2d320876fb07e",
+     "bytes": 135825,
+     "retrieved_at": "2026-12-14T22:18:23Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2324/I1.csv",
+     "sha256": "343a89db026fe4204ebeabd663cdfee8d02a45457828fc1cb63fa630ca170723",
+     "bytes": 167015,
+     "retrieved_at": "2026-12-14T22:18:23Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2324/SP1.csv",
+     "sha256": "5323f596c7ed318e4bce95557a369d809d98501fa499ea5f41350cd45cf3c7d9",
+     "bytes": 168164,
+     "retrieved_at": "2026-12-14T22:18:24Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2324/F1.csv",
+     "sha256": "ca0a4bf51d5b1ccfd0e1558ea41de6bb829df6c96c759888a87248d296d5adb7",
+     "bytes": 135000,
+     "retrieved_at": "2026-12-14T22:18:24Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2425/E0.csv",
+     "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+     "bytes": 197110,
+     "retrieved_at": "2026-12-14T22:18:25Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2425/D1.csv",
+     "sha256": "a295c58033cfe6393cbbc28f7db85671839b960c5f1153fd3678e20ad2adb92e",
+     "bytes": 156414,
+     "retrieved_at": "2026-12-14T22:18:26Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2425/I1.csv",
+     "sha256": "79d87a5b18771e066ac7419b7876bfd9771a68ca117a9712375d6bc9685abee3",
+     "bytes": 191722,
+     "retrieved_at": "2026-12-14T22:18:26Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2425/SP1.csv",
+     "sha256": "c086e96d6a53f6e6c0fce4e35db0d1728c773b4362323da0161a34769e315a36",
+     "bytes": 192863,
+     "retrieved_at": "2026-12-14T22:18:27Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2425/F1.csv",
+     "sha256": "fe6ae6a0c30d05f0ac88e0fc4a31452c7203e2b444703dfa941e22f38f20ab63",
+     "bytes": 154703,
+     "retrieved_at": "2026-12-14T22:18:28Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2526/E0.csv",
+     "sha256": "3e3a8352f9ada6789c508d6ca184424421fed56a30400904a4a327c583407e62",
+     "bytes": 203438,
+     "retrieved_at": "2026-12-14T22:18:28Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2526/D1.csv",
+     "sha256": "618301a4b39918225a8ccc57f0f839d675e1abd92fa3a3ccd9a67acd7c79dd7f",
+     "bytes": 159944,
+     "retrieved_at": "2026-12-14T22:18:29Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2526/I1.csv",
+     "sha256": "709ae279617d16af226312bcceac941e71241745ddaf950bdac2b83afad4fcbb",
+     "bytes": 196217,
+     "retrieved_at": "2026-12-14T22:18:29Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2526/SP1.csv",
+     "sha256": "4ca2e285f3ee0702f6bc55fcaa4f5a15cb3aef6220735a1d15398131e21d63f5",
+     "bytes": 197653,
+     "retrieved_at": "2026-12-14T22:18:30Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2526/F1.csv",
+     "sha256": "898b7ddcd373cfe955ae353b1a98cf7f1c8757ca10b69d53039f4e098e88f192",
+     "bytes": 158471,
+     "retrieved_at": "2026-12-14T22:18:31Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
+     "sha256": "2e2fc17ac4a0772c7b62f97cf5713cb636c442b70a7bf6de029c9d9fb7ad2aab",
+     "bytes": 68536,
+     "retrieved_at": "2026-12-14T22:18:31Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2627/D1.csv",
+     "sha256": "35add8e782fc8a571e8b56c1afb6cba5690701856a08db83db2b70799947f285",
+     "bytes": 51788,
+     "retrieved_at": "2026-12-14T22:18:32Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2627/I1.csv",
+     "sha256": "5b6b35cdbb1b376daa0f4937222c48970c05adf14637349553e0142db1f67d6e",
+     "bytes": 66418,
+     "retrieved_at": "2026-12-14T22:18:32Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2627/SP1.csv",
+     "sha256": "5304485eda4d8051b2f776e63ad59b7f70fabc22aa7fdc181fcf0d4ecc30d6d0",
+     "bytes": 72357,
+     "retrieved_at": "2026-12-14T22:18:33Z"
+    },
+    {
+     "url": "https://www.football-data.co.uk/mmz4281/2627/F1.csv",
+     "sha256": "da11c055cac2b784df137045523336c880b8cbf6eb58c757f927e30debfc0a2a",
+     "bytes": 55740,
+     "retrieved_at": "2026-12-14T22:18:34Z"
+    }
+   ],
+   "reduction": "for each mmz4281/{season}/{league}.csv (decoded utf-8-sig, else latin-1): rows with FTR in H/D/A, columns Div, Date, HomeTeam, AwayTeam, FTHG, FTAG, FTR, B365H, B365D, B365A, PSCH, PSCD, PSCA (missing column -> empty), values stripped; prefixed with season code and league; CSV with \\n line ends; gzip level 9, mtime 0"
+  },
+  {
+   "filename": "football-data/notes.txt",
+   "url": "https://www.football-data.co.uk/notes.txt",
+   "retrieved_at": "2026-12-14T22:18:34Z",
+   "sha256": "02b5e76154adabd534a302f7a09d4e61d1bae62d24c1bd2bb6ec4c9c2185425b",
+   "bytes": 7750,
+   "content_type": "text/plain",
+   "license": "football-data.co.uk",
+   "notes": "column dictionary (B365H/D/A pre-match Bet365 odds; PSCH/D/A Pinnacle closing odds)"
+  },
+  {
+   "filename": "fte/nbaallelo_reduced.csv.gz",
+   "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv",
+   "retrieved_at": "2026-12-14T22:22:14Z",
+   "sha256": "884ee53047acfb54d0871016380c5e375df1ffb23064396ba1fc039b18b7a279",
+   "bytes": 810380,
+   "content_type": "application/gzip",
+   "license": "CC BY 4.0 (fivethirtyeight/data repository)",
+   "notes": "FiveThirtyEight 'Complete History of the NBA' game-level Elo file (1946-47 to 2014-15, NBA+ABA); column forecast = pre-game Elo win probability of team_id.",
+   "original_url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/nba-elo/nbaallelo.csv",
+   "original_sha256": "d46ed3540ee8d9eca31b3e94cc8c777e0be5156173d814ebf65b8195e8d616bc",
+   "original_bytes": 18173265,
+   "reduction": "rows with _iscopy == '0' (each game once; the original lists every game twice), columns gameorder, game_id, lg_id, year_id, is_playoffs, team_id, opp_id, game_location, game_result, forecast; values verbatim; CSV with \\n line ends; gzip level 9, mtime 0"
+  },
+  {
+   "filename": "papers/arxiv-1904.12206v1.pdf",
+   "url": "https://arxiv.org/pdf/1904.12206v1",
+   "retrieved_at": "2026-12-14T22:12:31Z",
+   "sha256": "c1da6025421f9957903e11c57374d4d2912ef4ffb307905ae459ab96ad46c871",
+   "bytes": 650026,
+   "content_type": "application/pdf",
+   "license": "CC BY-SA 4.0 (arXiv)",
+   "notes": ""
+  },
+  {
+   "filename": "papers/arxiv-2502.17403v4.pages.txt",
+   "url": "https://arxiv.org/pdf/2502.17403v4",
+   "retrieved_at": "2026-12-14T22:12:48Z",
+   "sha256": "1d9788350fe772bd852dbb50e0b535bb0a737e4021f0c81c6571e2d7c97db280",
+   "bytes": 4007,
+   "content_type": "text/plain",
+   "license": "CC BY-SA 4.0 (arXiv)",
+   "notes": "text of the PDF pages that carry transcribed values",
+   "original_url": "https://arxiv.org/pdf/2502.17403v4",
+   "original_sha256": "36bea4bc0ab66ad63f0ffbba5fdc9d2aac2f7a2f169b7fd732238b129a016c59",
+   "original_bytes": 2767597,
+   "reduction": "pdftotext -layout -f N -l N for pages [8] (pdftotext version 24.02.0), each page preceded by a '===== <file> page N =====' line; UTF-8"
+  },
+  {
+   "filename": "papers/arxiv-2502.17403v6.pages.txt",
+   "url": "https://arxiv.org/pdf/2502.17403v6",
+   "retrieved_at": "2026-12-14T22:12:51Z",
+   "sha256": "a62ec2722bedac764e1011147561f776d8a178a19c9c023bedf3b02f16d8270a",
+   "bytes": 7739,
+   "content_type": "text/plain",
+   "license": "CC BY-SA 4.0 (arXiv)",
+   "notes": "text of the PDF pages that carry transcribed values",
+   "original_url": "https://arxiv.org/pdf/2502.17403v6",
+   "original_sha256": "e173960032d8ea410b3788652f3b3ff54bd2a0930ff05455ba726d98a0b73a2c",
+   "original_bytes": 2674359,
+   "reduction": "pdftotext -layout -f N -l N for pages [7, 44] (pdftotext version 24.02.0), each page preceded by a '===== <file> page N =====' line; UTF-8"
+  },
+  {
+   "filename": "papers/arxiv-2608.10969v1.pages.txt",
+   "url": "https://arxiv.org/pdf/2608.10969v1",
+   "retrieved_at": "2026-12-14T22:12:45Z",
+   "sha256": "f708eefac6b3cf39c2d33b456223e595a89b55a8cde315a851f6f6a6e3b38131",
+   "bytes": 5005,
+   "content_type": "text/plain",
+   "license": "CC BY 4.0 (arXiv)",
+   "notes": "text of the PDF pages that carry transcribed values",
+   "original_url": "https://arxiv.org/pdf/2608.10969v1",
+   "original_sha256": "5b49d0656cb4d711bcd977daa52211655c22e4a58ca6ea966351e9c521b7851d",
+   "original_bytes": 14050706,
+   "reduction": "pdftotext -layout -f N -l N for pages [7] (pdftotext version 24.02.0), each page preceded by a '===== <file> page N =====' line; UTF-8"
+  },
+  {
+   "filename": "papers/arxiv-2611.41419v1.pdf",
+   "url": "https://arxiv.org/pdf/2611.41419v1",
+   "retrieved_at": "2026-12-14T22:12:54Z",
+   "sha256": "fd7103e0c5eb7b09ecaf66c6347191a1a8b751fbbeae0cd78eb5341c5dd244c6",
+   "bytes": 1089410,
+   "content_type": "application/pdf",
+   "license": "CC BY 4.0 (arXiv)",
+   "notes": ""
+  },
+  {
+   "filename": "papers/pmc-PMC11108771.xml",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11108771/fullTextXML",
+   "retrieved_at": "2026-12-14T22:14:05Z",
+   "sha256": "efa68a15691a9c57c407017eb479c3af06168bb5b8a52e0e913f2a82b3800a93",
+   "bytes": 119208,
+   "content_type": "application/xml",
+   "license": "CC BY 4.0 (PMC OA subset)",
+   "notes": "JATS full text from Europe PMC (open-access subset)"
+  },
+  {
+   "filename": "papers/pmc-PMC12074788.xml",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12074788/fullTextXML",
+   "retrieved_at": "2026-12-14T22:13:42Z",
+   "sha256": "41bc13ab399ec3ceccfe6ae6f86a55b1d18fd374e53c65b7b5fae5ae28b2e104",
+   "bytes": 85179,
+   "content_type": "application/xml",
+   "license": "CC BY-NC-ND 4.0 (PMC OA subset)",
+   "notes": "JATS full text from Europe PMC (open-access subset)"
+  },
+  {
+   "filename": "papers/pmc-PMC2869403.xml",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2869403/fullTextXML",
+   "retrieved_at": "2026-12-14T22:13:27Z",
+   "sha256": "10a1c72ed1f1d6e4c6e03a7193ca559c4e13b3768b41e5108d13ac0a705ee20c",
+   "bytes": 111128,
+   "content_type": "application/xml",
+   "license": "CC BY-NC 2.0 (BMJ open access, PMC OA subset)",
+   "notes": "JATS full text from Europe PMC (open-access subset)"
+  },
+  {
+   "filename": "polls/greenpapers_G26_house_vote_by_party.html",
+   "url": "https://www.thegreenpapers.com/G26/HouseVoteByParty.phtml",
+   "retrieved_at": "2026-12-14T22:01:58Z",
+   "sha256": "8472f4c16d23dc0cf0c84a7d3813ec90be163a7d2b3dd90bf6dd910ca1272f12",
+   "bytes": 555907,
+   "content_type": "text/html",
+   "license": "(c) The Green Papers; factual vote tally archived for verification",
+   "notes": "unofficial 2026 national House popular vote by party (Nationwide Overview table)"
+  },
+  {
+   "filename": "polls/jw/JenningsWlezien_Dataverse_Fig2.do",
+   "url": "https://dataverse.harvard.edu/api/access/datafile/3107214",
+   "retrieved_at": "2026-12-14T22:03:23Z",
+   "sha256": "b239349d2d865b29fe56239e2fc3fc09bff830196f94a15e85717d022d5e5d6f",
+   "bytes": 9031,
+   "content_type": "application/x-stata-syntax",
+   "license": "CC0 1.0",
+   "notes": "authors' Stata do-file (JenningsWlezien_Dataverse_Fig2.do); the derive step follows its Figure 2 'ABSOLUTE ERROR' block"
+  },
+  {
+   "filename": "polls/jw/JenningsWlezien_Dataverse_Fig2_Corrected.do",
+   "url": "https://dataverse.harvard.edu/api/access/datafile/4086925",
+   "retrieved_at": "2026-12-14T22:03:23Z",
+   "sha256": "209d677fc694c52f411f00951f614268d0418cfd3e56712ca5cdf341ab825f6b",
+   "bytes": 11405,
+   "content_type": "application/x-stata-syntax",
+   "license": "CC0 1.0",
+   "notes": "authors' Stata do-file (JenningsWlezien_Dataverse_Fig2 Corrected.do); the derive step follows its Figure 2 'ABSOLUTE ERROR' block"
+  },
+  {
+   "filename": "polls/jw/LONG_MI_NATURE_20180111_final_week.tsv.gz",
+   "url": "https://dataverse.harvard.edu/api/access/datafile/3107210?variables=v18293042,v18293038,v18293052,v18293046,v18293031,v18293044,v18293034,v18293048,v18293047",
+   "retrieved_at": "2026-12-14T22:03:51Z",
+   "sha256": "46699e3669b441b70faa2d94f62c075975af272ad0fbbff412edb986f8654334",
+   "bytes": 43128,
+   "content_type": "application/gzip",
+   "license": "CC0 1.0",
+   "notes": "Reduced extract of the authors' replication dataset.",
+   "original_url": "https://dataverse.harvard.edu/api/access/datafile/3107210?format=original",
+   "original_sha256": "2be2184664c356af4158208cf28eae952ed7d4bf460349c5bbd561336cff127a",
+   "original_bytes": 248094539,
+   "original_md5_dataverse": "2df705ddd1cd74793e2781d6a9ee78b9",
+   "reduction": "Dataverse variable subset (election, round, elecdate, daysbeforeED, poll_, vote_, partyid, countryid, country) of the ingested tab file, then rows kept only if 0 < daysbeforeED <= 7, exactly the do-file's 'drop if daysbeforeED>7 / drop if daysbeforeED==0' (missing dropped, as Stata treats missing as > 7). gzip, mtime 0.",
+   "rows_subset": 1512720,
+   "rows_kept": 8610
+  },
+  {
+   "filename": "polls/pew_first_look_polling_2026.html",
+   "url": "https://www.pewresearch.org/short-reads/2026/11/12/a-first-look-at-polling-performance-in-2026/",
+   "retrieved_at": "2026-12-14T22:01:57Z",
+   "sha256": "57cf41b3287482caa617f232cf7aa429980e7ea8a63f375392884d47283ef6bf",
+   "bytes": 456682,
+   "content_type": "text/html",
+   "license": "Pew Research Center: free reuse with attribution (pewresearch.org/about/terms-and-conditions)",
+   "notes": "race-level signed errors of the final polling averages, 2026 Senate/governor races"
+  },
+  {
+   "filename": "polls/raw_polls_reduced.csv.gz",
+   "url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/pollster-ratings/raw_polls.csv",
+   "retrieved_at": "2026-12-14T22:19:22Z",
+   "sha256": "f083c71251d039dce374f4d1111d948948d35e046014566688ddcf7fcf0ef22b",
+   "bytes": 95770,
+   "content_type": "application/gzip",
+   "license": "CC BY 4.0 (fivethirtyeight/data repository)",
+   "notes": "per-poll rows with margin_poll and margin_actual; frozen after the 2022 cycle",
+   "original_url": "https://raw.githubusercontent.com/fivethirtyeight/data/master/pollster-ratings/raw_polls.csv",
+   "original_sha256": "9f0b185506e59117c150fb988e73b612346effe8e3a8f0d90fdafcad07f54756",
+   "original_bytes": 4961378,
+   "reduction": "rows with type_simple in (House-G-US, Sen-G, Gov-G) and time_to_election <= 21; columns poll_id, question_id, race_id, cycle, location, type_simple, race, pollster, polldate, electiondate, time_to_election, cand1_party, cand2_party, margin_poll, margin_actual; values verbatim; CSV with \\n line ends; gzip level 9, mtime 0"
+  },
+  {
+   "filename": "polls/ucsb_election_year_presidential_preferences.html",
+   "url": "https://www.presidency.ucsb.edu/statistics/data/election-year-presidential-preferences",
+   "retrieved_at": "2026-12-14T22:01:55Z",
+   "sha256": "3799059bd0fedb548984f10636c91fb51c7d650ce88c21bcc0173e40dbd72c5a",
+   "bytes": 60170,
+   "content_type": "text/html",
+   "license": "(c) The American Presidency Project (UCSB); factual table archived for verification",
+   "notes": "Gallup final estimates 1936-2012 and RealClearPolitics final averages 2008-2024 vs results"
+  },
+  {
+   "filename": "polls/wikipedia_2026_us_house_elections.wiki",
+   "url": "https://en.wikipedia.org/w/index.php?title=2026_United_States_House_of_Representatives_elections&action=raw",
+   "retrieved_at": "2026-12-14T22:01:55Z",
+   "sha256": "505696e0151e427cb252735900721eb5e5ad943e961a1c40a3b44ab73291b78e",
+   "bytes": 495509,
+   "content_type": "text/x-wiki",
+   "license": "CC BY-SA 4.0 (Wikipedia)",
+   "notes": "raw wikitext; GenericBallotAgg section gives the final RealClearPolitics generic-ballot average"
+  },
+  {
+   "filename": "polls/wikipedia_opinion_polling_for_us_presidential_elections.wiki",
+   "url": "https://en.wikipedia.org/w/index.php?title=Opinion_polling_for_United_States_presidential_elections&action=raw",
+   "retrieved_at": "2026-12-14T22:01:55Z",
+   "sha256": "f274377a544d8bff2c8a100ebc71008f736d067dfcec32715cc0a93f5e12dbe2",
+   "bytes": 46527,
+   "content_type": "text/x-wiki",
+   "license": "CC BY-SA 4.0 (Wikipedia)",
+   "notes": "raw wikitext; 2020 table row 'November' gives the RCP final average used for 2020"
+  },
+  {
+   "filename": "pwc/time-series-classification_physionet-challenge-2012.json",
+   "url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables/resolve/7dd607a42427a2c27fcedc689a7415df58788c50/data/train-00000-of-00004.parquet",
+   "retrieved_at": "2026-12-14T22:03:56Z",
+   "sha256": "91e662dbf7d8ffa07ba97eef51925e05c20154159be0fb44f88e0e4fc964dc64",
+   "bytes": 18274,
+   "content_type": "application/json",
+   "license": "CC BY-SA 4.0 (pwc-archive/evaluation-tables)",
+   "notes": "Papers with Code leaderboard as archived on 28 Jul 2025 (dataset revision pinned)",
+   "original_url": "https://huggingface.co/datasets/pwc-archive/evaluation-tables/resolve/7dd607a42427a2c27fcedc689a7415df58788c50/data/train-00000-of-00004.parquet",
+   "original_sha256": "2b78d66e8dc616eb87f43bb21ae0dfe9c74ac54e85bda822293fec7f914e918d",
+   "original_bytes": 65345025,
+   "reduction": "row task=='Time Series Classification' -> datasets[dataset=='PhysioNet Challenge 2012'], null/empty fields dropped, JSON with sorted keys"
+  }
+ ],
+ "authored_files": [
+  {
+   "filename": "transcriptions.csv",
+   "sha256": "3548025cc4425993317ab1c067bd68737cda1a37be933798e2dffa3c53c474fc",
+   "bytes": 23982,
+   "notes": "Hand transcription of paper/report values (one row per point) with page/table location and a verbatim quote; written by the curator, not downloaded."
+  },
+  {
+   "filename": "transcriptions_verified.txt",
+   "sha256": "eb785483b386906d816cba204fc0800a4d3826ec6ebe236a94a7f62922c4ea66",
+   "bytes": 178,
+   "notes": "Output of `fetch.py verify`: every transcriptions.csv quote found in its document and the reported value inside it."
+  }
+ ],
+ "not_archived": [
+  {
+   "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-Task-Force-on-2020-Pre-Election-Polling_Report-FNL.pdf",
+   "retrieved_at": "2026-12-14T22:14:09Z",
+   "sha256": "d81cbc270745df71cddbf7d9e13f8f534f39815430db1a29168a1e9e51fbe02d",
+   "bytes": 6772513,
+   "license": "(c) AAPOR, no open licence stated",
+   "reason_not_archived": "no redistribution licence",
+   "transcription_document_key": "aapor-2020-task-force-report.pdf"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1703.07771v1",
+   "retrieved_at": "2026-12-14T22:12:19Z",
+   "sha256": "6052e814237a825856e8af5041f9a303e4234ac6da767c8d16627df2d515ca52",
+   "bytes": 1027172,
+   "license": "arXiv non-exclusive distribution licence 1.0",
+   "reason_not_archived": "licence does not permit redistribution",
+   "transcription_document_key": "arxiv-1703.07771v1.pdf"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1703.07771v2",
+   "retrieved_at": "2026-12-14T22:12:22Z",
+   "sha256": "a8012a1adc5462c59ae2349d82c708c5ca68d686188daff599b17e0951d62733",
+   "bytes": 653514,
+   "license": "arXiv non-exclusive distribution licence 1.0",
+   "reason_not_archived": "licence does not permit redistribution",
+   "transcription_document_key": "arxiv-1703.07771v2.pdf"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1711.03905v1",
+   "retrieved_at": "2026-12-14T22:12:25Z",
+   "sha256": "ab8cee59f9a0e612df301570481867aa478e093f545fd312a4510fdfb9bf4ec0",
+   "bytes": 447524,
+   "license": "arXiv non-exclusive distribution licence 1.0",
+   "reason_not_archived": "licence does not permit redistribution",
+   "transcription_document_key": "arxiv-1711.03905v1.pdf"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1811.12276v1",
+   "retrieved_at": "2026-12-14T22:12:28Z",
+   "sha256": "223c7064519a7402a0c0e96fd39461f73553ed56ddb684b4993c244819cc7a5b",
+   "bytes": 536226,
+   "license": "arXiv non-exclusive distribution licence 1.0",
+   "reason_not_archived": "licence does not permit redistribution",
+   "transcription_document_key": "arxiv-1811.12276v1.pdf"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1911.06472v1",
+   "retrieved_at": "2026-12-14T22:12:35Z",
+   "sha256": "fc88ab058a9e62dd6e73c68b3d60b956a647ce0fb02e9270ee4f79101ada090f",
+   "bytes": 372472,
+   "license": "arXiv non-exclusive distribution licence 1.0",
+   "reason_not_archived": "licence does not permit redistribution",
+   "transcription_document_key": "arxiv-1911.06472v1.pdf"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1911.12216v1",
+   "retrieved_at": "2026-12-14T22:12:38Z",
+   "sha256": "53769a4753c6fe81caafa745160ce5735e119a2907feb6ee6f1ca8f5e85ed3be",
+   "bytes": 803406,
+   "license": "arXiv non-exclusive distribution licence 1.0",
+   "reason_not_archived": "licence does not permit redistribution",
+   "transcription_document_key": "arxiv-1911.12216v1.pdf"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2003.09291v1",
+   "retrieved_at": "2026-12-14T22:12:41Z",
+   "sha256": "6fe01f97ced83f358b1f3d708e38263f4e9e9e8d919fc8b81d7deb27526e9c55",
+   "bytes": 635384,
+   "license": "arXiv non-exclusive distribution licence 1.0",
+   "reason_not_archived": "licence does not permit redistribution",
+   "transcription_document_key": "arxiv-2003.09291v1.pdf"
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18403657&retmode=xml",
+   "retrieved_at": "2026-12-14T22:14:06Z",
+   "sha256": "e0207e56110f62d7d59d3375c1e8cb50b93c28fb4fdccbbb53f7cb69c3407aef",
+   "bytes": 9297,
+   "license": "publisher copyright (abstract); NLM PubMed record",
+   "reason_not_archived": "abstract text is publisher copyright; transcribed values only",
+   "transcription_document_key": "pubmed-18403657.xml"
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22499827&retmode=xml",
+   "retrieved_at": "2026-12-14T22:14:07Z",
+   "sha256": "0402fc4abe88007dcafed9edc44e1e480c108eea6b4f231474a80f0494c82db6",
+   "bytes": 23113,
+   "license": "publisher copyright (abstract); NLM PubMed record",
+   "reason_not_archived": "abstract text is publisher copyright; transcribed values only",
+   "transcription_document_key": "pubmed-22499827.xml"
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26903335&retmode=xml",
+   "retrieved_at": "2026-12-14T22:14:08Z",
+   "sha256": "48a86e3e431aab9a65abcda3d4acf894b7c5be27698a62a929c0634123a450b7",
+   "bytes": 29276,
+   "license": "publisher copyright (abstract); NLM PubMed record",
+   "reason_not_archived": "abstract text is publisher copyright; transcribed values only",
+   "transcription_document_key": "pubmed-26903335.xml"
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27112651&retmode=xml",
+   "retrieved_at": "2026-12-14T22:14:05Z",
+   "sha256": "6d2c0e2ddf031a2d3874c7f665817ba9fde3e98ec785a061963cc0c8fcfc7eb1",
+   "bytes": 8572,
+   "license": "publisher copyright (abstract); NLM PubMed record",
+   "reason_not_archived": "abstract text is publisher copyright; transcribed values only",
+   "transcription_document_key": "pubmed-27112651.xml"
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28114553&retmode=xml",
+   "retrieved_at": "2026-12-14T22:14:07Z",
+   "sha256": "23665981b8ed32c91c6fe80aee5bdf1539423aa7d2e9ab1bc9e729ecc92fea57",
+   "bytes": 11576,
+   "license": "publisher copyright (abstract); NLM PubMed record",
+   "reason_not_archived": "abstract text is publisher copyright; transcribed values only",
+   "transcription_document_key": "pubmed-28114553.xml"
+  },
+  {
+   "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11108771.1/PMC11108771.1.pdf",
+   "retrieved_at": "2026-12-14T22:14:05Z",
+   "sha256": "30b295cef17ee85b4751cf4253244454bb287a92032c851608976b71add1ae0e",
+   "bytes": 4296051,
+   "license": "CC BY 4.0 (PMC OA subset)",
+   "reason_not_archived": "redistributable, but the archived JATS XML has the same text; PDF left out to keep the repository small",
+   "transcription_document_key": "pmc-PMC11108771.pdf"
+  },
+  {
+   "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12074788.1/PMC12074788.1.pdf",
+   "retrieved_at": "2026-12-14T22:13:43Z",
+   "sha256": "2f4442b1b3507e6f21e85bf1df0aad00d549c2be3cf1e7216421289de213aa18",
+   "bytes": 1092493,
+   "license": "CC BY-NC-ND 4.0 (PMC OA subset)",
+   "reason_not_archived": "redistributable, but the archived JATS XML has the same text; PDF left out to keep the repository small",
+   "transcription_document_key": "pmc-PMC12074788.pdf"
+  }
+ ],
+ "failures": [
+  {
+   "url": "https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv",
+   "slugs": [
+    "sport-nba-brier"
+   ],
+   "attempted_at": "2026-12-14T22:21:15Z",
+   "error": "https://web.archive.org/web/2023id_/https://projects.fivethirtyeight.com/nba-model/nba_elo.csv: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  },
+  {
+   "url": "https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv",
+   "slugs": [
+    "sport-nfl-brier"
+   ],
+   "attempted_at": "2026-12-14T22:20:19Z",
+   "error": "https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/nfl-api/nfl_elo.csv: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  },
+  {
+   "url": "https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv",
+   "slugs": [
+    "sport-spi-brier"
+   ],
+   "attempted_at": "2026-12-14T22:22:11Z",
+   "error": "https://web.archive.org/web/2024id_/https://projects.fivethirtyeight.com/soccer-api/club/spi_matches.csv: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  }
+ ]
+}
