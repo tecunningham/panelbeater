@@ -9,10 +9,9 @@
   "as_of": "2026-12-17",
   "source_name": "Epoch AI",
   "source_url": "https://epoch.ai/benchmarks",
-  "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
   "citation": "Epoch AI (2026). 'Capabilities & benchmarking'. Retrieved from https://epoch.ai/benchmarks (benchmark_data.zip; 2026-12-17).",
   "license": "CC BY 4.0 (Epoch AI benchmark data)",
-  "method": "Downloaded https://epoch.ai/data/benchmark_data.zip on 2026-12-17 and extracted, unmodified, the 18 benchmark files that report a cost, token or step column, plus model_metadata.csv, benchmark_metadata.csv and epoch_capabilities_index/eci_scores.csv. build.py (stdlib only) keeps every run with a release date and at least one positive measure and writes runs.csv; column names are carried verbatim into benchmarks.csv. The cost index fits log10(cost) = model effect + benchmark effect by least squares over 712 (model, benchmark) pairs, using the cost of each model's best-scoring run on each benchmark, and reports 10^(model effect + mean benchmark effect). Ported from scripts/cost_time.py in the ECI Explorer repository, with CritPt v2 and MazeBench added.",
+  "method": "Downloaded https://epoch.ai/data/benchmark_data.zip on 2026-12-17 and extracted, unmodified, the 18 benchmark files that report a cost, token or step column, plus model_metadata.csv, benchmark_metadata.csv and epoch_capabilities_index/eci_scores.csv. build.py (stdlib only) keeps every run with a release date and at least one positive measure and writes runs.csv; column names are carried verbatim into benchmarks.csv. The cost index fits log10(cost) = model effect + benchmark effect by least squares over 712 (model, benchmark) pairs, using the cost of each model's best-scoring run on each benchmark, and reports 10^(model effect + mean benchmark effect).",
   "limitations": [
     "A cost is what that benchmark's runner paid: list price × tokens used, with their harness and reasoning setting, at prices on the day. It is not a price per token, and later price cuts are not applied.",
     "Units differ between benchmarks (per task, per run, or for the whole benchmark), and token columns mix total and output-only counts, so levels compare within a benchmark only.",
@@ -78,7 +77,9 @@
     }
   ],
   "dashboards": [
-    "benchmarks"
+    "benchmarks",
+    "financials",
+    "labs"
   ],
   "pipeline": {
     "build_script": "build.py",

@@ -28,10 +28,12 @@
       "econ-forecasts"
     ],
     "financials": [
-      "ai-financials"
+      "ai-financials",
+      "benchmark-run-costs"
     ],
     "labs": [
       "ai-financials",
+      "benchmark-run-costs",
       "capability-indices",
       "eci-frontier",
       "lab-rd-metrics",
@@ -49,22 +51,21 @@
   "datasets": [
     {
       "id": "ai-financials",
-      "title": "AI Lab Revenue, Hyperscaler Capex, Valuations & Inference Cost Index",
-      "short_title": "AI Financials & Inference Costs",
-      "metric": "Frontier lab ARR ($B), quarterly hyperscaler capex ($B), post-money valuations ($B), AI topline investment vs revenue, and model benchmark inference cost index",
-      "unit": "USD billions ($B) & relative cost index",
+      "title": "AI Lab Revenue, Hyperscaler Capex & Valuations",
+      "short_title": "AI Financials",
+      "metric": "Frontier lab ARR ($B), quarterly hyperscaler capex ($B), post-money valuations ($B), and AI topline investment vs revenue",
+      "unit": "USD billions ($B)",
       "cadence": "quarterly / event-driven",
-      "coverage": "2021-05 to 2026-12 (revenue, capex, valuations, topline, 217-model inference cost index)",
+      "coverage": "2021-05 to 2026-12 (revenue, capex, valuations, topline)",
       "as_of": "2026-12-13",
-      "source_name": "METR tom-dashboard (SEC filings & press disclosures) & tecunningham/eci-benchmark-logodds",
+      "source_name": "METR tom-dashboard (SEC filings & press disclosures)",
       "source_url": "https://metr.github.io/tom-dashboard/#finances",
-      "citation": "Compiled from METR tom-dashboard (updated 3 Dec 2026: OpenAI, Anthropic, xAI disclosures; SEC 10-Q/10-K filings for Amazon, Alphabet, Microsoft, Meta, Oracle; Nvidia data center revenue; US Census data-center construction) and Cunningham (2026-12-04) eci-benchmark-logodds cost_time.json.",
+      "citation": "Compiled from METR tom-dashboard (updated 3 Dec 2026: OpenAI, Anthropic, xAI disclosures; SEC 10-Q/10-K filings for Amazon, Alphabet, Microsoft, Meta, Oracle; Nvidia data center revenue; US Census data-center construction).",
       "license": "Public research compilation",
-      "method": "Deterministic offline extraction from archived JSONs. Excludes fitted trend overlays so all trend/growth calculations are performed transparently from primary observations. Inference cost index fits a log-linear model across 659 model-benchmark cost pairs (15 benchmarks, R²=0.952).",
+      "method": "Deterministic offline extraction from archived JSONs. Excludes fitted trend overlays so all trend/growth calculations are performed transparently from primary observations.",
       "limitations": [
         "Private lab ARR and post-money valuations rely on press and investor disclosures (tagged is_estimate=true where uncertain or secondary).",
-        "Hyperscaler capex reflects total company capital expenditure (dominated by, but not exclusively, AI data centers).",
-        "Benchmark inference cost index measures full benchmark-run cost including reasoning tokens, not raw per-token list price alone."
+        "Hyperscaler capex reflects total company capital expenditure (dominated by, but not exclusively, AI data centers)."
       ],
       "dashboards": [
         "financials",
@@ -130,20 +131,6 @@
           ],
           "rows": 104,
           "bytes": 5175
-        },
-        {
-          "path": "inference_costs.csv",
-          "role": "auxiliary",
-          "description": "Model-level benchmark inference cost index across 217 models from eci-benchmark-logodds.",
-          "columns": [
-            "model",
-            "lab",
-            "date",
-            "cost_index",
-            "n_benchmarks"
-          ],
-          "rows": 217,
-          "bytes": 9437
         }
       ],
       "pipeline": {
@@ -167,14 +154,6 @@
             "content_type": ""
           },
           {
-            "filename": "cost_time.json",
-            "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/cost_time.json",
-            "retrieved_at": "",
-            "bytes": 106468,
-            "sha256_short": "3f78b94d09f6",
-            "content_type": ""
-          },
-          {
             "filename": "revenue.json",
             "url": "https://metr.github.io/tom-dashboard/data/charts/revenue.json",
             "retrieved_at": "",
@@ -194,8 +173,8 @@
         "audit_artifacts": []
       },
       "description": [
-        "Tracks five core financial indicators for the AI ecosystem: annualized revenue run-rates (ARR) for OpenAI and Anthropic, quarterly cash capital expenditure across the five major hyperscalers (Amazon, Alphabet, Microsoft, Meta, Oracle), macro AI investment versus revenue series (Big-4 capex, Nvidia data-center revenue, U.S. Census data-center construction), post-money private valuations for OpenAI, Anthropic, and xAI, and a cross-benchmark inference cost index across frontier models.",
-        "Revenue, capex, topline, and valuation tables are compiled from SEC filings (10-Q/10-K/S-1), press disclosures, U.S. Census construction releases, and Epoch AI transaction records, archived locally from METR's tom-dashboard JSON exports. The inference cost series fits a log-additive model of API benchmark-run cost across 15 benchmarks from tecunningham/eci-benchmark-logodds.",
+        "Tracks four core financial indicators for the AI ecosystem: annualized revenue run-rates (ARR) for OpenAI and Anthropic, quarterly cash capital expenditure across the five major hyperscalers (Amazon, Alphabet, Microsoft, Meta, Oracle), macro AI investment versus revenue series (Big-4 capex, Nvidia data-center revenue, U.S. Census data-center construction), and post-money private valuations for OpenAI, Anthropic, and xAI.",
+        "Revenue, capex, topline, and valuation tables are compiled from SEC filings (10-Q/10-K/S-1), press disclosures, U.S. Census construction releases, and Epoch AI transaction records, archived locally from METR's tom-dashboard JSON exports. The model inference cost index shown on the Financials and Labs pages is not part of this dataset: it is read from /datasets/benchmark-run-costs/, which fits it from Epoch AI's benchmark files.",
         "All series retain raw reported observations without pre-fitted trend overlays so Panelbeater computes growth rates transparently. Users should note that hyperscaler capex reflects total firmwide capital spending (including non-AI logistics or cloud infrastructure), lab ARR represents annualized recent-month run-rates rather than booked GAAP revenue, and private valuations come from heterogeneous primary, secondary, and IPO transactions."
       ],
       "source_quotes": [
@@ -791,10 +770,9 @@
       "as_of": "2026-12-17",
       "source_name": "Epoch AI",
       "source_url": "https://epoch.ai/benchmarks",
-      "upstream_repo": "https://github.com/tecunningham/eci-benchmark-logodds",
       "citation": "Epoch AI (2026). 'Capabilities & benchmarking'. Retrieved from https://epoch.ai/benchmarks (benchmark_data.zip; 2026-12-17).",
       "license": "CC BY 4.0 (Epoch AI benchmark data)",
-      "method": "Downloaded https://epoch.ai/data/benchmark_data.zip on 2026-12-17 and extracted, unmodified, the 18 benchmark files that report a cost, token or step column, plus model_metadata.csv, benchmark_metadata.csv and epoch_capabilities_index/eci_scores.csv. build.py (stdlib only) keeps every run with a release date and at least one positive measure and writes runs.csv; column names are carried verbatim into benchmarks.csv. The cost index fits log10(cost) = model effect + benchmark effect by least squares over 712 (model, benchmark) pairs, using the cost of each model's best-scoring run on each benchmark, and reports 10^(model effect + mean benchmark effect). Ported from scripts/cost_time.py in the ECI Explorer repository, with CritPt v2 and MazeBench added.",
+      "method": "Downloaded https://epoch.ai/data/benchmark_data.zip on 2026-12-17 and extracted, unmodified, the 18 benchmark files that report a cost, token or step column, plus model_metadata.csv, benchmark_metadata.csv and epoch_capabilities_index/eci_scores.csv. build.py (stdlib only) keeps every run with a release date and at least one positive measure and writes runs.csv; column names are carried verbatim into benchmarks.csv. The cost index fits log10(cost) = model effect + benchmark effect by least squares over 712 (model, benchmark) pairs, using the cost of each model's best-scoring run on each benchmark, and reports 10^(model effect + mean benchmark effect).",
       "limitations": [
         "A cost is what that benchmark's runner paid: list price × tokens used, with their harness and reasoning setting, at prices on the day. It is not a price per token, and later price cuts are not applied.",
         "Units differ between benchmarks (per task, per run, or for the whole benchmark), and token columns mix total and output-only counts, so levels compare within a benchmark only.",
@@ -868,7 +846,9 @@
         }
       ],
       "dashboards": [
-        "benchmarks"
+        "benchmarks",
+        "financials",
+        "labs"
       ],
       "pipeline": {
         "build_script": "build.py",

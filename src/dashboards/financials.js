@@ -2,7 +2,7 @@
  * Financials Dashboard (#financials/overview).
  * Frontier lab ARR, hyperscaler capex, AI topline investment vs revenue,
  * post-money valuations, and benchmark inference cost frontier.
- * Zero hardcoded observations: loads /datasets/ai-financials/ & /datasets/eci-frontier/.
+ * Zero hardcoded observations: loads /datasets/ai-financials/, /datasets/benchmark-run-costs/ & /datasets/eci-frontier/.
  */
 
 import * as Plot from "@observablehq/plot";
@@ -21,6 +21,8 @@ import { navigate, replaceParams } from "../router.js";
 import { getLabColor, getPlotTheme, normalizeLab, plotStyle } from "../theme.js";
 
 const DATASET_ID = "ai-financials";
+// The inference cost index is read straight from the dataset that fits it from Epoch AI's benchmark files.
+const COST_DATASET_ID = "benchmark-run-costs";
 
 const SERIES_COLORS = Object.freeze({
   OpenAI: "#10a37f",
@@ -65,20 +67,22 @@ function canonModel(name) {
 let cachedFin = null;
 async function loadFinData() {
   if (cachedFin) return cachedFin;
-  const [meta, revenue, capex, valuations, topline, rawCosts, eciModels] = await Promise.all([
+  const [meta, revenue, capex, valuations, topline, costMeta, rawCosts, fitRows, eciModels] = await Promise.all([
     getMeta(DATASET_ID),
     loadCsv(DATASET_ID, "revenue.csv", parseTs),
     loadCsv(DATASET_ID, "capex.csv", parseTs),
     loadCsv(DATASET_ID, "valuations.csv", parseTs),
     loadCsv(DATASET_ID, "topline.csv", parseTs),
-    loadCsv(DATASET_ID, "inference_costs.csv", (r) => ({
+    getMeta(COST_DATASET_ID),
+    loadCsv(COST_DATASET_ID, "cost_index.csv", (r) => ({
       model: r.model,
       lab: normalizeLab(r.lab),
       date: new Date(r.date + "T00:00:00Z"),
       dateStr: r.date,
       cost: Number(r.cost_index),
-      nBench: Number(r.n_benchmarks || 1),
+      nBench: Number(r.benchmarks || 1),
     })),
+    loadCsv(COST_DATASET_ID, "cost_index_fit.csv"),
     loadCsv("eci-frontier", "models.csv", (r) => ({
       model: r.model,
       eci: Number(r.eci),
@@ -91,7 +95,8 @@ async function loadFinData() {
     return { ...c, eci: eciMap.has(k) ? eciMap.get(k) : null };
   });
 
-  cachedFin = { meta, revenue, capex, valuations, topline, costs };
+  const costFit = Object.fromEntries(fitRows.map((r) => [r.stat, Number(r.value)]));
+  cachedFin = { meta, revenue, capex, valuations, topline, costs, costMeta, costFit };
   return cachedFin;
 }
 
@@ -107,7 +112,7 @@ function fmtUsdB(v) {
    TAB 1: OVERVIEW (FACET VIEW)
    ========================================================================== */
 async function renderOverview(container) {
-  const { meta, revenue, capex, valuations, topline, costs } = await loadFinData();
+  const { meta, revenue, capex, valuations, topline, costs, costFit } = await loadFinData();
 
   const revMain = revenue.filter((r) => ["OpenAI", "Anthropic", "OpenAI + Anthropic"].includes(r.series));
   const latestRev = [...revMain].filter((r) => r.series === "OpenAI + Anthropic").pop();
@@ -257,9 +262,9 @@ async function renderOverview(container) {
     renderFacetCard({
       title: "Inference cost frontier (benchmark index)",
       subtitle: `Relative benchmark-run cost across ${costs.length} models (log)`,
-      badge: "R²=0.95 (15 benches)",
+      badge: `R²=${costFit.r2.toFixed(2)} (${costFit.benchmarks} benches)`,
       badgeTone: "live",
-      footerLeft: "inference_costs.csv",
+      footerLeft: "benchmark-run-costs/cost_index.csv",
       footerRight: "Zoom →",
       onClick: () => navigate("financials", "inference-costs"),
       renderPlot: (width) => {
@@ -648,7 +653,7 @@ async function renderValuationsTab(container, params) {
    TAB 5: INFERENCE COSTS
    ========================================================================== */
 async function renderInferenceCostsTab(container, params) {
-  const { meta, costs } = await loadFinData();
+  const { costMeta, costs, costFit } = await loadFinData();
   const state = {
     xMode: params.x === "time" ? "time" : "eci",
     minEci: ["0", "125", "135", "145"].includes(params.eci) ? Number(params.eci) : 135,
@@ -666,10 +671,10 @@ async function renderInferenceCostsTab(container, params) {
   const zoom = renderZoomFrame({
     title: "Benchmark Inference Cost Index vs Capability (ECI) and Time",
     subtitle:
-      "Log-linear benchmark-run cost index fitted across 659 model-benchmark pairs (15 benchmarks, R² = 0.952; includes reasoning token overhead). Switch to Release Date to track the declining cost floor for models above a fixed ECI capability threshold.",
-    datasetId: DATASET_ID,
-    primaryFile: "inference_costs.csv",
-    meta,
+      `Log-linear benchmark-run cost index fitted from the cost columns of Epoch AI's benchmark files across ${costFit.pairs} model-benchmark pairs (${costFit.benchmarks} benchmarks, R² = ${costFit.r2}; includes reasoning token overhead). Switch to Release Date to track the declining cost floor for models above a fixed ECI capability threshold.`,
+    datasetId: COST_DATASET_ID,
+    primaryFile: "cost_index.csv",
+    meta: costMeta,
     legendNode: legend,
     backAction: { label: "Overview", onClick: () => navigate("financials", "overview") },
     controls: [

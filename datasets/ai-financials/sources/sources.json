@@ -18,14 +18,6 @@
       "notes": "Archived primary source (capex.json)"
     },
     {
-      "filename": "cost_time.json",
-      "url": "https://raw.githubusercontent.com/tecunningham/eci-benchmark-logodds/main/data/cost_time.json",
-      "fetched_at": "2026-12-13T17:56:23Z",
-      "bytes": 106468,
-      "sha256": "3f78b94d09f6743154bff45b2be6b0cc32397ce86b90e3ef1fff493eb28d1715",
-      "notes": "Archived primary source (cost_time.json)"
-    },
-    {
       "filename": "revenue.json",
       "url": "https://metr.github.io/tom-dashboard/data/charts/revenue.json",
       "fetched_at": "2026-12-13T17:56:23Z",

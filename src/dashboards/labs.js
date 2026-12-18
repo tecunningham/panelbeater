@@ -415,7 +415,7 @@ function makeLabTabRenderer(labName) {
         date: new Date(r.date + "T00:00:00Z"),
         val: Number(r.value_usd_b),
       })),
-      loadCsv("ai-financials", "inference_costs.csv", (r) => ({
+      loadCsv("benchmark-run-costs", "cost_index.csv", (r) => ({
         model: r.model,
         lab: normalizeLab(r.lab),
         date: new Date(r.date + "T00:00:00Z"),
@@ -914,7 +914,7 @@ function makeLabTabRenderer(labName) {
           subtitle: `${labCosts.length} models in relative benchmark-run cost index (log)`,
           badge: `${labCosts.length} models`,
           badgeTone: labCosts.length ? "live" : "",
-          footerLeft: "ai-financials",
+          footerLeft: "benchmark-run-costs",
           footerRight: "Cost frontier →",
           onClick: () => navigate("financials", "inference-costs"),
           renderPlot: (width) =>
@@ -1021,7 +1021,7 @@ function makeLabTabRenderer(labName) {
           subtitle: `${labCosts.length} models · relative benchmark-run cost (log)`,
           badge: labCosts.length ? `${labCosts.length} models` : "no public ARR",
           badgeTone: labCosts.length ? "live" : "",
-          footerLeft: "ai-financials",
+          footerLeft: "benchmark-run-costs",
           footerRight: "Costs →",
           onClick: () => navigate("financials", "inference-costs"),
           renderPlot: (width) =>
