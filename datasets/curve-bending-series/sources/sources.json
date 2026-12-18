@@ -284,8 +284,8 @@
       "filename": "algorithms-miplib/miplib-solution-releases.csv",
       "url": "https://miplib.zib.de/news.html",
       "retrieved_at": "2026-12-07T00:00:00Z",
-      "sha256": "a94ec0879f94de506b7d9e7afe89224dc0f45699416168844a7ec7b0942bfe53",
-      "bytes": 1755,
+      "sha256": "73d1d0a9801078fce062ed9f101578031318822a8c27861582ddd6117263ca9d",
+      "bytes": 2165,
       "content_type": "text/csv",
       "notes": "Ledger built from the publisher by algorithms-miplib/fetch.py; data through 2026-12-07. Not a verbatim upstream file, so an online hash comparison against the URL will differ."
     },

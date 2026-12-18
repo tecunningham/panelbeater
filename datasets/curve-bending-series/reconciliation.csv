@@ -15,7 +15,7 @@ math-sums-autoconvolution,derived,2,2,2,2,2,0,0,0,0,1.17308,1.17308
 matrix-omega,derived,1,1,13,13,13,0,0,0,0,2.37118,2.37118
 math-alphaevolve-records,derived,1,1,11,11,11,0,0,1,0.0454545,23,22
 math-optimization-constants,derived,1,1,75,75,75,0,0,193,0.5,1159,966
-algorithms-miplib,derived,1,1,30,30,30,0,0,5,0.00692521,828,823
+algorithms-miplib,derived,2,1,26,26,26,0,0,0,0,172,172
 algorithms-gurobi,derived,1,1,6,5,5,1,0,0.105483,0.0755467,1.89221,1.39627
 algorithms-enwik9,derived,1,1,8,8,8,0,0,0,0,100.425,100.425
 algorithms-cifar10,derived,1,1,18,12,7,11,5,0.09,0.00908174,1.828,1.828
