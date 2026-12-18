@@ -20,13 +20,13 @@
       "notes": "Derived by fetch.py: CISA KEV entries added through 2026-12-06, each joined to its NVD CVSS base severity."
     },
     {
-      "filename": "nvd-microsoft-severity-by-month.csv",
-      "url": "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-<1999..2026>.json.xz",
-      "retrieved_at": "2026-12-17T22:25:06Z",
-      "sha256": "e75e7ac3cbfee29bae242a6cce3e462a2c50fa8c1ef4ef25e8f6aadf23102418",
-      "bytes": 4170,
+      "filename": "msrc-severity-by-month.csv",
+      "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+      "retrieved_at": "2026-12-18T15:40:00Z",
+      "sha256": "eff0cda6213c8ce22fa38f14b817dd2cee78090b30da4cad7765c384088d660d",
+      "bytes": 7365,
       "content_type": "text/csv",
-      "notes": "Derived by fetch.py: NVD records with sourceIdentifier secure@microsoft.com by publication month and CVSS base severity, 2021-01-01..2026-12-06."
+      "notes": "Derived by collect_msrc_severity.js in a browser: Microsoft-issued CVEs from the 131 monthly CVRF documents released by 2026-12-06, by month of earliest revision and most severe Threats type-3 (Severity) rating. Raw documents not archived."
     },
     {
       "filename": "nvd-severity-by-quarter.csv",

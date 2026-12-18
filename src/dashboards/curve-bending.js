@@ -2441,7 +2441,7 @@ async function renderCyberTab(container, params) {
               { style: { fontSize: "12px", color: "var(--muted)" } },
               tabSev === "all"
                 ? "Flow = new entries per quarter (per month for Microsoft); a hollow final point is a period still in progress."
-                : `${sevLevelName(tabSev)} only. Rating schemes differ by ledger (see each card); Microsoft is an NVD-based proxy from 2021.`
+                : `${sevLevelName(tabSev)} only. Rating schemes differ by ledger (see each card); Microsoft's Important is shown as High.`
             )
       );
       const makeDisc = (slug) => {

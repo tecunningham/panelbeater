@@ -3407,8 +3407,8 @@
         ],
         "cyber-microsoft": [
           {
-            "name": "NVD records assigned by Microsoft (via fkie-cad/nvd-json-data-feeds)",
-            "url": "https://github.com/fkie-cad/nvd-json-data-feeds"
+            "name": "Microsoft Security Update Guide (MSRC CVRF API)",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates"
           }
         ],
         "cyber-firefox": [
@@ -3430,12 +3430,12 @@
           }
         ]
       },
-      "citation": "NIST National Vulnerability Database; CISA Known Exploited Vulnerabilities catalogue; OSV OSS-Fuzz; Mozilla Foundation Security Advisories; OpenSSL release-metadata; curl vuln.json (all retrieved December 2026).",
+      "citation": "NIST National Vulnerability Database; Microsoft Security Update Guide; CISA Known Exploited Vulnerabilities catalogue; OSV OSS-Fuzz; Mozilla Foundation Security Advisories; OpenSSL release-metadata; curl vuln.json (all retrieved December 2026).",
       "license": "Public security advisories and US-government public-domain data; see each upstream.",
-      "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and copies the per-CVE Firefox and OpenSSL ledgers from datasets/curve-bending-series/sources/ (built there from Mozilla's advisories and OpenSSL's release metadata); build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Unknown -> Unrated).",
+      "method": "fetch.py (online) reduces the NVD yearly feeds, the KEV catalogue and the OSV OSS-Fuzz archive to count tables in sources/ and copies the per-CVE Firefox and OpenSSL ledgers from datasets/curve-bending-series/sources/ (built there from Mozilla's advisories and OpenSSL's release metadata); build.py (offline) counts each ledger by period and severity level on a dense grid. NVD severity is the CVSS base severity (v3.1, else v3.0, v4.0, v2; NVD's own assessment before a CNA's). Microsoft's own ratings come from the MSRC CVRF API, read in a browser by collect_msrc_severity.js with the counting rule of the cumulative Microsoft series (annual totals match that ledger exactly for 2016-2025). Levels are normalised to Critical/High/Medium/Low/Unrated (Moderate -> Medium, Microsoft's Important -> High, Unknown -> Unrated).",
       "description": [
         "Splits the seven Cyber-tab vulnerability ledgers by severity level so their timelines can be compared at each level, in both cumulative and per-period form.",
-        "Three ledgers use CVSS base-severity bands taken from NVD (NVD itself, CISA KEV entries joined to NVD, and CVEs assigned by Microsoft); three use the maintainer's own rating (Mozilla impact, OpenSSL severity, curl severity); OSS-Fuzz uses ClusterFuzz's automatic crash-type rating.",
+        "Two ledgers use CVSS base-severity bands taken from NVD (NVD itself and CISA KEV entries joined to NVD); four use the vendor's or maintainer's own rating (Microsoft maximum severity, Mozilla impact, OpenSSL severity, curl severity); OSS-Fuzz uses ClusterFuzz's automatic crash-type rating.",
         "The rating schemes are not commensurable across ledgers, and severity ratings shift with scoring practice: NVD scores CVEs with a lag, so the most recent quarters carry more Unrated records."
       ],
       "source_quotes": [
@@ -3450,7 +3450,7 @@
       "limitations": [
         "Severity schemes differ by ledger (CVSS bands, vendor ratings, automatic crash-type ratings); compare levels within a ledger, not across ledgers.",
         "NVD scores with a lag: recent quarters have more Unrated CVEs, which understates recent Critical/High/Medium/Low counts.",
-        "Microsoft is a proxy: CVSS bands of NVD records assigned by Microsoft, from 2021, rather than MSRC's own Critical/Important rating or the MSRC ledger count.",
+        "Microsoft rates a CVE separately for each affected product; the most severe of those ratings is kept, and Important is shown as High. The monthly documents were read through a browser and only the count table is archived.",
         "OpenSSL recorded no severity before 2014; OSS-Fuzz has no Critical level and its rating is automatic.",
         "NVD, KEV and OSS-Fuzz originals are too large to vendor; sources/ holds count tables derived by fetch.py.",
         "The final period of each ledger is partial (snapshot 2026-12-06; curl 2026-12-09)."
@@ -3468,8 +3468,8 @@
             "severity",
             "count"
           ],
-          "rows": 1887,
-          "bytes": 84419
+          "rows": 2187,
+          "bytes": 98149
         },
         {
           "path": "series.csv",
@@ -3488,7 +3488,7 @@
             "note"
           ],
           "rows": 7,
-          "bytes": 2446
+          "bytes": 2501
         }
       ],
       "dashboards": [
@@ -3515,11 +3515,11 @@
             "content_type": "text/csv"
           },
           {
-            "filename": "nvd-microsoft-severity-by-month.csv",
-            "url": "https://github.com/fkie-cad/nvd-json-data-feeds/releases/latest/download/CVE-<1999..2026>.json.xz",
-            "retrieved_at": "2026-12-17T22:25:06Z",
-            "bytes": 4170,
-            "sha256_short": "e75e7ac3cbfe",
+            "filename": "msrc-severity-by-month.csv",
+            "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
+            "retrieved_at": "2026-12-18T15:40:00Z",
+            "bytes": 7365,
+            "sha256_short": "eff0cda6213c",
             "content_type": "text/csv"
           },
           {
