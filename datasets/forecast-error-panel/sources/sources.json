@@ -50,11 +50,11 @@
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {
-   "filename": "../../operational-forecasts/acquisition/other/flusight/data/flusight_monthly_summary.csv",
-   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/other/flusight/data/flusight_monthly_summary.csv",
-   "retrieved_at": "2026-12-14T21:00:00Z",
-   "sha256": "c018b0021aabe2e0c9f3e337b419df596925da3a367f718d8a905809b3b1a593",
-   "bytes": 10854,
+   "filename": "../../operational-forecasts/acquisition/other/flusight/data/flusight_state_season_summary.csv",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/other/flusight/data/flusight_state_season_summary.csv",
+   "retrieved_at": "2026-12-18T14:00:00Z",
+   "sha256": "2b04d30ea61c9b81a5c8434d04029e1e8a01950cbdf8dbb385bb698a5b1e9a14",
+   "bytes": 2385,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {
