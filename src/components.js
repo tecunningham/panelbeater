@@ -881,3 +881,46 @@ export function renderInclusionBox({ criteria, links = [], label = "Inclusion cr
     )
   );
 }
+
+/**
+ * Keep hover tooltips to one per chart, site-wide.
+ *
+ * Many charts give each series its own `tip: true`, and Observable Plot then
+ * runs one pointer per series, so several tooltips can open at once and cover
+ * each other. After every pointer move this keeps only the tooltip whose data
+ * point is nearest the cursor and hides the rest. Call once at startup.
+ */
+export function installSingleTooltip(root = document) {
+  let last = null;
+  const prune = () => {
+    if (!last) return;
+    const { svg, x, y } = last;
+    if (!svg.isConnected) return;
+    const tips = Array.from(svg.querySelectorAll('g[aria-label="tip"] > g'));
+    let best = null;
+    let bestDist = Infinity;
+    for (const g of tips) {
+      g.style.display = "";
+      const m = g.getScreenCTM();
+      if (!m) continue;
+      const d = (m.e - x) ** 2 + (m.f - y) ** 2;
+      if (d < bestDist) {
+        bestDist = d;
+        best = g;
+      }
+    }
+    if (tips.length > 1) for (const g of tips) if (g !== best) g.style.display = "none";
+  };
+  const onPointer = (event) => {
+    const svg = event.target instanceof Element ? event.target.closest("svg") : null;
+    if (!svg) return;
+    last = { svg, x: event.clientX, y: event.clientY };
+    // Plot draws most tooltips in its own pointer handler, which has already
+    // run by the time the event bubbles here; faceted charts draw a frame later.
+    prune();
+    requestAnimationFrame(prune);
+  };
+  root.addEventListener("pointermove", onPointer);
+  root.addEventListener("pointerenter", onPointer, true);
+  root.addEventListener("pointerdown", onPointer);
+}
