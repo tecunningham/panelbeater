@@ -32,7 +32,6 @@ import {
 const ECI_MEDIAN_SLOPE = 0.116811; // logits per ECI point (from Epoch AI ECI fit)
 const ECI_MID = 135; // ECI value aligned with 50% (0 logits)
 const eciToLogit = (e) => (e - ECI_MID) * ECI_MEDIAN_SLOPE;
-const logitToEci = (z) => ECI_MID + z / ECI_MEDIAN_SLOPE;
 
 const INDEX_META = Object.freeze({
   ECI:  { label: "ECI (Epoch)",      color: "#1d2433", darkColor: "#f3f4f6", nativeUnit: "ECI pts" },
@@ -153,7 +152,7 @@ async function renderEciTab(container, params) {
       lab: state.lab === "All" ? "" : state.lab,
       bench: state.bench || "",
       mode: state.singleOnly ? "benchmark" : "",
-      scale: state.singleOnly && state.scale !== "logodds" ? state.scale : "",
+      scale: state.scale !== "logodds" ? state.scale : "",
       from: state.from === "2023" ? "" : state.from,
       ci: state.showBand ? "" : "0",
       areas: areasParam,
@@ -208,7 +207,7 @@ async function renderEciTab(container, params) {
   };
   rebuildLegend();
 
-  const scaleWrap = el("span", { style: { display: state.singleOnly ? "inline-flex" : "none" } });
+  const scaleWrap = el("span", { style: { display: "inline-flex" } });
   scaleWrap.appendChild(
     segmentedControl(
       "Y-axis",
@@ -239,7 +238,6 @@ async function renderEciTab(container, params) {
         state.bench = v;
         if (!v) {
           state.singleOnly = false;
-          scaleWrap.style.display = "none";
         }
         syncUrl();
         redrawFn();
@@ -266,7 +264,6 @@ async function renderEciTab(container, params) {
     }),
     checkboxControl("Isolate single benchmark", state.singleOnly, (v) => {
       state.singleOnly = v && Boolean(state.bench);
-      scaleWrap.style.display = state.singleOnly ? "inline-flex" : "none";
       syncUrl();
       redrawFn();
     }),
@@ -274,15 +271,15 @@ async function renderEciTab(container, params) {
   ];
 
   const zoom = renderZoomFrame({
-    title: "ECI & Individual Benchmarks (Log-Odds)",
+    title: "ECI & Individual Benchmarks",
     subtitle:
-      "Individual benchmark lines across frontier record-setting models plotted on a percentage-labeled log-odds axis (left), alongside the bold slope-matched aggregate ECI frontier (right, 0.117 logits/ECI pt). Click a domain pill to isolate an area; select a benchmark to highlight.",
+      "Individual benchmark lines across frontier record-setting models plotted on a percentage-labeled log-odds axis (left), alongside the bold slope-matched aggregate ECI frontier (right, 0.117 logits/ECI pt). Switch Y-axis to “Linear %” for raw percentages; the ECI line then uses its own linear right-hand axis, no longer slope-matched to the scores. Click a domain pill to isolate an area; select a benchmark to highlight.",
     datasetId: "eci-frontier",
     primaryFile: "models.csv",
     meta,
     controls,
     legendNode: legendWrap,
-    footnote: "Slope-matched: 10 ECI pts = 1.17 logits",
+    footnote: "Log-odds view is slope-matched: 10 ECI pts = 1.17 logits",
     renderPlot: (width) => {
       const theme = getPlotTheme();
       const minDate = state.from === "2023" ? new Date("2023-03-01T00:00:00Z") : new Date(`${state.from}-01-01T00:00:00Z`);
@@ -313,7 +310,9 @@ async function renderEciTab(container, params) {
           marks: [
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
             Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.4 }),
-            state.scale === "logodds" ? Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "3,3", strokeOpacity: 0.5 }) : null,
+            state.scale === "logodds"
+              ? Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "3,3", strokeOpacity: 0.5 })
+              : Plot.ruleY([0], { stroke: theme.ink, strokeOpacity: 0.6, strokeWidth: 1.1 }),
             Plot.line(bFront, { x: "date", y: "yVal", stroke: theme.ink, strokeWidth: 2, curve: "step-after" }),
             Plot.dot(bRows, {
               x: "date",
@@ -330,6 +329,7 @@ async function renderEciTab(container, params) {
       }
 
       // Default ECI Log-Odds Overlay: individual benchmark lines + bold aggregate ECI
+      const linear = state.scale === "pct";
       const poolModels = models.filter((m) => m.date >= minDate && (state.lab === "All" || m.lab === state.lab));
       const frontier = computeFrontier(poolModels, "eci");
       const globalFrontier = state.lab !== "All" ? computeFrontier(models.filter((m) => m.date >= minDate), "eci") : null;
@@ -339,7 +339,7 @@ async function renderEciTab(container, params) {
         .filter((s) => frontierNames.has(s.model) && state.activeAreas.has(s.area))
         .map((s) => ({
           ...s,
-          yLogit: logit(s.score, 0.01),
+          yLogit: linear ? s.score * 100 : logit(s.score, 0.01),
           isHL: state.bench && s.benchmark === state.bench,
         }))
         .sort((a, b) => a.date - b.date);
@@ -347,26 +347,38 @@ async function renderEciTab(container, params) {
       const bgPts = state.bench ? benchPts.filter((d) => !d.isHL) : benchPts;
       const hlPts = state.bench ? benchPts.filter((d) => d.isHL) : [];
 
-      const yDomain = [-4.8, 5.0];
       const eciTicks = [100, 110, 120, 130, 140, 150, 160, 170, 175];
       const eciColor = state.lab === "All" ? theme.ink : getLabColor(state.lab);
 
+      // Log-odds view: ECI is slope-matched to the benchmark logits. Linear view: benchmarks are raw
+      // percentages on 0-100 and ECI gets its own linear right-hand axis spanning the plotted range.
+      const shownEci = [...frontier, ...(globalFrontier || [])];
+      // a few models have no interval (blank eci_lo / eci_hi parse as 0): fall back to the point value
+      const eLo = Math.floor(Math.min(...shownEci.map((d) => (d.eci_lo > 0 ? d.eci_lo : d.eci)), 160) / 10) * 10;
+      const eHi = Math.max(eLo + 20, Math.ceil(Math.max(...shownEci.map((d) => (d.eci_hi > 0 ? d.eci_hi : d.eci))) / 10) * 10);
+      const eciY = linear ? (e) => ((e - eLo) / (eHi - eLo)) * 100 : eciToLogit;
+      const yDomain = linear ? [0, 100] : [-4.8, 5.0];
+      const leftTicks = linear ? [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100] : logitTicks(false, -4.7, 4.7);
+      const rightTicks = linear ? eciTicks.filter((e) => e >= eLo && e <= eHi) : eciTicks;
+
       const marks = [
-        Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65, ticks: logitTicks(false, -4.7, 4.7) }),
+        Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.65, ticks: leftTicks }),
         Plot.gridX({ stroke: theme.grid, strokeOpacity: 0.4 }),
-        Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "2,3", strokeOpacity: 0.45 }),
+        linear
+          ? Plot.ruleY([0], { stroke: theme.ink, strokeOpacity: 0.6, strokeWidth: 1.1 })
+          : Plot.ruleY([0], { stroke: theme.muted, strokeDasharray: "2,3", strokeOpacity: 0.45 }),
         Plot.axisY({
           anchor: "left",
-          ticks: logitTicks(false, -4.7, 4.7),
-          tickFormat: fmtLogitPct,
-          label: "Benchmark score (log-odds scale)",
+          ticks: leftTicks,
+          tickFormat: linear ? (v) => `${v}%` : fmtLogitPct,
+          label: linear ? "Benchmark score (%)" : "Benchmark score (log-odds scale)",
           labelAnchor: "center",
         }),
         Plot.axisY({
           anchor: "right",
-          ticks: eciTicks.map(eciToLogit),
-          tickFormat: (z) => String(Math.round(logitToEci(z))),
-          label: "Aggregate ECI",
+          ticks: rightTicks.map(eciY),
+          tickFormat: (_, i) => String(rightTicks[i]),
+          label: linear ? "Aggregate ECI (own linear axis)" : "Aggregate ECI",
           labelAnchor: "center",
         }),
       ];
@@ -419,7 +431,7 @@ async function renderEciTab(container, params) {
         marks.push(
           Plot.line(globalFrontier, {
             x: "date",
-            y: (d) => eciToLogit(d.eci),
+            y: (d) => eciY(d.eci),
             stroke: theme.muted,
             strokeDasharray: "4,4",
             strokeWidth: 1.6,
@@ -432,8 +444,8 @@ async function renderEciTab(container, params) {
         marks.push(
           Plot.areaY(frontier, {
             x: "date",
-            y1: (d) => eciToLogit(d.eci_lo),
-            y2: (d) => eciToLogit(d.eci_hi),
+            y1: (d) => eciY(d.eci_lo),
+            y2: (d) => eciY(d.eci_hi),
             fill: eciColor,
             fillOpacity: 0.11,
           })
@@ -444,13 +456,13 @@ async function renderEciTab(container, params) {
       marks.push(
         Plot.line(frontier, {
           x: "date",
-          y: (d) => eciToLogit(d.eci),
+          y: (d) => eciY(d.eci),
           stroke: eciColor,
           strokeWidth: 3.3,
         }),
         Plot.dot(frontier, {
           x: "date",
-          y: (d) => eciToLogit(d.eci),
+          y: (d) => eciY(d.eci),
           fill: (d) => getLabColor(d.lab),
           stroke: theme.bg,
           strokeWidth: 1.3,
