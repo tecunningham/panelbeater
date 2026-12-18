@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+    <meta charset="utf-8">
+    <title>Updates – CVRPLib</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="DC.title" content="CVRPLib: VRP Instance Library and BKS Challenge">
+    <meta name="DC.creator" content="Rafael Martinelli">
+    <meta name="DC.creator" content="Eduardo Queiroga">
+    <meta name="DC.creator" content="Anand Subramanian">
+    <meta name="DC.creator" content="Eduardo Uchoa">
+    <meta name="DC.contributor" content="Galgos / DI / PUC-Rio">
+    <meta name="DC.publisher" content="Galgos / DI / PUC-Rio">
+    <meta name="DC.date" content="2025-11-12">
+    <meta name="DC.date.modified" content="2025-12-12">
+    <meta name="DC.type" content="InteractiveResource">
+    <meta name="DC.format" content="text/html">
+    <meta name="DC.identifier" content="https://galgos.inf.puc-rio.br/cvrplib/index.php/">
+    <meta name="DC.language" content="en">
+    <meta name="DC.subject" content="Vehicle Routing Problem">
+    <meta name="DC.subject" content="CVRP Instances">
+    <meta name="DC.subject" content="Benchmark Library">
+    <meta name="DC.description" content="CVRPLib is a resource library for vehicle routing problems instances and solutions, including challenges and tools for exploring, validating, and submitting results.">
+    <meta name="DC.coverage.temporal" content="2025-11-12/2025-12-12">
+    <meta name="DC.rights" content="All rights reserved.">
+
+    <link rel="icon" href="/cvrplib/assets/images/truck-8dbFYYH.svg" type="image/svg+xml">
+
+    <script src="/cvrplib/assets/scripts/theme-init-hcip9aG.js"></script>
+            <link rel="stylesheet" href="/cvrplib/assets/styles/app-beojjJr.css">
+        <link rel="stylesheet" href="/cvrplib/assets/styles/toast-ijq8pW8.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1/font/bootstrap-icons.css">
+    </head>
+<body class="d-flex flex-column min-vh-100">
+
+    <div class="bg-body-secondary border-bottom">
+        <div class="container pt-2">
+            <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                <a href="/cvrplib/index.php/en" class="text-decoration-none">
+                    <div class="d-flex align-items-baseline flex-wrap gap-2">
+                        <span class="h5 brand-title fw-semibold">CVRPLib</span>
+                        <span class="text-muted small">Capacitated Vehicle Routing Problem Library</span>
+                    </div>
+                </a>
+
+                <nav class="d-flex flex-wrap gap-3 small mb-1 d-none d-md-flex">
+                    <a class="text-muted text-decoration-none" href="https://galgos.inf.puc-rio.br" target="_blank" rel="noopener noreferrer">Galgos</a>
+                    <a class="text-muted text-decoration-none" href="https://www.inf.puc-rio.br" target="_blank" rel="noopener noreferrer">DI</a>
+                    <a class="text-muted text-decoration-none" href="https://www.puc-rio.br" target="_blank" rel="noopener noreferrer">PUC-Rio</a>
+                    <a class="text-muted text-decoration-none" href="https://www.producao.uff.br" target="_blank" rel="noopener noreferrer">TPP</a>
+                    <a class="text-muted text-decoration-none" href="https://www.uff.br" target="_blank" rel="noopener noreferrer">UFF</a>
+                    <a class="text-muted text-decoration-none" href="https://www.ufpb.br" target="_blank" rel="noopener noreferrer">UFPB</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <button class="navbar-toggler px-1" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <span class="navbar-toggler-icon fs-6"></span>
+        </button>
+        <div id="navMain" class="collapse navbar-collapse">
+                        <ul class="navbar-nav me-auto">
+                <li class="nav-item dropdown dropdown-hover">
+                                        <a class="nav-link dropdown-toggle" href="/cvrplib/index.php/en/problems" id="navProblems"
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-hover-link>
+                        Problems
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navProblems">
+                                                                                                            <li>
+                                <div class="dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="/cvrplib/index.php/en/cvrp" id="navProblemCVRP"
+                                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                                        CVRP
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navProblemCVRP">
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp">Overview</a></li>
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp/instances">Instances</a></li>
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp/links">Links</a></li>
+                                                                                    <li><hr class="dropdown-divider"></li>
+                                            <li><h6 class="dropdown-header">Challenges</h6></li>
+                                                                                            <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/overview">CVRP BKS Challenge</a></li>
+                                                                                                                                                                        <li><hr class="dropdown-divider"></li>
+                                            <li><h6 class="dropdown-header">Pages</h6></li>
+                                                                                            <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp/exact-challenge">Exact Challenge</a></li>
+                                                                                            <li><a class="dropdown-item" href="/cvrplib/index.php/en/cvrp/xml100">XML100</a></li>
+                                                                                                                        </ul>
+                                </div>
+                            </li>
+                                                                                                            <li>
+                                <div class="dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="/cvrplib/index.php/en/vrptw" id="navProblemVRPTW"
+                                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                                        VRPTW
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navProblemVRPTW">
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/vrptw">Overview</a></li>
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/vrptw/instances">Instances</a></li>
+                                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/vrptw/links">Links</a></li>
+                                                                                    <li><hr class="dropdown-divider"></li>
+                                            <li><h6 class="dropdown-header">Challenges</h6></li>
+                                                                                            <li><a class="dropdown-item" href="/cvrplib/index.php/en/challenges/vrptw/overview">VRPTW BKS Challenge</a></li>
+                                                                                                                                                                </ul>
+                                </div>
+                            </li>
+                                            </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link "
+                       href="/cvrplib/index.php/en/mission">Mission</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link "
+                       href="/cvrplib/index.php/en/plot">Plot</a>
+                </li>
+                <li class="nav-item dropdown dropdown-hover">
+                                        <a class="nav-link dropdown-toggle" href="/cvrplib/index.php/en/check/single" id="navCheck"
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                        Check
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navCheck">
+                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/check/single">Single File</a></li>
+                        <li><a class="dropdown-item" href="/cvrplib/index.php/en/check/archive">Archive File</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown dropdown-hover">
+                                        <a class="nav-link dropdown-toggle" href="/cvrplib/index.php/en/challenges" id="navChallenges"
+                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-hover-link>
+                        Challenges
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navChallenges">
+                                                    <li>
+                                <div class="dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="/cvrplib/index.php/en/challenges/vrptw/overview" id="navChallenge1"
+                                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                                        VRPTW BKS Challenge
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navChallenge1">
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/challenges/vrptw/overview">Overview</a></li>
+                                                                            </ul>
+                                </div>
+                            </li>
+                                                    <li>
+                                <div class="dropend">
+                                    <a class="dropdown-item dropdown-toggle" href="/cvrplib/index.php/en/bks_challenge/overview" id="navChallenge2"
+                                       role="button" data-bs-toggle="dropdown" aria-expanded="false" data-hover-link>
+                                        CVRP BKS Challenge
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navChallenge2">
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/overview">Overview</a></li>
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/teams">Teams</a></li>
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/score/">Overall Score</a></li>
+                                                                                    <li><a class="dropdown-item" href="/cvrplib/index.php/en/bks_challenge/score/instances">Instances</a></li>
+                                                                            </ul>
+                                </div>
+                            </li>
+                                            </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active"
+                       href="/cvrplib/index.php/en/updates/">Updates</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link "
+                       href="/cvrplib/index.php/en/about">About</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link d-flex align-items-center" href="#" data-theme-toggle aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <i class="bi" data-theme-icon></i>
+                        <span class="ms-1 d-inline d-lg-none" data-theme-label></span>
+                    </a>
+                </li>
+                                    <li class="nav-item">
+                        <a class="nav-link "
+                           href="/cvrplib/index.php/en/login">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                        </a>
+                    </li>
+                            </ul>
+        </div>
+    </div>
+</nav>
+
+
+    <div class="modal fade"
+         id="cookieConsentModal"
+         tabindex="-1"
+         aria-labelledby="cookieConsentLabel"
+         aria-hidden="true"
+         data-update-url=""
+         data-csrf-token="">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cookieConsentLabel">Cookies on CVRPLib</h5>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">
+                        This site relies on essential cookies for security and core functions.
+                        Analytics cookies are disabled unless you consent to their use.
+                        More information is available in our
+                        <a href="/cvrplib/index.php/en/register/terms">Terms of Use</a>
+                        and
+                        <a href="/cvrplib/index.php/en/register/privacy">Privacy Policy</a>.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button id="cookie-decline" type="button" class="btn btn-outline-secondary">
+                        Decline
+                    </button>
+                    <button id="cookie-accept" type="button" class="btn btn-success">
+                        Accept
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<main class="flex-grow-1">
+        <section class="bg-body-secondary py-3 border-bottom">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/cvrplib/index.php/en">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Updates</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="container">
+            <div class="d-flex justify-content-center align-items-center mb-4 position-relative">
+                <h1 class="mb-0 text-center">Updates</h1>
+                            </div>
+
+            <p class="text-muted">Any person or group can submit improved solutions. After the solutions are checked, they will be included
+                in CVRPLib. On the other hand, claims of new optimal solutions will only be accepted if a citable reference for the method
+                used is provided. Each change in the status of an instance will be recorded chronologically on this page.</p>
+
+                            <div class="list-group mb-4">
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 13, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Five improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n502 (46 / 87,206), XTW-n536 (55 / 65,061), XTW-n856 (48 / 63,529), XTW-n895 (21 / 52,872)</strong> and <strong>XTW-n957 (74 / 88,488)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+<div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n685 (70 / 76,952)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>One improved solution reported by tabata (SIT): <strong>X-n895-k37 (53,829)</strong> using an AILS-II based.</div>
+<div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n685 (70 / 76,949)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>Two improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n856 (48 / 63,527)</strong> and <strong>XTW-n979 (85 / 208,978)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 12, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n439 (18 / 32,656)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+<div>Eight improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n459 (23 / 30,242), XTW-n655 (30 / 36,455), XTW-n895 (21 / 52,884), XTW-n916 (19 / 47,511), XTW-n936 (19 / 40,442), XTW-n957 (74 / 88,498), XTW-n979 (85 / 208,984)</strong> and <strong>XTW-n1001 (36 / 78,863)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+<div>One improved solution reported by tabata (SIT): <strong>X-n895-k37 (53,842)</strong> using an AILS-II based.</div>
+<div>One improved solution for the VRPTW reported by boyangchu (University of Science and Technology of China): <strong>XTW-n1001 (36 / 78,917)</strong>. Cyclic segment exchanges starting from the Akribia Team BKS (36 / 78972). Feasibility checked independently.</div>
+<div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n670 (11 / 36,553)</strong> using its own solver, verified with an independent feasibility checker.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 11, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Two improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n298 (17 / 27,758)</strong> and <strong>XTW-n480 (7 / 27,802)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n561 (23 / 32,432)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+<div>Two improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n957 (74 / 88,504)</strong> and <strong>XTW-n1001 (36 / 78,972)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+<div>Two improved solutions reported by Branko Miloradovic (Malardalen University). The result is achieved with STRIDE-CVRP solver: <strong>X-n916-k207 (329,170)</strong> and <strong>X-n957-k87 (85,460)</strong>.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 10, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Four improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n401 (35 / 79,197), XTW-n627 (17 / 41,139), XTW-n670 (11 / 36,705)</strong> and <strong>XTW-n685 (70 / 77,023)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>Four improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n359 (18 / 37,020), XTW-n536 (55 / 65,261), XTW-n701 (25 / 60,151)</strong> and <strong>XTW-n801 (50 / 93,169)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+<div>Four improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n491 (22 / 33,073), XTW-n536 (55 / 65,062), XTW-n801 (50 / 93,162)</strong> and <strong>XTW-n876 (44 / 82,338)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+<div>One improved solution reported by Tuan Le (Optima Lab): <strong>X-n766-k71 (114,410)</strong>.</div>
+<div>Three improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n491 (22 / 33,079), XTW-n599 (76 / 102,597)</strong> and <strong>XTW-n801 (50 / 93,173)</strong>.</div>
+<div>Three improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n266 (21 / 36,454), XTW-n480 (7 / 27,814)</strong> and <strong>XTW-n613 (24 / 33,276)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>Two improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n491 (22 / 33,077)</strong> and <strong>XTW-n613 (24 / 33,142)</strong> using its own solver, verified with an independent feasibility checke.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 9, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n573 (3 / 22,796)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>Thirteen improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n270 (18 / 24,690), XTW-n439 (18 / 32,660), XTW-n449 (23 / 55,172), XTW-n459 (23 / 30,246), XTW-n599 (76 / 102,670), XTW-n701 (25 / 60,153), XTW-n733 (25 / 38,687), XTW-n783 (6 / 40,753), XTW-n801 (50 / 93,174), XTW-n876 (44 / 82,339), XTW-n916 (19 / 47,523), XTW-n957 (74 / 88,527)</strong> and <strong>XTW-n1001 (36 / 79,049)</strong>.</div>
+<div>Seven improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n284 (11 / 20,613), XTW-n308 (9 / 26,953), XTW-n491 (22 / 33,084), XTW-n573 (3 / 22,776), XTW-n670 (11 / 36,737), XTW-n685 (70 / 77,131)</strong> and <strong>XTW-n783 (6 / 40,821)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>Two improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n733 (25 / 38,675)</strong> and <strong>XTW-n856 (48 / 63,536)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+<div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n599 (76 / 102,649)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 8, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Two improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n439 (18 / 32,744)</strong> and <strong>XTW-n701 (25 / 60,190)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>Four improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n190 (9 / 19,913), XTW-n819 (46 / 61,779), XTW-n876 (44 / 82,345)</strong> and <strong>XTW-n979 (85 / 208,996)</strong> using its own solver, starting from the published BKS, verified with an independent feasibility checker.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 7, 2026</b>
+                                </div>
+                                <div class="small text-muted">by Eduardo Queiroga</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Corrected 91 XML100 solutions following independent reports by Sylvain Lichau (University of Bordeaux), Ahmet Caglar Saygili (Munzur University), and Wen Wang (Nanjing University). More details are available in <a href="https://github.com/vidalt/CVRPLIB/issues/2">GitHub issue #2</a>. A bug in VRPSolver's dual-stabilization component affected the experiments at the time the instances were generated. The bug was fixed a long time ago (see the note at the end of Chapter 6 of <a href="https://optimizingwithcolumngeneration.github.io/">Uchoa’s book</a>). We recently reran the exact solver and confirmed the optimality of all 91 instances, updating 16 optimal costs.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>December 6, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>One improved solution reported by Yuchen Shi (Tongji University): <strong>X-n766-k71 (114,411)</strong>.</div>
+<div>One improved solution for the VRPTW reported by Thibault Gagnaire--Peguet (independent). Obtained with AI-assisted hybrid genetic search: <strong>XTW-n280 (17 / 42,901)</strong> using PyVRP. Independently checked: 17 vehicles, 279 customers, total cost 42,901.</div>
+<div>One improved solution for the VRPTW reported by Thibault Gagnaire--Peguet: <strong>XTW-n280 (17 / 42,839)</strong> using AI-assisted PyVRP.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 27, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n439 (18 / 32,752)</strong> using its own solver together with open-source software, verified with an independent feasibility checker.</div>
+<div>Four improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n242 (16 / 39,652), XTW-n280 (17 / 42,967), XTW-n327 (17 / 29,409)</strong> and <strong>XTW-n895 (21 / 53,106)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>One improved solution for the VRPTW reported by Yu Zhang, Yi Chu, Yiwen Sun, Shaowei Cai, Chunming Hu and Chuan Luo. Yu Zhang, Chunming Hu and Chuan Luo are with the School of Software, Beihang University. Yi Chu, Yiwen Sun, and Shaowei Cai are with the Key Laboratory of System Software, Institute of Software, Chinese Academy of Sciences. The solution was obtained: <strong>RC2_10_2 (24,245.7)</strong> using a metaheuristic method.</div>
+<div>Four improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization:: <strong>XTW-n480 (7 / 27,845), XTW-n561 (23 / 32,515), XTW-n819 (46 / 61,786)</strong> and <strong>XTW-n876 (44 / 82,352)</strong>.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 26, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Five improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n294 (22 / 36,728), XTW-n317 (22 / 45,201), XTW-n331 (24 / 51,854), XTW-n384 (16 / 34,619)</strong> and <strong>XTW-n459 (23 / 30,316)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>Fifty-one improved solutions for the VRPTW reported by Yi Chu, Yiwen Sun, Chuan Luo, and Shaowei Cai. Yi Chu, Yiwen Sun, and Shaowei Cai are with the Key Laboratory of System Software, Institute of Software, Chinese Academy of Sciences. Chuan Luo is with the School of Software, Beihang University: <strong>R1_6_3 (16,874.8), R1_6_4 (15,720.5), R2_6_4 (7,912.0), RC1_6_10 (15,649.4), RC1_6_5 (16,530.9), RC1_6_7 (16,054.3), RC1_6_9 (15,803.3), C1_8_8 (24,793.6), C2_8_4 (10,637.6), R1_8_1 (36,343.2), R1_8_2 (32,270.6), R1_8_5 (33,479.6), R1_8_6 (30,859.4), R1_8_8 (27,605.6), R1_8_9 (32,240.2), R2_8_3 (17,228.6), RC1_8_1 (29,929.0), RC1_8_10 (28,162.4), RC1_8_2 (28,273.5), RC1_8_3 (27,418.8), RC1_8_5 (29,218.4), RC1_8_6 (29,129.0), RC1_8_7 (28,721.2), RC1_8_8 (28,382.1), RC1_8_9 (28,326.1), C1_10_10 (39,815.4), C1_10_3 (40,057.2), C1_10_9 (40,253.3), R1_10_2 (48,174.8), R1_10_3 (44,633.5), R1_10_4 (42,419.9), R1_10_7 (43,923.9), R1_10_9 (49,074.3), R2_10_5 (34,131.6), RC1_10_10 (43,510.3), RC1_10_3 (42,103.8), RC1_10_6 (44,889.5), RC1_10_7 (44,407.6), RC1_10_9 (43,850.8), RC2_10_2 (24,248.1), XTW-n247 (12 / 16,367), XTW-n308 (9 / 27,168), XTW-n331 (24 / 51,877), XTW-n367 (27 / 36,447), XTW-n513 (35 / 38,384), XTW-n524 (24 / 43,918), XTW-n819 (46 / 61,817), XTW-n876 (44 / 82,355), XTW-n916 (19 / 47,613), XTW-n957 (74 / 88,560)</strong> and <strong>XTW-n1001 (36 / 79,094)</strong>.</div>
+<div>Eighteen improved solutions reported by Yi Chu, Yiwen Sun, Chuan Luo, and Shaowei Cai. Yi Chu, Yiwen Sun, and Shaowei Cai are with the Key Laboratory of System Software, Institute of Software, Chinese Academy of Sciences. Chuan Luo is with the School of Software, Beihang University: <strong>Leuven2 (111,334), Antwerp1 (477,254), Antwerp2 (291,213), Ghent1 (469,453), Ghent2 (257,565), Brussels1 (501,409), Brussels2 (344,736), Flanders1 (7,238,108), Flanders2 (4,363,372), ORTEC-n701-k64 (445,530), Loggi-n901-k42 (246,295), Loggi-n1001-k31 (284,314), Li_27 (17,319.68), X-n819-k171 (158,118), X-n979-k58 (118,918), XL-n3888-k1010 (1,877,095), XL-n6168-k1922 (1,527,104)</strong> and <strong>XL-n8389-k2028 (3,352,568)</strong>.</div>
+<div>Three improved solutions for the VRPTW reported by Yu Zhang, Yi Chu, Yiwen Sun, Shaowei Cai, Chunming Hu and Chuan Luo. Yu Zhang, Chunming Hu and Chuan Luo are with the School of Software, Beihang University. Yi Chu, Yiwen Sun, and Shaowei Cai are with the Key Laboratory of System Software, Institute of Software, Chinese Academy of Sciences. The solution was obtained: <strong>RC2_10_4 (15,654.5), XTW-n384 (16 / 34,621)</strong> and <strong>XTW-n561 (23 / 32,617)</strong> using a metaheuristic method.</div>
+<div>Three improved solutions reported by Yu Zhang, Yi Chu, Yiwen Sun, Shaowei Cai, Chunming Hu and Chuan Luo. Yu Zhang, Chunming Hu and Chuan Luo are with the School of Software, Beihang University. Yi Chu, Yiwen Sun, and Shaowei Cai are with the Key Laboratory of System Software, Institute of Software, Chinese Academy of Sciences. The solution was obtained: <strong>X-n766-k71 (114,412), X-n916-k207 (329,172)</strong> and <strong>XL-n3975-k687 (525,553)</strong> using a metaheuristic method.</div>
+<div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n524 (24 / 43,820)</strong> using its own solver, verified with an independent feasibility checker.</div>
+<div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n561 (23 / 32,567)</strong> using its own solver together with open-source software, verified with an independent feasibility checker.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 25, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Three improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n480 (7 / 27,847), XTW-n613 (24 / 33,280)</strong> and <strong>XTW-n876 (44 / 82,356)</strong>.</div>
+<div>Two improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n167 (11 / 24,292)</strong> and <strong>XTW-n524 (24 / 43,981)</strong> using its own solver, verified with an independent feasibility checker.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 24, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Two improved solutions for the VRPTW reported by Mao Li (Individual): <strong>XTW-n480 (7 / 27,970)</strong> and <strong>XTW-n613 (24 / 33,453)</strong>. The search slack induction by string removals (SISR) and route recombination by set partitioning with HiGHS</div>
+<div>Two improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n344 (15 / 24,836)</strong> and <strong>XTW-n895 (21 / 53,126)</strong>.</div>
+<div>Two improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n480 (7 / 27,848)</strong> and <strong>XTW-n613 (24 / 33,329)</strong>.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 23, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>One improved solution for the VRPTW reported by Aleksandr Chernikov (Alrevion - A Generator, Uzbekistan): <strong>XTW-n308 (9 / 27,174)</strong>.</div>
+<div>One improved solution for the VRPTW reported by Mao Li: <strong>XTW-n895 (21 / 53,898)</strong>.</div>
+<div>Two improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n895 (21 / 53,803)</strong> and <strong>XTW-n916 (19 / 47,676)</strong>.</div>
+<div>One improved solution for the VRPTW reported by Mao Li: <strong>XTW-n200 (18 / 33,012)</strong> using fixed-fleet slack induction by string removals (SISR).</div>
+<div>One improved solution for the VRPTW reported by Mao Li: <strong>XTW-n344 (15 / 24,866)</strong> using hybrid genetic search reoptimized five routes of a solution assembled by set partitioning.</div>
+<div>One improved solution for the VRPTW reported by Mao Li: <strong>XTW-n449 (23 / 55,176)</strong> using slack induction by string removals (SISR) refined a hybrid genetic search solution.</div>
+<div>One improved solution for the VRPTW reported by Mao Li: <strong>XTW-n895 (21 / 53,255)</strong> using repeated fixed-fleet slack induction by string removals (SISR).</div>
+<div>Two improved solutions for the VRPTW reported by Mao Li (Individual): <strong>XTW-n627 (17 / 41,249)</strong> and <strong>XTW-n876 (44 / 82,360)</strong>. The search used warm-started POPMUSIC and slack induction by string removals (SISR)</div>
+<div>Two improved solutions for the VRPTW reported by Mao Li (Individual): <strong>XTW-n716 (58 / 86,076)</strong> and <strong>XTW-n936 (19 / 40,501)</strong>. The search slack induction by string removals (SISR) and route recombination by set partitioning with HiGHS</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 22, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>One improved solution reported by Yuchen Shi (Tongji University): <strong>X-n766-k71 (114,414)</strong>.</div>
+<div>Three improved solutions for the VRPTW reported by Aleksandr Chernikov (Alrevion - A Generator, Uzbekistan): <strong>XTW-n308 (9 / 27,180), XTW-n336 (29 / 72,114)</strong> and <strong>XTW-n1001 (36 / 79,098)</strong>.</div>
+<div>Eight improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n327 (17 / 29,512), XTW-n336 (29 / 72,066), XTW-n439 (18 / 32,778), XTW-n837 (49 / 83,805), XTW-n856 (48 / 63,541), XTW-n895 (21 / 53,933), XTW-n957 (74 / 88,576)</strong> and <strong>XTW-n1001 (36 / 79,096)</strong>.</div>
+<div>One improved solution reported by Yuchen Shi (Tongji University): <strong>X-n766-k71 (114,413)</strong>.</div>
+<div>One improved solution for the VRPTW reported by Mao Li (Individual): <strong>XTW-n837 (49 / 83,798)</strong>. Independently verified solution for XTW-n837 with 49 routes and a total distance of 83,798.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 21, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Four improved solutions for the VRPTW reported by Aleksandr Chernikov (Alrevion - A Generator, Uzbekistan): <strong>XTW-n449 (23 / 55,344), XTW-n766 (54 / 124,254), XTW-n876 (44 / 82,368)</strong> and <strong>XTW-n895 (21 / 54,047)</strong>.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 20, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>One improved solution reported by Aleksandr Chernikov (Alrevion - A Generator, Uzbekistan): <strong>XL-n8389-k2028 (3,352,570)</strong>.</div>
+<div>Two improved solutions for the VRPTW reported by Aleksandr Chernikov (Alrevion - A Generator, Uzbekistan): <strong>XTW-n895 (21 / 54,053)</strong> and <strong>XTW-n1001 (36 / 79,099)</strong>.</div>
+<div>Three improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n359 (18 / 37,031), XTW-n536 (55 / 65,269)</strong> and <strong>XTW-n1001 (36 / 79,102)</strong>.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 19, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>One improved solution for the VRPTW reported by Akribia Team: <strong>XTW-n957 (74 / 88,585)</strong> using our own route optimization engine (hybrid metaheuristic with route minimization and set-partitioning recombination), verified with an independent feasibility checker.</div>
+<div>Three improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n359 (18 / 37,043), XTW-n536 (55 / 65,293)</strong> and <strong>XTW-n876 (44 / 82,371)</strong>.</div>
+<div>One improved solution reported by Aleksandr Chernikov (Alrevion - A Generator, Uzbekistan): <strong>XL-n8389-k2028 (3,352,584)</strong>.</div>
+<div>One improved solution for the VRPTW reported by Aleksandr Chernikov (Alrevion - A Generator, Uzbekistan): <strong>XTW-n895 (21 / 56,608)</strong>.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 18, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Three improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n313 (5 / 22,366), XTW-n336 (29 / 72,166)</strong> and <strong>XTW-n957 (74 / 88,609)</strong> using our own route optimization engine (hybrid metaheuristic with route minimization and set-partitioning recombination), verified with an independent feasibility checker.</div>
+<div>Four improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n336 (29 / 72,145), XTW-n837 (49 / 83,860), XTW-n876 (44 / 82,384)</strong> and <strong>XTW-n957 (74 / 88,620)</strong>.</div>
+<div>One improved solution reported by Aleksandr Chernikov (Alrevion - A Generator, Uzbekistan): <strong>XL-n8389-k2028 (3,352,651)</strong>.</div>
+<div>One improved solution for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n837 (49 / 83,817)</strong>.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 17, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Seven improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n344 (15 / 25,000), XTW-n449 (23 / 55,432), XTW-n524 (24 / 44,229), XTW-n586 (30 / 55,846), XTW-n819 (46 / 61,824), XTW-n856 (48 / 63,596)</strong> and <strong>XTW-n936 (19 / 40,519)</strong>.</div>
+<div>Five improved solutions for the VRPTW reported by Akribia Team: <strong>XTW-n195 (21 / 32,942), XTW-n599 (76 / 102,683), XTW-n701 (25 / 60,195), XTW-n856 (48 / 63,562)</strong> and <strong>XTW-n979 (85 / 208,999)</strong> using our own route optimization engine (hybrid metaheuristic with route minimization and set-partitioning recombination), verified with an independent feasibility checker.</div>
+<div>Three improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n313 (5 / 22,370), XTW-n401 (35 / 79,257)</strong> and <strong>XTW-n837 (49 / 83,939)</strong>.</div>
+                            </div>
+                                                    </div>
+                                            <div class="list-group-item p-3">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="me-3 small">
+                                    <b>November 16, 2026</b>
+                                </div>
+                                <div class="small text-muted">by CVRPLib</div>
+                            </div>
+                            <div class="mt-2">
+                                                                <div>Six improved solutions reported by Irfan Mahmutogullari (Independent Researcher): <strong>Brussels1 (501,425), Brussels2 (344,810), Flanders1 (7,238,592), Flanders2 (4,364,275), XL-n6168-k1922 (1,527,114)</strong> and <strong>XL-n9784-k2774 (4,076,838)</strong> using AI-assisted local re-optimization (exact window solving / warm-started HGS-CVRP) starting from the previous BKS.</div>
+<div>Nine improved solutions for the VRPTW reported by F.P.Saccomanno (University of Calabria): SISR with time-window segments and region re-optimization: <strong>XTW-n384 (16 / 34,649), XTW-n459 (23 / 30,320), XTW-n561 (23 / 32,680), XTW-n627 (17 / 41,250), XTW-n801 (50 / 93,181), XTW-n819 (46 / 61,826), XTW-n876 (44 / 82,402), XTW-n936 (19 / 40,583)</strong> and <strong>XTW-n1001 (36 / 79,104)</strong>.</div>
+                            </div>
+                                                    </div>
+                                    </div>
+
+                                    <nav aria-label="Updates pagination">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                                                    <span class="page-link" aria-disabled="true">Previous</span>
+                                                            </li>
+
+                                                            <li class="page-item active">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=1" aria-current="page">
+                                            1
+                                            <span class="visually-hidden">(current)</span>
+                                        </a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=2">2</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=3">3</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=4">4</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=5">5</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=6">6</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=7">7</a>
+                                                                    </li>
+                                                            <li class="page-item ">
+                                                                            <a class="page-link" href="/cvrplib/index.php/en/updates/?page=8">8</a>
+                                                                    </li>
+                            
+                            <li class="page-item ">
+                                                                    <a class="page-link" href="/cvrplib/index.php/en/updates/?page=2">Next</a>
+                                                            </li>
+                        </ul>
+                    </nav>
+                                    </div>
+    </section>
+</main>
+
+<div aria-live="polite" aria-atomic="true" class="position-relative">
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+            </div>
+</div>
+
+<footer class="bg-body-secondary border-top py-3 mt-4">
+    <div class="container small text-muted">
+        2026 CVRPLib
+    </div>
+</footer>
+
+    <script src="/cvrplib/assets/scripts/mathjax-aWYIBI1.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    
+<script type="importmap">
+{
+    "imports": {
+        "app": "/cvrplib/assets/app-6xhuAkX.js",
+        "/cvrplib/assets/bootstrap.js": "/cvrplib/assets/bootstrap-xCO4u8H.js",
+        "bootstrap": "/cvrplib/assets/vendor/bootstrap/bootstrap.index-t1i0N5P.js",
+        "/cvrplib/assets/scripts/toast.js": "/cvrplib/assets/scripts/toast-O9C-TU9.js",
+        "/cvrplib/assets/scripts/plot-viewer.js": "/cvrplib/assets/scripts/plot-viewer-kgZbzuD.js",
+        "/cvrplib/assets/scripts/theme-toggle.js": "/cvrplib/assets/scripts/theme-toggle-HQ3iCUo.js",
+        "/cvrplib/assets/scripts/recaptcha-theme.js": "/cvrplib/assets/scripts/recaptcha-theme-XtWsDBH.js",
+        "/cvrplib/assets/scripts/cookie-consent.js": "/cvrplib/assets/scripts/cookie-consent-rg-19-d.js",
+        "/cvrplib/assets/scripts/check-form.js": "/cvrplib/assets/scripts/check-form-n9WgKm2.js",
+        "/cvrplib/assets/scripts/publish-fields.js": "/cvrplib/assets/scripts/publish-fields-v6OqhxR.js",
+        "/cvrplib/assets/scripts/plot-form.js": "/cvrplib/assets/scripts/plot-form-gSejnkc.js",
+        "/cvrplib/assets/scripts/menu-hover.js": "/cvrplib/assets/scripts/menu-hover-NaKDVxr.js",
+        "/cvrplib/assets/scripts/copy-text.js": "/cvrplib/assets/scripts/copy-text-Nnp9unG.js",
+        "/cvrplib/assets/scripts/score/challenge-countdown.js": "/cvrplib/assets/scripts/score/challenge-countdown-PkjHSVy.js",
+        "/cvrplib/assets/scripts/score/score-evolution-chart.js": "/cvrplib/assets/scripts/score/score-evolution-chart-OKdQsTm.js",
+        "/cvrplib/assets/scripts/score/bkss-evolution-chart.js": "/cvrplib/assets/scripts/score/bkss-evolution-chart-IUlpvSg.js",
+        "@symfony/stimulus-bundle": "/cvrplib/assets/@symfony/stimulus-bundle/loader-IOzBDLu.js",
+        "@popperjs/core": "/cvrplib/assets/vendor/@popperjs/core/core.index-u58qDur.js",
+        "graphology": "/cvrplib/assets/vendor/graphology/graphology.index-yC3_LFf.js",
+        "graphology-layout-forceatlas2": "/cvrplib/assets/vendor/graphology-layout-forceatlas2/graphology-layout-forceatlas2.index-0xl3Phk.js",
+        "sigma": "/cvrplib/assets/vendor/sigma/sigma.index-bLTR2U7.js",
+        "/cvrplib/assets/scripts/colors.js": "/cvrplib/assets/scripts/colors-NYS30o9.js",
+        "/cvrplib/assets/scripts/plot-timeline.js": "/cvrplib/assets/scripts/plot-timeline-QQUt-uw.js",
+        "/cvrplib/assets/scripts/plot-playback.js": "/cvrplib/assets/scripts/plot-playback-KQzGlWy.js",
+        "apexcharts": "/cvrplib/assets/vendor/apexcharts/apexcharts.index-Vjm3FtT.js",
+        "@hotwired/stimulus": "/cvrplib/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js",
+        "/cvrplib/assets/@symfony/stimulus-bundle/controllers.js": "/cvrplib/assets/@symfony/stimulus-bundle/controllers-Afna3WE.js",
+        "graphology-utils/is-graph": "/cvrplib/assets/vendor/graphology-utils/is-graph-bFECs0O.js",
+        "graphology-utils/getters": "/cvrplib/assets/vendor/graphology-utils/getters-wp85EWe.js",
+        "bootstrap/dist/css/bootstrap.min.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement(`link`),{rel:`stylesheet`,href:`/cvrplib/assets/vendor/bootstrap/dist/css/bootstrap.min-z0zQt-h.css`}))"
+    }
+}
+</script><script>
+if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (function () {
+    const script = document.createElement('script');
+    script.src = 'https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js';
+    if (document.currentScript?.nonce) script.nonce = document.currentScript.nonce;
+    script.setAttribute('crossorigin', 'anonymous');
+    script.setAttribute('integrity', 'sha384-ie1x72Xck445i0j4SlNJ5W5iGeL3Dpa0zD48MZopgWsjNB/lt60SuG1iduZGNnJn');
+    document.head.appendChild(script);
+})();
+</script>
+<link rel="modulepreload" href="/cvrplib/assets/app-6xhuAkX.js">
+<link rel="modulepreload" href="/cvrplib/assets/bootstrap-xCO4u8H.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/bootstrap/bootstrap.index-t1i0N5P.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/toast-O9C-TU9.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/plot-viewer-kgZbzuD.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/theme-toggle-HQ3iCUo.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/recaptcha-theme-XtWsDBH.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/cookie-consent-rg-19-d.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/check-form-n9WgKm2.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/publish-fields-v6OqhxR.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/plot-form-gSejnkc.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/menu-hover-NaKDVxr.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/copy-text-Nnp9unG.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/score/challenge-countdown-PkjHSVy.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/score/score-evolution-chart-OKdQsTm.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/score/bkss-evolution-chart-IUlpvSg.js">
+<link rel="modulepreload" href="/cvrplib/assets/@symfony/stimulus-bundle/loader-IOzBDLu.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/@popperjs/core/core.index-u58qDur.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/graphology/graphology.index-yC3_LFf.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/graphology-layout-forceatlas2/graphology-layout-forceatlas2.index-0xl3Phk.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/sigma/sigma.index-bLTR2U7.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/colors-NYS30o9.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/plot-timeline-QQUt-uw.js">
+<link rel="modulepreload" href="/cvrplib/assets/scripts/plot-playback-KQzGlWy.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/apexcharts/apexcharts.index-Vjm3FtT.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js">
+<link rel="modulepreload" href="/cvrplib/assets/@symfony/stimulus-bundle/controllers-Afna3WE.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/graphology-utils/is-graph-bFECs0O.js">
+<link rel="modulepreload" href="/cvrplib/assets/vendor/graphology-utils/getters-wp85EWe.js">
+<script type="module">import 'app';</script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+{
+ "dataset": "PhysioNet Challenge 2012",
+ "dataset_links": [
+  {
+   "title": "Papers with Code Leaderboard URL",
+   "url": "https://paperswithcode.com/sota/time-series-classification-on-physionet"
+  }
+ ],
+ "description": "",
+ "sota": {
+  "metrics": [
+   "AUC",
+   "AUC Stdev",
+   "AUPRC",
+   "AUROC"
+  ],
+  "rows": [
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "BorgwardtLab/Set_Functions_for_Time_Series",
+      "url": "https://github.com/BorgwardtLab/Set_Functions_for_Time_Series"
+     }
+    ],
+    "metrics": {
+     "AUC": "86.99%",
+     "AUC Stdev": "0.22%"
+    },
+    "model_name": "GRU-D",
+    "paper_date": "2019-09-26",
+    "paper_title": "Set Functions for Time Series",
+    "paper_url": "https://arxiv.org/abs/1909.12064v3",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "mlds-lab/interp-net",
+      "url": "https://github.com/mlds-lab/interp-net"
+     }
+    ],
+    "metrics": {
+     "AUC": "86.42%",
+     "AUC Stdev": "0.18%"
+    },
+    "model_name": "IP-NETS",
+    "paper_date": "2019-09-13",
+    "paper_title": "Interpolation-Prediction Networks for Irregularly Sampled Time Series",
+    "paper_url": "https://arxiv.org/abs/1909.07782v1",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "BorgwardtLab/Set_Functions_for_Time_Series",
+      "url": "https://github.com/BorgwardtLab/Set_Functions_for_Time_Series"
+     }
+    ],
+    "metrics": {
+     "AUC": "86.28%",
+     "AUC Stdev": "0.35%"
+    },
+    "model_name": "Transformer",
+    "paper_date": "2019-09-26",
+    "paper_title": "Set Functions for Time Series",
+    "paper_url": "https://arxiv.org/abs/1909.12064v3",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "BorgwardtLab/Set_Functions_for_Time_Series",
+      "url": "https://github.com/BorgwardtLab/Set_Functions_for_Time_Series"
+     }
+    ],
+    "metrics": {
+     "AUC": "86.24%",
+     "AUC Stdev": "0.38%"
+    },
+    "model_name": "IP-Nets",
+    "paper_date": "2019-09-26",
+    "paper_title": "Set Functions for Time Series",
+    "paper_url": "https://arxiv.org/abs/1909.12064v3",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "reml-lab/mTAN",
+      "url": "https://github.com/reml-lab/mTAN"
+     }
+    ],
+    "metrics": {
+     "AUC": "85.8%"
+    },
+    "model_name": "mTAND-Full",
+    "paper_date": "2021-01-25",
+    "paper_title": "Multi-Time Attention Networks for Irregularly Sampled Time Series",
+    "paper_url": "https://arxiv.org/abs/2101.10318v2",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "reml-lab/mTAN",
+      "url": "https://github.com/reml-lab/mTAN"
+     }
+    ],
+    "metrics": {
+     "AUC": "85.4%"
+    },
+    "model_name": "mTAND-Enc",
+    "paper_date": "2021-01-25",
+    "paper_title": "Multi-Time Attention Networks for Irregularly Sampled Time Series",
+    "paper_url": "https://arxiv.org/abs/2101.10318v2",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "BorgwardtLab/Set_Functions_for_Time_Series",
+      "url": "https://github.com/BorgwardtLab/Set_Functions_for_Time_Series"
+     }
+    ],
+    "metrics": {
+     "AUC": "85.14%",
+     "AUC Stdev": "0.13%"
+    },
+    "model_name": "SeFT-Attn",
+    "paper_date": "2019-09-26",
+    "paper_title": "Set Functions for Time Series",
+    "paper_url": "https://arxiv.org/abs/1909.12064v3",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "PeterChe1990/GRU-D",
+      "url": "https://github.com/PeterChe1990/GRU-D"
+     },
+     {
+      "title": "Han-JD/GRU-D",
+      "url": "https://github.com/Han-JD/GRU-D"
+     },
+     {
+      "title": "sindhura97/STraTS",
+      "url": "https://github.com/sindhura97/STraTS"
+     },
+     {
+      "title": "fteufel/PyTorch-GRU-D",
+      "url": "https://github.com/fteufel/PyTorch-GRU-D"
+     },
+     {
+      "title": "Paul-Jacquit/Birds",
+      "url": "https://github.com/Paul-Jacquit/Birds"
+     },
+     {
+      "title": "edwinlebreton/Birds",
+      "url": "https://github.com/edwinlebreton/Birds"
+     }
+    ],
+    "metrics": {
+     "AUC": "84.24%",
+     "AUC Stdev": "0.012%"
+    },
+    "model_name": "GRU-D",
+    "paper_date": "2016-06-06",
+    "paper_title": "Recurrent Neural Networks for Multivariate Time Series with Missing Values",
+    "paper_url": "http://arxiv.org/abs/1606.01865v2",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "sindhura97/STraTS",
+      "url": "https://github.com/sindhura97/STraTS"
+     }
+    ],
+    "metrics": {
+     "AUC": "83.90%"
+    },
+    "model_name": "STraTS",
+    "paper_date": "2021-07-29",
+    "paper_title": "Self-Supervised Transformer for Sparse and Irregularly Sampled Multivariate Clinical Time-Series",
+    "paper_url": "https://arxiv.org/abs/2107.14293v2",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "YuliaRubanova/latent_ode",
+      "url": "https://github.com/YuliaRubanova/latent_ode"
+     },
+     {
+      "title": "patrick-kidger/torchcde",
+      "url": "https://github.com/patrick-kidger/torchcde"
+     },
+     {
+      "title": "jacobjinkelly/easy-neural-ode",
+      "url": "https://github.com/jacobjinkelly/easy-neural-ode"
+     },
+     {
+      "title": "BorealisAI/continuous-time-flow-process",
+      "url": "https://github.com/BorealisAI/continuous-time-flow-process"
+     },
+     {
+      "title": "HerreraKrachTeichmann/ControlledODERNN",
+      "url": "https://github.com/HerreraKrachTeichmann/ControlledODERNN"
+     },
+     {
+      "title": "HerreraKrachTeichmann/NJODE",
+      "url": "https://github.com/HerreraKrachTeichmann/NJODE"
+     },
+     {
+      "title": "ashysheya/ODE-RNN",
+      "url": "https://github.com/ashysheya/ODE-RNN"
+     },
+     {
+      "title": "MeetGandhi/Reconstruction-of-Trajectory-recorded-with-Missing-Markers",
+      "url": "https://github.com/MeetGandhi/Reconstruction-of-Trajectory-recorded-with-Missing-Markers"
+     },
+     {
+      "title": "westny/neural-stability",
+      "url": "https://github.com/westny/neural-stability"
+     },
+     {
+      "title": "Ldhlwh/Latent-ODE",
+      "url": "https://github.com/Ldhlwh/Latent-ODE"
+     },
+     {
+      "title": "gkrudah/ODEnet",
+      "url": "https://github.com/gkrudah/ODEnet"
+     }
+    ],
+    "metrics": {
+     "AUC": "83.3%",
+     "AUC Stdev": "0.9%"
+    },
+    "model_name": "ODE-RNN",
+    "paper_date": "2019-07-08",
+    "paper_title": "Latent ODEs for Irregularly-Sampled Time Series",
+    "paper_url": "https://arxiv.org/abs/1907.03907v1",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "YuliaRubanova/latent_ode",
+      "url": "https://github.com/YuliaRubanova/latent_ode"
+     },
+     {
+      "title": "patrick-kidger/torchcde",
+      "url": "https://github.com/patrick-kidger/torchcde"
+     },
+     {
+      "title": "jacobjinkelly/easy-neural-ode",
+      "url": "https://github.com/jacobjinkelly/easy-neural-ode"
+     },
+     {
+      "title": "BorealisAI/continuous-time-flow-process",
+      "url": "https://github.com/BorealisAI/continuous-time-flow-process"
+     },
+     {
+      "title": "HerreraKrachTeichmann/ControlledODERNN",
+      "url": "https://github.com/HerreraKrachTeichmann/ControlledODERNN"
+     },
+     {
+      "title": "HerreraKrachTeichmann/NJODE",
+      "url": "https://github.com/HerreraKrachTeichmann/NJODE"
+     },
+     {
+      "title": "ashysheya/ODE-RNN",
+      "url": "https://github.com/ashysheya/ODE-RNN"
+     },
+     {
+      "title": "MeetGandhi/Reconstruction-of-Trajectory-recorded-with-Missing-Markers",
+      "url": "https://github.com/MeetGandhi/Reconstruction-of-Trajectory-recorded-with-Missing-Markers"
+     },
+     {
+      "title": "westny/neural-stability",
+      "url": "https://github.com/westny/neural-stability"
+     },
+     {
+      "title": "Ldhlwh/Latent-ODE",
+      "url": "https://github.com/Ldhlwh/Latent-ODE"
+     },
+     {
+      "title": "gkrudah/ODEnet",
+      "url": "https://github.com/gkrudah/ODEnet"
+     }
+    ],
+    "metrics": {
+     "AUC": "82.9%",
+     "AUC Stdev": "0.4%"
+    },
+    "model_name": "Latent ODE (ODE enc",
+    "paper_date": "2019-07-08",
+    "paper_title": "Latent ODEs for Irregularly-Sampled Time Series",
+    "paper_url": "https://arxiv.org/abs/1907.03907v1",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "YuliaRubanova/latent_ode",
+      "url": "https://github.com/YuliaRubanova/latent_ode"
+     },
+     {
+      "title": "patrick-kidger/torchcde",
+      "url": "https://github.com/patrick-kidger/torchcde"
+     },
+     {
+      "title": "jacobjinkelly/easy-neural-ode",
+      "url": "https://github.com/jacobjinkelly/easy-neural-ode"
+     },
+     {
+      "title": "BorealisAI/continuous-time-flow-process",
+      "url": "https://github.com/BorealisAI/continuous-time-flow-process"
+     },
+     {
+      "title": "HerreraKrachTeichmann/ControlledODERNN",
+      "url": "https://github.com/HerreraKrachTeichmann/ControlledODERNN"
+     },
+     {
+      "title": "HerreraKrachTeichmann/NJODE",
+      "url": "https://github.com/HerreraKrachTeichmann/NJODE"
+     },
+     {
+      "title": "ashysheya/ODE-RNN",
+      "url": "https://github.com/ashysheya/ODE-RNN"
+     },
+     {
+      "title": "MeetGandhi/Reconstruction-of-Trajectory-recorded-with-Missing-Markers",
+      "url": "https://github.com/MeetGandhi/Reconstruction-of-Trajectory-recorded-with-Missing-Markers"
+     },
+     {
+      "title": "westny/neural-stability",
+      "url": "https://github.com/westny/neural-stability"
+     },
+     {
+      "title": "Ldhlwh/Latent-ODE",
+      "url": "https://github.com/Ldhlwh/Latent-ODE"
+     },
+     {
+      "title": "gkrudah/ODEnet",
+      "url": "https://github.com/gkrudah/ODEnet"
+     }
+    ],
+    "metrics": {
+     "AUC": "82.6%",
+     "AUC Stdev": "0.7%"
+    },
+    "model_name": "Latent ODE + Poisson",
+    "paper_date": "2019-07-08",
+    "paper_title": "Latent ODEs for Irregularly-Sampled Time Series",
+    "paper_url": "https://arxiv.org/abs/1907.03907v1",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "BorgwardtLab/Set_Functions_for_Time_Series",
+      "url": "https://github.com/BorgwardtLab/Set_Functions_for_Time_Series"
+     }
+    ],
+    "metrics": {
+     "AUC": "81.69%",
+     "AUC Stdev": "0.43%"
+    },
+    "model_name": "GRU-Simple",
+    "paper_date": "2019-09-26",
+    "paper_title": "Set Functions for Time Series",
+    "paper_url": "https://arxiv.org/abs/1909.12064v3",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "WenjieDu/PyPOTS",
+      "url": "https://github.com/WenjieDu/PyPOTS"
+     },
+     {
+      "title": "BorgwardtLab/Set_Functions_for_Time_Series",
+      "url": "https://github.com/BorgwardtLab/Set_Functions_for_Time_Series"
+     }
+    ],
+    "metrics": {
+     "AUC": "79.94%",
+     "AUC Stdev": "1.17%"
+    },
+    "model_name": "Phased-LSTM",
+    "paper_date": "2019-09-26",
+    "paper_title": "Set Functions for Time Series",
+    "paper_url": "https://arxiv.org/abs/1909.12064v3",
+    "uses_additional_data": false
+   },
+   {
+    "metrics": {
+     "AUC": "78.7%",
+     "AUC Stdev": "1.4%"
+    },
+    "model_name": "RNN \u2206t",
+    "paper_title": "",
+    "paper_url": "",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "55.1"
+    },
+    "model_name": "GRU-D - APC (n = 1)",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "53.8"
+    },
+    "model_name": "GRU-Simple",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "53.7",
+     "AUROC": "0.863"
+    },
+    "model_name": "GRU-D [12]",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "53.5"
+    },
+    "model_name": "GRU-APC (n = 1)",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "53.3"
+    },
+    "model_name": "GRU-D - APC (n = 0)",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "53.1"
+    },
+    "model_name": "GRU-D",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "52"
+    },
+    "model_name": "GRU-Forward",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "51.4"
+    },
+    "model_name": "GRU",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "50.4"
+    },
+    "model_name": "GRU-APC (n = 0)",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUPRC": "50.3"
+    },
+    "model_name": "GRU-Mean",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUROC": "0.85"
+    },
+    "model_name": "BRITS [4]",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUROC": "0.8424"
+    },
+    "model_name": "GRU-D [6]",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   },
+   {
+    "code_links": [
+     {
+      "title": "fiorella-wever/APC",
+      "url": "https://github.com/fiorella-wever/APC"
+     }
+    ],
+    "metrics": {
+     "AUROC": "0.834"
+    },
+    "model_name": "GRU-D [4]",
+    "paper_date": "2021-06-29",
+    "paper_title": "As easy as APC: overcoming missing data and class imbalance in time series with self-supervised learning",
+    "paper_url": "https://arxiv.org/abs/2106.15577v5",
+    "uses_additional_data": false
+   }
+  ]
+ },
+ "task": "Time Series Classification"
+}

@@ -7,12 +7,12 @@
   "cadence": "weekly / event-driven",
   "coverage": "1969-2026 (26 real-world frontiers across cyber, math problems, math bounds, optimization, and scientific output)",
   "as_of": "2026-12-14",
-  "source_name": "26 original publishers, one ledger per series (NVD, CISA, OpenSSL, Mozilla, MSRC, Epoch AI, Clay, MIPLIB, Gurobi, Hutter Prize, CVRPLIB, arXiv, Crossref, GitHub and others)",
+  "source_name": "Original publishers: NVD, CISA, OSV/OSS-Fuzz, OpenSSL, Mozilla, Microsoft MSRC, Epoch AI, Clay Institute, Wikipedia, arXiv, Gurobi, MIPLIB, CVRPLIB, Hutter Prize, Stockfish, teorth/optimizationproblems, arXiv stats, Crossref, GitHub Innovation Graph",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/curve-bending-series/sources",
   "sources_note": "26 series, each from its own original publisher. Open a series for its source link.",
-  "citation": "Compiled from: NVD, CISA KEV, OSS-Fuzz, OpenSSL, Firefox, Microsoft MSRC, FrontierMath Open, Millennium/Hilbert/Smale/Landau ledgers, sphere packing, autoconvolution, matrix multiplication ω, AlphaEvolve records, MIPLIB, Gurobi, Hutter Prize enwik9, CIFAR-10 airbench, Stockfish Elo, CVRPLIB, arXiv, Crossref, GitHub, and integer factorization.",
+  "citation": "Each series is derived from its original publisher's data archived under sources/upstream/<group>/ (see acquisition/<group>/REPORT.md); the per-series ledgers under sources/<slug>/ are the readable record and are checked against the derivation in reconciliation.csv.",
   "license": "CC-BY-4.0 / Public research compilation",
-  "method": "Each series has a folder under sources/<slug>/ holding its ledger (CSV), the fetch.py that rebuilds the ledger from the publisher where the publisher can be read by script (16 series; the other 10 are hand transcriptions documented in NOTES.md), and series.py, which counts the ledger into one cumulative step function using the shapes in lib/cumulative.py. build.py runs every series.py offline, adds the audited serious unconfirmed/active entries (unconfirmed_supplements.json), and writes series_meta.csv and points.csv. Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality so every facet renders monotonically upward by default. Ledgers hold data through 2026-12-07.",
+  "method": "Hybrid build. Every series is derived offline from original upstream data archived under sources/upstream/{cyber,records,ledgers}/ (fetch scripts in acquisition/<group>/fetch.py; derivation in derive/<group>.py; large raw downloads kept as reduced extracts with the original URL, SHA-256 and size recorded; hand-compiled ledgers rebuilt row by row, each row checked against a verbatim quote from an archived original). Each series also has a folder under sources/<slug>/ holding its ledger (CSV), the fetch.py that rebuilds the ledger from the publisher where possible, and series.py, which counts the ledger into a cumulative step function using lib/cumulative.py. build.py runs both, uses the derived series (falling back to the ledger, flagged provenance=copied, only if a derivation is missing; none is at present), and writes reconciliation.csv comparing the two point by point. It adds the audited serious unconfirmed/active entries (unconfirmed_supplements.json) and writes series_meta.csv and points.csv. Preserves native units, confirmed vs. unconfirmed status, and better='up'/'down' directionality so every facet renders monotonically upward by default.",
   "limitations": [
     "Each series has distinct reporting cadences and denominator dynamics; output denominators (arXiv, Crossref, GitHub) are included in the Other tab for baseline framing.",
     "Very high-frequency step series (Stockfish Elo) are deterministically thinned to preserve all step jumps >0.4% and exact endpoints while keeping CSV size compact.",
@@ -31,6 +31,11 @@
       "path": "points.csv",
       "role": "primary",
       "description": "Long-format cumulative/frontier time-series observations across all 26 series with confirmed/unconfirmed status and provenance notes."
+    },
+    {
+      "path": "reconciliation.csv",
+      "role": "auxiliary",
+      "description": "Per-series comparison of the series derived from archived upstream data with the series counted from the ledger in sources/<slug>/: points in each, points in common, largest difference, and final values. Differences are mostly later snapshots of the same upstream files and corrections documented in acquisition/<group>/REPORT.md."
     }
   ],
   "pipeline": {
@@ -40,7 +45,7 @@
   },
   "description": [
     "Aggregates 26 longitudinal, real-world discovery and progress time series across five categories: cyber vulnerability disclosures (NVD, CISA KEV, OSS-Fuzz, Microsoft, Firefox, OpenSSL), fixed open-problem lists in mathematics (Smale, Hilbert, Millennium, Landau, plus FrontierMath Open), historical mathematical bound records, algorithmic optimization frontiers (Hutter Prize enwik9, Stockfish Elo, MIPLIB, Gurobi, CIFAR-10, CVRPLIB), and secondary scientific output volumes.",
-    "Each series is rebuilt deterministically from the ledgers under sources/ plus an audited registry of serious unconfirmed/active resolutions (such as the September 2026 Navier-Stokes and November 2026 Lean-verified Riemann Hypothesis Millennium Prize developments, Hilbert 6b/8a, Smale #1, and pending late-2026 Hutter Prize enwik9 claims). Confirmed and unconfirmed observations are explicitly tagged so plots visually distinguish solid verified trajectories from dashed/hollow unconfirmed extensions.",
+    "Each series is derived deterministically from the original publishers' data archived under sources/upstream/, cross-checked against the per-series ledgers under sources/, plus an audited registry of serious unconfirmed/active resolutions (such as the September 2026 Navier-Stokes and November 2026 Lean-verified Riemann Hypothesis Millennium Prize developments, Hilbert 6b/8a, Smale #1, and pending late-2026 Hutter Prize enwik9 claims). Confirmed and unconfirmed observations are explicitly tagged so plots visually distinguish solid verified trajectories from dashed/hollow unconfirmed extensions.",
     "Series selection follows an ex-ante non-outcome-conditioned principle: variables are tracked for domain relevance and pre-AI baseline history without conditioning on whether recent progress occurred or whether a curve has bent."
   ],
   "source_quotes": [

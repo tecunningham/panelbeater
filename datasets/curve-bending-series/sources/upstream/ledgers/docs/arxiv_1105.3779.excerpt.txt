@@ -1,0 +1,21 @@
+century by Minkowski in [Mi1], by Rogers in [Ro], by Davenport and Rogers in [DR],
+                                          and most recently by Ball in 1992. In [B] Ball proved ∆n,L ≥ ζ(n)(n − 1)/2n−1 ;
+                                          here ζ(n) denotes the Riemann Zeta function which converges to 1 for large values
+
+                                            Date: September 26, 2018.
+                                                                                         1
+2                                 STEPHANIE VANCE
+
+
+of n. Note that these lower bounds are all proven using lattice sphere packings
+and hold for both ∆n and ∆n,L . For a more detailed account of these and other
+asymptotic lower bounds for ∆n and ∆n,L the reader is referred to [GL] and [Z].
+   The purpose of this paper is to prove the lower bound
+                                          3mζ(4m)
+(1.1)                       ∆4m,L ≥                      ,
+                                       24m−3 e(1 − e−m )
+which holds for all m ≥ 2. As has been the case for previous asymptotic lower
+bounds proven for ∆n and ∆n,L , this bound is non-constructive and there are
+known low-dimensional sphere packings with densities significantly larger than the
+bound. However, it improves on previous lower bounds for ∆n and ∆n,L and is the
+best lower bound currently known.

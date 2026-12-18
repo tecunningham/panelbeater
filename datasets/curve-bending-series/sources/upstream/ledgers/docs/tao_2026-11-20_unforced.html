@@ -1,0 +1,1389 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+
+<head profile="http://gmpg.org/xfn/11">
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<title>Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis | What&#039;s new</title>
+	<link rel="pingback" href="https://terrytao.wordpress.com/xmlrpc.php" />
+	<meta name='robots' content='max-image-preview:large' />
+<meta name="google-site-verification" content="YnmTzeF3F_x_iP1LlMorwk_-PaRMR7FRkMea24K_cnY" />
+<link rel='dns-prefetch' href='//s2.wp.com' />
+<link rel='dns-prefetch' href='//s1.wp.com' />
+<link rel='dns-prefetch' href='//s0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="What&#039;s new &raquo; Feed" href="https://terrytao.wordpress.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="What&#039;s new &raquo; Comments Feed" href="https://terrytao.wordpress.com/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="What&#039;s new &raquo; Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann&nbsp;Hypothesis Comments Feed" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/feed/" />
+	<script type="text/javascript">
+		/* <![CDATA[ */
+		function addLoadEvent(func) {
+			var oldonload = window.onload;
+			if (typeof window.onload != 'function') {
+				window.onload = func;
+			} else {
+				window.onload = function () {
+					oldonload();
+					func();
+				}
+			}
+		}
+		/* ]]> */
+	</script>
+	<script type="application/ld+json">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Organization","@id":"https:\/\/terrytao.wordpress.com\/#organization","name":"What's new","url":"https:\/\/terrytao.wordpress.com\/","description":"Updates on my research and expository papers, discussion of open problems, and other maths-related topics.  By Terence Tao"},{"@type":"Person","@id":"https:\/\/terrytao.wordpress.com\/author\/teorth\/#person","name":"Terence Tao","image":"https:\/\/secure.gravatar.com\/avatar\/d7f0e4a42bbbf58ffa656c92d4a32b2b6752e802dfa4cb919e5774dcfda006c0?s=512&d=identicon&r=pg","description":"Mathematician","url":"http:\/\/www.math.ucla.edu\/~tao","worksFor":{"@id":"https:\/\/terrytao.wordpress.com\/#organization"}},{"@type":"Article","headline":"Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis","datePublished":"2026-11-20T17:19:00+00:00","dateModified":"2026-11-20T19:13:39+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/terrytao.wordpress.com\/2026\/11\/20\/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis\/"},"description":"Obviously these results will be reported widely in other outlets, but I will note them here, in decreasing order of how \"digested\" the results currently are: Levent Alpöge, Tristan Buckmaster, and Matei Coiculescu, with heavy AI assistance, have written a human-readable proof of the finite time blowup for the unforced incompressible Euler equations in three","publisher":{"@id":"https:\/\/terrytao.wordpress.com\/#organization"},"author":{"@id":"https:\/\/terrytao.wordpress.com\/author\/teorth\/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/terrytao.wordpress.com\/"},{"@type":"ListItem","position":2,"name":"Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis"}]}]}</script><style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-2-1' href='/_static/??/wp-content/mu-plugins/likes/jetpack-likes.css,/wp-content/mu-plugins/infinity/themes/pub/tarski.css?m=1792747087j&cssminify=yes' type='text/css' media='all' />
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#006daa;--wp-admin-theme-color--rgb:0,109,170;--wp-admin-theme-color-darker-10:#005d91;--wp-admin-theme-color-darker-10--rgb:0,92.65,144.5;--wp-admin-theme-color-darker-20:#004c77;--wp-admin-theme-color-darker-20--rgb:0,76.3,119;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}:root :where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex>*):not(.is-layout-grid>*):not(.has-fit-text):where(.is-layout-flow>*,.wp-site-blocks>*,.wp-block-media-text__content>*)){width:fit-content}:root .has-text-align-center:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex>*):not(.is-layout-grid>*):not(.has-fit-text):where(.is-layout-flow>*,.wp-site-blocks>*,.wp-block-media-text__content>*)){margin-left:auto!important;margin-right:auto!important}:root .has-text-align-right:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex>*):not(.is-layout-grid>*):not(.has-fit-text):where(.is-layout-flow>*,.wp-site-blocks>*,.wp-block-media-text__content>*)){margin-left:auto!important}:root .has-text-align-left:where(.has-rotation:not(.alignwide):not(.alignfull):not(.is-layout-flex>*):not(.is-layout-grid>*):not(.has-fit-text):where(.is-layout-flow>*,.wp-site-blocks>*,.wp-block-media-text__content>*)){margin-right:auto!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}@property --wp--style--translate-x{syntax:"<length-percentage>";inherits:false;initial-value:0}@property --wp--style--translate-y{syntax:"<length-percentage>";inherits:false;initial-value:0}
+
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.6.0/build/styles/block-library/common.min.css */
+</style>
+<style id="wp-block-list-inline-css">
+ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.6.0/build/styles/block-library/list/style.min.css */
+</style>
+<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:first-letter{float:inline-start;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em 0 0;margin-inline-end:.1em;text-transform:uppercase}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.6.0/build/styles/block-library/paragraph/style.min.css */
+</style>
+<style id="wp-block-library-inline-css-extra">
+.has-text-align-justify {
+	text-align:justify;
+}
+.has-text-align-justify{text-align:justify;}
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+
+<style id="classic-theme-styles-inline-css">
+.wp-block-button__link{background-color:#32373c;border-radius:9999px;box-shadow:none;color:#fff;font-size:1.125em;padding:calc(.667em + 2px) calc(1.333em + 2px);text-decoration:none}.wp-block-file__button{background:#32373c;color:#fff}.wp-block-accordion-heading{margin:0}.wp-block-accordion-heading__toggle{background-color:inherit!important;color:inherit!important}.wp-block-accordion-heading__toggle:not(:focus-visible){outline:none}.wp-block-accordion-heading__toggle:focus,.wp-block-accordion-heading__toggle:hover{background-color:inherit!important;border:none;box-shadow:none;color:inherit;padding:var(--wp--preset--spacing--20,1em) 0;text-decoration:none}.wp-block-accordion-heading__toggle:focus-visible{outline:auto;outline-offset:0}.wp-block-tab-list button:not(.has-text-color){color:inherit!important}.wp-block-tab-list button:not(.has-background){background-color:inherit!important}.wp-block-tab-list button:focus,.wp-block-tab-list button:hover{text-decoration:none}.wp-block-tab-list button:focus-visible{outline:auto;outline-offset:0}
+/*# sourceURL=/wp-content/plugins/gutenberg-core/v24.6.0/build/styles/block-library/classic.min.css */
+</style>
+
+<style id="coblocks-inline-format-inline-css">
+.uppercase{text-transform:uppercase}
+/*# sourceURL=coblocks-inline-format-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-12-1' href='/_static/??-eJx9jUsOwjAMRC+EY6UgCAvEWZrEKoG4jWq3hduTLvisurFG1nszuBQIQ6/UK5Y8dakXDIPPQ3gINsY6Y0ESl0ww0mwOGJPolwDRVyYTRHb4V8QT/LpGqn8ura4EU0wtZeKKbWlLih1p1eWTQem5rZQ6A96XkUSgXk4Tg97qlqzelS/26KzbN835dH8DjlpbIA==&cssminify=yes' type='text/css' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-family--albert-sans: 'Albert Sans', sans-serif;--wp--preset--font-family--alegreya: Alegreya, serif;--wp--preset--font-family--arvo: Arvo, serif;--wp--preset--font-family--bodoni-moda: 'Bodoni Moda', serif;--wp--preset--font-family--bricolage-grotesque: 'Bricolage Grotesque', sans-serif;--wp--preset--font-family--cabin: Cabin, sans-serif;--wp--preset--font-family--chivo: Chivo, sans-serif;--wp--preset--font-family--commissioner: Commissioner, sans-serif;--wp--preset--font-family--cormorant: Cormorant, serif;--wp--preset--font-family--courier-prime: 'Courier Prime', monospace;--wp--preset--font-family--crimson-pro: 'Crimson Pro', serif;--wp--preset--font-family--dm-mono: 'DM Mono', monospace;--wp--preset--font-family--dm-sans: 'DM Sans', sans-serif;--wp--preset--font-family--dm-serif-display: 'DM Serif Display', serif;--wp--preset--font-family--domine: Domine, serif;--wp--preset--font-family--eb-garamond: 'EB Garamond', serif;--wp--preset--font-family--epilogue: Epilogue, sans-serif;--wp--preset--font-family--fahkwang: Fahkwang, sans-serif;--wp--preset--font-family--figtree: Figtree, sans-serif;--wp--preset--font-family--fira-sans: 'Fira Sans', sans-serif;--wp--preset--font-family--fjalla-one: 'Fjalla One', sans-serif;--wp--preset--font-family--fraunces: Fraunces, serif;--wp--preset--font-family--gabarito: Gabarito, system-ui;--wp--preset--font-family--ibm-plex-mono: 'IBM Plex Mono', monospace;--wp--preset--font-family--ibm-plex-sans: 'IBM Plex Sans', sans-serif;--wp--preset--font-family--ibarra-real-nova: 'Ibarra Real Nova', serif;--wp--preset--font-family--instrument-serif: 'Instrument Serif', serif;--wp--preset--font-family--inter: Inter, sans-serif;--wp--preset--font-family--josefin-sans: 'Josefin Sans', sans-serif;--wp--preset--font-family--jost: Jost, sans-serif;--wp--preset--font-family--libre-baskerville: 'Libre Baskerville', serif;--wp--preset--font-family--libre-franklin: 'Libre Franklin', sans-serif;--wp--preset--font-family--literata: Literata, serif;--wp--preset--font-family--lora: Lora, serif;--wp--preset--font-family--merriweather: Merriweather, serif;--wp--preset--font-family--montserrat: Montserrat, sans-serif;--wp--preset--font-family--newsreader: Newsreader, serif;--wp--preset--font-family--noto-sans-mono: 'Noto Sans Mono', sans-serif;--wp--preset--font-family--nunito: Nunito, sans-serif;--wp--preset--font-family--open-sans: 'Open Sans', sans-serif;--wp--preset--font-family--overpass: Overpass, sans-serif;--wp--preset--font-family--pt-serif: 'PT Serif', serif;--wp--preset--font-family--petrona: Petrona, serif;--wp--preset--font-family--piazzolla: Piazzolla, serif;--wp--preset--font-family--playfair-display: 'Playfair Display', serif;--wp--preset--font-family--plus-jakarta-sans: 'Plus Jakarta Sans', sans-serif;--wp--preset--font-family--poppins: Poppins, sans-serif;--wp--preset--font-family--raleway: Raleway, sans-serif;--wp--preset--font-family--roboto: Roboto, sans-serif;--wp--preset--font-family--roboto-slab: 'Roboto Slab', serif;--wp--preset--font-family--rubik: Rubik, sans-serif;--wp--preset--font-family--rufina: Rufina, serif;--wp--preset--font-family--sora: Sora, sans-serif;--wp--preset--font-family--source-sans-3: 'Source Sans 3', sans-serif;--wp--preset--font-family--source-serif-4: 'Source Serif 4', serif;--wp--preset--font-family--space-mono: 'Space Mono', monospace;--wp--preset--font-family--syne: Syne, sans-serif;--wp--preset--font-family--texturina: Texturina, serif;--wp--preset--font-family--urbanist: Urbanist, sans-serif;--wp--preset--font-family--work-sans: 'Work Sans', sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-albert-sans-font-family{font-family: var(--wp--preset--font-family--albert-sans) !important;}.has-alegreya-font-family{font-family: var(--wp--preset--font-family--alegreya) !important;}.has-arvo-font-family{font-family: var(--wp--preset--font-family--arvo) !important;}.has-bodoni-moda-font-family{font-family: var(--wp--preset--font-family--bodoni-moda) !important;}.has-bricolage-grotesque-font-family{font-family: var(--wp--preset--font-family--bricolage-grotesque) !important;}.has-cabin-font-family{font-family: var(--wp--preset--font-family--cabin) !important;}.has-chivo-font-family{font-family: var(--wp--preset--font-family--chivo) !important;}.has-commissioner-font-family{font-family: var(--wp--preset--font-family--commissioner) !important;}.has-cormorant-font-family{font-family: var(--wp--preset--font-family--cormorant) !important;}.has-courier-prime-font-family{font-family: var(--wp--preset--font-family--courier-prime) !important;}.has-crimson-pro-font-family{font-family: var(--wp--preset--font-family--crimson-pro) !important;}.has-dm-mono-font-family{font-family: var(--wp--preset--font-family--dm-mono) !important;}.has-dm-sans-font-family{font-family: var(--wp--preset--font-family--dm-sans) !important;}.has-dm-serif-display-font-family{font-family: var(--wp--preset--font-family--dm-serif-display) !important;}.has-domine-font-family{font-family: var(--wp--preset--font-family--domine) !important;}.has-eb-garamond-font-family{font-family: var(--wp--preset--font-family--eb-garamond) !important;}.has-epilogue-font-family{font-family: var(--wp--preset--font-family--epilogue) !important;}.has-fahkwang-font-family{font-family: var(--wp--preset--font-family--fahkwang) !important;}.has-figtree-font-family{font-family: var(--wp--preset--font-family--figtree) !important;}.has-fira-sans-font-family{font-family: var(--wp--preset--font-family--fira-sans) !important;}.has-fjalla-one-font-family{font-family: var(--wp--preset--font-family--fjalla-one) !important;}.has-fraunces-font-family{font-family: var(--wp--preset--font-family--fraunces) !important;}.has-gabarito-font-family{font-family: var(--wp--preset--font-family--gabarito) !important;}.has-ibm-plex-mono-font-family{font-family: var(--wp--preset--font-family--ibm-plex-mono) !important;}.has-ibm-plex-sans-font-family{font-family: var(--wp--preset--font-family--ibm-plex-sans) !important;}.has-ibarra-real-nova-font-family{font-family: var(--wp--preset--font-family--ibarra-real-nova) !important;}.has-instrument-serif-font-family{font-family: var(--wp--preset--font-family--instrument-serif) !important;}.has-inter-font-family{font-family: var(--wp--preset--font-family--inter) !important;}.has-josefin-sans-font-family{font-family: var(--wp--preset--font-family--josefin-sans) !important;}.has-jost-font-family{font-family: var(--wp--preset--font-family--jost) !important;}.has-libre-baskerville-font-family{font-family: var(--wp--preset--font-family--libre-baskerville) !important;}.has-libre-franklin-font-family{font-family: var(--wp--preset--font-family--libre-franklin) !important;}.has-literata-font-family{font-family: var(--wp--preset--font-family--literata) !important;}.has-lora-font-family{font-family: var(--wp--preset--font-family--lora) !important;}.has-merriweather-font-family{font-family: var(--wp--preset--font-family--merriweather) !important;}.has-montserrat-font-family{font-family: var(--wp--preset--font-family--montserrat) !important;}.has-newsreader-font-family{font-family: var(--wp--preset--font-family--newsreader) !important;}.has-noto-sans-mono-font-family{font-family: var(--wp--preset--font-family--noto-sans-mono) !important;}.has-nunito-font-family{font-family: var(--wp--preset--font-family--nunito) !important;}.has-open-sans-font-family{font-family: var(--wp--preset--font-family--open-sans) !important;}.has-overpass-font-family{font-family: var(--wp--preset--font-family--overpass) !important;}.has-pt-serif-font-family{font-family: var(--wp--preset--font-family--pt-serif) !important;}.has-petrona-font-family{font-family: var(--wp--preset--font-family--petrona) !important;}.has-piazzolla-font-family{font-family: var(--wp--preset--font-family--piazzolla) !important;}.has-playfair-display-font-family{font-family: var(--wp--preset--font-family--playfair-display) !important;}.has-plus-jakarta-sans-font-family{font-family: var(--wp--preset--font-family--plus-jakarta-sans) !important;}.has-poppins-font-family{font-family: var(--wp--preset--font-family--poppins) !important;}.has-raleway-font-family{font-family: var(--wp--preset--font-family--raleway) !important;}.has-roboto-font-family{font-family: var(--wp--preset--font-family--roboto) !important;}.has-roboto-slab-font-family{font-family: var(--wp--preset--font-family--roboto-slab) !important;}.has-rubik-font-family{font-family: var(--wp--preset--font-family--rubik) !important;}.has-rufina-font-family{font-family: var(--wp--preset--font-family--rufina) !important;}.has-sora-font-family{font-family: var(--wp--preset--font-family--sora) !important;}.has-source-sans-3-font-family{font-family: var(--wp--preset--font-family--source-sans-3) !important;}.has-source-serif-4-font-family{font-family: var(--wp--preset--font-family--source-serif-4) !important;}.has-space-mono-font-family{font-family: var(--wp--preset--font-family--space-mono) !important;}.has-syne-font-family{font-family: var(--wp--preset--font-family--syne) !important;}.has-texturina-font-family{font-family: var(--wp--preset--font-family--texturina) !important;}.has-urbanist-font-family{font-family: var(--wp--preset--font-family--urbanist) !important;}.has-work-sans-font-family{font-family: var(--wp--preset--font-family--work-sans) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-14-1' href='/_static/??/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/comments.css,/wp-content/themes/pub/tarski/style.css?m=1794424514j&cssminify=yes' type='text/css' media='all' />
+<link crossorigin='anonymous' rel='stylesheet' id='print-css-15-1' href='/wp-content/themes/pub/tarski/print.css?m=1323834012i&cssminify=yes' type='text/css' media='print' />
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-16-1' href='/_static/??-eJzTLy/QTc7PK0nNK9HPLdUtyClNz8wr1i9KTcrJTwcy0/WTi5G5ekCujj52Temp+bo5+cmJJZn5eSgc3bScxMwikFb7XFtDE1NLExMLc0OTLACohS2q&cssminify=yes' type='text/css' media='all' />
+<style id="jetpack-global-styles-frontend-style-inline-css">
+:root { --font-headings: unset; --font-base: unset; --font-headings-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; --font-base-default: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;}
+/*# sourceURL=jetpack-global-styles-frontend-style-inline-css */
+</style>
+<link crossorigin='anonymous' rel='stylesheet' id='all-css-18-1' href='/_static/??-eJyNjcEKwjAQRH/IuBRriwfxU2SbhGTrJhvchOLftxUv4sXLMA+GN7AUYyVXnyukZgq3QFlh9rWgfXwYksgerrFX0IhP79C517tSDkereoD/TXfKFqZG7EDFErJhCaJf8OOs0aftPfYQWCbkfXBL1268DGN/7k7DvAIcCUtu&cssminify=yes' type='text/css' media='all' />
+<script id="wpcom-actionbar-placeholder-js-extra">
+var actionbardata = {"siteID":"817149","postID":"18727","siteURL":"https://terrytao.wordpress.com","xhrURL":"https://terrytao.wordpress.com/wp-admin/admin-ajax.php","nonce":"90da16e009","isLoggedIn":"","statusMessage":"","statusSubscribed":"","subsEmailDefault":"instantly","proxyScriptUrl":"https://s0.wp.com/wp-content/js/wpcom-proxy-request.js?m=1513050504i&amp;ver=20211021","shortlink":"https://wp.me/p3qzP-4S3","i18n":{"followedText":"New posts from this site will now appear in your \u003Ca href=\"https://wordpress.com/reader\"\u003EReader\u003C/a\u003E","foldBar":"Collapse this bar","unfoldBar":"Expand this bar","shortLinkCopied":"Copied to clipboard."}};
+//# sourceURL=wpcom-actionbar-placeholder-js-extra
+</script>
+<script id="jetpack-mu-wpcom-settings-js-before">
+var JETPACK_MU_WPCOM_SETTINGS = {"assetsUrl":"https://s1.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-mu-wpcom/src/build/"};
+//# sourceURL=jetpack-mu-wpcom-settings-js-before
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/wp-content/js/rlt-proxy.js?m=1720530689i'></script>
+<script id="rlt-proxy-js-after">
+	rltInitialize( {"token":null,"iframeOrigins":["https:\/\/widgets.wp.com"]} );
+//# sourceURL=rlt-proxy-js-after
+</script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://terrytao.wordpress.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress.com" />
+<link rel="canonical" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" />
+<link rel='shortlink' href='https://wp.me/p3qzP-4S3' />
+<link rel="alternate" type="application/json+oembed" href="https://public-api.wordpress.com/oembed/?format=json&amp;url=https%3A%2F%2Fterrytao.wordpress.com%2F2026%2F11%2F20%2Funforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis%2F&amp;for=wpcom-auto-discovery" /><link rel="alternate" type="application/xml+oembed" href="https://public-api.wordpress.com/oembed/?format=xml&amp;url=https%3A%2F%2Fterrytao.wordpress.com%2F2026%2F11%2F20%2Funforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis%2F&amp;for=wpcom-auto-discovery" />
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis" />
+<meta property="og:url" content="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" />
+<meta property="og:description" content="Obviously these results will be reported widely in other outlets, but I will note them here, in decreasing order of how &#8220;digested&#8221; the results currently are: Levent Alpöge, Tristan Buck…" />
+<meta property="article:published_time" content="2026-11-20T17:19:00+00:00" />
+<meta property="article:modified_time" content="2026-11-20T19:13:39+00:00" />
+<meta property="og:site_name" content="What&#039;s new" />
+<meta property="og:image" content="https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=200&#038;ts=1797280182" />
+<meta property="og:image:width" content="200" />
+<meta property="og:image:height" content="200" />
+<meta property="og:image:alt" content="" />
+<meta property="og:locale" content="en_US" />
+<meta property="fb:app_id" content="249643311490" />
+<meta property="article:publisher" content="https://www.facebook.com/WordPresscom" />
+<meta name="twitter:text:title" content="Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann&nbsp;Hypothesis" />
+<meta name="twitter:image" content="https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=200&amp;ts=1797280182" />
+<meta name="twitter:card" content="summary" />
+
+<!-- End Jetpack Open Graph Tags -->
+<link rel="shortcut icon" type="image/x-icon" href="https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=32" sizes="16x16" />
+<link rel="icon" type="image/x-icon" href="https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=32" sizes="16x16" />
+<link rel="apple-touch-icon" href="https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=114" />
+<link rel='openid.server' href='https://terrytao.wordpress.com/?openidserver=1' />
+<link rel='openid.delegate' href='https://terrytao.wordpress.com/' />
+<link rel="search" type="application/opensearchdescription+xml" href="https://terrytao.wordpress.com/osd.xml" title="What&#039;s new" />
+<link rel="search" type="application/opensearchdescription+xml" href="https://s1.wp.com/opensearch.xml" title="WordPress.com" />
+<style>.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>		<style type="text/css">
+			.recentcomments a {
+				display: inline !important;
+				padding: 0 !important;
+				margin: 0 !important;
+			}
+
+			table.recentcommentsavatartop img.avatar, table.recentcommentsavatarend img.avatar {
+				border: 0px;
+				margin: 0;
+			}
+
+			table.recentcommentsavatartop a, table.recentcommentsavatarend a {
+				border: 0px !important;
+				background-color: transparent !important;
+			}
+
+			td.recentcommentsavatarend, td.recentcommentsavatartop {
+				padding: 0px 0px 1px 0px;
+				margin: 0px;
+			}
+
+			td.recentcommentstextend {
+				border: none !important;
+				padding: 0px 0px 2px 10px;
+			}
+
+			.rtl td.recentcommentstextend {
+				padding: 0px 10px 2px 0px;
+			}
+
+			td.recentcommentstexttop {
+				border: none;
+				padding: 0px 0px 0px 10px;
+			}
+
+			.rtl td.recentcommentstexttop {
+				padding: 0px 10px 0px 0px;
+			}
+		</style>
+		<noscript><style>.jetpack-comments{visibility:visible!important}</style></noscript>			<link rel="stylesheet" id="custom-css-css" type="text/css" href="https://s0.wp.com/?custom-css=1&#038;csblog=3qzP&#038;cscache=6&#038;csrev=4" />
+			<link crossorigin='anonymous' rel='stylesheet' id='all-css-0-5' href='/wp-content/mu-plugins/jetpack-plugin/moon/modules/widgets/top-posts/style.css?m=1753284714i&cssminify=yes' type='text/css' media='all' />
+
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-18727 single-format-standard wp-theme-pubtarski center customizer-styles-applied jetpack-reblog-enabled"><div id="wrapper">
+
+<div id="header">
+
+		<div id="header-image">
+		<a title="Return to front page" href="https://terrytao.wordpress.com/"><img alt="" src="https://terrytao.wordpress.com/wp-content/uploads/2026/09/cropped-thurston-1.png" /></a>	</div>
+	
+	<div id="title">
+		<a title="Return to front page" href="https://terrytao.wordpress.com/"><span id="blog-title">What&#039;s new</span></a>		<p id="tagline">Updates on my research and expository papers, discussion of open problems, and other maths-related topics.  By Terence Tao</p>	</div>
+
+	<div id="navigation">
+		<ul id="nav-1">
+	<li><a title="Return to front page" href="https://terrytao.wordpress.com/">Home</a></li>
+	<li class="page_item page-item-2 page_item_has_children"><a href="https://terrytao.wordpress.com/about/">About</a></li>
+<li class="page_item page-item-51 page_item_has_children"><a href="https://terrytao.wordpress.com/career-advice/">Career advice</a></li>
+<li class="page_item page-item-78 page_item_has_children"><a href="https://terrytao.wordpress.com/advice-on-writing-papers/">On writing</a></li>
+<li class="page_item page-item-134 page_item_has_children"><a href="https://terrytao.wordpress.com/books/">Books</a></li>
+<li class="page_item page-item-14513"><a href="https://terrytao.wordpress.com/mastodon-posts/">Mastodon+</a></li>
+<li class="page_item page-item-5886"><a href="https://terrytao.wordpress.com/applets/">Applets</a></li>
+</ul>
+
+		<ul id="nav-2">
+			<li><a class="feed" title="Subscribe to the What&#039;s new feed" href="https://terrytao.wordpress.com/feed/">Subscribe to feed</a></li>
+		</ul>
+	</div>
+
+</div>
+
+<div id="content">
+	
+<div id="primary">
+
+
+
+	<div class="entry">
+	<div class="post-meta">
+		<h1 class="post-title" id="post-18727">Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann&nbsp;Hypothesis</h1>
+		<p class="post-metadata">20 November, 2026 in <a href="https://terrytao.wordpress.com/category/mathematics/mathap/" rel="category tag">math.AP</a>, <a href="https://terrytao.wordpress.com/category/mathematics/mathnt/" rel="category tag">math.NT</a> | Tags: <a href="https://terrytao.wordpress.com/tag/ai/" rel="tag">AI</a>, <a href="https://terrytao.wordpress.com/tag/incompressible-euler-equations/" rel="tag">incompressible Euler equations</a>, <a href="https://terrytao.wordpress.com/tag/levent-alpoge/" rel="tag">Levent Alpöge</a>, <a href="https://terrytao.wordpress.com/tag/matei-coiculescu/" rel="tag">Matei Coiculescu</a>, <a href="https://terrytao.wordpress.com/tag/navier-stokes-equations/" rel="tag">Navier-Stokes equations</a>, <a href="https://terrytao.wordpress.com/tag/riemann-hypothesis/" rel="tag">Riemann hypothesis</a>, <a href="https://terrytao.wordpress.com/tag/tristan-buckmaster/" rel="tag">Tristan Buckmaster</a> | by <a href="https://terrytao.wordpress.com/author/teorth/" rel="author">Terence Tao</a>		</p>
+	</div>
+	<div class="post-content">
+		
+<p class="wp-block-paragraph">Obviously these results will be reported widely in other outlets, but I will note them here, in decreasing order of how &#8220;digested&#8221; the results currently are:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Levent Alpöge, Tristan Buckmaster, and Matei Coiculescu, with heavy AI assistance, have written a <a href="https://cims.nyu.edu/~tristanb/cc.pdf">human-readable proof of the finite time blowup for the unforced incompressible Euler equations in three dimensions</a>, which is <a href="https://github.com/mcoiculescu/EulerBlowupPublic">formalized in Lean here</a>.</li>
+
+
+
+<li>Levent Alpöge and Tristan Buckmaster, again with heavy AI usage, have generated a <a href="https://github.com/tristanbuckmaster/navier-stokes/">proof of the finite time blowup for the unforced incompressible Navier Stokes equations in three dimensions, again with a Lean formalization</a>. Here, the paper is technically human-readable and the general strategy of proof is broadly clear (following one of the expected paths to this result, namely to numerically build an approximate discretely self-similar solution and then use rigorous perturbation theory to convert this to an exact solution); but more work needs to be done to create a proper, professionally written proof.</li>
+
+
+
+<li>Levent Alpöge, using an internal AI model, has generated an (enormous) Lean-only proof of the Generalized Riemann Hypothesis. <a href="https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis">This Lean Zulip thread</a> is probably the best place to follow the efforts to verify the proof and extract the strategy of proof (which, from very initial analysis, appears to use the full power of modern developments on the Langlands program and arithmetic geometry). (UPDATE: the moderators of the Lean thread are now focusing the discussion on the Lean-related aspects of the proof only.) I imagine the digestion process will take some time, though in this case at least we have a human author to communicate with to assist with this task.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">See also <a href="https://mastodon.social/@tristanbuckmaster/117649035783718539">Buckmaster&#8217;s Mastodon post</a> regarding the first two results.</p>
+<div id="jp-post-flair" class="sharedaddy sd-like-enabled sd-sharing-enabled"><div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon-text sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-print"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-print-18727"
+				class="share-print sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#print?share=print"
+				target="_blank"
+				aria-labelledby="sharing-print-18727"
+				>
+				<span id="sharing-print-18727" hidden>Print (Opens in new window)</span>
+				<span>Print</span>
+			</a></li><li class="share-email"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-email-18727"
+				class="share-email sd-button share-icon"
+				href="mailto:?subject=%5BShared%20Post%5D%20Unforced%20Euler%20singularity%2C%20unforced%20Navier-Stokes%20singularity%2C%20and%20the%20Generalized%20Riemann%20Hypothesis&#038;body=https%3A%2F%2Fterrytao.wordpress.com%2F2026%2F11%2F20%2Funforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis%2F&#038;share=email"
+				target="_blank"
+				aria-labelledby="sharing-email-18727"
+				data-email-share-error-title="Do you have email set up?" data-email-share-error-text="If you&#039;re having problems sharing via email, you might not have email set up for your browser. You may need to create a new email yourself." data-email-share-nonce="3e6d003cf9" data-email-share-track-url="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=email">
+				<span id="sharing-email-18727" hidden>Email a link to a friend (Opens in new window)</span>
+				<span>Email</span>
+			</a></li><li><a href="#" class="sharing-anchor sd-button share-more" role="button" aria-expanded="false"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-jetpack-whatsapp"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-whatsapp-18727"
+				class="share-jetpack-whatsapp sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=jetpack-whatsapp"
+				target="_blank"
+				aria-labelledby="sharing-whatsapp-18727"
+				>
+				<span id="sharing-whatsapp-18727" hidden>Share on WhatsApp (Opens in new window)</span>
+				<span>WhatsApp</span>
+			</a></li><li class="share-bluesky"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-bluesky-18727"
+				class="share-bluesky sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=bluesky"
+				target="_blank"
+				aria-labelledby="sharing-bluesky-18727"
+				>
+				<span id="sharing-bluesky-18727" hidden>Share on Bluesky (Opens in new window)</span>
+				<span>Bluesky</span>
+			</a></li><li class="share-nextdoor"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-nextdoor-18727"
+				class="share-nextdoor sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=nextdoor"
+				target="_blank"
+				aria-labelledby="sharing-nextdoor-18727"
+				>
+				<span id="sharing-nextdoor-18727" hidden>Share on Nextdoor (Opens in new window)</span>
+				<span>Nextdoor</span>
+			</a></li><li class="share-threads"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-threads-18727"
+				class="share-threads sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=threads"
+				target="_blank"
+				aria-labelledby="sharing-threads-18727"
+				>
+				<span id="sharing-threads-18727" hidden>Share on Threads (Opens in new window)</span>
+				<span>Threads</span>
+			</a></li><li class="share-tumblr"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-tumblr-18727"
+				class="share-tumblr sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=tumblr"
+				target="_blank"
+				aria-labelledby="sharing-tumblr-18727"
+				>
+				<span id="sharing-tumblr-18727" hidden>Share on Tumblr (Opens in new window)</span>
+				<span>Tumblr</span>
+			</a></li><li class="share-telegram"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-telegram-18727"
+				class="share-telegram sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=telegram"
+				target="_blank"
+				aria-labelledby="sharing-telegram-18727"
+				>
+				<span id="sharing-telegram-18727" hidden>Share on Telegram (Opens in new window)</span>
+				<span>Telegram</span>
+			</a></li><li class="share-linkedin"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-linkedin-18727"
+				class="share-linkedin sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=linkedin"
+				target="_blank"
+				aria-labelledby="sharing-linkedin-18727"
+				>
+				<span id="sharing-linkedin-18727" hidden>Share on LinkedIn (Opens in new window)</span>
+				<span>LinkedIn</span>
+			</a></li><li class="share-x"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-x-18727"
+				class="share-x sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=x"
+				target="_blank"
+				aria-labelledby="sharing-x-18727"
+				>
+				<span id="sharing-x-18727" hidden>Share on X (Opens in new window)</span>
+				<span>X</span>
+			</a></li><li class="share-facebook"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-facebook-18727"
+				class="share-facebook sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=facebook"
+				target="_blank"
+				aria-labelledby="sharing-facebook-18727"
+				>
+				<span id="sharing-facebook-18727" hidden>Share on Facebook (Opens in new window)</span>
+				<span>Facebook</span>
+			</a></li><li class="share-reddit"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-reddit-18727"
+				class="share-reddit sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=reddit"
+				target="_blank"
+				aria-labelledby="sharing-reddit-18727"
+				>
+				<span id="sharing-reddit-18727" hidden>Share on Reddit (Opens in new window)</span>
+				<span>Reddit</span>
+			</a></li><li class="share-mastodon"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-mastodon-18727"
+				class="share-mastodon sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=mastodon"
+				target="_blank"
+				aria-labelledby="sharing-mastodon-18727"
+				>
+				<span id="sharing-mastodon-18727" hidden>Share on Mastodon (Opens in new window)</span>
+				<span>Mastodon</span>
+			</a></li><li class="share-pinterest"><a rel="nofollow noopener noreferrer"
+				data-shared="sharing-pinterest-18727"
+				class="share-pinterest sd-button share-icon"
+				href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/?share=pinterest"
+				target="_blank"
+				aria-labelledby="sharing-pinterest-18727"
+				>
+				<span id="sharing-pinterest-18727" hidden>Share on Pinterest (Opens in new window)</span>
+				<span>Pinterest</span>
+			</a></li><li class="share-end"></li></ul></div></div></div></div></div><div class='sharedaddy sd-block sd-like jetpack-likes-widget-wrapper jetpack-likes-widget-unloaded' id='like-post-wrapper-817149-18727-6b2051b6b10fc' data-src='//widgets.wp.com/likes/index.html?ver=20261214#blog_id=817149&amp;post_id=18727&amp;origin=terrytao.wordpress.com&amp;obj_id=817149-18727-6b2051b6b10fc' data-name='like-post-frame-817149-18727-6b2051b6b10fc' data-title='Like or Reblog'><div class='likes-widget-placeholder post-likes-widget-placeholder' style='height: 55px;'><span class='button'><span>Like</span></span> <span class='loading'>Loading...</span></div><span class='sd-text-color'></span><a class='sd-link-color'></a></div></div>	</div>
+		</div>
+
+</div>
+<div id="secondary">
+
+<div class="widgets">
+
+<div id="recent-comments-2" class="widget widget_recent_comments"><h3>Recent Comments</h3>				<table class="recentcommentsavatar" cellspacing="0" cellpadding="0" border="0">
+					<tr><td title="Yiftach" class="recentcommentsavatartop" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Yiftach&#039;s avatar' src='https://2.gravatar.com/avatar/b5d4c1d3305c691547e73e62ae4a0388387a4a42f5885e4116736da41734e92b?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/b5d4c1d3305c691547e73e62ae4a0388387a4a42f5885e4116736da41734e92b?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/b5d4c1d3305c691547e73e62ae4a0388387a4a42f5885e4116736da41734e92b?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/b5d4c1d3305c691547e73e62ae4a0388387a4a42f5885e4116736da41734e92b?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/b5d4c1d3305c691547e73e62ae4a0388387a4a42f5885e4116736da41734e92b?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/b5d4c1d3305c691547e73e62ae4a0388387a4a42f5885e4116736da41734e92b?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstexttop" style="">Yiftach on <a href="https://terrytao.wordpress.com/2026/12/13/more-posts-repositories/comment-page-1/#comment-700563">More posts, repositories,&hellip;</a></td></tr><tr><td title="twinheterodox" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='twinheterodox&#039;s avatar' src='https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">twinheterodox on <a href="https://terrytao.wordpress.com/2026/09/29/how-ai-does-and-does-not-change-the-way-i-do-math/comment-page-1/#comment-700562">How AI does, and does not, cha&hellip;</a></td></tr><tr><td title="Gordon Royle" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Gordon Royle&#039;s avatar' src='https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Gordon Royle on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700561">Anonymath.ai</a></td></tr><tr><td title="Anonymous" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Anonymous&#039;s avatar' src='https://1.gravatar.com/avatar/7ba97f613335c587ab851e418cdf562129d3f69f6e95ea35059f6626c0aa0594?s=32&#038;d=identicon&#038;r=PG' srcset='https://1.gravatar.com/avatar/7ba97f613335c587ab851e418cdf562129d3f69f6e95ea35059f6626c0aa0594?s=32&#038;d=identicon&#038;r=PG 1x, https://1.gravatar.com/avatar/7ba97f613335c587ab851e418cdf562129d3f69f6e95ea35059f6626c0aa0594?s=48&#038;d=identicon&#038;r=PG 1.5x, https://1.gravatar.com/avatar/7ba97f613335c587ab851e418cdf562129d3f69f6e95ea35059f6626c0aa0594?s=64&#038;d=identicon&#038;r=PG 2x, https://1.gravatar.com/avatar/7ba97f613335c587ab851e418cdf562129d3f69f6e95ea35059f6626c0aa0594?s=96&#038;d=identicon&#038;r=PG 3x, https://1.gravatar.com/avatar/7ba97f613335c587ab851e418cdf562129d3f69f6e95ea35059f6626c0aa0594?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Anonymous on <a href="https://terrytao.wordpress.com/2026/09/29/how-ai-does-and-does-not-change-the-way-i-do-math/comment-page-1/#comment-700559">How AI does, and does not, cha&hellip;</a></td></tr><tr><td title="Vic" class="recentcommentsavatarend" style="height:32px; width:32px;"><a href="https://vic-tori.ai/" rel="nofollow"><img referrerpolicy="no-referrer" alt='Vic&#039;s avatar' src='https://1.gravatar.com/avatar/12091c52c302667e607421765ffb00914b0f05c9941131270824d2238dcb225f?s=32&#038;d=identicon&#038;r=PG' srcset='https://1.gravatar.com/avatar/12091c52c302667e607421765ffb00914b0f05c9941131270824d2238dcb225f?s=32&#038;d=identicon&#038;r=PG 1x, https://1.gravatar.com/avatar/12091c52c302667e607421765ffb00914b0f05c9941131270824d2238dcb225f?s=48&#038;d=identicon&#038;r=PG 1.5x, https://1.gravatar.com/avatar/12091c52c302667e607421765ffb00914b0f05c9941131270824d2238dcb225f?s=64&#038;d=identicon&#038;r=PG 2x, https://1.gravatar.com/avatar/12091c52c302667e607421765ffb00914b0f05c9941131270824d2238dcb225f?s=96&#038;d=identicon&#038;r=PG 3x, https://1.gravatar.com/avatar/12091c52c302667e607421765ffb00914b0f05c9941131270824d2238dcb225f?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></a></td><td class="recentcommentstextend" style=""><a href="https://vic-tori.ai/" rel="nofollow">Vic</a> on <a href="https://terrytao.wordpress.com/2026/07/11/gilbreaths-conjecture-a-cramer-random-model-and-a-deterministic-analysis/comment-page-1/#comment-700558">Gilbreath&#8217;s conjecture:&hellip;</a></td></tr><tr><td title="" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Unknown&#039;s avatar' src='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Anonymous on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700556">Anonymath.ai</a></td></tr><tr><td title="" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Unknown&#039;s avatar' src='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Anonymous on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700553">Anonymath.ai</a></td></tr><tr><td title="Jon Noel" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Jon Noel&#039;s avatar' src='https://1.gravatar.com/avatar/12d6ac24aef93d41025c6b00d9a644e0cbf0a8a73e8422129af1b208a8b836b3?s=32&#038;d=identicon&#038;r=PG' srcset='https://1.gravatar.com/avatar/12d6ac24aef93d41025c6b00d9a644e0cbf0a8a73e8422129af1b208a8b836b3?s=32&#038;d=identicon&#038;r=PG 1x, https://1.gravatar.com/avatar/12d6ac24aef93d41025c6b00d9a644e0cbf0a8a73e8422129af1b208a8b836b3?s=48&#038;d=identicon&#038;r=PG 1.5x, https://1.gravatar.com/avatar/12d6ac24aef93d41025c6b00d9a644e0cbf0a8a73e8422129af1b208a8b836b3?s=64&#038;d=identicon&#038;r=PG 2x, https://1.gravatar.com/avatar/12d6ac24aef93d41025c6b00d9a644e0cbf0a8a73e8422129af1b208a8b836b3?s=96&#038;d=identicon&#038;r=PG 3x, https://1.gravatar.com/avatar/12d6ac24aef93d41025c6b00d9a644e0cbf0a8a73e8422129af1b208a8b836b3?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Jon Noel on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700551">Anonymath.ai</a></td></tr><tr><td title="twinheterodox" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='twinheterodox&#039;s avatar' src='https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">twinheterodox on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700543">Anonymath.ai</a></td></tr><tr><td title="twinheterodox" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='twinheterodox&#039;s avatar' src='https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/5022e86906bea2d40733a0a3cfc43620070f00c7b368e429e42b00a1fc921e3a?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">twinheterodox on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700542">Anonymath.ai</a></td></tr><tr><td title="anonymous" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='anonymous&#039;s avatar' src='https://1.gravatar.com/avatar/458abd726d53c9802d81b26e0ab04b59b8e0951676c4a35235d2197120fea15f?s=32&#038;d=identicon&#038;r=PG' srcset='https://1.gravatar.com/avatar/458abd726d53c9802d81b26e0ab04b59b8e0951676c4a35235d2197120fea15f?s=32&#038;d=identicon&#038;r=PG 1x, https://1.gravatar.com/avatar/458abd726d53c9802d81b26e0ab04b59b8e0951676c4a35235d2197120fea15f?s=48&#038;d=identicon&#038;r=PG 1.5x, https://1.gravatar.com/avatar/458abd726d53c9802d81b26e0ab04b59b8e0951676c4a35235d2197120fea15f?s=64&#038;d=identicon&#038;r=PG 2x, https://1.gravatar.com/avatar/458abd726d53c9802d81b26e0ab04b59b8e0951676c4a35235d2197120fea15f?s=96&#038;d=identicon&#038;r=PG 3x, https://1.gravatar.com/avatar/458abd726d53c9802d81b26e0ab04b59b8e0951676c4a35235d2197120fea15f?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">anonymous on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700541">Anonymath.ai</a></td></tr><tr><td title="Gabriel" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Gabriel&#039;s avatar' src='https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Gabriel on <a href="https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/comment-page-1/#comment-700538">What mathematicians should kno&hellip;</a></td></tr><tr><td title="Gabriel" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Gabriel&#039;s avatar' src='https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/bf72fdd847ef6b62aa010bb48a23019818e707f781d437b3d83f805ff9323b7c?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Gabriel on <a href="https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/comment-page-1/#comment-700537">What mathematicians should kno&hellip;</a></td></tr><tr><td title="Gordon Royle" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Gordon Royle&#039;s avatar' src='https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/f461d4d11c6a83af470b03c2c90aef54480ac1b2146b111fd0428db6bce46409?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Gordon Royle on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700536">Anonymath.ai</a></td></tr><tr><td title="Starry Yu Zhang" class="recentcommentsavatarend" style="height:32px; width:32px;"><img referrerpolicy="no-referrer" alt='Starry Yu Zhang&#039;s avatar' src='https://2.gravatar.com/avatar/ea87b33b58da44ae319b15e71554f52efbd9b161ad43ec895cef96088f88db6c?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/ea87b33b58da44ae319b15e71554f52efbd9b161ad43ec895cef96088f88db6c?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/ea87b33b58da44ae319b15e71554f52efbd9b161ad43ec895cef96088f88db6c?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/ea87b33b58da44ae319b15e71554f52efbd9b161ad43ec895cef96088f88db6c?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/ea87b33b58da44ae319b15e71554f52efbd9b161ad43ec895cef96088f88db6c?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/ea87b33b58da44ae319b15e71554f52efbd9b161ad43ec895cef96088f88db6c?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' /></td><td class="recentcommentstextend" style="">Starry Yu Zhang on <a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/comment-page-1/#comment-700535">Anonymath.ai</a></td></tr>				</table>
+				</div><div id="search-2" class="widget widget_search"><div class="searchbox">
+	<form method="get" id="searchform" action="/"><fieldset>
+		<input type="text" value="" name="s" id="s" tabindex="21" />
+		<input type="submit" id="searchsubmit" value="Search" tabindex="22" />
+	</fieldset></form>
+</div></div><div id="top-posts-2" class="widget widget_top-posts"><h3>Top Posts</h3><ul><li><a href="https://terrytao.wordpress.com/2026/12/08/anonymath-ai/" class="bump-view" data-bump-view="tp">Anonymath.ai</a></li><li><a href="https://terrytao.wordpress.com/2026/12/13/more-posts-repositories/" class="bump-view" data-bump-view="tp">More posts, repositories, interviews</a></li><li><a href="https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/" class="bump-view" data-bump-view="tp">A Severe Misalignment of AI in Mathematics</a></li><li><a href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/" class="bump-view" data-bump-view="tp">G.R.H. Polymath</a></li><li><a href="https://terrytao.wordpress.com/2026/10/09/what-mathematicians-should-know-about-the-lean-theorem-proverquestions-of-reliability-and-ai/" class="bump-view" data-bump-view="tp">What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI</a></li><li><a href="https://terrytao.wordpress.com/career-advice/" class="bump-view" data-bump-view="tp">Career advice</a></li><li><a href="https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/" class="bump-view" data-bump-view="tp">New SAIR competition: the Understanding challenge</a></li><li><a href="https://terrytao.wordpress.com/books/" class="bump-view" data-bump-view="tp">Books</a></li><li><a href="https://terrytao.wordpress.com/2026/11/01/mathematics-has-changed-lets-act-like-it/" class="bump-view" data-bump-view="tp">Mathematics has changed. Let&#039;s act like it</a></li><li><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" class="bump-view" data-bump-view="tp" aria-current="page">Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis</a></li></ul></div><div id="archives-2" class="widget widget_archive"><h3>Archives</h3>
+			<ul>
+					<li><a href='https://terrytao.wordpress.com/2026/12/'>December 2026</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/11/'>November 2026</a>&nbsp;(19)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/10/'>October 2026</a>&nbsp;(43)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/09/'>September 2026</a>&nbsp;(39)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/08/'>August 2026</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/07/'>July 2026</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/06/'>June 2026</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/05/'>May 2026</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/03/'>March 2026</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/02/'>February 2026</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2026/01/'>January 2026</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/12/'>December 2025</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/11/'>November 2025</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/09/'>September 2025</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/08/'>August 2025</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/07/'>July 2025</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/06/'>June 2025</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/05/'>May 2025</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/04/'>April 2025</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/03/'>March 2025</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/02/'>February 2025</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2025/01/'>January 2025</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/12/'>December 2024</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/11/'>November 2024</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/10/'>October 2024</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/09/'>September 2024</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/08/'>August 2024</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/07/'>July 2024</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/06/'>June 2024</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/05/'>May 2024</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/04/'>April 2024</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2024/03/'>March 2024</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/12/'>December 2023</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/11/'>November 2023</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/10/'>October 2023</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/09/'>September 2023</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/08/'>August 2023</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/06/'>June 2023</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/05/'>May 2023</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/04/'>April 2023</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/03/'>March 2023</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/02/'>February 2023</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2023/01/'>January 2023</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/12/'>December 2022</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/11/'>November 2022</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/10/'>October 2022</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/09/'>September 2022</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/07/'>July 2022</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/06/'>June 2022</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/05/'>May 2022</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/04/'>April 2022</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/03/'>March 2022</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/02/'>February 2022</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2022/01/'>January 2022</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/12/'>December 2021</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/11/'>November 2021</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/10/'>October 2021</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/09/'>September 2021</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/08/'>August 2021</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/07/'>July 2021</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/06/'>June 2021</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/05/'>May 2021</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/02/'>February 2021</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2021/01/'>January 2021</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/12/'>December 2020</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/11/'>November 2020</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/10/'>October 2020</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/09/'>September 2020</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/08/'>August 2020</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/07/'>July 2020</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/06/'>June 2020</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/05/'>May 2020</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/04/'>April 2020</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/03/'>March 2020</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/02/'>February 2020</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2020/01/'>January 2020</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/12/'>December 2019</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/11/'>November 2019</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/09/'>September 2019</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/08/'>August 2019</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/07/'>July 2019</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/06/'>June 2019</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/05/'>May 2019</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/04/'>April 2019</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/03/'>March 2019</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/02/'>February 2019</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2019/01/'>January 2019</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/12/'>December 2018</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/11/'>November 2018</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/10/'>October 2018</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/09/'>September 2018</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/08/'>August 2018</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/07/'>July 2018</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/06/'>June 2018</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/05/'>May 2018</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/04/'>April 2018</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/03/'>March 2018</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/02/'>February 2018</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2018/01/'>January 2018</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/12/'>December 2017</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/11/'>November 2017</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/10/'>October 2017</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/09/'>September 2017</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/08/'>August 2017</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/07/'>July 2017</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/06/'>June 2017</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/05/'>May 2017</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/04/'>April 2017</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/03/'>March 2017</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/02/'>February 2017</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2017/01/'>January 2017</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/12/'>December 2016</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/11/'>November 2016</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/10/'>October 2016</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/09/'>September 2016</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/08/'>August 2016</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/07/'>July 2016</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/06/'>June 2016</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/05/'>May 2016</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/04/'>April 2016</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/03/'>March 2016</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/02/'>February 2016</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2016/01/'>January 2016</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/12/'>December 2015</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/11/'>November 2015</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/10/'>October 2015</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/09/'>September 2015</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/08/'>August 2015</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/07/'>July 2015</a>&nbsp;(7)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/06/'>June 2015</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/05/'>May 2015</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/04/'>April 2015</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/03/'>March 2015</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/02/'>February 2015</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2015/01/'>January 2015</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/12/'>December 2014</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/11/'>November 2014</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/10/'>October 2014</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/09/'>September 2014</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/08/'>August 2014</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/07/'>July 2014</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/06/'>June 2014</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/05/'>May 2014</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/04/'>April 2014</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/03/'>March 2014</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/02/'>February 2014</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2014/01/'>January 2014</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/12/'>December 2013</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/11/'>November 2013</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/10/'>October 2013</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/09/'>September 2013</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/08/'>August 2013</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/07/'>July 2013</a>&nbsp;(7)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/06/'>June 2013</a>&nbsp;(12)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/05/'>May 2013</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/04/'>April 2013</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/03/'>March 2013</a>&nbsp;(2)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/02/'>February 2013</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2013/01/'>January 2013</a>&nbsp;(1)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/12/'>December 2012</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/11/'>November 2012</a>&nbsp;(7)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/10/'>October 2012</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/09/'>September 2012</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/08/'>August 2012</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/07/'>July 2012</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/06/'>June 2012</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/05/'>May 2012</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/04/'>April 2012</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/03/'>March 2012</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/02/'>February 2012</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2012/01/'>January 2012</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/12/'>December 2011</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/11/'>November 2011</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/10/'>October 2011</a>&nbsp;(7)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/09/'>September 2011</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/08/'>August 2011</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/07/'>July 2011</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/06/'>June 2011</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/05/'>May 2011</a>&nbsp;(11)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/04/'>April 2011</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/03/'>March 2011</a>&nbsp;(10)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/02/'>February 2011</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2011/01/'>January 2011</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/12/'>December 2010</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/11/'>November 2010</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/10/'>October 2010</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/09/'>September 2010</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/08/'>August 2010</a>&nbsp;(3)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/07/'>July 2010</a>&nbsp;(4)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/06/'>June 2010</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/05/'>May 2010</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/04/'>April 2010</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/03/'>March 2010</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/02/'>February 2010</a>&nbsp;(10)</li>
+	<li><a href='https://terrytao.wordpress.com/2010/01/'>January 2010</a>&nbsp;(12)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/12/'>December 2009</a>&nbsp;(11)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/11/'>November 2009</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/10/'>October 2009</a>&nbsp;(15)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/09/'>September 2009</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/08/'>August 2009</a>&nbsp;(13)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/07/'>July 2009</a>&nbsp;(10)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/06/'>June 2009</a>&nbsp;(11)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/05/'>May 2009</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/04/'>April 2009</a>&nbsp;(11)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/03/'>March 2009</a>&nbsp;(14)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/02/'>February 2009</a>&nbsp;(13)</li>
+	<li><a href='https://terrytao.wordpress.com/2009/01/'>January 2009</a>&nbsp;(18)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/12/'>December 2008</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/11/'>November 2008</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/10/'>October 2008</a>&nbsp;(10)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/09/'>September 2008</a>&nbsp;(5)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/08/'>August 2008</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/07/'>July 2008</a>&nbsp;(7)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/06/'>June 2008</a>&nbsp;(8)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/05/'>May 2008</a>&nbsp;(11)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/04/'>April 2008</a>&nbsp;(12)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/03/'>March 2008</a>&nbsp;(12)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/02/'>February 2008</a>&nbsp;(13)</li>
+	<li><a href='https://terrytao.wordpress.com/2008/01/'>January 2008</a>&nbsp;(17)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/12/'>December 2007</a>&nbsp;(10)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/11/'>November 2007</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/10/'>October 2007</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/09/'>September 2007</a>&nbsp;(7)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/08/'>August 2007</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/07/'>July 2007</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/06/'>June 2007</a>&nbsp;(6)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/05/'>May 2007</a>&nbsp;(10)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/04/'>April 2007</a>&nbsp;(11)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/03/'>March 2007</a>&nbsp;(9)</li>
+	<li><a href='https://terrytao.wordpress.com/2007/02/'>February 2007</a>&nbsp;(4)</li>
+			</ul>
+
+			</div><div id="categories-1" class="widget widget_categories"><h3>Categories</h3>
+			<ul>
+					<li class="cat-item cat-item-162892"><a href="https://terrytao.wordpress.com/category/expository/">expository</a> (334)
+<ul class='children'>
+	<li class="cat-item cat-item-4841"><a href="https://terrytao.wordpress.com/category/expository/tricks/">tricks</a> (13)
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-279350"><a href="https://terrytao.wordpress.com/category/guest-blog/">guest blog</a> (72)
+</li>
+	<li class="cat-item cat-item-3582"><a href="https://terrytao.wordpress.com/category/mathematics/">Mathematics</a> (989)
+<ul class='children'>
+	<li class="cat-item cat-item-1702720"><a href="https://terrytao.wordpress.com/category/mathematics/mathac/">math.AC</a> (9)
+</li>
+	<li class="cat-item cat-item-1440174"><a href="https://terrytao.wordpress.com/category/mathematics/mathag/">math.AG</a> (45)
+</li>
+	<li class="cat-item cat-item-1440182"><a href="https://terrytao.wordpress.com/category/mathematics/mathap/">math.AP</a> (123)
+</li>
+	<li class="cat-item cat-item-1702715"><a href="https://terrytao.wordpress.com/category/mathematics/mathat/">math.AT</a> (17)
+</li>
+	<li class="cat-item cat-item-1440094"><a href="https://terrytao.wordpress.com/category/mathematics/mathca/">math.CA</a> (203)
+</li>
+	<li class="cat-item cat-item-1440100"><a href="https://terrytao.wordpress.com/category/mathematics/mathco/">math.CO</a> (208)
+</li>
+	<li class="cat-item cat-item-1606003"><a href="https://terrytao.wordpress.com/category/mathematics/mathct/">math.CT</a> (9)
+</li>
+	<li class="cat-item cat-item-1440190"><a href="https://terrytao.wordpress.com/category/mathematics/mathcv/">math.CV</a> (40)
+</li>
+	<li class="cat-item cat-item-1440342"><a href="https://terrytao.wordpress.com/category/mathematics/mathdg/">math.DG</a> (37)
+</li>
+	<li class="cat-item cat-item-1440109"><a href="https://terrytao.wordpress.com/category/mathematics/mathds/">math.DS</a> (90)
+</li>
+	<li class="cat-item cat-item-1702685"><a href="https://terrytao.wordpress.com/category/mathematics/mathfa/">math.FA</a> (24)
+</li>
+	<li class="cat-item cat-item-1440160"><a href="https://terrytao.wordpress.com/category/mathematics/mathgm/">math.GM</a> (53)
+</li>
+	<li class="cat-item cat-item-1702723"><a href="https://terrytao.wordpress.com/category/mathematics/mathgn/">math.GN</a> (21)
+</li>
+	<li class="cat-item cat-item-1440379"><a href="https://terrytao.wordpress.com/category/mathematics/mathgr/">math.GR</a> (92)
+</li>
+	<li class="cat-item cat-item-1440175"><a href="https://terrytao.wordpress.com/category/mathematics/mathgt/">math.GT</a> (17)
+</li>
+	<li class="cat-item cat-item-1440153"><a href="https://terrytao.wordpress.com/category/mathematics/mathho/">math.HO</a> (17)
+</li>
+	<li class="cat-item cat-item-1702724"><a href="https://terrytao.wordpress.com/category/mathematics/mathit/">math.IT</a> (13)
+</li>
+	<li class="cat-item cat-item-1440125"><a href="https://terrytao.wordpress.com/category/mathematics/mathlo/">math.LO</a> (55)
+</li>
+	<li class="cat-item cat-item-1440121"><a href="https://terrytao.wordpress.com/category/mathematics/mathmg/">math.MG</a> (48)
+</li>
+	<li class="cat-item cat-item-1440193"><a href="https://terrytao.wordpress.com/category/mathematics/mathmp/">math.MP</a> (32)
+</li>
+	<li class="cat-item cat-item-1440120"><a href="https://terrytao.wordpress.com/category/mathematics/mathna/">math.NA</a> (27)
+</li>
+	<li class="cat-item cat-item-1440053"><a href="https://terrytao.wordpress.com/category/mathematics/mathnt/">math.NT</a> (220)
+</li>
+	<li class="cat-item cat-item-1702729"><a href="https://terrytao.wordpress.com/category/mathematics/mathoa/">math.OA</a> (22)
+</li>
+	<li class="cat-item cat-item-1440146"><a href="https://terrytao.wordpress.com/category/mathematics/mathpr/">math.PR</a> (114)
+</li>
+	<li class="cat-item cat-item-1440376"><a href="https://terrytao.wordpress.com/category/mathematics/mathqa/">math.QA</a> (6)
+</li>
+	<li class="cat-item cat-item-1440395"><a href="https://terrytao.wordpress.com/category/mathematics/mathra/">math.RA</a> (49)
+</li>
+	<li class="cat-item cat-item-1702678"><a href="https://terrytao.wordpress.com/category/mathematics/mathrt/">math.RT</a> (21)
+</li>
+	<li class="cat-item cat-item-1702696"><a href="https://terrytao.wordpress.com/category/mathematics/mathsg/">math.SG</a> (4)
+</li>
+	<li class="cat-item cat-item-1440331"><a href="https://terrytao.wordpress.com/category/mathematics/mathsp/">math.SP</a> (48)
+</li>
+	<li class="cat-item cat-item-1702731"><a href="https://terrytao.wordpress.com/category/mathematics/mathst/">math.ST</a> (11)
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-47932"><a href="https://terrytao.wordpress.com/category/non-technical/">non-technical</a> (254)
+<ul class='children'>
+	<li class="cat-item cat-item-102"><a href="https://terrytao.wordpress.com/category/non-technical/admin/">admin</a> (49)
+</li>
+	<li class="cat-item cat-item-521"><a href="https://terrytao.wordpress.com/category/non-technical/advertising/">advertising</a> (111)
+</li>
+	<li class="cat-item cat-item-26904563"><a href="https://terrytao.wordpress.com/category/non-technical/diversions-non-technical/">diversions</a> (8)
+</li>
+	<li class="cat-item cat-item-292"><a href="https://terrytao.wordpress.com/category/non-technical/media/">media</a> (27)
+	<ul class='children'>
+	<li class="cat-item cat-item-5465"><a href="https://terrytao.wordpress.com/category/non-technical/media/journals/">journals</a> (5)
+</li>
+	</ul>
+</li>
+	<li class="cat-item cat-item-21091"><a href="https://terrytao.wordpress.com/category/non-technical/obituary/">obituary</a> (15)
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-352"><a href="https://terrytao.wordpress.com/category/opinion/">opinion</a> (77)
+</li>
+	<li class="cat-item cat-item-19368"><a href="https://terrytao.wordpress.com/category/paper/">paper</a> (278)
+<ul class='children'>
+	<li class="cat-item cat-item-2364"><a href="https://terrytao.wordpress.com/category/paper/book/">book</a> (24)
+</li>
+	<li class="cat-item cat-item-349586"><a href="https://terrytao.wordpress.com/category/paper/companion/">Companion</a> (13)
+</li>
+	<li class="cat-item cat-item-3251"><a href="https://terrytao.wordpress.com/category/paper/update/">update</a> (27)
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-395"><a href="https://terrytao.wordpress.com/category/question/">question</a> (130)
+<ul class='children'>
+	<li class="cat-item cat-item-123554"><a href="https://terrytao.wordpress.com/category/question/polymath/">polymath</a> (89)
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-739"><a href="https://terrytao.wordpress.com/category/talk/">talk</a> (73)
+<ul class='children'>
+	<li class="cat-item cat-item-1922770"><a href="https://terrytao.wordpress.com/category/talk/dls/">DLS</a> (20)
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-1591"><a href="https://terrytao.wordpress.com/category/teaching/">teaching</a> (194)
+<ul class='children'>
+	<li class="cat-item cat-item-41596685"><a href="https://terrytao.wordpress.com/category/teaching/245a-real-analysis/">245A &#8211; Real analysis</a> (11)
+</li>
+	<li class="cat-item cat-item-14547275"><a href="https://terrytao.wordpress.com/category/teaching/245b-real-analysis/">245B &#8211; Real analysis</a> (22)
+</li>
+	<li class="cat-item cat-item-17974405"><a href="https://terrytao.wordpress.com/category/teaching/245c-real-analysis/">245C &#8211; Real analysis</a> (6)
+</li>
+	<li class="cat-item cat-item-537431920"><a href="https://terrytao.wordpress.com/category/teaching/246a-complex-analysis/">246A &#8211; complex analysis</a> (11)
+</li>
+	<li class="cat-item cat-item-710855219"><a href="https://terrytao.wordpress.com/category/teaching/246b-complex-analysis/">246B &#8211; complex analysis</a> (5)
+</li>
+	<li class="cat-item cat-item-607790043"><a href="https://terrytao.wordpress.com/category/teaching/246c-complex-analysis/">246C &#8211; complex analysis</a> (5)
+</li>
+	<li class="cat-item cat-item-791955116"><a href="https://terrytao.wordpress.com/category/teaching/247a-classical-fourier-analysis/">247A &#8211; Classical Fourier Analysis</a> (4)
+</li>
+	<li class="cat-item cat-item-696649769"><a href="https://terrytao.wordpress.com/category/teaching/247b-classical-fourier-analysis/">247B &#8211; Classical Fourier Analysis</a> (5)
+</li>
+	<li class="cat-item cat-item-303385441"><a href="https://terrytao.wordpress.com/category/teaching/254a-analytic-prime-number-theory/">254A &#8211; analytic prime number theory</a> (19)
+</li>
+	<li class="cat-item cat-item-3213081"><a href="https://terrytao.wordpress.com/category/teaching/254a-ergodic-theory/">254A &#8211; ergodic theory</a> (18)
+</li>
+	<li class="cat-item cat-item-63420371"><a href="https://terrytao.wordpress.com/category/teaching/254a-hilberts-fifth-problem/">254A &#8211; Hilbert&#039;s fifth problem</a> (12)
+</li>
+	<li class="cat-item cat-item-648060567"><a href="https://terrytao.wordpress.com/category/teaching/254a-incompressible-fluid-equations/">254A &#8211; Incompressible fluid equations</a> (5)
+</li>
+	<li class="cat-item cat-item-28369345"><a href="https://terrytao.wordpress.com/category/teaching/254a-random-matrices/">254A &#8211; random matrices</a> (14)
+</li>
+	<li class="cat-item cat-item-69769362"><a href="https://terrytao.wordpress.com/category/teaching/254b-expansion-in-groups/">254B &#8211; expansion in groups</a> (8)
+</li>
+	<li class="cat-item cat-item-32495288"><a href="https://terrytao.wordpress.com/category/teaching/254b-higher-order-fourier-analysis/">254B &#8211; Higher order Fourier analysis</a> (9)
+</li>
+	<li class="cat-item cat-item-664874586"><a href="https://terrytao.wordpress.com/category/teaching/255b-incompressible-euler-equations/">255B &#8211; incompressible Euler equations</a> (2)
+</li>
+	<li class="cat-item cat-item-403580383"><a href="https://terrytao.wordpress.com/category/teaching/275a-probability-theory/">275A &#8211; probability theory</a> (6)
+</li>
+	<li class="cat-item cat-item-5649515"><a href="https://terrytao.wordpress.com/category/teaching/285g-poincare-conjecture/">285G &#8211; poincare conjecture</a> (20)
+</li>
+	<li class="cat-item cat-item-26480429"><a href="https://terrytao.wordpress.com/category/teaching/logic-reading-seminar/">Logic reading seminar</a> (8)
+</li>
+</ul>
+</li>
+	<li class="cat-item cat-item-702846"><a href="https://terrytao.wordpress.com/category/the-sciences/">The sciences</a> (1)
+</li>
+	<li class="cat-item cat-item-200"><a href="https://terrytao.wordpress.com/category/travel/">travel</a> (26)
+</li>
+			</ul>
+
+			</div><div id="wp_tag_cloud-2" class="widget wp_widget_tag_cloud"><h3></h3><a href="https://terrytao.wordpress.com/tag/additive-combinatorics/" class="tag-cloud-link tag-link-1830943 tag-link-position-1" style="font-size: 20pt;" aria-label="additive combinatorics (35 items)">additive combinatorics</a>
+<a href="https://terrytao.wordpress.com/tag/ai/" class="tag-cloud-link tag-link-14067 tag-link-position-2" style="font-size: 22pt;" aria-label="AI (46 items)">AI</a>
+<a href="https://terrytao.wordpress.com/tag/approximate-groups/" class="tag-cloud-link tag-link-35999959 tag-link-position-3" style="font-size: 8.9090909090909pt;" aria-label="approximate groups (8 items)">approximate groups</a>
+<a href="https://terrytao.wordpress.com/tag/arithmetic-progressions/" class="tag-cloud-link tag-link-1831433 tag-link-position-4" style="font-size: 10.545454545455pt;" aria-label="arithmetic progressions (10 items)">arithmetic progressions</a>
+<a href="https://terrytao.wordpress.com/tag/artificial-intelligence/" class="tag-cloud-link tag-link-12374 tag-link-position-5" style="font-size: 8.9090909090909pt;" aria-label="Artificial Intelligence (8 items)">Artificial Intelligence</a>
+<a href="https://terrytao.wordpress.com/tag/ben-green/" class="tag-cloud-link tag-link-1831468 tag-link-position-6" style="font-size: 19.090909090909pt;" aria-label="Ben Green (31 items)">Ben Green</a>
+<a href="https://terrytao.wordpress.com/tag/cauchy-schwarz/" class="tag-cloud-link tag-link-4288862 tag-link-position-7" style="font-size: 8.9090909090909pt;" aria-label="Cauchy-Schwarz (8 items)">Cauchy-Schwarz</a>
+<a href="https://terrytao.wordpress.com/tag/central-limit-theorem/" class="tag-cloud-link tag-link-6358388 tag-link-position-8" style="font-size: 8pt;" aria-label="central limit theorem (7 items)">central limit theorem</a>
+<a href="https://terrytao.wordpress.com/tag/chowla-conjecture/" class="tag-cloud-link tag-link-30260268 tag-link-position-9" style="font-size: 12.545454545455pt;" aria-label="Chowla conjecture (13 items)">Chowla conjecture</a>
+<a href="https://terrytao.wordpress.com/tag/compressed-sensing/" class="tag-cloud-link tag-link-1831153 tag-link-position-10" style="font-size: 8.9090909090909pt;" aria-label="compressed sensing (8 items)">compressed sensing</a>
+<a href="https://terrytao.wordpress.com/tag/correspondence-principle/" class="tag-cloud-link tag-link-1831139 tag-link-position-11" style="font-size: 12.545454545455pt;" aria-label="correspondence principle (13 items)">correspondence principle</a>
+<a href="https://terrytao.wordpress.com/tag/distributions/" class="tag-cloud-link tag-link-37394 tag-link-position-12" style="font-size: 8pt;" aria-label="distributions (7 items)">distributions</a>
+<a href="https://terrytao.wordpress.com/tag/divisor-function/" class="tag-cloud-link tag-link-11431596 tag-link-position-13" style="font-size: 8pt;" aria-label="divisor function (7 items)">divisor function</a>
+<a href="https://terrytao.wordpress.com/tag/eigenvalues/" class="tag-cloud-link tag-link-1830977 tag-link-position-14" style="font-size: 12.545454545455pt;" aria-label="eigenvalues (13 items)">eigenvalues</a>
+<a href="https://terrytao.wordpress.com/tag/elias-stein/" class="tag-cloud-link tag-link-12629036 tag-link-position-15" style="font-size: 10.545454545455pt;" aria-label="Elias Stein (10 items)">Elias Stein</a>
+<a href="https://terrytao.wordpress.com/tag/emmanuel-breuillard/" class="tag-cloud-link tag-link-30622814 tag-link-position-16" style="font-size: 8.9090909090909pt;" aria-label="Emmanuel Breuillard (8 items)">Emmanuel Breuillard</a>
+<a href="https://terrytao.wordpress.com/tag/entropy/" class="tag-cloud-link tag-link-45250 tag-link-position-17" style="font-size: 11.272727272727pt;" aria-label="entropy (11 items)">entropy</a>
+<a href="https://terrytao.wordpress.com/tag/equidistribution/" class="tag-cloud-link tag-link-1835017 tag-link-position-18" style="font-size: 11.272727272727pt;" aria-label="equidistribution (11 items)">equidistribution</a>
+<a href="https://terrytao.wordpress.com/tag/erdos/" class="tag-cloud-link tag-link-3149574 tag-link-position-19" style="font-size: 8.9090909090909pt;" aria-label="Erdos (8 items)">Erdos</a>
+<a href="https://terrytao.wordpress.com/tag/ergodic-theory/" class="tag-cloud-link tag-link-1831136 tag-link-position-20" style="font-size: 14.545454545455pt;" aria-label="ergodic theory (17 items)">ergodic theory</a>
+<a href="https://terrytao.wordpress.com/tag/euler-equations/" class="tag-cloud-link tag-link-54629960 tag-link-position-21" style="font-size: 9.8181818181818pt;" aria-label="Euler equations (9 items)">Euler equations</a>
+<a href="https://terrytao.wordpress.com/tag/exponential-sums/" class="tag-cloud-link tag-link-32314539 tag-link-position-22" style="font-size: 11.818181818182pt;" aria-label="exponential sums (12 items)">exponential sums</a>
+<a href="https://terrytao.wordpress.com/tag/finite-fields/" class="tag-cloud-link tag-link-966672 tag-link-position-23" style="font-size: 14.545454545455pt;" aria-label="finite fields (17 items)">finite fields</a>
+<a href="https://terrytao.wordpress.com/tag/fourier-transform/" class="tag-cloud-link tag-link-1831011 tag-link-position-24" style="font-size: 13.454545454545pt;" aria-label="Fourier transform (15 items)">Fourier transform</a>
+<a href="https://terrytao.wordpress.com/tag/freimans-theorem/" class="tag-cloud-link tag-link-1831469 tag-link-position-25" style="font-size: 10.545454545455pt;" aria-label="Freiman&#039;s theorem (10 items)">Freiman&#039;s theorem</a>
+<a href="https://terrytao.wordpress.com/tag/gowers-uniformity-norm/" class="tag-cloud-link tag-link-12923358 tag-link-position-26" style="font-size: 8.9090909090909pt;" aria-label="Gowers uniformity norm (8 items)">Gowers uniformity norm</a>
+<a href="https://terrytao.wordpress.com/tag/gowers-uniformity-norms/" class="tag-cloud-link tag-link-31375369 tag-link-position-27" style="font-size: 16.363636363636pt;" aria-label="Gowers uniformity norms (22 items)">Gowers uniformity norms</a>
+<a href="https://terrytao.wordpress.com/tag/graph-theory/" class="tag-cloud-link tag-link-751916 tag-link-position-28" style="font-size: 8.9090909090909pt;" aria-label="graph theory (8 items)">graph theory</a>
+<a href="https://terrytao.wordpress.com/tag/gromovs-theorem/" class="tag-cloud-link tag-link-4549826 tag-link-position-29" style="font-size: 8pt;" aria-label="Gromov&#039;s theorem (7 items)">Gromov&#039;s theorem</a>
+<a href="https://terrytao.wordpress.com/tag/gue/" class="tag-cloud-link tag-link-45419 tag-link-position-30" style="font-size: 10.545454545455pt;" aria-label="GUE (10 items)">GUE</a>
+<a href="https://terrytao.wordpress.com/tag/hilberts-fifth-problem/" class="tag-cloud-link tag-link-49924079 tag-link-position-31" style="font-size: 14.545454545455pt;" aria-label="Hilbert&#039;s fifth problem (17 items)">Hilbert&#039;s fifth problem</a>
+<a href="https://terrytao.wordpress.com/tag/icm/" class="tag-cloud-link tag-link-345441 tag-link-position-32" style="font-size: 8.9090909090909pt;" aria-label="ICM (8 items)">ICM</a>
+<a href="https://terrytao.wordpress.com/tag/incompressible-euler-equations/" class="tag-cloud-link tag-link-53103315 tag-link-position-33" style="font-size: 11.818181818182pt;" aria-label="incompressible Euler equations (12 items)">incompressible Euler equations</a>
+<a href="https://terrytao.wordpress.com/tag/inverse-conjecture/" class="tag-cloud-link tag-link-2549157 tag-link-position-34" style="font-size: 8pt;" aria-label="inverse conjecture (7 items)">inverse conjecture</a>
+<a href="https://terrytao.wordpress.com/tag/joni-teravainen/" class="tag-cloud-link tag-link-586413386 tag-link-position-35" style="font-size: 12.545454545455pt;" aria-label="Joni Teravainen (13 items)">Joni Teravainen</a>
+<a href="https://terrytao.wordpress.com/tag/kaisa-matomaki/" class="tag-cloud-link tag-link-331326373 tag-link-position-36" style="font-size: 10.545454545455pt;" aria-label="Kaisa Matomaki (10 items)">Kaisa Matomaki</a>
+<a href="https://terrytao.wordpress.com/tag/kakeya-conjecture/" class="tag-cloud-link tag-link-5620918 tag-link-position-37" style="font-size: 11.818181818182pt;" aria-label="Kakeya conjecture (12 items)">Kakeya conjecture</a>
+<a href="https://terrytao.wordpress.com/tag/lie-algebras/" class="tag-cloud-link tag-link-1902551 tag-link-position-38" style="font-size: 9.8181818181818pt;" aria-label="Lie algebras (9 items)">Lie algebras</a>
+<a href="https://terrytao.wordpress.com/tag/lie-groups/" class="tag-cloud-link tag-link-1902550 tag-link-position-39" style="font-size: 13.090909090909pt;" aria-label="Lie groups (14 items)">Lie groups</a>
+<a href="https://terrytao.wordpress.com/tag/liouville-function/" class="tag-cloud-link tag-link-337765936 tag-link-position-40" style="font-size: 9.8181818181818pt;" aria-label="Liouville function (9 items)">Liouville function</a>
+<a href="https://terrytao.wordpress.com/tag/littlewood-offord-problem/" class="tag-cloud-link tag-link-3057411 tag-link-position-41" style="font-size: 9.8181818181818pt;" aria-label="Littlewood-Offord problem (9 items)">Littlewood-Offord problem</a>
+<a href="https://terrytao.wordpress.com/tag/maksym-radziwill/" class="tag-cloud-link tag-link-331326374 tag-link-position-42" style="font-size: 10.545454545455pt;" aria-label="Maksym Radziwill (10 items)">Maksym Radziwill</a>
+<a href="https://terrytao.wordpress.com/tag/mobius-function/" class="tag-cloud-link tag-link-1906988 tag-link-position-43" style="font-size: 9.8181818181818pt;" aria-label="Mobius function (9 items)">Mobius function</a>
+<a href="https://terrytao.wordpress.com/tag/navier-stokes-equations/" class="tag-cloud-link tag-link-1454673 tag-link-position-44" style="font-size: 12.545454545455pt;" aria-label="Navier-Stokes equations (13 items)">Navier-Stokes equations</a>
+<a href="https://terrytao.wordpress.com/tag/nilpotent-groups/" class="tag-cloud-link tag-link-5314333 tag-link-position-45" style="font-size: 11.818181818182pt;" aria-label="nilpotent groups (12 items)">nilpotent groups</a>
+<a href="https://terrytao.wordpress.com/tag/nilsequences/" class="tag-cloud-link tag-link-1906989 tag-link-position-46" style="font-size: 9.8181818181818pt;" aria-label="nilsequences (9 items)">nilsequences</a>
+<a href="https://terrytao.wordpress.com/tag/nonstandard-analysis/" class="tag-cloud-link tag-link-1831165 tag-link-position-47" style="font-size: 15.636363636364pt;" aria-label="nonstandard analysis (20 items)">nonstandard analysis</a>
+<a href="https://terrytao.wordpress.com/tag/paul-erdos/" class="tag-cloud-link tag-link-280018 tag-link-position-48" style="font-size: 15.272727272727pt;" aria-label="Paul Erdos (19 items)">Paul Erdos</a>
+<a href="https://terrytao.wordpress.com/tag/politics/" class="tag-cloud-link tag-link-398 tag-link-position-49" style="font-size: 12.545454545455pt;" aria-label="politics (13 items)">politics</a>
+<a href="https://terrytao.wordpress.com/tag/polymath1/" class="tag-cloud-link tag-link-16273585 tag-link-position-50" style="font-size: 13.454545454545pt;" aria-label="polymath1 (15 items)">polymath1</a>
+<a href="https://terrytao.wordpress.com/tag/polymath8/" class="tag-cloud-link tag-link-173120850 tag-link-position-51" style="font-size: 19.090909090909pt;" aria-label="polymath8 (31 items)">polymath8</a>
+<a href="https://terrytao.wordpress.com/tag/polymath15/" class="tag-cloud-link tag-link-603967522 tag-link-position-52" style="font-size: 11.818181818182pt;" aria-label="Polymath15 (12 items)">Polymath15</a>
+<a href="https://terrytao.wordpress.com/tag/polynomial-method/" class="tag-cloud-link tag-link-5620919 tag-link-position-53" style="font-size: 10.545454545455pt;" aria-label="polynomial method (10 items)">polynomial method</a>
+<a href="https://terrytao.wordpress.com/tag/polynomials/" class="tag-cloud-link tag-link-718088 tag-link-position-54" style="font-size: 16.363636363636pt;" aria-label="polynomials (22 items)">polynomials</a>
+<a href="https://terrytao.wordpress.com/tag/prime-gaps/" class="tag-cloud-link tag-link-13687252 tag-link-position-55" style="font-size: 10.545454545455pt;" aria-label="prime gaps (10 items)">prime gaps</a>
+<a href="https://terrytao.wordpress.com/tag/prime-numbers/" class="tag-cloud-link tag-link-864113 tag-link-position-56" style="font-size: 11.818181818182pt;" aria-label="prime numbers (12 items)">prime numbers</a>
+<a href="https://terrytao.wordpress.com/tag/prime-number-theorem/" class="tag-cloud-link tag-link-1831024 tag-link-position-57" style="font-size: 10.545454545455pt;" aria-label="prime number theorem (10 items)">prime number theorem</a>
+<a href="https://terrytao.wordpress.com/tag/random-matrices/" class="tag-cloud-link tag-link-1830975 tag-link-position-58" style="font-size: 19.272727272727pt;" aria-label="random matrices (32 items)">random matrices</a>
+<a href="https://terrytao.wordpress.com/tag/randomness/" class="tag-cloud-link tag-link-1568 tag-link-position-59" style="font-size: 17.272727272727pt;" aria-label="randomness (25 items)">randomness</a>
+<a href="https://terrytao.wordpress.com/tag/ratners-theorem/" class="tag-cloud-link tag-link-1834777 tag-link-position-60" style="font-size: 10.545454545455pt;" aria-label="Ratner&#039;s theorem (10 items)">Ratner&#039;s theorem</a>
+<a href="https://terrytao.wordpress.com/tag/regularity-lemma/" class="tag-cloud-link tag-link-1831196 tag-link-position-61" style="font-size: 11.272727272727pt;" aria-label="regularity lemma (11 items)">regularity lemma</a>
+<a href="https://terrytao.wordpress.com/tag/ricci-flow/" class="tag-cloud-link tag-link-1831237 tag-link-position-62" style="font-size: 11.272727272727pt;" aria-label="Ricci flow (11 items)">Ricci flow</a>
+<a href="https://terrytao.wordpress.com/tag/riemann-zeta-function/" class="tag-cloud-link tag-link-8089085 tag-link-position-63" style="font-size: 14.545454545455pt;" aria-label="Riemann zeta function (17 items)">Riemann zeta function</a>
+<a href="https://terrytao.wordpress.com/tag/sair/" class="tag-cloud-link tag-link-482610 tag-link-position-64" style="font-size: 8.9090909090909pt;" aria-label="SAIR (8 items)">SAIR</a>
+<a href="https://terrytao.wordpress.com/tag/schrodinger-equation/" class="tag-cloud-link tag-link-1454573 tag-link-position-65" style="font-size: 8.9090909090909pt;" aria-label="Schrodinger equation (8 items)">Schrodinger equation</a>
+<a href="https://terrytao.wordpress.com/tag/shannon-entropy/" class="tag-cloud-link tag-link-2862017 tag-link-position-66" style="font-size: 10.545454545455pt;" aria-label="Shannon entropy (10 items)">Shannon entropy</a>
+<a href="https://terrytao.wordpress.com/tag/sieve-theory/" class="tag-cloud-link tag-link-1831050 tag-link-position-67" style="font-size: 13.090909090909pt;" aria-label="sieve theory (14 items)">sieve theory</a>
+<a href="https://terrytao.wordpress.com/tag/structure/" class="tag-cloud-link tag-link-25716 tag-link-position-68" style="font-size: 16.363636363636pt;" aria-label="structure (22 items)">structure</a>
+<a href="https://terrytao.wordpress.com/tag/szemeredis-theorem/" class="tag-cloud-link tag-link-1831146 tag-link-position-69" style="font-size: 13.454545454545pt;" aria-label="Szemeredi&#039;s theorem (15 items)">Szemeredi&#039;s theorem</a>
+<a href="https://terrytao.wordpress.com/tag/tamar-ziegler/" class="tag-cloud-link tag-link-7591055 tag-link-position-70" style="font-size: 14pt;" aria-label="Tamar Ziegler (16 items)">Tamar Ziegler</a>
+<a href="https://terrytao.wordpress.com/tag/ucla/" class="tag-cloud-link tag-link-129023 tag-link-position-71" style="font-size: 8.9090909090909pt;" aria-label="UCLA (8 items)">UCLA</a>
+<a href="https://terrytao.wordpress.com/tag/ultrafilters/" class="tag-cloud-link tag-link-1831164 tag-link-position-72" style="font-size: 8.9090909090909pt;" aria-label="ultrafilters (8 items)">ultrafilters</a>
+<a href="https://terrytao.wordpress.com/tag/universality/" class="tag-cloud-link tag-link-553131 tag-link-position-73" style="font-size: 14pt;" aria-label="universality (16 items)">universality</a>
+<a href="https://terrytao.wordpress.com/tag/van-vu/" class="tag-cloud-link tag-link-9482008 tag-link-position-74" style="font-size: 15.636363636364pt;" aria-label="Van Vu (20 items)">Van Vu</a>
+<a href="https://terrytao.wordpress.com/tag/yitang-zhang/" class="tag-cloud-link tag-link-168303021 tag-link-position-75" style="font-size: 8.9090909090909pt;" aria-label="Yitang Zhang (8 items)">Yitang Zhang</a></div><div id="rss-2" class="widget widget_rss"><h3><a class="rsswidget" href="https://polymathprojects.org/feed/" title="Syndicate this content"><img style="background: orange; color: white; border: none;" width="14" height="14" src="https://s.wordpress.com/wp-includes/images/rss.png?m=1354137473i" alt="RSS" /></a> <a class="rsswidget" href="https://polymathprojects.org" title="Massively collaborative mathematical projects">The Polymath Blog</a></h3><ul><li><a class='rsswidget' href='https://polymathprojects.org/2026/04/03/polymath-news-and-ai/' title='A post over “Combinatorics and More” describes Nissan Hajaj’s proposal to combine AI with polymath projects. Together with Nissan Hajaj and Ido Kaminer we plan to run some projects (possibly also here on the Polymath Blog) and at a later stage to consider resources and tools that can advance such projects.   Tim Gowers recently proposed […]'>Polymath News and AI</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2021/02/20/polymath-projects-2021/' title='  After the success of Polymath1 and the launching of Polymath3 and Polymath4, Tim Gowers wrote a blog post “Possible future Polymath projects” for planning the next polymath project on his blog. The post mentioned 9 possible projects. (Four of them later turned  to polymath projects.) Following the post and separate posts describing some of […]'>Polymath projects 2021</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2019/06/09/a-sort-of-polymath-on-a-famous-mathoverflow-problem/' title='  Is there any polynomials of two variables with rational coefficients, such that the map  is a bijection?  This is a famous 9-years old open question on MathOverflow.  Terry Tao initiated a sort of polymath attempt to solve this problem conditioned on some conjectures from arithmetic algebraic geometry.  This project is based on an plan […]'>A sort of Polymath on a famous MathOverflow problem</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2019/02/03/ten-years-of-polymath/' title='Ten years ago on January 27, 2009, Polymath1 was proposed by Tim Gowers  and was launched on February 1, 2009. The first project was successful and it followed by 15 other formal polymath projects and a few other projects of similar nature.'>Ten Years of Polymath</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2018/10/19/updates-and-pictures/' title='Three short items: Progress on Rota’s conjecture (polymath12) by Bucić, Kwan, Pokrovskiy, and Sudakov First, there is a remarkable development on Rota’s basis conjecture (Polymath12) described in the paper Halfway to Rota’s basis conjecture, by Matija Bucić, Matthew Kwan, Alexey Pokrovskiy, and Benny Sudakov Abstract: In 1989, Rota made the following conject [&hellip;]'>Updates and Pictures</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2018/04/10/polymath-proposal-finding-simpler-unit-distance-graphs-of-chromatic-number-5/' title='The Hadwiger-Nelson problem is that of determining the chromatic number of the plane (), defined as the minimum number of colours that can be assigned to the points of the plane so as to prevent any two points unit distance apart from being the same colour. It was first posed in 1950 and the bounds […]'>Polymath proposal: finding simpler unit distance graphs of chromatic number 5</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2018/01/26/a-new-polymath-proposal-related-to-the-riemann-hypothesis-over-taos-blog/' title='(From a post “the music of the primes” by  Marcus du Sautoy.)   A new polymath proposal over Terry Tao’s blog who wrote: “Building on the interest expressed in the comments to this previous post, I am now formally proposing to initiate a “Polymath project” on the topic of obtaining new upper bounds on the de Bruijn-Newman constant . […]'>A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2018/01/26/spontaneous-polymath-14-a-success/' title='This post is to report an unplanned polymath project, now called polymath 14 that took place over Terry Tao’s blog. A problem was posed by Apoorva Khare was presented and discussed and openly and collectively solved. (And the paper arxived.)'>Spontaneous Polymath 14 – A success!</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2017/08/22/polymath-13-a-success/' title='This post is to note that the polymath13 project has successfully settled one of the major objective. Reports on it can be found on Gower’s blog especially in this post Intransitive dice IV: first problem more or less solved? and this post Intransitive dice VI: sketch proof of the main conjecture for the balanced-sequences model.  '>Polymath 13 – a success!</a></li><li><a class='rsswidget' href='https://polymathprojects.org/2017/05/15/non-transitive-dice-over-gowerss-blog/' title='A polymath-style project on non transitive dice (Wikipedea) is now running over Gowers blog. (Here is the link to the first post.)  '>Non-transitive Dice over Gowers’s Blog</a></li></ul></div>
+</div>
+
+</div>
+
+<div id="comments" class="commentlist">
+
+
+	
+		<div id="comments-meta">
+			<h2 class="comments-title">143 comments</h2>
+			<p class="comments-feed"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/feed/">Comments feed for this article</a></p>
+		</div>
+
+	
+		
+	<div class="comment even thread-even depth-1 vcard" id="comment-699959">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-699959" title="Permalink to this comment">23 November, 2026 at 2:41 am</a></p>
+			<p class="comment-author"><strong class="fn">Enrique Jordá Mora</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Enrique Jordá Mora&#039;s avatar' src='https://0.gravatar.com/avatar/395c794e65a40e94e4c8ea9d3fafc1de09464c1353c74a6f1ac2e89737ea04bf?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/395c794e65a40e94e4c8ea9d3fafc1de09464c1353c74a6f1ac2e89737ea04bf?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/395c794e65a40e94e4c8ea9d3fafc1de09464c1353c74a6f1ac2e89737ea04bf?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/395c794e65a40e94e4c8ea9d3fafc1de09464c1353c74a6f1ac2e89737ea04bf?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/395c794e65a40e94e4c8ea9d3fafc1de09464c1353c74a6f1ac2e89737ea04bf?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/395c794e65a40e94e4c8ea9d3fafc1de09464c1353c74a6f1ac2e89737ea04bf?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>The point is that Ravil Vakil and Brian Conrad have given some credit to Masullo&#8217;s preprint. That is a strong reason for not cosidering this as a &#8220;crank attempt&#8221;. Not clear at all that it will become a real proof, but I would like a human and understable proof, producieng new ideas and new lines of research.</p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_699959"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=699959#respond" data-commentid="699959" data-postid="18727" data-belowelement="comment-699959" data-respondelement="respond" data-replyto="Reply to Enrique Jordá Mora" aria-label="Reply to Enrique Jordá Mora">Reply</a>		</div>
+	</div>
+	
+	<div class="comment odd alt thread-odd thread-alt depth-1 vcard" id="comment-699961">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-699961" title="Permalink to this comment">23 November, 2026 at 2:58 am</a></p>
+			<p class="comment-author"><strong class="fn">Anonymous</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Unknown&#039;s avatar' src='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>Claude: 48% of the theorems the proof uses are only ever used inside their own file but not marked as private. </p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_699961"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=699961#respond" data-commentid="699961" data-postid="18727" data-belowelement="comment-699961" data-respondelement="respond" data-replyto="Reply to Anonymous" aria-label="Reply to Anonymous">Reply</a>		</div>
+	</div>
+	
+	<div class="comment even thread-even depth-1 vcard" id="comment-699978">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-699978" title="Permalink to this comment">23 November, 2026 at 8:03 am</a></p>
+			<p class="comment-author"><strong class="fn">Afled</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Afled&#039;s avatar' src='https://0.gravatar.com/avatar/f5d6dc1de5c7dc1a59dd8a93173389c4783dbaf107a474d2bb5d29c454ecdff4?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/f5d6dc1de5c7dc1a59dd8a93173389c4783dbaf107a474d2bb5d29c454ecdff4?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/f5d6dc1de5c7dc1a59dd8a93173389c4783dbaf107a474d2bb5d29c454ecdff4?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/f5d6dc1de5c7dc1a59dd8a93173389c4783dbaf107a474d2bb5d29c454ecdff4?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/f5d6dc1de5c7dc1a59dd8a93173389c4783dbaf107a474d2bb5d29c454ecdff4?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/f5d6dc1de5c7dc1a59dd8a93173389c4783dbaf107a474d2bb5d29c454ecdff4?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>I am uncomfortable with his narrative one that emphasizes his own long-standing struggles and achievements as a human mathematician, while simultaneously leveraging the overwhelming resources of a proprietary &#8220;frontier model.&#8221;</p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_699978"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=699978#respond" data-commentid="699978" data-postid="18727" data-belowelement="comment-699978" data-respondelement="respond" data-replyto="Reply to Afled" aria-label="Reply to Afled">Reply</a>		</div>
+	</div>
+	
+	<div class="comment odd alt thread-odd thread-alt depth-1 vcard parent" id="comment-699982">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-699982" title="Permalink to this comment">23 November, 2026 at 9:07 am</a></p>
+			<p class="comment-author"><strong class="fn">Anonymous</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Unknown&#039;s avatar' src='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>I cannot find the joke on the Internet, again, but I read it circa 2005.  </p>
+<p>A man sells his soul to the devil, in exchange for a proof of RH.  The devil says, &#8220;RH is true. Hmm.  Now, how can I explain it.&#8221;</p>
+<p>It&#8217;s 2026; nothing has changed.</p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_699982"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=699982#respond" data-commentid="699982" data-postid="18727" data-belowelement="comment-699982" data-respondelement="respond" data-replyto="Reply to Anonymous" aria-label="Reply to Anonymous">Reply</a>		</div>
+	</div>
+<ul class="children">
+	
+	<div class="comment byuser comment-author-otterpleasant78557c5071 even depth-2 vcard" id="comment-700022">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-700022" title="Permalink to this comment">23 November, 2026 at 9:40 pm</a></p>
+			<p class="comment-author"><strong class="fn"><a href="https://levf.org/" class="url" rel="ugc external nofollow">Aubrey de Grey</a></strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Aubrey de Grey&#039;s avatar' src='https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>Probably <a href="https://mathjokes4mathyfolks.wordpress.com/2011/03/01/hardy-har-har/" rel="nofollow ugc">https://mathjokes4mathyfolks.wordpress.com/2011/03/01/hardy-har-har/</a></p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_700022"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=700022#respond" data-commentid="700022" data-postid="18727" data-belowelement="comment-700022" data-respondelement="respond" data-replyto="Reply to Aubrey de Grey" aria-label="Reply to Aubrey de Grey">Reply</a>		</div>
+	</div>
+</ul><!-- .children -->
+	
+	<div class="comment odd alt thread-even depth-1 vcard" id="comment-700034">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-700034" title="Permalink to this comment">24 November, 2026 at 1:45 am</a></p>
+			<p class="comment-author"><strong class="fn">Lole</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Lole&#039;s avatar' src='https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>Anthropic must answer! Which specific Claude model was used? How much computational power was required to develop the proof? Which mathematical innovations originated from Claude, and which from Alpöge? Were the complete reasoning traces and model weights archived? Will the unpublished 250,000-page version of the proof be made available? Is Anthropic already working on a human-readable proof and further mathematical generalizations? How does Anthropic intend to collaborate with the mathematical community in the future in general?</p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_700034"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=700034#respond" data-commentid="700034" data-postid="18727" data-belowelement="comment-700034" data-respondelement="respond" data-replyto="Reply to Lole" aria-label="Reply to Lole">Reply</a>		</div>
+	</div>
+	
+	<div class="comment even thread-odd thread-alt depth-1 vcard parent" id="comment-700036">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-700036" title="Permalink to this comment">24 November, 2026 at 2:13 am</a></p>
+			<p class="comment-author"><strong class="fn">Lole</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Lole&#039;s avatar' src='https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/2df4168b88a9b65008afe0bd9ba2ff873dcdfdb3d0c477d1976b21e6580f01b4?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>In the future, the most powerful mathematical AI systems must be trained to transform lengthy formal proofs into elegant, human-readable mathematical research papers. This requires sophisticated mathematical knowledge management, the ability to identify, locate, and appropriately cite established results, and the capacity to clearly articulate genuinely the parts which contain new mathematical contributions.</p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_700036"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=700036#respond" data-commentid="700036" data-postid="18727" data-belowelement="comment-700036" data-respondelement="respond" data-replyto="Reply to Lole" aria-label="Reply to Lole">Reply</a>		</div>
+	</div>
+<ul class="children">
+	
+	<div class="comment odd alt depth-2 vcard" id="comment-700335">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-700335" title="Permalink to this comment">4 December, 2026 at 10:44 am</a></p>
+			<p class="comment-author"><strong class="fn">Hernan</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Hernan&#039;s avatar' src='https://1.gravatar.com/avatar/15523bd93931821fd228f67f3e65c87e731f4f91a1f29c61df3748bcda154181?s=32&#038;d=identicon&#038;r=PG' srcset='https://1.gravatar.com/avatar/15523bd93931821fd228f67f3e65c87e731f4f91a1f29c61df3748bcda154181?s=32&#038;d=identicon&#038;r=PG 1x, https://1.gravatar.com/avatar/15523bd93931821fd228f67f3e65c87e731f4f91a1f29c61df3748bcda154181?s=48&#038;d=identicon&#038;r=PG 1.5x, https://1.gravatar.com/avatar/15523bd93931821fd228f67f3e65c87e731f4f91a1f29c61df3748bcda154181?s=64&#038;d=identicon&#038;r=PG 2x, https://1.gravatar.com/avatar/15523bd93931821fd228f67f3e65c87e731f4f91a1f29c61df3748bcda154181?s=96&#038;d=identicon&#038;r=PG 3x, https://1.gravatar.com/avatar/15523bd93931821fd228f67f3e65c87e731f4f91a1f29c61df3748bcda154181?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>What about nunerical methods? will we enter the dark ages where some few companies, with their inmemse budget, can afford research with AI power that no academic community can afford? They might just keep the numerical methods unpublished to have an edge among other companies and science becomes just a collateral „opfer“.  University research will lose ground here and lack behind, consistenly. </p>
+<p>I only see a regulation to this if we start to charge  fees on companies for AI calibration on  research that emerged in academia,  to nivelate the cash flow into academia budget.</p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_700335"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=700335#respond" data-commentid="700335" data-postid="18727" data-belowelement="comment-700335" data-respondelement="respond" data-replyto="Reply to Hernan" aria-label="Reply to Hernan">Reply</a>		</div>
+	</div>
+</ul><!-- .children -->
+	
+	<div class="comment even thread-even depth-1 vcard parent" id="comment-700101">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-700101" title="Permalink to this comment">25 November, 2026 at 12:42 pm</a></p>
+			<p class="comment-author"><strong class="fn">Lole</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Lole&#039;s avatar' src='https://2.gravatar.com/avatar/2f5ed58022d2e8589c182bdc1ac971667bb5bff884f7c2c3ed316c0d9d79c9af?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/2f5ed58022d2e8589c182bdc1ac971667bb5bff884f7c2c3ed316c0d9d79c9af?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/2f5ed58022d2e8589c182bdc1ac971667bb5bff884f7c2c3ed316c0d9d79c9af?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/2f5ed58022d2e8589c182bdc1ac971667bb5bff884f7c2c3ed316c0d9d79c9af?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/2f5ed58022d2e8589c182bdc1ac971667bb5bff884f7c2c3ed316c0d9d79c9af?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/2f5ed58022d2e8589c182bdc1ac971667bb5bff884f7c2c3ed316c0d9d79c9af?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>Anthropic should donate an immediate huge amount of compute for the Formal-to-Informal Proof Translation of the GRH proof! Silence instead. </p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_700101"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=700101#respond" data-commentid="700101" data-postid="18727" data-belowelement="comment-700101" data-respondelement="respond" data-replyto="Reply to Lole" aria-label="Reply to Lole">Reply</a>		</div>
+	</div>
+<ul class="children">
+	
+	<div class="comment byuser comment-author-otterpleasant78557c5071 odd alt depth-2 vcard" id="comment-700103">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-700103" title="Permalink to this comment">25 November, 2026 at 1:39 pm</a></p>
+			<p class="comment-author"><strong class="fn"><a href="https://levf.org/" class="url" rel="ugc external nofollow">Aubrey de Grey</a></strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Aubrey de Grey&#039;s avatar' src='https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/c5f4daf389116728b3adc0ab6817e611559d5471f56095cdcf075f7d116e1467?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>Well, they just released this: <a href="https://github.com/lsernau/grh-lean" rel="nofollow ugc">https://github.com/lsernau/grh-lean</a></p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_700103"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=700103#respond" data-commentid="700103" data-postid="18727" data-belowelement="comment-700103" data-respondelement="respond" data-replyto="Reply to Aubrey de Grey" aria-label="Reply to Aubrey de Grey">Reply</a>		</div>
+	</div>
+</ul><!-- .children -->
+	
+	<div class="comment even thread-odd thread-alt depth-1 vcard" id="comment-700124">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-700124" title="Permalink to this comment">26 November, 2026 at 4:07 am</a></p>
+			<p class="comment-author"><strong class="fn">Mike Lee</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Unknown&#039;s avatar' src='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG' srcset='https://0.gravatar.com/avatar/?s=32&#038;d=identicon&#038;r=PG 1x, https://0.gravatar.com/avatar/?s=48&#038;d=identicon&#038;r=PG 1.5x, https://0.gravatar.com/avatar/?s=64&#038;d=identicon&#038;r=PG 2x, https://0.gravatar.com/avatar/?s=96&#038;d=identicon&#038;r=PG 3x, https://0.gravatar.com/avatar/?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>Does passing the lean compilation mean the proof is correct and valid?</p>
+<p>Suppose that the human readable version is 500 pages long or more, I wouldn&#8217;t be interested in reading it even if I am the journal referee or a mathematician.</p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_700124"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=700124#respond" data-commentid="700124" data-postid="18727" data-belowelement="comment-700124" data-respondelement="respond" data-replyto="Reply to Mike Lee" aria-label="Reply to Mike Lee">Reply</a>		</div>
+	</div>
+	
+	<div class="comment byuser comment-author-rgregoryclark odd alt thread-even depth-1 vcard" id="comment-700490">
+		<div class="comment-metadata">
+			<p class="comment-permalink"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/#comment-700490" title="Permalink to this comment">10 December, 2026 at 8:25 am</a></p>
+			<p class="comment-author"><strong class="fn">Robert Clark</strong></p>
+					</div>
+
+		<div class="comment-content">
+			<img referrerpolicy="no-referrer" alt='Robert Clark&#039;s avatar' src='https://2.gravatar.com/avatar/e32c2b926625aab84eafc63076e21d036399641f8629387fdf29110a949e5c79?s=32&#038;d=identicon&#038;r=PG' srcset='https://2.gravatar.com/avatar/e32c2b926625aab84eafc63076e21d036399641f8629387fdf29110a949e5c79?s=32&#038;d=identicon&#038;r=PG 1x, https://2.gravatar.com/avatar/e32c2b926625aab84eafc63076e21d036399641f8629387fdf29110a949e5c79?s=48&#038;d=identicon&#038;r=PG 1.5x, https://2.gravatar.com/avatar/e32c2b926625aab84eafc63076e21d036399641f8629387fdf29110a949e5c79?s=64&#038;d=identicon&#038;r=PG 2x, https://2.gravatar.com/avatar/e32c2b926625aab84eafc63076e21d036399641f8629387fdf29110a949e5c79?s=96&#038;d=identicon&#038;r=PG 3x, https://2.gravatar.com/avatar/e32c2b926625aab84eafc63076e21d036399641f8629387fdf29110a949e5c79?s=128&#038;d=identicon&#038;r=PG 4x' class='avatar avatar-32' height='32' width='32' loading='lazy' decoding='async' />			<p>In analysis of AI proofs are compactifying methods used? Can you convert via Lean into logic symbols then use advanced AI to get equivalent argument but at shorter lengths, then use advanced AI to convert back into normal English language proofs?</p>
+<div class="cs-rating pd-rating" id="pd_rating_holder_132742_comm_700490"></div>		</div>
+		<div class="reply">
+				<a rel="nofollow" class="comment-reply-link" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-2/?replytocom=700490#respond" data-commentid="700490" data-postid="18727" data-belowelement="comment-700490" data-respondelement="respond" data-replyto="Reply to Robert Clark" aria-label="Reply to Robert Clark">Reply</a>		</div>
+	</div>
+
+	<div class="navigation">
+		<div class="alignleft"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/comment-page-1/#comments" >&laquo; Older Comments</a></div>
+		<div class="alignright"></div>
+	</div>
+
+	<br />
+
+
+
+		<div id="respond" class="comment-respond">
+		<h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#respond" style="display:none;">Cancel reply</a></small></h3><form action="https://terrytao.wordpress.com/wp-comments-post.php" method="post" id="commentform" class="comment-form"><div class="jetpack-comments" data-jetpack-comments="{&quot;postId&quot;:18727,&quot;loginUrl&quot;:&quot;https://terrytao.wordpress.com/wp-login.php?redirect_to=https%3A%2F%2Fterrytao.wordpress.com%2F2026%2F11%2F20%2Funforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis%2F&quot;,&quot;logoutUrl&quot;:&quot;&quot;,&quot;submit&quot;:{&quot;id&quot;:&quot;submit&quot;,&quot;name&quot;:&quot;submit&quot;,&quot;class&quot;:&quot;submit&quot;,&quot;wrapClass&quot;:&quot;&quot;,&quot;label&quot;:&quot;Comment&quot;},&quot;subscriptions&quot;:[{&quot;name&quot;:&quot;subscribe&quot;,&quot;label&quot;:&quot;Notify me of new comments by email.&quot;,&quot;checked&quot;:false},{&quot;name&quot;:&quot;subscribe_blog&quot;,&quot;label&quot;:&quot;Subscribe to keep up with What&#039;s new.&quot;,&quot;checked&quot;:false}]}"><div class="jetpack-comments__plain"><p class="comment-form-author"><label for="author">Name</label><input id="author" name="author" type="text" value="" /></p><p class="comment-form-email"><label for="email">Email</label><input id="email" name="email" type="email" value="" /></p><p class="comment-form-url"><label for="url">Website</label><input id="url" name="url" type="text" value="" maxlength="200" /></p></div><div class="jetpack-comments__box"><textarea id="comment" name="comment" class="jetpack-comments__textarea" rows="2" required maxlength="65525" aria-label="Comment" placeholder="Write a comment..."></textarea><div class="jetpack-comments__actions"><span class="jetpack-comments__submit"><input name="submit" type="submit" id="submit" class="submit" value="Comment" /></span><span class="jetpack-comments__identity"></span></div></div></div><noscript><style>.jetpack-comments{display:none!important}</style><p>Turn on JavaScript to leave a comment.</p></noscript><input type='hidden' name='comment_post_ID' value='18727' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+<p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="891eb1b7ec" /></p><p style="display: none !important;" class="akismet-fields-container" data-prefix="ak_"><label>&#916;<textarea name="ak_hp_textarea" cols="45" rows="8" maxlength="100"></textarea></label><input type="hidden" id="ak_js_1" name="ak_js" value="145"/><script>
+document.getElementById( "ak_js_1" ).setAttribute( "value", ( new Date() ).getTime() );
+</script>
+</p></form>	</div><!-- #respond -->
+	
+
+</div><!-- #comments --></div>
+
+<div id="footer">
+
+	<div id="miscellany">
+
+	<div class="widgets">
+
+	<div id="text-1" class="widget widget_text"><h3>For commenters</h3>			<div class="textwidget"><p>To enter in LaTeX in comments, use $latex <i>&lt;Your LaTeX code&gt;</i>$ (without the &lt; and &gt; signs, of course; in fact, these signs should be avoided as they can cause formatting errors). Also, backslashes \ need to be doubled as \\.  See the <a href="https://terrytao.wordpress.com/about/">about page</a> for details and for other commenting policy.</p>
+</div>
+		</div>
+	</div>
+
+	</div>
+
+
+	<div id="about">
+		<div class="navigation">
+							<div class="left"><a href="https://terrytao.wordpress.com/2026/11/13/introducing-mathhelm-a-place-to-discuss-ai-generated-papers/" rel="prev"><span>&laquo;</span> Introducing MathHelm: A Place to discuss AI-generated&nbsp;papers</a></div>
+			<div class="right"><a href="https://terrytao.wordpress.com/2026/11/20/postdoc-positions-at-the-columbia-data-science-institute/" rel="next">Postdoc positions at the Columbia Data Science&nbsp;Institute <span>&raquo;</span></a></div>
+				</div>
+	</div>
+
+
+	<div id="theme-info">
+		<div class="primary content">
+			<p><span class="generator"><a href="https://wordpress.com/?ref=footer_blog" rel="nofollow">Blog at WordPress.com.</a></span>Ben Eastaugh and Chris Sternal-Johnson. </span></p>
+		</div>
+		<div class="secondary">
+			<p><a class="feed" title="Subscribe to the What&#039;s new feed" href="https://terrytao.wordpress.com/feed/">Subscribe to feed.</a></p>
+		</div>
+	</div>
+
+
+</div>
+
+</div><!--  -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/files/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/pub/tarski/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="grofiles-cards-js" src="//0.gravatar.com/js/hovercards/hovercards.min.js?ver=202651fffb5f6f8dc7a9c7ad08f16ba2e694fddff32cc1793b3fe3b32aaa232a52550e"></script>
+<script id="wpgroho-js-extra">
+var WPGroHo = {"my_hash":""};
+//# sourceURL=wpgroho-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/wp-content/mu-plugins/gravatar-hovercards/wpgroho.js?m=1795391107i'></script>
+
+	<script>
+		// Initialize and attach hovercards to all gravatars
+		( function() {
+			function init() {
+				if ( typeof Gravatar === 'undefined' ) {
+					return;
+				}
+
+				if ( typeof Gravatar.init !== 'function' ) {
+					return;
+				}
+
+				Gravatar.profile_cb = function ( hash, id ) {
+					WPGroHo.syncProfileData( hash, id );
+				};
+
+				Gravatar.my_hash = WPGroHo.my_hash;
+				Gravatar.init(
+					'body',
+					'#wp-admin-bar-my-account',
+					{
+						i18n: {
+							'Edit your profile →': 'Edit your profile →',
+							'View profile →': 'View profile →',
+							'Contact': 'Contact',
+							'Send money': 'Send money',
+							'Sorry, we are unable to load this Gravatar profile.': 'Sorry, we are unable to load this Gravatar profile.',
+							'Gravatar not found.': 'Gravatar not found.',
+							'Too Many Requests.': 'Too Many Requests.',
+							'Internal Server Error.': 'Internal Server Error.',
+							'Is this you?': 'Is this you?',
+							'Claim your free profile.': 'Claim your free profile.',
+							'Email': 'Email',
+							'Home Phone': 'Home Phone',
+							'Work Phone': 'Work Phone',
+							'Cell Phone': 'Cell Phone',
+							'Contact Form': 'Contact Form',
+							'Calendar': 'Calendar',
+						},
+					}
+				);
+			}
+
+			if ( document.readyState !== 'loading' ) {
+				init();
+			} else {
+				document.addEventListener( 'DOMContentLoaded', init );
+			}
+		} )();
+	</script>
+
+		<div style="display:none">
+	<div class="grofile-hash-map-859105db5c5c0865984a00bac4d84b9e">
+	</div>
+	<div class="grofile-hash-map-15bc9119f431bcbf20b4a310f5777e61">
+	</div>
+	<div class="grofile-hash-map-97c24ce821b68451345eb769a7e4fe67">
+	</div>
+	<div class="grofile-hash-map-461af61e6017738807e041f9a8f8338b">
+	</div>
+	<div class="grofile-hash-map-cd627b7025655fa8cf00d467e279070e">
+	</div>
+	<div class="grofile-hash-map-d41d8cd98f00b204e9800998ecf8427e">
+	</div>
+	<div class="grofile-hash-map-503b2a55b461cb26ee761d51dd4a1af7">
+	</div>
+	<div class="grofile-hash-map-055cb799e4d462494616eae411286d9b">
+	</div>
+	<div class="grofile-hash-map-9d0ce0d5313409c6f7a6f4f19ac65f45">
+	</div>
+	<div class="grofile-hash-map-1e260ce4e2e9ca360b1bfb82329bc09c">
+	</div>
+	<div class="grofile-hash-map-bfc23c54a46b5790959a0f5bf66e17c4">
+	</div>
+	<div class="grofile-hash-map-404411e53627cae2c7a6344696d8efdc">
+	</div>
+	<div class="grofile-hash-map-d12c8c99c97546e1ccfd8443f8ccd379">
+	</div>
+	<div class="grofile-hash-map-2f64af272c68b06fe62ce575c3fd6557">
+	</div>
+	<div class="grofile-hash-map-55d97bc6c831c2f1898c97b8042bc1f8">
+	</div>
+	<div class="grofile-hash-map-293cc68da2280491342ffb6ad0a83ef9">
+	</div>
+	<div class="grofile-hash-map-21fcdb20b551cad46c4ebdbd3efbfe52">
+	</div>
+	</div>
+			<div id="actionbar" dir="ltr" style="display: none;"
+				class="actnbr-pub-tarski" role="region" aria-label="Site actions">
+			<span class="actnbr-live" aria-live="polite"></span>
+			<ul>
+										<li class="actnbr-btn">
+							<a class="actnbr-action actnbr-actn-comment" href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comments">
+								<svg class="actnbr-icon actnbr-icon-comment" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18 4H6c-1.1 0-2 .9-2 2v12.9c0 .6.5 1.1 1.1 1.1.3 0 .5-.1.8-.3L8.5 17H18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm.5 11c0 .3-.2.5-.5.5H7.9l-2.4 2.4V6c0-.3.2-.5.5-.5h12c.3 0 .5.2.5.5v9z"/></svg>								<span>Comment							</span>
+							</a>
+						</li>
+											<li class="actnbr-btn">
+							<a class="actnbr-action actnbr-actn-reblog" href="" role="button">
+								<svg class="actnbr-icon actnbr-icon-reusable-block" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M7 7.2h8.2L13.5 9l1.1 1.1 3.6-3.6-3.5-4-1.1 1 1.9 2.3H7c-.9 0-1.7.3-2.3.9-1.4 1.5-1.4 4.2-1.4 5.6v.2h1.5v-.3c0-1.1 0-3.5 1-4.5.3-.3.7-.5 1.2-.5zm13.8 4V11h-1.5v.3c0 1.1 0 3.5-1 4.5-.3.3-.7.5-1.3.5H8.8l1.7-1.7-1.1-1.1L5.9 17l3.5 4 1.1-1-1.9-2.3H17c.9 0 1.7-.3 2.3-.9 1.5-1.4 1.5-4.2 1.5-5.6z"/></svg><span>Reblog</span>
+							</a>
+						</li>
+											<li class="actnbr-btn actnbr-hidden">
+										<a class="actnbr-action actnbr-actn-follow " href="" role="button" aria-haspopup="dialog" aria-expanded="false">
+				<svg class="actnbr-icon actnbr-icon-bell" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 11.5c0 1.353.17 2.368.976 3 .266.209.602.376 1.024.5v1H5v-1c.422-.124.757-.291 1.024-.5.806-.632.976-1.647.976-3V9c0-2.8 2.2-5 5-5s5 2.2 5 5v2.5ZM15.5 9v2.5c0 .93.066 1.98.515 2.897l.053.103H7.932a4.018 4.018 0 0 0 .053-.103c.449-.917.515-1.967.515-2.897V9c0-1.972 1.528-3.5 3.5-3.5s3.5 1.528 3.5 3.5Zm-5.492 9.008c0-.176.023-.346.065-.508h3.854A1.996 1.996 0 0 1 12 20c-1.1 0-1.992-.892-1.992-1.992Z"/></svg>				<span>Subscribe</span>
+			</a>
+			<a class="actnbr-action actnbr-actn-following  no-display" href="" role="button">
+				<svg class="actnbr-icon actnbr-icon-check" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="fill: none" stroke="currentColor" stroke-width="1.5"><path d="M7 12L10 15L17 8" vector-effect="non-scaling-stroke"/></svg>				<span>Subscribed</span>
+			</a>
+																<div class="actnbr-popover actnbr-panel actnbr-notice" id="follow-bubble" role="dialog" aria-label="Subscribe to What&#039;s new">
+								<div class="actnbr-follow-bubble">
+								<div class="actnbr-panel__group"><a class="actnbr-menu__item actnbr-sitename" href="https://terrytao.wordpress.com"><img loading='lazy' alt='' src='https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=50&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png' srcset='https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=50&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 1x, https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=75&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 1.5x, https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=100&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 2x, https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=150&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 3x, https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=200&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 4x' class='avatar avatar-50' height='50' width='50' /><span class="actnbr-menu__label">What&#039;s new</span></a></div>																	<div class="actnbr-panel__group">
+										<div class="actnbr-message no-display" aria-live="polite"></div>
+										<form method="post" action="https://subscribe.wordpress.com" accept-charset="utf-8" class="no-display">
+																							<div class="actnbr-follow-count">Join 12,801 other subscribers</div>
+																							<input type="email" name="email" placeholder="Want updates? Enter your email" class="actnbr-email-field" aria-label="Email address" />
+											<input type="hidden" name="action" value="subscribe" />
+											<input type="hidden" name="blog_id" value="817149" />
+											<input type="hidden" name="source" value="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" />
+											<input type="hidden" name="sub-type" value="actionbar-follow" />
+											<input type="hidden" id="_wpnonce" name="_wpnonce" value="e861dc41b5" />											<button type="submit" class="actnbr-button">Sign me up</button>
+										</form>
+										<p class="actnbr-login-nudge">
+											Have a WordPress.com account? <a href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fterrytao.wordpress.com%2F2026%2F11%2F20%2Funforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis%2F&#038;signup_flow=account">Log in now.</a>										</p>
+									</div>
+																	</div>
+							</div>
+						</li>
+									<li class="actnbr-ellipsis actnbr-hidden">
+					<button type="button" class="actnbr-more-toggle" aria-haspopup="true" aria-expanded="false" aria-label="More options">
+						<svg class="actnbr-icon actnbr-icon-more-horizontal" width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M11 13h2v-2h-2v2zm-6 0h2v-2H5v2zm12-2v2h2v-2h-2z"/></svg>					</button>
+					<div class="actnbr-popover actnbr-menu" role="menu" aria-label="Site options">
+						<div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-sitename" href="https://terrytao.wordpress.com"><img loading='lazy' alt='' src='https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=50&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png' srcset='https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=50&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 1x, https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=75&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 1.5x, https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=100&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 2x, https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=150&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 3x, https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=200&#038;d=https%3A%2F%2Fs-ssl.wordpress.com%2Fi%2Flogo%2Fwpcom-gray-white.png 4x' class='avatar avatar-50' height='50' width='50' /><span class="actnbr-menu__label">What&#039;s new</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-shortlink" href="https://wp.me/p3qzP-4S3"><span class="actnbr-menu__label actnbr-shortlink__text">Copy shortlink</span><span class="actnbr-menu__icon actnbr-shortlink__icon"><svg class="actnbr-icon actnbr-icon-copy" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 4.5h11a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5ZM3 5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm17 3v10.75c0 .69-.56 1.25-1.25 1.25H6v1.5h12.75a2.75 2.75 0 0 0 2.75-2.75V8H20Z"/></svg></span><span class="actnbr-menu__icon actnbr-shortlink__icon-copied"><svg class="actnbr-icon actnbr-icon-check" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="fill: none" stroke="currentColor" stroke-width="1.5"><path d="M7 12L10 15L17 8" vector-effect="non-scaling-stroke"/></svg></span></a><a role="menuitem" class="actnbr-menu__item actnbr-reader" href="https://wordpress.com/reader/blogs/817149/posts/18727"><span class="actnbr-menu__label">View post in Reader</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-subs" href="https://subscribe.wordpress.com/"><span class="actnbr-menu__label">Manage subscriptions</span></a><a role="menuitem" class="actnbr-menu__item actnbr-signup" href="https://wordpress.com/start/"><span class="actnbr-menu__label">Sign up</span></a><a role="menuitem" class="actnbr-menu__item actnbr-login" href="https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fterrytao.wordpress.com%2F2026%2F11%2F20%2Funforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis%2F&#038;signup_flow=account"><span class="actnbr-menu__label">Log in</span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item flb-report" href="https://wordpress.com/abuse/?report_url=https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" target="_blank" rel="noopener noreferrer"><span class="actnbr-menu__label">Report this content</span><span class="actnbr-menu__icon"><svg class="actnbr-icon actnbr-icon-external" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="currentColor"><path d="M19.5 4.5h-7V6h4.44l-5.97 5.97 1.06 1.06L18 7.06v4.44h1.5v-7Zm-13 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3H17v3a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h3V5.5h-3Z"/></svg></span></a></div><div class="actnbr-menu__group" role="group"><a role="menuitem" class="actnbr-menu__item actnbr-fold" href=""><span class="actnbr-menu__label">Collapse this bar</span></a></div>					</div>
+				</li>
+			</ul>
+		</div>
+		<script>
+window.addEventListener( "DOMContentLoaded", function () {
+				var link = document.createElement( "link" );
+				link.href = "\/wp-content\/mu-plugins\/jetpack-plugin\/moon\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.css?ver=53f8c839663979c89a1c";
+				link.rel = "stylesheet";
+				document.head.appendChild( link );
+
+				var script = document.createElement( "script" );
+				script.src = "\/wp-content\/mu-plugins\/jetpack-plugin\/moon\/jetpack_vendor\/automattic\/jetpack-newsletter\/src\/..\/build\/action-bar.js?ver=53f8c839663979c89a1c";
+				document.body.appendChild( script );
+			} );
+</script>
+
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/":18727};
+	</script>
+						
+	<script type="text/javascript">
+		(function () {
+			var wpcom_reblog = {
+				source: 'toolbar',
+
+				toggle_reblog_box_flair: function (obj_id, post_id) {
+
+					// Go to site selector. This will redirect to their blog if they only have one.
+					const postEndpoint = `https://wordpress.com/post`;
+
+					// Ideally we would use the permalink here, but fortunately this will be replaced with the 
+					// post permalink in the editor.
+					const originalURL = `${ document.location.href }?page_id=${ post_id }`; 
+					
+					const url =
+						postEndpoint +
+						'?url=' +
+						encodeURIComponent( originalURL ) +
+						'&is_post_share=true' +
+						'&v=5';
+
+					const redirect = function () {
+						if (
+							! window.open( url, '_blank' )
+						) {
+							location.href = url;
+						}
+					};
+
+					if ( /Firefox/.test( navigator.userAgent ) ) {
+						setTimeout( redirect, 0 );
+					} else {
+						redirect();
+					}
+				},
+			};
+
+			window.wpcom_reblog = wpcom_reblog;
+		})();
+	</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-content/mu-plugins/likes/queuehandler.js,/wp-includes/js/comment-reply.min.js?m=1793640403j'></script>
+<script id="crowdsignal-rating-js-before">
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_699959={"id":132742,"unique_id":"wp-comment-699959","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BThe%20point%20is%20that%20Ravil%20Vakil%20and%20Brian%20Conrad%20have%20given%20some%20credit%20to%20Masullo%26%23039%3Bs%20preprint.%20That%20is%20a%20strong%20reason%20for%20not%20cosidering%20this%20as%20a%20%26quot%3Bcrank%20attempt%26quot%3B.%20Not%20clea...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-699959","item_id":"_comm_699959"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_699961={"id":132742,"unique_id":"wp-comment-699961","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BClaude%3A%2048%25%20of%20the%20theorems%20the%20proof%20uses%20are%20only%20ever%20used%20inside%20their%20own%20file%20but%20not%20marked%20as%20private.%20%26lt%3B%2Fp%26gt%3B%26lt%3B%21--%20%2Fwp%3Aparagraph%20--%26gt%3B...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-699961","item_id":"_comm_699961"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_699978={"id":132742,"unique_id":"wp-comment-699978","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BI%20am%20uncomfortable%20with%20his%20narrative%20one%20that%20emphasizes%20his%20own%20long-standing%20struggles%20and%20achievements%20as%20a%20human%20mathematician%2C%20while%20simultaneously%20leveraging%20the%20ov...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-699978","item_id":"_comm_699978"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_699982={"id":132742,"unique_id":"wp-comment-699982","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BI%20cannot%20find%20the%20joke%20on%20the%20Internet%2C%20again%2C%20but%20I%20read%20it%20circa%202005.%20%20%26lt%3B%2Fp%26gt%3B%26lt%3B%21--%20%2Fwp%3Aparagraph%20--%26gt%3B%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BA%20man%20sells%20his%20soul%20to%20the%20devil%2C%20in%20exchange%20...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-699982","item_id":"_comm_699982"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_700022={"id":132742,"unique_id":"wp-comment-700022","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BProbably%20%26lt%3Ba%20href%3D%26quot%3Bhttps%3A%2F%2Fmathjokes4mathyfolks.wordpress.com%2F2011%2F03%2F01%2Fhardy-har-har%2F%26quot%3B%20rel%3D%26quot%3Bnofollow%20ugc%26quot%3B%26gt%3Bhttps%3A%2F%2Fmathjokes4mathyfolks.wordpress.com%2F2011%2F03%2F01%2Fhardy-har-...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-700022","item_id":"_comm_700022"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_700034={"id":132742,"unique_id":"wp-comment-700034","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BAnthropic%20must%20answer%21%20Which%20specific%20Claude%20model%20was%20used%3F%20How%20much%20computational%20power%20was%20required%20to%20develop%20the%20proof%3F%20Which%20mathematical%20innovations%20originated%20from...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-700034","item_id":"_comm_700034"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_700036={"id":132742,"unique_id":"wp-comment-700036","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BIn%20the%20future%2C%20the%20most%20powerful%20mathematical%20AI%20systems%20must%20be%20trained%20to%20transform%20lengthy%20formal%20proofs%20into%20elegant%2C%20human-readable%20mathematical%20research%20papers.%20This...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-700036","item_id":"_comm_700036"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_700335={"id":132742,"unique_id":"wp-comment-700335","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BWhat%20about%20nunerical%20methods%3F%20will%20we%20enter%20the%20dark%20ages%20where%20some%20few%20companies%2C%20with%20their%20inmemse%20budget%2C%20can%20afford%20research%20with%20AI%20power%20that%20no%20academic%20community...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-700335","item_id":"_comm_700335"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_700101={"id":132742,"unique_id":"wp-comment-700101","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BAnthropic%20should%20donate%20an%20immediate%20huge%20amount%20of%20compute%20for%20the%20Formal-to-Informal%20Proof%20Translation%20of%20the%20GRH%20proof%21%20Silence%20instead.%20%26lt%3B%2Fp%26gt%3B%26lt%3B%21--%20%2Fwp%3Aparagraph%20--%26gt%3B...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-700101","item_id":"_comm_700101"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_700103={"id":132742,"unique_id":"wp-comment-700103","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BWell%2C%20they%20just%20released%20this%3A%20%26lt%3Ba%20href%3D%26quot%3Bhttps%3A%2F%2Fgithub.com%2Flsernau%2Fgrh-lean%26quot%3B%20rel%3D%26quot%3Bnofollow%20ugc%26quot%3B%26gt%3Bhttps%3A%2F%2Fgithub.com%2Flsernau%2Fgrh-lean%26lt%3B%2Fa%26gt%3B%26lt%3B%2Fp%26gt%3B%26lt%3B%21--%20%2Fwp%3Aparagraph%20--%26gt%3B...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-700103","item_id":"_comm_700103"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_700124={"id":132742,"unique_id":"wp-comment-700124","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BDoes%20passing%20the%20lean%20compilation%20mean%20the%20proof%20is%20correct%20and%20valid%3F%26lt%3B%2Fp%26gt%3B%26lt%3B%21--%20%2Fwp%3Aparagraph%20--%26gt%3B%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BSuppose%20that%20the%20human%20readable%20version%20is%20500%20page...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-700124","item_id":"_comm_700124"};
+//--><!]]>
+<!--//--><![CDATA[//><!--
+PDRTJS_settings_132742_comm_700490={"id":132742,"unique_id":"wp-comment-700490","title":"%26lt%3B%21--%20wp%3Aparagraph%20--%26gt%3B%26lt%3Bp%26gt%3BIn%20analysis%20of%20AI%20proofs%20are%20compactifying%20methods%20used%3F%20Can%20you%20convert%20via%20Lean%20into%20logic%20symbols%20then%20use%20advanced%20AI%20to%20get%20equivalent%20argument%20but%20at%20shorter%20lengths...","permalink":"https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/#comment-700490","item_id":"_comm_700490"};
+//--><!]]>
+//# sourceURL=crowdsignal-rating-js-before
+</script>
+<script id="crowdsignal-rating-js" src="https://polldaddy.com/js/rating/rating.js?ver=16.6-a.0"></script>
+<script id="jetpack-comments-js-before">
+window.JetpackComments = {"version":"0.9.7-alpha","styleUrl":"/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/comments.css?m=1794424514i\u0026minify=false\u0026ver=5449b140109660f6ebff-1794424514","requireNameEmail":false,"mustLogIn":false,"site":{"name":"What's new","iconUrl":""},"manageSubscriptionsUrl":"https://subscribe.wordpress.com/?site=terrytao.wordpress.com","tracks":{"platform":"simple"},"strings":{"reply":"Reply","commentLabel":"Comment","replyLabel":"Reply","placeholder":"Write a comment...","replyPlaceholder":"Write a reply...","name":"Name","email":"Email","emailHint":"Address never made public","emailHasAccount":"That email belongs to a WordPress.com account. Log in with WordPress.com to use it, or enter a different email.","website":"Website (optional)","intro":"Enter your name and email to comment.","continueAsGuest":"Continue as a guest","postWithoutSaving":"No, thanks. I just want to post a comment","save":"Save","saveDetails":"Save my name, email, and website in this browser for the next time I comment.","close":"Close","manageSubscriptions":"Manage subscription","mustLogIn":"You must be logged in to post a comment.","logIn":"Log in","logInWithWordPress":"Log in with WordPress.com","logOut":"Log out","change":"Change","editProfile":"Edit profile","addYourName":"Add your name","cancel":"Cancel","signInFailed":"We could not sign you in. Please try again.","tooLong":"This comment is too long to post. Shorten it to send it.","signInRateLimited":"Too many sign-in attempts. Please wait a moment and try again."},"assetsUrl":"https://s1.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/","loaderUrl":"https://s1.wp.com/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/editor-loader.js?m=1797271791i&amp;minify=false\u0026ver=8ab3f7d97dcd160d3796","maxLength":65525,"blocks":true,"editorLocale":{"block title\u0004Paragraph":["Paragraph"],"block title\u0004List":["List"],"block title\u0004List Item":["List Item"],"block title\u0004Quote":["Quote"],"block title\u0004Code":["Code"],"block title\u0004Embed":["Embed"],"block title\u0004Image":["Image"]},"editor":{"blockTools":"Block tools","addBlock":"Add block","embedUrl":"https://public-api.wordpress.com/wpcom/v2/sites/817149/comments/embed","images":true,"imageError":"This image could not be loaded. Check its URL and try again."},"isLoggedIn":false,"avatarUrl":"https://0.gravatar.com/avatar/?s=80\u0026d=identicon\u0026forcedefault=y\u0026r=PG","commenter":{"author":"","email":"","url":""},"user":null,"identity":{"blogId":817149,"canSignIn":true,"connect":{"url":"https://public-api.wordpress.com/connect/?comment_identity=1\u0026blog_id=817149\u0026challenge=daMIGK1__i7qCO_G8-bpV6YQSIlzg5q_vJfEHzhAFjk\u0026origin=https%3A%2F%2Fterrytao.wordpress.com\u0026expires=1797283182\u0026signature=afed4ea584edb7a13a3f2fa0d6612707a8e3970b83163124829386195a5ce443","expires":1797283182,"challenge":"daMIGK1__i7qCO_G8-bpV6YQSIlzg5q_vJfEHzhAFjk"},"connectUrl":"https://public-api.wordpress.com/wpcom/v2/sites/817149/comments/identity/connect","emailUrl":"https://public-api.wordpress.com/wpcom/v2/sites/817149/comments/identity/email","origin":"https://public-api.wordpress.com","codeField":"jetpack_comment_identity_code","passportField":"jetpack_comment_identity_passport","displayCookie":"jetpack_comment_identity_display","cookieHash":"653166773dc88127bd3afe0b6dfe5ea7","cookiePath":"/","cookieDomain":".wordpress.com","defaultAvatar":"https://0.gravatar.com/avatar/?s=80\u0026d=identicon\u0026forcedefault=y\u0026r=PG","logoutUrl":"/wp-admin/admin-ajax.php","logoutAction":"jetpack_comments_identity_logout"}};(function(){function n(){Array.prototype.forEach.call(document.forms,function(f){var i;if(f.querySelector(".jetpack-comments")&&!f.querySelector('[name="jetpack_comments_form_nonce"]')){i=document.createElement("input");i.type="hidden";i.name="jetpack_comments_form_nonce";i.value="38f56c4f32";f.appendChild(i);}});}n();document.addEventListener("DOMContentLoaded",n);})();window.addEventListener("load",function(){Array.prototype.forEach.call(document.querySelectorAll(".jetpack-comments"),function(e){if(!/\bis-(mounted|plain)\b/.test(e.className)){e.className+=" is-plain";}});});
+//# sourceURL=jetpack-comments-js-before
+</script>
+<script data-wp-strategy="defer" defer id="jetpack-comments-js" src="/wp-content/mu-plugins/jetpack-mu-wpcom-plugin/moon/jetpack_vendor/automattic/jetpack-comments/build/comments.js?m=1797271791i&#038;minify=false&#038;ver=5449b140109660f6ebff-1794424514"></script>
+<script id="sharing-js-js-extra">
+var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
+//# sourceURL=sharing-js-js-extra
+</script>
+<script crossorigin='anonymous' type='text/javascript'  src='/_static/??/wp-content/mu-plugins/akismet-3.0/_inc/akismet-frontend.js,/wp-content/mu-plugins/jetpack-plugin/moon/_inc/build/sharedaddy/sharing.min.js?m=1795084184j'></script>
+<script id="sharing-js-js-after">
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "bluesky" ] = "menubar=1,resizable=1,width=600,height=400";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "threads" ] = "menubar=1,resizable=1,width=600,height=400";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "tumblr" ] = "menubar=1,resizable=1,width=450,height=450";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "telegram" ] = "menubar=1,resizable=1,width=450,height=450";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "linkedin" ] = "menubar=1,resizable=1,width=580,height=450";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "x" ] = "menubar=1,resizable=1,width=600,height=350";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "facebook" ] = "menubar=1,resizable=1,width=600,height=400";
+window.WPCOM_sharing_popups = window.WPCOM_sharing_popups || {};
+window.WPCOM_sharing_popups[ "mastodon" ] = "menubar=1,resizable=1,width=460,height=400";
+//# sourceURL=sharing-js-js-after
+</script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/72x72/","ext":".png","svgUrl":"https://s0.wp.com/wp-content/mu-plugins/wpcom-smileys/twemoji/2/svg/","svgExt":".svg","source":{"concatemoji":"/wp-includes/js/wp-emoji-release.min.js?m=1794848738i&ver=7.2-RC4-65917"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const o=JSON.parse(t.text),s=(window._wpemojiSettings=o,"wpEmojiSettingsSupports"),i=["flag","emoji"];function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function f(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\udec8")}}function l(e,t,n,r){let a;if(!(a=("undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0})))throw new Error("Unable to obtain a 2D context for the emoji support tests.");a.textBaseline="top",a.font="600 32px Arial";const o={};return e.forEach(e=>{o[e]=t(a,e,n,r)}),o}function g(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}o.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{var e=function(){try{var e=sessionStorage.getItem(s);if(null===e)return null;var t=JSON.parse(e);if("object"==typeof t&&"number"==typeof t.timestamp&&(new Date).valueOf()<t.timestamp+604800&&"object"==typeof t.supportTests)return t.supportTests}catch(e){}return null}();if(e)t(e);else{if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&"function"==typeof URL.createObjectURL&&"undefined"!=typeof Blob)try{var n="postMessage("+l.toString()+"("+[JSON.stringify(i),u.toString(),p.toString(),f.toString()].join(",")+"));",r=new Blob([n],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{c(e.data),a.terminate(),t(e.data)})}catch(e){}e=l(i,u,p,f);c(e),t(e)}}).then(e=>{for(const a in e){var t=a,n=e[t];o.supports[t]=n,o.supports.everything=o.supports.everything&&n,"flag"!==t&&(o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&n)}var r;o.supports.everythingExceptFlag=o.supports.everythingExceptFlag&&!o.supports.flag,o.supports.everything||((r=o.source||{}).concatemoji?g(r.concatemoji):r.wpemoji&&r.twemoji&&(g(r.twemoji),g(r.wpemoji)))});
+//# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
+</script>
+	<iframe src='https://widgets.wp.com/likes/master.html?ver=20261214#ver=20261214' scrolling='no' id='likes-master' name='likes-master' style='display:none;'></iframe>
+	<div id='likes-other-gravatars' role="dialog" aria-hidden="true" tabindex="-1"><div class="likes-text"><span>%d</span></div><ul class="wpl-avatars sd-like-gravatars"></ul></div>
+	<script src="//stats.wp.com/w.js?72" defer></script> <script type="text/javascript">
+_tkq = window._tkq || [];
+_stq = window._stq || [];
+_tkq.push(['storeContext', {'blog_id':'817149','blog_tz':'-8','user_lang':'en','blog_lang':'en','user_id':'0'}]);
+		// Prevent sending pageview tracking from WP-Admin pages.
+		_stq.push(['view', {'blog':'817149','v':'wpcom','tz':'-8','user_id':'0','post':'18727','subd':'terrytao'}]);
+		_stq.push(['extra', {'crypt':'UE5tW3cvZGQ/b2Y/ZGsxMXY/M0pRd2J6NG1lWiVMRnVHcFU5d3NGc0w/aHhOMlIubVtCSUk/TUYmcVZWbFZfc0NpRD93UzdHV1B1aDZCdkMmOSUtM1pzJUhZYnA5dlUrN0pLb2dBTVd6QSx5Z2lNeWoxLVh8fGZUa00wMnBwZDFkTmlCcks4bHRMRTdSYkZCOG5zX2dZU2hCMlpORENvenxJNVVkL3YlczBMOT1+LWE2M11WbEwzLDZMNUNvb280MSwxNS5NLVpBRjFpOVhIVHczQWxLcEMuUzNsL11rMTBtUTN+cSVLd0loZ3MsajZFLGlZRS5HY1Qzd2M3MWU5RUNrZXxJSG56TDUlRCY='}]);
+_stq.push([ 'clickTrackerInit', '817149', '18727' ]);
+</script>
+<noscript><img src="https://pixel.wp.com/b.gif?v=noscript" style="height:1px;width:1px;overflow:hidden;position:absolute;bottom:1px;" alt="" /></noscript>
+<meta id="bilmur" property="bilmur:data" content="" data-provider="wordpress.com" data-service="simple" data-site-tz="Etc/GMT+8" data-custom-props="{&quot;logged_in&quot;:&quot;0&quot;,&quot;wptheme&quot;:&quot;pub\/tarski&quot;,&quot;wptheme_is_block&quot;:&quot;0&quot;}"   >
+		<script defer src="/wp-content/js/bilmur.min.js?i=24&amp;m=202651"></script> 	</body></html>
