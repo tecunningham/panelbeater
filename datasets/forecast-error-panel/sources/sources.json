@@ -18,6 +18,14 @@
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {
+   "filename": "../../forecast-skill/sources/upstream/other/football-data/big5_season_files_reduced.csv.gz",
+   "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/forecast-skill/sources/upstream/other/football-data/big5_season_files_reduced.csv.gz",
+   "retrieved_at": "2026-12-18T15:30:00Z",
+   "sha256": "08c614b9d3a1f95e1f14d789f079b92c2fc97e094aaf8a8fc5817abe7f4a9343",
+   "bytes": 620573,
+   "notes": "Archived input of another dataset in this repository (football-data.co.uk match files, reduced); read for the provisional score of the season in progress. Pins the version used."
+  },
+  {
    "filename": "../../operational-forecasts/data.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/data.csv",
    "retrieved_at": "2026-12-14T21:00:00Z",
@@ -100,17 +108,17 @@
   {
    "filename": "../../operational-forecasts/acquisition/ecmwf-wmo/data/wmo_centres_z500_acc_d5_monthly_summary.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/ecmwf-wmo/data/wmo_centres_z500_acc_d5_monthly_summary.csv",
-   "retrieved_at": "2026-12-16T22:00:00Z",
-   "sha256": "b852dcd1cc2377c02ae77876f2f402917ff974a8606794316523cb8a3ab77e50",
-   "bytes": 54905,
+   "retrieved_at": "2026-12-18T15:30:00Z",
+   "sha256": "4ba75e9b3f02433521080343ae55c51ac674fbad7656edf3af8fd7f950d1f73b",
+   "bytes": 54943,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {
    "filename": "../../operational-forecasts/acquisition/election-polls/data/german_polls_election_summary.csv",
    "url": "https://github.com/tecunningham/panelbeater/blob/main/datasets/operational-forecasts/acquisition/election-polls/data/german_polls_election_summary.csv",
-   "retrieved_at": "2026-12-16T23:30:00Z",
-   "sha256": "4b59b9de7fdfd7aeafa241ca7e08a174b502c01a28b208ec4c617c24fb75fbbb",
-   "bytes": 1868,
+   "retrieved_at": "2026-12-18T15:30:00Z",
+   "sha256": "ad77a4627110557e9bc8c9f2fb167841feb0f43781fc0e4b75acaa4b4ac91a2b",
+   "bytes": 1913,
    "notes": "Processed input from another dataset in this repository (not an upstream original); pins the version used."
   },
   {

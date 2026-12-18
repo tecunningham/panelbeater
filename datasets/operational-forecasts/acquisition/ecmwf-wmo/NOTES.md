@@ -24,7 +24,7 @@ Same API response as the ECMWF 120 h series (one trace per centre and run), read
 
 | Centre | Coverage | Runs | Remarks |
 | --- | --- | --- | --- |
-| UKMO | 2012-05 to 2026-10 | 00+12 | |
+| UKMO | 2012-05 to 2026-11 | 00+12 | November 2026 was not yet posted on 2026-12-16; added 2026-12-18 from the same API (00 UTC 91.813, 12 UTC 91.778) |
 | NCEP | 2016-01 to 2026-11 | 00+12 | |
 | DWD | 2015-02 to 2026-11 | 00+12 | |
 | JMA | 2012-01 to 2026-11 | 12 | 00 UTC exists for 91 of 179 months, so only 12 UTC is used |
