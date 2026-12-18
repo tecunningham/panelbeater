@@ -172,6 +172,19 @@ def main() -> int:
     else:
         ds_dirs = sorted(p for p in DATASETS_DIR.iterdir() if p.is_dir() and not p.name.startswith("."))
 
+    # The rebuild needs a few third-party packages (see requirements.txt). Stop early with a
+    # clear message instead of reporting a missing package as data drift.
+    import importlib.util
+
+    missing = [pkg for mod, pkg in (("pymupdf", "pymupdf"), ("PIL", "pillow"), ("numpy", "numpy"), ("xlrd", "xlrd"), ("openpyxl", "openpyxl"), ("pdfplumber", "pdfplumber"), ("yaml", "pyyaml")) if importlib.util.find_spec(mod) is None]
+    if missing:
+        print(
+            f"ERROR: missing Python packages needed by build scripts: {', '.join(missing)}.\n"
+            "       Install them with: pip install -r requirements.txt",
+            file=sys.stderr,
+        )
+        return 2
+
     # Run fast schema/manifest check first
     val = subprocess.run([sys.executable, str(ROOT / "scripts/validate.py"), "--check"], capture_output=True, text=True)
     validate_ok = val.returncode == 0

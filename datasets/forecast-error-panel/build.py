@@ -43,6 +43,10 @@ OPS = DS / "operational-forecasts"
 ACQ = OPS / "acquisition"
 CUT = 2026.0
 LEVEL_YEARS = 3  # the level comparison uses this many years before CUT
+# NHC publishes its annual tables the spring after the season. Until then the 2026 value is computed
+# by nhc_provisional.py from NHC's public forecast and working best-track files (ATCF).
+NHC_PROVISIONAL = ROOT / "sources" / "nhc_2026_provisional.csv"
+NHC_ATCF_URL = "https://ftp.nhc.noaa.gov/atcf/"
 
 DOMAINS = {
     "energy": "Energy", "weather": "Weather & environment", "space": "Space weather",
@@ -100,7 +104,7 @@ COLUMNS = ["slug", "domain", "domain_label", "title", "short", "about", "forecas
            "n_per_year", "first", "last", "n_points", "n_pre", "pre_years", "included",
            "in_summary", "fails", "break_note", "note", "measure", "n_post", "slope_pct_yr", "dev_pct",
            "dev_lo_pct", "dev_hi_pct", "level_pct", "raw_slope_pct_yr", "raw_dev_pct", "raw_dev_lo_pct",
-           "raw_dev_hi_pct", "raw_level_pct", "source", "source_url", "upstream_url"]
+           "raw_dev_hi_pct", "raw_level_pct", "source", "source_url", "upstream_url", "note_url"]
 
 
 def lead_days(text, group):
@@ -144,10 +148,30 @@ def forecast_skill():
             urls[r["slug"]].add(r["url"])
             if r["fitted"] == "true" and num(r["y"]):
                 pts[r["slug"]].append({"t": float(r["t"]), "y": float(r["y"])})
+    prov = defaultdict(lambda: [0, 0.0, 0])  # (measure, lead h) -> forecasts, summed error, storms
+    with NHC_PROVISIONAL.open() as f:
+        for r in csv.DictReader(f):
+            k = prov[r["measure"], r["lead_h"]]
+            k[0] += int(r["n"])
+            k[1] += float(r["sum_error"])
+            k[2] += int(r["n"]) > 0
     out = []
     with (DS / "forecast-skill" / "series_meta.csv").open() as f:
         for r in csv.DictReader(f):
             n, prosp = FS_GROUP.get(r["group"], (200, True))
+            note = ""
+            m = re.fullmatch(r"wx-nhc-(track|intensity)-(\d+)h", r["slug"])
+            if m and pts[r["slug"]] and max(p["t"] for p in pts[r["slug"]]) < CUT:
+                cases, total, storms = prov[m.group(1), m.group(2)]
+                if cases:
+                    pts[r["slug"]].append({"t": CUT, "y": round(total / cases, 1), "n": cases, "flag": "provisional"})
+                    note = (f"The {CUT:.0f} value is provisional. NHC publishes its official table the following spring, "
+                            f"so it was computed for this site from NHC's public forecast and working best-track files: "
+                            f"{cases} forecasts from {storms} storm{'s' if storms > 1 else ''} in a very quiet season. "
+                            f"The same calculation reproduces NHC's published 2025 value to within 0.1")
+                else:
+                    note = (f"No {CUT:.0f} value is possible from NHC's working best-track files: no storm lasted long "
+                            f"enough for a {m.group(2)}-hour forecast to be verified")
             # Link the exact upstream file when every point comes from one; otherwise the landing page.
             direct = urls[r["slug"]] - {""}
             about = next((text for prefix, text in FS_ABOUT if r["slug"].startswith(prefix)), r["title"])
@@ -157,7 +181,8 @@ def forecast_skill():
                 forecaster=r["forecaster_note"] or r["title"], target=r["subtitle"], lead=r["lead"],
                 lead_days=lead_days(r["lead"], r["group"]), cadence="annual", metric=r["unit"],
                 unit=r["unit"], baseline="", prospective=prosp, evolving=r["forecaster"] != "fixed",
-                n_per_year=n, break_note="", note=PROVENANCE_NOTE.get(r.get("provenance", ""), ""), source="forecast-skill",
+                n_per_year=n, break_note="", note=note or PROVENANCE_NOTE.get(r.get("provenance", ""), ""),
+                note_url=NHC_ATCF_URL if note else "", source="forecast-skill",
                 source_url=r["upstream_url"] or "https://github.com/tecunningham/panelbeater/tree/main/datasets/forecast-skill",
                 points=sorted(pts[r["slug"]], key=lambda p: p["t"])))
     return out
@@ -556,6 +581,9 @@ def build(out_dir):
             fails.append(f"{pre_years:.1f} y before {CUT:.0f}")
         if pts[-1]["t"] < CUT:
             fails.append(f"no {CUT:.0f} data yet (ends {period(pts[-1]['t'], monthly)})")
+        n_prov = sum(p["n"] for p in pts if p.get("flag") == "provisional")
+        if 0 < n_prov < 100:
+            fails.append(f"only {n_prov} forecasts verified in {CUT:.0f} (provisional)")
         raw = trend(pts, monthly)
         # Headline on error / naive baseline when nearly every period has one.
         with_ratio = [p for p in pts if p.get("ratio")]
@@ -591,14 +619,14 @@ def build(out_dir):
                           f"{fitted:.6g}" if fitted else "",
                           f"{math.exp(band[0]) / norm:.6g}" if band else "",
                           f"{math.exp(band[1]) / norm:.6g}" if band else "",
-                          f"{p['ratio']:.6g}" if p.get("ratio") else "", p.get("n", "")])
+                          f"{p['ratio']:.6g}" if p.get("ratio") else "", p.get("n", ""), p.get("flag", "")])
     with (out_dir / "series.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, COLUMNS, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(srows)
     with (out_dir / "points.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["slug", "t", "period", "y", "rel", "trend_rel", "low_rel", "high_rel", "ratio", "n"])
+        w.writerow(["slug", "t", "period", "y", "rel", "trend_rel", "low_rel", "high_rel", "ratio", "n", "flag"])
         w.writerows(prows)
 
 
