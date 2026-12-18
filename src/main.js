@@ -1,4 +1,4 @@
-import { el } from "./components.js";
+import { el, installSingleTooltip } from "./components.js";
 import { getManifest } from "./data.js";
 import { DASHBOARDS, DEFAULT_DASHBOARD_ID, findDashboard } from "./dashboards/index.js";
 import { renderDatasetsCatalog } from "./dashboards/datasets-catalog.js";
@@ -7,6 +7,7 @@ import { buildHash, navigate, onRouteChange, parseHash } from "./router.js";
 import { REPO_GITHUB_URL } from "./theme.js";
 
 const appEl = document.getElementById("app");
+installSingleTooltip();
 let currentRouteToken = 0;
 
 function initTheme() {
