@@ -1515,3 +1515,61 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   flex: 1 1 calc(var(--n, 3) * 245px);
   min-width: 0;
 }
+
+/* Recursive self-improvement */
+.rsi { max-width: 1680px; margin: auto; }
+.rsi-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; }
+.rsi-title { margin: 3px 0 12px; }
+.rsi-title h1 { font: 500 24px/1.2 var(--font-serif); margin: 0; }
+.rsi-layout { display: grid; grid-template-columns: minmax(425px, 37%) 1fr; gap: 12px; }
+.rsi-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; min-width: 0; overflow: hidden; }
+.rsi-head, .rsi-status { padding: 10px 14px; font-size: 12px; color: var(--muted); background: var(--group-bg); }
+.rsi-head { border-bottom: 1px solid var(--line-soft); }
+.rsi-head strong, .rsi-status strong { font-size: 14px; color: var(--ink); }
+.rsi-head b, .rsi-status b { color: var(--accent); }
+.rsi-graph { position: relative; aspect-ratio: 540/470; width: calc(100% - 24px); max-width: 555px; margin: 14px auto; container-type: inline-size; }
+.rsi-graph svg { width: 100%; display: block; }
+.rsi-node, .rsi-edge { position: absolute; transform: translate(-50%, -50%); text-align: center; }
+.rsi-node { width: 27.4%; height: 14.4%; border: 1px solid color-mix(in srgb, var(--series) 45%, var(--panel)); background: color-mix(in srgb, var(--series) 5%, var(--panel)); border-radius: 1.5cqw; display: grid; align-content: center; gap: .55cqw; font-size: 2.25cqw; color: var(--muted); }
+.rsi-node strong { color: var(--ink); font-size: 2.48cqw; white-space: nowrap; }
+.rsi i { color: var(--series); font: italic 600 1.25em/1 Georgia, serif; margin-right: .36em; }
+.rsi-graph input { border: 1px solid var(--line); background: var(--panel); border-radius: 1cqw; width: 10cqw; padding: .45cqw 0; font: 500 2.55cqw/1.35 var(--font-mono); text-align: center; appearance: textfield; color: var(--ink); }
+.rsi-graph input::-webkit-inner-spin-button { appearance: none; }
+.rsi-graph input:hover, .rsi-graph input:focus { border-color: var(--accent); outline: 1px solid var(--accent); }
+.rsi-graph input:invalid { border-color: var(--fail-ink); }
+.rsi-node input { margin-right: 1cqw; }
+.rsi-edge input { border-color: var(--line); color: var(--accent); box-shadow: var(--shadow-card); }
+.rsi-panel p, .rsi-axis, .rsi-source, .rsi details { font-size: 12px; color: var(--muted); }
+.rsi-panel p { margin: 10px 14px; }
+.rsi-status { border-top: 1px solid var(--line-soft); }
+.rsi-formula { font: 14px var(--font-mono); color: var(--ink); margin: 6px 0; }
+.rsi-base::before { content: ""; display: inline-block; width: 22px; border-top: 2px dashed var(--muted); vertical-align: middle; margin-right: 6px; }
+.rsi-charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rsi-charts section { border: 1px solid var(--line-soft); border-width: 0 1px 1px 0; padding: 11px 8px 2px; }
+.rsi-charts strong, .rsi-charts output { display: block; margin-left: 5px; }
+.rsi-charts output { font: 500 14px var(--font-mono); margin-top: 4px; }
+.rsi-plot { position: relative; cursor: crosshair; }
+.rsi-marker { position: absolute; top: 22px; bottom: 23px; border-left: 1px dashed var(--muted); pointer-events: none; }
+.rsi-axis { padding: 7px; text-align: center; }
+.rsi-warning:not(:empty) { background: var(--warn-bg); color: var(--warn-ink); padding: 6px 12px; }
+.rsi-source, .rsi details { margin: 10px 0; }
+.rsi summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+.rsi details code { white-space: pre-wrap; }
+@media (max-width: 1120px) {
+  .rsi-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 890px) {
+  .rsi-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .rsi-charts { grid-template-columns: 1fr; }
+  .rsi-graph { width: calc(100% - 10px); }
+}
+.rsi-policy, .rsi-gap { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); }
+.rsi-policy input[type=range] { width: 100%; accent-color: var(--accent); margin: 7px 0; cursor: pointer; }
+.rsi-policy output { color: var(--accent); font-weight: 500; }
+.rsi-policy > div:last-child { color: var(--muted); font-size: 12px; margin-top: 7px; }
+.rsi-gap { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); background: var(--accent-soft); }
+.rsi-gap b { color: var(--ink); font: 500 16px var(--font-mono); }
+.rsi-gap span:last-child b { color: var(--accent); }
+.rsi-plot svg { display: block; }
