@@ -5,7 +5,6 @@ import { financialsDashboard } from "./financials.js";
 import { econForecastsDashboard } from "./econ-forecasts.js";
 import { persuasionDashboard } from "./persuasion.js";
 import { rndDashboard } from "./r-and-d.js";
-import { rsiDashboard } from "./rsi.js";
 
 export const DASHBOARDS = [
   benchmarksDashboard,
@@ -15,7 +14,6 @@ export const DASHBOARDS = [
   econForecastsDashboard,
   persuasionDashboard,
   rndDashboard,
-  rsiDashboard,
 ];
 
 export const DEFAULT_DASHBOARD_ID = "benchmarks";

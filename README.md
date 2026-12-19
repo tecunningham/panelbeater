@@ -23,7 +23,6 @@ Open `http://localhost:8000` and refresh after editing any file in `src/` or `da
   - `financials`: revenue, capex, valuations, inference costs.
   - `persuasion`: AI persuasion RCT meta-analysis forest plot + study breakdowns.
   - `r-and-d`: cumulative R&D vs cumulative progress (Bloom et al. + AI series).
-  - `rsi`: interactive recursive self-improvement model with paced and unpaced ECI trajectories (`#rsi/model`). Edit labor and experiment growth (×/yr) and arrow elasticities. Efficiency and improvements are calculated. ECI levels track the OpenAI frontier from 2023 through today. Other historical series are simulated. The extended model is at `#rsi/extended`. Run model checks with `node --test tests/rsi.test.mjs` (Node 24).
 - **Scratch dashboards** (`src/dashboards/scratch.js`): unlisted from the main nav; accessible via direct URL `#scratch/<id>` and the subtle footer `Scratch` index link.
 - **Two tab archetypes**:
   - **Facet view**: responsive grid of compact Observable Plot small multiples; clicking any card deep-links to its zoomed view.

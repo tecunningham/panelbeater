@@ -129,6 +129,13 @@ function renderFooter(datasetCount) {
 
 async function renderApp(route) {
   const token = ++currentRouteToken;
+
+  // Forward existing RSI bookmarks, including scenario settings.
+  if (route.dashboard === "rsi") {
+    window.location.replace("https://elasticity-ai.github.io/rsi-dash/" + window.location.hash);
+    return;
+  }
+
   let datasetCount = "…";
   getManifest()
     .then((m) => {
