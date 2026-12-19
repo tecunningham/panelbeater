@@ -1573,3 +1573,20 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 .rsi-gap b { color: var(--ink); font: 500 16px var(--font-mono); }
 .rsi-gap span:last-child b { color: var(--accent); }
 .rsi-plot svg { display: block; }
+.rsi-simple .rsi-graph { aspect-ratio: 540/345; }
+.rsi-simple .rsi-node { height: 19.6%; }
+.rsi-node output { font: 500 2.55cqw/1.6 var(--font-mono); color: var(--ink); }
+.rsi-charts section:first-child { grid-column: 1 / -1; }
+.rsi-simple .rsi-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rsi-notes { margin-top: 12px; }
+.rsi-notes-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.rsi-notes-grid > div { padding: 12px 14px; border-right: 1px solid var(--line-soft); }
+.rsi-notes-grid p { margin: 5px 0 0; line-height: 1.55; }
+@media (max-width: 1000px) {
+  .rsi-notes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .rsi-simple .rsi-charts, .rsi-notes-grid { grid-template-columns: 1fr; }
+}
+.rsi-readout { margin: 12px 14px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.rsi-readout p { margin: 4px 0; }
