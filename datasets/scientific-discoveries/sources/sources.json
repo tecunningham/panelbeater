@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "sci-exoplanets/exoplanets-by-discovery-year.csv",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+disc_year,count(*)+as+n+from+pscomppars+group+by+disc_year+order+by+disc_year&format=csv",
+      "retrieved_at": "2026-12-18T00:00:00Z",
+      "sha256": "cfaaff077ff4853397e80825a934c5ac531f16fb9229c6865c5f4f18ab0c87cf",
+      "bytes": 301,
+      "content_type": "text/csv",
+      "notes": "Transcribed from the TAP response read through a web fetch service on 2026-12-18 (raw bytes not archived); rows sum to the archive's published total of 6,488. Not a verbatim upstream file, so an online hash comparison will differ. See sci-exoplanets/NOTES.md."
+    },
+    {
+      "filename": "sci-near-earth-asteroids/nea-by-first-observation-year.csv",
+      "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
+      "retrieved_at": "2026-12-18T00:00:00Z",
+      "sha256": "ca6f7593d0be2cf0d4228b3401d88b0b3f842cb8b7fbc9a6baf82beee2fbf755",
+      "bytes": 343,
+      "content_type": "text/csv",
+      "notes": "One SBDB Query API count per first-observation year, read through a web fetch service on 2026-12-18 and typed in (raw replies not archived); rows sum to 43,451 against an unfiltered count of 43,452. Not a verbatim upstream file. See sci-near-earth-asteroids/NOTES.md."
+    },
+    {
+      "filename": "sci-mammals/mdd-species-years.csv",
+      "url": "https://raw.githubusercontent.com/mammaldiversity/mammaldiversity.github.io/749c2de16a949099cfc13ccbd2b86d427641e844/assets/data/mdd.csv",
+      "retrieved_at": "2026-12-18T00:00:00Z",
+      "sha256": "65272ce5fc418c5a3cef002c48984bb163760de7cc27a4da0b428fb036c1c9ae",
+      "bytes": 404289,
+      "content_type": "text/csv",
+      "notes": "Reduced extract (7 columns, all 6,904 rows) of mdd.csv at that commit, written by sci-mammals/fetch.py. Original: 9,303,589 bytes, sha256 0d07a7e9409712fa86c1e3afadcf4c67bf4f9e16d5693a878e11ec1bf6860493. An online hash comparison against the URL will differ."
+    },
+    {
+      "filename": "sci-amphibians/amphibiaweb-new-species-by-year.csv",
+      "url": "https://amphibiaweb.org/amphibian/newspecies.html",
+      "retrieved_at": "2026-12-18T00:00:00Z",
+      "sha256": "f0d1b87391cd5d45f473ce9310925a6cda90b5a731740a27cee7a57289b98c98",
+      "bytes": 194,
+      "content_type": "text/csv",
+      "notes": "Table 'Newly Described Species By Year' transcribed on 2026-12-18 from two matching reads through a web fetch service (raw page not archived). Not a verbatim upstream file."
+    },
+    {
+      "filename": "sci-reptiles/reptile-database-species-numbers.csv",
+      "url": "https://www.reptile-database.com/db-info/SpeciesStat.html",
+      "retrieved_at": "2026-12-18T00:00:00Z",
+      "sha256": "97e16ea7be9e58d25ed099d7c4f24ad503a3bea1934386a7f46f51ab9b04b52f",
+      "bytes": 216,
+      "content_type": "text/csv",
+      "notes": "Total-species column of the releases table transcribed on 2026-12-18 from two matching reads through a web fetch service (raw page not archived). Not a verbatim upstream file."
+    }
+  ]
+}
