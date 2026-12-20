@@ -25,17 +25,20 @@ paper. These totals alone cannot identify an effect of AI.
 | [NASA exoplanets](sources/sci-exoplanets/NOTES.md) | Discovery year of a currently confirmed planet | Annual transcription sums to 6,488. Kepler batches account for large jumps in 2014 and 2016. |
 | [JPL near-Earth asteroids](sources/sci-near-earth-asteroids/NOTES.md) | Earliest observation used in the orbit fit | Dated rows sum to 43,451. The original unfiltered query returned 43,452. Leave the unmatched object unassigned. Prefer a future cross-check against CNEOS discovery dates. |
 | [McGuire molecule census](sources/sci-molecules/NOTES.md) | First secure detection in interstellar or circumstellar gas | 345 distinct molecules. All five historical totals match the publisher's regression data. |
+| [IMA minerals](sources/sci-minerals/NOTES.md) | First listed year of an approved mineral species since 2000 | 2,265 qualifying IDs. Includes 290 pending full publication. Excludes revised and questionable entries. |
 | [Mammal Diversity Database](sources/sci-mammals/NOTES.md) | First publication of the name of a species recognised today | Pinned original reproduced the 6,904-row extract byte for byte. A taxonomic promotion can count in an earlier year. |
 | [AmphibiaWeb](sources/sci-amphibians/NOTES.md) | Description year | 2,900 descriptions since 2008. No inference about earlier totals. |
+| [Eschmeyer’s Catalog of Fishes](sources/sci-fishes/NOTES.md) | Original description year of a currently accepted species | 37,805 valid records yield 37,804 distinct names. The 2025 count grew from 321 to 405 between November releases. |
 | [Reptile Database](sources/sci-reptiles/NOTES.md) | Recognised species at each release | Context only. Fourteen irregular snapshots include splits and mergers. No annual differences. |
 
 The NASA, JPL, amphibian and reptile inputs are transcriptions. Offline checks
 verify the archived tables and transformations. They cannot confirm the original
 responses. The mammal extract differs from the full upstream CSV by design.
 
-From the repository root, run
+From the repository root, install the audit dependencies and run
 
 ```sh
+python3 -m pip install -r requirements.txt
 python3 scripts/audit.py --dataset scientific-discoveries
 python3 -m unittest discover -s datasets/scientific-discoveries
 python3 datasets/scientific-discoveries/sources/sci-mammals/fetch.py --check
@@ -45,16 +48,14 @@ The last command requires network access to the pinned GitHub file.
 
 ## Further candidates
 
-These are proposed screens for a future data collection pass. Require a dated
+Minerals and fish had recent, reproducible catalogue snapshots with distinct identifiers, dates and status fields. These other candidates still need verification. Require a dated
 snapshot and cross-check the event definition before adding any of them.
 
 | Candidate and starting point | Count once per | Main audit question |
 |---|---|---|
 | [New nuclides](https://people.nscl.msu.edu/~thoennes/isotopes/) | Proton and neutron number pair in the first credited identification paper | Can the attribution ledger separate new isotopes from new isomers, revised priorities and retractions? Accelerator commissioning is a major confounder. |
-| [New mineral species](https://www.ima-mineralogy.org/Minlist.htm) | Accepted mineral species in its first description year | Can new descriptions be separated from redefinitions, renamings and grandfathered minerals? Approval and publication years differ. |
 | [Pulsars](https://www.atnf.csiro.au/research/pulsar/psrcat/) | Distinct pulsar by discovery reference | Check discovery dates against papers and resolve aliases across surveys. Separate survey launch effects from search improvements. |
 | [Fossil taxa](https://paleobiodb.org/) | Accepted genus by original description year | Exclude occurrence records and quantify synonym revisions. Check recent literature coverage before interpreting a downturn. |
-| [Fish species](https://www.calacademy.org/scientists/projects/eschmeyers-catalog-of-fishes) | Valid species by original description year | Compare annual new descriptions with surviving names. A taxonomic revision can change the historical series. |
 
 The pinned astromol tables also contain secure first detections in other
 environments. Applying the same filter with only the environment changed gives

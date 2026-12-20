@@ -69,6 +69,30 @@
       "sha256": "6f6e078f5db37d54dc2409807d7119cc325c50315c18a78fbcaf87fd2018dc32",
       "bytes": 1073,
       "content_type": "text/plain"
+    },
+    {
+      "filename": "sci-minerals/IMA_data.csv",
+      "url": "https://raw.githubusercontent.com/DemoninCG/minerals/4ba08b2486320b59c8ccf19c30bb4369ef2d9386/IMA_data.csv",
+      "retrieved_at": "2026-12-20T13:50:55Z",
+      "sha256": "4173631f82570ad2a87ad5f33bf00d8ca222ac29a3b8c4a1a0c6256690ac4336",
+      "bytes": 2982433,
+      "content_type": "text/csv"
+    },
+    {
+      "filename": "sci-fishes/ECoF_2026.11.rds",
+      "url": "https://raw.githubusercontent.com/mattiaghilardi/ECoFarchive/625341f587a8b7dfd2e185a73fcd34fbe644b7c3/archive/ECoF_2026.11.rds",
+      "retrieved_at": "2026-12-20T13:50:55Z",
+      "sha256": "20291d13c88b18cbdfdc41117c3789b9bdd6eb81a5dbf34f3e246b00902387f7",
+      "bytes": 3038984,
+      "content_type": "application/octet-stream"
+    },
+    {
+      "filename": "sci-fishes/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/mattiaghilardi/ECoFarchive/625341f587a8b7dfd2e185a73fcd34fbe644b7c3/LICENSE.md",
+      "retrieved_at": "2026-12-20T13:50:55Z",
+      "sha256": "90bfdb61e186ede94c08e8e4c0039fd006dc0fae3b5a72f7e4045780202fb74a",
+      "bytes": 1074,
+      "content_type": "text/markdown"
     }
   ]
 }

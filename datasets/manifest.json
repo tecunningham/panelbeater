@@ -10322,16 +10322,16 @@
     },
     {
       "id": "scientific-discoveries",
-      "title": "Scientific discoveries in astronomy, chemistry and zoology",
+      "title": "Scientific discoveries in astronomy, chemistry, mineralogy and zoology",
       "short_title": "Scientific discoveries",
-      "metric": "Cumulative counts by discovery, first detection, first observation or species description year, plus reptile species totals at database releases.",
+      "metric": "Counts of confirmed planets, observed near-Earth asteroids, detected molecules, approved mineral species and animal species in reference catalogues.",
       "unit": "count (cumulative)",
       "cadence": "annual",
-      "coverage": "2000–2026, with amphibians and reptiles from 2008. Cutoffs vary by catalogue.",
+      "coverage": "2000–2026, with amphibians and reptiles from 2008. Cutoffs vary by catalogue. Mineral additions start from zero in 2000.",
       "as_of": "2026-12-18",
-      "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database; Brett A. McGuire, astromol",
+      "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database; Brett A. McGuire, astromol; IMA via RRUFF; Eschmeyer’s Catalog of Fishes",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/scientific-discoveries/sources",
-      "sources_note": "Six catalogues. Open a series for the source, cutoff and counting rules.",
+      "sources_note": "Eight catalogues. Open a series for the source, cutoff and counting rules.",
       "series_sources": {
         "Confirmed exoplanets: cumulative": [
           {
@@ -10351,6 +10351,12 @@
             "url": "https://github.com/bmcguir2/astromol/tree/9e6e0466cbb091b47b5dcff298945666447f885d/astromol/data"
           }
         ],
+        "New mineral species since 2000: cumulative": [
+          {
+            "name": "International Mineralogical Association, RRUFF mineral list via DemoninCG",
+            "url": "https://github.com/DemoninCG/minerals/blob/4ba08b2486320b59c8ccf19c30bb4369ef2d9386/IMA_data.csv"
+          }
+        ],
         "Mammal species described: cumulative": [
           {
             "name": "Mammal Diversity Database (American Society of Mammalogists), species counted by authoritySpeciesYear",
@@ -10363,6 +10369,12 @@
             "url": "https://amphibiaweb.org/amphibian/newspecies.html"
           }
         ],
+        "Fish species described: cumulative": [
+          {
+            "name": "Fricke, Eschmeyer & Van der Laan, Catalog of Fishes via Mattia Ghilardi’s ECoFarchive",
+            "url": "https://github.com/mattiaghilardi/ECoFarchive/tree/625341f587a8b7dfd2e185a73fcd34fbe644b7c3"
+          }
+        ],
         "Reptile species recognised": [
           {
             "name": "The Reptile Database, Species Numbers",
@@ -10370,9 +10382,9 @@
           }
         ]
       },
-      "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606).",
-      "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE).",
-      "method": "The build sums annual tables for planets, asteroids and amphibians. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Totals start with a baseline before 2000, except amphibian descriptions, which begin at zero before 2008. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are irregular release snapshots plotted at mid-month.",
+      "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606). International Mineralogical Association, RRUFF IMA list via DemoninCG, 4ba08b2. Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds), Catalog of Fishes, November 2026 via Ghilardi, M., ECoFarchive, 625341f.",
+      "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE). ECoFarchive © 2024 Mattia Ghilardi, MIT (see sci-fishes/LICENSE.md). Credit IMA and RRUFF for mineral data. No separate mineral data licence identified.",
+      "method": "The build sums annual tables for planets, asteroids and amphibians. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Fish use distinct valid species names by authority year. Minerals use the first year recorded for approved species, including those pending full publication and excluding revised or questionable entries. Mineral additions begin at zero before 2000 and amphibian descriptions before 2008. Other annual totals include earlier records. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are irregular release snapshots plotted at mid-month.",
       "limitations": [
         "Recent years may be incomplete or revised. Each catalogue covers a different fraction of 2026.",
         "Exoplanet counts are dominated by batch validations of Kepler candidates in 2014 and 2016.",
@@ -10380,7 +10392,9 @@
         "The reptile series counts recognised species, which taxonomic splits and merges move without a new find.",
         "Planet, asteroid, amphibian and reptile tables are manual transcriptions without raw responses. The dated asteroid counts sum to 43,451 versus 43,452 in the unfiltered query.",
         "Mammals are dated by original name publication, including names later elevated from subspecies.",
-        "The pre-release astromol census excludes tentative detections and isotopic variants. Telescope surveys and laboratory measurements affect the rate."
+        "The pre-release astromol census excludes tentative detections and isotopic variants. Telescope surveys and laboratory measurements affect the rate.",
+        "The RRUFF year can precede a full mineral description. The August 2026 archive date only bounds coverage.",
+        "The November fish catalogue reflects surviving species names. A synonym or late addition can change historical counts."
       ],
       "dashboards": [
         "curve-bending"
@@ -10400,8 +10414,8 @@
             "status",
             "note"
           ],
-          "rows": 146,
-          "bytes": 11113
+          "rows": 202,
+          "bytes": 16439
         },
         {
           "path": "series_meta.csv",
@@ -10423,8 +10437,8 @@
             "latest_year",
             "latest_value"
           ],
-          "rows": 6,
-          "bytes": 2773
+          "rows": 8,
+          "bytes": 3739
         }
       ],
       "pipeline": {
@@ -10494,13 +10508,37 @@
             "bytes": 1073,
             "sha256_short": "6f6e078f5db3",
             "content_type": "text/plain"
+          },
+          {
+            "filename": "sci-minerals/IMA_data.csv",
+            "url": "https://raw.githubusercontent.com/DemoninCG/minerals/4ba08b2486320b59c8ccf19c30bb4369ef2d9386/IMA_data.csv",
+            "retrieved_at": "2026-12-20T13:50:55Z",
+            "bytes": 2982433,
+            "sha256_short": "4173631f8257",
+            "content_type": "text/csv"
+          },
+          {
+            "filename": "sci-fishes/ECoF_2026.11.rds",
+            "url": "https://raw.githubusercontent.com/mattiaghilardi/ECoFarchive/625341f587a8b7dfd2e185a73fcd34fbe644b7c3/archive/ECoF_2026.11.rds",
+            "retrieved_at": "2026-12-20T13:50:55Z",
+            "bytes": 3038984,
+            "sha256_short": "20291d13c88b",
+            "content_type": "application/octet-stream"
+          },
+          {
+            "filename": "sci-fishes/LICENSE.md",
+            "url": "https://raw.githubusercontent.com/mattiaghilardi/ECoFarchive/625341f587a8b7dfd2e185a73fcd34fbe644b7c3/LICENSE.md",
+            "retrieved_at": "2026-12-20T13:50:55Z",
+            "bytes": 1074,
+            "sha256_short": "90bfdb61e186",
+            "content_type": "text/markdown"
           }
         ],
         "audit_artifacts": []
       },
       "description": [
         "A steeper cumulative curve means more records per year. Use the yearly view to see whether a change lasts beyond a single batch of discoveries.",
-        "The astronomy series count confirmed exoplanets, near-Earth asteroids and distinct molecules detected in space. The species series track mammal and amphibian descriptions. Reptile releases provide context because taxonomic revisions also move their totals.",
+        "The physical sciences series cover planets, asteroids, molecules and mineral species. The animal series track mammal, amphibian and fish descriptions. Reptile releases provide context because taxonomic revisions also move their totals.",
         "The catalogues do not identify AI contributions. Survey coverage, instrumentation, publication delays and changes in classification can all move these curves."
       ],
       "source_quotes": [

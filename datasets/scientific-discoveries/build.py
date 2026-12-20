@@ -17,8 +17,11 @@ import csv
 import datetime as dt
 import io
 import json
+import re
 from collections import Counter
 from pathlib import Path
+
+import rdata
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "sources"
@@ -66,6 +69,54 @@ def mammals() -> dict[int, int]:
     return dict(Counter(int(r["authoritySpeciesYear"]) for r in records))
 
 
+def fish_years(records) -> dict[int, int]:
+    """Count one accepted binomial per authority year, checking for conflicting names."""
+    names, counts = {}, Counter()
+    for r in records:
+        if r["status"] != "Validation":
+            continue
+        name, author = r["species"], r["author"]
+        years = re.findall(r"\b[12]\d{3}\b", author)
+        if len(years) != 1 or not name:
+            raise ValueError(f"Ambiguous fish authority for {name}: {author}")
+        if name in names and names[name] != author:
+            raise ValueError(f"Conflicting fish authorities for {name}")
+        if name not in names:
+            names[name] = author
+            counts[int(years[0])] += 1
+    return dict(counts)
+
+
+def fishes() -> dict[int, int]:
+    # The two R tibbles only need ordinary data-frame columns.
+    constructors = dict(rdata.conversion.DEFAULT_CLASS_MAP)
+    constructors["tbl_df"] = constructors["data.frame"]
+    archive = rdata.read_rds(SRC / "sci-fishes/ECoF_2026.11.rds", constructor_dict=constructors)
+    all_species = archive["all_species"]
+    accepted = all_species[all_species["status"] == "Validation"]
+    if Counter(accepted["spid"]) != Counter(archive["taxonomy"]["spid"]):
+        raise ValueError("Accepted fish IDs disagree with the archive taxonomy")
+    return fish_years(accepted[["species", "author", "status"]].to_dict("records"))
+
+
+def minerals() -> tuple[Counter, Counter]:
+    records = rows(SRC / "sci-minerals/IMA_data.csv")
+    if len({r["Database ID"] for r in records}) != len(records):
+        raise ValueError("Duplicate mineral ID")
+    counts, pending = Counter(), Counter()
+    for r in records:
+        # Restrict to straightforward approvals. A pending paper does not undo approval.
+        status = r["IMA Status"]
+        if status not in {"Approved", "Approved, Pending publication"}:
+            continue
+        year = int(r["Year First Published"])
+        if year >= START_YEAR:
+            counts[year] += 1
+            if status == "Approved, Pending publication":
+                pending[year] += 1
+    return counts, pending
+
+
 def reptiles() -> list[tuple[str, int]]:
     return [(r["release_month"], int(r["species"])) for r in rows(SRC / "sci-reptiles/reptile-database-species-numbers.csv")]
 
@@ -99,6 +150,15 @@ SERIES = [
         through="2026-10-07", start=START_YEAR,
     ),
     dict(
+        slug="sci-minerals", title="New mineral species since 2000: cumulative",
+        subtitle="IMA-approved minerals by the first year listed in RRUFF, excluding renamings and redefinitions",
+        flag="Approval can precede a full paper. The archive date is an upper bound on coverage.",
+        kind="counts", ylabel="Mineral species to date",
+        source_label="International Mineralogical Association, RRUFF mineral list via DemoninCG",
+        source_url="https://github.com/DemoninCG/minerals/blob/4ba08b2486320b59c8ccf19c30bb4369ef2d9386/IMA_data.csv",
+        through="2026-08-07", start=START_YEAR,
+    ),
+    dict(
         slug="sci-mammals", title="Mammal species described: cumulative",
         subtitle="Species in the Mammal Diversity Database by original name publication year",
         flag="A subspecies later elevated to species rank retains its original date.",
@@ -117,6 +177,15 @@ SERIES = [
         through="2026-12-18", start=2008,
     ),
     dict(
+        slug="sci-fishes", title="Fish species described: cumulative",
+        subtitle="Distinct species accepted in Eschmeyer’s Catalog of Fishes, by original description year",
+        flag="Later synonym changes revise earlier counts. The November release omits part of 2026.",
+        kind="counts", ylabel="Species described to date",
+        source_label="Fricke, Eschmeyer & Van der Laan, Catalog of Fishes via Mattia Ghilardi’s ECoFarchive",
+        source_url="https://github.com/mattiaghilardi/ECoFarchive/tree/625341f587a8b7dfd2e185a73fcd34fbe644b7c3",
+        through="2026-11", start=START_YEAR,
+    ),
+    dict(
         slug="sci-reptiles", title="Reptile species recognised",
         subtitle="Total species in The Reptile Database at each of its releases",
         flag="Counts recognised species, so splitting or merging known species moves it as well as new finds, and releases are irregular (no flow view).",
@@ -128,13 +197,19 @@ SERIES = [
 ]
 
 
+def cutoff_date(through: str) -> dt.date:
+    # Use a midpoint only for plotting releases that specify a month.
+    return dt.date.fromisoformat(through + "-15" if len(through) == 7 else through)
+
+
 def annual_points(per_year: dict[int, int], start: int, through: str, base_before: int = 0) -> list[tuple]:
     """Cumulative count at each year end from `start`, with the part year at its cut-off."""
-    cutoff = dt.date.fromisoformat(through)
+    cutoff = cutoff_date(through)
     if max(per_year) > cutoff.year:
         raise ValueError(f"Events after cutoff {through}")
     cum = base_before + sum(n for y, n in per_year.items() if y < start)
-    out = [(f"{start - 1}-12-31", year_dec(dt.date(start - 1, 12, 31)), cum, "confirmed", "baseline: everything before the plotted window")]
+    baseline = "baseline: everything before the plotted window" if cum else f"counts begin in {start}"
+    out = [(f"{start - 1}-12-31", year_dec(dt.date(start - 1, 12, 31)), cum, "confirmed", baseline)]
     for y in range(start, cutoff.year + 1):
         n = per_year.get(y, 0)
         cum += n
@@ -163,7 +238,7 @@ def build(out_dir: Path) -> None:
                 raise ValueError("Reptile release date mismatch")
             continue
 
-        last = dt.date.fromisoformat(s["through"]).year
+        last = cutoff_date(s["through"]).year
         if slug == "sci-exoplanets":
             # No 1993 discovery in the grouped archive response.
             counts = annual_counts(planets + [{"disc_year": "1993", "planets": "0"}], "disc_year", "planets", 1992, last)
@@ -171,6 +246,10 @@ def build(out_dir: Path) -> None:
             counts = annual_counts(neo[1:], "first_obs_year", "asteroids", 1995, last)
         elif slug == "sci-amphibians":
             counts = annual_counts(amphibians, "year_described", "species", s["start"], last)
+        elif slug == "sci-fishes":
+            counts = fishes()
+        elif slug == "sci-minerals":
+            counts, pending = minerals()
         elif slug == "sci-mammals":
             counts = mammals()
         elif slug == "sci-molecules":
@@ -178,7 +257,13 @@ def build(out_dir: Path) -> None:
         else:
             raise ValueError(slug)
         base = int(neo[0]["asteroids"]) if slug == "sci-near-earth-asteroids" else 0
-        pts[slug] = annual_points(counts, s["start"], s["through"], base)
+        points = annual_points(counts, s["start"], s["through"], base)
+        if slug == "sci-minerals":
+            for i, (date, yd, val, status, note) in enumerate(points[1:], 1):
+                year = int(date[:4])
+                detail = f"{pending[year]} of {counts[year]} additions in {year} pending full publication"
+                points[i] = (date, yd, val, status, detail)
+        pts[slug] = points
 
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")

@@ -83,6 +83,34 @@ sci-molecules,discoveries,primary,2023-12-31,2023.9973,298,confirmed,
 sci-molecules,discoveries,primary,2024-12-31,2024.9973,325,confirmed,
 sci-molecules,discoveries,primary,2025-12-31,2025.9973,337,confirmed,
 sci-molecules,discoveries,primary,2026-10-07,2026.7644,345,provisional,"part year: 8 so far, data through 2026-10-07"
+sci-minerals,discoveries,primary,1999-12-31,1999.9973,0,confirmed,counts begin in 2000
+sci-minerals,discoveries,primary,2000-12-31,2000.9973,46,confirmed,0 of 46 additions in 2000 pending full publication
+sci-minerals,discoveries,primary,2001-12-31,2001.9973,97,confirmed,0 of 51 additions in 2001 pending full publication
+sci-minerals,discoveries,primary,2002-12-31,2002.9973,153,confirmed,0 of 56 additions in 2002 pending full publication
+sci-minerals,discoveries,primary,2003-12-31,2003.9973,208,confirmed,0 of 55 additions in 2003 pending full publication
+sci-minerals,discoveries,primary,2004-12-31,2004.9973,252,confirmed,0 of 44 additions in 2004 pending full publication
+sci-minerals,discoveries,primary,2005-12-31,2005.9973,301,confirmed,0 of 49 additions in 2005 pending full publication
+sci-minerals,discoveries,primary,2006-12-31,2006.9973,353,confirmed,0 of 52 additions in 2006 pending full publication
+sci-minerals,discoveries,primary,2007-12-31,2007.9973,409,confirmed,0 of 56 additions in 2007 pending full publication
+sci-minerals,discoveries,primary,2008-12-31,2008.9973,470,confirmed,0 of 61 additions in 2008 pending full publication
+sci-minerals,discoveries,primary,2009-12-31,2009.9973,547,confirmed,0 of 77 additions in 2009 pending full publication
+sci-minerals,discoveries,primary,2010-12-31,2010.9973,627,confirmed,0 of 80 additions in 2010 pending full publication
+sci-minerals,discoveries,primary,2011-12-31,2011.9973,729,confirmed,0 of 102 additions in 2011 pending full publication
+sci-minerals,discoveries,primary,2012-12-31,2012.9973,822,confirmed,2 of 93 additions in 2012 pending full publication
+sci-minerals,discoveries,primary,2013-12-31,2013.9973,946,confirmed,3 of 124 additions in 2013 pending full publication
+sci-minerals,discoveries,primary,2014-12-31,2014.9973,1047,confirmed,3 of 101 additions in 2014 pending full publication
+sci-minerals,discoveries,primary,2015-12-31,2015.9973,1159,confirmed,5 of 112 additions in 2015 pending full publication
+sci-minerals,discoveries,primary,2016-12-31,2016.9973,1252,confirmed,8 of 93 additions in 2016 pending full publication
+sci-minerals,discoveries,primary,2017-12-31,2017.9973,1346,confirmed,3 of 94 additions in 2017 pending full publication
+sci-minerals,discoveries,primary,2018-12-31,2018.9973,1473,confirmed,4 of 127 additions in 2018 pending full publication
+sci-minerals,discoveries,primary,2019-12-31,2019.9973,1587,confirmed,4 of 114 additions in 2019 pending full publication
+sci-minerals,discoveries,primary,2020-12-31,2020.9973,1703,confirmed,12 of 116 additions in 2020 pending full publication
+sci-minerals,discoveries,primary,2021-12-31,2021.9973,1794,confirmed,16 of 91 additions in 2021 pending full publication
+sci-minerals,discoveries,primary,2022-12-31,2022.9973,1929,confirmed,32 of 135 additions in 2022 pending full publication
+sci-minerals,discoveries,primary,2023-12-31,2023.9973,2036,confirmed,45 of 107 additions in 2023 pending full publication
+sci-minerals,discoveries,primary,2024-12-31,2024.9973,2146,confirmed,54 of 110 additions in 2024 pending full publication
+sci-minerals,discoveries,primary,2025-12-31,2025.9973,2234,confirmed,71 of 88 additions in 2025 pending full publication
+sci-minerals,discoveries,primary,2026-08-07,2026.5973,2265,provisional,28 of 31 additions in 2026 pending full publication
 sci-mammals,discoveries,primary,1999-12-31,1999.9973,5915,confirmed,baseline: everything before the plotted window
 sci-mammals,discoveries,primary,2000-12-31,2000.9973,5940,confirmed,
 sci-mammals,discoveries,primary,2001-12-31,2001.9973,5956,confirmed,
@@ -111,7 +139,7 @@ sci-mammals,discoveries,primary,2023-12-31,2023.9973,6777,confirmed,
 sci-mammals,discoveries,primary,2024-12-31,2024.9973,6820,confirmed,
 sci-mammals,discoveries,primary,2025-12-31,2025.9973,6877,confirmed,
 sci-mammals,discoveries,primary,2026-07-28,2026.5699,6904,provisional,"part year: 27 so far, data through 2026-07-28"
-sci-amphibians,discoveries,primary,2007-12-31,2007.9973,0,confirmed,baseline: everything before the plotted window
+sci-amphibians,discoveries,primary,2007-12-31,2007.9973,0,confirmed,counts begin in 2008
 sci-amphibians,discoveries,primary,2008-12-31,2008.9973,152,confirmed,
 sci-amphibians,discoveries,primary,2009-12-31,2009.9973,313,confirmed,
 sci-amphibians,discoveries,primary,2010-12-31,2010.9973,492,confirmed,
@@ -131,6 +159,34 @@ sci-amphibians,discoveries,primary,2023-12-31,2023.9973,2464,confirmed,
 sci-amphibians,discoveries,primary,2024-12-31,2024.9973,2585,confirmed,
 sci-amphibians,discoveries,primary,2025-12-31,2025.9973,2735,confirmed,
 sci-amphibians,discoveries,primary,2026-12-18,2026.9616,2900,provisional,"part year: 165 so far, data through 2026-12-18"
+sci-fishes,discoveries,primary,1999-12-31,1999.9973,27695,confirmed,baseline: everything before the plotted window
+sci-fishes,discoveries,primary,2000-12-31,2000.9973,27970,confirmed,
+sci-fishes,discoveries,primary,2001-12-31,2001.9973,28338,confirmed,
+sci-fishes,discoveries,primary,2002-12-31,2002.9973,28644,confirmed,
+sci-fishes,discoveries,primary,2003-12-31,2003.9973,28945,confirmed,
+sci-fishes,discoveries,primary,2004-12-31,2004.9973,29349,confirmed,
+sci-fishes,discoveries,primary,2005-12-31,2005.9973,29728,confirmed,
+sci-fishes,discoveries,primary,2006-12-31,2006.9973,30131,confirmed,
+sci-fishes,discoveries,primary,2007-12-31,2007.9973,30526,confirmed,
+sci-fishes,discoveries,primary,2008-12-31,2008.9973,31015,confirmed,
+sci-fishes,discoveries,primary,2009-12-31,2009.9973,31297,confirmed,
+sci-fishes,discoveries,primary,2010-12-31,2010.9973,31671,confirmed,
+sci-fishes,discoveries,primary,2011-12-31,2011.9973,32024,confirmed,
+sci-fishes,discoveries,primary,2012-12-31,2012.9973,32471,confirmed,
+sci-fishes,discoveries,primary,2013-12-31,2013.9973,32882,confirmed,
+sci-fishes,discoveries,primary,2014-12-31,2014.9973,33266,confirmed,
+sci-fishes,discoveries,primary,2015-12-31,2015.9973,33677,confirmed,
+sci-fishes,discoveries,primary,2016-12-31,2016.9973,34117,confirmed,
+sci-fishes,discoveries,primary,2017-12-31,2017.9973,34568,confirmed,
+sci-fishes,discoveries,primary,2018-12-31,2018.9973,34969,confirmed,
+sci-fishes,discoveries,primary,2019-12-31,2019.9973,35305,confirmed,
+sci-fishes,discoveries,primary,2020-12-31,2020.9973,35654,confirmed,
+sci-fishes,discoveries,primary,2021-12-31,2021.9973,36035,confirmed,
+sci-fishes,discoveries,primary,2022-12-31,2022.9973,36334,confirmed,
+sci-fishes,discoveries,primary,2023-12-31,2023.9973,36674,confirmed,
+sci-fishes,discoveries,primary,2024-12-31,2024.9973,37074,confirmed,
+sci-fishes,discoveries,primary,2025-12-31,2025.9973,37479,confirmed,
+sci-fishes,discoveries,primary,2026-11,2026.8712,37804,provisional,"part year: 325 so far, data through 2026-11"
 sci-reptiles,discoveries,primary,2008-02,2008.123,8734,confirmed,
 sci-reptiles,discoveries,primary,2012-02,2012.123,9547,confirmed,
 sci-reptiles,discoveries,primary,2014-08,2014.6192,10038,confirmed,

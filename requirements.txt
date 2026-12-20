@@ -6,3 +6,4 @@ xlrd
 openpyxl
 pdfplumber
 pyyaml
+rdata==1.1.0

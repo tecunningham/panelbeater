@@ -548,6 +548,10 @@ function flowYLabel(ylabel, unit) {
   return `${base} per ${unit}`;
 }
 
+function mineralNote(point) {
+  return point.slug === "sci-minerals" && point.note ? `\n${point.note}` : "";
+}
+
 function makeDiscoveryFlowCard(smeta, pts, tabId, opts = {}) {
   const primarySub = pts[0]?.subseries || "primary";
   const { flows, unit } = computeDiscoveryFlows(pts.filter((p) => p.subseries === primarySub && p.status !== "unconfirmed"));
@@ -559,7 +563,7 @@ function makeDiscoveryFlowCard(smeta, pts, tabId, opts = {}) {
   const cardTitle = flowTitle(smeta.title, unit);
   const yLab = flowYLabel(smeta.ylabel, unit);
   const tipFor = (f) =>
-    `${cardTitle}\n${unit[0].toUpperCase()}${unit.slice(1)} to ${f.date}${f.partial ? " (partial, still filling)" : ""}\n${yLab}: +${fmt(f.value)}\nCumulative: ${fmt(f.cum)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`;
+    `${cardTitle}\n${unit[0].toUpperCase()}${unit.slice(1)} to ${f.date}${f.partial ? " (partial, still filling)" : ""}\n${yLab}: +${fmt(f.value)}\nCumulative: ${fmt(f.cum)}${mineralNote(f)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`;
   return renderFacetCard({
     title: cardTitle,
     subtitle: opts.subtitle || `New events per ${unit} (first difference of the cumulative count)`,
@@ -1224,8 +1228,8 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
             tip: true,
             title: (d) =>
               isFlow
-                ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date}\nAdded: +${fmt(d.value)}\nCumulative: ${fmt(d.cum)}`
-                : `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmt(d.value)}${d.status === "provisional" && d.note ? `\n${d.note}` : ""}`,
+                ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date}\nAdded: +${fmt(d.value)}\nCumulative: ${fmt(d.cum)}${mineralNote(d)}`
+                : `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmt(d.value)}${mineralNote(d)}`,
           }),
           activeUnconf.length
             ? Plot.dot(activeUnconf, {
@@ -1238,9 +1242,9 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
                 tip: true,
                 title: (d) =>
                   isFlow
-                    ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date} (partial, still filling)\nAdded so far: +${fmt(d.value)}\nCumulative: ${fmt(d.cum)}`
+                    ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date} (partial, still filling)\nAdded so far: +${fmt(d.value)}\nCumulative: ${fmt(d.cum)}${mineralNote(d)}`
                     : d.status === "provisional"
-                      ? `${smeta.title}\nValue: ${fmt(d.value)}\n${d.note}`
+                      ? `${smeta.title}\nDate: ${d.date}\nValue: ${fmt(d.value)}\n${d.note}`
                       : `${smeta.title} — Unconfirmed (serious*)\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmt(d.value)}*${d.note ? `\n${d.note}` : ""}`,
               })
             : null,
@@ -3338,8 +3342,8 @@ async function renderOtherTab(container, params) {
  * ---------------------------------------------------------------------- */
 const SCI_X_MIN = 2000; // shared left edge of every chart on the tab
 const SCI_GROUPS = [
-  { title: "Astronomy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids", "sci-molecules"] },
-  { title: "Species", slugs: ["sci-mammals", "sci-amphibians", "sci-reptiles"] },
+  { title: "Astronomy & mineralogy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids", "sci-molecules", "sci-minerals"] },
+  { title: "Animal species", slugs: ["sci-mammals", "sci-amphibians", "sci-fishes", "sci-reptiles"] },
 ];
 
 function scienceCard(sci, slug, isFlow) {
@@ -3356,7 +3360,7 @@ function scienceCard(sci, slug, isFlow) {
   });
 }
 
-// Same fixed pre-period for all five ledgers. Keep genuine zero years.
+// Same fixed pre-period for all annual ledgers. Keep genuine zero years.
 function scienceMedian(flows) {
   const values = flows.filter((f) => !f.partial && f.year >= 2011 && f.year < 2026)
     .map((f) => f.value).sort((a, b) => a - b);
@@ -3404,7 +3408,7 @@ async function renderDiscoveriesTab(container, params) {
         },
         {
           title: "Date the scientific event",
-          text: "Use the year of discovery, first secure detection or description. Asteroid first observations are a proxy. Reptile release totals appear only as context in the cumulative view.",
+          text: "Use the year of discovery, first secure detection or description. Asteroid first observations and the year listed for approved minerals are proxies. Reptile release totals appear only as context in the cumulative view.",
         },
         {
           title: "No selection by trend",
@@ -3423,6 +3427,8 @@ async function renderDiscoveriesTab(container, params) {
         { label: "NASA Exoplanet Archive", url: "https://exoplanetarchive.ipac.caltech.edu/" },
         { label: "JPL Small-Body Database", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" },
         { label: "McGuire’s molecule census", url: sci.metaBySlug.get("sci-molecules").source_url },
+        { label: "IMA mineral list via RRUFF", url: sci.metaBySlug.get("sci-minerals").source_url },
+        { label: "Eschmeyer’s Catalog of Fishes", url: sci.metaBySlug.get("sci-fishes").source_url },
         { label: "Mammal Diversity Database", url: "https://www.mammaldiversity.org/" },
         { label: "AmphibiaWeb", url: "https://amphibiaweb.org/amphibian/newspecies.html" },
         { label: "The Reptile Database", url: "https://www.reptile-database.com/db-info/SpeciesStat.html" },
@@ -3441,7 +3447,7 @@ async function renderDiscoveriesTab(container, params) {
         return renderFacetGroup({
           title: g.title,
           subtitle: `${items.length} catalogues · hover points for details · click to zoom`,
-          gridClass: items.length === 2 ? "facet-grid-2" : "facet-grid-3",
+          gridClass: "facet-grid-3",
           items,
         });
       })
