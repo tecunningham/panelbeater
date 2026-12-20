@@ -1534,3 +1534,25 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 .science-groups .facet-plot {
   align-items: flex-end;
 }
+
+.history-study {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.history-study h3 { margin: 0; }
+.history-study .facet-head span { color: var(--muted); font: 11px var(--font-mono); }
+.history-study p { margin: 3px 0 7px; }
+.history-study .facet-foot { margin-top: auto; font-size: 12px; }
+.history-ledger { margin-top: 10px; }
+.history-ledger summary::before { content: "+"; margin-right: 8px; }
+.history-ledger[open] summary::before { content: "−"; }
+.history-ledger .summary-hint { margin-left: auto; }
+.history-ledger .data-table-wrap { margin-top: 10px; }
+.history-zoom .figure-canvas { min-height: 0; }
+.history-ledger td { white-space: nowrap; }

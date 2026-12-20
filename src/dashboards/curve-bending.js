@@ -1,5 +1,6 @@
 import { renderForecastErrorTab } from "./forecast-error.js";
 import { renderPredictionErrorTab } from "./prediction-error.js";
+import { renderHistoricalDiscoveriesTab } from "./historical-discoveries.js";
 import { renderLabRdTab } from "./lab-rd.js";
 import * as Plot from "@observablehq/plot";
 import {
@@ -3495,6 +3496,7 @@ export const curveBendingDashboard = {
     { id: "math-bounds", label: "Math Bounds", kind: "facet", render: renderMathBoundsTab },
     { id: "optimization", label: "Optimization", kind: "facet", render: renderOptimizationTab },
     { id: "discoveries", aliases: ["scientific-discoveries"], label: "Scientific Discoveries", kind: "facet", render: renderDiscoveriesTab },
+    { id: "historical-discoveries", aliases: ["history"], label: "Historical Discoveries", kind: "facet", render: renderHistoricalDiscoveriesTab },
     { id: "forecast-error", aliases: ["forecasts"], label: "Forecast Error", kind: "facet", render: renderForecastErrorTab },
     { id: "prediction-error", label: "Prediction Error", kind: "facet", render: renderPredictionErrorTab },
     { id: "lab-rd", aliases: ["lab-r-and-d"], label: "Lab R&D", kind: "facet", render: renderLabRdTab },

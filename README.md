@@ -18,7 +18,7 @@ Open `http://localhost:8000` and refresh after editing any file in `src/` or `da
 
 - **Dashboards & subtabs** (`src/dashboards/`):
   - `benchmarks`: ECI log-odds over time (`eci`), benchmark facet grid (`facets`), cost, tokens and steps of benchmark runs (`costs`), inference-time scaling curves (`scaling`), perplexity (`perplexity`).
-  - `curve-bending`: real-world metrics (`overview` facet default, plus `cyber`, `math-problems`, `math-bounds`, `optimization`, `discoveries`, `forecast-error`, `prediction-error`, `lab-rd`, `other`).
+  - `curve-bending`: real-world metrics (`overview` facet default, plus `cyber`, `math-problems`, `math-bounds`, `optimization`, `discoveries`, `historical-discoveries`, `forecast-error`, `prediction-error`, `lab-rd`, `other`).
   - `labs`: cross-lab facet overview and per-lab subtabs (`openai`, `anthropic`, `google-deepmind`, `xai`, `meta-ai`, `deepseek`).
   - `financials`: revenue, capex, valuations, inference costs.
   - `persuasion`: AI persuasion RCT meta-analysis forest plot + study breakdowns.
@@ -56,3 +56,4 @@ python3 scripts/audit.py --online     # offline + check live upstream URLs for d
 The [operational forecast source tracker](datasets/operational-forecasts/SOURCES.md) records coverage, access gaps and pending data retrievals.
 
 The [scientific discoveries source notes](datasets/scientific-discoveries/SOURCES.md) explain the annual comparison, catalogue checks and criteria for adding series.
+The [historical discoveries source notes](datasets/historical-discoveries/SOURCES.md) explain the difference between publication dates, reported finds and AI-assisted fieldwork.

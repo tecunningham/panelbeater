@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_count": 25,
+  "dataset_count": 26,
   "by_dashboard": {
     "benchmarks": [
       "benchmark-run-costs",
@@ -18,6 +18,7 @@
       "forecast-error-panel",
       "forecast-skill",
       "forecastbench-error",
+      "historical-discoveries",
       "lab-rd-panel",
       "math-bounds-tao",
       "math-erdos",
@@ -7374,6 +7375,412 @@
           "source": "Forecasting Research Institute — ForecastBench",
           "location": "forecastbench/README.md",
           "url": "https://github.com/forecastingresearch/forecastbench-datasets"
+        }
+      ]
+    },
+    {
+      "id": "historical-discoveries",
+      "title": "Historical discoveries and the recovery of ancient texts",
+      "short_title": "Historical discoveries",
+      "metric": "Annual numbered entries in The Oxyrhynchus Papyri and reported treasure cases in England, Wales and Northern Ireland.",
+      "unit": "count per year",
+      "cadence": "annual",
+      "coverage": "Papyri 2000–2026, treasure 2012–2016. The last year of each series is provisional.",
+      "as_of": "2026-12-20",
+      "source_name": "Papyri.info and DCMS",
+      "source_url": "https://github.com/papyri/idp.data/tree/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio",
+      "sources": [
+        {
+          "name": "Bibliographie Papyrologique via Papyri.info",
+          "url": "https://github.com/papyri/idp.data/tree/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio"
+        },
+        {
+          "name": "DCMS, reported treasure finds via BBC Data Unit",
+          "url": "https://github.com/BBC-Data-Unit/treasure-finds/tree/5a7ccc9b5429375e79b1d5340cb33642a45fa899"
+        },
+        {
+          "name": "Sakai et al., PNAS (2024)",
+          "url": "https://doi.org/10.1073/pnas.2407652121"
+        },
+        {
+          "name": "First word (2023)",
+          "url": "https://scrollprize.org/firstletters"
+        },
+        {
+          "name": "Grand prize (2024)",
+          "url": "https://scrollprize.org/grandprize"
+        },
+        {
+          "name": "PHerc. 1667 (2026)",
+          "url": "https://scrollprize.org/firstscroll"
+        }
+      ],
+      "series_sources": {
+        "papyri": [
+          {
+            "name": "Bibliographie Papyrologique via Papyri.info",
+            "url": "https://github.com/papyri/idp.data/tree/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio"
+          }
+        ],
+        "treasure": [
+          {
+            "name": "DCMS, reported treasure finds via BBC Data Unit",
+            "url": "https://github.com/BBC-Data-Unit/treasure-finds/tree/5a7ccc9b5429375e79b1d5340cb33642a45fa899"
+          }
+        ],
+        "nazca": [
+          {
+            "name": "Sakai et al., PNAS (2024)",
+            "url": "https://doi.org/10.1073/pnas.2407652121"
+          }
+        ],
+        "herculaneum": [
+          {
+            "name": "First word (2023)",
+            "url": "https://scrollprize.org/firstletters"
+          },
+          {
+            "name": "Grand prize (2024)",
+            "url": "https://scrollprize.org/grandprize"
+          },
+          {
+            "name": "PHerc. 1667 (2026)",
+            "url": "https://scrollprize.org/firstscroll"
+          }
+        ]
+      },
+      "citation": "Egypt Exploration Society, The Oxyrhynchus Papyri, vols. 66–89, Bibliographie Papyrologique via Papyri.info. DCMS, Statistical Release for Reported Treasure Finds (2015 and 2016), Tables A and C. Sakai et al. (2024), doi:10.1073/pnas.2407652121. Vesuvius Challenge announcements, October 2023, February 2024 and June 2026.",
+      "license": "Papyri.info data CC BY 3.0, credit Bibliographie Papyrologique. DCMS workbook contains Crown copyright statistics. Vesuvius Challenge site MIT, see herculaneum/LICENSE. Nazca paper cited for reported findings only.",
+      "description": [
+        "A papyrus can wait decades for its first edition. The publication curve measures numbered entries released to readers, including fragments and witnesses to known works.",
+        "Treasure reports measure cases under the reporting system. One case may contain many objects. Only the papyri series has at least 15 years of pre-2026 coverage.",
+        "The Nazca and Herculaneum examples describe specific projects. They have no comparable annual baseline."
+      ],
+      "method": "Use the P.Oxy. checklist identifier, publication year and inclusive item range. Verify consecutive numbering from volume 66, then sum entries in volumes 67–89 by year. Include zero-release years in the five-year mean. Compare DCMS Table A totals to the sum of the three countries and check Table C against 2015.",
+      "limitations": [
+        "Numbered entries do not establish distinct manuscripts, first editions or previously unknown works.",
+        "Gaps between consecutive volumes are release-free years. They say nothing about work in progress.",
+        "Treasure figures end with the provisional 2016 estimate from this release. Later years are missing.",
+        "Survey effort, reporting rules and editorial schedules can all change counts."
+      ],
+      "files": [
+        {
+          "path": "papyri.csv",
+          "role": "primary",
+          "description": "Annual numbered entries and trailing five-year mean through the last complete year.",
+          "columns": [
+            "year",
+            "entries",
+            "mean_5y",
+            "status",
+            "volumes"
+          ],
+          "rows": 27,
+          "bytes": 1285
+        },
+        {
+          "path": "treasure.csv",
+          "role": "primary",
+          "description": "Reported cases by country. The metal detecting breakdown is available only for 2015.",
+          "columns": [
+            "year",
+            "cases",
+            "england",
+            "wales",
+            "northern_ireland",
+            "metal_detecting",
+            "status"
+          ],
+          "rows": 5,
+          "bytes": 215
+        },
+        {
+          "path": "volumes.csv",
+          "role": "auxiliary",
+          "description": "Volume ranges and explicitly labelled new-text sections where documented. Empty cells indicate missing or non-comparable categories.",
+          "columns": [
+            "volume",
+            "year",
+            "first",
+            "last",
+            "new_text_entries",
+            "new_text_section",
+            "source"
+          ],
+          "rows": 23,
+          "bytes": 1072
+        }
+      ],
+      "pipeline": {
+        "build_script": "build.py",
+        "sources_manifest": "sources/sources.json",
+        "archived_sources": [
+          {
+            "filename": "herculaneum/22_firstletters.md",
+            "url": "https://raw.githubusercontent.com/ScrollPrize/villa/728f25be9a086c530cfaed82836b3da0036dc1db/scrollprize.org/docs/22_firstletters.md",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 21060,
+            "sha256_short": "29e893d90f06",
+            "content_type": "text/markdown"
+          },
+          {
+            "filename": "herculaneum/26_grandprize.md",
+            "url": "https://raw.githubusercontent.com/ScrollPrize/villa/728f25be9a086c530cfaed82836b3da0036dc1db/scrollprize.org/docs/26_grandprize.md",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 43807,
+            "sha256_short": "5e0ea469bd6b",
+            "content_type": "text/markdown"
+          },
+          {
+            "filename": "herculaneum/36_firstscroll.md",
+            "url": "https://raw.githubusercontent.com/ScrollPrize/villa/728f25be9a086c530cfaed82836b3da0036dc1db/scrollprize.org/docs/36_firstscroll.md",
+            "retrieved_at": "2026-12-20T14:20:10Z",
+            "bytes": 14641,
+            "sha256_short": "5579e903a43d",
+            "content_type": "text/markdown"
+          },
+          {
+            "filename": "herculaneum/LICENSE",
+            "url": "https://raw.githubusercontent.com/ScrollPrize/villa/728f25be9a086c530cfaed82836b3da0036dc1db/scrollprize.org/LICENSE",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 1075,
+            "sha256_short": "f5d10f419076",
+            "content_type": "text/plain"
+          },
+          {
+            "filename": "oxyrhynchus/103220.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/104/103220.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 1005,
+            "sha256_short": "4887ae5753e7",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/15603.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/16/15603.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 3131,
+            "sha256_short": "5013421573fe",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/16373.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/17/16373.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 4490,
+            "sha256_short": "2349891c7e63",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/17700.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/18/17700.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 3268,
+            "sha256_short": "4551d9d2d34a",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/18607.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/19/18607.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 3217,
+            "sha256_short": "5f55c440d660",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/19164.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/20/19164.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 3477,
+            "sha256_short": "1671ecd0ca8b",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/19644.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/20/19644.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 4011,
+            "sha256_short": "72afd52b2ed9",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/20459.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/21/20459.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2652,
+            "sha256_short": "167508531710",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/20830.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/21/20830.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 3452,
+            "sha256_short": "be34f3a0cd40",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/20869.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/21/20869.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 3731,
+            "sha256_short": "9249e1dd4d60",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/21439.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/22/21439.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 3462,
+            "sha256_short": "bc2c9ca636d6",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/79323.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/80/79323.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2771,
+            "sha256_short": "f7898eb934bc",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/79329.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/80/79329.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 3924,
+            "sha256_short": "5fce4b0f2d4e",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/95258.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95258.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2829,
+            "sha256_short": "fac1bbca60d0",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/95280.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95280.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 4264,
+            "sha256_short": "a1172681146e",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/95281.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95281.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2501,
+            "sha256_short": "38479cca3dfa",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/95294.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95294.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2845,
+            "sha256_short": "cac77b2341b0",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/95756.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95756.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2467,
+            "sha256_short": "dd84439f311e",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/96088.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/97/96088.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2722,
+            "sha256_short": "54e360532189",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/96619.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/97/96619.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2565,
+            "sha256_short": "38fc9cec1d90",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/96837.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/97/96837.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 1044,
+            "sha256_short": "fc8c82886b5a",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/96842.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/97/96842.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 2936,
+            "sha256_short": "d961c5026103",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/97115.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/98/97115.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 1057,
+            "sha256_short": "e258f3b092a3",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "oxyrhynchus/97673.xml",
+            "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/98/97673.xml",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 1006,
+            "sha256_short": "6660658b58f8",
+            "content_type": "application/xml"
+          },
+          {
+            "filename": "treasure/dcms.xlsx",
+            "url": "https://raw.githubusercontent.com/BBC-Data-Unit/treasure-finds/5a7ccc9b5429375e79b1d5340cb33642a45fa899/Statistical_Release_for_Reported_Treasure_Finds__2015_and_2016_final.xlsx",
+            "retrieved_at": "2026-12-20T14:15:06Z",
+            "bytes": 49452,
+            "sha256_short": "b6c61de538b6",
+            "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          }
+        ],
+        "audit_artifacts": []
+      },
+      "dashboards": [
+        "curve-bending"
+      ],
+      "source_quotes": [
+        {
+          "quote": "The Oxyrhynchus Papyri. Volume LXXXIX (Nos 5682-5703)",
+          "source": "Bibliographie Papyrologique via Papyri.info",
+          "location": "Main title, record 103220",
+          "url": "https://github.com/papyri/idp.data/tree/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/104/103220.xml",
+          "archived_file": "sources/oxyrhynchus/103220.xml"
+        },
+        {
+          "quote": "Table A: Number of treasure cases, 2012-2016 by county (England, Wales and Northern Ireland)",
+          "source": "DCMS",
+          "location": "Table A, row 3",
+          "url": "https://github.com/BBC-Data-Unit/treasure-finds/tree/5a7ccc9b5429375e79b1d5340cb33642a45fa899",
+          "archived_file": "sources/treasure/dcms.xlsx"
+        },
+        {
+          "quote": "4 passages of 140 characters each, with at least 85% of characters recoverable.",
+          "source": "Vesuvius Challenge",
+          "location": "Grand prize announcement, 5 February 2024",
+          "url": "https://scrollprize.org/grandprize",
+          "archived_file": "sources/herculaneum/26_grandprize.md"
+        },
+        {
+          "quote": "the lower parts of some twenty-two columns, transcribed and reviewed by papyrologists.",
+          "source": "Vesuvius Challenge",
+          "location": "PHerc. 1667 announcement, 25 June 2026",
+          "url": "https://scrollprize.org/firstscroll",
+          "archived_file": "sources/herculaneum/36_firstscroll.md"
         }
       ]
     },

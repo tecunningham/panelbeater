@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "herculaneum/22_firstletters.md",
+      "url": "https://raw.githubusercontent.com/ScrollPrize/villa/728f25be9a086c530cfaed82836b3da0036dc1db/scrollprize.org/docs/22_firstletters.md",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "29e893d90f064bb95d1667d596ce26ac0ca1888f2c08ac74cb04a7cd9b0b7537",
+      "bytes": 21060,
+      "content_type": "text/markdown"
+    },
+    {
+      "filename": "herculaneum/26_grandprize.md",
+      "url": "https://raw.githubusercontent.com/ScrollPrize/villa/728f25be9a086c530cfaed82836b3da0036dc1db/scrollprize.org/docs/26_grandprize.md",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "5e0ea469bd6bd7cf5af6a7f0188e69a50fd56158fec1bfc93f308327cc7a7650",
+      "bytes": 43807,
+      "content_type": "text/markdown"
+    },
+    {
+      "filename": "herculaneum/36_firstscroll.md",
+      "url": "https://raw.githubusercontent.com/ScrollPrize/villa/728f25be9a086c530cfaed82836b3da0036dc1db/scrollprize.org/docs/36_firstscroll.md",
+      "retrieved_at": "2026-12-20T14:20:10Z",
+      "sha256": "5579e903a43d3adf951e4c40739d28034b8d39354f8e36dcf407e101c1770465",
+      "bytes": 14641,
+      "content_type": "text/markdown"
+    },
+    {
+      "filename": "herculaneum/LICENSE",
+      "url": "https://raw.githubusercontent.com/ScrollPrize/villa/728f25be9a086c530cfaed82836b3da0036dc1db/scrollprize.org/LICENSE",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "f5d10f4190765a74aab79a3051b91781f9c8234ca376ff62782e018b1599a4a9",
+      "bytes": 1075,
+      "content_type": "text/plain"
+    },
+    {
+      "filename": "oxyrhynchus/103220.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/104/103220.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "4887ae5753e7012f4e9b31c22a33aa5c701f409009b3cd931e4a21d827d7d151",
+      "bytes": 1005,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/15603.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/16/15603.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "5013421573fe2f1557669aa7e75f9e73c40f6319f25a445a305069c8dcda42ed",
+      "bytes": 3131,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/16373.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/17/16373.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "2349891c7e63a71a227c61d84cad973866a69492f8a1f0fc47e2794b90f6b3dd",
+      "bytes": 4490,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/17700.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/18/17700.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "4551d9d2d34aa49eeeaa14cfcb3716081222552ab30e67946b16ffc32fa6857a",
+      "bytes": 3268,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/18607.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/19/18607.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "5f55c440d66085a587df4bbc373ff0459203773d26f8c8c21c19fc7081156edd",
+      "bytes": 3217,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/19164.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/20/19164.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "1671ecd0ca8ba3df0c8b9c9329a2ec10de8e721c2374120ec96ac83a454fb3b6",
+      "bytes": 3477,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/19644.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/20/19644.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "72afd52b2ed98f5ff16037581d4c16a93fd03859ab8ed448a3466584bf549c2f",
+      "bytes": 4011,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/20459.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/21/20459.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "16750853171098a4940fa2f28b67574e4c9e8aff7060fc9e5dd9080974dff77b",
+      "bytes": 2652,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/20830.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/21/20830.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "be34f3a0cd40a58dd0e470e16b9ea5612410d5b50ad7b3797d9902b8ed0dada1",
+      "bytes": 3452,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/20869.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/21/20869.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "9249e1dd4d606baf7da2ca1d1dd14eeb4699cb55baa2acb6c77d32323c9771c7",
+      "bytes": 3731,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/21439.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/22/21439.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "bc2c9ca636d69703fa531a7f16b31b07bb5c432b18486d713ed3b6eafea6a950",
+      "bytes": 3462,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/79323.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/80/79323.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "f7898eb934bc280040cbf8d938743e326b4322e53ac7d2e49c7d90231f559b7e",
+      "bytes": 2771,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/79329.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/80/79329.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "5fce4b0f2d4eb42f21acb4e1294ff45404bb849466eb131eadb8aa5029a6eae4",
+      "bytes": 3924,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/95258.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95258.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "fac1bbca60d0fe61745493e3844954decaf7fe3f50d2256b81dc1a58e3c880e2",
+      "bytes": 2829,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/95280.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95280.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "a1172681146e1040d7e3327c975c65a3817057681fb9b33a4b59d8e1201fec48",
+      "bytes": 4264,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/95281.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95281.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "38479cca3dfa76355cb15b55efe2bbb5de0bd09bfc6da335175f621659a386a2",
+      "bytes": 2501,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/95294.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95294.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "cac77b2341b00b56f6cde55383afbcb4abacafa612f0aa7cc7529d4db524a12f",
+      "bytes": 2845,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/95756.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/96/95756.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "dd84439f311ed23d593420ec188df542bb970a4bafb9ce57d625214065cff8d5",
+      "bytes": 2467,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/96088.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/97/96088.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "54e360532189a6185a8d6b50523be9e1bcac9fd861a8696ca69ff35a97576c14",
+      "bytes": 2722,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/96619.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/97/96619.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "38fc9cec1d90a06e1ed1e7ef9d2ecc4cc50c9a25f263b87470da110d12f86c88",
+      "bytes": 2565,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/96837.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/97/96837.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "fc8c82886b5a3b866e4a2c372adbe607460a64c346a85cbe8f7eeccc6cfa7caf",
+      "bytes": 1044,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/96842.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/97/96842.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "d961c50261031fedda2a380837355e73261aa966aa39516473c3214c72acca3b",
+      "bytes": 2936,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/97115.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/98/97115.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "e258f3b092a33908baa7e5e5444e59645496b60d73c3f7fe244afc269e1b239c",
+      "bytes": 1057,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "oxyrhynchus/97673.xml",
+      "url": "https://raw.githubusercontent.com/papyri/idp.data/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio/98/97673.xml",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "6660658b58f8c19427d764885c3485333f29a6ee9e88fa1215835e7848cad55b",
+      "bytes": 1006,
+      "content_type": "application/xml"
+    },
+    {
+      "filename": "treasure/dcms.xlsx",
+      "url": "https://raw.githubusercontent.com/BBC-Data-Unit/treasure-finds/5a7ccc9b5429375e79b1d5340cb33642a45fa899/Statistical_Release_for_Reported_Treasure_Finds__2015_and_2016_final.xlsx",
+      "retrieved_at": "2026-12-20T14:15:06Z",
+      "sha256": "b6c61de538b6cd732108ea03f817de52c0e6c22725bc78058b81af234ee69eed",
+      "bytes": 49452,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    }
+  ]
+}
