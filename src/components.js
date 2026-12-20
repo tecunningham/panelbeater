@@ -557,7 +557,12 @@ export function renderZoomFrame({
     {
       type: "button",
       class: "action-btn",
-      onclick: () => exportFigurePng(frameEl, datasetId || "panelbeater-chart", title, subtitle, provenanceText()),
+      // Controls can change a figure's title and caption after the frame is created.
+      onclick: () => exportFigurePng(
+        frameEl, datasetId || "panelbeater-chart",
+        frameEl.querySelector(".figure-head h2")?.textContent ?? title,
+        captionNode?.textContent ?? subtitle, provenanceText()
+      ),
     },
     "PNG"
   );

@@ -1515,3 +1515,17 @@ button:focus-visible, select:focus-visible, a:focus-visible {
   flex: 1 1 calc(var(--n, 3) * 245px);
   min-width: 0;
 }
+
+/* Keep the catalogue descriptions and dates legible even with only five annual charts. */
+.science-groups:has(> .facet-group) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 981px) {
+  .science-groups .facet-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.science-groups .facet-plot {
+  align-items: flex-end;
+}

@@ -54,3 +54,5 @@ python3 scripts/audit.py --online     # offline + check live upstream URLs for d
 
 
 The [operational forecast source tracker](datasets/operational-forecasts/SOURCES.md) records coverage, access gaps and pending data retrievals.
+
+The [scientific discoveries source notes](datasets/scientific-discoveries/SOURCES.md) explain the annual comparison, catalogue checks and criteria for adding series.

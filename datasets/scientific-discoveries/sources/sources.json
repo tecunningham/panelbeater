@@ -45,6 +45,30 @@
       "bytes": 216,
       "content_type": "text/csv",
       "notes": "Total-species column of the releases table transcribed on 2026-12-18 from two matching reads through a web fetch service (raw page not archived). Not a verbatim upstream file."
+    },
+    {
+      "filename": "sci-molecules/molecules.json",
+      "url": "https://raw.githubusercontent.com/bmcguir2/astromol/9e6e0466cbb091b47b5dcff298945666447f885d/astromol/data/molecules.json",
+      "retrieved_at": "2026-12-20T13:38:55Z",
+      "sha256": "466bd11b4681ed62334f267cde2a11a72e39f071bfa826f5a5f1da26112c7b2d",
+      "bytes": 760009,
+      "content_type": "application/json"
+    },
+    {
+      "filename": "sci-molecules/detections.json",
+      "url": "https://raw.githubusercontent.com/bmcguir2/astromol/9e6e0466cbb091b47b5dcff298945666447f885d/astromol/data/detections.json",
+      "retrieved_at": "2026-12-20T13:38:55Z",
+      "sha256": "8a41272bcf1aee6db627096923371ee66fa9f103e8ceb8f69d50582f78fd6d16",
+      "bytes": 449241,
+      "content_type": "application/json"
+    },
+    {
+      "filename": "sci-molecules/LICENSE",
+      "url": "https://raw.githubusercontent.com/bmcguir2/astromol/9e6e0466cbb091b47b5dcff298945666447f885d/LICENSE",
+      "retrieved_at": "2026-12-20T13:38:55Z",
+      "sha256": "6f6e078f5db37d54dc2409807d7119cc325c50315c18a78fbcaf87fd2018dc32",
+      "bytes": 1073,
+      "content_type": "text/plain"
     }
   ]
 }

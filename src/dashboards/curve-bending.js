@@ -84,13 +84,13 @@ async function loadForecastSkillBundle() {
   return cachedForecastSkill;
 }
 
-let cachedDiscovery = null;
-async function loadDiscoveryBundle() {
-  if (cachedDiscovery) return cachedDiscovery;
+const discoveryBundles = new Map();
+async function loadDiscoveryBundle(id = "curve-bending-series") {
+  if (discoveryBundles.has(id)) return discoveryBundles.get(id);
   const [meta, smetaRows, ptRows] = await Promise.all([
-    getMeta("curve-bending-series"),
-    loadCsv("curve-bending-series", "series_meta.csv"),
-    loadCsv("curve-bending-series", "points.csv", (r) => ({
+    getMeta(id),
+    loadCsv(id, "series_meta.csv"),
+    loadCsv(id, "points.csv", (r) => ({
       slug: r.slug,
       category: r.category,
       subseries: r.subseries,
@@ -107,8 +107,9 @@ async function loadDiscoveryBundle() {
     bySlug.get(p.slug).push(p);
   }
   const metaBySlug = new Map(smetaRows.map((m) => [m.slug, m]));
-  cachedDiscovery = { meta, smetaRows, metaBySlug, bySlug };
-  return cachedDiscovery;
+  const bundle = { meta, smetaRows, metaBySlug, bySlug };
+  discoveryBundles.set(id, bundle);
+  return bundle;
 }
 
 let cachedTaoBounds = null;
@@ -526,6 +527,8 @@ function computeDiscoveryFlows(pts) {
     }
     flows.push({
       ...cur,
+      // Year-end stocks are dated in December. Plot the annual flow on its own year tick.
+      year: unit === "year" && cur.category === "discoveries" ? Math.floor(cur.year) : cur.year,
       date: cur.date || fmtYearDecLabel(cur.year),
       value: cur.value - prev.value,
       cum: cur.value,
@@ -551,16 +554,20 @@ function makeDiscoveryFlowCard(smeta, pts, tabId, opts = {}) {
   const complete = flows.filter((f) => !f.partial);
   const partial = flows.filter((f) => f.partial);
   const lastFull = complete[complete.length - 1];
+  const median = opts.baseline?.(flows);
+  const fmt = opts.formatValue || fmtCompactVal;
   const cardTitle = flowTitle(smeta.title, unit);
   const yLab = flowYLabel(smeta.ylabel, unit);
   const tipFor = (f) =>
-    `${cardTitle}\n${unit[0].toUpperCase()}${unit.slice(1)} to ${f.date}${f.partial ? " (partial, still filling)" : ""}\n${yLab}: +${fmtCompactVal(f.value)}\nCumulative: ${fmtCompactVal(f.cum)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`;
+    `${cardTitle}\n${unit[0].toUpperCase()}${unit.slice(1)} to ${f.date}${f.partial ? " (partial, still filling)" : ""}\n${yLab}: +${fmt(f.value)}\nCumulative: ${fmt(f.cum)}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`;
   return renderFacetCard({
     title: cardTitle,
     subtitle: opts.subtitle || `New events per ${unit} (first difference of the cumulative count)`,
-    badge: lastFull ? `+${fmtCompactVal(lastFull.value)} / ${unit}` : "live",
+    badge: median != null ? `${lastFull.date.slice(0, 4)} · +${fmt(lastFull.value)}` : lastFull ? `+${fmt(lastFull.value)} / ${unit}` : "live",
     badgeTone: "live",
-    footerLeft: partial.length ? `flow per ${unit} · hollow = partial ${unit}` : `flow per ${unit}`,
+    footerLeft: median != null && partial.length
+      ? `Median ${fmt(median)} · +${fmt(partial[0].value)} to ${partial[0].date}`
+      : partial.length ? `flow per ${unit} · hollow = partial ${unit}` : `flow per ${unit}`,
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", tabId, { series: smeta.slug, view: "flow" }),
     renderPlot: (width) =>
@@ -571,6 +578,7 @@ function makeDiscoveryFlowCard(smeta, pts, tabId, opts = {}) {
         isDate: false,
         curveType: "linear",
         yDomain: [0, Math.max(1, ...flows.map((f) => f.value)) * 1.05],
+        refLine: median ?? null,
         xMin: opts.xMin,
       }),
   });
@@ -894,18 +902,29 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   const isDown = smeta.better === "down";
   const primarySub = pts[0]?.subseries || "primary";
   const primaryAll = pts.filter((p) => p.subseries === primarySub);
-  const confirmed = primaryAll.filter((p) => p.status !== "unconfirmed");
+  const fmt = opts.formatValue || fmtCompactVal;
+  const confirmed = primaryAll.filter((p) => p.status !== "unconfirmed" && p.status !== "provisional");
   const unconfirmed = primaryAll.filter((p) => p.status === "unconfirmed");
+  const provisional = primaryAll.filter((p) => p.status === "provisional");
   const lastConf = confirmed[confirmed.length - 1];
   const lastUnconf = unconfirmed[unconfirmed.length - 1];
   const curveType = smeta.kind === "staircase" || smeta.kind === "remaining" ? "step-after" : "linear";
   const cardTitle = opts.title || smeta.title;
 
   let badge = "live";
-  if (lastConf && lastUnconf) {
-    badge = `${fmtCompactVal(lastConf.value)} → ${fmtCompactVal(lastUnconf.value)}*`;
+  if (provisional.length) {
+    badge = fmt(provisional.at(-1).value);
+  } else if (lastConf && lastUnconf) {
+    badge = `${fmt(lastConf.value)} → ${fmt(lastUnconf.value)}*`;
   } else if (lastConf) {
-    badge = `${fmtCompactVal(lastConf.value)}${isDown ? " (↓=↑)" : ""}`;
+    badge = `${fmt(lastConf.value)}${isDown ? " (↓=↑)" : ""}`;
+  }
+  function toPoint(p) {
+    const pending = p.status === "unconfirmed";
+    return {
+      x: p.year, y: p.value, unconfirmed: pending,
+      tip: `${cardTitle}${pending ? " (unconfirmed*)" : ""}\nDate: ${p.date || fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmt(p.value)}${pending ? "*" : ""}${p.note ? `\n${p.note}` : ""}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`,
+    };
   }
   const footerBase = isDown ? "inverted ↑ (better)" : "monotonic ↑";
 
@@ -920,17 +939,8 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
     renderPlot: (width) =>
       renderUnifiedFacetPlot({
         width,
-        points: confirmed.map((p) => ({
-          x: p.year,
-          y: p.value,
-          tip: `${cardTitle}\nDate: ${p.date || fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}${p.status === "provisional" && p.note ? `\n${p.note}` : ""}${smeta.source_label ? `\nSource: ${smeta.source_label}` : ""}`,
-        })),
-        unconfirmedPoints: unconfirmed.map((p) => ({
-          x: p.year,
-          y: p.value,
-          unconfirmed: true,
-          tip: `${cardTitle} (unconfirmed*)\nDate: ${p.date || fmtYearDecLabel(p.year)}\n${smeta.ylabel || "Value"}: ${fmtCompactVal(p.value)}*${p.note ? `\n${p.note}` : ""}`,
-        })),
+        points: confirmed.map(toPoint),
+        unconfirmedPoints: [...unconfirmed, ...provisional].map(toPoint),
         isDate: false,
         curveType,
         yReverse: isDown,
@@ -941,21 +951,24 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
 
 function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundleMeta, opts = {}) {
   const isDown = smeta.better === "down";
-  const stockConfirmed = pts.filter((p) => p.status !== "unconfirmed");
-  const stockUnconfirmed = pts.filter((p) => p.status === "unconfirmed");
-  // Stock/flow switch (Cyber tab): only for cumulative count series with a single confirmed ladder.
-  const canFlow = Boolean(opts.allowFlow) && smeta.kind === "counts" && !stockUnconfirmed.length;
+  const fmt = opts.formatValue || fmtCompactVal;
+  const stock = pts.filter((p) => p.status !== "unconfirmed");
+  const stockConfirmed = stock.filter((p) => p.status !== "provisional");
+  const provisional = stock.filter((p) => p.status === "provisional");
+  const unconfirmedPts = pts.filter((p) => p.status === "unconfirmed");
+  // Only difference cumulative counts when the series has no outstanding claims.
+  const canFlow = Boolean(opts.allowFlow) && smeta.kind === "counts" && !unconfirmedPts.length;
   let view = canFlow && opts.params && opts.params.view === "flow" ? "flow" : "cumulative";
   const flowBundle = canFlow
     ? (() => {
-        const bySub = Array.from(new Set(stockConfirmed.map((p) => p.subseries))).map((sub) =>
-          computeDiscoveryFlows(stockConfirmed.filter((p) => p.subseries === sub))
+        const bySub = Array.from(new Set(stock.map((p) => p.subseries))).map((sub) =>
+          computeDiscoveryFlows(stock.filter((p) => p.subseries === sub))
         );
         return { flows: bySub.flatMap((b) => b.flows), unit: bySub[0]?.unit || "period" };
       })()
     : { flows: [], unit: "period" };
+  const median = opts.baseline?.(flowBundle.flows);
   let confirmedPts = stockConfirmed;
-  let unconfirmedPts = stockUnconfirmed;
   let partialPts = [];
   const applyView = () => {
     const isFlow = view === "flow";
@@ -969,7 +982,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
   let useLog = false;
   let includeUnconfirmed = true;
   let redraw = () => {};
-  const canLog = pts.every((p) => p.value > 0);
+  const canLog = pts.every((p) => p.value > 0) && (!opts.baseline || flowBundle.flows.every((p) => p.value > 0));
   const subs = Array.from(new Set(confirmedPts.map((p) => p.subseries)));
   const curveType = smeta.kind === "staircase" || smeta.kind === "remaining" ? "step-after" : "linear";
   const unitCap = flowBundle.unit[0].toUpperCase() + flowBundle.unit.slice(1);
@@ -980,7 +993,9 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     if (titleEl) titleEl.textContent = isFlow ? flowTitle(smeta.title, flowBundle.unit) : smeta.title;
     if (captionEl) {
       captionEl.textContent = isFlow
-        ? `New events per ${flowBundle.unit} (first difference of the cumulative count)`
+        ? median != null
+          ? `Dotted line = 2011–2025 median (${fmt(median)} per year). Hollow point = partial year through ${smeta.through}.`
+          : `New events per ${flowBundle.unit} (first difference of the cumulative count)`
         : smeta.subtitle || "";
     }
   };
@@ -1086,16 +1101,16 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     meta: bundleMeta,
     // Credit the series' original publisher; the vendoring route is in the lineage drawer below.
     sources: smeta.source_label ? [{ name: smeta.source_label, url: smeta.source_url }] : null,
-    lineage: {
-      label: smeta.title,
-      metric: smeta.ylabel,
+    lineage: () => ({
+      label: view === "flow" ? flowTitle(smeta.title, flowBundle.unit) : smeta.title,
+      metric: view === "flow" ? flowYLabel(smeta.ylabel, flowBundle.unit) : smeta.ylabel,
       file: `sources/${smeta.slug}/`,
       steps:
         opts.lineageSteps ||
         "The publisher's records are kept as a ledger (CSV) in the folder above, rebuilt by its fetch.py where the " +
         "publisher can be read by script and transcribed by hand otherwise (see NOTES.md there). series.py counts " +
         "the ledger into a cumulative series and build.py writes it to points.csv.",
-    },
+    }),
     legendNode,
     controls,
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId, view === "flow" ? { view: "flow" } : {}) },
@@ -1103,7 +1118,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
       const theme = getPlotTheme();
       const isFlow = view === "flow";
       // In flow view the short final period reuses the hollow/dashed "provisional" styling.
-      const activeUnconf = isFlow ? partialPts : includeUnconfirmed ? unconfirmedPts : [];
+      const activeUnconf = isFlow ? partialPts : includeUnconfirmed ? [...unconfirmedPts, ...provisional] : provisional;
       const activeAll = [...confirmedPts, ...activeUnconf];
       const bg2026 = build2026Marks(activeAll.map((p) => ({ x: p.year, y: p.value })), false);
 
@@ -1189,6 +1204,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         y: yCfg,
         marks: [
           ...bg2026,
+          isFlow && median != null ? Plot.ruleY([median], { stroke: theme.muted, strokeDasharray: "3,3" }) : null,
           ...lineMarks,
           unconfLinePts.length > 1
             ? Plot.line(unconfLinePts, {
@@ -1208,8 +1224,8 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
             tip: true,
             title: (d) =>
               isFlow
-                ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date}\nAdded: +${fmtCompactVal(d.value)}\nCumulative: ${fmtCompactVal(d.cum)}`
-                : `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}${d.status === "provisional" && d.note ? `\n${d.note}` : ""}`,
+                ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date}\nAdded: +${fmt(d.value)}\nCumulative: ${fmt(d.cum)}`
+                : `${smeta.title}${subs.length > 1 ? ` (${d.subseries})` : ""}\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmt(d.value)}${d.status === "provisional" && d.note ? `\n${d.note}` : ""}`,
           }),
           activeUnconf.length
             ? Plot.dot(activeUnconf, {
@@ -1222,8 +1238,10 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
                 tip: true,
                 title: (d) =>
                   isFlow
-                    ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date} (partial, still filling)\nAdded so far: +${fmtCompactVal(d.value)}\nCumulative: ${fmtCompactVal(d.cum)}`
-                    : `${smeta.title} — Unconfirmed (serious*)\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmtCompactVal(d.value)}*${d.note ? `\n${d.note}` : ""}`,
+                    ? `${flowTitle(smeta.title, flowBundle.unit)}\n${unitCap} to ${d.date} (partial, still filling)\nAdded so far: +${fmt(d.value)}\nCumulative: ${fmt(d.cum)}`
+                    : d.status === "provisional"
+                      ? `${smeta.title}\nValue: ${fmt(d.value)}\n${d.note}`
+                      : `${smeta.title} — Unconfirmed (serious*)\nDate: ${d.date || fmtYearDecLabel(d.year)}\nValue: ${fmt(d.value)}*${d.note ? `\n${d.note}` : ""}`,
               })
             : null,
         ].filter(Boolean),
@@ -1275,7 +1293,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           el(
             "div",
             { class: "annot-item" },
-            el("strong", {}, `${u.date || fmtYearDecLabel(u.year)} → ${fmtCompactVal(u.value)}* (unconfirmed):`),
+            el("strong", {}, `${u.date || fmtYearDecLabel(u.year)} → ${fmt(u.value)}* (unconfirmed):`),
             el("span", {}, u.note || "Pending formal verification / ratification.")
           )
         )
@@ -2245,12 +2263,13 @@ function makeForecastOverviewCard(fs, slug, title, subtitle, target = { tab: "fo
 }
 
 async function renderOverviewTab(container) {
-  const [erdosRows, nanoRaw, disc, fs, tao] = await Promise.all([
+  const [erdosRows, nanoRaw, disc, fs, tao, sci] = await Promise.all([
     loadCsv("math-erdos", "data.csv", parseErdosRow),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
     loadDiscoveryBundle(),
     loadForecastSkillBundle(),
     loadTaoBoundsBundle(),
+    loadDiscoveryBundle("scientific-discoveries"),
   ]);
 
   const nanoAll = addNanogptSpeedup(nanoRaw);
@@ -2313,7 +2332,7 @@ async function renderOverviewTab(container) {
       el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: SERIES_COLORS.primary } }), "Pre-2026"),
       el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 onwards"),
       el("span", { class: "cb-key" }, el("span", { class: "cb-line-dashed" }), el("span", { class: "cb-hollow-dot" }), "Unconfirmed (serious*)"),
-      el("span", {}, "All curves run through today and orient monotonically ↑ · hover for details · click to zoom")
+      el("span", {}, "Hollow points also mark partial years in Scientific Discoveries · hover for details · click to zoom")
     )
   );
 
@@ -2380,6 +2399,8 @@ async function renderOverviewTab(container) {
     renderDomainSection("Math Problems", "math-problems", mathProblemCards),
     renderDomainSection("Math Bounds", "math-bounds", mathBoundCards),
     renderDomainSection("Optimization", "optimization", optimizationCards),
+    renderDomainSection("Scientific Discoveries", "discoveries",
+      ["sci-exoplanets", "sci-molecules", "sci-mammals"].map((slug) => scienceCard(sci, slug, false))),
     ...(forecastCards.length ? [renderDomainSection("Forecast Error", "forecast-error", forecastCards)] : []),
     ...(predictionCards.length ? [renderDomainSection("Prediction Error", "prediction-error", predictionCards)] : [])
   );
@@ -3312,63 +3333,60 @@ async function renderOtherTab(container, params) {
 
 /* ------------------------------------------------------------------------
  * Scientific discoveries (/datasets/scientific-discoveries/): catalogue
- * counts of planets, asteroids and species, in the points.csv/series_meta.csv
+ * counts of planets, asteroids, molecules and species, in the points.csv/series_meta.csv
  * layout of curve-bending-series so the discovery cards and zoom are reused.
  * ---------------------------------------------------------------------- */
-let cachedSciDiscoveries = null;
-async function loadSciDiscoveryBundle() {
-  if (cachedSciDiscoveries) return cachedSciDiscoveries;
-  const [meta, smetaRows, ptRows] = await Promise.all([
-    getMeta("scientific-discoveries"),
-    loadCsv("scientific-discoveries", "series_meta.csv"),
-    loadCsv("scientific-discoveries", "points.csv", (r) => ({
-      slug: r.slug,
-      category: r.category,
-      subseries: r.subseries,
-      date: r.date || "",
-      year: Number(r.year_dec),
-      value: Number(r.value),
-      status: r.status || "confirmed",
-      note: r.note || "",
-    })),
-  ]);
-  const bySlug = new Map();
-  for (const p of ptRows) {
-    if (!bySlug.has(p.slug)) bySlug.set(p.slug, []);
-    bySlug.get(p.slug).push(p);
-  }
-  cachedSciDiscoveries = { meta, smetaRows, metaBySlug: new Map(smetaRows.map((m) => [m.slug, m])), bySlug };
-  return cachedSciDiscoveries;
-}
-
 const SCI_X_MIN = 2000; // shared left edge of every chart on the tab
 const SCI_GROUPS = [
-  { title: "Astronomy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids"] },
+  { title: "Astronomy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids", "sci-molecules"] },
   { title: "Species", slugs: ["sci-mammals", "sci-amphibians", "sci-reptiles"] },
 ];
 
+function scienceCard(sci, slug, isFlow) {
+  const sm = sci.metaBySlug.get(slug);
+  const pts = sci.bySlug.get(slug);
+  const subtitle = [sm.subtitle + ".", sm.flag ? el("span", { class: "fe-fail" }, " " + sm.flag) : ""];
+  const options = { subtitle, xMin: SCI_X_MIN, formatValue: (n) => n.toLocaleString("en-US") };
+  if (isFlow) {
+    return makeDiscoveryFlowCard(sm, pts, "discoveries", { ...options, baseline: scienceMedian });
+  }
+  return makeDiscoveryFacetCard(sm, pts, "discoveries", {
+    ...options,
+    footerLeft: sm.kind === "counts" ? `Partial year · through ${sm.through}` : `Release totals · ${sm.through}`,
+  });
+}
+
+// Same fixed pre-period for all five ledgers. Keep genuine zero years.
+function scienceMedian(flows) {
+  const values = flows.filter((f) => !f.partial && f.year >= 2011 && f.year < 2026)
+    .map((f) => f.value).sort((a, b) => a - b);
+  return values.length === 15 ? values[7] : null;
+}
+
 async function renderDiscoveriesTab(container, params) {
-  const sci = await loadSciDiscoveryBundle();
+  const sci = await loadDiscoveryBundle("scientific-discoveries");
   const TAB = "discoveries";
 
   if (params && params.series && sci.metaBySlug.has(params.series)) {
     const sm = sci.metaBySlug.get(params.series);
-    renderDiscoverySeriesZoom(container, sm, sci.bySlug.get(sm.slug) || [], TAB, "Scientific Discoveries", sci.meta, {
+    renderDiscoverySeriesZoom(container, sm, sci.bySlug.get(sm.slug) || [], TAB, "Scientific Discoveries", { ...sci.meta, unit: "count", as_of: sm.through }, {
       allowFlow: true,
       params,
       xMin: SCI_X_MIN,
       datasetId: "scientific-discoveries",
+      baseline: scienceMedian,
+      formatValue: (n) => n.toLocaleString("en-US"),
       lineageSteps:
-        "The catalogue's counts are kept as a ledger (CSV) in the folder above; NOTES.md there gives the exact query or " +
-        "page, the retrieval date and the checks made, and fetch.py rebuilds the ledger where the publisher can be read " +
-        "by script. build.py adds the ledger up into a cumulative series and writes it to points.csv.",
+        "See NOTES.md in the source folder for the catalogue revision and counting rules. " +
+        "The offline build groups records by year or reads annual counts, then accumulates them. " +
+        "Reptile totals come directly from the release table.",
       notes: [
         sm.flag ? { label: "Caveat:", text: sm.flag, fail: true } : null,
         {
           label: `Data through ${sm.through}:`,
           text:
             sm.kind === "counts"
-              ? "2026 is a part year and is provisional. Catalogues also add discoveries to past years as papers are ingested, so the last year or two are lower bounds."
+              ? "The hollow point covers part of 2026. Catalogues can revise earlier years as they process publications."
               : "Each point is the published total at one release of the database.",
         },
       ].filter(Boolean),
@@ -3385,8 +3403,12 @@ async function renderDiscoveriesTab(container, params) {
           text: "Each series is a count published by, or counted directly from, the field's reference catalogue. No series rests on our own estimate.",
         },
         {
-          title: "Dated by discovery",
-          text: "Counts are assigned to the year of discovery or first description, not the year a record entered the catalogue.",
+          title: "Date the scientific event",
+          text: "Use the year of discovery, first secure detection or description. Asteroid first observations are a proxy. Reptile release totals appear only as context in the cumulative view.",
+        },
+        {
+          title: "No selection by trend",
+          text: "Include distinct discoveries regardless of whether the pace has changed. Exclude publication volume, candidate lists and repeat observations.",
         },
         {
           title: "Pre-2026 baseline",
@@ -3394,12 +3416,13 @@ async function renderDiscoveriesTab(container, params) {
         },
         {
           title: "Measurement caveat",
-          text: "Catalogues fill in recent years late, so the newest points are lower bounds, and 2026 is a part year. Telescopes, surveys and taxonomic practice move these counts as much as any change in method.",
+          text: "Instrumentation, survey coverage and taxonomy affect these counts. Recent years can change. The planet, asteroid, amphibian and reptile tables were transcribed by hand.",
         },
       ],
       links: [
         { label: "NASA Exoplanet Archive", url: "https://exoplanetarchive.ipac.caltech.edu/" },
         { label: "JPL Small-Body Database", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" },
+        { label: "McGuire’s molecule census", url: sci.metaBySlug.get("sci-molecules").source_url },
         { label: "Mammal Diversity Database", url: "https://www.mammaldiversity.org/" },
         { label: "AmphibiaWeb", url: "https://amphibiaweb.org/amphibian/newspecies.html" },
         { label: "The Reptile Database", url: "https://www.reptile-database.com/db-info/SpeciesStat.html" },
@@ -3407,31 +3430,18 @@ async function renderDiscoveriesTab(container, params) {
     })
   );
 
-  const gridHost = el("div");
+  const gridHost = el("div", { class: "science-groups" });
   const redrawGrid = () => {
     const isFlow = tabView === "flow";
-    const makeCard = (slug) => {
-      const sm = sci.metaBySlug.get(slug);
-      if (!sm) return null;
-      const pts = sci.bySlug.get(slug) || [];
-      // Plain-language description first, then the reason a series falls short of a criterion in pink.
-      const subtitle = [sm.subtitle + ".", sm.flag ? el("span", { class: "fe-fail" }, " " + sm.flag) : ""];
-      const through = `data through ${sm.through}`;
-      return isFlow && sm.kind === "counts"
-        ? makeDiscoveryFlowCard(sm, pts, TAB, { subtitle, xMin: SCI_X_MIN })
-        : makeDiscoveryFacetCard(sm, pts, TAB, {
-            subtitle,
-            xMin: SCI_X_MIN,
-            footerLeft: sm.kind === "counts" ? `cumulative · 2026 part year · ${through}` : `release totals · ${through}`,
-          });
-    };
     gridHost.replaceChildren(
       ...SCI_GROUPS.map((g) => {
-        const items = g.slugs.map(makeCard).filter(Boolean);
+        const items = g.slugs
+          .filter((slug) => !isFlow || sci.metaBySlug.get(slug).kind === "counts")
+          .map((slug) => scienceCard(sci, slug, isFlow));
         return renderFacetGroup({
           title: g.title,
           subtitle: `${items.length} catalogues · hover points for details · click to zoom`,
-          gridClass: "facet-grid-3",
+          gridClass: items.length === 2 ? "facet-grid-2" : "facet-grid-3",
           items,
         });
       })
@@ -3458,7 +3468,7 @@ async function renderDiscoveriesTab(container, params) {
       el(
         "span",
         { style: { fontSize: "12px", color: "var(--muted)" } },
-        "Flow = new entries per year; a hollow final point is the 2026 part year. Charts start in 2000 where the catalogue reaches back that far."
+        "Hollow points cover part of 2026. The dotted line in yearly view marks the 2011–2025 median. These catalogues do not track AI use."
       )
     )
   );

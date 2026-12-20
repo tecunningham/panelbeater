@@ -6,9 +6,8 @@ series_meta.csv and points.csv in the layout of curve-bending-series, so the
 Curve-Bending "Scientific discoveries" tab can draw them with the same code.
 
 Annual ledgers become a cumulative count dated at each year end. The current
-year is a part year: it is dated at the ledger's cut-off (THROUGH) and tagged
-status=provisional. Catalogues also keep adding discoveries to past years, so
-the most recent years are lower bounds.
+year ends at each catalogue's cutoff and is tagged status=provisional.
+Catalogues may revise earlier years.
 """
 
 from __future__ import annotations
@@ -17,13 +16,13 @@ import argparse
 import csv
 import datetime as dt
 import io
+import json
 from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "sources"
 START_YEAR = 2000      # shared first year of the plotted window
-PART_YEAR = 2026       # the year still in progress at the cut-off
 
 
 def year_dec(d: dt.date) -> float:
@@ -36,27 +35,35 @@ def rows(path: Path) -> list[dict]:
         return list(csv.DictReader(fh))
 
 
-def exoplanets() -> dict[int, int]:
-    return {int(r["disc_year"]): int(r["planets"]) for r in rows(SRC / "sci-exoplanets/exoplanets-by-discovery-year.csv")}
+def annual_counts(records: list[dict], year: str, field: str, first: int, last: int) -> dict[int, int]:
+    """Require continuous reporting in annual tables. Only event lists imply zero for gaps."""
+    counts = {int(r[year]): int(r[field]) for r in records}
+    if len(counts) != len(records) or set(counts) != set(range(first, last + 1)) or min(counts.values()) < 0:
+        raise ValueError(f"Invalid, duplicate or missing {field} counts for {first}–{last}")
+    return counts
 
 
-def asteroids() -> tuple[dict[int, int], int]:
-    per, before = {}, 0
-    for r in rows(SRC / "sci-near-earth-asteroids/nea-by-first-observation-year.csv"):
-        if r["first_obs_year"].startswith("before"):
-            before = int(r["asteroids"])
-        else:
-            per[int(r["first_obs_year"])] = int(r["asteroids"])
-    return per, before
+def molecules() -> dict[int, int]:
+    folder = SRC / "sci-molecules"
+    records = json.loads((folder / "molecules.json").read_text(encoding="utf-8"))
+    species = {r["label"]: r for r in records}
+    detections = json.loads((folder / "detections.json").read_text(encoding="utf-8"))
+    first = {}
+    for d in detections:
+        if d["type"] != "ISM/CSM" or d.get("status", "secure") != "secure":
+            continue
+        label = d["molecule"]
+        if d["history"]["accepted"] is None or species[label]["isotopologue_of"] is not None:
+            continue
+        first[label] = min(d["year"], first.get(label, d["year"]))
+    return dict(Counter(first.values()))
 
 
 def mammals() -> dict[int, int]:
-    c = Counter(int(r["authoritySpeciesYear"]) for r in rows(SRC / "sci-mammals/mdd-species-years.csv"))
-    return dict(c)
-
-
-def amphibians() -> dict[int, int]:
-    return {int(r["year_described"]): int(r["species"]) for r in rows(SRC / "sci-amphibians/amphibiaweb-new-species-by-year.csv")}
+    records = rows(SRC / "sci-mammals/mdd-species-years.csv")
+    if len({r["id"] for r in records}) != len(records):
+        raise ValueError("Duplicate mammal species ID")
+    return dict(Counter(int(r["authoritySpeciesYear"]) for r in records))
 
 
 def reptiles() -> list[tuple[str, int]]:
@@ -67,7 +74,7 @@ SERIES = [
     dict(
         slug="sci-exoplanets", title="Confirmed exoplanets: cumulative",
         subtitle="Planets outside the Solar System confirmed in the NASA Exoplanet Archive, by year of discovery",
-        flag="Two batch validations of Kepler space-telescope candidates (2014, 2016) dominate the history, and the archive adds planets to past years as papers are ingested.",
+        flag="Kepler validated large batches of candidates in 2014 and 2016.",
         kind="counts", ylabel="Planets confirmed to date",
         source_label="NASA Exoplanet Archive, Planetary Systems Composite Parameters table (pscomppars), counted by disc_year",
         source_url="https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html",
@@ -76,16 +83,25 @@ SERIES = [
     dict(
         slug="sci-near-earth-asteroids", title="Near-Earth asteroids: cumulative",
         subtitle="Asteroids whose orbits bring them within 1.3 astronomical units of the Sun, in NASA JPL's Small-Body Database, by year of first observation",
-        flag="Dated by first observation in the fitted orbit, which is not always the discovery date, and the count follows survey telescope capacity.",
-        kind="counts", ylabel="Asteroids catalogued to date",
+        flag="Orbit fits can include images taken before discovery. The dated total is one below the unfiltered JPL count.",
+        kind="counts", ylabel="Asteroids observed to date",
         source_label="NASA JPL Small-Body Database Query API, near-Earth asteroids counted by first_obs year",
         source_url="https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
         through="2026-12-17", start=START_YEAR,
     ),
     dict(
-        slug="sci-mammals", title="Mammal species: cumulative descriptions",
-        subtitle="Species recognised by the American Society of Mammalogists' Mammal Diversity Database, by the year each was first described",
-        flag="",
+        slug="sci-molecules", title="Molecules in space: cumulative",
+        subtitle="Distinct molecules first detected in interstellar or circumstellar gas, excluding isotopic variants",
+        flag="New telescope surveys can identify many molecules at once. The census is a pre-release snapshot.",
+        kind="counts", ylabel="Molecules detected to date",
+        source_label="Brett A. McGuire, astromol, secure ISM/CSM detections",
+        source_url="https://github.com/bmcguir2/astromol/tree/9e6e0466cbb091b47b5dcff298945666447f885d/astromol/data",
+        through="2026-10-07", start=START_YEAR,
+    ),
+    dict(
+        slug="sci-mammals", title="Mammal species described: cumulative",
+        subtitle="Species in the Mammal Diversity Database by original name publication year",
+        flag="A subspecies later elevated to species rank retains its original date.",
         kind="counts", ylabel="Species described to date",
         source_label="Mammal Diversity Database (American Society of Mammalogists), species counted by authoritySpeciesYear",
         source_url="https://www.mammaldiversity.org/",
@@ -107,38 +123,62 @@ SERIES = [
         kind="snapshots", ylabel="Species recognised",
         source_label="The Reptile Database, Species Numbers",
         source_url="https://www.reptile-database.com/db-info/SpeciesStat.html",
-        through="2026-10-15", start=2008,
+        through="2026-10", start=2008,
     ),
 ]
 
 
 def annual_points(per_year: dict[int, int], start: int, through: str, base_before: int = 0) -> list[tuple]:
     """Cumulative count at each year end from `start`, with the part year at its cut-off."""
+    cutoff = dt.date.fromisoformat(through)
+    if max(per_year) > cutoff.year:
+        raise ValueError(f"Events after cutoff {through}")
     cum = base_before + sum(n for y, n in per_year.items() if y < start)
     out = [(f"{start - 1}-12-31", year_dec(dt.date(start - 1, 12, 31)), cum, "confirmed", "baseline: everything before the plotted window")]
-    for y in range(start, max(per_year) + 1):
+    for y in range(start, cutoff.year + 1):
         n = per_year.get(y, 0)
         cum += n
-        if y >= PART_YEAR:
-            d = dt.date.fromisoformat(through)
-            out.append((through, year_dec(d), cum, "provisional", f"part year: {n} so far, data through {through}"))
+        if y == cutoff.year and cutoff < dt.date(y, 12, 31):
+            out.append((through, year_dec(cutoff), cum, "provisional", f"part year: {n} so far, data through {through}"))
         else:
             out.append((f"{y}-12-31", year_dec(dt.date(y, 12, 31)), cum, "confirmed", ""))
     return out
 
 
 def build(out_dir: Path) -> None:
-    neo, neo_before = asteroids()
-    pts = {
-        "sci-exoplanets": annual_points(exoplanets(), START_YEAR, "2026-12-18"),
-        "sci-near-earth-asteroids": annual_points(neo, START_YEAR, "2026-12-17", neo_before),
-        "sci-mammals": annual_points(mammals(), START_YEAR, "2026-07-28"),
-        "sci-amphibians": annual_points(amphibians(), 2008, "2026-12-18"),
-        "sci-reptiles": [
-            (m, year_dec(dt.date(int(m[:4]), int(m[5:]), 15)), n, "confirmed", "")
-            for m, n in reptiles()
-        ],
-    }
+    neo = rows(SRC / "sci-near-earth-asteroids/nea-by-first-observation-year.csv")
+    if neo[0]["first_obs_year"] != "before-1995":
+        raise ValueError("Missing asteroid baseline")
+    planets = rows(SRC / "sci-exoplanets/exoplanets-by-discovery-year.csv")
+    amphibians = rows(SRC / "sci-amphibians/amphibiaweb-new-species-by-year.csv")
+    pts = {}
+    for s in SERIES:
+        slug = s["slug"]
+        if slug == "sci-reptiles":
+            pts[slug] = [
+                (m, year_dec(dt.date(int(m[:4]), int(m[5:]), 15)), n, "confirmed", "")
+                for m, n in reptiles()
+            ]
+            if pts[slug][-1][0] != s["through"]:
+                raise ValueError("Reptile release date mismatch")
+            continue
+
+        last = dt.date.fromisoformat(s["through"]).year
+        if slug == "sci-exoplanets":
+            # No 1993 discovery in the grouped archive response.
+            counts = annual_counts(planets + [{"disc_year": "1993", "planets": "0"}], "disc_year", "planets", 1992, last)
+        elif slug == "sci-near-earth-asteroids":
+            counts = annual_counts(neo[1:], "first_obs_year", "asteroids", 1995, last)
+        elif slug == "sci-amphibians":
+            counts = annual_counts(amphibians, "year_described", "species", s["start"], last)
+        elif slug == "sci-mammals":
+            counts = mammals()
+        elif slug == "sci-molecules":
+            counts = molecules()
+        else:
+            raise ValueError(slug)
+        base = int(neo[0]["asteroids"]) if slug == "sci-near-earth-asteroids" else 0
+        pts[slug] = annual_points(counts, s["start"], s["through"], base)
 
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
