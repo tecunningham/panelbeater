@@ -7,6 +7,7 @@ import io
 import re
 import tempfile
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
@@ -14,26 +15,30 @@ SRC = Path(__file__).resolve().parent / "sources"
 RAW = "https://raw.githubusercontent.com/"
 INPUTS = {
     "plants": (
-        "matildabrown/rWCVPdata/c0c0be70f7b27afcf59a253d0a374e102bee293d/data/wcvp_names.rda",
+        RAW + "matildabrown/rWCVPdata/c0c0be70f7b27afcf59a253d0a374e102bee293d/data/wcvp_names.rda",
         "162f17d95d59fb1f36dbb8b2b123c65f6286db6f41a75cbc9126c69227180aad"),
     "natural-products": (
-        "xhhhher/MNP-Taxonomy-Classifier/6febd51e42056ea4f8b71c653244d7b4fe248d37/data/raw/NPAtlas_download_2024_09.tsv",
+        RAW + "xhhhher/MNP-Taxonomy-Classifier/6febd51e42056ea4f8b71c653244d7b4fe248d37/data/raw/NPAtlas_download_2024_09.tsv",
         "4fa5ce93cf5e271d65649f7f5c40e031b1e3d59144cb50c12c5fc9ee041cc72b"),
     "protein-folds": (
-        "Felixburton7/mdcath_sampling/2336a5837c682a1ec44a7029f5dbeab74a31f898/cath-domain-list.txt",
+        RAW + "Felixburton7/mdcath_sampling/2336a5837c682a1ec44a7029f5dbeab74a31f898/cath-domain-list.txt",
         "d55f4b4624eef233bc9d82f5ab004530017d8409b0e84ff108f10f8a700e9ef1"),
     "dates": (
-        "wells-wood-research/chronowska-stam-wood-2024-protein-design-archive/7326a8d33ec08d862b982b76a34e761512f836cf/MMseqs2/all_pdb_release_dates.csv",
+        RAW + "wells-wood-research/chronowska-stam-wood-2024-protein-design-archive/7326a8d33ec08d862b982b76a34e761512f836cf/MMseqs2/all_pdb_release_dates.csv",
         "d08a3d1b026f57cb63bbb735c49a4888d7686890fd04f94b59d0ef3346258458"),
+    "enzymes": (
+        "https://www.enzyme-database.org/downloads/enzyme-data.xml.gz",
+        "499f01b221a46b90a03144e5141e2cca8fa4a81bf215ebdb69923ecf05046af8"),
 }
 
 
 def fetch(key):
-    path, expected = INPUTS[key]
-    with urllib.request.urlopen(RAW + path, timeout=120) as response:
+    url, expected = INPUTS[key]
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (panelbeater-audit)"})
+    with urllib.request.urlopen(req, timeout=120) as response:
         raw = response.read()
     if hashlib.sha256(raw).hexdigest() != expected:
-        raise ValueError(f"Unexpected content for {path}")
+        raise ValueError(f"Unexpected content for {url}")
     return raw
 
 
@@ -102,11 +107,27 @@ def folds():
         yield topology, code, date, len(codes), len(codes) - len(dated)
 
 
+def enzymes():
+    root = ET.fromstring(gzip.decompress(fetch("enzymes")))
+    db = root.find("database")
+    rows = []
+    for td in db.findall("table_data"):
+        if td.attrib.get("name") == "hist":
+            for r in td.findall("row"):
+                d = {f.attrib["name"]: (f.text or "").strip() for f in r.findall("field")}
+                ec, act, hist = d.get("ec_num", ""), d.get("action", ""), d.get("history", "")
+                m = re.search(r"\bcreated\s+(\d{4})\b", hist)
+                rows.append((ec, act, m.group(1) if m else "", hist))
+    rows.sort(key=lambda x: tuple(int(p) for p in x[0].split(".")) if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", x[0]) else (9999,))
+    yield "ec_num", "action", "created_year", "history"
+    yield from rows
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    for key, extract in [("natural-products", products), ("protein-folds", folds), ("plants", plants)]:
+    for key, extract in [("natural-products", products), ("protein-folds", folds), ("plants", plants), ("enzymes", enzymes)]:
         target = SRC / ("sci-" + key) / "ledger.csv.gz"
         buffer = io.StringIO()
         csv.writer(buffer, lineterminator="\n").writerows(extract())

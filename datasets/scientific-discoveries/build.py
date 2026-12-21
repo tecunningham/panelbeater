@@ -128,10 +128,19 @@ def ledger(slug, key):
             yield r
 
 
-def plant_year(date):
-    # Kew sometimes reports a nominal year and a different actual publication year.
-    match = re.fullmatch(r"\((?:\d{4} publ\. )?(\d{4})\)", date)
-    return int(match[1]) if match else None
+def plant_year(date: str) -> int | None:
+    # Kew sometimes reports a nominal year/range and a different actual publication year.
+    s = (date or "").strip()
+    if not s:
+        return None
+    m = re.search(r"\bpub(?:l)?\.?\s*(?:[A-Za-z.]+\s+)?\(?\s*(\d{4})\s*\)?\s*$", s)
+    if m:
+        return int(m.group(1))
+    # Reject ambiguous bare year ranges (e.g. "(1988–1989)" or "(1806-1812)") without an actual publ. year.
+    if re.search(r"\d{4}\s*[-–/]\s*\d{4}", s):
+        return None
+    yrs = re.findall(r"\b(1[789]\d{2}|20\d{2})\b", s)
+    return int(yrs[0]) if len(yrs) == 1 else None
 
 
 def plants():
@@ -162,19 +171,66 @@ def folds():
     return counts
 
 
-def enzyme_years(lines, last):
+def enzyme_years(records, last: int) -> Counter:
+    """Count each currently accepted EC number once in its original creation year."""
     created = {}
-    for line in lines:
-        prefix, number, action, year = line.split()
-        if prefix != "EC" or not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", number):
-            raise ValueError(f"Invalid EC event {line}")
-        if action == "created" and created.setdefault(number, int(year)) != int(year):
-            raise ValueError(f"Conflicting creation years for {number}")
+    for r in records:
+        ec = r["ec_num"].strip()
+        if not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", ec):
+            raise ValueError(f"Invalid EC number {ec!r}")
+        if r["action"] != "created" or not r["created_year"]:
+            continue
+        yr = int(r["created_year"])
+        if created.setdefault(ec, yr) != yr:
+            raise ValueError(f"Conflicting creation years for {ec}")
     return Counter(y for y in created.values() if y <= last)
 
 
+def nea_years() -> dict[int, int]:
+    """Count near-Earth asteroids by first-observation year from verbatim JPL SBDB JSON."""
+    payload = json.loads((SRC / "sci-near-earth-asteroids/jpl-neo-first-obs.json").read_text(encoding="utf-8"))
+    if payload.get("fields") != ["first_obs"]:
+        raise ValueError(f"Unexpected JPL SBDB fields: {payload.get('fields')}")
+    counts = Counter()
+    missing = 0
+    for row in payload["data"]:
+        fo = row[0] if row else None
+        if not fo:
+            missing += 1
+            continue
+        counts[int(fo[:4])] += 1
+    if missing > 10:
+        raise ValueError(f"Unexpected number of undated JPL NEAs: {missing}")
+    return dict(counts)
+
+
+MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "july": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+
 def reptiles() -> list[tuple[str, int]]:
-    return [(r["release_month"], int(r["species"])) for r in rows(SRC / "sci-reptiles/reptile-database-species-numbers.csv")]
+    html = (SRC / "sci-reptiles/SpeciesStat.html").read_text(encoding="utf-8", errors="ignore")
+    headers, totals = None, None
+    for m in re.finditer(r"<tr[^>]*>(.*?)</tr>", html, re.S | re.I):
+        cells = [
+            re.sub(r"\s+", " ", re.sub(r"<[^>]+>|&nbsp;", " ", c)).strip()
+            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", m.group(1), re.S | re.I)
+        ]
+        if not cells:
+            continue
+        if len(cells) > 5 and re.fullmatch(r"[A-Za-z]+\s+\d{4}", cells[1]):
+            headers = cells[1:]
+        elif cells[0].lower().startswith("reptile species total"):
+            totals = [int(c.replace(",", "")) for c in cells[1:]]
+    if not headers or not totals or len(headers) != len(totals):
+        raise ValueError("Could not parse Reptile Database SpeciesStat.html table")
+    out = []
+    for h, n in zip(headers, totals):
+        mon, yr = h.split()
+        out.append((f"{int(yr):04d}-{MONTHS[mon.lower()]:02d}", n))
+    return out
 
 
 SERIES = [
@@ -185,16 +241,16 @@ SERIES = [
         kind="counts", ylabel="Planets confirmed to date",
         source_label="NASA Exoplanet Archive, Planetary Systems Composite Parameters table (pscomppars), counted by disc_year",
         source_url="https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html",
-        through="2026-12-18", start=START_YEAR,
+        through="2026-12-21", start=START_YEAR,
     ),
     dict(
         slug="sci-near-earth-asteroids", title="Near-Earth asteroids: cumulative",
         subtitle="Asteroids whose orbits bring them within 1.3 astronomical units of the Sun, in NASA JPL's Small-Body Database, by year of first observation",
-        flag="Orbit fits can include images taken before discovery. The dated total is one below the unfiltered JPL count.",
+        flag="Orbit fits can include images taken before discovery. Two undated objects are excluded from the dated total.",
         kind="counts", ylabel="Asteroids observed to date",
         source_label="NASA JPL Small-Body Database Query API, near-Earth asteroids counted by first_obs year",
         source_url="https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
-        through="2026-12-17", start=START_YEAR,
+        through="2026-12-21", start=START_YEAR,
     ),
     dict(
         slug="sci-molecules", title="Molecules in space: cumulative",
@@ -270,12 +326,12 @@ SERIES = [
     ),
     dict(
         slug="sci-enzymes", title="Enzyme activities classified: cumulative",
-        subtitle="Each Enzyme Commission number counted once in the year the classification was created",
-        flag="Reclassification can create a new number. This measures recognition of activities and can lag experiments.",
-        kind="counts", ylabel="EC numbers created to date",
-        source_label="IUBMB Enzyme Nomenclature, archived EC histories",
-        source_url="https://iubmb.qmul.ac.uk/enzyme/",
-        through="2016-12-31", start=START_YEAR,
+        subtitle="Active IUBMB Enzyme Commission numbers counted once in their original creation year (excluding deleted and transferred aliases)",
+        flag="Committee recognition lags experiments; transferred EC numbers keep their original creation year.",
+        kind="counts", ylabel="Active EC numbers created to date",
+        source_label="IUBMB Enzyme Nomenclature via ExplorEnz (daily XML dump)",
+        source_url="https://www.enzyme-database.org/downloads.php",
+        through="2026-12-21", start=START_YEAR,
     ),
     dict(
         slug="sci-reptiles", title="Reptile species recognised",
@@ -313,9 +369,6 @@ def annual_points(per_year: dict[int, int], start: int, through: str, base_befor
 
 
 def build(out_dir: Path) -> None:
-    neo = rows(SRC / "sci-near-earth-asteroids/nea-by-first-observation-year.csv")
-    if neo[0]["first_obs_year"] != "before-1995":
-        raise ValueError("Missing asteroid baseline")
     planets = rows(SRC / "sci-exoplanets/exoplanets-by-discovery-year.csv")
     amphibians = rows(SRC / "sci-amphibians/amphibiaweb-new-species-by-year.csv")
     pts = {}
@@ -333,9 +386,9 @@ def build(out_dir: Path) -> None:
         last = cutoff_date(s["through"]).year
         if slug == "sci-exoplanets":
             # No 1993 discovery in the grouped archive response.
-            counts = annual_counts(planets + [{"disc_year": "1993", "planets": "0"}], "disc_year", "planets", 1992, last)
+            counts = annual_counts(planets + [{"disc_year": "1993", "n": "0"}], "disc_year", "n", 1992, last)
         elif slug == "sci-near-earth-asteroids":
-            counts = annual_counts(neo[1:], "first_obs_year", "asteroids", 1995, last)
+            counts = nea_years()
         elif slug == "sci-amphibians":
             counts = annual_counts(amphibians, "year_described", "species", s["start"], last)
         elif slug == "sci-plants":
@@ -345,8 +398,7 @@ def build(out_dir: Path) -> None:
         elif slug == "sci-protein-folds":
             counts = folds()
         elif slug == "sci-enzymes":
-            with (SRC / slug / "events.csv").open(encoding="utf-8") as events:
-                counts = enzyme_years(events, last)
+            counts = enzyme_years(ledger("sci-enzymes", "ec_num"), last)
         elif slug == "sci-fishes":
             counts = fishes()
         elif slug == "sci-minerals":
@@ -357,13 +409,13 @@ def build(out_dir: Path) -> None:
             counts = molecules()
         else:
             raise ValueError(slug)
-        base = int(neo[0]["asteroids"]) if slug == "sci-near-earth-asteroids" else 0
-        points = annual_points(counts, s["start"], s["through"], base)
+        points = annual_points(counts, s["start"], s["through"])
         if slug == "sci-minerals":
             for i, (date, yd, val, status, note) in enumerate(points[1:], 1):
                 year = int(date[:4])
                 detail = f"{pending[year]} of {counts[year]} additions in {year} pending full publication"
-                points[i] = (date, yd, val, status, detail)
+                merged = f"{note}; {detail}" if note else detail
+                points[i] = (date, yd, val, status, merged)
         pts[slug] = points
 
     buf = io.StringIO()
