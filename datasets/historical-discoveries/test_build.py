@@ -1,7 +1,7 @@
 """Check that publication gaps, source coverage and provisional counts stay distinct."""
 import unittest
 
-from build import SRC, editions, treasure, volume
+from build import SRC, ancient_dna, editions, treasure, volume
 
 
 class HistoricalSeries(unittest.TestCase):
@@ -38,12 +38,23 @@ class HistoricalSeries(unittest.TestCase):
 
     def test_treasure_release(self):
         rows = list(treasure())
-        self.assertEqual([r[0] for r in rows], list(range(2012, 2017)))
-        self.assertEqual([r[1] for r in rows], [990, 990, 1011, 1005, 1120])
-        self.assertEqual([r[5] for r in rows], ["", "", "", 967, ""])
+        self.assertEqual([r[0] for r in rows], list(range(2012, 2026)))
+        self.assertEqual([r[1] for r in rows[:5]], [990, 990, 1011, 1005, 1116])
+        self.assertEqual([r[1] for r in rows[-3:]], [1343, 1537, 1779])
+        self.assertEqual(rows[-2][5], 1476)
         self.assertEqual(rows[-1][-1], "provisional")
+        self.assertTrue(all(r[-1] == "reported" for r in rows[:-1]))
         for r in rows:
             self.assertEqual(sum(r[2:5]), r[1])
+
+    def test_ancient_dna_release(self):
+        rows = list(ancient_dna())
+        self.assertEqual([r[0] for r in rows], list(range(2010, 2027)))
+        self.assertEqual(rows[-1][2], 17624)
+        self.assertEqual(rows[-2][1], 3836)
+        self.assertEqual(rows[-1][1], 60)
+        self.assertEqual(rows[-1][-1], "provisional")
+        self.assertTrue(all(r[-1] == "published" for r in rows[:-1]))
 
 
 if __name__ == "__main__":

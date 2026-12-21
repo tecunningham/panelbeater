@@ -4,7 +4,8 @@ An ancient object can have separate dates for excavation, publication and
 decipherment. Keep those events separate. The tab is exploratory and stays
 outside the Curve-Bending Overview. A test of acceleration would need at
 least 15 years before 2026, recent observations and a consistent definition
-of a discovery. Only the publication series meets the time requirement here.
+of a discovery. Both the Oxyrhynchus papyri series and the ancient human
+genomes series meet the 15-year pre-2026 baseline requirement.
 
 ## The Oxyrhynchus Papyri
 
@@ -40,18 +41,48 @@ retrospective catalogue can date a whole group to one modern publication.
 
 ## Reported treasure cases
 
-The [archived DCMS release](sources/treasure/dcms.xlsx) comes from the
-[BBC Data Unit archive](https://github.com/BBC-Data-Unit/treasure-finds/tree/5a7ccc9b5429375e79b1d5340cb33642a45fa899).
-Table A covers England, Wales and Northern Ireland in 2012–2016. Sum the
-three countries and compare to the total in row 97. A case can cover many
-objects. Table C attributes 967 of 1,005 cases in 2015 to metal detecting.
-Only 2015 has a method breakdown in [treasure.csv](treasure.csv).
+The [archived DCMS data tables](sources/treasure/dcms_2024_2025.ods) come
+directly from the UK Department for Culture, Media and Sport's
+[Reported Treasure Finds 2024 and 2025](https://www.gov.uk/government/statistics/reported-treasure-finds-2024-and-2025)
+statistical release (published 10 December 2026).
 
-The 2016 observation is provisional in this release. Later years are
-absent. Before extending the series, reconcile overlapping releases and
-revisions, check geography and flag the 2023 change to the definition of
-treasure in England and Wales. Search effort and reporting practice affect
-the counts. They cannot measure the number of newly discovered sites.
+* `Table_1a` covers reported treasure cases across England, Wales and Northern
+  Ireland for **2012–2025** (14 years). `build.py` parses the ODS XML directly
+  and verifies that England + Wales + Northern Ireland equals the overall
+  total in every year.
+* `Table_4` gives the discovery-method breakdown for 2024: **1,476 of 1,537**
+  cases (96.0%) were found by metal detecting.
+* The 2025 count (**1,779**) is explicitly marked provisional in DCMS's release
+  and will be finalised in the next annual release.
+* **Definitional break (July 2023):** The Treasure (Designation) (Amendment)
+  Order 2023 came into force on 30 July 2023 in England and Wales, adding a
+  significance-based category for metal finds over 200 years old regardless of
+  precious-metal content. Search effort, metal-detecting participation and
+  statutory scope all affect the counts, so increases after mid-2023 should not
+  be attributed to discovery acceleration alone.
+
+## Published ancient human genomes
+
+The [archived AADR ledger](sources/ancient-dna/ledger.csv.gz) is a reduced
+individual-level extract from the
+[Allen Ancient DNA Resource (AADR v66.p1)](https://doi.org/10.7910/DVN/FFIDCW)
+on Harvard Dataverse (`v66.p1_1240K.aadr.PUB.anno`, 13.4 MB, released 8 June
+2026; Mallick et al., *Scientific Data* 11:182, 2024).
+
+* `extract.py` filters AADR v66.p1 to published ancient human individuals with
+  `Date mean in BP > 0` (excluding present-day individuals and 5 unpublished
+  records), deduplicates on unique individual ID (**17,624** individuals), and
+  assigns each individual's first-publication year from the `Publication`
+  abbreviation (resolving 291 `StolarekFiglerowiczGenomeBiol` rows to `2023`
+  via their DOI `10.1186/s13059-023-03013-9`).
+* Annual published ancient individuals grew from 4 in 2010 to **3,836** in 2025
+  (**17,564** cumulative through 2025; trailing five-year mean **2,475.2/yr**).
+* Because AADR v66.p1 was released on 8 June 2026, the **2026** bar (**60**
+  individuals) is provisional and reflects only early-2026 papers ingested
+  before the release cut-off.
+* Run `python3 datasets/historical-discoveries/extract.py --check` to verify
+  that the upstream Harvard Dataverse file hash (`4a8e15d0...`) reproduces
+  `sources/ancient-dna/ledger.csv.gz` byte-for-byte.
 
 ## AI-assisted projects
 
@@ -79,5 +110,6 @@ checksum. With repository requirements installed, run from the repository root.
 python3 datasets/historical-discoveries/build.py
 python3 -m unittest discover -s datasets/historical-discoveries
 python3 scripts/validate.py --check
+python3 datasets/historical-discoveries/extract.py --check
 python3 scripts/audit.py --dataset historical-discoveries --online
 ```
