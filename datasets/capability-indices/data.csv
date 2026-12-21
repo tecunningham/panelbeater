@@ -1,401 +1,562 @@
-index,model,lab,date,score,ci_low,ci_high,is_internal,source
-ECI,LLaMA-13B,Meta AI,2023-02-24,86.06,74.79,96.09,false,Epoch AI ECI snapshot 2026-12-14
-ECI,LLaMA-33B,Meta AI,2023-02-24,97.03,87.77,104.89,false,Epoch AI ECI snapshot 2026-12-14
-ECI,LLaMA-65B,Meta AI,2023-02-24,102.01,93.9,109.1,false,Epoch AI ECI snapshot 2026-12-14
-ECI,LLaMA-7B,Meta AI,2023-02-24,78.35,65.12,89.84,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4 (Mar 2023),OpenAI,2023-03-14,121.58,117.85,124.9,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Cerebras-GPT-13B,Cerebras Systems,2023-03-20,50.76,29.2,68.85,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Dolly 2.0-12b,Databricks,2023-04-11,57.1,37.4,73.87,false,Epoch AI ECI snapshot 2026-12-14
-ECI,vicuna-13b-v1.1,Other,2023-04-12,77.04,62.32,89.58,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Falcon-7B,Technology Innovation Institute,2023-04-24,74.34,60.25,86.49,false,Epoch AI ECI snapshot 2026-12-14
-ECI,RedPajama-INCITE-7B-Base,Other,2023-05-04,59.19,39.72,75.41,false,Epoch AI ECI snapshot 2026-12-14
-ECI,MPT-7B,MosaicML,2023-05-05,74.66,60.36,86.43,false,Epoch AI ECI snapshot 2026-12-14
-ECI,PaLM 2-L,Google DeepMind,2023-05-17,114.13,99.29,130.14,false,Epoch AI ECI snapshot 2026-12-14
-ECI,PaLM 2-M,Google DeepMind,2023-05-17,98.68,86.12,110.26,false,Epoch AI ECI snapshot 2026-12-14
-ECI,PaLM 2-S,Google DeepMind,2023-05-17,94.53,81.2,106.44,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Falcon-40B,Technology Innovation Institute,2023-05-25,91.44,80.88,100.36,false,Epoch AI ECI snapshot 2026-12-14
-ECI,open_llama_7b,Other,2023-06-07,65.68,48.72,80.56,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-3.5 Turbo (Jun 2023),OpenAI,2023-06-13,106.37,98.13,113.57,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4 (Jun 2023),OpenAI,2023-06-13,119.91,116.3,123.18,false,Epoch AI ECI snapshot 2026-12-14
-ECI,MPT-30B,MosaicML,2023-06-22,86.06,74.69,95.9,false,Epoch AI ECI snapshot 2026-12-14
-ECI,chatglm2-6b,Other,2023-06-24,74.71,59.6,87.81,false,Epoch AI ECI snapshot 2026-12-14
-ECI,XGen-7B,Salesforce,2023-06-27,71.45,55.52,85.05,false,Epoch AI ECI snapshot 2026-12-14
-ECI,internlm-7b,Other,2023-07-05,85.47,73.69,95.49,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude 2,Anthropic,2023-07-11,117.32,112.78,121.2,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 2-13B,Meta AI,2023-07-18,96.98,88.15,104.76,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 2-34B,Meta AI,2023-07-18,94.66,85.27,102.95,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 2-70B,Meta AI,2023-07-18,106.03,100.24,111.26,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 2-7B,Meta AI,2023-07-18,84.07,72.06,94.5,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Stable Beluga 2,Stability AI,2023-07-20,109.62,102.28,116.17,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Instant,Anthropic,2023-08-09,114.2,107.49,120.22,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Baichuan2-13B,Baichuan,2023-09-06,92.43,82.02,101.25,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Falcon-180B,Technology Innovation Institute,2023-09-06,107.33,98.95,114.76,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Phi-1.5,Microsoft,2023-09-11,69.47,52.27,83.8,false,Epoch AI ECI snapshot 2026-12-14
-ECI,internlm-20b,Other,2023-09-18,99.45,90.04,107.8,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Baichuan 2-7B,Baichuan,2023-09-20,84.42,72.2,94.96,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen-14B,Alibaba,2023-09-24,102.16,93.77,109.62,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mistral 7B v0.1,Mistral AI,2023-09-27,103.2,95.93,109.73,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen-7B,Alibaba,2023-09-28,89.89,79.14,99.16,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek Coder 33B,DeepSeek,2023-11-02,77.27,62.01,90.01,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek Coder 6.7B,DeepSeek,2023-11-02,68.68,51.17,83.38,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-3.5 Turbo (Nov 2023),OpenAI,2023-11-06,112.79,107.77,117.2,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Yi 6B,01.AI,2023-11-22,94.83,84.58,103.26,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen-1_8B,Alibaba,2023-11-30,61.18,43.24,76.71,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mixtral 8x7B,Mistral AI,2023-12-11,113.31,108.37,117.67,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Phi-2,Microsoft,2023-12-12,96.82,87.62,104.78,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-3.5 Turbo (Jan 2024),OpenAI,2024-01-25,113.0,108.23,117.28,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4 Turbo (Nov 2023),OpenAI,2024-01-25,124.84,121.62,127.74,false,Epoch AI ECI snapshot 2026-12-14
-ECI,StarCoder 2 15B,Hugging Face,2024-02-20,96.69,85.47,106.49,false,Epoch AI ECI snapshot 2026-12-14
-ECI,StarCoder 2 7B,Hugging Face,2024-02-20,73.53,57.09,87.46,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemma 2B,Google DeepMind,2024-02-21,76.73,63.0,88.48,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemma 7B,Google DeepMind,2024-02-21,103.59,95.9,110.26,false,Epoch AI ECI snapshot 2026-12-14
-ECI,StarCoder 2 3B,Hugging Face,2024-02-22,67.77,49.79,82.67,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mistral Large,Mistral AI,2024-02-26,120.13,116.18,123.68,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Nemotron-4 15B,Nvidia,2024-02-26,99.76,90.96,107.53,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude 3 Opus,Anthropic,2024-02-29,125.69,122.76,128.31,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude 3 Sonnet,Anthropic,2024-02-29,119.82,115.99,123.28,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Yi-9B,01.AI,2024-03-01,102.62,91.6,112.3,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude 3 Haiku,Anthropic,2024-03-07,117.91,113.84,121.48,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4 Turbo (Apr 2024),OpenAI,2024-04-09,125.91,122.89,128.53,false,Epoch AI ECI snapshot 2026-12-14
-ECI,CodeQwen1.5-7B,Alibaba,2024-04-15,76.01,60.53,89.08,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mixtral 8x22B,Mistral AI,2024-04-17,118.83,114.7,122.64,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 3-70B,Meta AI,2024-04-18,121.49,117.91,124.8,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 3-8B,Meta AI,2024-04-18,109.29,103.69,114.13,false,Epoch AI ECI snapshot 2026-12-14
-ECI,phi-3-medium 14B,Microsoft,2024-04-23,114.22,109.34,118.65,false,Epoch AI ECI snapshot 2026-12-14
-ECI,phi-3-mini 3.8B,Microsoft,2024-04-23,110.79,104.51,116.4,false,Epoch AI ECI snapshot 2026-12-14
-ECI,phi-3-small 7.4B,Microsoft,2024-04-23,116.34,110.67,121.84,false,Epoch AI ECI snapshot 2026-12-14
-ECI,"DeepSeek-V2 (MoE-236B, May 2024)",DeepSeek,2024-05-07,120.84,114.12,127.42,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Falcon 2 11B,Technology Innovation Institute,2024-05-09,99.75,89.19,109.06,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4o (May 2024),OpenAI,2024-05-13,128.12,125.42,130.61,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 1.5 Pro (May 2024),Google DeepMind,2024-05-14,125.47,122.29,128.34,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 1.5 Flash (May 2024),Google DeepMind,2024-05-23,120.75,116.86,124.2,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2-72B,Alibaba,2024-06-07,122.49,118.91,125.67,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-Coder-V2-Lite-Base,DeepSeek,2024-06-13,99.93,89.66,108.76,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude 3.5 Sonnet,Anthropic,2024-06-20,130.0,,,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemma 2 27B,Google DeepMind,2024-06-24,118.81,114.67,122.37,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemma 2 9B,Google DeepMind,2024-06-24,112.56,107.09,117.58,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4o mini,OpenAI,2024-07-18,123.95,120.79,126.73,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mistral NeMo,Mistral AI,2024-07-18,114.01,109.03,118.42,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 3.1-405B,Meta AI,2024-07-23,127.95,125.11,130.56,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 3.1-70B,Meta AI,2024-07-23,124.78,121.68,127.57,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 3.1-8B,Meta AI,2024-07-23,111.04,105.41,115.98,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mistral Large 2 (Jul 2024),Mistral AI,2024-07-24,126.49,123.39,129.33,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4o (Aug 2024),OpenAI,2024-08-06,127.19,124.27,129.82,false,Epoch AI ECI snapshot 2026-12-14
-ECI,o1-mini,OpenAI,2024-09-12,135.31,133.14,137.29,false,Epoch AI ECI snapshot 2026-12-14
-ECI,o1-preview,OpenAI,2024-09-12,133.51,131.09,135.81,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2.5-Coder (1.5B),Alibaba,2024-09-18,89.79,76.87,100.72,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2.5-Coder (7B),Alibaba,2024-09-18,107.84,98.36,116.11,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2.5-Coder-0.5B,Alibaba,2024-09-18,69.31,51.22,84.18,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2.5-Coder-14B,Alibaba,2024-09-18,113.9,105.01,122.0,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2.5-Coder-32B,Alibaba,2024-09-18,118.76,109.96,127.17,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2.5-Coder-3B,Alibaba,2024-09-18,97.29,83.91,109.21,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2.5-72B,Alibaba,2024-09-19,127.3,124.52,129.8,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 1.5 Flash (Sep 2024),Google DeepMind,2024-09-24,127.11,123.93,129.87,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 1.5 Pro (Sept 2024),Google DeepMind,2024-09-24,130.56,127.93,132.99,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 3.2 90B,Meta AI,2024-09-24,123.01,119.4,126.18,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude 3.5 Haiku,Anthropic,2024-10-22,124.8,121.75,127.59,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude 3.5 Sonnet (October 2024),Anthropic,2024-10-22,133.22,131.0,135.3,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4o (Nov 2024),OpenAI,2024-11-20,128.75,126.23,131.16,false,Epoch AI ECI snapshot 2026-12-14
-ECI,INTELLECT-1,Prime Intellect,2024-11-29,84.21,71.7,94.61,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 3.3 70B,Meta AI,2024-12-06,126.21,123.27,128.96,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok-2 (Dec 2024),xAI,2024-12-12,129.8,127.03,132.23,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Phi-4,Microsoft,2024-12-12,129.3,126.33,132.04,false,Epoch AI ECI snapshot 2026-12-14
-ECI,o1,OpenAI,2024-12-17,141.23,139.57,142.81,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-V3,DeepSeek,2024-12-26,131.66,129.13,134.02,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-R1,DeepSeek,2025-01-20,138.61,136.7,140.42,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.0 Flash Thinking (Jan 2025),Google DeepMind,2025-01-21,133.8,130.89,136.48,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen2.5-Max,Alibaba,2025-01-25,131.2,128.53,133.66,false,Epoch AI ECI snapshot 2026-12-14
-ECI,o3-mini,OpenAI,2025-01-31,140.77,139.13,142.34,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.0 Flash (Feb 2025),Google DeepMind,2025-02-05,134.07,131.81,136.16,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.0 Pro,Google DeepMind,2025-02-05,135.47,132.79,137.97,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude 3.7 Sonnet,Anthropic,2025-02-24,141.02,139.43,142.53,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4.5,OpenAI,2025-02-27,136.45,134.3,138.38,false,Epoch AI ECI snapshot 2026-12-14
-ECI,QwQ-32B,Alibaba,2025-03-05,136.58,133.87,139.17,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemma 3 27B,Google DeepMind,2025-03-12,127.7,124.66,130.46,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-V3 (Mar 2025),DeepSeek,2025-03-24,135.32,133.22,137.3,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.5 Pro (Mar 2025),Google DeepMind,2025-03-31,144.03,142.13,145.99,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 4 Scout,Meta AI,2025-04-05,127.76,124.89,130.26,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Llama 4 Maverick,Meta AI,2025-04-06,132.28,130.02,134.41,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok 3,xAI,2025-04-09,137.62,135.68,139.44,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4.1,OpenAI,2025-04-14,136.18,134.31,137.92,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4.1 mini,OpenAI,2025-04-14,134.39,132.21,136.38,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-4.1 nano,OpenAI,2025-04-14,127.03,124.05,129.6,false,Epoch AI ECI snapshot 2026-12-14
-ECI,o3,OpenAI,2025-04-16,147.03,145.59,148.49,false,Epoch AI ECI snapshot 2026-12-14
-ECI,o4-mini,OpenAI,2025-04-16,145.3,143.77,146.82,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.5 Flash (Apr 2025),Google DeepMind,2025-04-17,140.76,138.39,143.01,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-235B-A22B,Alibaba,2025-04-28,138.42,136.06,140.7,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-8B,Alibaba,2025-04-28,132.32,129.35,135.06,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-14B,Alibaba,2025-04-29,136.22,133.53,138.74,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-30B-A3B,Alibaba,2025-04-29,134.36,131.71,136.94,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-32B,Alibaba,2025-04-29,136.96,134.55,139.27,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.5 Pro (May 2025),Google DeepMind,2025-05-06,140.56,138.15,142.92,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mistral Medium 3,Mistral AI,2025-05-07,132.88,130.33,135.29,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.5 Flash (May 2025),Google DeepMind,2025-05-20,141.55,139.48,143.56,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Opus 4,Anthropic,2025-05-22,142.76,141.2,144.26,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Sonnet 4,Anthropic,2025-05-22,141.82,140.32,143.34,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-R1 (May 2025),DeepSeek,2025-05-28,140.74,139.02,142.41,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.5 Pro (Jun 2025),Google DeepMind,2025-06-05,144.93,143.51,146.34,false,Epoch AI ECI snapshot 2026-12-14
-ECI,o3-pro,OpenAI,2025-06-10,147.41,145.55,149.26,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.5 Flash (Jun 2025),Google DeepMind,2025-06-17,140.8,138.33,142.99,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.5 Flash-Lite (Jun 2025),Google DeepMind,2025-06-17,133.06,129.18,136.67,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok-3 mini,xAI,2025-06-24,139.97,138.13,141.71,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok 4,xAI,2025-07-09,146.89,145.44,148.39,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Kimi K2 (Jul 2025),Moonshot,2025-07-12,141.21,138.18,143.97,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-235B-A22B-Instruct (Jul 2025),Alibaba,2025-07-25,138.02,135.74,140.27,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-235B-A22B-Thinking (Jul 2025),Alibaba,2025-07-25,143.32,141.49,145.08,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-30B-A3B-Instruct (Jul 2025),Alibaba,2025-07-29,134.95,132.14,137.68,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-30B-A3B-Thinking (Jul 2025),Alibaba,2025-07-30,138.48,135.96,140.9,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Opus 4.1,Anthropic,2025-08-05,144.66,142.87,146.38,false,Epoch AI ECI snapshot 2026-12-14
-ECI,gpt-oss-120b,OpenAI,2025-08-05,140.24,138.36,142.03,false,Epoch AI ECI snapshot 2026-12-14
-ECI,gpt-oss-20b,OpenAI,2025-08-05,135.06,132.5,137.43,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5,OpenAI,2025-08-07,150.0,,,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5 mini,OpenAI,2025-08-07,146.12,144.54,147.69,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5 nano,OpenAI,2025-08-07,139.26,137.42,141.03,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-V3.1,DeepSeek,2025-08-21,140.87,137.6,143.9,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok 4 Fast,xAI,2025-09-19,144.27,142.12,146.36,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3-Max,Alibaba,2025-09-24,142.46,140.44,144.43,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 2.5 Flash (Sep 2025),Google DeepMind,2025-09-25,141.9,139.2,144.46,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Sonnet 4.5,Anthropic,2025-09-29,147.52,146.06,148.93,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-V3.2-Exp,DeepSeek,2025-09-29,144.4,142.14,146.66,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5 Pro,OpenAI,2025-10-07,151.4,149.51,153.42,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Haiku 4.5,Anthropic,2025-10-15,142.02,140.29,143.59,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Kimi K2 Thinking,Moonshot,2025-11-06,145.52,143.63,147.35,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.1,OpenAI,2025-11-13,150.92,149.37,152.59,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3 Pro,Google DeepMind,2025-11-18,152.99,151.4,154.8,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Opus 4.5,Anthropic,2025-11-24,151.74,150.26,153.33,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-V3.2,DeepSeek,2025-12-01,146.24,144.77,147.73,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.2,OpenAI,2025-12-11,154.49,152.93,156.21,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.2 Pro,OpenAI,2025-12-11,157.34,155.13,159.72,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3 Flash,Google DeepMind,2025-12-17,152.3,150.74,153.99,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Doubao Seed 1.8,ByteDance,2025-12-18,145.62,142.68,148.78,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GLM-4.7,Z.ai (Zhipu AI),2025-12-22,143.38,141.54,145.26,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Kimi K2.5,Moonshot,2026-01-27,148.79,147.31,150.32,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Opus 4.6,Anthropic,2026-02-05,156.16,154.5,158.02,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GLM-5,Z.ai (Zhipu AI),2026-02-11,146.49,144.9,148.06,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3.5 397B-A17B,Alibaba,2026-02-13,147.93,145.89,150.02,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen 3.5 Plus (hosted 397B-A17B),Alibaba,2026-02-16,147.32,145.46,149.16,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Sonnet 4.6,Anthropic,2026-02-17,152.77,151.13,154.46,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok 4.20,xAI,2026-02-17,152.21,150.53,153.96,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3.1 Pro,Google DeepMind,2026-02-19,156.07,154.38,157.89,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3.5-35B-A3B,Alibaba,2026-02-24,144.02,141.5,146.55,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3.5-9B,Alibaba,2026-02-24,139.58,137.4,141.68,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen 3.5 Flash (hosted 35B-A3B),Alibaba,2026-02-25,143.97,142.08,145.86,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3.1 Flash-Lite,Google DeepMind,2026-03-03,144.59,142.62,146.51,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.4,OpenAI,2026-03-05,157.75,156.04,159.68,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.4 Pro,OpenAI,2026-03-05,160.17,157.84,162.75,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.4 Mini,OpenAI,2026-03-17,149.47,147.82,151.12,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.4 Nano,OpenAI,2026-03-17,146.5,144.88,148.15,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen 3.6 Plus,Alibaba,2026-03-31,148.93,146.95,150.98,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemma 4 26B A4B,Google DeepMind,2026-04-02,141.77,139.59,143.98,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemma 4 31B IT,Google DeepMind,2026-04-02,145.5,143.52,147.45,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GLM-5.1,Z.ai (Zhipu AI),2026-04-07,150.68,148.67,152.73,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Muse Spark,Meta AI,2026-04-08,153.08,150.99,155.25,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen 3.6 35B-A3B,Alibaba,2026-04-14,144.21,142.3,146.07,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Opus 4.7,Anthropic,2026-04-16,157.31,155.58,159.32,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok 4.3 Beta,xAI,2026-04-17,150.01,148.14,151.93,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Kimi K2.6,Moonshot,2026-04-20,151.83,150.08,153.63,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen 3.6 Max (Preview),Alibaba,2026-04-20,149.78,147.83,151.88,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3.6 27B,Alibaba,2026-04-22,146.83,144.73,148.88,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.5,OpenAI,2026-04-23,159.97,158.06,162.16,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.5 Pro,OpenAI,2026-04-23,162.65,160.05,165.63,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-V4-Flash,DeepSeek,2026-04-24,146.88,143.68,150.08,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek-V4-Pro,DeepSeek,2026-04-24,150.21,148.49,151.96,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen 3.6 Flash,Alibaba,2026-04-27,143.9,142.01,145.78,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mistral Medium 3.5,Mistral AI,2026-04-28,140.22,137.29,143.02,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3.5 Flash,Google DeepMind,2026-05-19,155.28,153.57,157.16,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3.7-Max,Alibaba,2026-05-19,154.44,152.53,156.41,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Opus 4.8,Anthropic,2026-05-28,159.67,157.79,161.81,false,Epoch AI ECI snapshot 2026-12-14
-ECI,MiniMax-M3,MiniMax,2026-06-01,148.87,146.87,150.93,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3.7-Plus,Alibaba,2026-06-02,147.99,146.02,150.08,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Nemotron 3 Ultra,Nvidia,2026-06-04,147.33,145.34,149.32,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Fable 5,Anthropic,2026-06-09,163.76,161.51,166.37,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Kimi K2.7 Code,Moonshot,2026-06-12,151.22,149.24,153.24,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GLM-5.2,Z.ai (Zhipu AI),2026-06-16,153.1,151.56,154.8,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Sonnet 5,Anthropic,2026-06-30,156.74,154.84,158.91,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok 4.5,xAI,2026-07-08,154.91,153.21,156.77,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.6 Luna,OpenAI,2026-07-09,156.8,155.04,158.77,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.6 Sol,OpenAI,2026-07-09,162.72,160.58,165.21,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-5.6 Terra,OpenAI,2026-07-09,160.66,158.48,162.97,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Muse Spark 1.1,Meta AI,2026-07-09,154.78,152.21,157.51,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Inkling,Thinking Machines,2026-07-15,148.47,147.0,150.0,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Inkling-Small,Thinking Machines,2026-07-15,150.78,149.13,152.52,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Kimi K3,Moonshot,2026-07-16,158.41,156.57,160.49,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3.5 Flash-Lite,Google DeepMind,2026-07-21,145.5,143.93,147.11,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3.6 Flash,Google DeepMind,2026-07-21,155.12,153.4,157.0,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Opus 5,Anthropic,2026-07-24,164.16,161.92,166.81,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek V4 Flash 0731,DeepSeek,2026-07-31,154.33,152.54,156.33,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen 3.8 Max,Alibaba,2026-08-02,157.43,155.48,159.64,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Muse Spark 1.2,Meta AI,2026-08-05,154.87,152.58,157.3,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok 4.6,xAI,2026-08-12,157.75,155.91,159.85,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek V4 Pro 0813,DeepSeek,2026-08-13,155.86,154.15,157.81,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3.7 Flash,Google DeepMind,2026-08-13,158.15,156.3,160.23,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GLM-5.3,Z.ai (Zhipu AI),2026-08-14,157.0,155.1,159.11,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen 3.8 27B,Alibaba,2026-08-14,151.34,149.62,153.15,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GLM-5.3-Flash,Z.ai (Zhipu AI),2026-08-20,153.71,152.07,155.52,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Fable 5.1,Anthropic,2026-09-01,166.37,163.97,169.13,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen3.8 Max (0902),Alibaba,2026-09-01,155.93,153.99,158.11,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 3.8 Flash,Google DeepMind,2026-09-02,158.6,156.72,160.71,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Muse Spark 1.3,Meta AI,2026-09-02,158.33,156.36,160.54,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-6 Astra,OpenAI,2026-09-03,168.5,165.84,171.53,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek V4.1 Flash,DeepSeek,2026-09-09,156.84,155.07,158.83,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Grok 4.7,xAI,2026-09-21,156.46,154.65,158.43,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Opus 5.5,Anthropic,2026-09-22,167.89,165.29,170.88,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-6 Luna,OpenAI,2026-09-22,156.74,154.95,158.74,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-6 Sol,OpenAI,2026-09-22,163.54,161.26,166.15,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Sonnet 5.5,Anthropic,2026-09-28,165.86,163.44,168.71,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-6.1 Sol,OpenAI,2026-09-29,167.96,165.22,171.05,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Beam 1.0,Reflection,2026-10-05,151.17,149.08,153.3,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mistral Large 4 Preview,Mistral AI,2026-10-06,152.98,151.34,154.72,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Haiku 5.5,Anthropic,2026-10-07,160.1,158.11,162.3,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Muse Wonder,Meta AI,2026-10-12,161.59,159.49,164.11,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 4 Argon,Google DeepMind,2026-10-13,165.89,163.45,168.7,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Muse Spark Open,Meta AI,2026-10-15,155.52,153.54,157.65,false,Epoch AI ECI snapshot 2026-12-14
-ECI,DeepSeek V4.1 Flash 1017,DeepSeek,2026-10-17,158.85,156.75,161.13,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Kimi K3.1 Pro,Moonshot,2026-10-23,160.93,158.79,163.31,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-6.1 Terra,OpenAI,2026-10-26,166.79,164.14,169.84,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Mistral Large 4,Mistral AI,2026-10-29,154.93,152.52,157.54,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Inkling 2 Small,Thinking Machines,2026-11-05,158.85,156.38,161.55,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Claude Fable 5.2,Anthropic,2026-11-09,172.35,169.23,175.91,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Muse Ember,Meta AI,2026-11-09,158.27,156.15,160.64,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 4 Carbon,Google DeepMind,2026-11-10,168.45,165.69,171.67,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 4 Hydrogen,Google DeepMind,2026-11-12,166.06,163.46,169.14,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen4-Max,Alibaba,2026-11-16,159.81,157.73,162.27,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-6.2 Astra,OpenAI,2026-11-17,170.77,167.75,174.29,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GPT-6.2 Sol,OpenAI,2026-11-17,167.58,164.86,170.73,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Gemini 4 Neon,Google DeepMind,2026-11-18,170.75,167.7,174.28,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Inkling 2 Mini,Thinking Machines,2026-11-20,151.58,149.79,153.46,false,Epoch AI ECI snapshot 2026-12-14
-ECI,GLM-5.4,Z.ai (Zhipu AI),2026-11-23,156.77,154.68,159.02,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Amazon Ergo,Amazon,2026-12-01,157.76,155.41,160.22,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Qwen4-35B-A3B,Alibaba,2026-12-04,151.26,149.34,153.3,false,Epoch AI ECI snapshot 2026-12-14
-ECI,Muse Ember 1.1,Meta AI,2026-12-08,160.3,157.86,162.95,false,Epoch AI ECI snapshot 2026-12-14
-AECI,Claude 2,Anthropic,2023-07-11,117.00,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Claude 3 Opus,Anthropic,2024-02-29,124.20,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,3.5 Sonnet,Anthropic,2024-06-16,130.00,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,3.6 Sonnet,Anthropic,2024-10-11,132.90,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,3.7 Sonnet,Anthropic,2025-02-19,140.50,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Opus 4,Anthropic,2025-05-19,143.50,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Sonnet 4.5,Anthropic,2025-09-22,148.00,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Opus 4.5,Anthropic,2025-11-19,151.80,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Opus 4.6,Anthropic,2026-01-24,157.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Opus 4.7,Anthropic,2026-04-11,161.10,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Opus 4.8,Anthropic,2026-05-19,164.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Fable 5,Anthropic,2026-06-01,169.90,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Opus 5,Anthropic,2026-07-17,170.70,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Fable 5.1,Anthropic,2026-08-07,174.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Opus 5.5,Anthropic,2026-09-09,177.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Fable 5.2,Anthropic,2026-09-22,179.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-4,OpenAI,2023-06-13,120.20,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-4 Turbo,OpenAI,2023-11-06,123.30,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-4o,OpenAI,2024-05-13,127.30,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,o1-preview,OpenAI,2024-09-12,134.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,o1,OpenAI,2024-12-18,142.50,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,o3,OpenAI,2025-04-16,148.80,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-5,OpenAI,2025-08-07,151.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-5.2,OpenAI,2025-12-11,156.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-5.4,OpenAI,2026-03-05,160.20,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-5.5,OpenAI,2026-04-23,162.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-5.6 Sol,OpenAI,2026-07-09,165.80,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-6 Astra,OpenAI,2026-09-03,173.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,GPT-6.2 Astra,OpenAI,2026-11-17,176.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Opus 4.1 (no thinking),Anthropic,2025-07-29,139.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Mythos Preview,Anthropic,2026-04-01,168.00,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Internal model Aug 2026,Anthropic,2026-08-07,175.80,,,true,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Internal model Sep 2026,Anthropic,2026-09-25,181.80,,,true,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-AECI,Internal model Nov 2026,Anthropic,2026-11-10,186.30,,,true,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2"
-OCI,GPT-5 nano,OpenAI,2025-08-07,140.00,137.80,143.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5 Mini,OpenAI,2025-08-07,146.80,144.60,148.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5,OpenAI,2025-08-07,151.20,150.60,153.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.1,OpenAI,2025-11-13,152.10,150.70,153.60,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.2,OpenAI,2025-12-11,154.20,153.50,155.20,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Gemini 3 Flash,Google DeepMind,2025-12-17,155.30,152.30,159.70,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Opus 4.6,Anthropic,2026-02-05,153.20,151.50,154.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.3 Codex,OpenAI,2026-02-05,156.40,155.40,157.50,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Sonnet 4.6,Anthropic,2026-02-17,147.00,145.00,149.60,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Gemini 3.1 Pro,Google DeepMind,2026-02-19,156.80,154.90,161.20,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.4,OpenAI,2026-03-05,156.70,155.80,157.30,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.4 Nano,OpenAI,2026-03-17,146.80,144.20,149.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.4 Mini,OpenAI,2026-03-17,150.50,148.90,152.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Opus 4.7,Anthropic,2026-04-16,154.50,154.00,155.30,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.5,OpenAI,2026-04-23,159.80,158.80,160.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.5 Instant,OpenAI,2026-05-05,155.30,153.70,157.20,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Gemini 3.5 Flash,Google DeepMind,2026-05-19,154.30,153.00,157.30,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Opus 4.8,Anthropic,2026-05-28,157.30,156.80,157.70,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Fable 5,Anthropic,2026-06-09,160.20,157.80,161.70,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Sonnet 5,Anthropic,2026-06-30,153.60,151.40,154.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Grok 4.5,xAI,2026-07-08,153.00,152.10,154.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.6 Luna,OpenAI,2026-07-09,156.90,155.20,157.50,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.6 Terra,OpenAI,2026-07-09,159.10,157.30,159.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-5.6 Sol,OpenAI,2026-07-09,162.10,160.60,162.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Gemini 3.5 Flash-Lite,Google DeepMind,2026-07-21,144.70,142.60,150.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Gemini 3.6 Flash,Google DeepMind,2026-07-21,153.70,152.60,156.20,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Opus 5,Anthropic,2026-07-24,160.30,158.50,161.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Qwen 3.8 Max,Alibaba,2026-08-02,156.10,154.80,156.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Grok 4.6,xAI,2026-08-12,155.10,154.10,156.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Gemini 3.7 Flash,Google DeepMind,2026-08-13,155.80,155.00,158.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GLM-5.3,Z.ai (Zhipu AI),2026-08-14,153.90,152.10,155.10,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Qwen3.8 Max (0902),Alibaba,2026-09-01,154.00,152.80,154.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Fable 5.1,Anthropic,2026-09-01,162.50,160.80,163.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Gemini 3.8 Flash,Google DeepMind,2026-09-02,155.20,153.70,159.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Muse Spark 1.3,Other,2026-09-02,155.70,153.90,156.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-6 Astra,OpenAI,2026-09-03,168.90,165.40,169.60,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Grok 4.7,xAI,2026-09-21,152.80,151.60,155.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-6 Luna,OpenAI,2026-09-22,155.70,152.60,156.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-6 Sol,OpenAI,2026-09-22,161.70,160.10,162.50,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Opus 5.5,Anthropic,2026-09-22,165.20,162.50,166.10,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Sonnet 5.5,Anthropic,2026-09-28,162.40,157.70,164.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-6.1 Sol,OpenAI,2026-09-29,165.70,162.90,167.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Haiku 5.5,Anthropic,2026-10-07,156.80,151.60,158.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Muse Wonder,Other,2026-10-12,159.70,156.30,161.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Gemini 4 Argon,Google DeepMind,2026-10-13,163.20,161.00,164.10,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,Claude Fable 5.2,Anthropic,2026-11-09,169.70,165.80,172.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-6.2 Sol,OpenAI,2026-11-17,169.10,165.50,171.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-OCI,GPT-6.2 Astra,OpenAI,2026-11-17,170.30,166.60,171.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data)
-MCI,Claude 3 Opus,Anthropic,2024-03-04,-84.48,-223.08,35.11,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-4 Turbo,OpenAI,2024-04-09,-105.64,-235.61,-1.25,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-4o,OpenAI,2024-05-13,0.00,0.00,0.00,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude 3.5 Sonnet (Old),Anthropic,2024-06-20,70.57,-29.65,170.93,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,o1-preview,OpenAI,2024-09-12,140.17,3.90,226.82,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude 3.5 Sonnet (New),Anthropic,2024-10-22,192.05,76.67,285.47,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,o1,OpenAI,2024-12-05,237.40,155.93,326.31,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude 3.7 Sonnet,Anthropic,2025-02-24,310.01,239.65,398.12,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,o3,OpenAI,2025-04-16,417.33,316.64,481.95,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Opus 4,Anthropic,2025-05-22,392.65,319.44,484.47,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Opus 4.1,Anthropic,2025-08-05,398.50,331.56,486.73,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-5,OpenAI,2025-08-07,478.58,433.01,543.26,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Gemini 3 Pro,Google DeepMind,2025-11-18,490.48,448.62,550.21,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-5.1-Codex-Max,OpenAI,2025-11-19,477.71,424.84,536.98,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Opus 4.5,Anthropic,2025-11-24,533.25,495.69,581.77,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-5.2,OpenAI,2025-12-11,551.46,515.85,596.91,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Opus 4.6,Anthropic,2026-02-05,633.00,633.00,633.00,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-5.3-Codex,OpenAI,2026-02-05,566.46,525.48,623.83,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Gemini 3.1 Pro,Google DeepMind,2026-02-19,568.91,514.12,633.93,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-5.4,OpenAI,2026-03-05,593.18,559.69,637.98,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Mythos Preview (early),Anthropic,2026-04-07,671.22,637.52,761.37,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Opus 4.7,Anthropic,2026-04-16,631.23,589.02,688.69,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-5.5,OpenAI,2026-04-23,705.69,657.83,817.11,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Opus 4.8,Anthropic,2026-05-28,708.60,661.30,784.27,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Fable 5,Anthropic,2026-06-09,778.74,712.93,890.91,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-5.6 Sol,OpenAI,2026-07-09,738.27,681.64,855.84,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Opus 5,Anthropic,2026-07-24,796.23,735.87,910.13,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Fable 5.1,Anthropic,2026-09-01,839.12,753.66,1019.11,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,GPT-6 Astra,OpenAI,2026-09-03,858.98,761.11,1085.32,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-MCI,Claude Opus 5.5,Anthropic,2026-09-22,854.10,765.16,1069.30,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json)
-GCI,Gemini 3 Flash,Google DeepMind,2025-12-17,77.98,70.96,85.81,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)"
-GCI,Gemini 3.1 Pro,Google DeepMind,2026-02-19,88.23,82.60,94.72,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)"
-GCI,Gemini 3.5 Flash,Google DeepMind,2026-05-19,93.76,89.51,98.02,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)"
-GCI,Gemini 3.6 Flash,Google DeepMind,2026-07-21,99.26,95.13,103.31,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)"
-GCI,Gemini 3.7 Flash,Google DeepMind,2026-08-13,110.10,106.28,114.63,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)"
-GCI,Gemini 3.8 Flash,Google DeepMind,2026-09-02,114.51,109.66,119.37,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)"
-GCI,Gemini 4 Argon,Google DeepMind,2026-10-13,131.69,129.24,133.74,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)"
-GCI,Gemini 4 Carbon,Google DeepMind,2026-10-28,134.50,131.09,137.35,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)"
-GCI-v1,Gemini 1.5 Pro,Google DeepMind,2024-09-24,0.495,0.310,0.753,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 2.0 Flash Thinking,Google DeepMind,2025-01-21,0.888,0.719,1.099,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 2.5 Pro (03-25),Google DeepMind,2025-03-25,1.579,1.381,1.786,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 2.5 Pro (06-05),Google DeepMind,2025-06-05,1.688,1.555,1.815,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 3 Pro,Google DeepMind,2025-11-08,2.038,1.926,2.204,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 3.1 Pro,Google DeepMind,2026-02-03,2.258,2.055,2.413,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 3.5 Flash,Google DeepMind,2026-05-04,2.317,2.135,2.496,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 3.6 Flash,Google DeepMind,2026-06-29,2.450,2.258,2.648,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 3.7 Flash,Google DeepMind,2026-07-30,2.746,2.543,2.993,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 3.8 Flash,Google DeepMind,2026-08-28,2.912,2.657,3.180,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
-GCI-v1,Gemini 4 Argon,Google DeepMind,2026-09-21,3.281,2.895,3.605,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)"
+index,model,lab,date,score,ci_low,ci_high,is_internal,source,eci_model
+ECI,LLaMA-13B,Meta AI,2023-02-24,86.06,74.79,96.09,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,LLaMA-33B,Meta AI,2023-02-24,97.03,87.77,104.89,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,LLaMA-65B,Meta AI,2023-02-24,102.01,93.9,109.1,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,LLaMA-7B,Meta AI,2023-02-24,78.35,65.12,89.84,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4 (Mar 2023),OpenAI,2023-03-14,121.58,117.85,124.9,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Cerebras-GPT-13B,Cerebras Systems,2023-03-20,50.76,29.2,68.85,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Dolly 2.0-12b,Databricks,2023-04-11,57.1,37.4,73.87,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,vicuna-13b-v1.1,Other,2023-04-12,77.04,62.32,89.58,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Falcon-7B,Technology Innovation Institute,2023-04-24,74.34,60.25,86.49,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,RedPajama-INCITE-7B-Base,Other,2023-05-04,59.19,39.72,75.41,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,MPT-7B,MosaicML,2023-05-05,74.66,60.36,86.43,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,PaLM 2-L,Google DeepMind,2023-05-17,114.13,99.29,130.14,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,PaLM 2-M,Google DeepMind,2023-05-17,98.68,86.12,110.26,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,PaLM 2-S,Google DeepMind,2023-05-17,94.53,81.2,106.44,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Falcon-40B,Technology Innovation Institute,2023-05-25,91.44,80.88,100.36,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,open_llama_7b,Other,2023-06-07,65.68,48.72,80.56,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-3.5 Turbo (Jun 2023),OpenAI,2023-06-13,106.37,98.13,113.57,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4 (Jun 2023),OpenAI,2023-06-13,119.91,116.3,123.18,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,MPT-30B,MosaicML,2023-06-22,86.06,74.69,95.9,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,chatglm2-6b,Other,2023-06-24,74.71,59.6,87.81,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,XGen-7B,Salesforce,2023-06-27,71.45,55.52,85.05,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,internlm-7b,Other,2023-07-05,85.47,73.69,95.49,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude 2,Anthropic,2023-07-11,117.32,112.78,121.2,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 2-13B,Meta AI,2023-07-18,96.98,88.15,104.76,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 2-34B,Meta AI,2023-07-18,94.66,85.27,102.95,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 2-70B,Meta AI,2023-07-18,106.03,100.24,111.26,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 2-7B,Meta AI,2023-07-18,84.07,72.06,94.5,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Stable Beluga 2,Stability AI,2023-07-20,109.62,102.28,116.17,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Instant,Anthropic,2023-08-09,114.2,107.49,120.22,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Baichuan2-13B,Baichuan,2023-09-06,92.43,82.02,101.25,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Falcon-180B,Technology Innovation Institute,2023-09-06,107.33,98.95,114.76,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Phi-1.5,Microsoft,2023-09-11,69.47,52.27,83.8,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,internlm-20b,Other,2023-09-18,99.45,90.04,107.8,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Baichuan 2-7B,Baichuan,2023-09-20,84.42,72.2,94.96,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen-14B,Alibaba,2023-09-24,102.16,93.77,109.62,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mistral 7B v0.1,Mistral AI,2023-09-27,103.2,95.93,109.73,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen-7B,Alibaba,2023-09-28,89.89,79.14,99.16,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek Coder 33B,DeepSeek,2023-11-02,77.27,62.01,90.01,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek Coder 6.7B,DeepSeek,2023-11-02,68.68,51.17,83.38,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-3.5 Turbo (Nov 2023),OpenAI,2023-11-06,112.79,107.77,117.2,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Yi 6B,01.AI,2023-11-22,94.83,84.58,103.26,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen-1_8B,Alibaba,2023-11-30,61.18,43.24,76.71,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mixtral 8x7B,Mistral AI,2023-12-11,113.31,108.37,117.67,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Phi-2,Microsoft,2023-12-12,96.82,87.62,104.78,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-3.5 Turbo (Jan 2024),OpenAI,2024-01-25,113.0,108.23,117.28,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4 Turbo (Nov 2023),OpenAI,2024-01-25,124.84,121.62,127.74,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,StarCoder 2 15B,Hugging Face,2024-02-20,96.69,85.47,106.49,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,StarCoder 2 7B,Hugging Face,2024-02-20,73.53,57.09,87.46,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemma 2B,Google DeepMind,2024-02-21,76.73,63.0,88.48,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemma 7B,Google DeepMind,2024-02-21,103.59,95.9,110.26,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,StarCoder 2 3B,Hugging Face,2024-02-22,67.77,49.79,82.67,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mistral Large,Mistral AI,2024-02-26,120.13,116.18,123.68,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Nemotron-4 15B,Nvidia,2024-02-26,99.76,90.96,107.53,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude 3 Opus,Anthropic,2024-02-29,125.69,122.76,128.31,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude 3 Sonnet,Anthropic,2024-02-29,119.82,115.99,123.28,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Yi-9B,01.AI,2024-03-01,102.62,91.6,112.3,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude 3 Haiku,Anthropic,2024-03-07,117.91,113.84,121.48,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4 Turbo (Apr 2024),OpenAI,2024-04-09,125.91,122.89,128.53,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,CodeQwen1.5-7B,Alibaba,2024-04-15,76.01,60.53,89.08,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mixtral 8x22B,Mistral AI,2024-04-17,118.83,114.7,122.64,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 3-70B,Meta AI,2024-04-18,121.49,117.91,124.8,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 3-8B,Meta AI,2024-04-18,109.29,103.69,114.13,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,phi-3-medium 14B,Microsoft,2024-04-23,114.22,109.34,118.65,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,phi-3-mini 3.8B,Microsoft,2024-04-23,110.79,104.51,116.4,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,phi-3-small 7.4B,Microsoft,2024-04-23,116.34,110.67,121.84,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,"DeepSeek-V2 (MoE-236B, May 2024)",DeepSeek,2024-05-07,120.84,114.12,127.42,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Falcon 2 11B,Technology Innovation Institute,2024-05-09,99.75,89.19,109.06,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4o (May 2024),OpenAI,2024-05-13,128.12,125.42,130.61,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 1.5 Pro (May 2024),Google DeepMind,2024-05-14,125.47,122.29,128.34,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 1.5 Flash (May 2024),Google DeepMind,2024-05-23,120.75,116.86,124.2,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2-72B,Alibaba,2024-06-07,122.49,118.91,125.67,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-Coder-V2-Lite-Base,DeepSeek,2024-06-13,99.93,89.66,108.76,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude 3.5 Sonnet,Anthropic,2024-06-20,130.0,,,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemma 2 27B,Google DeepMind,2024-06-24,118.81,114.67,122.37,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemma 2 9B,Google DeepMind,2024-06-24,112.56,107.09,117.58,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4o mini,OpenAI,2024-07-18,123.95,120.79,126.73,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mistral NeMo,Mistral AI,2024-07-18,114.01,109.03,118.42,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 3.1-405B,Meta AI,2024-07-23,127.95,125.11,130.56,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 3.1-70B,Meta AI,2024-07-23,124.78,121.68,127.57,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 3.1-8B,Meta AI,2024-07-23,111.04,105.41,115.98,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mistral Large 2 (Jul 2024),Mistral AI,2024-07-24,126.49,123.39,129.33,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4o (Aug 2024),OpenAI,2024-08-06,127.19,124.27,129.82,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,o1-mini,OpenAI,2024-09-12,135.31,133.14,137.29,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,o1-preview,OpenAI,2024-09-12,133.51,131.09,135.81,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2.5-Coder (1.5B),Alibaba,2024-09-18,89.79,76.87,100.72,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2.5-Coder (7B),Alibaba,2024-09-18,107.84,98.36,116.11,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2.5-Coder-0.5B,Alibaba,2024-09-18,69.31,51.22,84.18,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2.5-Coder-14B,Alibaba,2024-09-18,113.9,105.01,122.0,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2.5-Coder-32B,Alibaba,2024-09-18,118.76,109.96,127.17,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2.5-Coder-3B,Alibaba,2024-09-18,97.29,83.91,109.21,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2.5-72B,Alibaba,2024-09-19,127.3,124.52,129.8,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 1.5 Flash (Sep 2024),Google DeepMind,2024-09-24,127.11,123.93,129.87,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 1.5 Pro (Sept 2024),Google DeepMind,2024-09-24,130.56,127.93,132.99,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 3.2 90B,Meta AI,2024-09-24,123.01,119.4,126.18,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude 3.5 Haiku,Anthropic,2024-10-22,124.8,121.75,127.59,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude 3.5 Sonnet (October 2024),Anthropic,2024-10-22,133.22,131.0,135.3,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4o (Nov 2024),OpenAI,2024-11-20,128.75,126.23,131.16,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,INTELLECT-1,Prime Intellect,2024-11-29,84.21,71.7,94.61,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 3.3 70B,Meta AI,2024-12-06,126.21,123.27,128.96,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok-2 (Dec 2024),xAI,2024-12-12,129.8,127.03,132.23,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Phi-4,Microsoft,2024-12-12,129.3,126.33,132.04,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,o1,OpenAI,2024-12-17,141.23,139.57,142.81,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-V3,DeepSeek,2024-12-26,131.66,129.13,134.02,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-R1,DeepSeek,2025-01-20,138.61,136.7,140.42,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.0 Flash Thinking (Jan 2025),Google DeepMind,2025-01-21,133.8,130.89,136.48,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen2.5-Max,Alibaba,2025-01-25,131.2,128.53,133.66,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,o3-mini,OpenAI,2025-01-31,140.77,139.13,142.34,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.0 Flash (Feb 2025),Google DeepMind,2025-02-05,134.07,131.81,136.16,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.0 Pro,Google DeepMind,2025-02-05,135.47,132.79,137.97,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude 3.7 Sonnet,Anthropic,2025-02-24,141.02,139.43,142.53,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4.5,OpenAI,2025-02-27,136.45,134.3,138.38,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,QwQ-32B,Alibaba,2025-03-05,136.58,133.87,139.17,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemma 3 27B,Google DeepMind,2025-03-12,127.7,124.66,130.46,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-V3 (Mar 2025),DeepSeek,2025-03-24,135.32,133.22,137.3,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.5 Pro (Mar 2025),Google DeepMind,2025-03-31,144.03,142.13,145.99,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 4 Scout,Meta AI,2025-04-05,127.76,124.89,130.26,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Llama 4 Maverick,Meta AI,2025-04-06,132.28,130.02,134.41,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok 3,xAI,2025-04-09,137.62,135.68,139.44,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4.1,OpenAI,2025-04-14,136.18,134.31,137.92,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4.1 mini,OpenAI,2025-04-14,134.39,132.21,136.38,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-4.1 nano,OpenAI,2025-04-14,127.03,124.05,129.6,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,o3,OpenAI,2025-04-16,147.03,145.59,148.49,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,o4-mini,OpenAI,2025-04-16,145.3,143.77,146.82,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.5 Flash (Apr 2025),Google DeepMind,2025-04-17,140.76,138.39,143.01,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-235B-A22B,Alibaba,2025-04-28,138.42,136.06,140.7,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-8B,Alibaba,2025-04-28,132.32,129.35,135.06,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-14B,Alibaba,2025-04-29,136.22,133.53,138.74,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-30B-A3B,Alibaba,2025-04-29,134.36,131.71,136.94,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-32B,Alibaba,2025-04-29,136.96,134.55,139.27,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.5 Pro (May 2025),Google DeepMind,2025-05-06,140.56,138.15,142.92,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mistral Medium 3,Mistral AI,2025-05-07,132.88,130.33,135.29,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.5 Flash (May 2025),Google DeepMind,2025-05-20,141.55,139.48,143.56,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Opus 4,Anthropic,2025-05-22,142.76,141.2,144.26,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Sonnet 4,Anthropic,2025-05-22,141.82,140.32,143.34,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-R1 (May 2025),DeepSeek,2025-05-28,140.74,139.02,142.41,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.5 Pro (Jun 2025),Google DeepMind,2025-06-05,144.93,143.51,146.34,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,o3-pro,OpenAI,2025-06-10,147.41,145.55,149.26,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.5 Flash (Jun 2025),Google DeepMind,2025-06-17,140.8,138.33,142.99,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.5 Flash-Lite (Jun 2025),Google DeepMind,2025-06-17,133.06,129.18,136.67,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok-3 mini,xAI,2025-06-24,139.97,138.13,141.71,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok 4,xAI,2025-07-09,146.89,145.44,148.39,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Kimi K2 (Jul 2025),Moonshot,2025-07-12,141.21,138.18,143.97,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-235B-A22B-Instruct (Jul 2025),Alibaba,2025-07-25,138.02,135.74,140.27,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-235B-A22B-Thinking (Jul 2025),Alibaba,2025-07-25,143.32,141.49,145.08,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-30B-A3B-Instruct (Jul 2025),Alibaba,2025-07-29,134.95,132.14,137.68,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-30B-A3B-Thinking (Jul 2025),Alibaba,2025-07-30,138.48,135.96,140.9,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Opus 4.1,Anthropic,2025-08-05,144.66,142.87,146.38,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,gpt-oss-120b,OpenAI,2025-08-05,140.24,138.36,142.03,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,gpt-oss-20b,OpenAI,2025-08-05,135.06,132.5,137.43,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5,OpenAI,2025-08-07,150.0,,,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5 mini,OpenAI,2025-08-07,146.12,144.54,147.69,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5 nano,OpenAI,2025-08-07,139.26,137.42,141.03,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-V3.1,DeepSeek,2025-08-21,140.87,137.6,143.9,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok 4 Fast,xAI,2025-09-19,144.27,142.12,146.36,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3-Max,Alibaba,2025-09-24,142.46,140.44,144.43,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 2.5 Flash (Sep 2025),Google DeepMind,2025-09-25,141.9,139.2,144.46,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Sonnet 4.5,Anthropic,2025-09-29,147.52,146.06,148.93,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-V3.2-Exp,DeepSeek,2025-09-29,144.4,142.14,146.66,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5 Pro,OpenAI,2025-10-07,151.4,149.51,153.42,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Haiku 4.5,Anthropic,2025-10-15,142.02,140.29,143.59,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Kimi K2 Thinking,Moonshot,2025-11-06,145.52,143.63,147.35,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.1,OpenAI,2025-11-13,150.92,149.37,152.59,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3 Pro,Google DeepMind,2025-11-18,152.99,151.4,154.8,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Opus 4.5,Anthropic,2025-11-24,151.74,150.26,153.33,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-V3.2,DeepSeek,2025-12-01,146.24,144.77,147.73,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.2,OpenAI,2025-12-11,154.49,152.93,156.21,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.2 Pro,OpenAI,2025-12-11,157.34,155.13,159.72,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3 Flash,Google DeepMind,2025-12-17,152.3,150.74,153.99,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Doubao Seed 1.8,ByteDance,2025-12-18,145.62,142.68,148.78,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GLM-4.7,Z.ai (Zhipu AI),2025-12-22,143.38,141.54,145.26,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Kimi K2.5,Moonshot,2026-01-27,148.79,147.31,150.32,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Opus 4.6,Anthropic,2026-02-05,156.16,154.5,158.02,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GLM-5,Z.ai (Zhipu AI),2026-02-11,146.49,144.9,148.06,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3.5 397B-A17B,Alibaba,2026-02-13,147.93,145.89,150.02,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen 3.5 Plus (hosted 397B-A17B),Alibaba,2026-02-16,147.32,145.46,149.16,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Sonnet 4.6,Anthropic,2026-02-17,152.77,151.13,154.46,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok 4.20,xAI,2026-02-17,152.21,150.53,153.96,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3.1 Pro,Google DeepMind,2026-02-19,156.07,154.38,157.89,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3.5-35B-A3B,Alibaba,2026-02-24,144.02,141.5,146.55,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3.5-9B,Alibaba,2026-02-24,139.58,137.4,141.68,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen 3.5 Flash (hosted 35B-A3B),Alibaba,2026-02-25,143.97,142.08,145.86,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3.1 Flash-Lite,Google DeepMind,2026-03-03,144.59,142.62,146.51,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.4,OpenAI,2026-03-05,157.75,156.04,159.68,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.4 Pro,OpenAI,2026-03-05,160.17,157.84,162.75,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.4 Mini,OpenAI,2026-03-17,149.47,147.82,151.12,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.4 Nano,OpenAI,2026-03-17,146.5,144.88,148.15,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen 3.6 Plus,Alibaba,2026-03-31,148.93,146.95,150.98,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemma 4 26B A4B,Google DeepMind,2026-04-02,141.77,139.59,143.98,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemma 4 31B IT,Google DeepMind,2026-04-02,145.5,143.52,147.45,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GLM-5.1,Z.ai (Zhipu AI),2026-04-07,150.68,148.67,152.73,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Muse Spark,Meta AI,2026-04-08,153.08,150.99,155.25,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen 3.6 35B-A3B,Alibaba,2026-04-14,144.21,142.3,146.07,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Opus 4.7,Anthropic,2026-04-16,157.31,155.58,159.32,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok 4.3 Beta,xAI,2026-04-17,150.01,148.14,151.93,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Kimi K2.6,Moonshot,2026-04-20,151.83,150.08,153.63,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen 3.6 Max (Preview),Alibaba,2026-04-20,149.78,147.83,151.88,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3.6 27B,Alibaba,2026-04-22,146.83,144.73,148.88,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.5,OpenAI,2026-04-23,159.97,158.06,162.16,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.5 Pro,OpenAI,2026-04-23,162.65,160.05,165.63,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-V4-Flash,DeepSeek,2026-04-24,146.88,143.68,150.08,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek-V4-Pro,DeepSeek,2026-04-24,150.21,148.49,151.96,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen 3.6 Flash,Alibaba,2026-04-27,143.9,142.01,145.78,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mistral Medium 3.5,Mistral AI,2026-04-28,140.22,137.29,143.02,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3.5 Flash,Google DeepMind,2026-05-19,155.28,153.57,157.16,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3.7-Max,Alibaba,2026-05-19,154.44,152.53,156.41,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Opus 4.8,Anthropic,2026-05-28,159.67,157.79,161.81,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,MiniMax-M3,MiniMax,2026-06-01,148.87,146.87,150.93,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3.7-Plus,Alibaba,2026-06-02,147.99,146.02,150.08,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Nemotron 3 Ultra,Nvidia,2026-06-04,147.33,145.34,149.32,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Fable 5,Anthropic,2026-06-09,163.76,161.51,166.37,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Kimi K2.7 Code,Moonshot,2026-06-12,151.22,149.24,153.24,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GLM-5.2,Z.ai (Zhipu AI),2026-06-16,153.1,151.56,154.8,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Sonnet 5,Anthropic,2026-06-30,156.74,154.84,158.91,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok 4.5,xAI,2026-07-08,154.91,153.21,156.77,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.6 Luna,OpenAI,2026-07-09,156.8,155.04,158.77,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.6 Sol,OpenAI,2026-07-09,162.72,160.58,165.21,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-5.6 Terra,OpenAI,2026-07-09,160.66,158.48,162.97,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Muse Spark 1.1,Meta AI,2026-07-09,154.78,152.21,157.51,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Inkling,Thinking Machines,2026-07-15,148.47,147.0,150.0,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Inkling-Small,Thinking Machines,2026-07-15,150.78,149.13,152.52,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Kimi K3,Moonshot,2026-07-16,158.41,156.57,160.49,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3.5 Flash-Lite,Google DeepMind,2026-07-21,145.5,143.93,147.11,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3.6 Flash,Google DeepMind,2026-07-21,155.12,153.4,157.0,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Opus 5,Anthropic,2026-07-24,164.16,161.92,166.81,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek V4 Flash 0731,DeepSeek,2026-07-31,154.33,152.54,156.33,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen 3.8 Max,Alibaba,2026-08-02,157.43,155.48,159.64,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Muse Spark 1.2,Meta AI,2026-08-05,154.87,152.58,157.3,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok 4.6,xAI,2026-08-12,157.75,155.91,159.85,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek V4 Pro 0813,DeepSeek,2026-08-13,155.86,154.15,157.81,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3.7 Flash,Google DeepMind,2026-08-13,158.15,156.3,160.23,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GLM-5.3,Z.ai (Zhipu AI),2026-08-14,157.0,155.1,159.11,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen 3.8 27B,Alibaba,2026-08-14,151.34,149.62,153.15,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GLM-5.3-Flash,Z.ai (Zhipu AI),2026-08-20,153.71,152.07,155.52,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Fable 5.1,Anthropic,2026-09-01,166.37,163.97,169.13,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen3.8 Max (0902),Alibaba,2026-09-01,155.93,153.99,158.11,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 3.8 Flash,Google DeepMind,2026-09-02,158.6,156.72,160.71,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Muse Spark 1.3,Meta AI,2026-09-02,158.33,156.36,160.54,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-6 Astra,OpenAI,2026-09-03,168.5,165.84,171.53,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek V4.1 Flash,DeepSeek,2026-09-09,156.84,155.07,158.83,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Grok 4.7,xAI,2026-09-21,156.46,154.65,158.43,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Opus 5.5,Anthropic,2026-09-22,167.89,165.29,170.88,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-6 Luna,OpenAI,2026-09-22,156.74,154.95,158.74,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-6 Sol,OpenAI,2026-09-22,163.54,161.26,166.15,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Sonnet 5.5,Anthropic,2026-09-28,165.86,163.44,168.71,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-6.1 Sol,OpenAI,2026-09-29,167.96,165.22,171.05,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Beam 1.0,Reflection,2026-10-05,151.17,149.08,153.3,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mistral Large 4 Preview,Mistral AI,2026-10-06,152.98,151.34,154.72,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Haiku 5.5,Anthropic,2026-10-07,160.1,158.11,162.3,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Muse Wonder,Meta AI,2026-10-12,161.59,159.49,164.11,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 4 Argon,Google DeepMind,2026-10-13,165.89,163.45,168.7,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Muse Spark Open,Meta AI,2026-10-15,155.52,153.54,157.65,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,DeepSeek V4.1 Flash 1017,DeepSeek,2026-10-17,158.85,156.75,161.13,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Kimi K3.1 Pro,Moonshot,2026-10-23,160.93,158.79,163.31,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-6.1 Terra,OpenAI,2026-10-26,166.79,164.14,169.84,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Mistral Large 4,Mistral AI,2026-10-29,154.93,152.52,157.54,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Inkling 2 Small,Thinking Machines,2026-11-05,158.85,156.38,161.55,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Claude Fable 5.2,Anthropic,2026-11-09,172.35,169.23,175.91,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Muse Ember,Meta AI,2026-11-09,158.27,156.15,160.64,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 4 Carbon,Google DeepMind,2026-11-10,168.45,165.69,171.67,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 4 Hydrogen,Google DeepMind,2026-11-12,166.06,163.46,169.14,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen4-Max,Alibaba,2026-11-16,159.81,157.73,162.27,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-6.2 Astra,OpenAI,2026-11-17,170.77,167.75,174.29,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GPT-6.2 Sol,OpenAI,2026-11-17,167.58,164.86,170.73,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Gemini 4 Neon,Google DeepMind,2026-11-18,170.75,167.7,174.28,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Inkling 2 Mini,Thinking Machines,2026-11-20,151.58,149.79,153.46,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,GLM-5.4,Z.ai (Zhipu AI),2026-11-23,156.77,154.68,159.02,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Amazon Ergo,Amazon,2026-12-01,157.76,155.41,160.22,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Qwen4-35B-A3B,Alibaba,2026-12-04,151.26,149.34,153.3,false,Epoch AI ECI snapshot 2026-12-14,
+ECI,Muse Ember 1.1,Meta AI,2026-12-08,160.3,157.86,162.95,false,Epoch AI ECI snapshot 2026-12-14,
+AECI,Claude 2,Anthropic,2023-07-11,117.00,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Claude 3 Opus,Anthropic,2024-02-29,124.20,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,3.5 Sonnet,Anthropic,2024-06-16,130.00,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,3.6 Sonnet,Anthropic,2024-10-11,132.90,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,3.7 Sonnet,Anthropic,2025-02-19,140.50,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Opus 4,Anthropic,2025-05-19,143.50,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Sonnet 4.5,Anthropic,2025-09-22,148.00,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Opus 4.5,Anthropic,2025-11-19,151.80,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Opus 4.6,Anthropic,2026-01-24,157.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Opus 4.7,Anthropic,2026-04-11,161.10,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Opus 4.8,Anthropic,2026-05-19,164.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Fable 5,Anthropic,2026-06-01,169.90,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Opus 5,Anthropic,2026-07-17,170.70,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Fable 5.1,Anthropic,2026-08-07,174.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Opus 5.5,Anthropic,2026-09-09,177.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Fable 5.2,Anthropic,2026-09-22,179.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-4,OpenAI,2023-06-13,120.20,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-4 Turbo,OpenAI,2023-11-06,123.30,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-4o,OpenAI,2024-05-13,127.30,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,o1-preview,OpenAI,2024-09-12,134.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,o1,OpenAI,2024-12-18,142.50,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,o3,OpenAI,2025-04-16,148.80,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-5,OpenAI,2025-08-07,151.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-5.2,OpenAI,2025-12-11,156.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-5.4,OpenAI,2026-03-05,160.20,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-5.5,OpenAI,2026-04-23,162.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-5.6 Sol,OpenAI,2026-07-09,165.80,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-6 Astra,OpenAI,2026-09-03,173.60,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,GPT-6.2 Astra,OpenAI,2026-11-17,176.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Opus 4.1 (no thinking),Anthropic,2025-07-29,139.40,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Mythos Preview,Anthropic,2026-04-01,168.00,,,false,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Internal model Aug 2026,Anthropic,2026-08-07,175.80,,,true,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Internal model Sep 2026,Anthropic,2026-09-25,181.80,,,true,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+AECI,Internal model Nov 2026,Anthropic,2026-11-10,186.30,,,true,"Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier, Fig. 2",
+OCI,GPT-5 nano,OpenAI,2025-08-07,140.00,137.80,143.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5 Mini,OpenAI,2025-08-07,146.80,144.60,148.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5,OpenAI,2025-08-07,151.20,150.60,153.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.1,OpenAI,2025-11-13,152.10,150.70,153.60,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.2,OpenAI,2025-12-11,154.20,153.50,155.20,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Gemini 3 Flash,Google DeepMind,2025-12-17,155.30,152.30,159.70,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Opus 4.6,Anthropic,2026-02-05,153.20,151.50,154.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.3 Codex,OpenAI,2026-02-05,156.40,155.40,157.50,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Sonnet 4.6,Anthropic,2026-02-17,147.00,145.00,149.60,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Gemini 3.1 Pro,Google DeepMind,2026-02-19,156.80,154.90,161.20,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.4,OpenAI,2026-03-05,156.70,155.80,157.30,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.4 Nano,OpenAI,2026-03-17,146.80,144.20,149.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.4 Mini,OpenAI,2026-03-17,150.50,148.90,152.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Opus 4.7,Anthropic,2026-04-16,154.50,154.00,155.30,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.5,OpenAI,2026-04-23,159.80,158.80,160.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.5 Instant,OpenAI,2026-05-05,155.30,153.70,157.20,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Gemini 3.5 Flash,Google DeepMind,2026-05-19,154.30,153.00,157.30,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Opus 4.8,Anthropic,2026-05-28,157.30,156.80,157.70,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Fable 5,Anthropic,2026-06-09,160.20,157.80,161.70,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Sonnet 5,Anthropic,2026-06-30,153.60,151.40,154.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Grok 4.5,xAI,2026-07-08,153.00,152.10,154.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.6 Luna,OpenAI,2026-07-09,156.90,155.20,157.50,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.6 Terra,OpenAI,2026-07-09,159.10,157.30,159.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-5.6 Sol,OpenAI,2026-07-09,162.10,160.60,162.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Gemini 3.5 Flash-Lite,Google DeepMind,2026-07-21,144.70,142.60,150.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Gemini 3.6 Flash,Google DeepMind,2026-07-21,153.70,152.60,156.20,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Opus 5,Anthropic,2026-07-24,160.30,158.50,161.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Qwen 3.8 Max,Alibaba,2026-08-02,156.10,154.80,156.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Grok 4.6,xAI,2026-08-12,155.10,154.10,156.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Gemini 3.7 Flash,Google DeepMind,2026-08-13,155.80,155.00,158.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GLM-5.3,Z.ai (Zhipu AI),2026-08-14,153.90,152.10,155.10,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Qwen3.8 Max (0902),Alibaba,2026-09-01,154.00,152.80,154.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Fable 5.1,Anthropic,2026-09-01,162.50,160.80,163.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Gemini 3.8 Flash,Google DeepMind,2026-09-02,155.20,153.70,159.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Muse Spark 1.3,Other,2026-09-02,155.70,153.90,156.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-6 Astra,OpenAI,2026-09-03,168.90,165.40,169.60,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Grok 4.7,xAI,2026-09-21,152.80,151.60,155.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-6 Luna,OpenAI,2026-09-22,155.70,152.60,156.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-6 Sol,OpenAI,2026-09-22,161.70,160.10,162.50,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Opus 5.5,Anthropic,2026-09-22,165.20,162.50,166.10,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Sonnet 5.5,Anthropic,2026-09-28,162.40,157.70,164.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-6.1 Sol,OpenAI,2026-09-29,165.70,162.90,167.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Haiku 5.5,Anthropic,2026-10-07,156.80,151.60,158.90,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Muse Wonder,Other,2026-10-12,159.70,156.30,161.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Gemini 4 Argon,Google DeepMind,2026-10-13,163.20,161.00,164.10,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,Claude Fable 5.2,Anthropic,2026-11-09,169.70,165.80,172.80,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-6.2 Sol,OpenAI,2026-11-17,169.10,165.50,171.00,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+OCI,GPT-6.2 Astra,OpenAI,2026-11-17,170.30,166.60,171.40,false,OpenAI (2026-11-18) Research acceleration: The jagged frontier (OECI Vega-Lite data),
+MCI,Claude 3 Opus,Anthropic,2024-03-04,-84.48,-223.08,35.11,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-4 Turbo,OpenAI,2024-04-09,-105.64,-235.61,-1.25,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-4o,OpenAI,2024-05-13,0.00,0.00,0.00,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude 3.5 Sonnet (Old),Anthropic,2024-06-20,70.57,-29.65,170.93,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,o1-preview,OpenAI,2024-09-12,140.17,3.90,226.82,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude 3.5 Sonnet (New),Anthropic,2024-10-22,192.05,76.67,285.47,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,o1,OpenAI,2024-12-05,237.40,155.93,326.31,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude 3.7 Sonnet,Anthropic,2025-02-24,310.01,239.65,398.12,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,o3,OpenAI,2025-04-16,417.33,316.64,481.95,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Opus 4,Anthropic,2025-05-22,392.65,319.44,484.47,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Opus 4.1,Anthropic,2025-08-05,398.50,331.56,486.73,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-5,OpenAI,2025-08-07,478.58,433.01,543.26,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Gemini 3 Pro,Google DeepMind,2025-11-18,490.48,448.62,550.21,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-5.1-Codex-Max,OpenAI,2025-11-19,477.71,424.84,536.98,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Opus 4.5,Anthropic,2025-11-24,533.25,495.69,581.77,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-5.2,OpenAI,2025-12-11,551.46,515.85,596.91,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Opus 4.6,Anthropic,2026-02-05,633.00,633.00,633.00,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-5.3-Codex,OpenAI,2026-02-05,566.46,525.48,623.83,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Gemini 3.1 Pro,Google DeepMind,2026-02-19,568.91,514.12,633.93,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-5.4,OpenAI,2026-03-05,593.18,559.69,637.98,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Mythos Preview (early),Anthropic,2026-04-07,671.22,637.52,761.37,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Opus 4.7,Anthropic,2026-04-16,631.23,589.02,688.69,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-5.5,OpenAI,2026-04-23,705.69,657.83,817.11,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Opus 4.8,Anthropic,2026-05-28,708.60,661.30,784.27,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Fable 5,Anthropic,2026-06-09,778.74,712.93,890.91,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-5.6 Sol,OpenAI,2026-07-09,738.27,681.64,855.84,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Opus 5,Anthropic,2026-07-24,796.23,735.87,910.13,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Fable 5.1,Anthropic,2026-09-01,839.12,753.66,1019.11,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,GPT-6 Astra,OpenAI,2026-09-03,858.98,761.11,1085.32,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+MCI,Claude Opus 5.5,Anthropic,2026-09-22,854.10,765.16,1069.30,false,METR (2026-11-20) Q4 2026 Capability Update (irt-ability-vs-release-date.json),
+GCI,Gemini 3 Flash,Google DeepMind,2025-12-17,77.98,70.96,85.81,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)",
+GCI,Gemini 3.1 Pro,Google DeepMind,2026-02-19,88.23,82.60,94.72,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)",
+GCI,Gemini 3.5 Flash,Google DeepMind,2026-05-19,93.76,89.51,98.02,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)",
+GCI,Gemini 3.6 Flash,Google DeepMind,2026-07-21,99.26,95.13,103.31,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)",
+GCI,Gemini 3.7 Flash,Google DeepMind,2026-08-13,110.10,106.28,114.63,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)",
+GCI,Gemini 3.8 Flash,Google DeepMind,2026-09-02,114.51,109.66,119.37,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)",
+GCI,Gemini 4 Argon,Google DeepMind,2026-10-13,131.69,129.24,133.74,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)",
+GCI,Gemini 4 Carbon,Google DeepMind,2026-10-28,134.50,131.09,137.35,false,"Google DeepMind (2026-11) Gemini 4 Carbon Safety Report, Fig. 3.1 (GCI v2 digitized from PDF)",
+GCI-v1,Gemini 1.5 Pro,Google DeepMind,2024-09-24,0.495,0.310,0.753,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 2.0 Flash Thinking,Google DeepMind,2025-01-21,0.888,0.719,1.099,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 2.5 Pro (03-25),Google DeepMind,2025-03-25,1.579,1.381,1.786,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 2.5 Pro (06-05),Google DeepMind,2025-06-05,1.688,1.555,1.815,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 3 Pro,Google DeepMind,2025-11-08,2.038,1.926,2.204,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 3.1 Pro,Google DeepMind,2026-02-03,2.258,2.055,2.413,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 3.5 Flash,Google DeepMind,2026-05-04,2.317,2.135,2.496,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 3.6 Flash,Google DeepMind,2026-06-29,2.450,2.258,2.648,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 3.7 Flash,Google DeepMind,2026-07-30,2.746,2.543,2.993,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 3.8 Flash,Google DeepMind,2026-08-28,2.912,2.657,3.180,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+GCI-v1,Gemini 4 Argon,Google DeepMind,2026-09-21,3.281,2.895,3.605,false,"Google DeepMind (2026-10) Gemini 4 Argon Safety Report, Fig. 3.13 (GCI v1 digitized from PDF)",
+AAPI,GPT-3.5 Turbo,OpenAI,2022-11-30,127.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,GPT-4,OpenAI,2023-03-14,142.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-4 (Mar 2023)
+AAPI,GPT-4 Turbo,OpenAI,2023-11-06,162.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-4 Turbo (Nov 2023)
+AAPI,GPT-4o (May '24),OpenAI,2024-05-13,165.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-4o (May 2024)
+AAPI,GPT-4o (Aug '24),OpenAI,2024-08-06,172.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-4o (Aug 2024)
+AAPI,o1-preview,OpenAI,2024-09-12,226.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",o1-preview
+AAPI,o1,OpenAI,2024-12-05,228.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",o1
+AAPI,o3,OpenAI,2025-04-16,258.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",o3
+AAPI,GPT-5 (High),OpenAI,2025-08-07,271.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-5
+AAPI,GPT-5 Codex (High),OpenAI,2025-09-23,274.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,GPT-5.1 (High),OpenAI,2025-11-13,275.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-5.1
+AAPI,GPT-5.2 (Xhigh),OpenAI,2025-12-11,294.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-5.2
+AAPI,GPT-5.3 Codex (Xhigh),OpenAI,2026-02-05,301.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,GPT-5.4 (Xhigh),OpenAI,2026-03-05,309.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-5.4
+AAPI,GPT-5.5 (Xhigh),OpenAI,2026-04-23,320.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-5.5
+AAPI,GPT-5.6 Sol (Max),OpenAI,2026-07-09,332.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-5.6 Sol
+AAPI,GPT-6 Astra (Max),OpenAI,2026-09-03,352.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-6 Astra
+AAPI,GPT-6.2 Astra (Xhigh),OpenAI,2026-11-17,363.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GPT-6.2 Astra
+AAPI,GPT-6.3 Astra (Max),OpenAI,2026-12-11,368.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Claude Instant,Anthropic,2023-03-14,101.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Claude 2.0,Anthropic,2023-07-11,130.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude 2
+AAPI,Claude 3 Opus,Anthropic,2024-03-04,153.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude 3 Opus
+AAPI,Claude 3.5 Sonnet (June '24),Anthropic,2024-06-21,161.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude 3.5 Sonnet
+AAPI,Claude 3.5 Sonnet (Oct '24),Anthropic,2024-10-22,170.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude 3.5 Sonnet (October 2024)
+AAPI,Claude 3.7 Sonnet (Reasoning),Anthropic,2025-02-24,207.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude 3.7 Sonnet
+AAPI,Claude 4 Sonnet (Reasoning),Anthropic,2025-05-22,238.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Sonnet 4
+AAPI,Claude 4.1 Opus (Reasoning),Anthropic,2025-08-05,242.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Opus 4.1
+AAPI,Claude 4.5 Sonnet (Reasoning),Anthropic,2025-09-29,262.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Sonnet 4.5
+AAPI,Claude Opus 4.5 (Reasoning),Anthropic,2025-11-24,284.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Opus 4.5
+AAPI,Claude Opus 4.6 (Max),Anthropic,2026-02-05,295.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Opus 4.6
+AAPI,Claude Opus 4.7 (Max),Anthropic,2026-04-16,311.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Opus 4.7
+AAPI,Claude Opus 4.8 (Max),Anthropic,2026-05-28,317.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Opus 4.8
+AAPI,"Claude Fable 5 (Max, Opus 4.8 Fallback)",Anthropic,2026-06-09,330.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Fable 5
+AAPI,Claude Opus 5 (Max),Anthropic,2026-07-24,335.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Opus 5
+AAPI,"Claude Fable 5.1 (Max, Default Fallback)",Anthropic,2026-09-01,343.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Fable 5.1
+AAPI,"Claude Opus 5.5 (Xhigh, Default Fallback)",Anthropic,2026-09-22,354.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Opus 5.5
+AAPI,"Claude Fable 5.2 (Max, Default Fallback)",Anthropic,2026-11-09,366.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Claude Fable 5.2
+AAPI,Gemini 1.0 Pro,Google DeepMind,2023-12-06,106.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Gemini 1.5 Flash (May '24),Google DeepMind,2024-05-14,141.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 1.5 Flash (May 2024)
+AAPI,Gemini 1.5 Pro (May '24),Google DeepMind,2024-05-15,151.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 1.5 Pro (May 2024)
+AAPI,Gemini 1.5 Pro (Sep '24),Google DeepMind,2024-09-24,173.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 1.5 Pro (Sept 2024)
+AAPI,Gemini 2.0 Flash (experimental),Google DeepMind,2024-12-11,176.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Gemini 2.0 Flash Thinking Experimental (Jan '25),Google DeepMind,2025-01-21,191.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 2.0 Flash Thinking (Jan 2025)
+AAPI,Gemini 2.5 Pro Preview (Mar' 25),Google DeepMind,2025-03-25,246.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 2.5 Pro (Mar 2025)
+AAPI,Gemini 3 Pro Preview (High),Google DeepMind,2025-11-18,290.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 3 Pro
+AAPI,Gemini 3.1 Pro Preview,Google DeepMind,2026-02-19,299.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 3.1 Pro
+AAPI,Gemini 3.5 Flash (High),Google DeepMind,2026-05-19,304.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 3.5 Flash
+AAPI,Gemini 3.6 Flash (High),Google DeepMind,2026-07-21,305.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 3.6 Flash
+AAPI,Gemini 3.7 Flash (High),Google DeepMind,2026-08-13,317.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 3.7 Flash
+AAPI,Gemini 3.8 Flash (High),Google DeepMind,2026-09-02,321.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 3.8 Flash
+AAPI,Gemini 4 Argon (High),Google DeepMind,2026-09-30,345.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 4 Argon
+AAPI,Gemini 4 Carbon (High),Google DeepMind,2026-10-28,354.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 4 Carbon
+AAPI,Gemini 4 Neon (Xhigh),Google DeepMind,2026-11-18,359.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Gemini 4 Neon
+AAPI,Llama 2 Chat 70B,Meta AI,2023-07-18,111.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Llama 2-70B
+AAPI,Llama 3 Instruct 70B,Meta AI,2024-04-18,138.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Llama 3-70B
+AAPI,Llama 3.1 Instruct 405B,Meta AI,2024-07-23,164.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Llama 3.1-405B
+AAPI,Llama 4 Maverick,Meta AI,2025-04-05,183.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Llama 4 Maverick
+AAPI,Muse Spark,Meta AI,2026-04-08,289.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Muse Spark
+AAPI,Muse Spark 1.1 (Xhigh),Meta AI,2026-07-09,303.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Muse Spark 1.1
+AAPI,Muse Spark 1.2 (Xhigh),Meta AI,2026-08-05,308.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Muse Spark 1.2
+AAPI,Muse Spark 1.3 (Max),Meta AI,2026-09-02,324.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Muse Spark 1.3
+AAPI,Muse Wonder Full (Max),Meta AI,2026-10-12,342.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,MiniMax M1 80k,MiniMax,2025-06-17,219.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,MiniMax-M2,MiniMax,2025-10-26,248.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,MiniMax-M2.1,MiniMax,2025-12-23,254.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,MiniMax-M2.5,MiniMax,2026-02-12,265.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,MiniMax-M2.7,MiniMax,2026-03-18,271.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,MiniMax-M3,MiniMax,2026-06-01,292.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",MiniMax-M3
+AAPI,MiniMax-M3.1-Flash,MiniMax,2026-10-19,317.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,MiniMax-M4 (Max),MiniMax,2026-12-03,339.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Kimi K2,Moonshot,2025-07-11,212.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Kimi K2 (Jul 2025)
+AAPI,Kimi K2 0905,Moonshot,2025-09-05,221.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Kimi K2 Thinking,Moonshot,2025-11-06,264.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Kimi K2 Thinking
+AAPI,Kimi K2.5 (Reasoning),Moonshot,2026-01-27,270.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Kimi K2.5
+AAPI,Kimi K2.6 (Reasoning),Moonshot,2026-04-20,284.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Kimi K2.6
+AAPI,Kimi K2.7 Code,Moonshot,2026-06-12,286.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Kimi K2.7 Code
+AAPI,Kimi K3 (Max),Moonshot,2026-07-16,320.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Kimi K3
+AAPI,Kimi K3.1 Pro,Moonshot,2026-10-23,337.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Kimi K3.1 Pro
+AAPI,Qwen2 Instruct 72B,Alibaba,2024-06-07,150.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen2-72B
+AAPI,Qwen2.5 Instruct 72B,Alibaba,2024-09-19,165.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen2.5-72B
+AAPI,QwQ 32B-Preview,Alibaba,2024-11-27,175.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,QwQ 32B,Alibaba,2025-03-05,203.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",QwQ-32B
+AAPI,Qwen3 235B A22B (Reasoning),Alibaba,2025-04-28,209.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Qwen3 235B A22B 2507 Instruct,Alibaba,2025-07-21,215.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen3-235B-A22B-Instruct (Jul 2025)
+AAPI,Qwen3 235B A22B 2507 (Reasoning),Alibaba,2025-07-25,237.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen3-235B-A22B-Thinking (Jul 2025)
+AAPI,Qwen3 Max Thinking,Alibaba,2026-01-26,265.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Qwen3.5 397B A17B (Reasoning),Alibaba,2026-02-16,271.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen3.5 397B-A17B
+AAPI,Qwen3.6 Plus,Alibaba,2026-04-02,282.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen 3.6 Plus
+AAPI,Qwen3.6 Max Preview,Alibaba,2026-04-20,296.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen 3.6 Max (Preview)
+AAPI,Qwen3.8 Max,Alibaba,2026-08-03,319.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen 3.8 Max
+AAPI,Qwen3.8 Max (0902),Alibaba,2026-09-02,322.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen3.8 Max (0902)
+AAPI,Qwen4 Max,Alibaba,2026-11-16,334.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Qwen4-Max
+AAPI,Mistral 7B Instruct,Mistral AI,2023-09-27,95.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Mistral 7B v0.1
+AAPI,Mistral Medium,Mistral AI,2023-12-11,124.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Mistral Large (Feb '24),Mistral AI,2024-02-26,134.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Mistral Large
+AAPI,Mistral Large 2 (Jul '24),Mistral AI,2024-07-24,157.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Mistral Large 2 (Jul 2024)
+AAPI,Mistral Large 2 (Nov '24),Mistral AI,2024-11-18,161.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Mistral Medium 3,Mistral AI,2025-05-07,183.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Mistral Medium 3
+AAPI,Magistral Medium 1,Mistral AI,2025-06-10,194.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Magistral Small 1.2,Mistral AI,2025-09-17,202.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Magistral Medium 1.2,Mistral AI,2025-09-18,221.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Mistral Medium 3.5,Mistral AI,2026-04-29,255.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Mistral Medium 3.5
+AAPI,Mistral Large 4 Preview,Mistral AI,2026-10-06,308.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Mistral Large 4 Preview
+AAPI,Mistral Large 4 (High),Mistral AI,2026-10-29,311.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Mistral Large 4
+AAPI,Mistral 5 Flash (Max),Mistral AI,2026-12-17,330.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,GLM-4.5 (Reasoning),Z.ai (Zhipu AI),2025-07-28,228.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,GLM-4.6 (Reasoning),Z.ai (Zhipu AI),2025-09-30,243.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,GLM-4.7 (Reasoning),Z.ai (Zhipu AI),2025-12-22,267.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GLM-4.7
+AAPI,GLM-5 (Reasoning),Z.ai (Zhipu AI),2026-02-11,280.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GLM-5
+AAPI,GLM-5.1 (Reasoning),Z.ai (Zhipu AI),2026-04-07,285.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GLM-5.1
+AAPI,GLM-5.2 (Max),Z.ai (Zhipu AI),2026-06-16,301.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GLM-5.2
+AAPI,GLM-5.3 (Max),Z.ai (Zhipu AI),2026-08-18,320.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GLM-5.3
+AAPI,GLM-5.4 (Max),Z.ai (Zhipu AI),2026-12-02,329.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",GLM-5.4
+AAPI,Hy3-preview (Reasoning),Tencent,2026-04-23,267.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Hy3,Tencent,2026-07-06,284.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Tencent Hy4,Tencent,2026-11-03,326.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Grok Beta,xAI,2024-08-13,157.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Grok 2 (Dec '24),xAI,2024-12-12,162.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Grok-2 (Dec 2024)
+AAPI,Grok 3 mini Reasoning (High),xAI,2025-02-19,236.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Grok 4,xAI,2025-07-10,262.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Grok 4
+AAPI,Grok 4.20 0309 (Reasoning),xAI,2026-03-10,276.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Grok 4.20 0309 v2 (Reasoning),xAI,2026-04-07,281.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Grok 4.5 (High),xAI,2026-07-08,311.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Grok 4.5
+AAPI,Grok 4.6 (High),xAI,2026-08-12,321.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Grok 4.6
+AAPI,DeepSeek Coder V2 Lite Instruct,DeepSeek,2024-06-17,131.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,DeepSeek-V2.5 (Dec '24),DeepSeek,2024-12-10,161.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,DeepSeek V3 (Dec '24),DeepSeek,2024-12-26,178.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek-V3
+AAPI,DeepSeek R1 (Jan '25),DeepSeek,2025-01-20,209.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek-R1
+AAPI,DeepSeek R1 0528 (May '25),DeepSeek,2025-05-28,231.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek-R1 (May 2025)
+AAPI,DeepSeek V3.1 (Reasoning),DeepSeek,2025-08-21,234.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek-V3.1
+AAPI,DeepSeek V3.1 Terminus (Reasoning),DeepSeek,2025-09-22,248.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,DeepSeek V3.2 (Reasoning),DeepSeek,2025-12-01,264.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek-V3.2
+AAPI,DeepSeek V4 Pro 0424 (Max),DeepSeek,2026-04-24,292.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek-V4-Pro
+AAPI,DeepSeek V4 Flash 0731 (Max),DeepSeek,2026-07-31,308.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek V4 Flash 0731
+AAPI,DeepSeek V4 Pro 0813 (Max),DeepSeek,2026-08-13,309.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek V4 Pro 0813
+AAPI,DeepSeek V4.1 Flash (Max),DeepSeek,2026-09-10,318.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek V4.1 Flash
+AAPI,DeepSeek V4.1 Flash 1017 (Max),DeepSeek,2026-10-17,321.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",DeepSeek V4.1 Flash 1017
+AAPI,Beam 1.0,Reflection,2026-10-16,296.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Beam 1.0
+AAPI,Beam 2.0 (Pre-RL Checkpoint),Reflection,2026-12-11,321.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ling-mini-2.0,InclusionAI,2025-09-09,175.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ling-flash-2.0,InclusionAI,2025-09-17,196.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ring-flash-2.0,InclusionAI,2025-09-19,210.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ring-1T,InclusionAI,2025-10-13,222.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ling-2.6-1T,InclusionAI,2026-04-23,238.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ring-2.6-1T,InclusionAI,2026-05-08,254.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ling 3.0 Flash,InclusionAI,2026-08-04,266.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ling-3.0-flash-VL,InclusionAI,2026-09-10,278.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ling 3.1 Flash,InclusionAI,2026-10-01,318.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Ling 3.2 Flash,InclusionAI,2026-12-05,320.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Inkling (Xhigh),Thinking Machines,2026-07-15,282.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Inkling
+AAPI,Inkling 2 Small,Thinking Machines,2026-11-05,317.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",Inkling 2 Small
+AAPI,Solar Mini,Upstage,2024-01-25,120.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Solar Pro 2 (Preview) (Reasoning),Upstage,2025-05-20,192.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Solar Pro 2 (Reasoning),Upstage,2025-07-09,199.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Solar Open 100B (Reasoning),Upstage,2025-12-17,208.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Solar Pro 3,Upstage,2026-04-06,215.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Solar Pro 4,Upstage,2026-08-06,278.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,Solar Mini 4.5,Upstage,2026-12-08,305.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,K2-V2 (High),Institute of Foundation Models,2025-12-05,214.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,K2 Think V2,Institute of Foundation Models,2025-12-15,216.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",
+AAPI,K2 Horizon 375B A23B,Institute of Foundation Models,2026-09-03,291.00,,,false,"Artificial Analysis (read 2026-12-18) Progress Index v1, Over Time chart, artificialanalysis.ai/trends",

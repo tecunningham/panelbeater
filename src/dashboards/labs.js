@@ -491,7 +491,7 @@ function makeLabTabRenderer(labName) {
             badge: `${labIdxKey} · live`,
             badgeTone: "live",
             footerLeft: "capability-indices",
-            footerRight: "Compare all 5 →",
+            footerRight: "Compare all 6 →",
             onClick: () => navigate("benchmarks", "indices", { lab: labName }),
             renderPlot: (width) => {
               const theme = getPlotTheme();
