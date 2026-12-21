@@ -14,7 +14,8 @@
   "method": "Deterministic offline parse of ForecastBench leaderboard_baseline.csv and top-40 leaderboard_tournament.csv, extracting difficulty-adjusted overall/dataset/market accuracy, 95% CIs, Brier scores, and release dates inferred from model version strings and /datasets/eci-frontier/models.csv.",
   "limitations": [
     "Baseline leaderboard scores evaluate unassisted LLMs (or simple scratchpad prompts); tournament leaderboard includes bespoke retrieval/ensemble pipelines that now match or exceed the Superforecaster median.",
-    "Not every model name carries an explicit release date; undated models appear in the ranked leaderboard view and are excluded from the release-date frontier."
+    "Not every model name carries an explicit release date; undated models appear in the ranked leaderboard view and are excluded from the release-date frontier.",
+    "Currently archived under /datasets/forecastbench-error/ for reference and not directly plotted on an active Curve-Bending tab."
   ],
   "dashboards": [
     "curve-bending"

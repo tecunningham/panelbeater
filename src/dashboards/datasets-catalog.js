@@ -2,8 +2,28 @@ import { renderSourceLinks, sourceList, el, renderSourceQuotes } from "../compon
 import { datasetFileUrl, datasetGithubUrl, getManifest } from "../data.js";
 import { buildHash } from "../router.js";
 
+const DATASET_CATALOG_ROLES = {
+  "forecast-skill": {
+    note: "Upstream input → forecast-error-panel",
+    tab: ["curve-bending", "forecast-error"],
+  },
+  "operational-forecasts": {
+    note: "Upstream input → forecast-error-panel",
+    tab: ["curve-bending", "forecast-error"],
+  },
+  "lab-rd-metrics": {
+    note: "Direct on #labs · also feeds lab-rd-panel",
+    tab: ["curve-bending", "lab-rd"],
+  },
+  "forecastbench-error": {
+    note: "Archived benchmark (not plotted on a tab)",
+    archived: true,
+  },
+};
+
 export async function renderDatasetsCatalog(container) {
   const manifest = await getManifest();
+  if (!container.isConnected) return;
 
   container.appendChild(
     el(
@@ -45,8 +65,9 @@ export async function renderDatasetsCatalog(container) {
         el(
           "tbody",
           {},
-          manifest.datasets.map((ds) =>
-            el(
+          manifest.datasets.map((ds) => {
+            const role = DATASET_CATALOG_ROLES[ds.id];
+            return el(
               "tr",
               {},
               el(
@@ -59,7 +80,9 @@ export async function renderDatasetsCatalog(container) {
                 {},
                 el("div", { style: { fontWeight: 600 } }, ds.title),
                 el("div", { style: { color: "var(--muted)", fontSize: "12.5px", marginTop: "2px" } }, ds.metric),
-                (ds.description && ds.description.length) || (ds.source_quotes && ds.source_quotes.length)
+                (ds.description && ds.description.length) ||
+                  (ds.limitations && ds.limitations.length) ||
+                  (ds.source_quotes && ds.source_quotes.length)
                   ? el(
                       "details",
                       { class: "catalog-notes" },
@@ -73,6 +96,18 @@ export async function renderDatasetsCatalog(container) {
                             "div",
                             { class: "lineage-desc" },
                             ds.description.map((p) => el("p", {}, p))
+                          )
+                        : null,
+                      ds.limitations && ds.limitations.length
+                        ? el(
+                            "div",
+                            { class: "lineage-desc", style: { marginTop: "6px" } },
+                            el("p", { style: { fontWeight: 600, marginBottom: "2px" } }, "Limitations & caveats:"),
+                            el(
+                              "ul",
+                              { style: { margin: "2px 0 0 18px", padding: 0 } },
+                              ds.limitations.map((lim) => el("li", { style: { marginBottom: "3px" } }, lim))
+                            )
                           )
                         : null,
                       ds.source_quotes && ds.source_quotes.length
@@ -90,9 +125,35 @@ export async function renderDatasetsCatalog(container) {
               el(
                 "td",
                 {},
-                ds.dashboards.map((d) =>
-                  el("a", { href: buildHash(d), class: "badge", style: { marginRight: "4px", marginBottom: "4px" } }, d)
-                )
+                role && role.archived
+                  ? el("span", { class: "badge", style: { opacity: 0.72, marginBottom: "4px" } }, "archive")
+                  : [
+                      ...ds.dashboards.map((d) =>
+                        el(
+                          "a",
+                          {
+                            href: role && role.tab && role.tab[0] === d ? buildHash(role.tab[0], role.tab[1]) : buildHash(d),
+                            class: "badge",
+                            style: { marginRight: "4px", marginBottom: "4px" },
+                          },
+                          role && role.tab && role.tab[0] === d ? `${d}/${role.tab[1]}` : d
+                        )
+                      ),
+                      role && role.tab && !ds.dashboards.includes(role.tab[0])
+                        ? el(
+                            "a",
+                            {
+                              href: buildHash(role.tab[0], role.tab[1]),
+                              class: "badge",
+                              style: { marginRight: "4px", marginBottom: "4px" },
+                            },
+                            `${role.tab[0]}/${role.tab[1]}`
+                          )
+                        : null,
+                    ],
+                role && role.note
+                  ? el("div", { style: { color: "var(--muted)", fontSize: "11.5px", marginTop: "2px", lineHeight: 1.35 } }, role.note)
+                  : null
               ),
               el(
                 "td",
@@ -141,8 +202,8 @@ export async function renderDatasetsCatalog(container) {
                     : null
                 )
               )
-            )
-          )
+            );
+          })
         )
       )
     )
