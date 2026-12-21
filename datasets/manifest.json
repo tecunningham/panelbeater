@@ -3435,7 +3435,8 @@
         "Microsoft rates a CVE separately for each affected product; the most severe of those ratings is kept, and Important is shown as High. The monthly documents were read through a browser and only the count table is archived.",
         "OpenSSL recorded no severity before 2014; OSS-Fuzz has no Critical level and its rating is automatic.",
         "NVD, KEV and OSS-Fuzz originals are too large to vendor; sources/ holds count tables derived by fetch.py.",
-        "The final period of each ledger is partial (snapshot 2026-12-06; curl 2026-12-09)."
+        "The final period of each ledger is partial (snapshot 2026-12-06; curl 2026-12-09).",
+        "This severity breakdown was snapshotted on 2026-12-06 (with openssl-cves.csv through 2026-08-05), earlier than the 'All' cumulative totals in curve-bending-series (as_of 2026-12-14, updated through 2026-12-09/10 including December Patch Tuesday), so totals in the severity split are lower than the 'All' view for NVD, KEV, Microsoft, Firefox, and OpenSSL."
       ],
       "files": [
         {
@@ -3470,7 +3471,7 @@
             "note"
           ],
           "rows": 7,
-          "bytes": 2501
+          "bytes": 2675
         }
       ],
       "dashboards": [
@@ -7296,7 +7297,8 @@
       "method": "Deterministic offline parse of ForecastBench leaderboard_baseline.csv and top-40 leaderboard_tournament.csv, extracting difficulty-adjusted overall/dataset/market accuracy, 95% CIs, Brier scores, and release dates inferred from model version strings and /datasets/eci-frontier/models.csv.",
       "limitations": [
         "Baseline leaderboard scores evaluate unassisted LLMs (or simple scratchpad prompts); tournament leaderboard includes bespoke retrieval/ensemble pipelines that now match or exceed the Superforecaster median.",
-        "Not every model name carries an explicit release date; undated models appear in the ranked leaderboard view and are excluded from the release-date frontier."
+        "Not every model name carries an explicit release date; undated models appear in the ranked leaderboard view and are excluded from the release-date frontier.",
+        "Currently archived under /datasets/forecastbench-error/ for reference and not directly plotted on an active Curve-Bending tab."
       ],
       "dashboards": [
         "curve-bending"
