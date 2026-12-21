@@ -4,7 +4,7 @@ import {
   el, renderFacetCard, renderFacetGroup, renderInclusionBox, renderLineageDrawer, renderZoomFrame, segmentedControl,
 } from "../components.js";
 import { datasetFileUrl, getMeta, loadCsv } from "../data.js";
-import { replaceParams } from "../router.js";
+import { navigate, replaceParams } from "../router.js";
 import { getPlotTheme, plotStyle, SERIES_COLORS } from "../theme.js";
 
 // Supervised-learning errors on fixed held-out test sets (datasets/prediction-error-panel).
@@ -27,7 +27,13 @@ const RULE = [
 ];
 const COLOR_2026 = SERIES_COLORS.ai;
 const CUT_2026 = new Date(Date.UTC(2026, 0, 1));
-const NOW = new Date(Math.max(Date.now(), Date.UTC(2026, 11, 14)));
+const FALLBACK_AS_OF = new Date(Date.UTC(2026, 11, 17));
+const parseAsOf = (asOf) => {
+  const d = asOf ? new Date(`${asOf}T00:00:00Z`) : null;
+  return d && !Number.isNaN(d.getTime()) ? d : FALLBACK_AS_OF;
+};
+const fmtDayMonth = (d) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
 
 const num = v => (v === "" || v === undefined ? null : +v);
 let bundle;
@@ -52,7 +58,7 @@ function load() {
   ]).then(([meta, series, points, trend]) => {
     const group = rows => { const m = new Map(); for (const p of rows) { if (!m.has(p.slug)) m.set(p.slug, []); m.get(p.slug).push(p); } return m; };
     const kinds = [...new Map(series.map(s => [s.kind, s.kind_label]))].map(([kind, label]) => ({ kind, label }));
-    return { meta, series, kinds, bySlug: group(points), trendBySlug: group(trend) };
+    return { meta, series, kinds, bySlug: group(points), trendBySlug: group(trend), asOf: parseAsOf(meta?.as_of) };
   });
   return bundle;
 }
@@ -69,25 +75,52 @@ const fmtDate = d => d.toISOString().slice(0, 7);
 // One chart for cards and detail pages. Faint dots are every scored model, solid dots the models
 // that set a new low, the step line the frontier. `native` plots source units instead of the
 // ratio to the pre-2026 level.
-function seriesPlot(s, pts, trend, { width, height, compact, native = false }) {
+function seriesPlot(s, pts, trend, { width, height, compact, native = false, now = FALLBACK_AS_OF }) {
   const theme = getPlotTheme();
   const k = native ? s.base : 1;
   const data = pts.map(p => ({ ...p, v: p.rel * k }));
   const records = data.filter(p => p.record);
   const others = data.filter(p => !p.record);
+  const maxData = data.length ? data[data.length - 1].date : now;
+  const xEnd = maxData > now ? maxData : now;
   const tr = trend.map(p => ({ date: p.date, trend: p.trend * k, low: p.low === null ? null : p.low * k, high: p.high === null ? null : p.high * k }));
-  const band = tr.filter(p => p.low !== null && p.date <= NOW);
+  const band = tr.filter(p => p.low !== null && p.date <= xEnd);
   const first = data[0]?.date || CUT_2026;
   const isPost = p => p.date >= CUT_2026;
-  // Frontier as a step function carried to today, split at 2026 so the 2026 stretch is crimson.
+  // Frontier as a step function carried to snapshot date, split at 2026 so the 2026 stretch is crimson.
   const last = records[records.length - 1];
-  const step = last ? [...records, { ...last, date: NOW }] : [];
+  const step = last ? [...records, { ...last, date: xEnd }] : [];
   const lastPre = [...records].reverse().find(p => !isPost(p));
   const pre = step.filter(p => !isPost(p)).concat(lastPre && step.some(isPost) ? [{ ...lastPre, date: CUT_2026 }] : []);
   const post = (lastPre ? [{ ...lastPre, date: CUT_2026 }] : []).concat(step.filter(isPost));
-  // Label record-setters, skipping any within 60 days of the previous label so dense stretches stay legible.
-  const labelled = [];
-  for (const p of records) if (!labelled.length || p.date - labelled[labelled.length - 1].date > 60 * 864e5) labelled.push(p);
+  // Label record-setters with horizontal and vertical clearance so dense stretches stay legible.
+  const labelledAbove = [];
+  const labelledBelow = [];
+  const spanMs = Math.max(1, xEnd - first);
+  const minGapMs = Math.max(60 * 864e5, spanMs * 0.11);
+  const ys = records.map(p => (s.transform === "log" ? Math.log(Math.max(p.v, 1e-9)) : p.v));
+  const ySpan = ys.length > 1 ? Math.max(...ys) - Math.min(...ys) : 1;
+  let prevLab = null;
+  for (const p of records) {
+    if (!prevLab) {
+      labelledAbove.push(p);
+      prevLab = { p, side: "above" };
+      continue;
+    }
+    const dxOk = p.date - prevLab.p.date > minGapMs;
+    const py = s.transform === "log" ? Math.log(Math.max(p.v, 1e-9)) : p.v;
+    const prevY = s.transform === "log" ? Math.log(Math.max(prevLab.p.v, 1e-9)) : prevLab.p.v;
+    const dyClose = ySpan > 0 && Math.abs(py - prevY) / ySpan < 0.12;
+    if (dxOk) {
+      if (dyClose && prevLab.side === "above") {
+        labelledBelow.push(p);
+        prevLab = { p, side: "below" };
+      } else {
+        labelledAbove.push(p);
+        prevLab = { p, side: "above" };
+      }
+    }
+  }
   const yLabel = native ? s.metric : s.metric + ", relative to its pre-2026 level";
   const tipText = p => [p.model + " · " + p.lab, fmtDate(p.date) + (p.released ? "" : " · unreleased"),
     s.metric + ": " + fmt(p.y), "Relative to pre-2026 level: " + fmt(p.rel),
@@ -95,15 +128,15 @@ function seriesPlot(s, pts, trend, { width, height, compact, native = false }) {
   return Plot.plot({
     width, height, style: plotStyle(compact),
     marginLeft: compact ? 40 : 70, marginBottom: compact ? 24 : 52, marginRight: compact ? 10 : 120, marginTop: compact ? 8 : 20,
-    x: { type: "utc", domain: [first, NOW], label: compact ? null : "Reported model date", labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 },
+    x: { type: "utc", domain: [first, xEnd], label: compact ? null : "Reported model date", labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 },
     y: { type: s.transform === "log" ? "log" : "linear", grid: true, zero: false, label: compact ? null : yLabel, labelAnchor: "center", labelArrow: "none",
          ticks: compact ? 4 : 8, tickFormat: v => fmt(v) },
     marks: [
-      Plot.rectX([0], { x1: first > CUT_2026 ? first : CUT_2026, x2: NOW, fill: COLOR_2026, fillOpacity: 0.16 }),
+      Plot.rectX([0], { x1: first > CUT_2026 ? first : CUT_2026, x2: xEnd, fill: COLOR_2026, fillOpacity: 0.16 }),
       first < CUT_2026 && Plot.ruleX([CUT_2026], { stroke: COLOR_2026, strokeOpacity: 0.65, strokeDasharray: "3,3", strokeWidth: 1.25 }),
       !native && Plot.ruleY([1], { stroke: theme.muted, strokeDasharray: "3,4" }),
       band.length > 0 && Plot.areaY(band, { x: "date", y1: "low", y2: "high", fill: theme.ink, fillOpacity: 0.12 }),
-      tr.length > 0 && Plot.lineY(tr.filter(p => p.date <= NOW), { x: "date", y: "trend", stroke: theme.ink, strokeDasharray: "4,3", strokeWidth: 1 }),
+      tr.length > 0 && Plot.lineY(tr.filter(p => p.date <= xEnd), { x: "date", y: "trend", stroke: theme.ink, strokeDasharray: "4,3", strokeWidth: 1 }),
       Plot.dot(others.filter(p => p.released), { x: "date", y: "v", r: compact ? 1.4 : 2.2, fill: p => (isPost(p) ? COLOR_2026 : SERIES_COLORS.primary), fillOpacity: 0.35 }),
       Plot.lineY(pre, { x: "date", y: "v", curve: "step-after", stroke: SERIES_COLORS.primary, strokeWidth: 1.6 }),
       Plot.lineY(post, { x: "date", y: "v", curve: "step-after", stroke: COLOR_2026, strokeWidth: 1.6 }),
@@ -112,8 +145,15 @@ function seriesPlot(s, pts, trend, { width, height, compact, native = false }) {
         x: "date", y: "v", r: compact ? 2.6 : 3.8, fill: theme.bg, strokeWidth: 1.6,
         stroke: p => isPost(p) ? COLOR_2026 : SERIES_COLORS.primary,
       }),
-      !compact && Plot.text(labelled, { x: "date", y: "v", text: p => p.model.split(" · ")[0], dy: -9, fontSize: 10, fill: theme.muted, textAnchor: "start", dx: 3 }),
-      !compact && Plot.tip(data, Plot.pointer({ x: "date", y: "v", title: tipText })),
+      !compact && labelledAbove.length > 0 && Plot.text(labelledAbove, {
+        x: "date", y: "v", text: p => p.model.split(" · ")[0], dy: -9, dx: 3, fontSize: 10, fill: theme.muted,
+        stroke: theme.bg, strokeWidth: 3, paintOrder: "stroke", textAnchor: "start",
+      }),
+      !compact && labelledBelow.length > 0 && Plot.text(labelledBelow, {
+        x: "date", y: "v", text: p => p.model.split(" · ")[0], dy: 12, dx: 3, fontSize: 10, fill: theme.muted,
+        stroke: theme.bg, strokeWidth: 3, paintOrder: "stroke", textAnchor: "start",
+      }),
+      data.length > 0 && Plot.tip(data, Plot.pointer({ x: "date", y: "v", title: tipText })),
     ].filter(Boolean),
   });
 }
@@ -132,7 +172,7 @@ function card(s, B, open) {
     badgeTone: "placeholder",
     footerLeft: s.first + "–" + s.last + (s.accel === null ? "" : " · 2026 pace " + fmtX(s.accel)),
     onClick: () => open(s.slug),
-    renderPlot: width => seriesPlot(s, B.bySlug.get(s.slug) || [], B.trendBySlug.get(s.slug) || [], { width, height: 140, compact: true }),
+    renderPlot: width => seriesPlot(s, B.bySlug.get(s.slug) || [], B.trendBySlug.get(s.slug) || [], { width, height: 140, compact: true, now: B.asOf }),
   });
 }
 
@@ -146,30 +186,52 @@ function kindGroups(list, B, open) {
 
 // Dot chart, one small plot per kind sharing the x axis.
 function dotChart(list, kinds, { value, lo, hi, alt, label, log, domain, ref, tickFormat }) {
-  const theme = getPlotTheme();
-  const width = Math.min(1100, (document.querySelector("main")?.clientWidth || 1100) - 40);
-  const parts = kinds.map(({ kind, label: kindLabel }) => {
-    const rows = list.filter(s => s.kind === kind && value(s) !== null);
-    if (!rows.length) return null;
-    const plot = Plot.plot({
-      width, height: 26 + 20 * rows.length, style: plotStyle(), marginLeft: 260, marginRight: 30, marginTop: 4, marginBottom: 22,
-      x: { type: log ? "log" : "linear", domain: typeof domain === "function" ? domain(rows) : domain, clamp: true, grid: true, label: null, tickFormat, ticks: log ? [0.25, 0.5, 1, 2, 4, 8, 16, 32] : undefined },
-      y: { domain: rows.map(s => s.short), label: null },
-      marks: [
-        Plot.ruleX([ref], { stroke: theme.muted }),
-        lo && Plot.ruleY(rows, { y: "short", x1: s => lo(s), x2: s => hi(s), stroke: theme.accent, strokeOpacity: 0.45, strokeWidth: 2 }),
-        Plot.dot(rows, { y: "short", x: value, r: 3.5, fill: s => (s.included ? theme.accent : "white"), stroke: theme.accent }),
-        alt && Plot.dot(rows.filter(s => alt(s) !== null), { y: "short", x: alt, r: 4, symbol: "diamond", fill: "none", stroke: COLOR_2026, strokeWidth: 1.5 }),
-        Plot.tip(rows, Plot.pointerY({ y: "short", x: value, title: s => [s.title,
-          "Pre-2026 trend: " + s.slope.toFixed(1) + rateUnit(s), "During 2026: " + s.slope26.toFixed(1) + rateUnit(s),
-          accelText(s), s.accelAll !== null && "Fitted to every released model: " + fmtX(s.accelAll),
-          "2026 records vs trend: " + fmtPct(s.dev) + " [" + fmtPct(s.lo) + ", " + fmtPct(s.hi) + "]",
-          !s.included && "Fails rule: " + s.fails].filter(Boolean).join("\n") })),
-      ].filter(Boolean),
-    });
-    return el("div", { class: "fe-dot-domain" }, el("div", { class: "facet-group-title" }, kindLabel), plot);
-  }).filter(Boolean);
-  return el("div", { class: "fe-dot-chart" }, el("p", { class: "figure-caption" }, label), ...parts);
+  const wrap = el("div", { class: "fe-dot-chart" });
+  const body = el("div");
+  wrap.append(el("p", { class: "figure-caption" }, label), body);
+
+  let lastW = 0;
+  const render = () => {
+    const theme = getPlotTheme();
+    const width = Math.max(320, Math.min(1100, Math.floor((wrap.clientWidth || document.querySelector("main")?.clientWidth || 1100) - 8)));
+    if (width === lastW && body.childElementCount > 0) return;
+    lastW = width;
+    const marginLeft = Math.min(260, Math.max(130, Math.floor(width * 0.34)));
+    const parts = kinds.map(({ kind, label: kindLabel }) => {
+      const rows = list.filter(s => s.kind === kind && value(s) !== null);
+      if (!rows.length) return null;
+      const plot = Plot.plot({
+        width, height: 26 + 20 * rows.length, style: plotStyle(), marginLeft, marginRight: 24, marginTop: 4, marginBottom: 22,
+        x: { type: log ? "log" : "linear", domain: typeof domain === "function" ? domain(rows) : domain, clamp: true, grid: true, label: null, tickFormat, ticks: log ? [0.25, 0.5, 1, 2, 4, 8, 16, 32] : undefined },
+        y: { domain: rows.map(s => s.short), label: null },
+        marks: [
+          Plot.ruleX([ref], { stroke: theme.muted }),
+          lo && Plot.ruleY(rows, { y: "short", x1: s => lo(s), x2: s => hi(s), stroke: theme.accent, strokeOpacity: 0.45, strokeWidth: 2 }),
+          Plot.dot(rows, { y: "short", x: value, r: 3.5, fill: s => (s.included ? theme.accent : theme.bg), stroke: theme.accent }),
+          alt && Plot.dot(rows.filter(s => alt(s) !== null), { y: "short", x: alt, r: 4, symbol: "diamond", fill: "none", stroke: COLOR_2026, strokeWidth: 1.5 }),
+          Plot.tip(rows, Plot.pointerY({ y: "short", x: value, title: s => [s.title,
+            s.slope !== null && "Pre-2026 trend: " + s.slope.toFixed(1) + rateUnit(s),
+            s.slope26 !== null && "During 2026: " + s.slope26.toFixed(1) + rateUnit(s),
+            accelText(s), s.accelAll !== null && "Fitted to every released model: " + fmtX(s.accelAll),
+            s.dev !== null && "2026 records vs trend: " + fmtPct(s.dev) + " [" + fmtPct(s.lo) + ", " + fmtPct(s.hi) + "]",
+            !s.included && "Fails rule: " + s.fails].filter(Boolean).join("\n") })),
+        ].filter(Boolean),
+      });
+      return el("div", { class: "fe-dot-domain" }, el("div", { class: "facet-group-title" }, kindLabel), plot);
+    }).filter(Boolean);
+    body.replaceChildren(...parts);
+  };
+  requestAnimationFrame(render);
+  let timer = null;
+  const ro = new ResizeObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (document.body.contains(wrap)) render();
+      else ro.disconnect();
+    }, 120);
+  });
+  ro.observe(wrap);
+  return wrap;
 }
 
 function predictionInputs(s) {
@@ -213,7 +275,7 @@ function detail(container, s, B, back) {
     title: s.title, meta: credit, datasetId: ID, primaryFile: "points.csv",
     provenance: { ...predictionInputs(s), outputs: ["points.csv", "series.csv", "trend.csv"] },
     subtitle: "Lower is better. The step line tracks the lowest reported error, including unreleased models (hollow dots). Faint dots are other released models. The dashed line extends the pre-2026 record trend with a grey 95% prediction interval. Red marks 2026.",
-    renderPlot: width => seriesPlot(s, pts, trend, { width, height: 420, compact: false, native: true }),
+    renderPlot: width => seriesPlot(s, pts, trend, { width, height: 420, compact: false, native: true, now: B.asOf }),
   }).element;
   container.replaceChildren(
     el("div", { class: "cb-controls-bar" }, el("button", { class: "cb-domain-link", type: "button", onclick: back }, "← All prediction-error series")),
@@ -224,17 +286,32 @@ function detail(container, s, B, back) {
 
 export async function renderPredictionErrorTab(container, params = {}) {
   const B = await load();
-  const { meta, series, kinds } = B;
+  if (!container.isConnected) return;
+  const { meta, series, kinds, asOf } = B;
   const bySeries = new Map(series.map(s => [s.slug, s]));
-  let slug = bySeries.has(params.series) ? params.series : null;
+  const slug = bySeries.has(params.series) ? params.series : null;
   let view = VIEWS.some(v => v.value === params.view) ? params.view : "overview";
   const host = el("div");
   container.replaceChildren(host);
 
-  const open = s => { slug = s; draw(); window.scrollTo?.(0, 0); };
+  const open = s => {
+    navigate("curve-bending", "prediction-error", {
+      ...(view === "overview" ? {} : { view }),
+      series: s,
+    });
+    window.scrollTo?.(0, 0);
+  };
+  const back = () => {
+    navigate("curve-bending", "prediction-error", view === "overview" ? {} : { view });
+  };
+
+  if (slug) {
+    detail(host, bySeries.get(slug), B, back);
+    return;
+  }
+
   function draw() {
-    replaceParams({ view: view === "overview" ? null : view, series: slug });
-    if (slug) return detail(host, bySeries.get(slug), B, () => { slug = null; draw(); });
+    replaceParams({ view: view === "overview" ? null : view, series: null });
     const controls = el("div", { class: "cb-controls-bar" },
       segmentedControl("View", VIEWS, view, v => { view = v; draw(); }));
     const included = series.filter(s => s.included);
@@ -247,7 +324,7 @@ export async function renderPredictionErrorTab(container, params = {}) {
       el("strong", {}, "Cards: "),
       "each card is one fixed test set. Dots are models at their reported date, scored on that test set and divided by the series’ pre-2026 average (1 = old level, lower is better). ",
       "The step line tracks new lows across all models. Hollow dots indicate unreleased models. The dashed line and grey band extend the pre-2026 trend. ",
-      el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "Red marks 2026."), " Click a card for details.");
+      el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "Red marks 2026."), " Hover for values; click a card for details.");
     let body;
     if (view === "overview") {
       const more = el("details", { class: "fe-excluded" },
@@ -259,7 +336,7 @@ export async function renderPredictionErrorTab(container, params = {}) {
         el("h3", { class: "fe-h" }, `Did the frontier fall faster in 2026? ${included.length} series`),
         dotChart(included, kinds, {
           value: s => s.accel, alt: s => s.accelAll, log: true, domain: [0.25, 40], ref: 1, tickFormat: v => v + "×",
-          label: "Blue dot: fall in the frontier during 2026 (1 January to 16 December), per year, divided by the pre-2026 trend fitted to record-setting models. 1× is the old pace; right of it is faster. Red diamond: the same ratio with both slopes fitted to every released model, shown where the series is one lab’s successive flagship models. A ratio of slopes does not depend on the unknown floor of the loss.",
+          label: `Blue dot: fall in the frontier during 2026 (1 January to ${fmtDayMonth(asOf)}), per year, divided by the pre-2026 trend fitted to record-setting models. 1× is the old pace; right of it is faster. Red diamond: the same ratio with both slopes fitted to every released model, shown where the series is one lab’s successive flagship models. A ratio of slopes does not depend on the unknown floor of the loss.`,
         }),
         dotChart(included, kinds, {
           value: s => s.dev, lo: s => s.lo, hi: s => s.hi, log: false, ref: 0,

@@ -110,18 +110,21 @@ function caseStudy(title, date, result, caveat, sources) {
 export async function renderHistoricalDiscoveriesTab(container, params) {
   const selected = series.find(s => s.key === params?.series);
   const shown = selected ? [selected] : series;
-  const [meta, ...tables] = await Promise.all([
+  const needVolumes = !selected || selected.key === "papyri";
+  const [meta, volumes, ...tables] = await Promise.all([
     getMeta(ID),
+    needVolumes ? loadCsv(ID, "volumes.csv") : Promise.resolve([]),
     ...shown.map(s => loadCsv(ID, s.key + ".csv", r => ({
       ...r, year: Number(r.year), value: Number(r.entries ?? r.cases),
     }))),
   ]);
+  if (!container.isConnected) return;
 
   if (selected) {
     const s = selected;
     const papyri = s.key === "papyri";
     const rows = tables[0];
-    const detail = papyri ? await loadCsv(ID, "volumes.csv") : rows;
+    const detail = papyri ? volumes : rows;
     const zoom = renderZoomFrame({
       title: papyri ? s.title : "Treasure cases in England, Wales and Northern Ireland",
       subtitle: s.caption, datasetId: ID, primaryFile: s.key + ".csv",
@@ -135,6 +138,15 @@ export async function renderHistoricalDiscoveriesTab(container, params) {
     container.append(zoom.element, ledger(papyri, detail));
     return;
   }
+
+  const footerFor = (s, rows) => {
+    const span = `${rows[0].year}–${rows.at(-1).year}`;
+    if (s.key === "papyri") {
+      const total = rows.reduce((sum, r) => sum + r.value, 0);
+      return `${span} · ${number(total)} entries in ${volumes.length} volumes`;
+    }
+    return `${span} · no recent observations`;
+  };
 
   container.append(
     renderInclusionBox({
@@ -151,7 +163,7 @@ export async function renderHistoricalDiscoveriesTab(container, params) {
         subtitle: "Outlined bars are provisional · hover for details · click for sources and tables",
         items: series.map((s, i) => renderFacetCard({
           title: s.title, subtitle: s.subtitle, badge: s.badge, badgeTone: s.key === "treasure" ? "warn" : "live",
-          footerLeft: s.key === "papyri" ? "2000–2026 · 1,159 entries in 23 volumes" : "2012–2016 · no recent observations",
+          footerLeft: footerFor(s, tables[i]),
           onClick: () => navigate("curve-bending", ID, { series: s.key }),
           renderPlot: width => annualPlot(s, tables[i], width, true),
         })),
