@@ -210,6 +210,61 @@ MONTHS = {
 }
 
 
+def pulsars() -> dict[int, int]:
+    counts = Counter()
+    for r in ledger("sci-pulsars", "psr_id"):
+        if not r["disc_year"]:
+            raise ValueError(f"Undated pulsar {r['psr_id']}")
+        counts[int(r["disc_year"])] += 1
+    return dict(counts)
+
+
+def spiders() -> dict[int, int]:
+    html = (SRC / "sci-spiders/wsc-statistics.html").read_text(encoding="utf-8", errors="ignore")
+    pairs = [(int(y), int(c)) for y, c in re.findall(r"\[new Date\((\d{4}),0,1\),\s*(\d+),", html)]
+    if not pairs or len({y for y, _ in pairs}) != len(pairs):
+        raise ValueError("Could not parse unique annual spider counts from wsc-statistics.html")
+    return dict(pairs)
+
+
+def dinosaurs(last: int) -> dict[int, int]:
+    records = rows(SRC / "sci-dinosaurs/pbdb-dinosauria.csv")
+    if len({r["orig_no"] for r in records}) != len(records):
+        raise ValueError("Duplicate PBDB orig_no")
+    seen_accepted = set()
+    counts = Counter()
+    undated = 0
+    for r in records:
+        if r.get("is_extant") == "extant":
+            raise ValueError(f"Unexpected extant taxon in PBDB dinosaur extract: {r['taxon_name']}")
+        if r.get("difference"):
+            # Exclude subjective/objective synonyms and replaced names.
+            continue
+        acc = r["accepted_no"]
+        if acc != r["orig_no"] or acc in seen_accepted:
+            raise ValueError(f"Duplicate or mismatched PBDB accepted_no {acc}")
+        seen_accepted.add(acc)
+        m = re.search(r"\b(1[789]\d{2}|20[012]\d)\b", r.get("taxon_attr", ""))
+        if not m:
+            undated += 1
+            continue
+        yr = int(m.group(1))
+        if yr <= last:
+            counts[yr] += 1
+    if undated > 10:
+        raise ValueError(f"Too many undated PBDB dinosaur species: {undated}")
+    return dict(counts)
+
+
+def pdb_structures() -> dict[int, int]:
+    payload = json.loads((SRC / "sci-pdb-structures/rcsb-pdb-growth.json").read_text(encoding="utf-8"))
+    buckets = payload["facets"][0]["buckets"]
+    counts = {int(b["label"]): int(b["population"]) for b in buckets}
+    if sum(counts.values()) != int(payload["total_count"]):
+        raise ValueError("RCSB PDB histogram sum disagrees with total_count")
+    return counts
+
+
 def reptiles() -> list[tuple[str, int]]:
     html = (SRC / "sci-reptiles/SpeciesStat.html").read_text(encoding="utf-8", errors="ignore")
     headers, totals = None, None
@@ -271,6 +326,15 @@ SERIES = [
         through="2026-08-07", start=START_YEAR,
     ),
     dict(
+        slug="sci-pulsars", title="Radio pulsars discovered: cumulative",
+        subtitle="Distinct pulsars in the ATNF Pulsar Catalogue (CSIRO, v2.9.0), by year of discovery publication",
+        flag="New radio surveys (FAST, MeerKAT, CHIME) drive batch surges; 2026 reflects publications indexed through v2.9.0.",
+        kind="counts", ylabel="Pulsars discovered to date",
+        source_label="ATNF Pulsar Catalogue v2.9.0 (CSIRO), counted by discovery publication year",
+        source_url="https://www.atnf.csiro.au/research/pulsar/psrcat/",
+        through="2026-12-21", start=START_YEAR,
+    ),
+    dict(
         slug="sci-mammals", title="Mammal species described: cumulative",
         subtitle="Species in the Mammal Diversity Database by original name publication year",
         flag="A subspecies later elevated to species rank retains its original date.",
@@ -298,6 +362,24 @@ SERIES = [
         through="2026-11", start=START_YEAR,
     ),
     dict(
+        slug="sci-spiders", title="Spider species described: cumulative",
+        subtitle="Currently valid spider species in the World Spider Catalog (Natural History Museum Bern), by year of original description",
+        flag="Annual statistics table covers completed calendar years through 2025 (v27 lists 54,409 valid species as of Dec 2026).",
+        kind="counts", ylabel="Spider species to date",
+        source_label="World Spider Catalog (Natural History Museum Bern), species described per year",
+        source_url="https://wsc.nmbe.ch/statistics/",
+        through="2025-12-31", start=START_YEAR,
+    ),
+    dict(
+        slug="sci-dinosaurs", title="Fossil dinosaur species described: cumulative",
+        subtitle="Valid extinct non-avian body-fossil dinosaur species in the Paleobiology Database (PBDB), by original description year",
+        flag="Excludes Aves, extant taxa, ichnotaxa and ootaxa; 2 undated records and 1 early-online 2027 paper are omitted.",
+        kind="counts", ylabel="Fossil species to date",
+        source_label="Paleobiology Database (PBDB) REST API v1.2, valid non-avian Dinosauria body-fossil species",
+        source_url="https://paleobiodb.org/",
+        through="2026-12-21", start=START_YEAR,
+    ),
+    dict(
         slug="sci-plants", title="Vascular plant species described: cumulative",
         subtitle="Accepted non-hybrid species in Kew’s checklist, by publication year of the original name",
         flag="A later change of genus does not reset the date. The June snapshot has very few 2026 records.",
@@ -323,6 +405,15 @@ SERIES = [
         source_label="CATH v4.4.0 and Protein Data Bank release dates",
         source_url="https://www.cathdb.info/",
         through="2022-12-31", start=START_YEAR,
+    ),
+    dict(
+        slug="sci-pdb-structures", title="Experimental PDB structures: cumulative",
+        subtitle="Experimentally determined macromolecular structures released in the RCSB Protein Data Bank, by year of initial release",
+        flag="Tracks experimental structures (X-ray, cryo-EM, NMR), excluding computed structure models (AlphaFoldDB/ModelArchive).",
+        kind="counts", ylabel="Experimental structures to date",
+        source_label="RCSB Protein Data Bank, Search API v2 experimental entry release-year histogram",
+        source_url="https://www.rcsb.org/stats/growth/growth-released-structures",
+        through="2026-12-21", start=START_YEAR,
     ),
     dict(
         slug="sci-enzymes", title="Enzyme activities classified: cumulative",
@@ -389,14 +480,22 @@ def build(out_dir: Path) -> None:
             counts = annual_counts(planets + [{"disc_year": "1993", "n": "0"}], "disc_year", "n", 1992, last)
         elif slug == "sci-near-earth-asteroids":
             counts = nea_years()
+        elif slug == "sci-pulsars":
+            counts = pulsars()
         elif slug == "sci-amphibians":
             counts = annual_counts(amphibians, "year_described", "species", s["start"], last)
+        elif slug == "sci-spiders":
+            counts = spiders()
+        elif slug == "sci-dinosaurs":
+            counts = dinosaurs(last)
         elif slug == "sci-plants":
             counts = plants()
         elif slug == "sci-natural-products":
             counts = products(last)
         elif slug == "sci-protein-folds":
             counts = folds()
+        elif slug == "sci-pdb-structures":
+            counts = pdb_structures()
         elif slug == "sci-enzymes":
             counts = enzyme_years(ledger("sci-enzymes", "ec_num"), last)
         elif slug == "sci-fishes":

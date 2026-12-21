@@ -3597,9 +3597,9 @@ async function renderOtherTab(container, params) {
  * ---------------------------------------------------------------------- */
 const SCI_X_MIN = 2000; // shared left edge of every chart on the tab
 const SCI_GROUPS = [
-  { title: "Astronomy & mineralogy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids", "sci-molecules", "sci-minerals"] },
-  { title: "Animal species", slugs: ["sci-mammals", "sci-amphibians", "sci-fishes", "sci-reptiles"] },
-  { title: "Plants, natural products & biochemistry", slugs: ["sci-plants", "sci-natural-products", "sci-protein-folds", "sci-enzymes"] },
+  { title: "Astronomy & mineralogy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids", "sci-pulsars", "sci-molecules", "sci-minerals"] },
+  { title: "Animal species", slugs: ["sci-mammals", "sci-amphibians", "sci-fishes", "sci-spiders", "sci-dinosaurs", "sci-reptiles"] },
+  { title: "Plants, natural products & biochemistry", slugs: ["sci-plants", "sci-natural-products", "sci-protein-folds", "sci-pdb-structures", "sci-enzymes"] },
 ];
 
 function scienceCard(sci, slug, isFlow) {

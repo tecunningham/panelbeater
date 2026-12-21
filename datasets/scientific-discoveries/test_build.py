@@ -28,12 +28,15 @@ class DiscoveryTests(unittest.TestCase):
         for slug, total, added in [
             ("sci-exoplanets", 6488, 399),
             ("sci-near-earth-asteroids", 43697, 2826),
+            ("sci-pulsars", 4502, 94),
             ("sci-mammals", 6904, 27),
             ("sci-amphibians", 2900, 165),
+            ("sci-dinosaurs", 1796, 30),
             ("sci-molecules", 345, 8),
             ("sci-minerals", 2265, 31),
             ("sci-plants", 358058, 29),
             ("sci-fishes", 37804, 325),
+            ("sci-pdb-structures", 264843, 17624),
             ("sci-enzymes", 6972, 33),
         ]:
             with self.subTest(slug=slug):
@@ -65,6 +68,7 @@ class DiscoveryTests(unittest.TestCase):
         for slug, last, total, additions in [
             ("sci-natural-products", 2022, 36344, 1516),
             ("sci-protein-folds", 2022, 1467, 0),
+            ("sci-spiders", 2025, 53614, 1137),
         ]:
             with self.subTest(slug=slug):
                 points = self.points[slug]

@@ -2,14 +2,14 @@
   "id": "scientific-discoveries",
   "title": "Scientific discoveries in astronomy, mineralogy, chemistry and biology",
   "short_title": "Scientific discoveries",
-  "metric": "Cumulative catalogue counts of astronomical objects, mineral and biological species, molecules, protein topologies and enzyme classifications.",
+  "metric": "Cumulative catalogue counts of astronomical objects, mineral, extant and fossil biological species, molecules, macromolecular structures, protein topologies and enzyme classifications.",
   "unit": "count (cumulative)",
   "cadence": "annual",
-  "coverage": "2000–2026. Microbial natural products and protein folds end in 2022. Amphibians and reptiles begin in 2008.",
+  "coverage": "2000–2026. Microbial natural products and protein folds end in 2022; spiders end at completed year 2025. Amphibians and reptiles begin in 2008.",
   "as_of": "2026-12-21",
-  "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database; Brett A. McGuire, astromol; IMA via RRUFF; Eschmeyer’s Catalog of Fishes, Kew WCVP, Natural Products Atlas, CATH and PDB, IUBMB",
+  "source_name": "NASA Exoplanet Archive; NASA JPL SBDB; ATNF Pulsar Catalogue; Brett A. McGuire, astromol; IMA via RRUFF; Mammal Diversity Database; AmphibiaWeb; Eschmeyer’s Catalog of Fishes; World Spider Catalog; Paleobiology Database; The Reptile Database; Kew WCVP; Natural Products Atlas; CATH; RCSB PDB; IUBMB ExplorEnz",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/scientific-discoveries/sources",
-  "sources_note": "Twelve series. Open a chart to inspect its sources, archive, processing steps and coverage.",
+  "sources_note": "Sixteen series across physical sciences, animal taxonomy, and plants/biochemistry. Open a chart to inspect its sources, archive, processing steps and coverage.",
   "series_sources": {
     "Confirmed exoplanets: cumulative": [
       {
@@ -35,6 +35,12 @@
         "url": "https://github.com/DemoninCG/minerals/blob/4ba08b2486320b59c8ccf19c30bb4369ef2d9386/IMA_data.csv"
       }
     ],
+    "Radio pulsars discovered: cumulative": [
+      {
+        "name": "ATNF Pulsar Catalogue v2.9.0 (CSIRO), counted by discovery publication year",
+        "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/"
+      }
+    ],
     "Mammal species described: cumulative": [
       {
         "name": "Mammal Diversity Database (American Society of Mammalogists), species counted by authoritySpeciesYear",
@@ -51,6 +57,18 @@
       {
         "name": "Fricke, Eschmeyer & Van der Laan, Catalog of Fishes via Mattia Ghilardi’s ECoFarchive",
         "url": "https://github.com/mattiaghilardi/ECoFarchive/tree/625341f587a8b7dfd2e185a73fcd34fbe644b7c3"
+      }
+    ],
+    "Spider species described: cumulative": [
+      {
+        "name": "World Spider Catalog (Natural History Museum Bern), species described per year",
+        "url": "https://wsc.nmbe.ch/statistics/"
+      }
+    ],
+    "Fossil dinosaur species described: cumulative": [
+      {
+        "name": "Paleobiology Database (PBDB) REST API v1.2, valid non-avian Dinosauria body-fossil species",
+        "url": "https://paleobiodb.org/"
       }
     ],
     "Reptile species recognised": [
@@ -77,6 +95,12 @@
         "url": "https://www.cathdb.info/"
       }
     ],
+    "Experimental PDB structures: cumulative": [
+      {
+        "name": "RCSB Protein Data Bank, Search API v2 experimental entry release-year histogram",
+        "url": "https://www.rcsb.org/stats/growth/growth-released-structures"
+      }
+    ],
     "Enzyme activities classified: cumulative": [
       {
         "name": "IUBMB Enzyme Nomenclature via ExplorEnz (daily XML dump)",
@@ -84,22 +108,21 @@
       }
     ]
   },
-  "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606). International Mineralogical Association, RRUFF IMA list via DemoninCG, 4ba08b2. Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds), Catalog of Fishes, November 2026 via Ghilardi, M., ECoFarchive, 625341f. Govaerts (ed.), Kew WCVP v16, 4 June 2026, doi:10.34885/nswv-8994. Natural Products Atlas, September 2024. CATH v4.4.0 with PDB releases via Chronowska, Stam and Wood. IUBMB Enzyme Nomenclature via ExplorEnz (21 December 2026).",
-  "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE). ECoFarchive © 2024 Mattia Ghilardi, MIT (see sci-fishes/LICENSE.md). Credit IMA and RRUFF for mineral data. No separate mineral data licence identified. Reduced bibliographic and classification data credited in SOURCES.md. Original catalogue terms apply (Natural Products Atlas 2024_09 is CC BY-NC 4.0; ExplorEnz data © IUBMB, freely available with acknowledgement).",
-  "method": "The build sums annual tables for planets and amphibians, and groups verbatim JPL SBDB JSON records by first_obs year for near-Earth asteroids. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Fish use distinct valid species names by authority year. Minerals use the first year recorded for approved species, including those pending full publication and excluding revised or questionable entries. Mineral additions begin at zero before 2000 and amphibian descriptions before 2008. Other annual totals include earlier records. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are parsed from verbatim SpeciesStat.html release snapshots plotted at mid-month. Plants use original-name links and parse nominal-vs-actual publication dates. Microbial structures use the earliest citation per full InChIKey. Folds use the earliest PDB release matched to each CATH topology. Enzymes count each currently active IUBMB EC number once by its original creation year from the ExplorEnz XML dump (excluding deleted and transferred aliases).",
+  "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Manchester, R. N. et al. (2005), ATNF Pulsar Catalogue v2.9.0 (CSIRO), AJ 129:1993; McGuire, B. A., astromol, revision 9e6e046; IMA/RRUFF via DemoninCG, 4ba08b2; Mammal Diversity Database (2026); AmphibiaWeb (2026); Fricke, Eschmeyer & Van der Laan, Catalog of Fishes (Nov 2026) via ECoFarchive; World Spider Catalog (2026), Natural History Museum Bern, doi:10.24436/2; Paleobiology Database (2026), PBDB API v1.2; Uetz, P. et al. (2026), The Reptile Database; Govaerts (ed.), Kew WCVP v16 (4 June 2026), doi:10.34885/nswv-8994; Natural Products Atlas (Sept 2024); CATH v4.4.0; RCSB Protein Data Bank (2026), Berman et al., Nucleic Acids Res 28:235; IUBMB Enzyme Nomenclature via ExplorEnz (21 Dec 2026).",
+  "license": "Counts of public catalogue records. NASA and RCSB PDB (CC0 1.0) are public data; ATNF Pulsar Catalogue, World Spider Catalog (CC BY 4.0), Paleobiology Database (CC BY 4.0), AmphibiaWeb and Reptile Database reproduced with credit. Mammal Diversity Database, astromol and ECoFarchive are MIT-licensed. Natural Products Atlas 2024_09 is CC BY-NC 4.0; ExplorEnz data © IUBMB, freely available with acknowledgement.",
+  "method": "The build sums annual tables for planets and amphibians, and groups verbatim JPL SBDB JSON records by first_obs year for near-Earth asteroids. Radio pulsars come from a reduced ledger extracted from ATNF psrcat_pkg.tar.gz replicating ATNF's discovery-year rule (4,502 pulsars). It groups mammal records by original name publication year and counts each accepted molecule once by its first secure ISM/CSM detection. Fish use distinct valid species names by authority year; spiders parse the verbatim World Spider Catalog annual valid-species chart (1757–2025); fossil dinosaurs filter verbatim PBDB CSV to valid extinct non-avian body-fossil Dinosauria species (excluding Aves, extant taxa, ichnotaxa and ootaxa). Minerals use the first year recorded for approved species since 2000. Reptile totals are parsed from verbatim SpeciesStat.html release snapshots. Plants use original-name links and parse nominal-vs-actual publication dates. Microbial structures use the earliest citation per full InChIKey. Protein folds use the earliest PDB release matched to each CATH topology. Experimental PDB structures parse the verbatim RCSB Search API v2 release-year histogram (1976–2026, excluding computed structure models). Enzymes count each currently active IUBMB EC number once by its original creation year from ExplorEnz.",
   "limitations": [
     "Recent years may be incomplete or revised. Each catalogue covers a different fraction of 2026.",
-    "Exoplanet counts are dominated by batch validations of Kepler candidates in 2014 and 2016.",
+    "Exoplanet counts are dominated by batch validations of Kepler candidates in 2014 and 2016; radio pulsar counts exhibit survey-driven surges from FAST, MeerKAT and CHIME.",
     "Near-Earth asteroids are dated by first observation in the orbit fit, not by announced discovery date, and follow survey telescope capacity. Two undated entries are excluded from the dated total.",
     "The reptile series counts recognised species, which taxonomic splits and merges move without a new find.",
-    "The amphibian table is a manual transcription without an archived raw response (exoplanets, near-Earth asteroids and reptiles are archived verbatim).",
-    "Mammals are dated by original name publication, including names later elevated from subspecies.",
+    "The amphibian table is a manual transcription without an archived raw response (exoplanets, near-Earth asteroids, reptiles, spiders, fossil dinosaurs and PDB structures are archived verbatim).",
+    "Mammals, fishes, spiders and fossil dinosaurs reflect currently valid taxonomy, so later synonymies or elevations can revise earlier years; WSC's annual statistics table ends at completed year 2025, and PBDB omits 2 undated dinosaur records and 1 early-online 2027 paper.",
     "The pre-release astromol census excludes tentative detections and isotopic variants. Telescope surveys and laboratory measurements affect the rate.",
     "The RRUFF year can precede a full mineral description. The August 2026 archive date only bounds coverage.",
-    "The November fish catalogue reflects surviving species names. A synonym or late addition can change historical counts.",
     "The June plant snapshot has sparse coverage of 2026. Revisions can change original-name links.",
     "Atlas references can describe previously known molecules isolated from microbes for the first time.",
-    "Missing PDB dates and delayed CATH classification affect first matches. The catalogue has no new matched topologies after 2014.",
+    "Missing PDB dates and delayed CATH classification affect first fold matches (no new matched topologies after 2014). Experimental PDB structures reflect experimental breakthroughs (especially cryo-EM) and exclude computed models.",
     "EC numbers date IUBMB committee recognition of an enzymatic activity, which can lag experiments; transferred EC numbers retain their original creation year."
   ],
   "dashboards": [
@@ -150,8 +173,8 @@
   },
   "description": [
     "A steeper cumulative curve means more records per year. Use the yearly view to see whether a change lasts beyond a single batch of discoveries.",
-    "The physical sciences series cover planets, asteroids, molecules and mineral species. The animal series track mammal, amphibian and fish descriptions. Reptile releases provide context because taxonomic revisions also move their totals.",
-    "The life sciences group also covers vascular plants and three historical comparisons. Blank years beyond a cutoff have no observations.",
+    "The physical sciences group covers exoplanets, near-Earth asteroids, radio pulsars, interstellar molecules and mineral species. The animal group tracks mammal, amphibian, fish, spider and fossil non-avian dinosaur descriptions, with reptile releases for taxonomic-revision context.",
+    "The plants and biochemistry group covers vascular plants, experimental PDB structures, enzyme classifications, and two historical comparisons (microbial natural products and CATH protein folds). Blank years beyond a cutoff have no observations.",
     "The catalogues do not identify AI contributions. Survey coverage, instrumentation, publication delays and changes in classification can all move these curves."
   ],
   "source_quotes": [
@@ -172,6 +195,20 @@
       "source": "Brett A. McGuire, astromol",
       "location": "README, refactor branch, 7 October 2026",
       "url": "https://github.com/bmcguir2/astromol/blob/9e6e0466cbb091b47b5dcff298945666447f885d/README.md"
+    },
+    {
+      "quote": "Number of currently valid species described per year",
+      "source": "World Spider Catalog",
+      "location": "Statistics page heading, retrieved 2026-12-21",
+      "url": "https://wsc.nmbe.ch/statistics/",
+      "archived_file": "sources/sci-spiders/wsc-statistics.html"
+    },
+    {
+      "quote": "\"total_count\": 264843",
+      "source": "RCSB Protein Data Bank",
+      "location": "Search API v2 experimental entry release-year histogram, retrieved 2026-12-21",
+      "url": "https://www.rcsb.org/stats/growth/growth-released-structures",
+      "archived_file": "sources/sci-pdb-structures/rcsb-pdb-growth.json"
     }
   ]
 }

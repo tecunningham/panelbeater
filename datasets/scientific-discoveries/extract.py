@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import io
 import re
+import tarfile
 import tempfile
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -29,6 +30,9 @@ INPUTS = {
     "enzymes": (
         "https://www.enzyme-database.org/downloads/enzyme-data.xml.gz",
         "499f01b221a46b90a03144e5141e2cca8fa4a81bf215ebdb69923ecf05046af8"),
+    "pulsars": (
+        "https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz",
+        "55daa29f71f344c8de4064969b5812d6cb3a9b851efae0bef004ac9d5f6740c0"),
 }
 
 
@@ -123,11 +127,66 @@ def enzymes():
     yield from rows
 
 
+def _atnf_ref_year(ref: str) -> int | None:
+    digits = [i for i, ch in enumerate(ref) if ch.isdigit()]
+    if digits and digits[-1] >= 1 and ref[digits[-1] - 1].isdigit():
+        dd = int(ref[digits[-1] - 1 : digits[-1] + 1])
+        return 1900 + dd if dd > 65 else 2000 + dd
+    return None
+
+
+def pulsars():
+    with tarfile.open(fileobj=io.BytesIO(fetch("pulsars")), mode="r:gz") as tf:
+        db_txt = tf.extractfile("psrcat_tar/psrcat.db").read().decode("utf-8", errors="replace")
+    rows = []
+    for b in db_txt.split("@---")[1:]:
+        m_j = re.search(r"(?m)^PSRJ[ \t]+(\S+)(?:[ \t]+(\S+))?", b)
+        m_b = re.search(r"(?m)^PSRB[ \t]+(\S+)(?:[ \t]+(\S+))?", b)
+        if not m_j and not m_b:
+            continue
+        psrj = m_j.group(1) if m_j else ""
+        psrb = m_b.group(1) if m_b else ""
+        ref, y = "", None
+        for m in (m_j, m_b):
+            if m and m.group(2):
+                yr = _atnf_ref_year(m.group(2))
+                if yr:
+                    ref, y = m.group(2), yr
+                    break
+        if not y:
+            cands = []
+            for line in b.splitlines():
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split()
+                if len(parts) >= 3:
+                    yr = _atnf_ref_year(parts[-1])
+                    if yr:
+                        cands.append((yr, parts[-1]))
+            if cands:
+                y, ref = min(cands)
+        rows.append((psrj or psrb, psrb, ref, str(y) if y else ""))
+    rows.sort(key=lambda r: r[0])
+    yield "psr_id", "psrb", "disc_ref", "disc_year"
+    yield from rows
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--only", nargs="*", help="Limit extraction/check to specific ledger keys")
     args = parser.parse_args()
-    for key, extract in [("natural-products", products), ("protein-folds", folds), ("plants", plants), ("enzymes", enzymes)]:
+    all_extracts = [
+        ("natural-products", products),
+        ("protein-folds", folds),
+        ("plants", plants),
+        ("enzymes", enzymes),
+        ("pulsars", pulsars),
+    ]
+    selected = set(args.only) if args.only else None
+    for key, extract in all_extracts:
+        if selected and key not in selected:
+            continue
         target = SRC / ("sci-" + key) / "ledger.csv.gz"
         buffer = io.StringIO()
         csv.writer(buffer, lineterminator="\n").writerows(extract())

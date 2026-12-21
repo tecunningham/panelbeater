@@ -166,6 +166,53 @@
       ],
       "extract_script": "extract.py",
       "notes": "Reduced EC history ledger (8,343 rows; 6,972 active EC numbers) extracted from the daily ExplorEnz XML dump. Run extract.py --check to verify against pinned upstream bytes."
+    },
+    {
+      "filename": "sci-pulsars/ledger.csv.gz",
+      "retrieved_at": "2026-12-21T16:45:29Z",
+      "sha256": "b5a00903f422bb878e649de66fe974fb84df945772a6394f901bcc30a8ad42a7",
+      "bytes": 28700,
+      "pull_status": "success",
+      "content_type": "application/gzip",
+      "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz",
+      "originals": [
+        {
+          "url": "https://www.atnf.csiro.au/research/pulsar/psrcat/downloads/psrcat_pkg.tar.gz",
+          "sha256": "55daa29f71f344c8de4064969b5812d6cb3a9b851efae0bef004ac9d5f6740c0"
+        }
+      ],
+      "extract_script": "extract.py",
+      "notes": "Reduced pulsar discovery-year ledger (4,502 pulsars, 1968–2026) extracted from ATNF Pulsar Catalogue v2.9.0 tarball (psrcat_pkg.tar.gz). Run extract.py --check --only pulsars to verify against pinned upstream bytes."
+    },
+    {
+      "filename": "sci-spiders/wsc-statistics.html",
+      "retrieved_at": "2026-12-21T16:45:29Z",
+      "sha256": "6f0140933fc0f254813cce83917deb920985aeeac67e8a76dcad2686ad91804b",
+      "bytes": 23530,
+      "pull_status": "success",
+      "content_type": "text/html",
+      "url": "https://wsc.nmbe.ch/statistics/",
+      "notes": "Verbatim World Spider Catalog statistics page containing the annual valid-species-described table (1757–2025, 53,614 species)."
+    },
+    {
+      "filename": "sci-dinosaurs/pbdb-dinosauria.csv",
+      "retrieved_at": "2026-12-21T16:51:35Z",
+      "sha256": "e17986cfef690677b95029d63789951ce6bcc20272b06819457916cf118fc77a",
+      "bytes": 327996,
+      "pull_status": "success",
+      "content_type": "text/csv",
+      "url": "https://paleobiodb.org/data1.2/taxa/list.csv?base_name=Dinosauria%5EAves&pres=regular&rank=species&taxon_status=valid&extant=no&show=attr",
+      "notes": "Verbatim Paleobiology Database REST API v1.2 CSV of valid extinct non-avian body-fossil Dinosauria species (2,049 records; 250 synonyms excluded -> 1,799 accepted, 1,796 dated through 2026)."
+    },
+    {
+      "filename": "sci-pdb-structures/rcsb-pdb-growth.json",
+      "retrieved_at": "2026-12-21T16:51:35Z",
+      "sha256": "e25612f65e48a886ef6e5458f2e7f86e594081cf4a769b1b77c37435f2bf8159",
+      "bytes": 3168,
+      "pull_status": "success",
+      "content_type": "application/json",
+      "url": "https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_accession_info.initial_release_date%22%2C%22operator%22%3A%22exists%22%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22paginate%22%3A%7B%22start%22%3A0%2C%22rows%22%3A0%7D%2C%22facets%22%3A%5B%7B%22name%22%3A%22release_year%22%2C%22aggregation_type%22%3A%22date_histogram%22%2C%22attribute%22%3A%22rcsb_accession_info.initial_release_date%22%2C%22interval%22%3A%22year%22%2C%22min_interval_population%22%3A1%7D%5D%7D%7D",
+      "notes": "Verbatim RCSB Protein Data Bank Search API v2 release-year histogram of experimental PDB entries (1976–2026-12-21, 264,843 structures)."
     }
   ]
 }
