@@ -27,13 +27,14 @@ class DiscoveryTests(unittest.TestCase):
         # Values from the pinned ledgers, including the dated subset of the JPL query.
         for slug, total, added in [
             ("sci-exoplanets", 6488, 399),
-            ("sci-near-earth-asteroids", 43451, 2790),
+            ("sci-near-earth-asteroids", 43697, 2826),
             ("sci-mammals", 6904, 27),
             ("sci-amphibians", 2900, 165),
             ("sci-molecules", 345, 8),
             ("sci-minerals", 2265, 31),
-            ("sci-plants", 357621, 29),
+            ("sci-plants", 358058, 29),
             ("sci-fishes", 37804, 325),
+            ("sci-enzymes", 6972, 33),
         ]:
             with self.subTest(slug=slug):
                 rows = self.points[slug]
@@ -52,14 +53,17 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(original_id(8, {8: 7, 7: 1}), 1)
         self.assertIsNone(original_id(8, {8: 7, 7: 8}))
         self.assertEqual(build.plant_year("(1988 publ. 1989)"), 1989)
+        self.assertEqual(build.plant_year("(2008-2009 publ. 2013)"), 2013)
+        self.assertEqual(build.plant_year("(2022 publ 2023)"), 2023)
+        self.assertEqual(build.plant_year("(15 Sept. 1896)"), 1896)
         self.assertIsNone(build.plant_year("(1988–1989)"))
+        self.assertIsNone(build.plant_year("(1806-1812)"))
         self.assertEqual(build.plant_year("(2018)"), 2018)
         self.assertEqual(build.plants()[2018], 2358)
 
     def test_historical_cutoffs(self):
         for slug, last, total, additions in [
             ("sci-natural-products", 2022, 36344, 1516),
-            ("sci-enzymes", 2016, 6834, 174),
             ("sci-protein-folds", 2022, 1467, 0),
         ]:
             with self.subTest(slug=slug):
@@ -73,11 +77,18 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(max(build.folds()), 2014)
 
     def test_activity_numbers_are_counted_once(self):
-        events = ["EC 1.1.1.1 created 1961"] * 2 + [
-            "EC 1.1.1.1 modified 1976", "EC 1.1.1.1 deleted 2008", "EC 1.1.1.2 created 2017"]
-        self.assertEqual(build.enzyme_years(events, 2016), {1961: 1})
+        records = [
+            {"ec_num": "1.1.1.1", "action": "created", "created_year": "1961"},
+            {"ec_num": "1.1.1.1", "action": "created", "created_year": "1961"},
+            {"ec_num": "1.1.1.2", "action": "deleted", "created_year": "1976"},
+            {"ec_num": "1.1.1.3", "action": "transferred", "created_year": "1980"},
+            {"ec_num": "7.1.1.9", "action": "created", "created_year": "1961"},
+            {"ec_num": "1.1.1.4", "action": "created", "created_year": "2026"},
+        ]
+        self.assertEqual(build.enzyme_years(records, 2025), {1961: 2})
+        self.assertEqual(build.enzyme_years(records, 2026), {1961: 2, 2026: 1})
         with self.assertRaises(ValueError):
-            build.enzyme_years(events + ["EC 1.1.1.1 created 1963"], 2016)
+            build.enzyme_years(records + [{"ec_num": "1.1.1.1", "action": "created", "created_year": "1963"}], 2026)
 
     def test_fish_synonyms_duplicates_and_conflicting_dates(self):
         record = {"species": "Tetrosomus reipublicae", "author": "Whitley 1930", "status": "Validation"}
@@ -97,6 +108,7 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(counts[2021], 91)  # Includes Pomite, dated 02021 in RRUFF.
         self.assertEqual((counts[2025], pending[2025]), (88, 71))
         self.assertEqual(sum(pending.values()), 290)
+        self.assertIn("part year: 31 so far, data through 2026-08-07", self.points["sci-minerals"][-1]["note"])
         self.assertIn("28 of 31", self.points["sci-minerals"][-1]["note"])
 
     def test_release_snapshots_are_not_interpolated(self):
