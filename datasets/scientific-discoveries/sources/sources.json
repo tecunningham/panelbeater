@@ -4,20 +4,20 @@
     {
       "filename": "sci-exoplanets/exoplanets-by-discovery-year.csv",
       "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+disc_year,count(*)+as+n+from+pscomppars+group+by+disc_year+order+by+disc_year&format=csv",
-      "retrieved_at": "2026-12-18T00:00:00Z",
-      "sha256": "cfaaff077ff4853397e80825a934c5ac531f16fb9229c6865c5f4f18ab0c87cf",
-      "bytes": 301,
+      "retrieved_at": "2026-12-21T16:29:00Z",
+      "sha256": "41eaed1da922310710ed2c18c0ee801ff57c650efdb9fadad2947c8318ceae57",
+      "bytes": 295,
       "content_type": "text/csv",
-      "notes": "Transcribed from the TAP response read through a web fetch service on 2026-12-18 (raw bytes not archived); rows sum to the archive's published total of 6,488. Not a verbatim upstream file, so an online hash comparison will differ. See sci-exoplanets/NOTES.md."
+      "notes": "Verbatim NASA Exoplanet Archive TAP response (pscomppars grouped by disc_year); rows sum to 6,488."
     },
     {
-      "filename": "sci-near-earth-asteroids/nea-by-first-observation-year.csv",
-      "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
-      "retrieved_at": "2026-12-18T00:00:00Z",
-      "sha256": "ca6f7593d0be2cf0d4228b3401d88b0b3f842cb8b7fbc9a6baf82beee2fbf755",
-      "bytes": 343,
-      "content_type": "text/csv",
-      "notes": "One SBDB Query API count per first-observation year, read through a web fetch service on 2026-12-18 and typed in (raw replies not archived); rows sum to 43,451 against an unfiltered count of 43,452. Not a verbatim upstream file. See sci-near-earth-asteroids/NOTES.md."
+      "filename": "sci-near-earth-asteroids/jpl-neo-first-obs.json",
+      "url": "https://ssd-api.jpl.nasa.gov/sbdb_query.api?sb-group=neo&fields=first_obs",
+      "retrieved_at": "2026-12-21T16:29:00Z",
+      "sha256": "db55b53a0f793f5b95976911c004ca8b6dc3007b796d0c52e5d5a7369bb325ac",
+      "bytes": 655603,
+      "content_type": "application/json",
+      "notes": "Verbatim NASA JPL SBDB Query API response for all NEOs (count=43,699; 43,697 dated, 2 null first_obs)."
     },
     {
       "filename": "sci-mammals/mdd-species-years.csv",
@@ -39,13 +39,13 @@
       "notes": "Table 'Newly Described Species By Year' transcribed on 2026-12-18 from two matching reads through a web fetch service (raw page not archived). Not a verbatim upstream file."
     },
     {
-      "filename": "sci-reptiles/reptile-database-species-numbers.csv",
+      "filename": "sci-reptiles/SpeciesStat.html",
       "url": "https://www.reptile-database.com/db-info/SpeciesStat.html",
-      "retrieved_at": "2026-12-18T00:00:00Z",
-      "sha256": "97e16ea7be9e58d25ed099d7c4f24ad503a3bea1934386a7f46f51ab9b04b52f",
-      "bytes": 216,
-      "content_type": "text/csv",
-      "notes": "Total-species column of the releases table transcribed on 2026-12-18 from two matching reads through a web fetch service (raw page not archived). Not a verbatim upstream file."
+      "retrieved_at": "2026-12-21T16:29:00Z",
+      "sha256": "b1726224d61f1cd1cee54f570118cb79a29a0c0c78488760d0a42fa3847ba96a",
+      "bytes": 11441,
+      "content_type": "text/html",
+      "notes": "Verbatim SpeciesStat.html page from The Reptile Database covering 14 releases (Feb 2008 to Oct 2026)."
     },
     {
       "filename": "sci-molecules/molecules.json",
@@ -151,13 +151,21 @@
       "notes": "Reduced event ledger. Run extract.py --check to verify against all pinned upstream bytes. An online comparison of raw files to the extract will differ."
     },
     {
-      "filename": "sci-enzymes/events.csv",
-      "retrieved_at": "2026-12-21T15:05:05Z",
-      "sha256": "68ee2be628cdabb86408a83a641df19192df996e7cc600686a84286438259ed2",
-      "bytes": 257235,
+      "filename": "sci-enzymes/ledger.csv.gz",
+      "retrieved_at": "2026-12-21T16:29:00Z",
+      "sha256": "d785fa314ec10a8d1a75bc691018e0562cae55740949cddef3f002c4ac1ad3a2",
+      "bytes": 47735,
       "pull_status": "success",
-      "content_type": "text/csv",
-      "url": "https://raw.githubusercontent.com/VictorHiroshi/enzymes-in-crisis/a2401b87557f05dffffa1d9fea697b02ace6b5ac/data/events.csv"
+      "content_type": "application/gzip",
+      "url": "https://www.enzyme-database.org/downloads/enzyme-data.xml.gz",
+      "originals": [
+        {
+          "url": "https://www.enzyme-database.org/downloads/enzyme-data.xml.gz",
+          "sha256": "499f01b221a46b90a03144e5141e2cca8fa4a81bf215ebdb69923ecf05046af8"
+        }
+      ],
+      "extract_script": "extract.py",
+      "notes": "Reduced EC history ledger (8,343 rows; 6,972 active EC numbers) extracted from the daily ExplorEnz XML dump. Run extract.py --check to verify against pinned upstream bytes."
     }
   ]
 }

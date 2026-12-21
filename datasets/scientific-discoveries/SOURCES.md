@@ -25,22 +25,20 @@ paper. These totals alone cannot identify an effect of AI.
 
 | Catalogue | Event | Snapshot check |
 |---|---|---|
-| [NASA exoplanets](sources/sci-exoplanets/NOTES.md) | Discovery year of a currently confirmed planet | Annual transcription sums to 6,488. Kepler batches account for large jumps in 2014 and 2016. |
-| [JPL near-Earth asteroids](sources/sci-near-earth-asteroids/NOTES.md) | Earliest observation used in the orbit fit | Dated rows sum to 43,451. The original unfiltered query returned 43,452. Leave the unmatched object unassigned. Prefer a future cross-check against CNEOS discovery dates. |
+| [NASA exoplanets](sources/sci-exoplanets/NOTES.md) | Discovery year of a currently confirmed planet | Verbatim TAP CSV sums to 6,488 through 2026-12-21. Kepler batches account for large jumps in 2014 and 2016. |
+| [JPL near-Earth asteroids](sources/sci-near-earth-asteroids/NOTES.md) | Earliest observation used in the orbit fit | Verbatim SBDB JSON (43,699 total; 43,697 dated, 2 null `first_obs`, 2,826 in 2026 through 2026-12-21). |
 | [McGuire molecule census](sources/sci-molecules/NOTES.md) | First secure detection in interstellar or circumstellar gas | 345 distinct molecules. All five historical totals match the publisher's regression data. |
 | [IMA minerals](sources/sci-minerals/NOTES.md) | First listed year of an approved mineral species since 2000 | 2,265 qualifying IDs. Includes 290 pending full publication. Excludes revised and questionable entries. |
 | [Mammal Diversity Database](sources/sci-mammals/NOTES.md) | First publication of the name of a species recognised today | Pinned original reproduced the 6,904-row extract byte for byte. A taxonomic promotion can count in an earlier year. |
 | [AmphibiaWeb](sources/sci-amphibians/NOTES.md) | Description year | 2,900 descriptions since 2008. No inference about earlier totals. |
 | [Eschmeyer’s Catalog of Fishes](sources/sci-fishes/NOTES.md) | Original description year of a currently accepted species | 37,805 valid records yield 37,804 distinct names. The 2025 count grew from 321 to 405 between November releases. |
-| [Vascular plants](sources/sci-plants/NOTES.md) | Original name publication for an accepted non-hybrid species | 357,621 dated species after following original-name links. The June 2026 snapshot includes 29 from 2026. |
+| [Vascular plants](sources/sci-plants/NOTES.md) | Original name publication for an accepted non-hybrid species | 358,058 dated species after following original-name links and parsing nominal-vs-actual publication dates. The June 2026 snapshot includes 29 from 2026. |
 | [Microbial natural products](sources/sci-natural-products/NOTES.md) | Earliest microbial reference per distinct structure | 36,344 through 2022. Subsequent reference years are sparsely indexed. |
 | [Protein folds](sources/sci-protein-folds/NOTES.md) | Earliest matched PDB release per CATH topology | 1,467 topologies have dates. No new matches after 2014 in the fixed classification through 2022. |
-| [Enzyme classifications](sources/sci-enzymes/NOTES.md) | First creation of a full EC number | 6,834 through 2016. Recognition can lag experimental work. |
-| [Reptile Database](sources/sci-reptiles/NOTES.md) | Recognised species at each release | Context only. Fourteen irregular snapshots include splits and mergers. No annual differences. |
+| [Enzyme classifications](sources/sci-enzymes/NOTES.md) | Original creation year of a currently active IUBMB EC number | 6,972 active EC numbers through 2026-12-21 (33 in 2026) from ExplorEnz daily XML; deleted and transferred aliases excluded to avoid double-counting. |
+| [Reptile Database](sources/sci-reptiles/NOTES.md) | Recognised species at each release | Context only. Fourteen irregular snapshots parsed from verbatim `SpeciesStat.html` (include splits and mergers; no annual differences). |
 
-The NASA, JPL, amphibian and reptile inputs are transcriptions. Offline checks
-verify the archived tables and transformations. They cannot confirm the original
-responses. The mammal extract differs from the full upstream CSV by design.
+Only the amphibian input remains a transcription; exoplanets, near-Earth asteroids and reptiles are archived verbatim. The mammal, plant, natural-product, protein-fold and enzyme extracts differ from the full upstream archives by design (`extract.py --check` verifies them against pinned upstream SHA-256 hashes).
 
 From the repository root, install the audit dependencies and run
 

@@ -10803,7 +10803,7 @@
       "metric": "Cumulative catalogue counts of astronomical objects, mineral and biological species, molecules, protein topologies and enzyme classifications.",
       "unit": "count (cumulative)",
       "cadence": "annual",
-      "coverage": "2000–2026. Microbial natural products and protein folds end in 2022, enzyme classifications in 2016. Amphibians and reptiles begin in 2008.",
+      "coverage": "2000–2026. Microbial natural products and protein folds end in 2022. Amphibians and reptiles begin in 2008.",
       "as_of": "2026-12-21",
       "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database; Brett A. McGuire, astromol; IMA via RRUFF; Eschmeyer’s Catalog of Fishes, Kew WCVP, Natural Products Atlas, CATH and PDB, IUBMB",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/scientific-discoveries/sources",
@@ -10877,20 +10877,20 @@
         ],
         "Enzyme activities classified: cumulative": [
           {
-            "name": "IUBMB Enzyme Nomenclature, archived EC histories",
-            "url": "https://iubmb.qmul.ac.uk/enzyme/"
+            "name": "IUBMB Enzyme Nomenclature via ExplorEnz (daily XML dump)",
+            "url": "https://www.enzyme-database.org/downloads.php"
           }
         ]
       },
-      "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606). International Mineralogical Association, RRUFF IMA list via DemoninCG, 4ba08b2. Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds), Catalog of Fishes, November 2026 via Ghilardi, M., ECoFarchive, 625341f. Govaerts (ed.), Kew WCVP v16, 4 June 2026, doi:10.34885/nswv-8994. Natural Products Atlas, September 2024. CATH v4.4.0 with PDB releases via Chronowska, Stam and Wood. IUBMB EC histories via VictorHiroshi/enzymes-in-crisis.",
-      "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE). ECoFarchive © 2024 Mattia Ghilardi, MIT (see sci-fishes/LICENSE.md). Credit IMA and RRUFF for mineral data. No separate mineral data licence identified. Reduced bibliographic and classification data credited in SOURCES.md. Original catalogue terms apply.",
-      "method": "The build sums annual tables for planets, asteroids and amphibians. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Fish use distinct valid species names by authority year. Minerals use the first year recorded for approved species, including those pending full publication and excluding revised or questionable entries. Mineral additions begin at zero before 2000 and amphibian descriptions before 2008. Other annual totals include earlier records. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are irregular release snapshots plotted at mid-month. Plants use original-name links. Microbial structures use the earliest citation per full InChIKey. Folds use the earliest PDB release matched to each CATH topology. EC numbers use their first creation event.",
+      "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606). International Mineralogical Association, RRUFF IMA list via DemoninCG, 4ba08b2. Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds), Catalog of Fishes, November 2026 via Ghilardi, M., ECoFarchive, 625341f. Govaerts (ed.), Kew WCVP v16, 4 June 2026, doi:10.34885/nswv-8994. Natural Products Atlas, September 2024. CATH v4.4.0 with PDB releases via Chronowska, Stam and Wood. IUBMB Enzyme Nomenclature via ExplorEnz (21 December 2026).",
+      "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE). ECoFarchive © 2024 Mattia Ghilardi, MIT (see sci-fishes/LICENSE.md). Credit IMA and RRUFF for mineral data. No separate mineral data licence identified. Reduced bibliographic and classification data credited in SOURCES.md. Original catalogue terms apply (Natural Products Atlas 2024_09 is CC BY-NC 4.0; ExplorEnz data © IUBMB, freely available with acknowledgement).",
+      "method": "The build sums annual tables for planets and amphibians, and groups verbatim JPL SBDB JSON records by first_obs year for near-Earth asteroids. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Fish use distinct valid species names by authority year. Minerals use the first year recorded for approved species, including those pending full publication and excluding revised or questionable entries. Mineral additions begin at zero before 2000 and amphibian descriptions before 2008. Other annual totals include earlier records. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are parsed from verbatim SpeciesStat.html release snapshots plotted at mid-month. Plants use original-name links and parse nominal-vs-actual publication dates. Microbial structures use the earliest citation per full InChIKey. Folds use the earliest PDB release matched to each CATH topology. Enzymes count each currently active IUBMB EC number once by its original creation year from the ExplorEnz XML dump (excluding deleted and transferred aliases).",
       "limitations": [
         "Recent years may be incomplete or revised. Each catalogue covers a different fraction of 2026.",
         "Exoplanet counts are dominated by batch validations of Kepler candidates in 2014 and 2016.",
-        "Near-Earth asteroids are dated by first observation in the orbit fit, not by announced discovery date, and follow survey telescope capacity.",
+        "Near-Earth asteroids are dated by first observation in the orbit fit, not by announced discovery date, and follow survey telescope capacity. Two undated entries are excluded from the dated total.",
         "The reptile series counts recognised species, which taxonomic splits and merges move without a new find.",
-        "Planet, asteroid, amphibian and reptile tables are manual transcriptions without raw responses. The dated asteroid counts sum to 43,451 versus 43,452 in the unfiltered query.",
+        "The amphibian table is a manual transcription without an archived raw response (exoplanets, near-Earth asteroids and reptiles are archived verbatim).",
         "Mammals are dated by original name publication, including names later elevated from subspecies.",
         "The pre-release astromol census excludes tentative detections and isotopic variants. Telescope surveys and laboratory measurements affect the rate.",
         "The RRUFF year can precede a full mineral description. The August 2026 archive date only bounds coverage.",
@@ -10898,7 +10898,7 @@
         "The June plant snapshot has sparse coverage of 2026. Revisions can change original-name links.",
         "Atlas references can describe previously known molecules isolated from microbes for the first time.",
         "Missing PDB dates and delayed CATH classification affect first matches. The catalogue has no new matched topologies after 2014.",
-        "EC numbers date the classification of an activity. The underlying experiments may be much older."
+        "EC numbers date IUBMB committee recognition of an enzymatic activity, which can lag experiments; transferred EC numbers retain their original creation year."
       ],
       "dashboards": [
         "curve-bending"
@@ -10918,8 +10918,8 @@
             "status",
             "note"
           ],
-          "rows": 296,
-          "bytes": 23562
+          "rows": 306,
+          "bytes": 24350
         },
         {
           "path": "series_meta.csv",
@@ -10942,7 +10942,7 @@
             "latest_value"
           ],
           "rows": 12,
-          "bytes": 5378
+          "bytes": 5437
         }
       ],
       "pipeline": {
@@ -10952,18 +10952,18 @@
           {
             "filename": "sci-exoplanets/exoplanets-by-discovery-year.csv",
             "url": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+disc_year,count(*)+as+n+from+pscomppars+group+by+disc_year+order+by+disc_year&format=csv",
-            "retrieved_at": "2026-12-18T00:00:00Z",
-            "bytes": 301,
-            "sha256_short": "cfaaff077ff4",
+            "retrieved_at": "2026-12-21T16:29:00Z",
+            "bytes": 295,
+            "sha256_short": "41eaed1da922",
             "content_type": "text/csv"
           },
           {
-            "filename": "sci-near-earth-asteroids/nea-by-first-observation-year.csv",
-            "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
-            "retrieved_at": "2026-12-18T00:00:00Z",
-            "bytes": 343,
-            "sha256_short": "ca6f7593d0be",
-            "content_type": "text/csv"
+            "filename": "sci-near-earth-asteroids/jpl-neo-first-obs.json",
+            "url": "https://ssd-api.jpl.nasa.gov/sbdb_query.api?sb-group=neo&fields=first_obs",
+            "retrieved_at": "2026-12-21T16:29:00Z",
+            "bytes": 655603,
+            "sha256_short": "db55b53a0f79",
+            "content_type": "application/json"
           },
           {
             "filename": "sci-mammals/mdd-species-years.csv",
@@ -10982,12 +10982,12 @@
             "content_type": "text/csv"
           },
           {
-            "filename": "sci-reptiles/reptile-database-species-numbers.csv",
+            "filename": "sci-reptiles/SpeciesStat.html",
             "url": "https://www.reptile-database.com/db-info/SpeciesStat.html",
-            "retrieved_at": "2026-12-18T00:00:00Z",
-            "bytes": 216,
-            "sha256_short": "97e16ea7be9e",
-            "content_type": "text/csv"
+            "retrieved_at": "2026-12-21T16:29:00Z",
+            "bytes": 11441,
+            "sha256_short": "b1726224d61f",
+            "content_type": "text/html"
           },
           {
             "filename": "sci-molecules/molecules.json",
@@ -11062,12 +11062,12 @@
             "content_type": "application/gzip"
           },
           {
-            "filename": "sci-enzymes/events.csv",
-            "url": "https://raw.githubusercontent.com/VictorHiroshi/enzymes-in-crisis/a2401b87557f05dffffa1d9fea697b02ace6b5ac/data/events.csv",
-            "retrieved_at": "2026-12-21T15:05:05Z",
-            "bytes": 257235,
-            "sha256_short": "68ee2be628cd",
-            "content_type": "text/csv"
+            "filename": "sci-enzymes/ledger.csv.gz",
+            "url": "https://www.enzyme-database.org/downloads/enzyme-data.xml.gz",
+            "retrieved_at": "2026-12-21T16:29:00Z",
+            "bytes": 47735,
+            "sha256_short": "d785fa314ec1",
+            "content_type": "application/gzip"
           }
         ],
         "audit_artifacts": []
