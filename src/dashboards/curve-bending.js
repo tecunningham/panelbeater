@@ -8,72 +8,41 @@ import {
   checkboxControl,
   el,
   renderFacetCard,
-  renderFacetGrid,
   renderFacetGroup,
   renderInclusionBox,
   renderLineageDrawer,
   renderZoomFrame,
   segmentedControl,
-  selectControl,
 } from "../components.js";
 import { getMeta, loadCsv } from "../data.js";
 import { navigate, replaceParams } from "../router.js";
-import { SERIES_COLORS, getLabColor, getPlotTheme, normalizeLab, parseQuarterToDate, plotStyle } from "../theme.js";
+import { SERIES_COLORS, getPlotTheme, parseQuarterToDate, plotStyle } from "../theme.js";
 
-
-let cachedForecastSkill = null;
-async function loadForecastSkillBundle() {
-  if (cachedForecastSkill) return cachedForecastSkill;
+let cachedForecastPanel = null;
+async function loadForecastPanelOverview() {
+  if (cachedForecastPanel) return cachedForecastPanel;
   const numOpt = (v) => (v === "" || v === null || v === undefined ? NaN : Number(v));
   const [meta, seriesRows, ptRows] = await Promise.all([
-    getMeta("forecast-skill"),
-    loadCsv("forecast-skill", "series_meta.csv", (r) => ({
+    getMeta("forecast-error-panel"),
+    loadCsv("forecast-error-panel", "series.csv", (r) => ({
       slug: r.slug,
-      domain: r.domain,
-      group: r.group,
       short: r.short,
       title: r.title,
-      subtitle: r.subtitle,
-      unit: r.unit,
-      lead: r.lead,
-      frequency: r.frequency,
-      scale: r.scale,
-      forecaster: r.forecaster,
-      trend_quality: r.trend_quality,
-      is_headline: r.is_headline === "true",
-      n_points: Number(r.n_points),
-      n_fitted: Number(r.n_fitted),
-      t_first: numOpt(r.t_first),
-      t_last: numOpt(r.t_last),
-      y_first: numOpt(r.y_first),
-      y_last: numOpt(r.y_last),
-      median_y: numOpt(r.median_y),
-      mean_y: numOpt(r.mean_y),
-      rate_pct_yr: numOpt(r.rate_pct_yr),
-      rate_se: numOpt(r.rate_se),
-      significant: r.significant === "true",
-      r2: numOpt(r.r2),
-      ols_slope: numOpt(r.ols_slope),
-      ols_intercept: numOpt(r.ols_intercept),
-      rate_early: numOpt(r.rate_early),
-      rate_late: numOpt(r.rate_late),
-      split_year: numOpt(r.split_year),
-      pre_trend: r.pre_trend,
-      bend: r.bend,
-      ai_exposure: r.ai_exposure,
-      forecaster_note: r.forecaster_note,
-      caveats: r.caveats_json ? JSON.parse(r.caveats_json) : [],
-      upstream_url: r.upstream_url,
-      upstream: r.upstream_json ? JSON.parse(r.upstream_json) : [],
+      about: r.about,
+      metric: r.metric,
+      cadence: r.cadence,
+      first: r.first,
+      last: r.last,
+      included: r.included === "True",
+      slope: numOpt(r.slope_pct_yr),
+      dev: numOpt(r.dev_pct),
     })),
-    loadCsv("forecast-skill", "points.csv", (r) => ({
+    loadCsv("forecast-error-panel", "points.csv", (r) => ({
       slug: r.slug,
       t: Number(r.t),
+      period: r.period,
       y: Number(r.y),
-      fitted: r.fitted === "true",
-      credit: r.credit || "human",
-      label: r.label || "",
-      url: r.url || "",
+      provisional: r.flag === "provisional",
     })),
   ]);
   const bySlug = new Map();
@@ -82,8 +51,47 @@ async function loadForecastSkillBundle() {
     bySlug.get(p.slug).push(p);
   }
   const metaBySlug = new Map(seriesRows.map((s) => [s.slug, s]));
-  cachedForecastSkill = { meta, seriesRows, metaBySlug, bySlug };
-  return cachedForecastSkill;
+  cachedForecastPanel = { meta, seriesRows, metaBySlug, bySlug };
+  return cachedForecastPanel;
+}
+
+let cachedPredictionPanel = null;
+async function loadPredictionPanelOverview() {
+  if (cachedPredictionPanel) return cachedPredictionPanel;
+  const numOpt = (v) => (v === "" || v === null || v === undefined ? NaN : Number(v));
+  const [meta, seriesRows, ptRows] = await Promise.all([
+    getMeta("prediction-error-panel"),
+    loadCsv("prediction-error-panel", "series.csv", (r) => ({
+      slug: r.slug,
+      short: r.short,
+      title: r.title,
+      about: r.about,
+      metric: r.metric,
+      transform: r.transform,
+      first: r.first,
+      last: r.last,
+      included: r.included === "True",
+      accel: numOpt(r.accel),
+    })),
+    loadCsv("prediction-error-panel", "points.csv", (r) => ({
+      slug: r.slug,
+      date: new Date(r.date + "T00:00:00Z"),
+      dateStr: r.date,
+      model: r.model,
+      lab: r.lab,
+      y: Number(r.y),
+      record: r.record === "True",
+      released: r.released === "True",
+    })),
+  ]);
+  const bySlug = new Map();
+  for (const p of ptRows) {
+    if (!bySlug.has(p.slug)) bySlug.set(p.slug, []);
+    bySlug.get(p.slug).push(p);
+  }
+  const metaBySlug = new Map(seriesRows.map((s) => [s.slug, s]));
+  cachedPredictionPanel = { meta, seriesRows, metaBySlug, bySlug };
+  return cachedPredictionPanel;
 }
 
 const discoveryBundles = new Map();
@@ -183,9 +191,13 @@ function fmtCompactVal(v) {
 }
 
 const CUT_DATE_2026 = new Date("2026-01-01T00:00:00Z");
-const MIN_NOW_DATE = new Date("2026-12-14T00:00:00Z");
-const TODAY_NOW = new Date();
-const NOW_DATE_2026 = TODAY_NOW > MIN_NOW_DATE ? TODAY_NOW : MIN_NOW_DATE;
+// Anchor the right edge to the dataset snapshot date (rather than live Date.now()) so axes and the
+// 2026+ ribbon do not drift into empty 2027 whitespace when the calendar rolls over.
+const NOW_DATE_2026 = new Date("2026-12-20T00:00:00Z");
+function parseAsOfDate(asOf, fallback = NOW_DATE_2026) {
+  const d = asOf ? new Date(`${asOf}T00:00:00Z`) : null;
+  return d && !Number.isNaN(d.getTime()) ? d : fallback;
+}
 function dateToYearDec(d) {
   const yr = d.getUTCFullYear();
   const start = Date.UTC(yr, 0, 1);
@@ -200,7 +212,7 @@ const COLOR_LOWER_BOUND = "#0f766e";
 
 /**
  * Extend a plot's x-domain right edge through NOW_DATE_2026 / NOW_YEAR_2026
- * so every Curve-Bending plot consistently runs up to the current date with
+ * so every Curve-Bending plot consistently runs up to the snapshot date with
  * the highlighted 2026+ RHS ribbon.
  */
 function computeXDomainToNow(xs, isDate) {
@@ -392,8 +404,12 @@ function renderUnifiedFacetPlot({
     const minY = Math.min(...ys);
     const maxY = Math.max(...ys);
     if (minY === maxY) {
-      const pad = Math.max(Math.abs(minY) * 0.25, 1);
-      yCfg.domain = [Math.max(0, minY - pad), maxY + pad];
+      if (yType === "log" && minY > 0) {
+        yCfg.domain = [minY * 0.5, maxY * 2];
+      } else {
+        const pad = Math.max(Math.abs(minY) * 0.25, 1);
+        yCfg.domain = [Math.max(0, minY - pad), maxY + pad];
+      }
     }
   }
 
@@ -472,7 +488,7 @@ function renderUnifiedFacetPlot({
         ? Plot.dot(sortedUnconf, {
             x: "x",
             y: "y",
-            fill: theme.panel,
+            fill: theme.bg,
             stroke: COLOR_2026,
             strokeWidth: 1.8,
             r: 3.1,
@@ -485,7 +501,7 @@ function renderUnifiedFacetPlot({
               x: "x",
               y: "y",
               r: 4.3,
-              fill: theme.panel,
+              fill: theme.bg,
               stroke: (d) => (d.unconfirmed || isPostPt(d) ? COLOR_2026 : SERIES_COLORS.primary),
               strokeWidth: 1.8,
             })
@@ -527,14 +543,21 @@ function computeDiscoveryFlows(pts) {
       const y = prev.year + k * step;
       flows.push({ ...cur, year: y, date: fmtYearDecLabel(y), value: 0, cum: prev.value, partial: false });
     }
+    const isPartial = i === sorted.length - 1 && (gap < step * 0.9 || cur.status === "provisional");
     flows.push({
       ...cur,
-      // Year-end stocks are dated in December. Plot the annual flow on its own year tick.
-      year: unit === "year" && cur.category === "discoveries" ? Math.floor(cur.year) : cur.year,
+      // Year-end stocks are dated in December. Center complete annual flows at mid-year and keep
+      // partial 2026 counts inside the 2026+ ribbon rather than on the x = 2026 boundary line.
+      year:
+        unit === "year" && cur.category === "discoveries"
+          ? isPartial
+            ? Math.max(Math.floor(cur.year) + 0.5, cur.year)
+            : Math.floor(cur.year) + 0.5
+          : cur.year,
       date: cur.date || fmtYearDecLabel(cur.year),
       value: cur.value - prev.value,
       cum: cur.value,
-      partial: i === sorted.length - 1 && (gap < step * 0.9 || cur.status === "provisional"),
+      partial: isPartial,
     });
   }
   return { flows, step, unit };
@@ -569,7 +592,11 @@ function makeDiscoveryFlowCard(smeta, pts, tabId, opts = {}) {
   return renderFacetCard({
     title: cardTitle,
     subtitle: opts.subtitle || `New events per ${unit} (first difference of the cumulative count)`,
-    badge: median != null || opts.historical ? `${lastFull.date.slice(0, 4)} · +${fmt(lastFull.value)}` : lastFull ? `+${fmt(lastFull.value)} / ${unit}` : "live",
+    badge: lastFull
+      ? median != null || opts.historical
+        ? `${lastFull.date.slice(0, 4)} · +${fmt(lastFull.value)}`
+        : `+${fmt(lastFull.value)} / ${unit}`
+      : "live",
     badgeTone: opts.historical ? "warn" : "live",
     footerLeft: opts.historical ? "Historical · no 2026 comparison" : median != null && partial.length
       ? `Median ${fmt(median)} · +${fmt(partial[0].value)} to ${partial[0].date}`
@@ -723,10 +750,10 @@ function renderSeverityPlot({ width, compact = false, sv, levels, view, indexed 
             ? Plot.line([lastSolid, ...s.tail], { x: "year", y: "y", stroke: col, strokeWidth: compact ? 1.5 : 1.9, strokeDasharray: "4,3" })
             : null,
           showDots ? Plot.dot(s.solid, { x: "year", y: "y", fill: col, r: 2.4 }) : null,
-          s.tail.length ? Plot.dot(s.tail, { x: "year", y: "y", fill: theme.panel, stroke: col, strokeWidth: 1.7, r: compact ? 2.8 : 4 }) : null,
+          s.tail.length ? Plot.dot(s.tail, { x: "year", y: "y", fill: theme.bg, stroke: col, strokeWidth: 1.7, r: compact ? 2.8 : 4 }) : null,
         ];
       }),
-      all.length ? Plot.dot(all, Plot.pointer({ x: "year", y: "y", r: 4.2, fill: theme.panel, stroke: theme.ink || "#334155", strokeWidth: 1.6 })) : null,
+      all.length ? Plot.dot(all, Plot.pointer({ x: "year", y: "y", r: 4.2, fill: theme.bg, stroke: theme.ink || "#334155", strokeWidth: 1.6 })) : null,
       all.length ? Plot.tip(all, Plot.pointer({ x: "year", y: "y", title: tipFor })) : null,
     ].filter(Boolean),
   });
@@ -829,11 +856,21 @@ function renderCyberSeverityZoom(container, sv, sevMeta, slugParam, params) {
     sev: parseSev(params.sev),
     indexed: params.idx === "1",
   };
+  const currentUnit = () =>
+    state.indexed
+      ? "index (2025 = 100)"
+      : state.view === "flow"
+      ? `entries per ${sv.unit}`
+      : "cumulative entries";
   let redraw = () => {};
   let titleEl = null;
+  let unitEl = null;
   const paint = () => {
     if (titleEl) {
       titleEl.textContent = `${sevSeriesTitle(sv, state.view)} · ${state.sev === "split" ? "by severity" : `${sevLevelName(state.sev)} only`}`;
+    }
+    if (unitEl) {
+      unitEl.textContent = currentUnit();
     }
   };
   const sync = () => {
@@ -848,7 +885,7 @@ function renderCyberSeverityZoom(container, sv, sevMeta, slugParam, params) {
     subtitle: `${sv.info.scheme}. ${sv.info.note}`,
     datasetId: "cyber-severity",
     primaryFile: "data.csv",
-    meta: sevMeta,
+    meta: { ...sevMeta, unit: currentUnit() },
     series: sv.info.slug,
     provenance: severityInputs(sv.info.slug),
     legendNode: renderSeverityLegend(sv.levels, true),
@@ -897,6 +934,7 @@ function renderCyberSeverityZoom(container, sv, sevMeta, slugParam, params) {
   });
   redraw = zoom.redraw;
   titleEl = zoom.element.querySelector(".figure-head h2");
+  unitEl = zoom.element.querySelector(".figure-head .figure-subtitle");
   paint();
   container.appendChild(zoom.element);
   container.appendChild(
@@ -998,19 +1036,25 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
   applyView();
   const hasUnconfirmed = unconfirmedPts.length > 0;
 
-  let invertDown = isDown;
-  let useLog = false;
-  let includeUnconfirmed = true;
-  let redraw = () => {};
   const canLog = pts.every((p) => p.value > 0) && (!opts.baseline || flowBundle.flows.every((p) => p.value > 0));
+  let invertDown = isDown ? opts.params?.invert !== "0" : false;
+  let useLog = canLog && opts.params?.scale === "log";
+  let includeUnconfirmed = opts.params?.unconfirmed !== "0";
+  let redraw = () => {};
   const subs = Array.from(new Set(confirmedPts.map((p) => p.subseries)));
   const curveType = smeta.kind === "staircase" || smeta.kind === "remaining" ? "step-after" : "linear";
   const unitCap = flowBundle.unit[0].toUpperCase() + flowBundle.unit.slice(1);
   let titleEl = null;
+  let unitEl = null;
   let captionEl = null;
+  const currentUnit = () =>
+    view === "flow"
+      ? flowYLabel(smeta.ylabel, flowBundle.unit)
+      : smeta.ylabel || bundleMeta.unit;
   const paintHeadings = () => {
     const isFlow = view === "flow";
     if (titleEl) titleEl.textContent = isFlow ? flowTitle(smeta.title, flowBundle.unit) : smeta.title;
+    if (unitEl) unitEl.textContent = currentUnit();
     if (captionEl) {
       captionEl.textContent = isFlow
         ? median != null
@@ -1019,10 +1063,81 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         : smeta.subtitle || "";
     }
   };
-  const syncView = () => {
+  const legendHost = el("div");
+  const paintLegend = () => {
+    legendHost.replaceChildren();
+    if (hasUnconfirmed) {
+      legendHost.appendChild(
+        el(
+          "div",
+          { class: "pers-legend" },
+          el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: SERIES_COLORS.primary } }), "Confirmed (pre-2026)"),
+          el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026 } }), "2026+ confirmed & ribbon"),
+          el(
+            "span",
+            { class: "pers-legend-item" },
+            el("span", {
+              class: "pers-swatch",
+              style: { background: "var(--panel)", border: `1.8px solid ${COLOR_2026}`, borderRadius: "50%" },
+            }),
+            "Unconfirmed (serious*, dashed)"
+          )
+        )
+      );
+      return;
+    }
+    if (subs.length > 1) {
+      legendHost.appendChild(
+        el(
+          "div",
+          { class: "pers-legend" },
+          ...subs.map((sub, i) =>
+            el(
+              "span",
+              { class: "pers-legend-item" },
+              el("span", { class: "pers-swatch", style: { background: i === 0 ? SERIES_COLORS.primary : SERIES_COLORS.secondary } }),
+              sub
+            )
+          ),
+          el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026, opacity: 0.35 } }), "2026+ ribbon")
+        )
+      );
+      return;
+    }
+    if (view === "flow" || provisional.length > 0) {
+      legendHost.appendChild(
+        el(
+          "div",
+          { class: "pers-legend" },
+          el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: SERIES_COLORS.primary } }), "Pre-2026"),
+          el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026 } }), "2026+ & ribbon"),
+          partialPts.length || provisional.length
+            ? el(
+                "span",
+                { class: "pers-legend-item" },
+                el("span", {
+                  class: "pers-swatch",
+                  style: { background: "var(--panel)", border: `1.8px solid ${COLOR_2026}`, borderRadius: "50%" },
+                }),
+                `Partial ${flowBundle.unit} (dashed)`
+              )
+            : null
+        )
+      );
+    }
+  };
+  paintLegend();
+
+  const syncAll = () => {
     applyView();
-    replaceParams({ view: view === "flow" ? "flow" : "" });
+    replaceParams({
+      view: view === "flow" ? "flow" : "",
+      scale: useLog ? "log" : "",
+      invert: isDown && !invertDown ? "0" : "",
+      unconfirmed: hasUnconfirmed && !includeUnconfirmed ? "0" : "",
+    });
     paintHeadings();
+    paintLegend();
     redraw();
   };
 
@@ -1038,7 +1153,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         view,
         (v) => {
           view = v;
-          syncView();
+          syncAll();
         }
       )
     );
@@ -1050,7 +1165,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     controls.push(
       checkboxControl(`Include serious unconfirmed (${unconfirmedPts.length})`, includeUnconfirmed, (c) => {
         includeUnconfirmed = c;
-        redraw();
+        syncAll();
       })
     );
   }
@@ -1058,7 +1173,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     controls.push(
       checkboxControl("Orient better upward (invert Y)", invertDown, (c) => {
         invertDown = c;
-        redraw();
+        syncAll();
       })
     );
   }
@@ -1070,55 +1185,21 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           { value: "linear", label: "Linear" },
           { value: "log", label: "Log" },
         ],
-        "linear",
+        useLog ? "log" : "linear",
         (v) => {
           useLog = v === "log";
-          redraw();
+          syncAll();
         }
       )
     );
   }
-
-  // Series with more than one line (and no unconfirmed points) get a legend naming each line.
-  const subsLegendNode =
-    subs.length > 1
-      ? el(
-          "div",
-          { class: "pers-legend" },
-          ...subs.map((sub, i) =>
-            el(
-              "span",
-              { class: "pers-legend-item" },
-              el("span", { class: "pers-swatch", style: { background: i === 0 ? SERIES_COLORS.primary : SERIES_COLORS.secondary } }),
-              sub
-            )
-          )
-        )
-      : null;
-  const legendNode = hasUnconfirmed
-    ? el(
-        "div",
-        { class: "pers-legend" },
-        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: SERIES_COLORS.primary } }), "Confirmed (pre-2026)"),
-        el("span", { class: "pers-legend-item" }, el("span", { class: "pers-swatch", style: { background: COLOR_2026 } }), "2026+ confirmed & ribbon"),
-        el(
-          "span",
-          { class: "pers-legend-item" },
-          el("span", {
-            class: "pers-swatch",
-            style: { background: "var(--panel)", border: `1.8px solid ${COLOR_2026}`, borderRadius: "50%" },
-          }),
-          "Unconfirmed (serious*, dashed)"
-        )
-      )
-    : subsLegendNode;
 
   const zoom = renderZoomFrame({
     title: smeta.title,
     subtitle: smeta.subtitle || "",
     datasetId: opts.datasetId || "curve-bending-series",
     primaryFile: "points.csv",
-    meta: bundleMeta,
+    meta: { ...bundleMeta, unit: currentUnit() },
     provenance: opts.datasetId ? {
       files: [smeta.slug + "/"],
       scripts: ["sci-exoplanets", "sci-near-earth-asteroids"].includes(smeta.slug)
@@ -1135,7 +1216,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         "The build derives this series from archived publisher files and documented transcriptions. " +
         "It compares the result with the series ledger in the folder above. See reconciliation.csv for the comparison.",
     }),
-    legendNode,
+    legendNode: legendHost,
     controls,
     backAction: { label: tabLabel, onClick: () => navigate("curve-bending", tabId, view === "flow" ? { view: "flow" } : {}) },
     renderPlot: (width) => {
@@ -1155,7 +1236,37 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           curveType === "step-after" && subPts.length && subPts[subPts.length - 1].year < NOW_YEAR_2026
             ? [...subPts, { ...subPts[subPts.length - 1], year: NOW_YEAR_2026 }]
             : subPts;
-        if (drawPts.length > 1) {
+        if (subs.length === 1 && drawPts.length > 1) {
+          const { preLine, postLine } = splitSeriesAt2026(
+            drawPts.map((p) => ({ x: p.year, y: p.value })),
+            false,
+            curveType
+          );
+          if (preLine.length > 1) {
+            lineMarks.push(
+              Plot.line(preLine, {
+                x: "x",
+                y: "y",
+                stroke: col,
+                strokeWidth: 2.2,
+                strokeOpacity: activeUnconf.length ? 0.65 : 1,
+                curve: curveType,
+              })
+            );
+          }
+          if (postLine.length > 1) {
+            lineMarks.push(
+              Plot.line(postLine, {
+                x: "x",
+                y: "y",
+                stroke: COLOR_2026,
+                strokeWidth: 2.4,
+                strokeOpacity: activeUnconf.length ? 0.75 : 1,
+                curve: curveType,
+              })
+            );
+          }
+        } else if (drawPts.length > 1) {
           lineMarks.push(
             Plot.line(drawPts, {
               x: "year",
@@ -1243,7 +1354,14 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
           Plot.dot(confirmedPts, {
             x: "year",
             y: "value",
-            fill: (d) => (d.year >= 2026 ? COLOR_2026 : d.subseries === subs[0] ? SERIES_COLORS.primary : SERIES_COLORS.secondary),
+            fill: (d) =>
+              subs.length > 1
+                ? d.subseries === subs[0]
+                  ? SERIES_COLORS.primary
+                  : SERIES_COLORS.secondary
+                : d.year >= 2026
+                  ? COLOR_2026
+                  : SERIES_COLORS.primary,
             r: confirmedPts.length <= 60 ? 3.8 : 2.3,
             tip: true,
             title: (d) =>
@@ -1255,7 +1373,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
             ? Plot.dot(activeUnconf, {
                 x: "year",
                 y: "value",
-                fill: theme.panel,
+                fill: theme.bg,
                 stroke: COLOR_2026,
                 strokeWidth: 2.1,
                 r: 5.0,
@@ -1274,6 +1392,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
   });
   redraw = zoom.redraw;
   titleEl = zoom.element.querySelector(".figure-head h2");
+  unitEl = zoom.element.querySelector(".figure-head .figure-subtitle");
   captionEl = zoom.element.querySelector(".figure-caption");
   if (view === "flow") paintHeadings();
   container.appendChild(zoom.element);
@@ -1770,7 +1889,7 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = true) {
             ? Plot.dot([...upStarDots, ...loStarDots], {
                 x: "year",
                 y: "value",
-                fill: theme.panel,
+                fill: theme.bg,
                 stroke: COLOR_2026,
                 strokeWidth: 1.8,
                 r: 3.1,
@@ -1784,7 +1903,7 @@ function makeTaoBoundCard(cmeta, allRows, includeStarred = true) {
                   y: "value",
                   maxRadius: 24,
                   r: 4.2,
-                  fill: theme.panel,
+                  fill: theme.bg,
                   stroke: "col",
                   strokeWidth: 1.8,
                 })
@@ -1875,7 +1994,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
     datasetId: "math-bounds-tao",
     provenance: { all: true },
     primaryFile: "bounds.csv",
-    meta: taoMeta,
+    meta: { ...taoMeta, unit: `${cmeta.title} (upper & lower bounds)` },
     legendNode: legend,
     controls,
     backAction: { label: "Math Bounds", onClick: () => navigate("curve-bending", "math-bounds", includeStarred ? {} : { starred: "0" }) },
@@ -1894,6 +2013,25 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
       const loStarDots = includeStarred ? dual.lo.dots.filter((d) => d.is_starred) : [];
       const upStarTail = buildTaoStarredTail(dual.upVer.pts, dual.up.pts, upStarDots);
       const loStarTail = buildTaoStarredTail(dual.loVer.pts, dual.lo.pts, loStarDots);
+      const splitSideZoom = (sideData, baseCol) => {
+        const pre = [];
+        const post = [];
+        const pts = sideData.pts;
+        if (!pts.length) return { pre, post, postCol: baseCol };
+        if (sideData.isConstantOnly) return { pre: pts, post: [], postCol: baseCol };
+        for (const p of pts) {
+          if (p.year < CUT_YEAR_2026) pre.push(p);
+          else post.push(p);
+        }
+        if (pre.length && post.length) {
+          const bridge = { year: CUT_YEAR_2026, value: pre[pre.length - 1].value };
+          pre.push(bridge);
+          post.unshift(bridge);
+        }
+        return { pre, post, postCol: sideData.has2026Update ? COLOR_2026 : baseCol };
+      };
+      const upVerSeg = splitSideZoom(dual.upVer, COLOR_UPPER_BOUND);
+      const loVerSeg = splitSideZoom(dual.loVer, COLOR_LOWER_BOUND);
 
       const converged =
         Number.isFinite(dual.up.latestVal) &&
@@ -1955,8 +2093,8 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
                 curve: "step-after",
               })
             : null,
-          dual.upVer.pts.length > 1
-            ? Plot.line(dual.upVer.pts, {
+          upVerSeg.pre.length > 1
+            ? Plot.line(upVerSeg.pre, {
                 x: "year",
                 y: "value",
                 stroke: COLOR_UPPER_BOUND,
@@ -1965,13 +2103,31 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
                 curve: "step-after",
               })
             : null,
-          dual.loVer.pts.length > 1
-            ? Plot.line(dual.loVer.pts, {
+          upVerSeg.post.length > 1
+            ? Plot.line(upVerSeg.post, {
+                x: "year",
+                y: "value",
+                stroke: upVerSeg.postCol,
+                strokeWidth: dual.upVer.has2026Update ? 2.4 : 2.0,
+                curve: "step-after",
+              })
+            : null,
+          loVerSeg.pre.length > 1
+            ? Plot.line(loVerSeg.pre, {
                 x: "year",
                 y: "value",
                 stroke: COLOR_LOWER_BOUND,
                 strokeWidth: dual.loVer.isConstantOnly ? 1.5 : 2.2,
                 strokeDasharray: dual.loVer.isConstantOnly ? "5,4" : null,
+                curve: "step-after",
+              })
+            : null,
+          loVerSeg.post.length > 1
+            ? Plot.line(loVerSeg.post, {
+                x: "year",
+                y: "value",
+                stroke: loVerSeg.postCol,
+                strokeWidth: dual.loVer.has2026Update ? 2.4 : 2.0,
                 curve: "step-after",
               })
             : null,
@@ -1999,7 +2155,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
             x: "year",
             y: "value",
             fill: (d) => (d.year >= 2026 ? COLOR_2026 : COLOR_UPPER_BOUND),
-            stroke: theme.panel,
+            stroke: theme.bg,
             strokeWidth: 1,
             r: 4.3,
             tip: true,
@@ -2010,7 +2166,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
             x: "year",
             y: "value",
             fill: (d) => (d.year >= 2026 ? COLOR_2026 : COLOR_LOWER_BOUND),
-            stroke: theme.panel,
+            stroke: theme.bg,
             strokeWidth: 1,
             r: 4.3,
             tip: true,
@@ -2021,7 +2177,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
             ? Plot.dot([...upStarDots, ...loStarDots], {
                 x: "year",
                 y: "value",
-                fill: theme.panel,
+                fill: theme.bg,
                 stroke: COLOR_2026,
                 strokeWidth: 2,
                 r: 4.8,
@@ -2041,7 +2197,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
               fontSize: 10.5,
               fontWeight: 600,
               fill: lbl.col,
-              stroke: theme.panel,
+              stroke: theme.bg,
               strokeWidth: 3.2,
               paintOrder: "stroke",
             })
@@ -2086,9 +2242,10 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
   updateRecentStrip();
 }
 
-function curlQuarterIsPartial(d) {
-  const end = new Date(Date.UTC(d.date.getUTCFullYear(), d.date.getUTCMonth() + 3, 1));
-  return end > NOW_DATE_2026;
+function curlQuarterIsPartial(d, asOfDate = NOW_DATE_2026) {
+  const q = Math.floor(d.date.getUTCMonth() / 3) + 1;
+  const end = new Date(Date.UTC(d.date.getUTCFullYear(), q * 3, 1));
+  return end > asOfDate;
 }
 
 /** curl advisories are stored sparse (quarters with none are absent); fill them with zeros for the flow view. */
@@ -2121,10 +2278,10 @@ function fillCurlQuarters(curlCum, fromYear) {
   return out;
 }
 
-function makeCurlFlowCard(curlCum) {
+function makeCurlFlowCard(curlCum, asOfDate = NOW_DATE_2026) {
   const filled = fillCurlQuarters(curlCum, 2014);
-  const complete = filled.filter((d) => !curlQuarterIsPartial(d));
-  const partial = filled.filter(curlQuarterIsPartial);
+  const complete = filled.filter((d) => !curlQuarterIsPartial(d, asOfDate));
+  const partial = filled.filter((d) => curlQuarterIsPartial(d, asOfDate));
   const lastFull = complete[complete.length - 1];
   const toPt = (d, isPartial) => ({
     x: d.date,
@@ -2251,51 +2408,95 @@ function makeNanogptFacetCard(nanoAccepted) {
   });
 }
 
-function fmtRateBadge(rate, sig) {
+function fmtRateBadge(rate) {
   if (!Number.isFinite(rate)) return "—";
   const sign = rate > 0.05 ? "+" : rate < -0.05 ? "−" : "";
   return `${sign}${Math.abs(rate).toFixed(1)}%/yr`;
 }
 
-// `target` says where the card opens: the Forecast Error tab by default, or another tab and series.
-function makeForecastOverviewCard(fs, slug, title, subtitle, target = { tab: "forecast-error", series: "fs-" + slug }) {
-  const sm = fs.metaBySlug.get(slug);
-  const pts = (fs.bySlug.get(slug) || []).filter((p) => p.fitted && Number.isFinite(p.y));
-  if (!sm || !pts.length) return null;
-  const badgeTone = sm.significant ? (sm.rate_pct_yr < 0 ? "live" : "warn") : "";
+function makeForecastPanelOverviewCard(fe, slug, title, subtitle) {
+  const sm = fe.metaBySlug.get(slug);
+  const rawPts = (fe.bySlug.get(slug) || []).filter((p) => Number.isFinite(p.t) && Number.isFinite(p.y) && p.y > 0);
+  if (!sm || !rawPts.length) return null;
+  const xOf = (p) => (sm.cadence === "annual" ? p.t + 0.5 : p.t);
+  const confirmed = rawPts.filter((p) => !p.provisional);
+  const provisional = rawPts.filter((p) => p.provisional);
+  const toPt = (p) => ({
+    x: xOf(p),
+    y: p.y,
+    unconfirmed: p.provisional,
+    tip: `${title || sm.short}\nPeriod: ${p.period}${p.provisional ? " (provisional)" : ""}\n${sm.metric}: ${fmtCompactVal(p.y)}${Number.isFinite(sm.dev) ? `\n2026 vs pre-2026 trend: ${sm.dev > 0 ? "+" : ""}${Math.round(sm.dev)}%` : ""}`,
+  });
+  const badge = Number.isFinite(sm.dev)
+    ? `2026 ${sm.dev > 0 ? "+" : ""}${Math.round(sm.dev)}%`
+    : fmtRateBadge(sm.slope);
+  const badgeTone = Number.isFinite(sm.dev) ? (sm.dev < 0 ? "live" : "warn") : "";
   return renderFacetCard({
     title: title || sm.short,
-    subtitle: subtitle || `${sm.lead ? `${sm.lead} · ` : ""}${Math.round(sm.t_first)}–${Math.round(sm.t_last)} (inverted ↑)`,
-    badge: fmtRateBadge(sm.rate_pct_yr, sm.significant),
+    subtitle: subtitle || `${sm.about} (${sm.first}–${sm.last}, inverted ↑)`,
+    badge,
     badgeTone,
-    footerLeft: `${sm.significant ? "sig. trend" : "flat / noisy"} · inverted ↑`,
+    footerLeft: `${sm.first}–${sm.last}${provisional.length ? " · hollow = provisional" : ""} · inverted ↑`,
     footerRight: "Zoom →",
-    onClick: () => navigate("curve-bending", target.tab, { series: target.series }),
+    onClick: () => navigate("curve-bending", "forecast-error", { series: slug }),
     renderPlot: (width) =>
       renderUnifiedFacetPlot({
         width,
-        points: pts.map((p) => ({
-          x: p.t,
-          y: p.y,
-          tip: `${title || sm.short}\nPeriod: ${p.label || fmtYearDecLabel(p.t)}\nError: ${fmtCompactVal(p.y)} (${sm.unit})\nTrend: ${fmtRateBadge(sm.rate_pct_yr, sm.significant)} ± ${Number.isFinite(sm.rate_se) ? sm.rate_se.toFixed(1) : "—"}`,
-        })),
+        points: confirmed.map(toPt),
+        unconfirmedPoints: provisional.map(toPt),
         isDate: false,
         curveType: "linear",
-        yType: sm.scale === "log" && pts.every((p) => p.y > 0) ? "log" : "linear",
+        yType: "log",
+        yReverse: true,
+      }),
+  });
+}
+
+function makePredictionPanelOverviewCard(pe, slug, title, subtitle) {
+  const sm = pe.metaBySlug.get(slug);
+  const records = (pe.bySlug.get(slug) || []).filter((p) => p.record && Number.isFinite(p.y));
+  if (!sm || !records.length) return null;
+  const released = records.filter((p) => p.released);
+  const unreleased = records.filter((p) => !p.released);
+  const toPt = (p) => ({
+    x: p.date,
+    y: p.y,
+    unconfirmed: !p.released,
+    tip: `${title || sm.short}\n${p.model} · ${p.lab}\nDate: ${p.dateStr}${p.released ? "" : " (unreleased)"}\n${sm.metric}: ${fmtCompactVal(p.y)}`,
+  });
+  const fmtX = (v) => (v >= 10 ? `${Math.round(v)}×` : `${v.toFixed(1)}×`);
+  return renderFacetCard({
+    title: title || sm.short,
+    subtitle: subtitle || `${sm.about} (${sm.first}–${sm.last}, inverted ↑)`,
+    badge: Number.isFinite(sm.accel) ? `${fmtX(sm.accel)} pace` : "live",
+    badgeTone: Number.isFinite(sm.accel) && sm.accel >= 1 ? "live" : "",
+    footerLeft: `${sm.first}–${sm.last}${unreleased.length ? " · hollow = unreleased" : ""} · inverted ↑`,
+    footerRight: "Zoom →",
+    onClick: () => navigate("curve-bending", "prediction-error", { series: slug }),
+    renderPlot: (width) =>
+      renderUnifiedFacetPlot({
+        width,
+        points: released.map(toPt),
+        unconfirmedPoints: unreleased.map(toPt),
+        isDate: true,
+        curveType: "step-after",
+        yType: sm.transform === "log" && records.every((p) => p.y > 0) ? "log" : "linear",
         yReverse: true,
       }),
   });
 }
 
 async function renderOverviewTab(container) {
-  const [erdosRows, nanoRaw, disc, fs, tao, sci] = await Promise.all([
+  const [erdosRows, nanoRaw, disc, fe, pe, tao, sci] = await Promise.all([
     loadCsv("math-erdos", "data.csv", parseErdosRow),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
     loadDiscoveryBundle(),
-    loadForecastSkillBundle(),
+    loadForecastPanelOverview(),
+    loadPredictionPanelOverview(),
     loadTaoBoundsBundle(),
     loadDiscoveryBundle("scientific-discoveries"),
   ]);
+  if (!container.isConnected) return;
 
   const nanoAll = addNanogptSpeedup(nanoRaw);
   const nanoAccepted = computeMonotonicFrontier(
@@ -2344,7 +2545,7 @@ async function renderOverviewTab(container) {
         { label: "FRI: How Close Is Recursive Self-Improvement? (Nov 2026)", url: "https://forecastingresearch.org/research/recursive-self-improvement" },
         { label: "Binder: Quantifying the Mathocalypse (Dec 2026)", url: "https://defensesindepth.bio/quantifying-the-mathocalypse/" },
         { label: "New Things Under the Sun: Growth with Incomplete Automation (Dec 2026)", url: "https://www.newthingsunderthesun.com/pub/c8iblevg" },
-        { label: "Has forecast error fallen? (Forecast Error tab)", url: "#curve-bending/forecast-error" },
+        { label: "Has forecast error fallen? (Forecast Error tab)", hash: "#curve-bending/forecast-error" },
       ],
     })
   );
@@ -2357,7 +2558,7 @@ async function renderOverviewTab(container) {
       el("span", { class: "cb-key" }, el("span", { class: "cb-line", style: { background: SERIES_COLORS.primary } }), "Pre-2026"),
       el("span", { class: "cb-key" }, el("span", { class: "cb-band" }), el("span", { class: "cb-line", style: { background: COLOR_2026 } }), "2026 onwards"),
       el("span", { class: "cb-key" }, el("span", { class: "cb-line-dashed" }), el("span", { class: "cb-hollow-dot" }), "Unconfirmed (serious*)"),
-      el("span", {}, "Hollow points also mark partial years in Scientific Discoveries · hover for details · click to zoom")
+      el("span", {}, "Hollow points also mark provisional/partial 2026 values · hover for details · click to zoom")
     )
   );
 
@@ -2406,17 +2607,18 @@ async function renderOverviewTab(container) {
     }),
   ].filter(Boolean);
 
-  // 5. FORECAST ERROR (3 short-horizon <=6mo, high-N independent-event flagship series)
+  // 5. FORECAST ERROR (3 short-horizon <=6mo flagship series from forecast-error-panel, incl. 2026 data)
   const forecastCards = [
-    makeForecastOverviewCard(fs, "wx-nhc-track-48h", "NHC hurricane track error · 48h", "Atlantic official track error in nm (1970–2025, inverted ↑)"),
-    makeForecastOverviewCard(fs, "sport-football-odds-brier", "Football pre-match odds · Brier", "Hours–days before kick-off across thousands of matches (2002–2025, inverted ↑)"),
-    makeForecastOverviewCard(fs, "wx-ecmwf-acc-d5", "ECMWF 500 hPa height · day 5", "European Centre for Medium-Range Weather Forecasts: 1 − anomaly correlation, northern hemisphere (2012–2025, inverted ↑)"),
+    makeForecastPanelOverviewCard(fe, "ecmwf-monthly-d5", "ECMWF 500 hPa height · day 5", "Monthly northern-hemisphere RMSE (2011–2026, inverted ↑)"),
+    makeForecastPanelOverviewCard(fe, "fs-sport-football-odds-brier", "Football pre-match odds · Brier", "Hours–days before kick-off across thousands of matches (2002–2026*, inverted ↑)"),
+    makeForecastPanelOverviewCard(fe, "fs-wx-nhc-track-48h", "NHC hurricane track error · 48h", "Atlantic official track error in nm (1970–2026*, inverted ↑)"),
   ].filter(Boolean);
 
-  // 6. PREDICTION ERROR (supervised learning on a fixed held-out test set; successive methods)
+  // 6. PREDICTION ERROR (3 included 2026-active series from prediction-error-panel)
   const predictionCards = [
-    makeForecastOverviewCard(fs, "med-physionet2012-rerun-2026", "ICU 48h mortality · PhysioNet 2012", "1 − AUROC (area under the ROC curve) for in-hospital death, methods of 2016–2026 rerun on one test split (inverted ↑)",
-      { tab: "prediction-error", series: "clin-physionet2012-rerun-2026" }),
+    makePredictionPanelOverviewCard(pe, "ppl-openai-code", "OpenAI coding perplexity", "Log-loss on OpenAI's held-out coding corpus (2022–2026, inverted ↑)"),
+    makePredictionPanelOverviewCard(pe, "ppl-anthropic-code", "Anthropic coding perplexity", "Log-loss on Anthropic's held-out coding corpus (2023–2026, inverted ↑)"),
+    makePredictionPanelOverviewCard(pe, "tab-tabarena-all", "TabArena tabular prediction", "Held-out tabular ML error across 51 datasets (2014–2026, inverted ↑)"),
   ].filter(Boolean);
 
   container.append(
@@ -2438,7 +2640,9 @@ async function renderCyberTab(container, params) {
     loadCsv("cyber-curl", "data.csv", parseCurlRow),
   ]);
   const rows = computeCurlCumulative(rawRows);
+  const curlAsOf = parseAsOfDate(meta?.as_of);
   const sevBundle = await loadCyberSeverity();
+  if (!container.isConnected) return;
   const sevSlugOf = (seriesParam) => (seriesParam === "curl" ? "cyber-curl" : seriesParam);
   const goSeverity = (seriesParam) => (v, view) =>
     navigate("curve-bending", "cyber", { series: seriesParam, sev: v, ...(view === "flow" ? { view: "flow" } : {}) });
@@ -2519,7 +2723,7 @@ async function renderCyberTab(container, params) {
         tabSev !== "all" && sevBundle.bySlug.has("cyber-curl")
           ? makeSeverityCard(sevBundle.bySlug.get("cyber-curl"), "curl", tabSev, tabView)
           : isFlow
-            ? makeCurlFlowCard(rows)
+            ? makeCurlFlowCard(rows, curlAsOf)
             : makeCurlFacetCard(rows);
       const targetCards = [...targetSlugs.map(makeDisc).filter(Boolean), curlCard];
       gridHost.replaceChildren(
@@ -2579,6 +2783,8 @@ async function renderCyberTab(container, params) {
   };
 
   let redrawFn = () => {};
+  let curlUnitEl = null;
+  const curlUnit = () => (state.view === "flow" ? "disclosures / quarter" : "cumulative disclosures");
   const sync = () => {
     replaceParams({
       series: "curl",
@@ -2586,6 +2792,7 @@ async function renderCyberTab(container, params) {
       from: state.from === "2014" ? "" : state.from,
       split: state.split ? "" : "0",
     });
+    if (curlUnitEl) curlUnitEl.textContent = curlUnit();
     redrawFn();
   };
 
@@ -2603,7 +2810,7 @@ async function renderCyberTab(container, params) {
     datasetId: "cyber-curl",
     provenance: { all: true },
     primaryFile: "data.csv",
-    meta,
+    meta: { ...meta, unit: curlUnit() },
     legendNode,
     backAction: { label: "Cyber", onClick: () => navigate("curve-bending", "cyber", state.view === "flow" ? { view: "flow" } : {}) },
     controls: [
@@ -2642,12 +2849,18 @@ async function renderCyberTab(container, params) {
       const theme = getPlotTheme();
       const minYear = Number(state.from);
       const filtered = rows.filter((d) => d.date.getUTCFullYear() >= minYear);
+      const flowFilled = fillCurlQuarters(rows, minYear);
 
       const bg2026 = build2026Marks(filtered.map((d) => ({ x: d.date, y: d.cum_total })), true);
       const xDom = computeXDomainToNow(filtered.map((d) => d.date), true);
 
       if (state.view === "cumulative") {
         if (!state.split) {
+          const { preLine, postLine } = splitSeriesAt2026(
+            filtered.map((d) => ({ x: d.date, y: d.cum_total })),
+            true,
+            "linear"
+          );
           return Plot.plot({
             width,
             height: 390,
@@ -2661,12 +2874,8 @@ async function renderCyberTab(container, params) {
             marks: [
               ...bg2026,
               Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
-              Plot.line(filtered, {
-                x: "date",
-                y: "cum_total",
-                stroke: SERIES_COLORS.primary,
-                strokeWidth: 2.1,
-              }),
+              preLine.length > 1 ? Plot.line(preLine, { x: "x", y: "y", stroke: SERIES_COLORS.primary, strokeWidth: 2.1 }) : null,
+              postLine.length > 1 ? Plot.line(postLine, { x: "x", y: "y", stroke: COLOR_2026, strokeWidth: 2.3 }) : null,
               Plot.dot(filtered, {
                 x: "date",
                 y: "cum_total",
@@ -2674,9 +2883,9 @@ async function renderCyberTab(container, params) {
                 r: 3.0,
                 tip: true,
                 title: (d) =>
-                  `${d.quarter}\nCumulative total: ${d.cum_total} (+${d.total} in qtr)\nCumulative AI: ${d.cum_ai} (+${d.ai_attributed})`,
+                  `${d.quarter}${curlQuarterIsPartial(d, curlAsOf) ? " (partial quarter)" : ""}\nCumulative total: ${d.cum_total} (+${d.total} in qtr)\nCumulative AI: ${d.cum_ai} (+${d.ai_attributed})`,
               }),
-            ],
+            ].filter(Boolean),
           });
         }
 
@@ -2713,7 +2922,7 @@ async function renderCyberTab(container, params) {
               r: 2.6,
               tip: true,
               title: (d) =>
-                `${d.quarter} · ${d.kind}\nCount: ${d.count}\nCumulative total: ${d.cumTotal} (AI: ${d.cumAi}, Other: ${d.cumOther})`,
+                `${d.quarter}${curlQuarterIsPartial(d, curlAsOf) ? " (partial)" : ""} · ${d.kind}\nCount: ${d.count}\nCumulative total: ${d.cumTotal} (AI: ${d.cumAi}, Other: ${d.cumOther})`,
             }),
           ],
         });
@@ -2733,21 +2942,22 @@ async function renderCyberTab(container, params) {
           marks: [
             ...bg2026,
             Plot.gridY({ stroke: theme.grid, strokeOpacity: 0.7 }),
-            Plot.rectY(filtered, {
+            Plot.rectY(flowFilled, {
               x: "date",
               y: "total",
-              fill: SERIES_COLORS.primary,
+              fill: (d) => (d.date >= CUT_DATE_2026 ? COLOR_2026 : SERIES_COLORS.primary),
+              fillOpacity: (d) => (curlQuarterIsPartial(d, curlAsOf) ? 0.5 : 0.9),
               interval: "3 months",
               tip: true,
-              title: (d) => `${d.quarter}\nTotal: ${d.total}\nAI-attributed: ${d.ai_attributed}\nOther: ${d.other_attributed}`,
+              title: (d) => `${d.quarter}${curlQuarterIsPartial(d, curlAsOf) ? " (partial quarter)" : ""}\nTotal: ${d.total}\nAI-attributed: ${d.ai_attributed}\nOther: ${d.other_attributed}`,
             }),
           ],
         });
       }
 
-      const stacked = filtered.flatMap((d) => [
-        { date: d.date, quarter: d.quarter, count: d.other_attributed, kind: "Other-attributed", total: d.total, ai: d.ai_attributed },
-        { date: d.date, quarter: d.quarter, count: d.ai_attributed, kind: "AI-attributed", total: d.total, ai: d.ai_attributed },
+      const stacked = flowFilled.flatMap((d) => [
+        { date: d.date, quarter: d.quarter, count: d.other_attributed, kind: "Other-attributed", total: d.total, ai: d.ai_attributed, partial: curlQuarterIsPartial(d, curlAsOf) },
+        { date: d.date, quarter: d.quarter, count: d.ai_attributed, kind: "AI-attributed", total: d.total, ai: d.ai_attributed, partial: curlQuarterIsPartial(d, curlAsOf) },
       ]);
 
       return Plot.plot({
@@ -2768,9 +2978,10 @@ async function renderCyberTab(container, params) {
             x: "date",
             y: "count",
             fill: "kind",
+            fillOpacity: (d) => (d.partial ? 0.55 : 0.92),
             interval: "3 months",
             tip: true,
-            title: (d) => `${d.quarter} (${d.kind})\nCount: ${d.count}\nQuarter total: ${d.total} (AI: ${d.ai})`,
+            title: (d) => `${d.quarter}${d.partial ? " (partial quarter)" : ""} (${d.kind})\nCount: ${d.count}\nQuarter total: ${d.total} (AI: ${d.ai})`,
           }),
         ],
       });
@@ -2778,6 +2989,7 @@ async function renderCyberTab(container, params) {
   });
 
   redrawFn = zoom.redraw;
+  curlUnitEl = zoom.element.querySelector(".figure-head .figure-subtitle");
   container.appendChild(zoom.element);
 }
 
@@ -2787,10 +2999,11 @@ async function renderMathProblemsTab(container, params) {
     getMeta("math-erdos"),
     loadCsv("math-erdos", "data.csv", parseErdosRow),
   ]);
+  if (!container.isConnected) return;
 
   if (params && params.series && params.series !== "erdos" && disc.metaBySlug.has(params.series)) {
     const sm = disc.metaBySlug.get(params.series);
-    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "math-problems", "Math Problems", disc.meta);
+    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "math-problems", "Math Problems", disc.meta, { params });
     return;
   }
 
@@ -2864,13 +3077,19 @@ async function renderMathProblemsTab(container, params) {
     cohort: params.cohort === "all" ? "all" : "fixed",
     mode: params.mode === "pct" ? "pct" : "counts",
   };
+  const firstTotal = rows[0]?.total_problems ?? 992;
+  const lastTotal = rows[rows.length - 1]?.total_problems ?? firstTotal;
+  const fixedN = rows[0]?.fixed_cohort_total ?? 992;
   let redrawFn = () => {};
+  let erdosUnitEl = null;
+  const erdosUnit = () => (state.mode === "pct" ? "% of cohort" : "problems (cumulative stock)");
   const sync = () => {
     replaceParams({
       series: "erdos",
       cohort: state.cohort === "fixed" ? "" : state.cohort,
       mode: state.mode === "counts" ? "" : state.mode,
     });
+    if (erdosUnitEl) erdosUnitEl.textContent = erdosUnit();
     redrawFn();
   };
 
@@ -2883,21 +3102,21 @@ async function renderMathProblemsTab(container, params) {
   );
 
   const zoom = renderZoomFrame({
-    title: "Erdős Problems: Fixed Baseline Cohort (N=992) vs Full Catalogue",
+    title: `Erdős Problems: Fixed Baseline Cohort (N=${fixedN}) vs Full Catalogue`,
     subtitle:
-      "Monthly snapshots from teorth/erdosproblems (data/problems.yaml). Default holds the initial 992 problems present on 2025-08-31 fixed so newly transcribed already-solved problems do not inflate solved counts.",
+      `Monthly snapshots from teorth/erdosproblems (data/problems.yaml). Default holds the initial ${fixedN} problems present on 2025-08-31 fixed so newly transcribed already-solved problems do not inflate solved counts.`,
     datasetId: "math-erdos",
     provenance: { all: true },
     primaryFile: "data.csv",
-    meta,
+    meta: { ...meta, unit: erdosUnit() },
     legendNode,
     backAction: { label: "Math Problems", onClick: () => navigate("curve-bending", "math-problems") },
     controls: [
       segmentedControl(
         "Problem set",
         [
-          { value: "fixed", label: "Fixed cohort (N=992)" },
-          { value: "all", label: "Full catalogue (992→1,221)" },
+          { value: "fixed", label: `Fixed cohort (N=${fixedN})` },
+          { value: "all", label: `Full catalogue (${firstTotal.toLocaleString("en-US")}→${lastTotal.toLocaleString("en-US")})` },
         ],
         state.cohort,
         (v) => {
@@ -2958,10 +3177,10 @@ async function renderMathProblemsTab(container, params) {
           label:
             state.mode === "counts"
               ? isFixed
-                ? "Problems in fixed Aug-2025 cohort (N=992)"
+                ? `Problems in fixed Aug-2025 cohort (N=${fixedN})`
                 : "Problems in full catalogue (expanding)"
               : isFixed
-                ? "Share of fixed N=992 cohort (%)"
+                ? `Share of fixed N=${fixedN} cohort (%)`
                 : "Share of full catalogue (%)",
           labelAnchor: "center",
           domain: state.mode === "pct" ? [0, 100] : [0, maxTot * 1.06],
@@ -2981,7 +3200,7 @@ async function renderMathProblemsTab(container, params) {
             r: 3.5,
             tip: true,
             title: (d) =>
-              `${d.series} (${isFixed ? "Fixed N=992" : "Full catalogue"})\nDate: ${d.dateStr}${d.sha ? ` · commit ${d.sha}` : ""}\n${
+              `${d.series} (${isFixed ? `Fixed N=${fixedN}` : "Full catalogue"})\nDate: ${d.dateStr}${d.sha ? ` · commit ${d.sha}` : ""}\n${
                 state.mode === "counts" ? `${d.value} problems` : `${d.value.toFixed(1)}%`
               }`,
           }),
@@ -2991,11 +3210,13 @@ async function renderMathProblemsTab(container, params) {
   });
 
   redrawFn = zoom.redraw;
+  erdosUnitEl = zoom.element.querySelector(".figure-head .figure-subtitle");
   container.appendChild(zoom.element);
 }
 
 async function renderMathBoundsTab(container, params) {
   const [tao, disc] = await Promise.all([loadTaoBoundsBundle(), loadDiscoveryBundle()]);
+  if (!container.isConnected) return;
 
   if (params && params.constant && tao.metaById.has(params.constant)) {
     const cm = tao.metaById.get(params.constant);
@@ -3004,7 +3225,7 @@ async function renderMathBoundsTab(container, params) {
   }
   if (params && params.series && disc.metaBySlug.has(params.series)) {
     const sm = disc.metaBySlug.get(params.series);
-    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "math-bounds", "Math Bounds", disc.meta);
+    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "math-bounds", "Math Bounds", disc.meta, { params });
     return;
   }
 
@@ -3043,7 +3264,9 @@ async function renderMathBoundsTab(container, params) {
   );
 
   const n2026All = tao.seriesRows.filter((m) => m.latest_all_year >= 2026).length;
+  const n2026Verified = tao.seriesRows.filter((m) => m.latest_verified_year >= 2026).length;
   const gridHost = el("div");
+  const filterHost = el("div");
 
   const redrawGrid = () => {
     gridHost.innerHTML = "";
@@ -3058,30 +3281,41 @@ async function renderMathBoundsTab(container, params) {
     gridHost.appendChild(el("div", { class: "facet-grid-3" }, ...cards));
   };
 
-  const sync = () => {
-    replaceParams({
-      filter: state.filter === "all" ? "" : state.filter,
-      starred: state.starred ? "" : "0",
-    });
-    redrawGrid();
-  };
-
-  container.appendChild(
-    el(
-      "div",
-      { class: "cb-controls-bar" },
+  const renderFilterControl = () => {
+    const label2026 = state.starred
+      ? `2026 updates (${n2026All})`
+      : `2026 verified (${n2026Verified})`;
+    filterHost.replaceChildren(
       segmentedControl(
         "Show",
         [
           { value: "all", label: `All curated (${tao.seriesRows.length})` },
-          { value: "2026", label: `2026 updates (${n2026All})` },
+          { value: "2026", label: label2026 },
         ],
         state.filter,
         (v) => {
           state.filter = v;
           sync();
         }
-      ),
+      )
+    );
+  };
+
+  const sync = () => {
+    replaceParams({
+      filter: state.filter === "all" ? "" : state.filter,
+      starred: state.starred ? "" : "0",
+    });
+    renderFilterControl();
+    redrawGrid();
+  };
+
+  renderFilterControl();
+  container.appendChild(
+    el(
+      "div",
+      { class: "cb-controls-bar" },
+      filterHost,
       checkboxControl("Include unconfirmed (*) bounds", state.starred, (v) => {
         state.starred = v;
         sync();
@@ -3111,11 +3345,12 @@ async function renderOptimizationTab(container, params) {
     getMeta("algorithms-nanogpt"),
     loadCsv("algorithms-nanogpt", "data.csv", parseNanogptRow),
   ]);
+  if (!container.isConnected) return;
   const rows = addNanogptSpeedup(rawRows);
 
   if (params && params.series && params.series !== "nanogpt" && disc.metaBySlug.has(params.series)) {
     const sm = disc.metaBySlug.get(params.series);
-    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "optimization", "Optimization", disc.meta);
+    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "optimization", "Optimization", disc.meta, { params });
     return;
   }
 
@@ -3174,6 +3409,9 @@ async function renderOptimizationTab(container, params) {
     acceptedOnly: params.all !== "1",
   };
   let redrawFn = () => {};
+  let nanoUnitEl = null;
+  const nanoUnit = () =>
+    state.metric === "speedup" ? "speedup vs May 2024 baseline (×)" : "minutes (lower is faster)";
   const sync = () => {
     replaceParams({
       series: "nanogpt",
@@ -3181,6 +3419,7 @@ async function renderOptimizationTab(container, params) {
       scale: state.scale === "log" ? "" : state.scale,
       all: state.acceptedOnly ? "" : "1",
     });
+    if (nanoUnitEl) nanoUnitEl.textContent = nanoUnit();
     redrawFn();
   };
 
@@ -3198,7 +3437,7 @@ async function renderOptimizationTab(container, params) {
     datasetId: "algorithms-nanogpt",
     provenance: { all: true },
     primaryFile: "data.csv",
-    meta,
+    meta: { ...meta, unit: nanoUnit() },
     legendNode,
     backAction: { label: "Optimization", onClick: () => navigate("curve-bending", "optimization") },
     controls: [
@@ -3279,7 +3518,7 @@ async function renderOptimizationTab(container, params) {
             ? Plot.dot(prPts, {
                 x: "date",
                 y: yKey,
-                fill: theme.panel,
+                fill: theme.bg,
                 stroke: (d) => agentColor(d.agent),
                 strokeWidth: 1.6,
                 r: 3.6,
@@ -3306,24 +3545,16 @@ async function renderOptimizationTab(container, params) {
   });
 
   redrawFn = zoom.redraw;
+  nanoUnitEl = zoom.element.querySelector(".figure-head .figure-subtitle");
   container.appendChild(zoom.element);
 }
 
-
-
-
-
-
-
-
-
-
-
 async function renderOtherTab(container, params) {
   const disc = await loadDiscoveryBundle();
+  if (!container.isConnected) return;
   if (params && params.series && disc.metaBySlug.has(params.series)) {
     const sm = disc.metaBySlug.get(params.series);
-    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "other", "Other", disc.meta);
+    renderDiscoverySeriesZoom(container, sm, disc.bySlug.get(sm.slug) || [], "other", "Other", disc.meta, { params });
     return;
   }
   container.appendChild(
@@ -3395,6 +3626,7 @@ function scienceMedian(flows) {
 
 async function renderDiscoveriesTab(container, params) {
   const sci = await loadDiscoveryBundle("scientific-discoveries");
+  if (!container.isConnected) return;
   const TAB = "discoveries";
 
   if (params && params.series && sci.metaBySlug.has(params.series)) {
@@ -3429,6 +3661,7 @@ async function renderDiscoveriesTab(container, params) {
   let tabView = params && params.view === "flow" ? "flow" : "cumulative";
   container.appendChild(
     renderInclusionBox({
+      linksLabel: "Catalogues",
       criteria: [
         {
           title: "Authoritative public catalogue",
