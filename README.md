@@ -17,10 +17,11 @@ Open `http://localhost:8000` and refresh after editing any file in `src/` or `da
 ## Architecture
 
 - **Dashboards & subtabs** (`src/dashboards/`):
-  - `benchmarks`: ECI log-odds over time (`eci`), benchmark facet grid (`facets`), cost, tokens and steps of benchmark runs (`costs`), inference-time scaling curves (`scaling`), perplexity (`perplexity`).
+  - `benchmarks`: ECI log-odds over time (`eci`), composite indices (`indices`), time horizons (`time-horizon`), benchmark facet grid (`facets`), cost, tokens and steps of benchmark runs (`costs`), inference-time scaling curves (`scaling`), swarm scaling (`swarm`), perplexity (`perplexity`).
   - `curve-bending`: real-world metrics (`overview` facet default, plus `cyber`, `math-problems`, `math-bounds`, `optimization`, `discoveries`, `historical-discoveries`, `forecast-error`, `prediction-error`, `lab-rd`, `other`).
   - `labs`: cross-lab facet overview and per-lab subtabs (`openai`, `anthropic`, `google-deepmind`, `xai`, `meta-ai`, `deepseek`).
   - `financials`: revenue, capex, valuations, inference costs.
+  - `econ-forecasts`: macro & AI-impact economic forecast timelines and breakdowns.
   - `persuasion`: AI persuasion RCT meta-analysis forest plot + study breakdowns.
   - `r-and-d`: cumulative R&D vs cumulative progress (Bloom et al. + AI series).
 - **Scratch dashboards** (`src/dashboards/scratch.js`): unlisted from the main nav; accessible via direct URL `#scratch/<id>` and the subtle footer `Scratch` index link.

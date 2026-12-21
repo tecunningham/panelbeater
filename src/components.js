@@ -88,9 +88,12 @@ export function renderFacetCard({
     )
   );
 
-  // Render once laid out (fallback to 320px if detached)
-  requestAnimationFrame(() => {
-    const w = Math.max(260, Math.floor(plotHost.clientWidth || 320));
+  // Render once laid out and re-render cleanly on container resize (fallback to 320px if detached)
+  let lastWidth = 0;
+  const drawCard = () => {
+    const w = Math.max(220, Math.floor(plotHost.clientWidth || 320));
+    if (w === lastWidth && plotHost.childElementCount > 0) return;
+    lastWidth = w;
     try {
       const svg = renderPlot(w);
       plotHost.innerHTML = "";
@@ -99,7 +102,18 @@ export function renderFacetCard({
       plotHost.innerHTML = "";
       plotHost.appendChild(el("span", { class: "badge warn" }, `Plot error: ${err.message}`));
     }
+  };
+  requestAnimationFrame(drawCard);
+
+  let resizeTimer = null;
+  const ro = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (document.body.contains(plotHost)) drawCard();
+      else ro.disconnect();
+    }, 120);
   });
+  ro.observe(plotHost);
 
   return card;
 }
@@ -142,40 +156,131 @@ export function renderPlaceholderFacet({
   );
 }
 
-/** Export an Observable Plot SVG wrapped with clinical title, subtitle, and provenance footer as a 2x PNG. */
+function wrapCanvasText(ctx, text, maxWidth, maxLines = 2) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let current = "";
+  for (let i = 0; i < words.length; i++) {
+    const candidate = current ? `${current} ${words[i]}` : words[i];
+    if (ctx.measureText(candidate).width <= maxWidth || !current) {
+      current = candidate;
+    } else {
+      lines.push(current);
+      current = words[i];
+      if (lines.length === maxLines - 1) {
+        let rest = [current, ...words.slice(i + 1)].join(" ");
+        while (rest.length > 1 && ctx.measureText(`${rest}…`).width > maxWidth) {
+          rest = rest.slice(0, -1).trimEnd();
+        }
+        lines.push(ctx.measureText(rest).width <= maxWidth ? rest : `${rest}…`);
+        return lines;
+      }
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+function extractLegendItems(frameEl) {
+  const container = frameEl.querySelector(".legend-row, .pers-legend, .lrd-legend");
+  if (!container) return [];
+  const items = [];
+  for (const node of container.children) {
+    if (node.getAttribute("aria-pressed") === "false") continue;
+    const text = (node.textContent || "").trim();
+    if (!text) continue;
+    const sw = node.querySelector(".swatch, .pers-swatch, .lrd-swatch");
+    let color = null;
+    let dashed = false;
+    let hollow = false;
+    if (sw) {
+      const cs = getComputedStyle(sw);
+      const isLine = sw.classList.contains("lrd-swatch");
+      if (isLine) {
+        color = cs.borderTopColor;
+        dashed = cs.borderTopStyle === "dashed";
+      } else {
+        const bg = cs.backgroundColor;
+        const border = cs.borderTopColor;
+        const borderW = parseFloat(cs.borderTopWidth) || 0;
+        hollow = borderW >= 1.2 && (bg === "rgba(0, 0, 0, 0)" || bg === "transparent" || sw.classList.contains("hollow"));
+        color = hollow ? border : bg;
+      }
+    }
+    items.push({ text, color, dashed, hollow });
+  }
+  return items;
+}
+
+/** Export Observable Plot SVG(s) wrapped with clinical title, wrapped subtitle, legend, and provenance footer as a 2x PNG. */
 async function exportFigurePng(frameEl, filenameBase, title, subtitle, provenanceLine) {
-  const svg = frameEl.querySelector("svg");
-  if (!svg) return;
+  const canvasHost = frameEl.querySelector(".figure-canvas") || frameEl;
+  const svgs = Array.from(canvasHost.querySelectorAll("svg"));
+  if (!svgs.length) return;
   const theme = getPlotTheme();
-  const rect = svg.getBoundingClientRect();
-  const svgW = Math.max(600, Math.round(rect.width || Number(svg.getAttribute("width")) || 900));
-  const svgH = Math.max(260, Math.round(rect.height || Number(svg.getAttribute("height")) || 420));
 
-  const padX = 28;
-  const headerH = subtitle ? 64 : 44;
-  const footerH = 34;
-  const totalW = svgW + padX * 2;
-  const totalH = headerH + svgH + footerH + 12;
-
-  const clone = svg.cloneNode(true);
-  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  clone.setAttribute("width", String(svgW));
-  clone.setAttribute("height", String(svgH));
-  // Ensure computed color carries into standalone SVG image
-  clone.style.color = theme.ink;
-  clone.style.fontFamily = theme.fontSans;
-
-  const xml = new XMLSerializer().serializeToString(clone);
-  const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-
+  const panels = [];
+  const urls = [];
   try {
-    const img = await new Promise((resolve, reject) => {
-      const i = new Image();
-      i.onload = () => resolve(i);
-      i.onerror = reject;
-      i.src = url;
-    });
+    for (const svg of svgs) {
+      const rect = svg.getBoundingClientRect();
+      const w = Math.max(240, Math.round(rect.width || Number(svg.getAttribute("width")) || 900));
+      const h = Math.max(80, Math.round(rect.height || Number(svg.getAttribute("height")) || 420));
+      const clone = svg.cloneNode(true);
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("width", String(w));
+      clone.setAttribute("height", String(h));
+      clone.style.color = theme.ink;
+      clone.style.fontFamily = theme.fontSans;
+      const xml = new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      urls.push(url);
+      const img = await new Promise((resolve, reject) => {
+        const i = new Image();
+        i.onload = () => resolve(i);
+        i.onerror = reject;
+        i.src = url;
+      });
+      panels.push({ img, w, h });
+    }
+
+    const padX = 28;
+    const panelGap = 8;
+    const contentW = Math.max(600, ...panels.map((p) => p.w));
+    const totalW = contentW + padX * 2;
+
+    const measureCanvas = document.createElement("canvas");
+    const mctx = measureCanvas.getContext("2d");
+    mctx.font = `400 12.5px ${theme.fontSans}`;
+    const subLines = subtitle ? wrapCanvasText(mctx, subtitle, contentW, 2) : [];
+
+    const legendItems = extractLegendItems(frameEl);
+    mctx.font = `400 11.5px ${theme.fontSans}`;
+    const legendRows = [];
+    if (legendItems.length) {
+      let row = [];
+      let rowW = 0;
+      for (const item of legendItems) {
+        const itemW = (item.color ? 18 : 0) + mctx.measureText(item.text).width + 16;
+        if (row.length && rowW + itemW > contentW) {
+          legendRows.push(row);
+          row = [item];
+          rowW = itemW;
+        } else {
+          row.push(item);
+          rowW += itemW;
+        }
+      }
+      if (row.length) legendRows.push(row);
+    }
+
+    const headerH = 36 + subLines.length * 17 + (subLines.length ? 6 : 0);
+    const legendH = legendRows.length ? legendRows.length * 18 + 6 : 0;
+    const svgTotalH = panels.reduce((acc, p) => acc + p.h, 0) + Math.max(0, panels.length - 1) * panelGap;
+    const footerH = 34;
+    const totalH = headerH + legendH + svgTotalH + footerH + 12;
 
     const scale = 2;
     const canvas = document.createElement("canvas");
@@ -191,31 +296,76 @@ async function exportFigurePng(frameEl, filenameBase, title, subtitle, provenanc
     ctx.font = `600 18px ${theme.fontSans}`;
     ctx.fillText(title, padX, 28);
 
-    if (subtitle) {
+    if (subLines.length) {
       ctx.fillStyle = theme.muted;
       ctx.font = `400 12.5px ${theme.fontSans}`;
-      ctx.fillText(subtitle.slice(0, 125), padX, 48);
+      subLines.forEach((line, idx) => ctx.fillText(line, padX, 48 + idx * 17));
     }
 
-    ctx.drawImage(img, padX, headerH, svgW, svgH);
+    let cursorY = headerH;
+    if (legendRows.length) {
+      ctx.font = `400 11.5px ${theme.fontSans}`;
+      for (const row of legendRows) {
+        let x = padX;
+        const y = cursorY + 11;
+        for (const item of row) {
+          if (item.color) {
+            if (item.dashed) {
+              ctx.save();
+              ctx.strokeStyle = item.color;
+              ctx.lineWidth = 2;
+              ctx.setLineDash([4, 2]);
+              ctx.beginPath();
+              ctx.moveTo(x, y - 3.5);
+              ctx.lineTo(x + 12, y - 3.5);
+              ctx.stroke();
+              ctx.restore();
+            } else if (item.hollow) {
+              ctx.strokeStyle = item.color;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.arc(x + 5, y - 3.5, 4, 0, Math.PI * 2);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = item.color;
+              ctx.beginPath();
+              ctx.arc(x + 5, y - 3.5, 4.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            x += 16;
+          }
+          ctx.fillStyle = theme.muted;
+          ctx.fillText(item.text, x, y);
+          x += ctx.measureText(item.text).width + 16;
+        }
+        cursorY += 18;
+      }
+      cursorY += 6;
+    }
+
+    for (const p of panels) {
+      ctx.drawImage(p.img, padX, cursorY, p.w, p.h);
+      cursorY += p.h + panelGap;
+    }
+    const footerTop = headerH + legendH + svgTotalH + 8;
 
     ctx.strokeStyle = theme.line;
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(padX, headerH + svgH + 8);
-    ctx.lineTo(totalW - padX, headerH + svgH + 8);
+    ctx.moveTo(padX, footerTop);
+    ctx.lineTo(totalW - padX, footerTop);
     ctx.stroke();
 
     ctx.fillStyle = theme.muted;
     ctx.font = `400 11px ${theme.fontSans}`;
-    ctx.fillText(provenanceLine, padX, headerH + svgH + 26);
+    ctx.fillText(provenanceLine, padX, footerTop + 18);
 
     const a = document.createElement("a");
     a.download = `${filenameBase}.png`;
     a.href = canvas.toDataURL("image/png");
     a.click();
   } finally {
-    URL.revokeObjectURL(url);
+    for (const u of urls) URL.revokeObjectURL(u);
   }
 }
 
@@ -455,6 +605,7 @@ export function renderZoomFrame({
   sources = null, // explicit [{ name, url }] for this figure; overrides the dataset credit in the bar
   provenance = null, // optional { dataset, files, intermediate } for derived series
   lineage = null, // optional { label, metric, file, steps } (or a function returning it) for the per-series drawer
+  showLineage = true,
 }) {
   const seriesName = () => (typeof series === "function" ? series() : series);
   // Per-series drawer whenever this figure credits one series' own sources rather than the dataset's.
@@ -620,22 +771,25 @@ export function renderZoomFrame({
         datasetId, primaryFile: filename, meta, file: series?.file, sources: currentSources(), provenance: config,
       }));
     }
-    const next = renderLineageDrawer(meta, datasetId, series);
-    if (!next) return;
-    if (drawer) {
-      next.open = drawer.open;
-      drawer.replaceWith(next);
-    } else {
-      shell.appendChild(next);
+    if (showLineage) {
+      const next = renderLineageDrawer(meta, datasetId, series);
+      if (next) {
+        if (drawer) {
+          next.open = drawer.open;
+          drawer.replaceWith(next);
+        } else {
+          shell.appendChild(next);
+        }
+        drawer = next;
+      }
     }
-    drawer = next;
   };
   drawLineage();
 
   const redraw = () => {
     drawSources();
     drawLineage();
-    const w = Math.max(520, Math.floor(plotHost.clientWidth || 1040));
+    const w = Math.max(280, Math.floor(plotHost.clientWidth || 1040));
     try {
       const svg = renderPlot(w);
       plotHost.innerHTML = "";
@@ -825,20 +979,22 @@ export function renderAnnotationNotes(annotations = []) {
 }
 
 /** Collapsible inclusion-criteria box (ordered list plus optional links). */
-export function renderInclusionBox({ criteria, links = [], label = "Inclusion criteria" }) {
+export function renderInclusionBox({ criteria, links = [], label = "Inclusion criteria", linksLabel = "" }) {
   const items = Array.isArray(criteria) ? criteria : [criteria];
+  const hashOf = (lnk) => lnk.hash || (typeof lnk.url === "string" && lnk.url.startsWith("#") ? lnk.url : "");
   const linkNodes = [];
   links.forEach((lnk, idx) => {
     if (idx > 0) linkNodes.push(el("span", { style: { opacity: 0.45 } }, "·"));
-    if (lnk.hash) {
+    const h = hashOf(lnk);
+    if (h) {
       linkNodes.push(
         el(
           "a",
           {
-            href: lnk.hash,
+            href: h,
             onclick: (e) => {
               e.preventDefault();
-              window.location.hash = lnk.hash;
+              window.location.hash = h;
             },
           },
           lnk.label
@@ -861,8 +1017,18 @@ export function renderInclusionBox({ criteria, links = [], label = "Inclusion cr
     )
   );
 
+  const allInternal = links.length > 0 && links.every((lnk) => Boolean(hashOf(lnk)));
+  const resolvedLabel = linksLabel || (allInternal ? "Related tabs" : "External analyses");
   const metaParts = [`${items.length} ${items.length === 1 ? "criterion" : "criteria"}`];
-  if (links.length) metaParts.push(`${links.length} external ${links.length === 1 ? "analysis" : "analyses"}`);
+  if (links.length) {
+    if (linksLabel) {
+      metaParts.push(`${links.length} ${linksLabel.toLowerCase()}`);
+    } else if (allInternal) {
+      metaParts.push(`${links.length} related ${links.length === 1 ? "tab" : "tabs"}`);
+    } else {
+      metaParts.push(`${links.length} external ${links.length === 1 ? "analysis" : "analyses"}`);
+    }
+  }
 
   return el(
     "details",
@@ -884,7 +1050,7 @@ export function renderInclusionBox({ criteria, links = [], label = "Inclusion cr
       { class: "cb-inclusion-body" },
       listNode,
       links.length
-        ? el("div", { class: "cb-inclusion-links" }, el("strong", {}, "External analyses:"), ...linkNodes)
+        ? el("div", { class: "cb-inclusion-links" }, el("strong", {}, `${resolvedLabel}:`), ...linkNodes)
         : null
     )
   );
