@@ -5,7 +5,7 @@ import {
   el, renderFacetCard, renderFacetGroup, renderInclusionBox, renderLineageDrawer, renderZoomFrame, segmentedControl,
 } from "../components.js";
 import { datasetFileUrl, getMeta, loadCsv } from "../data.js";
-import { replaceParams } from "../router.js";
+import { navigate, replaceParams } from "../router.js";
 import { getPlotTheme, plotStyle, SERIES_COLORS } from "../theme.js";
 
 // One list of series (datasets/forecast-error-panel), one inclusion rule, one card design.
@@ -25,11 +25,15 @@ const RULE = [
   { title: "At least 5 years before 2026", text: "to estimate a pre-2026 trend." },
   { title: "Data in 2026", text: "so there is something to compare with the trend. Annual series join when their 2026 verification is published." },
 ];
-// Same 2026 highlight as the other Curve-Bending panels: crimson ribbon from 2026 to now, dashed
+// Same 2026 highlight as the other Curve-Bending panels: crimson ribbon from 2026 to snapshot date, dashed
 // boundary rule, pre-2026 in primary blue and 2026 onward in crimson.
 const COLOR_2026 = SERIES_COLORS.ai;
 const CUT_2026 = new Date(Date.UTC(2026, 0, 1));
-const NOW = new Date(Math.max(Date.now(), Date.UTC(2026, 11, 14)));
+const FALLBACK_AS_OF = new Date(Date.UTC(2026, 11, 18));
+const parseAsOf = (asOf) => {
+  const d = asOf ? new Date(`${asOf}T00:00:00Z`) : null;
+  return d && !Number.isNaN(d.getTime()) ? d : FALLBACK_AS_OF;
+};
 const MEASURE = {
   ratio: "Error ÷ naive baseline",
   error: "Error",
@@ -72,7 +76,7 @@ function load() {
     }
     const order = s => DOMAIN_ORDER.indexOf(s.domain) * 1000 + (s.included ? 0 : 500);
     series.sort((a, b) => order(a) - order(b));
-    return { meta, series, bySlug };
+    return { meta, series, bySlug, asOf: parseAsOf(meta?.as_of) };
   });
   return bundle;
 }
@@ -102,7 +106,7 @@ function robustDomain(values, pad = 1.3) {
 
 // Shared card / detail chart on a log scale. field "rel" is the headline measure divided by its
 // pre-2026 level, with the pre-2026 trend and its 2026 prediction band; "y" is the native error.
-function seriesPlot(s, pts, { width, height, compact, field = "rel" }) {
+function seriesPlot(s, pts, { width, height, compact, field = "rel", now = FALLBACK_AS_OF }) {
   const theme = getPlotTheme();
   const monthly = s.cadence === "monthly";
   const data = pts.map(p => ({ ...p, date: toDate(p.t, s.cadence), v: p[field] })).filter(p => p.v > 0);
@@ -116,31 +120,38 @@ function seriesPlot(s, pts, { width, height, compact, field = "rel" }) {
   const domain = robustDomain(data.map(p => p.v));
   const isPost = p => p.date >= CUT_2026;
   const first = data[0]?.date || CUT_2026;
+  const maxData = data.length ? data[data.length - 1].date : now;
+  const xEnd = maxData > now ? maxData : now;
   const smooth = monthly ? trailingMedian(data) : data;
+  const confirmed = data.filter(p => !p.provisional);
+  const preDots = confirmed.filter(p => !isPost(p));
+  const postDots = confirmed.filter(isPost);
   const yLabel = field === "rel" ? MEASURE[s.measure] + ", relative to its pre-2026 level (log)" : s.metric + " (log)";
   return Plot.plot({
     width, height, style: plotStyle(compact),
     marginLeft: compact ? 40 : 70, marginBottom: compact ? 24 : 52, marginRight: 10, marginTop: 8,
-    x: { type: "utc", domain: [first, NOW], label: compact ? null : "Period", labelAnchor: "center", ticks: compact ? 4 : 8 },
+    x: { type: "utc", domain: [first, xEnd], label: compact ? null : "Period", labelAnchor: "center", ticks: compact ? 4 : 8 },
     y: { type: "log", domain: field === "rel" ? domain : undefined, clamp: field === "rel", grid: true,
          label: compact ? null : yLabel, labelAnchor: "center", ticks: compact ? 4 : 8,
          tickFormat: v => fmt(v) },
     marks: [
-      Plot.rectX([0], { x1: first > CUT_2026 ? first : CUT_2026, x2: NOW, fill: COLOR_2026, fillOpacity: 0.16 }),
+      Plot.rectX([0], { x1: first > CUT_2026 ? first : CUT_2026, x2: xEnd, fill: COLOR_2026, fillOpacity: 0.16 }),
       first < CUT_2026 && Plot.ruleX([CUT_2026], { stroke: COLOR_2026, strokeOpacity: 0.65, strokeDasharray: "3,3", strokeWidth: 1.25 }),
       field === "rel" && Plot.ruleY([1], { stroke: theme.muted, strokeDasharray: "3,4" }),
       post.length > 0 && Plot.areaY(post, { x: "date", y1: "low", y2: "high", fill: theme.ink, fillOpacity: 0.12 }),
       trend.length > 0 && Plot.lineY(trend, { x: "date", y: "trend", stroke: theme.ink, strokeDasharray: "4,3", strokeWidth: 1 }),
-      Plot.dot(data.filter(p => !p.provisional), { x: "date", y: "v", fill: p => (isPost(p) ? COLOR_2026 : SERIES_COLORS.primary),
-                       fillOpacity: p => (monthly && !isPost(p) ? 0.35 : 0.9), r: p => (monthly && !isPost(p) ? 1.3 : 2.4) }),
+      // Split pre/post dots so r and fillOpacity stay scalar constants (STYLE.md).
+      preDots.length > 0 && Plot.dot(preDots, { x: "date", y: "v", fill: SERIES_COLORS.primary,
+        fillOpacity: monthly ? 0.35 : 0.9, r: monthly ? 1.3 : 2.4 }),
+      postDots.length > 0 && Plot.dot(postDots, { x: "date", y: "v", fill: COLOR_2026, fillOpacity: 0.9, r: 2.4 }),
       Plot.lineY(smooth, { x: "date", y: "v", stroke: SERIES_COLORS.primary, strokeWidth: monthly ? 2 : 1.2 }),
       // Redraw the 2026 stretch in crimson, joined to the last pre-2026 point so there is no gap.
       Plot.lineY(smooth.filter((p, i) => isPost(p) || (smooth[i + 1] && isPost(smooth[i + 1]))),
         { x: "date", y: "v", stroke: COLOR_2026, strokeWidth: monthly ? 2 : 1.2,
           strokeDasharray: data.some(p => p.provisional) ? "3,3" : null }),
       // Provisional values (not yet published by the source) are hollow and joined by a dashed line.
-      Plot.dot(data.filter(p => p.provisional), { x: "date", y: "v", r: 3, fill: "white", stroke: COLOR_2026, strokeWidth: 1.5 }),
-      !compact && Plot.tip(data, Plot.pointerX({
+      Plot.dot(data.filter(p => p.provisional), { x: "date", y: "v", r: 3, fill: theme.bg, stroke: COLOR_2026, strokeWidth: 1.5 }),
+      data.length > 0 && Plot.tip(data, Plot.pointerX({
         x: "date", y: "v",
         title: p => [p.period + (p.provisional ? " (provisional)" : "") + (p.n ? " · n = " + Number(p.n).toLocaleString() : ""),
           s.metric + ": " + fmt(p.y),
@@ -157,7 +168,7 @@ function devText(s) {
     : "2026 vs trend " + fmtPct(s.dev) + " [" + fmtPct(s.lo) + ", " + fmtPct(s.hi) + "]";
 }
 
-function card(s, bySlug, open) {
+function card(s, bySlug, asOf, open) {
   // Lead with the plain-language description (acronyms spelled out), then any caveat.
   const subtitle = [s.about + ".",
     s.break_note ? " Break: " + s.break_note + "."
@@ -169,47 +180,68 @@ function card(s, bySlug, open) {
     badgeTone: s.break_note ? "warn" : "placeholder",
     footerLeft: s.first + "–" + s.last + (s.dev === null ? "" : " · 2026 " + fmtPct(s.dev) + " vs trend"),
     onClick: () => open(s.slug),
-    renderPlot: width => seriesPlot(s, bySlug.get(s.slug) || [], { width, height: 140, compact: true }),
+    renderPlot: width => seriesPlot(s, bySlug.get(s.slug) || [], { width, height: 140, compact: true, now: asOf }),
   });
 }
 
-function domainGroups(list, bySlug, open) {
+function domainGroups(list, bySlug, asOf, open) {
   return DOMAIN_ORDER.map(d => {
     const items = list.filter(s => s.domain === d);
     if (!items.length) return null;
     return renderFacetGroup({
       title: items[0].domain_label,
       subtitle: items.length + " series",
-      items: items.map(s => card(s, bySlug, open)),
+      items: items.map(s => card(s, bySlug, asOf, open)),
     });
   }).filter(Boolean);
 }
 
 // Dot-and-interval chart, one small plot per domain sharing the x axis.
 function dotChart(list, { value, lo, hi, level, label, log = true, domain }) {
-  const theme = getPlotTheme();
-  const width = Math.min(1100, (document.querySelector("main")?.clientWidth || 1100) - 40);
-  const parts = DOMAIN_ORDER.map(d => {
-    const rows = list.filter(s => s.domain === d && value(s) !== null).sort((a, b) => value(a) - value(b));
-    if (!rows.length) return null;
-    const plot = Plot.plot({
-      width, height: 26 + 20 * rows.length, style: plotStyle(), marginLeft: 260, marginRight: 30, marginTop: 4, marginBottom: 22,
-      x: { type: log ? "log" : "linear", domain, clamp: true, grid: true, label: null,
-           tickFormat: log ? (v => fmtPct(100 * (v - 1))) : (v => v + "%/yr") },
-      y: { domain: rows.map(s => s.short), label: null },
-      marks: [
-        Plot.ruleX([log ? 1 : 0], { stroke: theme.muted }),
-        lo && Plot.ruleY(rows, { y: "short", x1: s => lo(s), x2: s => hi(s), stroke: theme.accent, strokeOpacity: 0.45, strokeWidth: 2 }),
-        Plot.dot(rows, { y: "short", x: value, r: 3.5, fill: s => (s.included ? theme.accent : "white"), stroke: theme.accent }),
-        level && Plot.dot(rows.filter(s => level(s) !== null), { y: "short", x: level, r: 4, symbol: "diamond", fill: "none", stroke: COLOR_2026, strokeWidth: 1.5 }),
-        Plot.tip(rows, Plot.pointerY({ y: "short", x: value, title: s => [s.title, MEASURE[s.measure], devText(s),
-          s.level !== null && "2026 vs same months of 2023–25: " + fmtPct(s.level),
-          "Pre-2026 trend " + s.slope + "%/yr", !s.included && "Fails rule: " + s.fails].filter(Boolean).join("\n") })),
-      ].filter(Boolean),
-    });
-    return el("div", { class: "fe-dot-domain" }, el("div", { class: "facet-group-title" }, rows[0].domain_label), plot);
-  }).filter(Boolean);
-  return el("div", { class: "fe-dot-chart" }, el("p", { class: "figure-caption" }, label), ...parts);
+  const wrap = el("div", { class: "fe-dot-chart" });
+  const body = el("div");
+  wrap.append(el("p", { class: "figure-caption" }, label), body);
+
+  let lastW = 0;
+  const render = () => {
+    const theme = getPlotTheme();
+    const width = Math.max(320, Math.min(1100, Math.floor((wrap.clientWidth || document.querySelector("main")?.clientWidth || 1100) - 8)));
+    if (width === lastW && body.childElementCount > 0) return;
+    lastW = width;
+    const marginLeft = Math.min(260, Math.max(130, Math.floor(width * 0.34)));
+    const parts = DOMAIN_ORDER.map(d => {
+      const rows = list.filter(s => s.domain === d && value(s) !== null).sort((a, b) => value(a) - value(b));
+      if (!rows.length) return null;
+      const plot = Plot.plot({
+        width, height: 26 + 20 * rows.length, style: plotStyle(), marginLeft, marginRight: 24, marginTop: 4, marginBottom: 22,
+        x: { type: log ? "log" : "linear", domain, clamp: true, grid: true, label: null,
+             tickFormat: log ? (v => fmtPct(100 * (v - 1))) : (v => v + "%/yr") },
+        y: { domain: rows.map(s => s.short), label: null },
+        marks: [
+          Plot.ruleX([log ? 1 : 0], { stroke: theme.muted }),
+          lo && Plot.ruleY(rows, { y: "short", x1: s => lo(s), x2: s => hi(s), stroke: theme.accent, strokeOpacity: 0.45, strokeWidth: 2 }),
+          Plot.dot(rows, { y: "short", x: value, r: 3.5, fill: s => (s.included ? theme.accent : theme.bg), stroke: theme.accent }),
+          level && Plot.dot(rows.filter(s => level(s) !== null), { y: "short", x: level, r: 4, symbol: "diamond", fill: "none", stroke: COLOR_2026, strokeWidth: 1.5 }),
+          Plot.tip(rows, Plot.pointerY({ y: "short", x: value, title: s => [s.title, MEASURE[s.measure], devText(s),
+            s.level !== null && "2026 vs same months of 2023–25: " + fmtPct(s.level),
+            s.slope !== null && "Pre-2026 trend " + s.slope + "%/yr", !s.included && "Fails rule: " + s.fails].filter(Boolean).join("\n") })),
+        ].filter(Boolean),
+      });
+      return el("div", { class: "fe-dot-domain" }, el("div", { class: "facet-group-title" }, rows[0].domain_label), plot);
+    }).filter(Boolean);
+    body.replaceChildren(...parts);
+  };
+  requestAnimationFrame(render);
+  let timer = null;
+  const ro = new ResizeObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (document.body.contains(wrap)) render();
+      else ro.disconnect();
+    }, 120);
+  });
+  ro.observe(wrap);
+  return wrap;
 }
 
 const devChart = list => dotChart(list, {
@@ -220,15 +252,21 @@ const devChart = list => dotChart(list, {
   label: "Blue dot and bar: average 2026 value relative to each series’ extrapolated pre-2026 trend, with 95% interval. Red diamond: 2026 relative to the same months of 2023–25, with no trend assumed. Left of 0% means lower error than expected. Each series uses error ÷ naive baseline where the source has a baseline, otherwise its native error. Axis clamped to −60%…+150%.",
 });
 
-function detail(container, s, pts, meta, back) {
+function detail(container, s, pts, meta, asOf, back) {
   const ratioHeadline = s.measure === "ratio";
   const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } };
   // The figure's "Source" credit names the original publisher; the GitHub button still opens the dataset.
-  const credit = s.upstream_url ? { ...meta, source_name: host(s.upstream_url), source_url: s.upstream_url } : meta;
-  const frame = (field, title, subtitle) => renderZoomFrame({
-    title: s.short + " · " + title, subtitle, meta: credit, datasetId: ID, primaryFile: "points.csv", provenance: false,
-    renderPlot: width => seriesPlot(s, pts, { width, height: 380, compact: false, field }),
-  }).element;
+  const baseCredit = s.upstream_url ? { ...meta, source_name: host(s.upstream_url), source_url: s.upstream_url } : meta;
+  const frame = (field, title, subtitle) => {
+    const unit = field === "rel" ? `${MEASURE[s.measure]} (pre-2026 = 1)` : s.metric;
+    const elem = renderZoomFrame({
+      title: s.short + " · " + title, subtitle, meta: { ...baseCredit, unit }, datasetId: ID, primaryFile: "points.csv", provenance: false,
+      renderPlot: width => seriesPlot(s, pts, { width, height: 380, compact: false, field, now: asOf }),
+    }).element;
+    // Render one shared lineage drawer below the provenance graph instead of duplicating it under side-by-side frames.
+    if (ratioHeadline) elem.querySelector(".lineage-drawer")?.remove();
+    return elem;
+  };
   // Some series carry the publisher's page as source_url; the dataset folder is then named by s.source.
   const folder = s.source_url.includes("/datasets/") ? s.source_url
     : "https://github.com/tecunningham/panelbeater/tree/main/datasets/" + s.source;
@@ -258,22 +296,41 @@ function detail(container, s, pts, meta, back) {
       frame("y", "Error", ratioHeadline ? "Native units on a log scale. Red marks 2026."
         : "Native units on a log scale. Dashed: log-linear trend fitted before 2026; grey band: 95% prediction interval for 2026. Red marks 2026.")),
     renderProvenance({ datasetId: ID, meta, primaryFile: "points.csv", sources: [], provenance: forecastInputs(s) }),
+    ratioHeadline ? renderLineageDrawer(baseCredit, ID) : null,
   );
 }
 
 export async function renderForecastErrorTab(container, params = {}) {
-  const { meta, series, bySlug } = await load();
+  const { meta, series, bySlug, asOf } = await load();
+  if (!container.isConnected) return;
   const bySeries = new Map(series.map(s => [s.slug, s]));
   const legacy = params.grid && (LEGACY[params.grid] || "grid-" + params.grid);
-  let slug = bySeries.has(params.series) ? params.series : bySeries.has(legacy) ? legacy : null;
+  const slug = bySeries.has(params.series) ? params.series : bySeries.has(legacy) ? legacy : null;
   let view = VIEWS.some(v => v.value === params.view) ? params.view : "overview";
   const host = el("div");
   container.replaceChildren(host);
 
-  const open = s => { slug = s; draw(); window.scrollTo?.(0, 0); };
+  const open = s => {
+    navigate("curve-bending", "forecast-error", {
+      ...(view === "overview" ? {} : { view }),
+      series: s,
+    });
+    window.scrollTo?.(0, 0);
+  };
+  const back = () => {
+    navigate("curve-bending", "forecast-error", view === "overview" ? {} : { view });
+  };
+
+  if (slug) {
+    if (params.grid && !params.series) {
+      replaceParams({ series: slug, grid: null });
+    }
+    detail(host, bySeries.get(slug), bySlug.get(slug) || [], meta, asOf, back);
+    return;
+  }
+
   function draw() {
-    replaceParams({ view: view === "overview" ? null : view, series: slug, grid: null, cutoff: null, units: null, show: null, scope: null, domain: null, ymode: null });
-    if (slug) return detail(host, bySeries.get(slug), bySlug.get(slug) || [], meta, () => { slug = null; draw(); });
+    replaceParams({ view: view === "overview" ? null : view, series: null, grid: null, cutoff: null, units: null, show: null, scope: null, domain: null, ymode: null });
     const controls = el("div", { class: "cb-controls-bar" },
       segmentedControl("View", VIEWS, view, v => { view = v; draw(); }));
     const included = series.filter(s => s.included);
@@ -284,7 +341,7 @@ export async function renderForecastErrorTab(container, params = {}) {
       el("strong", {}, "Cards: "),
       "each card is one forecaster at one lead: error ÷ naive baseline where the source has a baseline, otherwise error, divided by its own pre-2026 average (1 = old level, log scale, lower is better). ",
       "Dots are periods, the solid line a 12-month median for monthly series. The dashed line and grey band extend the pre-2026 trend. ",
-      el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "Red marks 2026."), " Click a card for details.");
+      el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "Red marks 2026."), " Hover for values; click a card for details.");
     let body;
     if (view === "overview") {
       const median = v => { const a = v.filter(x => x !== null).sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
@@ -295,7 +352,7 @@ export async function renderForecastErrorTab(container, params = {}) {
       more.addEventListener("toggle", () => {
         // The groups need their own wrapper: <details> lays its content out in an inner slot, so the
         // shared-row flex rule never reaches them and every grid collapses to one column.
-        if (more.open && more.children.length === 1) more.append(el("div", {}, ...domainGroups(excluded, bySlug, open)));
+        if (more.open && more.children.length === 1) more.append(el("div", {}, ...domainGroups(excluded, bySlug, asOf, open)));
       }, { once: false });
       body = [rule,
         el("h3", { class: "fe-h" }, `Does 2026 depart from the earlier trend? ${summary.length} series`),
@@ -304,10 +361,10 @@ export async function renderForecastErrorTab(container, params = {}) {
           breaks.length ? "Not in this chart because of documented comparability breaks: " + breaks.map(s => s.short).join(", ") + "." : ""),
         devChart(summary),
         el("h3", { class: "fe-h" }, `Series meeting the rule, by domain (${included.length})`),
-        legend, ...domainGroups(included, bySlug, open), more];
+        legend, ...domainGroups(included, bySlug, asOf, open), more];
     } else if (view === "all") {
       body = [el("p", { class: "figure-caption" }, `All ${series.length} series. Excluded series are marked with the criteria they fail.`),
-        legend, ...domainGroups(series, bySlug, open)];
+        legend, ...domainGroups(series, bySlug, asOf, open)];
     } else if (view === "rates") {
       body = [
         el("h3", { class: "fe-h" }, "2026 deviation from the pre-2026 trend, every series with a test"),

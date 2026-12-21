@@ -2,7 +2,7 @@ import { labInputs, aeci } from "../series-sources.js";
 import * as Plot from "@observablehq/plot";
 import { el, renderFacetCard, renderFacetGroup, renderLineageDrawer, renderZoomFrame, segmentedControl } from "../components.js";
 import { datasetFileUrl, getMeta, loadCsv } from "../data.js";
-import { replaceParams } from "../router.js";
+import { navigate, replaceParams } from "../router.js";
 import { getLabColor, getPlotTheme, plotStyle, SERIES_COLORS } from "../theme.js";
 
 // Lab R&D: what AI labs have published about AI's effect on their own research and engineering
@@ -18,7 +18,11 @@ const X_OPTIONS = [
 const X_NAMES = { eci: "ECI (Epoch Capabilities Index)", aeci: "AECI (Anthropic’s version of the Epoch Capabilities Index)" };
 const COLOR_2026 = SERIES_COLORS.ai;
 const CUT_2026 = new Date(Date.UTC(2026, 0, 1));
-const NOW = new Date(Math.max(Date.now(), Date.UTC(2026, 11, 14)));
+const FALLBACK_AS_OF = new Date(Date.UTC(2026, 11, 17));
+const parseAsOf = (asOf) => {
+  const d = asOf ? new Date(`${asOf}T00:00:00Z`) : null;
+  return d && !Number.isNaN(d.getTime()) ? d : FALLBACK_AS_OF;
+};
 // Time charts share one x-axis start by default (January 2022); `from=data` starts each panel at its
 // own first observation instead.
 const START_2022 = new Date(Date.UTC(2022, 0, 1));
@@ -26,7 +30,6 @@ const FROM_OPTIONS = [
   { value: "2022", label: "Jan 2022" },
   { value: "data", label: "First data point" },
 ];
-let timeStart = START_2022;
 const DASHES = [null, "5,3", "2,3", "8,3,2,3", "1,4"];
 
 const num = v => (v === "" || v === undefined ? null : +v);
@@ -57,7 +60,7 @@ function load() {
         s.points = bySlug.get(s.slug) || [];
       }
     }
-    return { meta, panels, series };
+    return { meta, panels, series, asOf: parseAsOf(meta?.as_of) };
   });
   return bundle;
 }
@@ -85,14 +88,17 @@ function panelPlot(panel, list, opts) {
   if (panel.split !== "lab") return onePlot(panel, list, opts);
   const labs = [...new Set(list.map(s => s.lab))];
   const h = Math.round(opts.height / labs.length);
+  const now = opts.now || FALLBACK_AS_OF;
   // One x domain for the stacked charts so they line up.
   const xs = list.flatMap(s => s.points.map(p => xOf(p, opts.x))).filter(v => v !== null).map(Number);
-  const xDomain = xs.length ? (opts.x === "time" ? [timeStart ?? new Date(Math.min(...xs)), NOW] : [Math.min(...xs), Math.max(...xs)]) : null;
+  const maxX = xs.length ? Math.max(...xs) : +now;
+  const xEnd = new Date(Math.max(maxX, +now));
+  const xDomain = xs.length ? (opts.x === "time" ? [opts.timeStart ?? new Date(Math.min(...xs)), xEnd] : [Math.min(...xs), Math.max(...xs)]) : null;
   return el("div", {}, ...labs.map((lab, i) => onePlot(panel, list.filter(s => s.lab === lab),
     { ...opts, height: h, hideX: i < labs.length - 1, yLabel: lab, xDomain })));
 }
 
-function onePlot(panel, list, { width, height, compact, x, hideX = false, yLabel = panel.y_label, xDomain = null }) {
+function onePlot(panel, list, { width, height, compact, x, hideX = false, yLabel = panel.y_label, xDomain = null, timeStart = START_2022, now = FALLBACK_AS_OF }) {
   const theme = getPlotTheme();
   const isTime = x === "time";
   const inView = p => xOf(p, x) !== null && (!isTime || !timeStart || p.date >= timeStart);
@@ -103,6 +109,8 @@ function onePlot(panel, list, { width, height, compact, x, hideX = false, yLabel
       `${[...new Set(list.map(s => s.lab))].join(", ")}: no ${x.toUpperCase()} score.`);
   }
   const first = isTime && timeStart ? timeStart : xDomain && isTime ? xDomain[0] : new Date(Math.min(...all.map(p => +p.date)));
+  const maxDate = new Date(Math.max(...all.map(p => +p.date)));
+  const xEnd = xDomain && isTime ? xDomain[1] : maxDate > now ? maxDate : now;
   const is2026 = p => p.date >= CUT_2026;
   const tip = p => [p.s.label, fmtDay(p.date) + (p.label ? " · " + p.label : ""),
     fmt(p.value) + " " + p.s.unit + (p.lo !== null ? ` [${fmt(p.lo)}, ${fmt(p.hi)}]` : ""),
@@ -135,27 +143,30 @@ function onePlot(panel, list, { width, height, compact, x, hideX = false, yLabel
     width, height, style: plotStyle(compact),
     marginLeft: compact ? 44 : 70, marginBottom: hideX ? 8 : compact ? 24 : 52, marginRight: compact ? 10 : 30, marginTop: compact ? 8 : 20,
     x: isTime
-      ? { type: "utc", domain: [first, NOW], axis: hideX ? null : "bottom", label: compact ? null : "Date", labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 }
+      ? { type: "utc", domain: [first, xEnd], axis: hideX ? null : "bottom", label: compact ? null : "Date", labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 }
       : { type: "linear", nice: true, ...(xDomain ? { domain: xDomain } : {}), axis: hideX ? null : "bottom", label: compact ? null : `Lab’s public frontier ${X_NAMES[x]} at the date of each observation`, labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 },
     y: isLog
       ? { type: "log", reverse: panel.reverse, axis: null }
       : { type: "linear", reverse: panel.reverse, grid: true, zero: false, label: compact ? null : yLabel, labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 },
     marks: [
       ...yAxis,
-      isTime && Plot.rectX([0], { x1: first > CUT_2026 ? first : CUT_2026, x2: NOW, fill: COLOR_2026, fillOpacity: 0.12 }),
+      isTime && Plot.rectX([0], { x1: first > CUT_2026 ? first : CUT_2026, x2: xEnd, fill: COLOR_2026, fillOpacity: 0.12 }),
       isTime && first < CUT_2026 && Plot.ruleX([CUT_2026], { stroke: COLOR_2026, strokeOpacity: 0.65, strokeDasharray: "3,3", strokeWidth: 1.25 }),
-      base !== null && Plot.ruleY([base], { stroke: theme.text ?? "currentColor", strokeOpacity: 0.7, strokeWidth: 1 }),
-      base !== null && Plot.text([base], { y: d => d, frameAnchor: "left", dx: 4, dy: -7, textAnchor: "start", text: () => panel.baseline_label, fontSize: compact ? 9 : 11, fillOpacity: 0.75 }),
+      base !== null && Plot.ruleY([base], { stroke: theme.ink, strokeOpacity: 0.7, strokeWidth: 1 }),
+      base !== null && Plot.text([base], {
+        y: d => d, frameAnchor: "left", dx: 4, dy: -7, textAnchor: "start", text: () => panel.baseline_label,
+        fontSize: compact ? 9 : 11, fill: theme.ink, fillOpacity: 0.78, stroke: theme.bg, strokeWidth: 3, paintOrder: "stroke",
+      }),
       ...drawn.map(d => Plot.ruleX(d.pts.filter(p => p.lo !== null), { x: xv, y1: "lo", y2: "hi", stroke: d.s.color, strokeOpacity: isTime ? 0.35 : 0.15, strokeWidth: compact ? 1 : 1.5 })),
       // Time axis: filled dots are published values, hollow dots values read off a chart image.
       ...drawn.map(d => isTime && d.pts.length > 1 && Plot.lineY(d.pts, { x: xv, y: "value", stroke: d.s.color, strokeWidth: compact ? 1.3 : 1.7, strokeDasharray: d.s.dash })),
-      ...drawn.map(d => isTime && dotR(d) > 0 && Plot.dot(d.pts, { x: xv, y: "value", r: dotR(d), fill: p => (p.estimate ? "white" : d.s.color), stroke: d.s.color })),
+      ...drawn.map(d => isTime && dotR(d) > 0 && Plot.dot(d.pts, { x: xv, y: "value", r: dotR(d), fill: p => (p.estimate ? theme.bg : d.s.color), stroke: d.s.color })),
       // Index axis: faint observations, a line through the mean at each score, and a crimson ring
       // on means that include 2026 observations (there is no 2026 band on this axis).
       ...drawn.map(d => !isTime && Plot.dot(d.pts, { x: xv, y: "value", r: compact ? 1 : 1.6, fill: d.s.color, fillOpacity: 0.3 })),
       ...drawn.map(d => !isTime && means(d).length > 1 && Plot.lineY(means(d), { x: "x", y: "value", stroke: d.s.color, strokeWidth: compact ? 1.3 : 1.7, strokeDasharray: d.s.dash })),
-      ...drawn.map(d => !isTime && Plot.dot(means(d), { x: "x", y: "value", r: compact ? 2.4 : 3.6, fill: p => (p.estimate ? "white" : d.s.color), stroke: p => (p.post ? COLOR_2026 : d.s.color), strokeWidth: 1.4 })),
-      !compact && Plot.tip(all, Plot.pointer({ x: xv, y: "value", title: tip })),
+      ...drawn.map(d => !isTime && Plot.dot(means(d), { x: "x", y: "value", r: compact ? 2.4 : 3.6, fill: p => (p.estimate ? theme.bg : d.s.color), stroke: p => (p.post ? COLOR_2026 : d.s.color), strokeWidth: 1.4 })),
+      Plot.tip(all, Plot.pointer({ x: xv, y: "value", title: tip })),
     ].flat().filter(Boolean),
   });
 }
@@ -167,7 +178,7 @@ function legend(list, x) {
     s.label + (shown(s) ? "" : ` (no ${x.toUpperCase()} score)`))));
 }
 
-function card(panel, list, x, open) {
+function card(panel, list, x, timeStart, asOf, open) {
   const labs = [...new Set(list.map(s => s.lab))];
   return renderFacetCard({
     title: panel.title,
@@ -175,12 +186,12 @@ function card(panel, list, x, open) {
     footerLeft: `${labs.join(" · ")} · ${panel.first.slice(0, 7)}–${panel.last.slice(0, 7)}`,
     onClick: () => open(panel.panel),
     renderPlot: width => el("div", {},
-      panelPlot(panel, list, { width, height: 170, compact: true, x }),
+      panelPlot(panel, list, { width, height: 170, compact: true, x, timeStart, now: asOf }),
       el("div", { class: "lrd-card-labs" }, ...labs.map(l => el("span", { style: { color: getLabColor(l) } }, "● " + l)))),
   });
 }
 
-function detail(container, panel, list, B, x, setX, fromControl, back) {
+function detail(container, panel, list, B, x, timeStart, setX, fromControl, back) {
   const sources = [...new Map(list.map(s => [s.upstream_url, { name: s.source_name, url: s.upstream_url }])).values()];
   const rows = list.map(s => el("tr", {},
     el("td", {}, el("span", { class: "lrd-swatch", style: { borderTopColor: s.color, borderTopStyle: s.dash ? "dashed" : "solid" } }), s.label),
@@ -205,7 +216,7 @@ function detail(container, panel, list, B, x, setX, fromControl, back) {
       : ` Each observation (faint dot) is placed at the lab’s highest ${X_NAMES[x]} score among its publicly released models on that date; staff use internal models, which are ahead of it. Observations made under the same frontier model share one score, so the line joins their mean. A red ring marks means that include 2026 observations.`),
     controls: [segmentedControl("X axis", X_OPTIONS, x, setX), x === "time" ? fromControl() : null].filter(Boolean),
     legendNode: legend(list, x),
-    renderPlot: width => panelPlot(panel, list, { width, height: 440, compact: false, x }),
+    renderPlot: width => panelPlot(panel, list, { width, height: 440, compact: false, x, timeStart, now: B.asOf }),
   }).element;
   container.replaceChildren(
     el("div", { class: "cb-controls-bar" }, el("button", { class: "cb-domain-link", type: "button", onclick: back }, "← All lab R&D panels")),
@@ -219,8 +230,9 @@ function detail(container, panel, list, B, x, setX, fromControl, back) {
 
 export async function renderLabRdTab(container, params = {}) {
   const B = await load();
+  if (!container.isConnected) return;
   const byPanel = new Map(B.panels.map(p => [p.panel, p]));
-  let panelId = byPanel.has(params.panel) ? params.panel : null;
+  const panelId = byPanel.has(params.panel) ? params.panel : null;
   let x = X_OPTIONS.some(o => o.value === params.x) ? params.x : "time";
   const root = el("div");
   container.replaceChildren(root);
@@ -228,12 +240,18 @@ export async function renderLabRdTab(container, params = {}) {
   let from = params.from === "data" ? "data" : "2022";
   const setX = v => { x = v; draw(); };
   const fromControl = () => segmentedControl("Start", FROM_OPTIONS, from, v => { from = v; draw(); });
-  const open = id => { panelId = id; draw(); window.scrollTo?.(0, 0); };
+  const navParams = (p) => ({
+    ...(x === "time" ? {} : { x }),
+    ...(from === "data" ? { from: "data" } : {}),
+    ...(p ? { panel: p } : {}),
+  });
+  const open = id => { navigate("curve-bending", "lab-rd", navParams(id)); window.scrollTo?.(0, 0); };
+  const back = () => { navigate("curve-bending", "lab-rd", navParams(null)); };
 
   function draw() {
-    timeStart = from === "data" ? null : START_2022;
+    const timeStart = from === "data" ? null : START_2022;
     replaceParams({ x: x === "time" ? null : x, from: from === "data" ? "data" : null, panel: panelId });
-    if (panelId) return detail(root, byPanel.get(panelId), listFor(panelId), B, x, setX, fromControl, () => { panelId = null; draw(); });
+    if (panelId) return detail(root, byPanel.get(panelId), listFor(panelId), B, x, timeStart, setX, fromControl, back);
     const intro = el("p", { class: "figure-caption" },
       el("strong", {}, "Lab R&D: "),
       "what AI labs have published about how AI is changing their own research and development. Every series is the lab’s own figure, with its own definition and baseline, so compare shapes within a lab and not levels across labs. ",
@@ -242,13 +260,13 @@ export async function renderLabRdTab(container, params = {}) {
         : el("span", {}, `X axis: each lab’s highest score on ${X_NAMES[x]} among its publicly released models at the date of the observation. `,
             x === "aeci" ? el("span", { class: "fe-fail" }, "AECI covers Anthropic and OpenAI models only, so Google DeepMind series drop out. ") : "",
             "Faint dots are observations; the line joins their mean at each score. ", el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "A red ring marks 2026. ")),
-      "Filled dots are published values; hollow dots are read off a chart image. Click a card for its series, caveats and sources.");
+      "Filled dots are published values; hollow dots are read off a chart image. Hover for values; click a card for its series, caveats and sources.");
     const controls = el("div", { class: "cb-controls-bar" }, segmentedControl("X axis", X_OPTIONS, x, setX), x === "time" ? fromControl() : null);
     root.replaceChildren(controls, intro,
       renderFacetGroup({
         title: "Measures published by the labs",
         subtitle: `${B.panels.length} panels · ${B.series.length} series`,
-        items: B.panels.map(p => card(p, listFor(p.panel), x, open)),
+        items: B.panels.map(p => card(p, listFor(p.panel), x, timeStart, B.asOf, open)),
       }),
       el("p", { class: "figure-caption" }, "Download: ",
         el("a", { href: datasetFileUrl(ID, "points.csv") }, "points.csv"), " · ",
