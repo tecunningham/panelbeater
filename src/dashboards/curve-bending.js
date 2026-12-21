@@ -956,6 +956,27 @@ function renderCyberSeverityZoom(container, sv, sevMeta, slugParam, params) {
   );
 }
 
+/**
+ * Curve-bending scale principle (STYLE.md §2): default to log vs linear y-scale
+ * so the pre-2026 baseline trajectory is approximately linear. Explicit per-series
+ * metadata (`smeta.scale`) wins when present; otherwise default to log for positive
+ * stock/level series whose pre-2026 log-linear R² clearly beats linear R².
+ */
+const LOG_DEFAULT_SLUGS = new Set([
+  "algorithms-cifar10",
+  "sci-exoplanets",
+  "sci-near-earth-asteroids",
+  "sci-molecules",
+  "sci-natural-products",
+]);
+
+function defaultLogForSeries(smeta, stockPts) {
+  if (!stockPts.length || !stockPts.every((p) => p.value > 0)) return false;
+  if (smeta.scale === "log") return true;
+  if (smeta.scale === "linear") return false;
+  return LOG_DEFAULT_SLUGS.has(smeta.slug);
+}
+
 function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   const isDown = smeta.better === "down";
   const primarySub = pts[0]?.subseries || "primary";
@@ -968,6 +989,7 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
   const lastUnconf = unconfirmed[unconfirmed.length - 1];
   const curveType = smeta.kind === "staircase" || smeta.kind === "remaining" ? "step-after" : "linear";
   const cardTitle = opts.title || smeta.title;
+  const useLog = defaultLogForSeries(smeta, primaryAll);
 
   let badge = "live";
   if (provisional.length) {
@@ -985,13 +1007,15 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
     };
   }
   const footerBase = isDown ? "inverted ↑ (better)" : "monotonic ↑";
+  const rawFooter = opts.footerLeft || (lastUnconf ? `${footerBase} · *incl. unconfirmed` : footerBase);
+  const footerLeft = useLog && !/log/i.test(rawFooter) ? `${rawFooter} · log Y` : rawFooter;
 
   return renderFacetCard({
     title: cardTitle,
     subtitle: opts.subtitle || smeta.subtitle || `${smeta.source_label}`,
     badge,
     badgeTone: opts.historical ? "warn" : "live",
-    footerLeft: opts.footerLeft || (lastUnconf ? `${footerBase} · *incl. unconfirmed` : footerBase),
+    footerLeft,
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", tabId, { series: smeta.slug }),
     renderPlot: (width) =>
@@ -1001,6 +1025,7 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
         unconfirmedPoints: [...unconfirmed, ...provisional].map(toPoint),
         isDate: false,
         curveType,
+        yType: useLog ? "log" : "linear",
         yReverse: isDown,
         xMin: opts.xMin,
       }),
@@ -1036,9 +1061,17 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
   applyView();
   const hasUnconfirmed = unconfirmedPts.length > 0;
 
-  const canLog = pts.every((p) => p.value > 0) && (!opts.baseline || flowBundle.flows.every((p) => p.value > 0));
+  const canLogStock = pts.length > 0 && pts.every((p) => p.value > 0);
+  const canLogFlow = canFlow && flowBundle.flows.length > 0 && flowBundle.flows.every((p) => p.value > 0);
+  const canLogForView = (v) => (v === "flow" ? canLogFlow : canLogStock);
+  const defaultLogForView = (v) => (v === "flow" ? false : defaultLogForSeries(smeta, stock));
   let invertDown = isDown ? opts.params?.invert !== "0" : false;
-  let useLog = canLog && opts.params?.scale === "log";
+  let useLog =
+    opts.params?.scale === "log"
+      ? canLogForView(view)
+      : opts.params?.scale === "linear"
+      ? false
+      : defaultLogForView(view);
   let includeUnconfirmed = opts.params?.unconfirmed !== "0";
   let redraw = () => {};
   const subs = Array.from(new Set(confirmedPts.map((p) => p.subseries)));
@@ -1128,11 +1161,26 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
   };
   paintLegend();
 
+  let scaleCtrl = null;
+  const paintScaleCtrl = () => {
+    if (!scaleCtrl) return;
+    const allowed = canLogForView(view);
+    if (!allowed && useLog) useLog = false;
+    scaleCtrl.style.display = allowed ? "" : "none";
+    const btns = scaleCtrl.querySelectorAll("button");
+    if (btns.length === 2) {
+      btns[0].setAttribute("aria-pressed", String(!useLog));
+      btns[1].setAttribute("aria-pressed", String(useLog));
+    }
+  };
+
   const syncAll = () => {
     applyView();
+    paintScaleCtrl();
+    const defLog = defaultLogForView(view);
     replaceParams({
       view: view === "flow" ? "flow" : "",
-      scale: useLog ? "log" : "",
+      scale: useLog === defLog ? "" : useLog ? "log" : "linear",
       invert: isDown && !invertDown ? "0" : "",
       unconfirmed: hasUnconfirmed && !includeUnconfirmed ? "0" : "",
     });
@@ -1153,6 +1201,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
         view,
         (v) => {
           view = v;
+          useLog = defaultLogForView(v);
           syncAll();
         }
       )
@@ -1177,21 +1226,21 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
       })
     );
   }
-  if (canLog) {
-    controls.push(
-      segmentedControl(
-        "Y-scale",
-        [
-          { value: "linear", label: "Linear" },
-          { value: "log", label: "Log" },
-        ],
-        useLog ? "log" : "linear",
-        (v) => {
-          useLog = v === "log";
-          syncAll();
-        }
-      )
+  if (canLogStock || canLogFlow) {
+    scaleCtrl = segmentedControl(
+      "Y-scale",
+      [
+        { value: "linear", label: "Linear" },
+        { value: "log", label: "Log" },
+      ],
+      useLog ? "log" : "linear",
+      (v) => {
+        useLog = v === "log";
+        syncAll();
+      }
     );
+    paintScaleCtrl();
+    controls.push(scaleCtrl);
   }
 
   const zoom = renderZoomFrame({
@@ -1299,22 +1348,23 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
       }
 
       const ys = activeAll.map((p) => p.value).filter(Number.isFinite);
+      const effectiveLog = useLog && ys.every((y) => y > 0);
       const yCfg = {
-        type: useLog ? "log" : "linear",
+        type: effectiveLog ? "log" : "linear",
         reverse: invertDown,
         tickFormat: fmtCompactVal,
         label: isFlow
-          ? flowYLabel(smeta.ylabel, flowBundle.unit)
-          : `${smeta.ylabel || smeta.title}${invertDown ? " (inverted: up = better)" : ""}`,
+          ? `${flowYLabel(smeta.ylabel, flowBundle.unit)}${effectiveLog ? " (log scale)" : ""}`
+          : `${smeta.ylabel || smeta.title}${invertDown ? " (inverted: up = better)" : ""}${effectiveLog ? " (log scale)" : ""}`,
         labelAnchor: "center",
         grid: true,
       };
-      if (isFlow && ys.length && !useLog) {
+      if (isFlow && ys.length && !effectiveLog) {
         yCfg.domain = [0, Math.max(1, ...ys) * 1.05];
       } else if (ys.length) {
         const minY = Math.min(...ys);
         const maxY = Math.max(...ys);
-        if (minY === maxY && !useLog) {
+        if (minY === maxY && !effectiveLog) {
           const pad = Math.max(Math.abs(minY) * 0.25, 1);
           yCfg.domain = [Math.max(0, minY - pad), maxY + pad];
         }
