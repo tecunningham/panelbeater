@@ -2,12 +2,12 @@
   "id": "historical-discoveries",
   "title": "Historical discoveries and the recovery of ancient texts",
   "short_title": "Historical discoveries",
-  "metric": "Annual numbered entries in The Oxyrhynchus Papyri and reported treasure cases in England, Wales and Northern Ireland.",
+  "metric": "Annual numbered entries in The Oxyrhynchus Papyri, reported treasure cases in England, Wales and Northern Ireland, and published ancient human genomes in the Allen Ancient DNA Resource (AADR).",
   "unit": "count per year",
   "cadence": "annual",
-  "coverage": "Papyri 2000–2026, treasure 2012–2016. The last year of each series is provisional.",
-  "as_of": "2026-12-20",
-  "source_name": "Papyri.info and DCMS",
+  "coverage": "Papyri 2000–2026, treasure 2012–2025, ancient human genomes 2010–2026. The last year of each series is provisional.",
+  "as_of": "2026-12-21",
+  "source_name": "Papyri.info, DCMS, and AADR (Harvard Dataverse)",
   "source_url": "https://github.com/papyri/idp.data/tree/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio",
   "sources": [
     {
@@ -15,8 +15,12 @@
       "url": "https://github.com/papyri/idp.data/tree/60c39b6a8dc693b45b856692547291ffd5e6fbb6/Biblio"
     },
     {
-      "name": "DCMS, reported treasure finds via BBC Data Unit",
-      "url": "https://github.com/BBC-Data-Unit/treasure-finds/tree/5a7ccc9b5429375e79b1d5340cb33642a45fa899"
+      "name": "DCMS, Reported Treasure Finds 2024 and 2025 (GOV.UK)",
+      "url": "https://www.gov.uk/government/statistics/reported-treasure-finds-2024-and-2025"
+    },
+    {
+      "name": "Allen Ancient DNA Resource (AADR v66.p1), Harvard Dataverse",
+      "url": "https://doi.org/10.7910/DVN/FFIDCW"
     },
     {
       "name": "Sakai et al., PNAS (2024)",
@@ -44,8 +48,14 @@
     ],
     "treasure": [
       {
-        "name": "DCMS, reported treasure finds via BBC Data Unit",
-        "url": "https://github.com/BBC-Data-Unit/treasure-finds/tree/5a7ccc9b5429375e79b1d5340cb33642a45fa899"
+        "name": "DCMS, Reported Treasure Finds 2024 and 2025 (GOV.UK)",
+        "url": "https://www.gov.uk/government/statistics/reported-treasure-finds-2024-and-2025"
+      }
+    ],
+    "ancient_dna": [
+      {
+        "name": "Allen Ancient DNA Resource (AADR v66.p1), Harvard Dataverse",
+        "url": "https://doi.org/10.7910/DVN/FFIDCW"
       }
     ],
     "nazca": [
@@ -69,18 +79,19 @@
       }
     ]
   },
-  "citation": "Egypt Exploration Society, The Oxyrhynchus Papyri, vols. 66–89, Bibliographie Papyrologique via Papyri.info. DCMS, Statistical Release for Reported Treasure Finds (2015 and 2016), Tables A and C. Sakai et al. (2024), doi:10.1073/pnas.2407652121. Vesuvius Challenge announcements, October 2023, February 2024 and June 2026.",
-  "license": "Papyri.info data CC BY 3.0, credit Bibliographie Papyrologique. DCMS workbook contains Crown copyright statistics. Vesuvius Challenge site MIT, see herculaneum/LICENSE. Nazca paper cited for reported findings only.",
+  "citation": "Egypt Exploration Society, The Oxyrhynchus Papyri, vols. 66–89, Bibliographie Papyrologique via Papyri.info. UK DCMS, Reported Treasure Finds 2024 and 2025 Data Tables (published 10 December 2026), Tables 1a and 4. Mallick, S. et al. (2024), The Allen Ancient DNA Resource (AADR), Scientific Data 11:182, v66.p1 (Harvard Dataverse, doi:10.7910/DVN/FFIDCW, released 8 June 2026). Sakai et al. (2024), doi:10.1073/pnas.2407652121. Vesuvius Challenge announcements, October 2023, February 2024 and June 2026.",
+  "license": "Papyri.info data CC BY 3.0, credit Bibliographie Papyrologique. DCMS tables are Crown copyright under the Open Government Licence v3.0. AADR v66.p1 is CC BY 4.0 (Harvard Dataverse). Vesuvius Challenge site MIT, see herculaneum/LICENSE. Nazca paper cited for reported findings only.",
   "description": [
     "A papyrus can wait decades for its first edition. The publication curve measures numbered entries released to readers, including fragments and witnesses to known works.",
-    "Treasure reports measure cases under the reporting system. One case may contain many objects. Only the papyri series has at least 15 years of pre-2026 coverage.",
+    "Treasure reports measure cases under the UK statutory reporting system (2012–2025). One case may contain many objects, and the statutory definition of treasure in England and Wales expanded on 30 July 2023.",
+    "Published ancient human genomes track unique ancient individuals (Date mean in BP > 0) by year of first publication in the Allen Ancient DNA Resource (AADR v66.p1, 2010–2026). Both the papyri and ancient DNA series provide at least 15 years of pre-2026 baseline coverage.",
     "The Nazca and Herculaneum examples describe specific projects. They have no comparable annual baseline."
   ],
-  "method": "Use the P.Oxy. checklist identifier, publication year and inclusive item range. Verify consecutive numbering from volume 66, then sum entries in volumes 67–89 by year. Include zero-release years in the five-year mean. Compare DCMS Table A totals to the sum of the three countries and check Table C against 2015.",
+  "method": "Use the P.Oxy. checklist identifier, publication year and inclusive item range to sum entries in volumes 67–89 by year, including zero-release years in the five-year mean. Parse DCMS Table 1a (2012–2025) from the official ODS workbook, verify country sums against overall totals, and match Table 4 metal-detecting counts against 2024. Extract unique published ancient human individuals (Date mean in BP > 0; 5 unpublished excluded) from AADR v66.p1, assign each individual's first-publication year (resolving one missing year from its DOI), and compute annual counts, cumulative totals, and trailing five-year means.",
   "limitations": [
-    "Numbered entries do not establish distinct manuscripts, first editions or previously unknown works.",
-    "Gaps between consecutive volumes are release-free years. They say nothing about work in progress.",
-    "Treasure figures end with the provisional 2016 estimate from this release. Later years are missing.",
+    "Numbered papyrus entries do not establish distinct manuscripts, first editions or previously unknown works, and release-free years reflect editorial schedules.",
+    "UK treasure case counts reflect search effort, metal-detecting participation, and statutory scope — notably the July 2023 Treasure Act expansion in England and Wales — and 2025 is provisional.",
+    "AADR v66.p1 was released on 8 June 2026, so its 2026 count (60 individuals) is a partial-year provisional figure; annual counts also reflect major multi-hundred-genome publications and laboratory throughput rather than excavation dates.",
     "Survey effort, reporting rules and editorial schedules can all change counts."
   ],
   "files": [
@@ -99,7 +110,7 @@
     {
       "path": "treasure.csv",
       "role": "primary",
-      "description": "Reported cases by country. The metal detecting breakdown is available only for 2015.",
+      "description": "Reported treasure cases by country (2012–2025) from DCMS Table 1a. The metal detecting breakdown from Table 4 covers 2024; 2025 is provisional.",
       "columns": [
         "year",
         "cases",
@@ -107,6 +118,18 @@
         "wales",
         "northern_ireland",
         "metal_detecting",
+        "status"
+      ]
+    },
+    {
+      "path": "ancient_dna.csv",
+      "role": "primary",
+      "description": "Annual and cumulative published ancient human individuals (2010–2026) from AADR v66.p1, with trailing five-year mean through 2025.",
+      "columns": [
+        "year",
+        "individuals",
+        "cumulative",
+        "mean_5y",
         "status"
       ]
     },
@@ -142,11 +165,25 @@
       "archived_file": "sources/oxyrhynchus/103220.xml"
     },
     {
-      "quote": "Table A: Number of treasure cases, 2012-2016 by county (England, Wales and Northern Ireland)",
-      "source": "DCMS",
-      "location": "Table A, row 3",
-      "url": "https://github.com/BBC-Data-Unit/treasure-finds/tree/5a7ccc9b5429375e79b1d5340cb33642a45fa899",
-      "archived_file": "sources/treasure/dcms.xlsx"
+      "quote": "Table 1a: Number of treasure cases by country, 2012 to 2025",
+      "source": "UK DCMS",
+      "location": "Table_1a, row 1 (published 10 December 2026)",
+      "url": "https://assets.publishing.service.gov.uk/media/6b1935bc984d0a9fa8f8b23e/Reported_Treasure_Finds_2024_and_2025_Data_Tables.ods",
+      "archived_file": "sources/treasure/dcms_2024_2025.ods"
+    },
+    {
+      "quote": "Data for finds in 2025 is provisional and will be finalised in the next annual release (covering 2025 and 2026). This note applies to all tables with data for 2025.",
+      "source": "UK DCMS",
+      "location": "Notes sheet, Provisional Data",
+      "url": "https://assets.publishing.service.gov.uk/media/6b1935bc984d0a9fa8f8b23e/Reported_Treasure_Finds_2024_and_2025_Data_Tables.ods",
+      "archived_file": "sources/treasure/dcms_2024_2025.ods"
+    },
+    {
+      "quote": "individual_id,pub_year,first_pub,doi,date_bp",
+      "source": "Allen Ancient DNA Resource (AADR v66.p1)",
+      "location": "Reduced ledger header (17,624 published ancient individuals from v66.p1_1240K.aadr.PUB.anno, released 8 June 2026)",
+      "url": "https://dataverse.harvard.edu/api/access/datafile/13994515",
+      "archived_file": "sources/ancient-dna/ledger.csv.gz"
     },
     {
       "quote": "4 passages of 140 characters each, with at least 85% of characters recoverable.",

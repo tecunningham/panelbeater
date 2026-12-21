@@ -1,14 +1,21 @@
-"""Rebuild the historical series offline from volume records and the DCMS workbook."""
+"""Rebuild the historical series offline from volume records, the DCMS ODS tables, and the AADR ledger."""
 import argparse
 import csv
-from pathlib import Path
+import gzip
 import re
 import xml.etree.ElementTree as ET
-
-import openpyxl
+import zipfile
+from collections import Counter
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "sources"
+
+ODS_NS = {
+    "table": "urn:oasis:names:tc:opendocument:xmlns:table:1.0",
+    "text": "urn:oasis:names:tc:opendocument:xmlns:text:1.0",
+    "office": "urn:oasis:names:tc:opendocument:xmlns:office:1.0",
+}
 
 
 def volume(path):
@@ -56,23 +63,91 @@ def editions(volumes):
         yield year, values[-1], mean, "provisional" if year == last_year else "published", detail or "No volume issued"
 
 
+def read_ods_table(ods_path: Path, sheet_name: str) -> list[list[str]]:
+    with zipfile.ZipFile(ods_path) as zf:
+        root = ET.fromstring(zf.read("content.xml"))
+    for tbl in root.findall(".//table:table", ODS_NS):
+        if tbl.attrib.get(f"{{{ODS_NS['table']}}}name") != sheet_name:
+            continue
+        rows = []
+        for row in tbl.findall("table:table-row", ODS_NS):
+            vals = []
+            for cell in row.findall("table:table-cell", ODS_NS):
+                rep = int(cell.attrib.get(f"{{{ODS_NS['table']}}}number-columns-repeated", "1"))
+                val = cell.attrib.get(f"{{{ODS_NS['office']}}}value")
+                if val is None:
+                    val = " ".join("".join(p.itertext()) for p in cell.findall("text:p", ODS_NS)).strip()
+                if rep > 30:
+                    break
+                vals.extend([val] * rep)
+            if any(v for v in vals):
+                rows.append(vals)
+        return rows
+    raise ValueError(f"Sheet {sheet_name!r} not found in {ods_path}")
+
+
 def treasure():
-    book = openpyxl.load_workbook(SRC / "treasure/dcms.xlsx", data_only=True, read_only=True)
-    table = list(book["Table A"].values)
-    methods = list(book["Table C"].values)
-    book.close()
-    for i, header in enumerate(table[5][1:6], 1):
-        year = int(str(header)[:4])
-        nations = [table[row - 1][i] for row in (60, 85, 94)]
-        total = table[96][i]
-        if year != 2011 + i or sum(nations) != total:
-            raise ValueError(f"Check country totals for {year}")
+    ods = SRC / "treasure/dcms_2024_2025.ods"
+    t1a = read_ods_table(ods, "Table_1a")
+    t4 = read_ods_table(ods, "Table_4")
+
+    by_label = {r[0].strip(): r for r in t1a if r}
+    headers = by_label["Country"]
+    overall = by_label["Overall total"]
+    england = by_label["Total England"]
+    wales = by_label["Total Wales"]
+    n_ireland = by_label["Total Northern Ireland"]
+
+    md_2024 = None
+    t4_total = None
+    for r in t4:
+        if r[0].strip() == "Metal detecting":
+            md_2024 = int(float(r[1]))
+        elif r[0].strip() == "Total":
+            t4_total = int(float(r[1]))
+    if md_2024 is None or t4_total is None:
+        raise ValueError("Missing Metal detecting or Total row in Table_4")
+
+    for i, header in enumerate(headers[1:], 1):
+        h = str(header).strip()
+        if not h or not re.match(r"^\d{4}", h):
+            continue
+        year = int(h[:4])
+        nations = [int(float(row[i])) for row in (england, wales, n_ireland)]
+        total = int(float(overall[i]))
+        if sum(nations) != total:
+            raise ValueError(f"Check country totals for {year}: {nations} != {total}")
         detected = ""
-        if year == 2015:
-            if methods[5][0] != "Metal detecting" or methods[10][1] != total:
-                raise ValueError("Check method breakdown in Table C")
-            detected = methods[5][1]
-        yield year, total, *nations, detected, "provisional" if "prov." in str(header) else "reported"
+        if year == 2024:
+            if t4_total != total:
+                raise ValueError(f"Table_4 total {t4_total} != Table_1a 2024 total {total}")
+            detected = md_2024
+        status = "provisional" if "prov." in h.lower() else "reported"
+        yield year, total, *nations, detected, status
+
+
+def ancient_dna():
+    seen = set()
+    counts = Counter()
+    with gzip.open(SRC / "ancient-dna/ledger.csv.gz", "rt", encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            iid = r["individual_id"].strip()
+            if not iid or iid in seen:
+                raise ValueError(f"Missing or duplicate AADR individual_id {iid!r}")
+            seen.add(iid)
+            counts[int(r["pub_year"])] += 1
+    first_year, last_year = min(counts), max(counts)
+    if first_year != 2010 or last_year != 2026:
+        raise ValueError(f"Unexpected AADR span: {first_year}-{last_year}")
+    values = []
+    cum = 0
+    for year in range(first_year, last_year + 1):
+        n = counts.get(year, 0)
+        cum += n
+        values.append(n)
+        mean = round(sum(values[-5:]) / 5, 1) if len(values) >= 5 and year < last_year else ""
+        status = "provisional" if year == last_year else "published"
+        yield year, n, cum, mean, status
 
 
 def build(out):
@@ -82,6 +157,7 @@ def build(out):
         ("volumes", "volume,year,first,last,new_text_entries,new_text_section,source", volumes[1:]),
         ("papyri", "year,entries,mean_5y,status,volumes", editions(volumes)),
         ("treasure", "year,cases,england,wales,northern_ireland,metal_detecting,status", treasure()),
+        ("ancient_dna", "year,individuals,cumulative,mean_5y,status", ancient_dna()),
     ]
     for name, fields, rows in tables:
         with (out / f"{name}.csv").open("w", encoding="utf-8", newline="") as fh:
