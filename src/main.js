@@ -139,6 +139,7 @@ async function renderApp(route) {
   let datasetCount = "…";
   getManifest()
     .then((m) => {
+      if (token !== currentRouteToken) return;
       const link = document.querySelector('.footer-links a[href="#datasets"]');
       if (link) link.textContent = `Datasets (${m.dataset_count})`;
     })

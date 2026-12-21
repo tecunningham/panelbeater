@@ -918,22 +918,41 @@ async function renderTimeSeriesView(container, params) {
           strokeOpacity: 0.7,
         }
       ),
-      // Filled markers (with CI)
-      Plot.dot(
-        pts.filter((d) => d.hasCi),
-        {
-          x: "xVal",
-          y: "yVal",
-          fill: (d) => COMP_COLORS[d.comparator_type] || theme.muted,
-          stroke: (d) => (d.is_aggregate ? theme.ink : theme.bg),
-          strokeWidth: (d) => (d.is_aggregate ? 2.0 : 0.9),
-          symbol: (d) => OUTCOME_SHAPES[d.outcome_type] || "circle",
-          r: (d) => (d.is_aggregate ? 5.8 : 4.5),
-          tip: true,
-          title: (d) =>
-            `${d.citation_short} · ${d.experiment_label}\n${d.contrast_label}\nModel: ${d.model_name}\nComparator: ${COMP_LABELS[d.comparator_type]}\nExp date: ${fmtExpDate(d.experiment_start, d.experiment_end)} | Model release: ${d.model_release_date || "n.r."}\nEffect: ${fmtNum(d.yVal, 3, true)} [${fmtNum(d.yLo, 3)}, ${fmtNum(d.yHi, 3)}]${d.sd_basis && state.metric === "std" ? ` (${d.sd_basis})` : ""}\nN = ${fmtInt(d.n_total)}`,
-        }
-      ),
+      // Filled markers (with CI) — split by aggregate so r and strokeWidth stay scalar
+      ...(() => {
+        const ciTip = (d) =>
+          `${d.citation_short} · ${d.experiment_label}\n${d.contrast_label}\nModel: ${d.model_name}\nComparator: ${COMP_LABELS[d.comparator_type]}\nExp date: ${fmtExpDate(d.experiment_start, d.experiment_end)} | Model release: ${d.model_release_date || "n.r."}\nEffect: ${fmtNum(d.yVal, 3, true)} [${fmtNum(d.yLo, 3)}, ${fmtNum(d.yHi, 3)}]${d.sd_basis && state.metric === "std" ? ` (${d.sd_basis})` : ""}\nN = ${fmtInt(d.n_total)}`;
+        const indiv = pts.filter((d) => d.hasCi && !d.is_aggregate);
+        const aggs = pts.filter((d) => d.hasCi && d.is_aggregate);
+        return [
+          indiv.length
+            ? Plot.dot(indiv, {
+                x: "xVal",
+                y: "yVal",
+                fill: (d) => COMP_COLORS[d.comparator_type] || theme.muted,
+                stroke: theme.bg,
+                strokeWidth: 0.9,
+                symbol: (d) => OUTCOME_SHAPES[d.outcome_type] || "circle",
+                r: 4.5,
+                tip: true,
+                title: ciTip,
+              })
+            : null,
+          aggs.length
+            ? Plot.dot(aggs, {
+                x: "xVal",
+                y: "yVal",
+                fill: (d) => COMP_COLORS[d.comparator_type] || theme.muted,
+                stroke: theme.ink,
+                strokeWidth: 2.0,
+                symbol: (d) => OUTCOME_SHAPES[d.outcome_type] || "circle",
+                r: 5.8,
+                tip: true,
+                title: ciTip,
+              })
+            : null,
+        ].filter(Boolean);
+      })(),
       // Hollow markers (CI unavailable)
       Plot.dot(
         pts.filter((d) => !d.hasCi),

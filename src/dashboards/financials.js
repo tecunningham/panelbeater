@@ -365,14 +365,24 @@ async function renderRevenueTab(container, params) {
           ? { type: "log", domain: [0.5, Math.max(150, ...rows.map((r) => r.val)) * 1.4], ticks: [1, 3, 10, 30, 100, 300], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B, log)", labelAnchor: "center", grid: true }
           : { domain: [0, Math.max(...rows.map((r) => r.val)) * 1.1], tickFormat: (d) => `$${d}B`, label: "Annualized revenue ($B)", labelAnchor: "center", grid: true },
         marks: [
-          Plot.line(rows, {
-            x: "date",
-            y: "val",
-            z: "series",
-            stroke: (d) => seriesColor(d.series),
-            strokeWidth: (d) => (d.series === "OpenAI + Anthropic" ? 2.6 : 2.1),
-            strokeDasharray: (d) => (d.series.includes("Menlo") || d.series.includes("booked") ? "4,3" : null),
-          }),
+          ...(() => {
+            const isDashed = (r) => r.series.includes("Menlo") || r.series.includes("booked");
+            const isCombined = (r) => r.series === "OpenAI + Anthropic";
+            const dashedRows = rows.filter(isDashed);
+            const combinedRows = rows.filter((r) => !isDashed(r) && isCombined(r));
+            const solidRows = rows.filter((r) => !isDashed(r) && !isCombined(r));
+            return [
+              solidRows.length
+                ? Plot.line(solidRows, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.1 })
+                : null,
+              combinedRows.length
+                ? Plot.line(combinedRows, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.6 })
+                : null,
+              dashedRows.length
+                ? Plot.line(dashedRows, { x: "date", y: "val", z: "series", stroke: (d) => seriesColor(d.series), strokeWidth: 2.1, strokeDasharray: "4,3" })
+                : null,
+            ].filter(Boolean);
+          })(),
           Plot.dot(rows, {
             x: "date",
             y: "val",

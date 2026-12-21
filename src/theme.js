@@ -94,8 +94,10 @@ export function cssVar(name) {
 }
 
 export function getPlotTheme() {
+  const bg = cssVar("--panel") || "#ffffff";
   return {
-    bg: cssVar("--panel") || "#ffffff",
+    bg,
+    panel: bg,
     ink: cssVar("--ink") || "#1d2433",
     muted: cssVar("--muted") || "#5d6577",
     grid: cssVar("--grid") || "#e3e5ea",
