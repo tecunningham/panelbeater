@@ -1,3 +1,5 @@
+import { forecastInputs } from "../series-sources.js";
+import { renderProvenance } from "../provenance.js";
 import * as Plot from "@observablehq/plot";
 import {
   el, renderFacetCard, renderFacetGroup, renderInclusionBox, renderLineageDrawer, renderZoomFrame, segmentedControl,
@@ -224,7 +226,7 @@ function detail(container, s, pts, meta, back) {
   // The figure's "Source" credit names the original publisher; the GitHub button still opens the dataset.
   const credit = s.upstream_url ? { ...meta, source_name: host(s.upstream_url), source_url: s.upstream_url } : meta;
   const frame = (field, title, subtitle) => renderZoomFrame({
-    title: s.short + " · " + title, subtitle, meta: credit, datasetId: ID, primaryFile: "points.csv",
+    title: s.short + " · " + title, subtitle, meta: credit, datasetId: ID, primaryFile: "points.csv", provenance: false,
     renderPlot: width => seriesPlot(s, pts, { width, height: 380, compact: false, field }),
   }).element;
   // Some series carry the publisher's page as source_url; the dataset folder is then named by s.source.
@@ -255,6 +257,7 @@ function detail(container, s, pts, meta, back) {
       ratioHeadline && frame("rel", "Error ÷ naive baseline", "Relative to its pre-2026 level. Naive baseline: " + (s.baseline || "naive rule") + ". Dashed: log-linear trend fitted before 2026; grey band: 95% prediction interval for 2026. Red marks 2026."),
       frame("y", "Error", ratioHeadline ? "Native units on a log scale. Red marks 2026."
         : "Native units on a log scale. Dashed: log-linear trend fitted before 2026; grey band: 95% prediction interval for 2026. Red marks 2026.")),
+    renderProvenance({ datasetId: ID, meta, primaryFile: "points.csv", sources: [], provenance: forecastInputs(s) }),
   );
 }
 

@@ -13,8 +13,8 @@ ppl-openai-code,2026-04-15,2026.2849,MAI-1 Base,Microsoft,0.87800,0.95759,0.9248
 ppl-openai-code,2026-07-15,2026.5342,GPT-5.6 Sol,OpenAI,0.82800,0.90305,0.90305,True,True
 ppl-openai-code,2026-09-15,2026.7041,GPT-6 Astra,OpenAI,0.78300,0.85397,0.85397,True,True
 ppl-openai-code,2026-09-15,2026.7041,MAI-2 Base,Microsoft,0.81900,0.89324,0.85397,False,False
-ppl-openai-code,2026-11-15,2026.8712,Internal model,OpenAI,0.73200,0.79835,0.85397,False,False
-ppl-openai-code,2026-11-15,2026.8712,GPT-6.2 Astra,OpenAI,0.76100,0.82998,0.82998,True,True
+ppl-openai-code,2026-11-15,2026.8712,Internal model,OpenAI,0.73200,0.79835,0.79835,True,False
+ppl-openai-code,2026-11-15,2026.8712,GPT-6.2 Astra,OpenAI,0.76100,0.82998,0.79835,False,True
 ppl-anthropic-code,2023-03-15,2023.2000,Claude 1,Anthropic,0.31300,1.08909,1.08909,True,True
 ppl-anthropic-code,2023-07-15,2023.5342,Claude 2,Anthropic,0.30800,1.07169,1.07169,True,True
 ppl-anthropic-code,2024-02-15,2024.1230,Claude 3 Opus,Anthropic,0.29500,1.02646,1.02646,True,True
@@ -31,12 +31,12 @@ ppl-anthropic-code,2026-04-15,2026.2849,Opus 4.7,Anthropic,0.25900,0.90120,0.869
 ppl-anthropic-code,2026-05-15,2026.3671,Opus 4.8,Anthropic,0.25800,0.89772,0.86988,False,True
 ppl-anthropic-code,2026-06-15,2026.4521,Fable 5,Anthropic,0.25000,0.86988,0.86988,False,True
 ppl-anthropic-code,2026-07-15,2026.5342,Opus 5,Anthropic,0.25500,0.88728,0.86988,False,True
-ppl-anthropic-code,2026-08-15,2026.6192,Internal model Aug 2026,Anthropic,0.23800,0.82813,0.86988,False,False
-ppl-anthropic-code,2026-08-15,2026.6192,Fable 5.1,Anthropic,0.24800,0.86292,0.86292,True,True
-ppl-anthropic-code,2026-09-15,2026.7041,Internal model Sep 2026,Anthropic,0.23100,0.80377,0.86292,False,False
-ppl-anthropic-code,2026-09-15,2026.7041,Fable 5.2,Anthropic,0.23700,0.82465,0.82465,True,True
-ppl-anthropic-code,2026-09-15,2026.7041,Opus 5.5,Anthropic,0.24300,0.84553,0.82465,False,True
-ppl-anthropic-code,2026-11-15,2026.8712,Internal model Nov 2026,Anthropic,0.22500,0.78289,0.82465,False,False
+ppl-anthropic-code,2026-08-15,2026.6192,Internal model Aug 2026,Anthropic,0.23800,0.82813,0.82813,True,False
+ppl-anthropic-code,2026-08-15,2026.6192,Fable 5.1,Anthropic,0.24800,0.86292,0.82813,False,True
+ppl-anthropic-code,2026-09-15,2026.7041,Internal model Sep 2026,Anthropic,0.23100,0.80377,0.80377,True,False
+ppl-anthropic-code,2026-09-15,2026.7041,Fable 5.2,Anthropic,0.23700,0.82465,0.80377,False,True
+ppl-anthropic-code,2026-09-15,2026.7041,Opus 5.5,Anthropic,0.24300,0.84553,0.80377,False,True
+ppl-anthropic-code,2026-11-15,2026.8712,Internal model Nov 2026,Anthropic,0.22500,0.78289,0.78289,True,False
 ppl-uncheatable-all,2023-07-13,2023.5288,Llama-2-13b-hf,Meta AI,0.64052,1.10086,1.10086,True,True
 ppl-uncheatable-all,2023-07-13,2023.5288,Llama-2-7b-hf,Meta AI,0.67308,1.15683,1.10086,False,True
 ppl-uncheatable-all,2023-09-20,2023.7178,Mistral-7B-v0.1,Mistral,0.62212,1.06924,1.06924,True,True

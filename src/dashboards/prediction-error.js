@@ -1,3 +1,4 @@
+import { skillInputs } from "../series-sources.js";
 import * as Plot from "@observablehq/plot";
 import {
   el, renderFacetCard, renderFacetGroup, renderInclusionBox, renderLineageDrawer, renderZoomFrame, segmentedControl,
@@ -22,7 +23,7 @@ const RULE = [
   { title: "Fixed test set and unit", text: "every model in a series is scored on the same data in the same unit, so each test set is its own series." },
   { title: "Measured", text: "the error is computed directly, not estimated from a proxy." },
   { title: "At least 4 record-setting models over 2 years before 2026", text: "to estimate a pre-2026 trend." },
-  { title: "A model released in 2026", text: "so there is something to compare with the trend." },
+  { title: "A model dated in 2026", text: "so there is something to compare with the trend." },
 ];
 const COLOR_2026 = SERIES_COLORS.ai;
 const CUT_2026 = new Date(Date.UTC(2026, 0, 1));
@@ -94,7 +95,7 @@ function seriesPlot(s, pts, trend, { width, height, compact, native = false }) {
   return Plot.plot({
     width, height, style: plotStyle(compact),
     marginLeft: compact ? 40 : 70, marginBottom: compact ? 24 : 52, marginRight: compact ? 10 : 120, marginTop: compact ? 8 : 20,
-    x: { type: "utc", domain: [first, NOW], label: compact ? null : "Model release date", labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 },
+    x: { type: "utc", domain: [first, NOW], label: compact ? null : "Reported model date", labelAnchor: "center", labelArrow: "none", ticks: compact ? 4 : 8 },
     y: { type: s.transform === "log" ? "log" : "linear", grid: true, zero: false, label: compact ? null : yLabel, labelAnchor: "center", labelArrow: "none",
          ticks: compact ? 4 : 8, tickFormat: v => fmt(v) },
     marks: [
@@ -104,10 +105,13 @@ function seriesPlot(s, pts, trend, { width, height, compact, native = false }) {
       band.length > 0 && Plot.areaY(band, { x: "date", y1: "low", y2: "high", fill: theme.ink, fillOpacity: 0.12 }),
       tr.length > 0 && Plot.lineY(tr.filter(p => p.date <= NOW), { x: "date", y: "trend", stroke: theme.ink, strokeDasharray: "4,3", strokeWidth: 1 }),
       Plot.dot(others.filter(p => p.released), { x: "date", y: "v", r: compact ? 1.4 : 2.2, fill: p => (isPost(p) ? COLOR_2026 : SERIES_COLORS.primary), fillOpacity: 0.35 }),
-      Plot.dot(others.filter(p => !p.released), { x: "date", y: "v", r: compact ? 2 : 3, fill: "white", stroke: COLOR_2026, strokeWidth: 1.2 }),
       Plot.lineY(pre, { x: "date", y: "v", curve: "step-after", stroke: SERIES_COLORS.primary, strokeWidth: 1.6 }),
       Plot.lineY(post, { x: "date", y: "v", curve: "step-after", stroke: COLOR_2026, strokeWidth: 1.6 }),
-      Plot.dot(records, { x: "date", y: "v", r: compact ? 2.4 : 3.4, fill: p => (isPost(p) ? COLOR_2026 : SERIES_COLORS.primary) }),
+      Plot.dot(records.filter(p => p.released), { x: "date", y: "v", r: compact ? 2.4 : 3.4, fill: p => (isPost(p) ? COLOR_2026 : SERIES_COLORS.primary) }),
+      Plot.dot(data.filter(p => !p.released), {
+        x: "date", y: "v", r: compact ? 2.6 : 3.8, fill: theme.bg, strokeWidth: 1.6,
+        stroke: p => isPost(p) ? COLOR_2026 : SERIES_COLORS.primary,
+      }),
       !compact && Plot.text(labelled, { x: "date", y: "v", text: p => p.model.split(" · ")[0], dy: -9, fontSize: 10, fill: theme.muted, textAnchor: "start", dx: 3 }),
       !compact && Plot.tip(data, Plot.pointer({ x: "date", y: "v", title: tipText })),
     ].filter(Boolean),
@@ -168,6 +172,22 @@ function dotChart(list, kinds, { value, lo, hi, alt, label, log, domain, ref, ti
   return el("div", { class: "fe-dot-chart" }, el("p", { class: "figure-caption" }, label), ...parts);
 }
 
+function predictionInputs(s) {
+  if (s.kind === "clinical") {
+    const slug = s.slug.replace(/^clin-/, "med-");
+    return skillInputs(slug);
+  }
+  if (s.kind === "tabular") {
+    return { files: ["tabarena_leaderboard_full.csv", "tabarena_method_dates.csv"], scripts: ["sources/extract_tabarena_dates.py"] };
+  }
+  const [file, table] = s.slug === "ppl-anthropic-code"
+    ? ["anthropic_pacing.html", "anthropic_loss.csv"]
+    : s.slug.startsWith("ppl-uncheatable")
+      ? ["uncheatable_eval_2026_10.json", "open_weight_bpb.csv"]
+      : ["perplexity.json", "data.csv"];
+  return { dataset: "perplexity-metrics", files: [file], intermediate: [table] };
+}
+
 function detail(container, s, B, back) {
   const pts = B.bySlug.get(s.slug) || [], trend = B.trendBySlug.get(s.slug) || [];
   const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } };
@@ -191,7 +211,8 @@ function detail(container, s, B, back) {
   ].filter(Boolean);
   const frame = renderZoomFrame({
     title: s.title, meta: credit, datasetId: ID, primaryFile: "points.csv",
-    subtitle: "Lower is better. Solid dots set a new low among released models; the step line is that frontier. Faint dots are other released models, hollow dots unreleased ones. Dashed: trend fitted to the pre-2026 record-setting models; grey band: 95% prediction interval for 2026. Red marks 2026.",
+    provenance: { ...predictionInputs(s), outputs: ["points.csv", "series.csv", "trend.csv"] },
+    subtitle: "Lower is better. The step line tracks the lowest reported error, including unreleased models (hollow dots). Faint dots are other released models. The dashed line extends the pre-2026 record trend with a grey 95% prediction interval. Red marks 2026.",
     renderPlot: width => seriesPlot(s, pts, trend, { width, height: 420, compact: false, native: true }),
   }).element;
   container.replaceChildren(
@@ -224,8 +245,8 @@ export async function renderPredictionErrorTab(container, params = {}) {
     });
     const legend = el("p", { class: "figure-caption" },
       el("strong", {}, "Cards: "),
-      "each card is one fixed test set. Dots are models at their release date, scored on that test set and divided by the series’ pre-2026 average (1 = old level, lower is better). ",
-      "Solid dots set a new low among released models and the step line joins them; hollow dots are unreleased models. The dashed line and grey band extend the pre-2026 trend. ",
+      "each card is one fixed test set. Dots are models at their reported date, scored on that test set and divided by the series’ pre-2026 average (1 = old level, lower is better). ",
+      "The step line tracks new lows across all models. Hollow dots indicate unreleased models. The dashed line and grey band extend the pre-2026 trend. ",
       el("span", { style: { color: COLOR_2026, fontWeight: 600 } }, "Red marks 2026."), " Click a card for details.");
     let body;
     if (view === "overview") {

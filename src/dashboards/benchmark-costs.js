@@ -1,3 +1,4 @@
+import { benchmarkInputs } from "../series-sources.js";
 /**
  * Benchmarks → "Cost & Tokens": what benchmark runs cost, and how many tokens and steps they used,
  * against each model's release date. Data: /datasets/benchmark-run-costs/ (Epoch AI benchmark files).
@@ -405,6 +406,7 @@ export async function renderCostTab(container, params) {
     };
     const theme = getPlotTheme();
     const zoom = renderZoomFrame({
+      provenance: benchmarkInputs(zoomBench.id),
       title: `${zoomBench.name} — ${MEASURES[state.measure].noun} of each run, by model release date`,
       subtitle:
         `Each dot is one run in Epoch AI’s ${zoomBench.name} file (a model at one harness or reasoning setting), coloured by lab. The y-axis is the file’s own column, on a log scale. ` +
@@ -498,6 +500,7 @@ export async function renderCostTab(container, params) {
       subtitle: costIndexSummary(data),
       datasetId: COST_DATASET,
       primaryFile: "cost_index.csv",
+      provenance: { costIndex: true },
       meta: { ...meta, unit: "≈ USD per task on a typical benchmark" },
       legendNode: costIndexKey(data, getPlotTheme()),
       renderPlot: (width) => buildCostIndexPlot(data, { width, lab: state.lab }),

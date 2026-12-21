@@ -126,6 +126,7 @@ export async function renderHistoricalDiscoveriesTab(container, params) {
       title: papyri ? s.title : "Treasure cases in England, Wales and Northern Ireland",
       subtitle: s.caption, datasetId: ID, primaryFile: s.key + ".csv",
       meta: { ...meta, unit: s.metric + " per year" }, series: s.key,
+      provenance: { files: papyri ? ["oxyrhynchus/"] : [s.file.slice("sources/".length)] },
       lineage: { label: s.title, metric: s.metric, file: s.file, steps: s.steps },
       backAction: { label: "Historical Discoveries", onClick: () => navigate("curve-bending", ID) },
       renderPlot: width => annualPlot(s, rows, width, false),

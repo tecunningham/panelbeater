@@ -28,9 +28,8 @@ export function datasetFileUrl(id, filename = "data.csv") {
 
 export function datasetGithubUrl(id, filename = "") {
   const base = `${REPO_GITHUB_URL}/tree/${REPO_BRANCH}/datasets/${encodeURIComponent(id)}`;
-  return filename
-    ? `${REPO_GITHUB_URL}/blob/${REPO_BRANCH}/datasets/${encodeURIComponent(id)}/${filename}`
-    : base;
+  if (!filename || filename.endsWith("/")) return filename ? base + "/" + filename : base;
+  return `${REPO_GITHUB_URL}/blob/${REPO_BRANCH}/datasets/${encodeURIComponent(id)}/${filename}`;
 }
 
 export async function getManifest() {
@@ -64,4 +63,10 @@ export async function loadAnnotations(id) {
     cache.set(url, p);
   }
   return cache.get(url);
+}
+
+/** The full manifest preserves retrieval timestamps, original URLs and local checksums. */
+export async function getSourceArchive(id) {
+  const manifest = await fetchCached(datasetFileUrl(id, "sources/sources.json"), JSON.parse);
+  return manifest.sources;
 }

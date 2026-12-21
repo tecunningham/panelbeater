@@ -21,6 +21,7 @@
     },
     {
       "filename": "sci-mammals/mdd-species-years.csv",
+      "extract_script": "sources/sci-mammals/fetch.py",
       "url": "https://raw.githubusercontent.com/mammaldiversity/mammaldiversity.github.io/749c2de16a949099cfc13ccbd2b86d427641e844/assets/data/mdd.csv",
       "retrieved_at": "2026-12-18T00:00:00Z",
       "sha256": "65272ce5fc418c5a3cef002c48984bb163760de7cc27a4da0b428fb036c1c9ae",
@@ -93,6 +94,70 @@
       "sha256": "90bfdb61e186ede94c08e8e4c0039fd006dc0fae3b5a72f7e4045780202fb74a",
       "bytes": 1074,
       "content_type": "text/markdown"
+    },
+    {
+      "filename": "sci-plants/ledger.csv.gz",
+      "retrieved_at": "2026-12-21T15:05:55Z",
+      "sha256": "240540e5314e4befade373f1dabe2ef85ead9a561de2755330dd842e02972110",
+      "bytes": 2722836,
+      "pull_status": "success",
+      "content_type": "application/gzip",
+      "url": "https://raw.githubusercontent.com/matildabrown/rWCVPdata/c0c0be70f7b27afcf59a253d0a374e102bee293d/data/wcvp_names.rda",
+      "originals": [
+        {
+          "url": "https://raw.githubusercontent.com/matildabrown/rWCVPdata/c0c0be70f7b27afcf59a253d0a374e102bee293d/data/wcvp_names.rda",
+          "sha256": "162f17d95d59fb1f36dbb8b2b123c65f6286db6f41a75cbc9126c69227180aad"
+        }
+      ],
+      "extract_script": "extract.py",
+      "notes": "Reduced event ledger. Run extract.py --check to verify against all pinned upstream bytes. An online comparison of raw files to the extract will differ."
+    },
+    {
+      "filename": "sci-natural-products/ledger.csv.gz",
+      "retrieved_at": "2026-12-21T15:05:08Z",
+      "sha256": "d5862775d3c72ccd8eb012da47843f0d5d709a6c73d81f7d1c3dc6e26e6a23fd",
+      "bytes": 198773,
+      "pull_status": "success",
+      "content_type": "application/gzip",
+      "url": "https://raw.githubusercontent.com/xhhhher/MNP-Taxonomy-Classifier/6febd51e42056ea4f8b71c653244d7b4fe248d37/data/raw/NPAtlas_download_2024_09.tsv",
+      "originals": [
+        {
+          "url": "https://raw.githubusercontent.com/xhhhher/MNP-Taxonomy-Classifier/6febd51e42056ea4f8b71c653244d7b4fe248d37/data/raw/NPAtlas_download_2024_09.tsv",
+          "sha256": "4fa5ce93cf5e271d65649f7f5c40e031b1e3d59144cb50c12c5fc9ee041cc72b"
+        }
+      ],
+      "extract_script": "extract.py",
+      "notes": "Reduced event ledger. Run extract.py --check to verify against all pinned upstream bytes. An online comparison of raw files to the extract will differ."
+    },
+    {
+      "filename": "sci-protein-folds/ledger.csv.gz",
+      "retrieved_at": "2026-12-21T15:06:09Z",
+      "sha256": "167f2d6d248dfe3042d242a93aa4a53dfb0f4cc599c37b9c7e5a6689cd7bbcad",
+      "bytes": 15041,
+      "pull_status": "success",
+      "content_type": "application/gzip",
+      "url": "https://raw.githubusercontent.com/Felixburton7/mdcath_sampling/2336a5837c682a1ec44a7029f5dbeab74a31f898/cath-domain-list.txt",
+      "originals": [
+        {
+          "url": "https://raw.githubusercontent.com/Felixburton7/mdcath_sampling/2336a5837c682a1ec44a7029f5dbeab74a31f898/cath-domain-list.txt",
+          "sha256": "d55f4b4624eef233bc9d82f5ab004530017d8409b0e84ff108f10f8a700e9ef1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/wells-wood-research/chronowska-stam-wood-2024-protein-design-archive/7326a8d33ec08d862b982b76a34e761512f836cf/MMseqs2/all_pdb_release_dates.csv",
+          "sha256": "d08a3d1b026f57cb63bbb735c49a4888d7686890fd04f94b59d0ef3346258458"
+        }
+      ],
+      "extract_script": "extract.py",
+      "notes": "Reduced event ledger. Run extract.py --check to verify against all pinned upstream bytes. An online comparison of raw files to the extract will differ."
+    },
+    {
+      "filename": "sci-enzymes/events.csv",
+      "retrieved_at": "2026-12-21T15:05:05Z",
+      "sha256": "68ee2be628cdabb86408a83a641df19192df996e7cc600686a84286438259ed2",
+      "bytes": 257235,
+      "pull_status": "success",
+      "content_type": "text/csv",
+      "url": "https://raw.githubusercontent.com/VictorHiroshi/enzymes-in-crisis/a2401b87557f05dffffa1d9fea697b02ace6b5ac/data/events.csv"
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { curveInputs } from "../series-sources.js";
 import { renderForecastErrorTab } from "./forecast-error.js";
 import { renderPredictionErrorTab } from "./prediction-error.js";
 import { renderHistoricalDiscoveriesTab } from "./historical-discoveries.js";
@@ -568,9 +569,9 @@ function makeDiscoveryFlowCard(smeta, pts, tabId, opts = {}) {
   return renderFacetCard({
     title: cardTitle,
     subtitle: opts.subtitle || `New events per ${unit} (first difference of the cumulative count)`,
-    badge: median != null ? `${lastFull.date.slice(0, 4)} · +${fmt(lastFull.value)}` : lastFull ? `+${fmt(lastFull.value)} / ${unit}` : "live",
-    badgeTone: "live",
-    footerLeft: median != null && partial.length
+    badge: median != null || opts.historical ? `${lastFull.date.slice(0, 4)} · +${fmt(lastFull.value)}` : lastFull ? `+${fmt(lastFull.value)} / ${unit}` : "live",
+    badgeTone: opts.historical ? "warn" : "live",
+    footerLeft: opts.historical ? "Historical · no 2026 comparison" : median != null && partial.length
       ? `Median ${fmt(median)} · +${fmt(partial[0].value)} to ${partial[0].date}`
       : partial.length ? `flow per ${unit} · hollow = partial ${unit}` : `flow per ${unit}`,
     footerRight: "Zoom →",
@@ -809,6 +810,19 @@ function makeSeverityCard(sv, slugParam, sevSel, view) {
   });
 }
 
+function severityInputs(slug) {
+  const files = {
+    "cyber-nvd-disclosed": "nvd-severity-by-quarter.csv",
+    "cyber-kev-exploited": "kev-cves.csv",
+    "cyber-oss-fuzz": "ossfuzz-severity-by-quarter.csv",
+    "cyber-microsoft": "msrc-severity-by-month.csv",
+    "cyber-firefox": "firefox-cves.csv",
+    "cyber-openssl": "openssl-cves.csv",
+  };
+  if (slug === "cyber-curl") return { dataset: "cyber-curl", files: ["vuln.json"] };
+  return files[slug] ? { files: [files[slug]] } : null;
+}
+
 function renderCyberSeverityZoom(container, sv, sevMeta, slugParam, params) {
   const state = {
     view: params.view === "flow" ? "flow" : "cumulative",
@@ -836,6 +850,7 @@ function renderCyberSeverityZoom(container, sv, sevMeta, slugParam, params) {
     primaryFile: "data.csv",
     meta: sevMeta,
     series: sv.info.slug,
+    provenance: severityInputs(sv.info.slug),
     legendNode: renderSeverityLegend(sv.levels, true),
     footnote: `Snapshot ${sv.info.data_through}`,
     backAction: {
@@ -937,7 +952,7 @@ function makeDiscoveryFacetCard(smeta, pts, tabId, opts = {}) {
     title: cardTitle,
     subtitle: opts.subtitle || smeta.subtitle || `${smeta.source_label}`,
     badge,
-    badgeTone: "live",
+    badgeTone: opts.historical ? "warn" : "live",
     footerLeft: opts.footerLeft || (lastUnconf ? `${footerBase} · *incl. unconfirmed` : footerBase),
     footerRight: "Zoom →",
     onClick: () => navigate("curve-bending", tabId, { series: smeta.slug }),
@@ -1000,7 +1015,7 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
       captionEl.textContent = isFlow
         ? median != null
           ? `Dotted line = 2011–2025 median (${fmt(median)} per year). Hollow point = partial year through ${smeta.through}.`
-          : `New events per ${flowBundle.unit} (first difference of the cumulative count)`
+          : opts.baseline ? `${smeta.subtitle}. Historical series through ${smeta.through.slice(0, 4)}.` : `New events per ${flowBundle.unit} (first difference of the cumulative count)`
         : smeta.subtitle || "";
     }
   };
@@ -1104,6 +1119,11 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
     datasetId: opts.datasetId || "curve-bending-series",
     primaryFile: "points.csv",
     meta: bundleMeta,
+    provenance: opts.datasetId ? {
+      files: [smeta.slug + "/"],
+      scripts: ["sci-exoplanets", "sci-near-earth-asteroids"].includes(smeta.slug)
+        ? ["sources/" + smeta.slug + "/fetch.py"] : [],
+    } : curveInputs(smeta.slug),
     // Credit the series' original publisher; the vendoring route is in the lineage drawer below.
     sources: smeta.source_label ? [{ name: smeta.source_label, url: smeta.source_url }] : null,
     lineage: () => ({
@@ -1112,9 +1132,8 @@ function renderDiscoverySeriesZoom(container, smeta, pts, tabId, tabLabel, bundl
       file: `sources/${smeta.slug}/`,
       steps:
         opts.lineageSteps ||
-        "The publisher's records are kept as a ledger (CSV) in the folder above, rebuilt by its fetch.py where the " +
-        "publisher can be read by script and transcribed by hand otherwise (see NOTES.md there). series.py counts " +
-        "the ledger into a cumulative series and build.py writes it to points.csv.",
+        "The build derives this series from archived publisher files and documented transcriptions. " +
+        "It compares the result with the series ledger in the folder above. See reconciliation.csv for the comparison.",
     }),
     legendNode,
     controls,
@@ -1854,6 +1873,7 @@ function renderTaoBoundZoom(container, cmeta, allRows, taoMeta, params) {
     title: `${cmeta.title} (C_${cmeta.constant_id})`,
     subtitle: `${cmeta.subtitle}. Both upper and lower standing-record ladders from teorth/optimizationproblems (${cmeta.first_year}–present); shaded band shows remaining open interval. Serious unconfirmed (*) bounds are included by default as dashed lines with hollow circles.`,
     datasetId: "math-bounds-tao",
+    provenance: { all: true },
     primaryFile: "bounds.csv",
     meta: taoMeta,
     legendNode: legend,
@@ -2581,6 +2601,7 @@ async function renderCyberTab(container, params) {
     title: "curl Vulnerability Disclosures",
     subtitle: "Published curl security advisories, defaulting to cumulative monotonic count (toggle to quarterly flow below), split by explicit AI finder credit.",
     datasetId: "cyber-curl",
+    provenance: { all: true },
     primaryFile: "data.csv",
     meta,
     legendNode,
@@ -2866,6 +2887,7 @@ async function renderMathProblemsTab(container, params) {
     subtitle:
       "Monthly snapshots from teorth/erdosproblems (data/problems.yaml). Default holds the initial 992 problems present on 2025-08-31 fixed so newly transcribed already-solved problems do not inflate solved counts.",
     datasetId: "math-erdos",
+    provenance: { all: true },
     primaryFile: "data.csv",
     meta,
     legendNode,
@@ -3174,6 +3196,7 @@ async function renderOptimizationTab(container, params) {
     title: "modded-nanogpt Training Speedrun",
     subtitle: "Training efficiency to fixed validation loss target (<=3.28) on 8×H100, oriented monotonically increasing as speedup (×) vs the May 2024 baseline (45.0 min).",
     datasetId: "algorithms-nanogpt",
+    provenance: { all: true },
     primaryFile: "data.csv",
     meta,
     legendNode,
@@ -3345,19 +3368,21 @@ const SCI_X_MIN = 2000; // shared left edge of every chart on the tab
 const SCI_GROUPS = [
   { title: "Astronomy & mineralogy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids", "sci-molecules", "sci-minerals"] },
   { title: "Animal species", slugs: ["sci-mammals", "sci-amphibians", "sci-fishes", "sci-reptiles"] },
+  { title: "Plants, natural products & biochemistry", slugs: ["sci-plants", "sci-natural-products", "sci-protein-folds", "sci-enzymes"] },
 ];
 
 function scienceCard(sci, slug, isFlow) {
   const sm = sci.metaBySlug.get(slug);
   const pts = sci.bySlug.get(slug);
   const subtitle = [sm.subtitle + ".", sm.flag ? el("span", { class: "fe-fail" }, " " + sm.flag) : ""];
-  const options = { subtitle, xMin: SCI_X_MIN, formatValue: (n) => n.toLocaleString("en-US") };
+  const historical = sm.kind === "counts" && sm.through < "2026";
+  const options = { subtitle, historical, xMin: SCI_X_MIN, formatValue: (n) => n.toLocaleString("en-US") };
   if (isFlow) {
     return makeDiscoveryFlowCard(sm, pts, "discoveries", { ...options, baseline: scienceMedian });
   }
   return makeDiscoveryFacetCard(sm, pts, "discoveries", {
     ...options,
-    footerLeft: sm.kind === "counts" ? `Partial year · through ${sm.through}` : `Release totals · ${sm.through}`,
+    footerLeft: historical ? `Historical · through ${sm.through.slice(0, 4)}` : sm.kind === "counts" ? `Partial year · through ${sm.through}` : `Release totals · ${sm.through}`,
   });
 }
 
@@ -3390,7 +3415,9 @@ async function renderDiscoveriesTab(container, params) {
         {
           label: `Data through ${sm.through}:`,
           text:
-            sm.kind === "counts"
+            sm.kind === "counts" && sm.through < "2026"
+              ? "Historical coverage only. Blank years after the cutoff are missing. There is no 2026 comparison."
+              : sm.kind === "counts"
               ? "The hollow point covers part of 2026. Catalogues can revise earlier years as they process publications."
               : "Each point is the published total at one release of the database.",
         },
@@ -3409,7 +3436,7 @@ async function renderDiscoveriesTab(container, params) {
         },
         {
           title: "Date the scientific event",
-          text: "Use the year of discovery, first secure detection or description. Asteroid first observations and the year listed for approved minerals are proxies. Reptile release totals appear only as context in the cumulative view.",
+          text: "Use the year of discovery, first secure detection or description. Protein folds use the earliest matched structure release and enzyme activities use the classification year. Asteroid first observations and the year listed for approved minerals are proxies. Reptile release totals appear only as context in the cumulative view.",
         },
         {
           title: "No selection by trend",
@@ -3417,7 +3444,7 @@ async function renderDiscoveriesTab(container, params) {
         },
         {
           title: "Pre-2026 baseline",
-          text: "At least fifteen earlier years, so 2026 can be compared with the catalogue's own history.",
+          text: "The 2026 comparison requires all fifteen years from 2011 to 2025. Older archives appear as historical series without a comparison.",
         },
         {
           title: "Measurement caveat",
@@ -3433,6 +3460,10 @@ async function renderDiscoveriesTab(container, params) {
         { label: "Mammal Diversity Database", url: "https://www.mammaldiversity.org/" },
         { label: "AmphibiaWeb", url: "https://amphibiaweb.org/amphibian/newspecies.html" },
         { label: "The Reptile Database", url: "https://www.reptile-database.com/db-info/SpeciesStat.html" },
+        ...["sci-plants", "sci-natural-products", "sci-protein-folds", "sci-enzymes"].map(slug => {
+          const item = sci.metaBySlug.get(slug);
+          return { label: item.source_label, url: item.source_url };
+        }),
       ],
     })
   );
@@ -3475,7 +3506,7 @@ async function renderDiscoveriesTab(container, params) {
       el(
         "span",
         { style: { fontSize: "12px", color: "var(--muted)" } },
-        "Hollow points cover part of 2026. The dotted line in yearly view marks the 2011–2025 median. These catalogues do not track AI use."
+        "Hollow points mark partial years. Dotted lines show the 2011–2025 median where available. Blank years after a cutoff are missing."
       )
     )
   );

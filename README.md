@@ -26,7 +26,7 @@ Open `http://localhost:8000` and refresh after editing any file in `src/` or `da
 - **Scratch dashboards** (`src/dashboards/scratch.js`): unlisted from the main nav; accessible via direct URL `#scratch/<id>` and the subtle footer `Scratch` index link.
 - **Two tab archetypes**:
   - **Facet view**: responsive grid of compact Observable Plot small multiples; clicking any card deep-links to its zoomed view.
-  - **Zoomed view**: screenshot-ready figure frame with interactive controls (URL-synced), hover tooltips (`Plot.tip`), one-click **Copy link**, **PNG** export, **CSV** download, **GitHub** provenance link, and collapsible **Data lineage** drawer.
+  - **Zoomed view**: screenshot-ready figure frame with interactive controls (URL-synced), hover tooltips (`Plot.tip`), one-click **Copy link**, **PNG** export, **CSV** download, **GitHub** link, a **Data provenance** diagram and a collapsible **Data lineage** drawer.
 - **Canonical visual language & style guide** ([`STYLE.md`](STYLE.md), [`src/theme.js`](src/theme.js)): fixed hex color per AI lab, clinical zero-fluff chrome, centered x-axis labels, and upward-reading rotated y-axis labels (`labelAnchor: "center"`) by default across dashboards.
 - **Deep-linking** (`src/router.js`): hash routing (`#<dashboard>/<tab>?k=v`) preserves tab, filters, scale, and selected series in the URL.
 
@@ -35,8 +35,12 @@ Open `http://localhost:8000` and refresh after editing any file in `src/` or `da
 See [`datasets/SCHEMA.md`](datasets/SCHEMA.md). Every dataset folder stores:
 - `meta.json` — clinical metadata, citations, limitations, and dashboard usage
 - `data.csv` (or named CSVs) — processed data served directly from repo root
-- `sources/` + `sources/sources.json` — unmodified archived local copies of online originals (PDFs, HTML snapshots, JSON, CSV) with SHA-256 hashes & retrieval timestamps
+- `sources/` + `sources/sources.json` — archived files, including documented extracts and transcriptions, with SHA-256 hashes and retrieval dates
 - `build.py` — 100% offline deterministic pipeline regenerating processed CSVs from `sources/` (plus `sources/audit_*.png` verification overlays for PDF/image digitization)
+
+On a chart detail page, follow **Data provenance** from publisher URLs to local files, processing scripts and chart data. **Trace a series** switches paths on comparison charts. **Check local file** compares the served bytes with the manifest’s SHA-256 on HTTPS or localhost. Pull dates and statuses come from the archive record. A matching local file says nothing about later attempts to contact the publisher.
+
+When adding a chart, pass the contributing file names to `renderZoomFrame` through `provenance.files`. Paths are relative to `sources/` and a trailing slash includes a collection. Use a callback for changing controls and `choices` for multi-series charts. [Series selectors](src/series-sources.js) include examples of cross-dataset inputs. An unmapped chart is labelled **Dataset inputs**. With a local server running and Python Playwright and Chromium installed, run `python3 scripts/check_provenance.py http://127.0.0.1:3000/` to check detail pages, exercise selectors and verify linked repository paths.
 
 Fast validation (<1s):
 

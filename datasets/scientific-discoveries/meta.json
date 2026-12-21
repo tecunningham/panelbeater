@@ -1,15 +1,15 @@
 {
   "id": "scientific-discoveries",
-  "title": "Scientific discoveries in astronomy, chemistry, mineralogy and zoology",
+  "title": "Scientific discoveries in astronomy, mineralogy, chemistry and biology",
   "short_title": "Scientific discoveries",
-  "metric": "Counts of confirmed planets, observed near-Earth asteroids, detected molecules, approved mineral species and animal species in reference catalogues.",
+  "metric": "Cumulative catalogue counts of astronomical objects, mineral and biological species, molecules, protein topologies and enzyme classifications.",
   "unit": "count (cumulative)",
   "cadence": "annual",
-  "coverage": "2000–2026, with amphibians and reptiles from 2008. Cutoffs vary by catalogue. Mineral additions start from zero in 2000.",
-  "as_of": "2026-12-18",
-  "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database; Brett A. McGuire, astromol; IMA via RRUFF; Eschmeyer’s Catalog of Fishes",
+  "coverage": "2000–2026. Microbial natural products and protein folds end in 2022, enzyme classifications in 2016. Amphibians and reptiles begin in 2008.",
+  "as_of": "2026-12-21",
+  "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database; Brett A. McGuire, astromol; IMA via RRUFF; Eschmeyer’s Catalog of Fishes, Kew WCVP, Natural Products Atlas, CATH and PDB, IUBMB",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/scientific-discoveries/sources",
-  "sources_note": "Eight catalogues. Open a series for the source, cutoff and counting rules.",
+  "sources_note": "Twelve series. Open a chart to inspect its sources, archive, processing steps and coverage.",
   "series_sources": {
     "Confirmed exoplanets: cumulative": [
       {
@@ -58,11 +58,35 @@
         "name": "The Reptile Database, Species Numbers",
         "url": "https://www.reptile-database.com/db-info/SpeciesStat.html"
       }
+    ],
+    "Vascular plant species described: cumulative": [
+      {
+        "name": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants v16",
+        "url": "https://doi.org/10.34885/nswv-8994"
+      }
+    ],
+    "Microbial natural products: cumulative": [
+      {
+        "name": "Natural Products Atlas, September 2024 release",
+        "url": "https://www.npatlas.org/download"
+      }
+    ],
+    "Protein folds: cumulative": [
+      {
+        "name": "CATH v4.4.0 and Protein Data Bank release dates",
+        "url": "https://www.cathdb.info/"
+      }
+    ],
+    "Enzyme activities classified: cumulative": [
+      {
+        "name": "IUBMB Enzyme Nomenclature, archived EC histories",
+        "url": "https://iubmb.qmul.ac.uk/enzyme/"
+      }
     ]
   },
-  "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606). International Mineralogical Association, RRUFF IMA list via DemoninCG, 4ba08b2. Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds), Catalog of Fishes, November 2026 via Ghilardi, M., ECoFarchive, 625341f.",
-  "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE). ECoFarchive © 2024 Mattia Ghilardi, MIT (see sci-fishes/LICENSE.md). Credit IMA and RRUFF for mineral data. No separate mineral data licence identified.",
-  "method": "The build sums annual tables for planets, asteroids and amphibians. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Fish use distinct valid species names by authority year. Minerals use the first year recorded for approved species, including those pending full publication and excluding revised or questionable entries. Mineral additions begin at zero before 2000 and amphibian descriptions before 2008. Other annual totals include earlier records. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are irregular release snapshots plotted at mid-month.",
+  "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606). International Mineralogical Association, RRUFF IMA list via DemoninCG, 4ba08b2. Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds), Catalog of Fishes, November 2026 via Ghilardi, M., ECoFarchive, 625341f. Govaerts (ed.), Kew WCVP v16, 4 June 2026, doi:10.34885/nswv-8994. Natural Products Atlas, September 2024. CATH v4.4.0 with PDB releases via Chronowska, Stam and Wood. IUBMB EC histories via VictorHiroshi/enzymes-in-crisis.",
+  "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE). ECoFarchive © 2024 Mattia Ghilardi, MIT (see sci-fishes/LICENSE.md). Credit IMA and RRUFF for mineral data. No separate mineral data licence identified. Reduced bibliographic and classification data credited in SOURCES.md. Original catalogue terms apply.",
+  "method": "The build sums annual tables for planets, asteroids and amphibians. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Fish use distinct valid species names by authority year. Minerals use the first year recorded for approved species, including those pending full publication and excluding revised or questionable entries. Mineral additions begin at zero before 2000 and amphibian descriptions before 2008. Other annual totals include earlier records. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are irregular release snapshots plotted at mid-month. Plants use original-name links. Microbial structures use the earliest citation per full InChIKey. Folds use the earliest PDB release matched to each CATH topology. EC numbers use their first creation event.",
   "limitations": [
     "Recent years may be incomplete or revised. Each catalogue covers a different fraction of 2026.",
     "Exoplanet counts are dominated by batch validations of Kepler candidates in 2014 and 2016.",
@@ -72,7 +96,11 @@
     "Mammals are dated by original name publication, including names later elevated from subspecies.",
     "The pre-release astromol census excludes tentative detections and isotopic variants. Telescope surveys and laboratory measurements affect the rate.",
     "The RRUFF year can precede a full mineral description. The August 2026 archive date only bounds coverage.",
-    "The November fish catalogue reflects surviving species names. A synonym or late addition can change historical counts."
+    "The November fish catalogue reflects surviving species names. A synonym or late addition can change historical counts.",
+    "The June plant snapshot has sparse coverage of 2026. Revisions can change original-name links.",
+    "Atlas references can describe previously known molecules isolated from microbes for the first time.",
+    "Missing PDB dates and delayed CATH classification affect first matches. The catalogue has no new matched topologies after 2014.",
+    "EC numbers date the classification of an activity. The underlying experiments may be much older."
   ],
   "dashboards": [
     "curve-bending"
@@ -123,6 +151,7 @@
   "description": [
     "A steeper cumulative curve means more records per year. Use the yearly view to see whether a change lasts beyond a single batch of discoveries.",
     "The physical sciences series cover planets, asteroids, molecules and mineral species. The animal series track mammal, amphibian and fish descriptions. Reptile releases provide context because taxonomic revisions also move their totals.",
+    "The life sciences group also covers vascular plants and three historical comparisons. Blank years beyond a cutoff have no observations.",
     "The catalogues do not identify AI contributions. Survey coverage, instrumentation, publication delays and changes in classification can all move these curves."
   ],
   "source_quotes": [

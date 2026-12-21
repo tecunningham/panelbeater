@@ -1,3 +1,4 @@
+import { labInputs, aeci } from "../series-sources.js";
 import * as Plot from "@observablehq/plot";
 import { el, renderFacetCard, renderFacetGroup, renderLineageDrawer, renderZoomFrame, segmentedControl } from "../components.js";
 import { datasetFileUrl, getMeta, loadCsv } from "../data.js";
@@ -191,6 +192,13 @@ function detail(container, panel, list, B, x, setX, fromControl, back) {
     el("td", {}, link(s.upstream_url, s.source_name), el("br"), link(s.source_url, "GitHub: datasets/" + ID)),
   ));
   const frame = renderZoomFrame({
+    provenance: { choices: [
+      ...list.map(s => ({ label: s.label, ...labInputs(s.slug) })),
+      ...(x === "time" ? [] : [x === "aeci" ? { label: "X axis · AECI", ...aeci } : {
+        label: "X axis · ECI", dataset: "eci-frontier", files: ["eci_scores.csv"],
+        intermediate: ["models.csv"], dependencies: [["capability-indices", "build.py", "data.csv"]],
+      }]),
+    ] },
     title: panel.title, meta: { ...B.meta, unit: panel.y_label }, datasetId: ID, primaryFile: "points.csv", sources,
     subtitle: panel.about + (x === "time"
       ? " Red marks 2026. Filled dots are published values; hollow dots are read off a chart image."

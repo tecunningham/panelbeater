@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import gzip
 import io
 import json
 import re
@@ -117,6 +118,61 @@ def minerals() -> tuple[Counter, Counter]:
     return counts, pending
 
 
+def ledger(slug, key):
+    seen = set()
+    with gzip.open(SRC / slug / "ledger.csv.gz", "rt", encoding="utf-8", newline="") as stream:
+        for r in csv.DictReader(stream):
+            if not r[key] or r[key] in seen:
+                raise ValueError(f"Missing or duplicate {key} in {slug}")
+            seen.add(r[key])
+            yield r
+
+
+def plant_year(date):
+    # Kew sometimes reports a nominal year and a different actual publication year.
+    match = re.fullmatch(r"\((?:\d{4} publ\. )?(\d{4})\)", date)
+    return int(match[1]) if match else None
+
+
+def plants():
+    counts = Counter()
+    for r in ledger("sci-plants", "accepted_id"):
+        year = plant_year(r["original_date"])
+        if r["original_id"] and year:
+            counts[year] += 1
+    return counts
+
+
+def products(last):
+    first = {}
+    for r in ledger("sci-natural-products", "npaid"):
+        group = r["structure_group"]
+        year = int(r["year"])
+        first[group] = min(first.get(group, year), year)
+    return Counter(y for y in first.values() if y <= last)
+
+
+def folds():
+    counts = Counter()
+    for r in ledger("sci-protein-folds", "topology"):
+        if bool(r["release"]) != (int(r["unmatched"]) < int(r["pdb_count"])):
+            raise ValueError(f"Inconsistent PDB coverage for {r['topology']}")
+        if r["release"]:
+            counts[dt.date.fromisoformat(r["release"]).year] += 1
+    return counts
+
+
+def enzyme_years(lines, last):
+    created = {}
+    for line in lines:
+        prefix, number, action, year = line.split()
+        if prefix != "EC" or not re.fullmatch(r"\d+\.\d+\.\d+\.\d+", number):
+            raise ValueError(f"Invalid EC event {line}")
+        if action == "created" and created.setdefault(number, int(year)) != int(year):
+            raise ValueError(f"Conflicting creation years for {number}")
+    return Counter(y for y in created.values() if y <= last)
+
+
 def reptiles() -> list[tuple[str, int]]:
     return [(r["release_month"], int(r["species"])) for r in rows(SRC / "sci-reptiles/reptile-database-species-numbers.csv")]
 
@@ -186,6 +242,42 @@ SERIES = [
         through="2026-11", start=START_YEAR,
     ),
     dict(
+        slug="sci-plants", title="Vascular plant species described: cumulative",
+        subtitle="Accepted non-hybrid species in Kew’s checklist, by publication year of the original name",
+        flag="A later change of genus does not reset the date. The June snapshot has very few 2026 records.",
+        kind="counts", ylabel="Plant species to date",
+        source_label="Royal Botanic Gardens, Kew, World Checklist of Vascular Plants v16",
+        source_url="https://doi.org/10.34885/nswv-8994",
+        through="2026-06-04", start=START_YEAR,
+    ),
+    dict(
+        slug="sci-natural-products", title="Microbial natural products: cumulative",
+        subtitle="Distinct structures from bacteria or fungi by earliest original reference in the Natural Products Atlas",
+        flag="A compound can already be known from another source. Coverage drops sharply after 2022.",
+        kind="counts", ylabel="Distinct structures to date",
+        source_label="Natural Products Atlas, September 2024 release",
+        source_url="https://www.npatlas.org/download",
+        through="2022-12-31", start=START_YEAR,
+    ),
+    dict(
+        slug="sci-protein-folds", title="Protein folds: cumulative",
+        subtitle="Distinct CATH topologies by earliest matched experimental Protein Data Bank release",
+        flag="No first matches after 2014 in this classification. Curation delays and missing release dates limit interpretation.",
+        kind="counts", ylabel="Protein topologies to date",
+        source_label="CATH v4.4.0 and Protein Data Bank release dates",
+        source_url="https://www.cathdb.info/",
+        through="2022-12-31", start=START_YEAR,
+    ),
+    dict(
+        slug="sci-enzymes", title="Enzyme activities classified: cumulative",
+        subtitle="Each Enzyme Commission number counted once in the year the classification was created",
+        flag="Reclassification can create a new number. This measures recognition of activities and can lag experiments.",
+        kind="counts", ylabel="EC numbers created to date",
+        source_label="IUBMB Enzyme Nomenclature, archived EC histories",
+        source_url="https://iubmb.qmul.ac.uk/enzyme/",
+        through="2016-12-31", start=START_YEAR,
+    ),
+    dict(
         slug="sci-reptiles", title="Reptile species recognised",
         subtitle="Total species in The Reptile Database at each of its releases",
         flag="Counts recognised species, so splitting or merging known species moves it as well as new finds, and releases are irregular (no flow view).",
@@ -246,6 +338,15 @@ def build(out_dir: Path) -> None:
             counts = annual_counts(neo[1:], "first_obs_year", "asteroids", 1995, last)
         elif slug == "sci-amphibians":
             counts = annual_counts(amphibians, "year_described", "species", s["start"], last)
+        elif slug == "sci-plants":
+            counts = plants()
+        elif slug == "sci-natural-products":
+            counts = products(last)
+        elif slug == "sci-protein-folds":
+            counts = folds()
+        elif slug == "sci-enzymes":
+            with (SRC / slug / "events.csv").open(encoding="utf-8") as events:
+                counts = enzyme_years(events, last)
         elif slug == "sci-fishes":
             counts = fishes()
         elif slug == "sci-minerals":

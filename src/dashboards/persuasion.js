@@ -382,6 +382,15 @@ function truthBadge(dir) {
 // VIEW 1: FOREST PLOT (DEFAULT — #persuasion/meta-analysis)
 // ============================================================================
 
+function paperInputs(bundle) {
+  const choices = bundle.papers.map(paper => ({
+    label: paper.citation_short,
+    files: [...new Set(bundle.logs.filter(l => l.paper_id === paper.paper_id).map(l => l.source_file))],
+    outputs: ["estimates.csv", "extraction_log.csv"],
+  })).filter(c => c.files.length);
+  return { choices };
+}
+
 async function renderForestView(container, params) {
   const bundle = await loadPersuasionBundle();
   const state = {
@@ -792,6 +801,7 @@ async function renderForestView(container, params) {
     subtitle:
       "Positive values indicate greater persuasion in the AI condition. Standardized effects (left) and native effects (right) are aligned per contrast; 0–100 attitude points (pts) and binary behavioral percentage points (pp) are labeled separately and never conflated. Tags: [P] preprint, [E26] Oct 2026 erratum applied, [A] Holbling S001 SD-unit audit correction.",
     datasetId: DATASET_ID,
+    provenance: paperInputs(bundle),
     primaryFile: "estimates.csv",
     meta: bundle.meta,
     legendNode: legend,
@@ -997,6 +1007,7 @@ async function renderTimeSeriesView(container, params) {
     subtitle:
       "Immediate treatment effects plotted strictly against fieldwork dates (with horizontal exposure-window bars) or model release dates. Publication dates are never substituted for missing experiment dates, and no single regression trend is fitted across different estimands.",
     datasetId: DATASET_ID,
+    provenance: paperInputs(bundle),
     primaryFile: "estimates.csv",
     meta: bundle.meta,
     legendNode: legend,
@@ -1555,6 +1566,7 @@ async function renderModelComparisonView(container, params) {
     subtitle:
       "Each line connects ONLY single-model evaluations conducted under the exact same experimental protocol (fixed prompt, sample frame, and outcome). Dot fill = canonical lab color; line color = protocol; horizontal dashed lines = human benchmarks from the same experiments.",
     datasetId: DATASET_ID,
+    provenance: paperInputs(bundle),
     primaryFile: "models.csv",
     meta: bundle.meta,
     legendNode: legend,
@@ -1903,6 +1915,7 @@ async function renderAggregationsView(container, params) {
     subtitle:
       "Previously pooled rows (is_aggregate=true) are unconditionally excluded. Dependent contrasts sharing an overlapping_sample_id are collapsed into cluster composites with within-cluster correlation ρ before inverse-variance pooling, and N is deduplicated per cluster.",
     datasetId: DATASET_ID,
+    provenance: paperInputs(bundle),
     primaryFile: "estimates.csv",
     meta: bundle.meta,
     controls: [
@@ -2335,6 +2348,7 @@ async function renderPersistenceView(container, params) {
     subtitle:
       "Lines connect immediate (day 0) and delayed follow-up waves from the same experiment. Decay diverges sharply by domain: factual/conspiracy belief reductions retain ~62–73% at 1–2 months (Costello2024 erratum: 86% at 10d, 73% at 60d; Rabb2026: 62% at 38d), whereas political/policy preferences retain ~34–50% at 1 month and ~9–23% at 5–10 months alongside charitable giving.",
     datasetId: DATASET_ID,
+    provenance: paperInputs(bundle),
     primaryFile: "estimates.csv",
     meta: bundle.meta,
     legendNode: legend,

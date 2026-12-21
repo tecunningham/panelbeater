@@ -21,6 +21,9 @@ import { getPlotTheme, plotStyle } from "../theme.js";
 
 const DATASET_ID = "econ-forecasts";
 
+const forecastSource = r => r.archived_source_file
+  ? { files: [r.archived_source_file] } : { unavailable: r.source_url };
+
 const BROAD_COLORS = Object.freeze({
   "Economists & institutions": "#2563eb",
   "AI insiders": "#dc2626",
@@ -358,8 +361,11 @@ function renderTimelineTab(bundle, params) {
     el("span", {}, "Click or hover any point for verbatim quote, methodology, and source link.")
   );
 
+  let focus;
   const setDetailRow = (r) => {
     if (!r) return;
+    focus = r;
+    zoomHandle?.drawLineage();
     const auditInfo = AUDIT_LABELS[r.quote_status] || { label: r.quote_status, cls: "" };
     detailBar.innerHTML = "";
     detailBar.append(
@@ -800,6 +806,7 @@ function renderTimelineTab(bundle, params) {
       "Medium-term (≥5 yr) annual excess growth over baseline across 47 quantitative estimates. Filled circles (●) denote central forecasts, official baselines, or survey medians; open circles (○) denote conditional scenarios, model simulations, upper bounds, or end-of-period rates. Vertical bars show stated ranges; uncentered ranges are plotted at their geometric midpoint. Dashed lines connect repeat forecasts by the same author or institution.",
     datasetId: DATASET_ID,
     primaryFile: "forecasts.csv",
+    provenance: () => forecastSource(focus),
     meta: bundle.meta,
     controls,
     legendNode: legendSlot,
@@ -1187,6 +1194,9 @@ function renderBreakdownsTab(bundle, params) {
       "Black squares (■) show medians computed exclusively over central forecasts/survey medians (●); conditional scenarios (○) are summarized separately in the table below. Note: in Karger et al. (2026) FRI/Chicago Fed survey, AI Experts (n=47) report the same 2025–2030 median unconditional excess growth (+0.5 pp/yr) as Economists, whereas their rapid-AI 90th percentile reaches the 10% cap.",
     datasetId: DATASET_ID,
     primaryFile: "forecasts.csv",
+    provenance: { choices: bundle.forecasts.map(r => ({
+      label: [r.author_short, r.date_published, r.horizon_label, r.measure].join(" · "), ...forecastSource(r),
+    })) },
     meta: bundle.meta,
     controls,
     legendNode,

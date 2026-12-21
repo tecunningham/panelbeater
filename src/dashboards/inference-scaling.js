@@ -1,3 +1,4 @@
+import { benchmarkInputs } from "../series-sources.js";
 /**
  * Benchmarks → "Inference Scaling": how score rises as more inference is spent on the same task.
  *  1. Published results with spend or tokens on the x-axis (/datasets/inference-scaling/); those with
@@ -281,6 +282,7 @@ export async function renderInferenceScalingTab(container, params) {
     };
     const theme = getPlotTheme();
     const zoom = renderZoomFrame({
+      provenance: benchmarkInputs(zoomBench.id),
       title: `${zoomBench.name} — score against ${MEASURES[state.measure].noun}, one line per model`,
       subtitle:
         `Each line joins one model’s runs on ${zoomBench.name} at different settings, ordered by “${panel.column}” (log scale); hollow dots are models run at a single setting. ` +
@@ -345,6 +347,7 @@ export async function renderInferenceScalingTab(container, params) {
         `Benchmarks with fewer than three sweeps, or a score that is not a share, are omitted; dots beyond the axis are drawn at its edge.`,
       datasetId: COST_DATASET,
       primaryFile: "runs.csv",
+      provenance: { choices: usable.map(({ b }) => ({ label: b.name, ...benchmarkInputs(b.id) })) },
       meta: { ...meta, unit: `percentage points per 10× ${noun}` },
       legendNode: lineKey([
         { label: "One model’s sweep on that benchmark (colour = lab)", swatch: { background: getPlotTheme().muted, opacity: 0.7 } },

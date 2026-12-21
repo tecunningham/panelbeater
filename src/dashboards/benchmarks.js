@@ -1,3 +1,5 @@
+import { horizonInputs } from "../series-sources.js";
+import { renderProvenance } from "../provenance.js";
 import * as Plot from "@observablehq/plot";
 import {
   checkboxControl,
@@ -281,6 +283,7 @@ async function renderEciTab(container, params) {
       "Individual benchmark lines across frontier record-setting models plotted on a percentage-labeled log-odds axis (left), alongside the bold slope-matched aggregate ECI frontier (right, 0.117 logits/ECI pt). Switch Y-axis to “Linear %” for raw percentages; the ECI line then uses its own linear right-hand axis, no longer slope-matched to the scores. Click a domain pill to isolate an area; select a benchmark to highlight.",
     datasetId: "eci-frontier",
     primaryFile: "models.csv",
+    provenance: { all: true, outputs: ["models.csv", "scores.csv"] },
     meta,
     controls,
     legendNode: legendWrap,
@@ -767,6 +770,7 @@ async function renderIndicesTab(container, params) {
     title: "Composite Capability Indices: ECI · AECI · OCI · GCI · MCI",
     subtitle: `How the Y-axis is aligned: ECI (Epoch), AECI (Anthropic's internal version of ECI) and OCI (OpenAI's internal version, which OpenAI calls OECI) are published in ECI-style points and plotted untransformed (solid lines). Epoch pins its scale at Claude 3.5 Sonnet = 130 and GPT-5 = 150 (dotted lines); neither lab says how its own index is pinned, so a shared scale is an assumption (see the anchor table below). GCI v2 (Google, native ~78–135) and MCI (METR, native ~−84–859) use different native units and are linearly mapped onto ECI by this site, via an ordinary least squares (OLS) fit on overlapping models (dashed lines): ${fmtOlsEq("GCI")}; ${fmtOlsEq("MCI")}. Use "All OLS→ECI" to also OLS-realign AECI/OCI, or "Native ECI only" to hide rescaled indices. Scroll below for pairwise scatters and Q1–Q3 diagnostics.`,
     datasetId: "capability-indices",
+    provenance: { choices: indexInputs },
     primaryFile: "data.csv",
     meta,
     legendNode: legendWrap,
@@ -1249,6 +1253,7 @@ async function renderIndicesTab(container, params) {
     subtitle:
       "Each dot is the exact same model evaluated on two indices (ECI-aligned scale). Points above the dashed 45° line mean the Y-index rates that model higher than the X-index. Compare each lab's own color relative to competitors on AECI (Anthropic), OCI (OpenAI), MCI (METR neutral), and GCI (Google DeepMind).",
     datasetId: "capability-indices",
+    provenance: { choices: indexInputs },
     primaryFile: "data.csv",
     meta,
     legendNode: scatterLegend,
@@ -2749,6 +2754,7 @@ async function renderTimeHorizonTab(container, params) {
       redrawFn();
     };
     const zoom = renderZoomFrame({
+      provenance: { choices: metricIds.map(id => ({ label: byMetric.get(id)[0].metric_name, ...horizonInputs(id) })) },
       title: "Time Horizons Overlaid — Prominent Metrics on One Axis",
       subtitle:
         "Each line joins the frontier (best-to-date) points of one time-horizon metric: the human-equivalent task length a model completes at the stated reliability. Suites differ in task mix, reliability level and human baseline, so levels are not strictly commensurable; slopes (doubling times) compare more safely.",
@@ -2825,6 +2831,7 @@ async function renderTimeHorizonTab(container, params) {
     const curRows = () => byMetric.get(state.metricId) || [];
 
     const zoom = renderZoomFrame({
+      provenance: () => horizonInputs(state.metricId),
       title: `${curRows()[0].metric_name} — Time-Horizon Detail`,
       subtitle:
         "Click any point for exact model horizon & 95% CI. Dashed curve shows exponential doubling-time OLS fit over the selected window; top-left callout compares trailing 12-month vs full-span doubling times.",
@@ -4178,7 +4185,12 @@ async function renderPerplexityTab(container, params) {
     )
   );
 
-  container.append(topControls, host, renderLineageDrawer(meta, "perplexity-metrics"));
+  container.append(topControls, host,
+    renderProvenance({ datasetId: "perplexity-metrics", meta, sources: [], provenance: { choices: [
+      { label: "OpenAI", files: ["perplexity.json"], outputs: ["data.csv"] },
+      { label: "Anthropic", files: ["anthropic_pacing.html"], outputs: ["anthropic_loss.csv"] },
+      { label: "Open weights", files: ["uncheatable_eval_2026_10.json"], outputs: ["open_weight_bpb.csv"] },
+    ] } }), renderLineageDrawer(meta, "perplexity-metrics"));
   renderAllPanels();
 }
 
@@ -4198,3 +4210,12 @@ export const benchmarksDashboard = {
     { id: "perplexity", label: "Perplexity", kind: "facet", render: renderPerplexityTab },
   ],
 };
+
+const indexInputs = [
+  { label: "ECI", dataset: "eci-frontier", files: ["eci_scores.csv"], intermediate: ["models.csv"] },
+  { label: "AECI", files: ["anthropic_pacing.html"] },
+  { label: "OCI", files: ["openai_jagged.html"] },
+  { label: "GCI v2", files: ["gemini_4_carbon.pdf"] },
+  { label: "GCI v1", files: ["gemini_4_argon.pdf"] },
+  { label: "MCI", files: ["metr_mci.json"] },
+];

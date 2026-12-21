@@ -1556,3 +1556,55 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 .history-ledger .data-table-wrap { margin-top: 10px; }
 .history-zoom .figure-canvas { min-height: 0; }
 .history-ledger td { white-space: nowrap; }
+
+/* Compact source paths on chart detail pages. */
+.provenance {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.prov-head, .prov-note { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); }
+.prov-head strong { font-size: 13px; color: var(--ink); }
+.prov-head > a { margin-left: auto; }
+.prov-flow, .prov-path { display: flex; align-items: center; gap: 22px; }
+.prov-flow { margin: 9px 0 3px; }
+.prov-paths { flex: 5; list-style: none; margin: 0; padding: 0; min-width: 0; }
+.prov-path + .prov-path { margin-top: 7px; }
+.prov-step, .prov-urls, .prov-archive {
+  min-width: 0;
+  flex: 1;
+  position: relative;
+  display: grid;
+  gap: 4px;
+  background: var(--panel-subtle);
+  border: 1px solid var(--line-soft);
+  padding: 7px 9px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.prov-urls { flex: 1.45; }
+.prov-flow strong { color: var(--muted); font-weight: 600; }
+.prov-flow a { font-family: var(--font-mono); font-size: 11px; }
+.prov-note { font-size: 11px; }
+.prov-step::before, .prov-archive::before {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: -19px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.prov-check { border: 0; padding: 0; background: transparent; cursor: pointer; color: var(--accent); font: inherit; }
+.prov-check:hover { text-decoration: underline; }
+@media (max-width: 880px) {
+  .prov-flow, .prov-path { flex-direction: column; align-items: stretch; gap: 20px; }
+  .prov-step::before, .prov-archive::before { content: "↓"; top: -11px; left: 50%; }
+  .prov-path + .prov-path { margin-top: 12px; }
+}
+.prov-picker { display: flex; align-items: center; gap: 10px; font-size: 12px; margin-top: 12px; }
+.prov-picker select { min-width: 0; max-width: 72%; }

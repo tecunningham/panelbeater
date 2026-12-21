@@ -77,6 +77,10 @@ datasets/<id>/
 }
 ```
 
+The diagram reads `retrieved_at` (or legacy `fetched_at`) for each archived file. When a retrieval log records its outcome, include optional `pull_status` on that entry. Omit it when the outcome is unknown. The site displays “pull status unreported” in that case. This is a snapshot record. It cannot reveal later failed attempts that were never logged.
+
+For reduced files, `sha256` describes the committed bytes. Use `extract_script` for the dataset-relative script path and `originals` for a list of raw inputs with their own `url` and `sha256`. Explain the reduction in `notes`. See [Scientific Discoveries](scientific-discoveries/sources/sources.json).
+
 ## Optional `annotations.json` schema
 
 Datasets may include an optional `annotations.json` file to record structured empirical context about a series, a specific breakpoint, or a date/year range without cluttering chart code:

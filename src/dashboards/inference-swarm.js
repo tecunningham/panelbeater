@@ -1,3 +1,4 @@
+import { swarmInputs } from "../series-sources.js";
 /**
  * Published inference-scaling results: charts with spend or tokens on the x-axis go on Benchmarks →
  * "Inference Scaling", charts with the number of agents on the x-axis on Benchmarks → "Swarm Scaling".
@@ -207,6 +208,7 @@ export function renderSwarmZoom(container, swarm, params) {
     title: res.title,
     subtitle: `${res.caption} ${res.caveat} Source: ${res.publisher}, “${res.source_title}” (${res.pub_date}).`,
     datasetId: SWARM_DATASET,
+    provenance: swarmInputs(res.result_id),
     primaryFile: "points.csv",
     meta: { ...swarm.meta, unit: res.benchmark },
     sources: [{ name: res.publisher, url: res.source_url }],

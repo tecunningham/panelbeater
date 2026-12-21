@@ -9943,18 +9943,18 @@
       "id": "prediction-error-panel",
       "title": "Prediction error panel: supervised-learning errors on fixed held-out test sets, with one inclusion rule and one 2026 trend test",
       "short_title": "Prediction error panel",
-      "metric": "Lowest error among released models on each fixed held-out test set (language-model perplexity as loss per token or bits per byte; tabular prediction as odds of losing to a default random forest, from TabArena Elo), with a pre-2026 trend and the 2026 deviation from it (%)",
+      "metric": "Lowest reported model error on each fixed held-out test set (language-model perplexity as loss per token or bits per byte; tabular prediction as odds of losing to a default random forest, from TabArena Elo), with a pre-2026 trend and the 2026 deviation from it (%)",
       "unit": "ratio to pre-2026 level; % deviation from trend",
-      "cadence": "event (model release)",
+      "cadence": "event (reported model date)",
       "coverage": "25 series of 3 kinds (perplexity 2022-03 to 2026-12; tabular 2014-03 to 2026-12; clinical risk prediction 1984 to 2026); 5 meet the inclusion rule",
       "as_of": "2026-12-17",
       "source_name": "Compiled from the perplexity-metrics and forecast-skill datasets and the TabArena leaderboard (autogluon/tabarena)",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/prediction-error-panel",
       "citation": "See the perplexity-metrics dataset for upstream citations: OpenAI (2026-11-22) Perplexity and Intelligence; Anthropic (2026-12-04) Measuring model capabilities for pacing the frontier; Microsoft AI (2026-11-23); Jellyfish042 UncheatableEval (2026-10 split); Anpaure Pretraining Index; Xinming Tu perplexity-bridge. Tabular: Erickson, Purucker, Tschalzev, Holzmüller, Desai, Salinas and Hutter, TabArena: A Living Benchmark for Machine Learning on Tabular Data (NeurIPS 2025 Datasets and Benchmarks), with the leaderboard pinned in github.com/autogluon/tabarena at commit ca1c1f8 (2026-12-15). Clinical: see the forecast-skill dataset for the citation of each medical series.",
       "license": "Derived aggregates. Upstream terms vary; see the source dataset.",
-      "method": "build.py reads the processed series from ../perplexity-metrics (offline) and applies the same inclusion rule to every series (held-out test data, fixed test set and unit, measured directly, at least 4 record-setting released models spanning at least 2 years before 2026, a model released in 2026). The series is the frontier: the lowest error among released models so far. It fits log(error) on release date by least squares over the record-setting models before 2026 and measures the mean log deviation of the 2026 record-setting models from the extrapolated trend, with the least-squares 95% prediction interval for that mean. The change in the frontier during 2026 is reported beside the pre-2026 rate. Tabular series use TabArena's Elo (default random forest = 1000, 400 points = a factor of 10 in odds) converted to the odds of losing to a default random forest, 10^((1000 - Elo)/400), fitted in logs so the trend is linear in Elo; each method is dated by TabArena's own date_introduced and takes its best listed configuration. Perplexity series are fitted in levels of loss. Clinical series are the 17 retrospective medical series of ../forecast-skill (a fixed patient cohort or test split scored by successive published methods or risk scores, as 1 - AUROC, Brier score or calibration error), fitted in logs and dated by publication year.",
+      "method": "build.py reads the processed series from ../perplexity-metrics (offline) and applies the same inclusion rule to every series (held-out test data, fixed test set and unit, measured directly, at least 4 record-setting models spanning at least 2 years before 2026, a model dated in 2026). The series is the frontier: the lowest reported error so far, including unreleased models. The secondary slope comparison still uses all released models only. It fits log(error) on reported model date by least squares over the record-setting models before 2026 and measures the mean log deviation of the 2026 record-setting models from the extrapolated trend, with the least-squares 95% prediction interval for that mean. The change in the frontier during 2026 is reported beside the pre-2026 rate. Tabular series use TabArena's Elo (default random forest = 1000, 400 points = a factor of 10 in odds) converted to the odds of losing to a default random forest, 10^((1000 - Elo)/400), fitted in logs so the trend is linear in Elo; each method is dated by TabArena's own date_introduced and takes its best listed configuration. Perplexity series are fitted in levels of loss. Clinical series are the 17 retrospective medical series of ../forecast-skill (a fixed patient cohort or test split scored by successive published methods or risk scores, as 1 - AUROC, Brier score or calibration error), fitted in logs and dated by publication year.",
       "description": [
-        "Each series is one fixed test set scored with one metric; each point is a model, dated by its release. Prediction error is the error of a model trained on examples and scored on held-out examples of the same task. It differs from forecast error (the Forecast Error tab) in that the outcomes already exist when the model is scored, so one test set can be rescored by every later model.",
+        "Each series is one fixed test set scored with one metric; each point is a model, dated by its release or the reported month for internal models. Prediction error is the error of a model trained on examples and scored on held-out examples of the same task. It differs from forecast error (the Forecast Error tab) in that the outcomes already exist when the model is scored, so one test set can be rescored by every later model.",
         "The first kind of series is language-model perplexity: next-token prediction loss on text the model was not trained on. Levels are comparable only within a series, because test sets and tokenizers differ. A relative change in loss per token is the same relative change in the bits needed to encode the test set, so relative changes are comparable across series; values are divided by the series' pre-2026 geometric mean so every card reads 1 at the old level and lower is better.",
         "The second kind is tabular prediction on TabArena-v0.1 (51 datasets). TabArena's Elo is used rather than its improvability score, because improvability is the gap to the best method in the pool and so falls towards zero for the newest leader by construction. A new kind is one loader in build.py.",
         "The third kind, clinical risk prediction, was moved here from the Forecast Error tab on 2026-12-17: each series rescores successive methods on patients whose outcomes were already known, so none is a forecast issued in advance. None currently meets the inclusion rule, mostly because few methods set a new record or the comparison ends before 2026."
@@ -9975,10 +9975,10 @@
         }
       ],
       "limitations": [
-        "Points are the best released models, not one forecaster's continuous record: they are few (4 to 6 before 2026), irregularly spaced and monotone by construction, so the interval is indicative only.",
+        "Record-setting models are few (4 to 6 before 2026), irregularly spaced and monotone by construction, so the interval is indicative only.",
         "Pre-2026 history is under four years for every series, against five or more on the Forecast Error tab.",
         "Loss has a floor (the entropy of the text), so a constant percentage decline cannot continue indefinitely.",
-        "The two lab series are self-reported on private test sets and cannot be checked; release dates are mid-month approximations.",
+        "The two lab series are self-reported on private test sets and cannot be checked; model dates are mid-month approximations.",
         "UncheatableEval scores every model on text from October 2026, so older models are also further in time from the test text, which favours newer models; its all-sizes frontier mixes better training with larger models.",
         "Base-model loss does not capture gains from post-training or reasoning at test time.",
         "TabArena's datasets are public, so models pretrained on real tables may have seen them; TabArena documents one confirmed case (the first LimiX-2 checkpoint, not on this leaderboard). Elo values are fitted on the pool of 75 methods and shift when methods are added.",
@@ -10027,12 +10027,12 @@
             "upstream_url"
           ],
           "rows": 25,
-          "bytes": 28630
+          "bytes": 28535
         },
         {
           "path": "points.csv",
           "role": "supporting",
-          "description": "One row per series and model: release date, error, error relative to the pre-2026 level, running frontier, and record and released flags.",
+          "description": "One row per series and model: reported date, error, error relative to the pre-2026 level, running frontier, and record and released flags.",
           "columns": [
             "slug",
             "date",
@@ -10046,7 +10046,7 @@
             "released"
           ],
           "rows": 361,
-          "bytes": 38773
+          "bytes": 38772
         },
         {
           "path": "trend.csv",
@@ -10729,16 +10729,16 @@
     },
     {
       "id": "scientific-discoveries",
-      "title": "Scientific discoveries in astronomy, chemistry, mineralogy and zoology",
+      "title": "Scientific discoveries in astronomy, mineralogy, chemistry and biology",
       "short_title": "Scientific discoveries",
-      "metric": "Counts of confirmed planets, observed near-Earth asteroids, detected molecules, approved mineral species and animal species in reference catalogues.",
+      "metric": "Cumulative catalogue counts of astronomical objects, mineral and biological species, molecules, protein topologies and enzyme classifications.",
       "unit": "count (cumulative)",
       "cadence": "annual",
-      "coverage": "2000–2026, with amphibians and reptiles from 2008. Cutoffs vary by catalogue. Mineral additions start from zero in 2000.",
-      "as_of": "2026-12-18",
-      "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database; Brett A. McGuire, astromol; IMA via RRUFF; Eschmeyer’s Catalog of Fishes",
+      "coverage": "2000–2026. Microbial natural products and protein folds end in 2022, enzyme classifications in 2016. Amphibians and reptiles begin in 2008.",
+      "as_of": "2026-12-21",
+      "source_name": "NASA Exoplanet Archive; NASA JPL Small-Body Database; Mammal Diversity Database; AmphibiaWeb; The Reptile Database; Brett A. McGuire, astromol; IMA via RRUFF; Eschmeyer’s Catalog of Fishes, Kew WCVP, Natural Products Atlas, CATH and PDB, IUBMB",
       "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/scientific-discoveries/sources",
-      "sources_note": "Eight catalogues. Open a series for the source, cutoff and counting rules.",
+      "sources_note": "Twelve series. Open a chart to inspect its sources, archive, processing steps and coverage.",
       "series_sources": {
         "Confirmed exoplanets: cumulative": [
           {
@@ -10787,11 +10787,35 @@
             "name": "The Reptile Database, Species Numbers",
             "url": "https://www.reptile-database.com/db-info/SpeciesStat.html"
           }
+        ],
+        "Vascular plant species described: cumulative": [
+          {
+            "name": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants v16",
+            "url": "https://doi.org/10.34885/nswv-8994"
+          }
+        ],
+        "Microbial natural products: cumulative": [
+          {
+            "name": "Natural Products Atlas, September 2024 release",
+            "url": "https://www.npatlas.org/download"
+          }
+        ],
+        "Protein folds: cumulative": [
+          {
+            "name": "CATH v4.4.0 and Protein Data Bank release dates",
+            "url": "https://www.cathdb.info/"
+          }
+        ],
+        "Enzyme activities classified: cumulative": [
+          {
+            "name": "IUBMB Enzyme Nomenclature, archived EC histories",
+            "url": "https://iubmb.qmul.ac.uk/enzyme/"
+          }
         ]
       },
-      "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606). International Mineralogical Association, RRUFF IMA list via DemoninCG, 4ba08b2. Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds), Catalog of Fishes, November 2026 via Ghilardi, M., ECoFarchive, 625341f.",
-      "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE). ECoFarchive © 2024 Mattia Ghilardi, MIT (see sci-fishes/LICENSE.md). Credit IMA and RRUFF for mineral data. No separate mineral data licence identified.",
-      "method": "The build sums annual tables for planets, asteroids and amphibians. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Fish use distinct valid species names by authority year. Minerals use the first year recorded for approved species, including those pending full publication and excluding revised or questionable entries. Mineral additions begin at zero before 2000 and amphibian descriptions before 2008. Other annual totals include earlier records. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are irregular release snapshots plotted at mid-month.",
+      "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Mammal Diversity Database (2026), American Society of Mammalogists; AmphibiaWeb (2026), University of California, Berkeley; Uetz, P. et al. (2026), The Reptile Database. McGuire, B. A., astromol, revision 9e6e046 (https://zenodo.org/badge/latestdoi/360663606). International Mineralogical Association, RRUFF IMA list via DemoninCG, 4ba08b2. Fricke, R., Eschmeyer, W. N. & Van der Laan, R. (eds), Catalog of Fishes, November 2026 via Ghilardi, M., ECoFarchive, 625341f. Govaerts (ed.), Kew WCVP v16, 4 June 2026, doi:10.34885/nswv-8994. Natural Products Atlas, September 2024. CATH v4.4.0 with PDB releases via Chronowska, Stam and Wood. IUBMB EC histories via VictorHiroshi/enzymes-in-crisis.",
+      "license": "Counts of public catalogue records. NASA sources are public data (credit requested); Mammal Diversity Database repository is MIT-licensed; AmphibiaWeb and Reptile Database counts reproduced with credit. astromol data © 2026 Brett A. McGuire, MIT (see sci-molecules/LICENSE). ECoFarchive © 2024 Mattia Ghilardi, MIT (see sci-fishes/LICENSE.md). Credit IMA and RRUFF for mineral data. No separate mineral data licence identified. Reduced bibliographic and classification data credited in SOURCES.md. Original catalogue terms apply.",
+      "method": "The build sums annual tables for planets, asteroids and amphibians. It groups mammal records by original name publication year and counts each accepted molecule once by its first secure detection in interstellar or circumstellar gas. Fish use distinct valid species names by authority year. Minerals use the first year recorded for approved species, including those pending full publication and excluding revised or questionable entries. Mineral additions begin at zero before 2000 and amphibian descriptions before 2008. Other annual totals include earlier records. Yearly additions are first differences. Each final partial year ends at its own cutoff. Reptile totals are irregular release snapshots plotted at mid-month. Plants use original-name links. Microbial structures use the earliest citation per full InChIKey. Folds use the earliest PDB release matched to each CATH topology. EC numbers use their first creation event.",
       "limitations": [
         "Recent years may be incomplete or revised. Each catalogue covers a different fraction of 2026.",
         "Exoplanet counts are dominated by batch validations of Kepler candidates in 2014 and 2016.",
@@ -10801,7 +10825,11 @@
         "Mammals are dated by original name publication, including names later elevated from subspecies.",
         "The pre-release astromol census excludes tentative detections and isotopic variants. Telescope surveys and laboratory measurements affect the rate.",
         "The RRUFF year can precede a full mineral description. The August 2026 archive date only bounds coverage.",
-        "The November fish catalogue reflects surviving species names. A synonym or late addition can change historical counts."
+        "The November fish catalogue reflects surviving species names. A synonym or late addition can change historical counts.",
+        "The June plant snapshot has sparse coverage of 2026. Revisions can change original-name links.",
+        "Atlas references can describe previously known molecules isolated from microbes for the first time.",
+        "Missing PDB dates and delayed CATH classification affect first matches. The catalogue has no new matched topologies after 2014.",
+        "EC numbers date the classification of an activity. The underlying experiments may be much older."
       ],
       "dashboards": [
         "curve-bending"
@@ -10821,8 +10849,8 @@
             "status",
             "note"
           ],
-          "rows": 202,
-          "bytes": 16439
+          "rows": 296,
+          "bytes": 23562
         },
         {
           "path": "series_meta.csv",
@@ -10844,8 +10872,8 @@
             "latest_year",
             "latest_value"
           ],
-          "rows": 8,
-          "bytes": 3739
+          "rows": 12,
+          "bytes": 5378
         }
       ],
       "pipeline": {
@@ -10939,6 +10967,38 @@
             "bytes": 1074,
             "sha256_short": "90bfdb61e186",
             "content_type": "text/markdown"
+          },
+          {
+            "filename": "sci-plants/ledger.csv.gz",
+            "url": "https://raw.githubusercontent.com/matildabrown/rWCVPdata/c0c0be70f7b27afcf59a253d0a374e102bee293d/data/wcvp_names.rda",
+            "retrieved_at": "2026-12-21T15:05:55Z",
+            "bytes": 2722836,
+            "sha256_short": "240540e5314e",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "sci-natural-products/ledger.csv.gz",
+            "url": "https://raw.githubusercontent.com/xhhhher/MNP-Taxonomy-Classifier/6febd51e42056ea4f8b71c653244d7b4fe248d37/data/raw/NPAtlas_download_2024_09.tsv",
+            "retrieved_at": "2026-12-21T15:05:08Z",
+            "bytes": 198773,
+            "sha256_short": "d5862775d3c7",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "sci-protein-folds/ledger.csv.gz",
+            "url": "https://raw.githubusercontent.com/Felixburton7/mdcath_sampling/2336a5837c682a1ec44a7029f5dbeab74a31f898/cath-domain-list.txt",
+            "retrieved_at": "2026-12-21T15:06:09Z",
+            "bytes": 15041,
+            "sha256_short": "167f2d6d248d",
+            "content_type": "application/gzip"
+          },
+          {
+            "filename": "sci-enzymes/events.csv",
+            "url": "https://raw.githubusercontent.com/VictorHiroshi/enzymes-in-crisis/a2401b87557f05dffffa1d9fea697b02ace6b5ac/data/events.csv",
+            "retrieved_at": "2026-12-21T15:05:05Z",
+            "bytes": 257235,
+            "sha256_short": "68ee2be628cd",
+            "content_type": "text/csv"
           }
         ],
         "audit_artifacts": []
@@ -10946,6 +11006,7 @@
       "description": [
         "A steeper cumulative curve means more records per year. Use the yearly view to see whether a change lasts beyond a single batch of discoveries.",
         "The physical sciences series cover planets, asteroids, molecules and mineral species. The animal series track mammal, amphibian and fish descriptions. Reptile releases provide context because taxonomic revisions also move their totals.",
+        "The life sciences group also covers vascular plants and three historical comparisons. Blank years beyond a cutoff have no observations.",
         "The catalogues do not identify AI contributions. Survey coverage, instrumentation, publication delays and changes in classification can all move these curves."
       ],
       "source_quotes": [

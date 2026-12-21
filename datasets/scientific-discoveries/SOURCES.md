@@ -6,6 +6,9 @@ addition across 2011–2025, including years with zero discoveries. The median
 limits the influence of batch announcements. It is a descriptive reference,
 not a forecast. A rising pre-existing trend can exceed it for many years.
 
+Older catalogues end at their documented cutoff. Only the series with all
+fifteen baseline years and current coverage have a median comparison.
+
 The hollow 2026 point is a count through a catalogue-specific date. Do not
 annualise it or interpret a drop from December to July as a slowdown. The
 catalogues can backfill recent years. When refreshing, preserve the previous
@@ -29,6 +32,10 @@ paper. These totals alone cannot identify an effect of AI.
 | [Mammal Diversity Database](sources/sci-mammals/NOTES.md) | First publication of the name of a species recognised today | Pinned original reproduced the 6,904-row extract byte for byte. A taxonomic promotion can count in an earlier year. |
 | [AmphibiaWeb](sources/sci-amphibians/NOTES.md) | Description year | 2,900 descriptions since 2008. No inference about earlier totals. |
 | [Eschmeyer’s Catalog of Fishes](sources/sci-fishes/NOTES.md) | Original description year of a currently accepted species | 37,805 valid records yield 37,804 distinct names. The 2025 count grew from 321 to 405 between November releases. |
+| [Vascular plants](sources/sci-plants/NOTES.md) | Original name publication for an accepted non-hybrid species | 357,621 dated species after following original-name links. The June 2026 snapshot includes 29 from 2026. |
+| [Microbial natural products](sources/sci-natural-products/NOTES.md) | Earliest microbial reference per distinct structure | 36,344 through 2022. Subsequent reference years are sparsely indexed. |
+| [Protein folds](sources/sci-protein-folds/NOTES.md) | Earliest matched PDB release per CATH topology | 1,467 topologies have dates. No new matches after 2014 in the fixed classification through 2022. |
+| [Enzyme classifications](sources/sci-enzymes/NOTES.md) | First creation of a full EC number | 6,834 through 2016. Recognition can lag experimental work. |
 | [Reptile Database](sources/sci-reptiles/NOTES.md) | Recognised species at each release | Context only. Fourteen irregular snapshots include splits and mergers. No annual differences. |
 
 The NASA, JPL, amphibian and reptile inputs are transcriptions. Offline checks
@@ -45,6 +52,16 @@ python3 datasets/scientific-discoveries/sources/sci-mammals/fetch.py --check
 ```
 
 The last command requires network access to the pinned GitHub file.
+
+### Rechecking the reduced ledgers
+
+The offline build reads three compressed extracts. To check them against
+the original downloads, install the optional reader with
+`python3 -m pip install pyreadr==0.5.9` and run
+`python3 datasets/scientific-discoveries/extract.py --check`. This verifies
+the original hashes and reruns the selection before comparing decompressed
+CSV bytes. The ordinary online audit compares raw and reduced files directly
+and will report differences for extracts by design.
 
 ## Further candidates
 

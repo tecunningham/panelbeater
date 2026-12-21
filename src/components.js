@@ -8,27 +8,10 @@
 
 import { datasetFileUrl, datasetGithubUrl } from "./data.js";
 import { getLabColor, getPlotTheme } from "./theme.js";
+import { el } from "./dom.js";
+import { renderProvenance } from "./provenance.js";
 
-export function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v === undefined || v === null || v === false) continue;
-    if (k === "class") node.className = v;
-    else if (k === "style" && typeof v === "object") Object.assign(node.style, v);
-    else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
-    else if (v === true) node.setAttribute(k, "");
-    else node.setAttribute(k, String(v));
-  }
-  for (const child of children.flat(Infinity)) {
-    if (child === undefined || child === null || child === false) continue;
-    if (typeof child === "string" || typeof child === "number") {
-      node.appendChild(document.createTextNode(String(child)));
-    } else {
-      node.appendChild(child);
-    }
-  }
-  return node;
-}
+export { el };
 
 export function renderFacetGrid(cards) {
   return el("div", { class: "facet-grid" }, cards);
@@ -470,6 +453,7 @@ export function renderZoomFrame({
   footnote = "",
   series = "", // series name (or a function returning it): credits meta.series_sources[series]
   sources = null, // explicit [{ name, url }] for this figure; overrides the dataset credit in the bar
+  provenance = null, // optional { dataset, files, intermediate } for derived series
   lineage = null, // optional { label, metric, file, steps } (or a function returning it) for the per-series drawer
 }) {
   const seriesName = () => (typeof series === "function" ? series() : series);
@@ -567,6 +551,7 @@ export function renderZoomFrame({
     "PNG"
   );
 
+  const chartFile = () => typeof primaryFile === "function" ? primaryFile() : primaryFile;
   const actions = [copyBtn, pngBtn];
   if (datasetId) {
     actions.push(
@@ -574,8 +559,8 @@ export function renderZoomFrame({
         "a",
         {
           class: "action-btn",
-          href: datasetFileUrl(datasetId, primaryFile),
-          download: `${datasetId}-${primaryFile}`,
+          href: datasetFileUrl(datasetId, chartFile()),
+          download: `${datasetId}-${chartFile()}`,
         },
         "CSV"
       ),
@@ -616,8 +601,26 @@ export function renderZoomFrame({
     captionNode
   );
   let drawer = null;
+  let provenanceKey;
+  const graph = el("div");
+  if (meta?.pipeline && datasetId && provenance !== false) shell.appendChild(graph);
   const drawLineage = () => {
-    const next = renderLineageDrawer(meta, datasetId, seriesLineage());
+    const series = seriesLineage();
+    const config = typeof provenance === "function" ? provenance() : provenance;
+    const filename = chartFile();
+    const key = JSON.stringify([seriesName(), series?.file, currentSources(), config, filename]);
+    const csv = shell.querySelector("a[download]");
+    if (csv && typeof primaryFile === "function") {
+      csv.href = datasetFileUrl(datasetId, filename);
+      csv.download = datasetId + "-" + filename;
+    }
+    if (graph.parentNode && key !== provenanceKey) {
+      provenanceKey = key;
+      graph.replaceChildren(renderProvenance({
+        datasetId, primaryFile: filename, meta, file: series?.file, sources: currentSources(), provenance: config,
+      }));
+    }
+    const next = renderLineageDrawer(meta, datasetId, series);
     if (!next) return;
     if (drawer) {
       next.open = drawer.open;
@@ -656,7 +659,7 @@ export function renderZoomFrame({
   });
   ro.observe(plotHost);
 
-  return { element: shell, redraw };
+  return { element: shell, redraw, drawLineage };
 }
 
 export function renderPlaceholderZoom({

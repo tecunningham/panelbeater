@@ -1,3 +1,4 @@
+import { researchInputs, aiResearchInputs } from "../series-sources.js";
 /**
  * R&D Dashboard (#r-and-d/investment, #r-and-d/experience, #r-and-d/ai).
  * Cumulative R&D effort vs cumulative technological progress across 12 Jones-law
@@ -1788,6 +1789,9 @@ async function renderExplorer(container, params) {
     primaryFile: isBloomTab ? "bloom_panel.csv" : "wright_panel.csv",
     meta,
     series: () => (state.view === "overlay" ? "" : state.series),
+    provenance: () => state.view === "overlay"
+      ? { choices: (isBloomTab ? bloomDomains : wrightTechs).map(label => ({ label, ...researchInputs(label) })) }
+      : researchInputs(state.series),
     controls,
     renderPlot,
     backAction: { label: tabLabel, onClick: () => navigate("r-and-d", tabId) },
@@ -2407,9 +2411,10 @@ async function renderAiExplorer(container, params) {
     subtitle:
       "1:1 equal-decade log-log geometry (45° = β=1) and indexed time-series view across AI R&D and Wright-style experience curves.",
     datasetId: AI_DATASET_ID,
-    primaryFile: jonesNames.includes(state.series) ? "ai_jones_panel.csv" : "ai_wright_panel.csv",
+    primaryFile: () => jonesNames.includes(state.series) ? "ai_jones_panel.csv" : "ai_wright_panel.csv",
     meta,
     series: () => state.series,
+    provenance: () => aiResearchInputs(state.series),
     controls,
     renderPlot,
     backAction: { label: "AI", onClick: () => navigate("r-and-d", "ai") },

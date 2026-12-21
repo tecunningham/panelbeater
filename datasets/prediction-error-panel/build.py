@@ -1,7 +1,7 @@
 """Prediction-error panel: supervised-learning errors on fixed held-out test sets.
 
 Each series is one fixed test set and one metric; each point is a model scored on it, dated by the
-model's release. The headline is the frontier: the lowest error among released models so far.
+reported model date. The frontier tracks the lowest reported error, including internal models.
 
 Inputs (offline, already in this repository):
   ../perplexity-metrics/data.csv, anthropic_loss.csv, open_weight_bpb.csv
@@ -18,10 +18,10 @@ Inclusion rule, applied identically to every series:
   held out       the test data were not available to train the models scored on it
   fixed test     every model in the series is scored on the same data, in the same unit
   measured       the error is computed directly, not estimated from a proxy
-  >= 4 record-setting released models before 2026, spanning >= 2 years
-  a model released in 2026
+  >= 4 record-setting models before 2026, spanning >= 2 years
+  a model dated in 2026
 
-Trend test: the measure is fitted on release date by least squares over the record-setting released
+Trend test: the measure is fitted on reported model date by least squares over the record-setting
 models before 2026. Each series names its transform: "linear" for a loss that is already a log
 (perplexity: loss per token or byte), "log" for an error where a constant percentage cut per year is
 the natural steady state. dev = mean residual of the 2026 record-setting models against the
@@ -101,7 +101,7 @@ def load_perplexity():
              test_set="Fixed snapshot of OpenAI's internal codebase, OpenAI tokenizer",
              metric="Log-perplexity (nats per token)", scored="OpenAI and Microsoft AI base models, reported by the labs",
              held_out=True, fixed=True, measured=True, all_models_fit=True,
-             note="Self-reported by the lab. Release dates are mid-month approximations. Unreleased models are drawn hollow and are not in the frontier.",
+             note="Self-reported by the lab. Model dates are mid-month approximations. The frontier includes internal models.",
              upstream_url="https://openai.com/index/perplexity-and-intelligence/",
              points=[pt(r, r["log_perplexity"], r["is_internal"] != "true")
                      for r in data if r["measurement_type"] == "direct_openai_eval"]),
@@ -112,7 +112,7 @@ def load_perplexity():
              test_set="Anthropic's internal codebase, Anthropic tokenizer",
              metric="Pretraining loss (per token)", scored="Claude base models, reported by Anthropic",
              held_out=True, fixed=True, measured=True, all_models_fit=True,
-             note="Self-reported by the lab. Release dates are mid-month approximations. Unreleased models are drawn hollow and are not in the frontier.",
+             note="Self-reported by the lab. Model dates are mid-month approximations. The frontier includes internal models.",
              upstream_url="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
              points=[pt(r, r["pretraining_loss"], r["is_internal"] != "true") for r in anth]),
         dict(common, slug="ppl-uncheatable-all",
@@ -279,7 +279,9 @@ def analyse(s):
     best = math.inf
     for p in pts:
         p["t"] = year_frac(p["date"])
-        p["record"] = p["released"] and p["y"] < best
+        # Lowest score first within a date. Release status only affects the
+        # secondary released-model fit, never eligibility for the frontier.
+        p["record"] = p["y"] < best
         if p["record"]:
             best = p["y"]
         p["frontier"] = best if best < math.inf else None
@@ -300,7 +302,7 @@ def analyse(s):
     if pre_years < MIN_PRE_YEARS:
         fails.append(f"only {pre_years:.1f} years before 2026 (needs {MIN_PRE_YEARS:.0f})" if pre else "no data before 2026")
     if not any_post:
-        fails.append("no model released in 2026")
+        fails.append("no model dated in 2026")
     base = math.exp(sum(math.log(p["y"]) for p in pre) / len(pre)) if pre else math.exp(
         sum(math.log(p["y"]) for p in rec) / len(rec))
     for p in pts:
