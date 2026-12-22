@@ -968,6 +968,7 @@ const LOG_DEFAULT_SLUGS = new Set([
   "sci-near-earth-asteroids",
   "sci-molecules",
   "sci-natural-products",
+  "sci-pdb-ligands",
 ]);
 
 function defaultLogForSeries(smeta, stockPts) {
@@ -3649,7 +3650,8 @@ const SCI_X_MIN = 2000; // shared left edge of every chart on the tab
 const SCI_GROUPS = [
   { title: "Astronomy & mineralogy", slugs: ["sci-exoplanets", "sci-near-earth-asteroids", "sci-pulsars", "sci-molecules", "sci-minerals"] },
   { title: "Animal species", slugs: ["sci-mammals", "sci-amphibians", "sci-fishes", "sci-spiders", "sci-dinosaurs", "sci-reptiles"] },
-  { title: "Plants, natural products & biochemistry", slugs: ["sci-plants", "sci-natural-products", "sci-protein-folds", "sci-pdb-structures", "sci-enzymes"] },
+  { title: "Chemistry, pharmacology & plants", slugs: ["sci-fda-drugs", "sci-pdb-ligands", "sci-natural-products", "sci-plants"] },
+  { title: "Structural biology & biochemistry", slugs: ["sci-pdb-structures", "sci-ecod-folds", "sci-protein-folds", "sci-enzymes"] },
 ];
 
 function scienceCard(sci, slug, isFlow) {
@@ -3746,7 +3748,7 @@ async function renderDiscoveriesTab(container, params) {
         { label: "World Spider Catalog", url: sci.metaBySlug.get("sci-spiders").source_url },
         { label: "Paleobiology Database (PBDB)", url: sci.metaBySlug.get("sci-dinosaurs").source_url },
         { label: "The Reptile Database", url: "https://www.reptile-database.com/db-info/SpeciesStat.html" },
-        ...["sci-plants", "sci-natural-products", "sci-protein-folds", "sci-pdb-structures", "sci-enzymes"].map(slug => {
+        ...["sci-fda-drugs", "sci-pdb-ligands", "sci-plants", "sci-natural-products", "sci-pdb-structures", "sci-ecod-folds", "sci-protein-folds", "sci-enzymes"].map(slug => {
           const item = sci.metaBySlug.get(slug);
           return { label: item.source_label, url: item.source_url };
         }),
