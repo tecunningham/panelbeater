@@ -1,0 +1,165 @@
+{
+  "query_id" : "bd0684ab-d22b-41e7-b97e-f1b52e270801",
+  "result_type" : "mol_definition",
+  "total_count" : 50824,
+  "facets" : [ {
+    "name" : "release_year",
+    "buckets" : [ {
+      "label" : "1973",
+      "population" : 18
+    }, {
+      "label" : "1976",
+      "population" : 15
+    }, {
+      "label" : "1977",
+      "population" : 11
+    }, {
+      "label" : "1978",
+      "population" : 23
+    }, {
+      "label" : "1979",
+      "population" : 3
+    }, {
+      "label" : "1980",
+      "population" : 16
+    }, {
+      "label" : "1981",
+      "population" : 8
+    }, {
+      "label" : "1982",
+      "population" : 16
+    }, {
+      "label" : "1983",
+      "population" : 12
+    }, {
+      "label" : "1984",
+      "population" : 7
+    }, {
+      "label" : "1985",
+      "population" : 5
+    }, {
+      "label" : "1986",
+      "population" : 11
+    }, {
+      "label" : "1987",
+      "population" : 5
+    }, {
+      "label" : "1988",
+      "population" : 20
+    }, {
+      "label" : "1989",
+      "population" : 31
+    }, {
+      "label" : "1990",
+      "population" : 47
+    }, {
+      "label" : "1991",
+      "population" : 57
+    }, {
+      "label" : "1992",
+      "population" : 44
+    }, {
+      "label" : "1993",
+      "population" : 131
+    }, {
+      "label" : "1994",
+      "population" : 275
+    }, {
+      "label" : "1995",
+      "population" : 169
+    }, {
+      "label" : "1996",
+      "population" : 198
+    }, {
+      "label" : "1997",
+      "population" : 302
+    }, {
+      "label" : "1998",
+      "population" : 335
+    }, {
+      "label" : "1999",
+      "population" : 462
+    }, {
+      "label" : "2000",
+      "population" : 469
+    }, {
+      "label" : "2001",
+      "population" : 464
+    }, {
+      "label" : "2002",
+      "population" : 447
+    }, {
+      "label" : "2003",
+      "population" : 616
+    }, {
+      "label" : "2004",
+      "population" : 704
+    }, {
+      "label" : "2005",
+      "population" : 723
+    }, {
+      "label" : "2006",
+      "population" : 889
+    }, {
+      "label" : "2007",
+      "population" : 846
+    }, {
+      "label" : "2008",
+      "population" : 1135
+    }, {
+      "label" : "2009",
+      "population" : 1167
+    }, {
+      "label" : "2010",
+      "population" : 1258
+    }, {
+      "label" : "2011",
+      "population" : 1345
+    }, {
+      "label" : "2012",
+      "population" : 1898
+    }, {
+      "label" : "2013",
+      "population" : 1903
+    }, {
+      "label" : "2014",
+      "population" : 1847
+    }, {
+      "label" : "2015",
+      "population" : 1783
+    }, {
+      "label" : "2016",
+      "population" : 2159
+    }, {
+      "label" : "2017",
+      "population" : 2268
+    }, {
+      "label" : "2018",
+      "population" : 2475
+    }, {
+      "label" : "2019",
+      "population" : 2357
+    }, {
+      "label" : "2020",
+      "population" : 3177
+    }, {
+      "label" : "2021",
+      "population" : 2528
+    }, {
+      "label" : "2022",
+      "population" : 3132
+    }, {
+      "label" : "2023",
+      "population" : 3056
+    }, {
+      "label" : "2024",
+      "population" : 2864
+    }, {
+      "label" : "2025",
+      "population" : 3668
+    }, {
+      "label" : "2026",
+      "population" : 3409
+    } ]
+  } ]
+}

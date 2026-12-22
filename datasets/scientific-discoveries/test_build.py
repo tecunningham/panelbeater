@@ -32,10 +32,13 @@ class DiscoveryTests(unittest.TestCase):
             ("sci-mammals", 6904, 27),
             ("sci-amphibians", 2900, 165),
             ("sci-dinosaurs", 1796, 30),
+            ("sci-fda-drugs", 1858, 60),
+            ("sci-pdb-ligands", 50808, 3409),
             ("sci-molecules", 345, 8),
             ("sci-minerals", 2265, 31),
             ("sci-plants", 358058, 29),
             ("sci-fishes", 37804, 325),
+            ("sci-ecod-folds", 2454, 0),
             ("sci-pdb-structures", 264843, 17624),
             ("sci-enzymes", 6972, 33),
         ]:

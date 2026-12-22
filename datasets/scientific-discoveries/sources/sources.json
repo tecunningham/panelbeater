@@ -213,6 +213,54 @@
       "content_type": "application/json",
       "url": "https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_accession_info.initial_release_date%22%2C%22operator%22%3A%22exists%22%7D%7D%2C%22return_type%22%3A%22entry%22%2C%22request_options%22%3A%7B%22paginate%22%3A%7B%22start%22%3A0%2C%22rows%22%3A0%7D%2C%22facets%22%3A%5B%7B%22name%22%3A%22release_year%22%2C%22aggregation_type%22%3A%22date_histogram%22%2C%22attribute%22%3A%22rcsb_accession_info.initial_release_date%22%2C%22interval%22%3A%22year%22%2C%22min_interval_population%22%3A1%7D%5D%7D%7D",
       "notes": "Verbatim RCSB Protein Data Bank Search API v2 release-year histogram of experimental PDB entries (1976–2026-12-21, 264,843 structures)."
+    },
+    {
+      "filename": "sci-ecod-folds/ledger.csv.gz",
+      "retrieved_at": "2026-12-22T16:18:07Z",
+      "sha256": "d248e521d01a1fb887f6e88c82ef57f1ccf3a305b8716e9b10459ec12b420189",
+      "bytes": 55200,
+      "pull_status": "success",
+      "content_type": "application/gzip",
+      "url": "http://prodata.swmed.edu/ecod/distributions/ecod.latest.domains.txt",
+      "originals": [
+        {
+          "url": "http://prodata.swmed.edu/ecod/distributions/ecod.latest.domains.txt",
+          "sha256": "3ff5cee30f1206be9f3ae6ff0ad73579dd52118f136fe09bf0708e5ff689149e"
+        },
+        {
+          "url": "https://files.wwpdb.org/pub/pdb/derived_data/index/entries.idx",
+          "sha256": "ea0d13d5798eb1fc4eba688d5cecd8adcf5d6add2fdef90093265de9d11920db"
+        }
+      ],
+      "extract_script": "extract.py",
+      "notes": "Reduced ECOD v296 X-group fold ledger (2,456 X-groups; 2,454 dated via wwPDB entries.idx through 2026-12-07). Run extract.py --check --only ecod-folds to verify against pinned upstream bytes."
+    },
+    {
+      "filename": "sci-pdb-ligands/rcsb-ccd-growth.json",
+      "retrieved_at": "2026-12-22T16:24:05Z",
+      "sha256": "3c1b490a0fc431d8a4ad17d1add84bde07c745136bc7cdbd6eb20336d43b076a",
+      "bytes": 3202,
+      "pull_status": "success",
+      "content_type": "application/json",
+      "url": "https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A%7B%22type%22%3A%22terminal%22%2C%22service%22%3A%22text%22%2C%22parameters%22%3A%7B%22attribute%22%3A%22rcsb_chem_comp_info.initial_release_date%22%2C%22operator%22%3A%22exists%22%7D%7D%2C%22return_type%22%3A%22mol_definition%22%2C%22request_options%22%3A%7B%22paginate%22%3A%7B%22start%22%3A0%2C%22rows%22%3A0%7D%2C%22facets%22%3A%5B%7B%22name%22%3A%22release_year%22%2C%22aggregation_type%22%3A%22date_histogram%22%2C%22attribute%22%3A%22rcsb_chem_comp_info.initial_release_date%22%2C%22interval%22%3A%22year%22%2C%22min_interval_population%22%3A1%7D%5D%7D%7D",
+      "notes": "Verbatim RCSB Protein Data Bank Search API v2 release-year histogram of unique Chemical Component Dictionary ligands (1973–2026-12-22, 50,824 compounds)."
+    },
+    {
+      "filename": "sci-fda-drugs/ledger.csv.gz",
+      "retrieved_at": "2026-12-22T16:13:42Z",
+      "sha256": "cdf3e9154c603528484bc9ac4b71577ff22a00e7ef792cdaef795f557e7c5ea8",
+      "bytes": 35027,
+      "pull_status": "success",
+      "content_type": "application/gzip",
+      "url": "https://download.open.fda.gov/drug/drugsfda/drug-drugsfda-0001-of-0001.json.zip",
+      "originals": [
+        {
+          "url": "https://download.open.fda.gov/drug/drugsfda/drug-drugsfda-0001-of-0001.json.zip",
+          "sha256": "72d07b1a204a26914cf3b3256b514ba3b2408716de6546c15f613a22ae9100f9"
+        }
+      ],
+      "extract_script": "extract.py",
+      "notes": "Reduced FDA CDER Type 1 and Type 1/4 original approved novel drug ledger (1,858 NDAs/BLAs, 1942–2026-12-14) extracted from openFDA Drugs@FDA bulk archive (last_updated 2026-12-21). Run extract.py --check --only fda-drugs to verify."
     }
   ]
 }

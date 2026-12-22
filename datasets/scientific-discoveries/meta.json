@@ -2,14 +2,14 @@
   "id": "scientific-discoveries",
   "title": "Scientific discoveries in astronomy, mineralogy, chemistry and biology",
   "short_title": "Scientific discoveries",
-  "metric": "Cumulative catalogue counts of astronomical objects, mineral, extant and fossil biological species, molecules, macromolecular structures, protein topologies and enzyme classifications.",
+  "metric": "Cumulative catalogue counts of astronomical objects, mineral, extant and fossil biological species, novel drugs, small-molecule ligands, macromolecular structures, protein folds and enzyme classifications.",
   "unit": "count (cumulative)",
   "cadence": "annual",
-  "coverage": "2000–2026. Microbial natural products and protein folds end in 2022; spiders end at completed year 2025. Amphibians and reptiles begin in 2008.",
-  "as_of": "2026-12-21",
-  "source_name": "NASA Exoplanet Archive; NASA JPL SBDB; ATNF Pulsar Catalogue; Brett A. McGuire, astromol; IMA via RRUFF; Mammal Diversity Database; AmphibiaWeb; Eschmeyer’s Catalog of Fishes; World Spider Catalog; Paleobiology Database; The Reptile Database; Kew WCVP; Natural Products Atlas; CATH; RCSB PDB; IUBMB ExplorEnz",
+  "coverage": "2000–2026. Microbial natural products and CATH protein folds end in 2022; spiders end at completed year 2025. Amphibians and reptiles begin in 2008.",
+  "as_of": "2026-12-22",
+  "source_name": "NASA Exoplanet Archive; NASA JPL SBDB; ATNF Pulsar Catalogue; Brett A. McGuire, astromol; IMA via RRUFF; Mammal Diversity Database; AmphibiaWeb; Eschmeyer’s Catalog of Fishes; World Spider Catalog; Paleobiology Database; The Reptile Database; FDA Drugs@FDA (openFDA); RCSB PDB & CCD; Kew WCVP; Natural Products Atlas; ECOD v296 & wwPDB; CATH; IUBMB ExplorEnz",
   "source_url": "https://github.com/tecunningham/panelbeater/tree/main/datasets/scientific-discoveries/sources",
-  "sources_note": "Sixteen series across physical sciences, animal taxonomy, and plants/biochemistry. Open a chart to inspect its sources, archive, processing steps and coverage.",
+  "sources_note": "Nineteen series across physical sciences, animal taxonomy, chemistry/pharmacology/plants, and structural biology/biochemistry. Open a chart to inspect its sources, archive, processing steps and coverage.",
   "series_sources": {
     "Confirmed exoplanets: cumulative": [
       {
@@ -77,6 +77,18 @@
         "url": "https://www.reptile-database.com/db-info/SpeciesStat.html"
       }
     ],
+    "FDA novel drugs approved: cumulative": [
+      {
+        "name": "FDA Drugs@FDA via openFDA bulk archive, Type 1 & 1/4 ORIG approvals",
+        "url": "https://open.fda.gov/apis/drug/drugsfda/download/"
+      }
+    ],
+    "Small-molecule PDB ligands: cumulative": [
+      {
+        "name": "RCSB Protein Data Bank, Chemical Component Dictionary release-year histogram",
+        "url": "https://www.rcsb.org/"
+      }
+    ],
     "Vascular plant species described: cumulative": [
       {
         "name": "Royal Botanic Gardens, Kew, World Checklist of Vascular Plants v16",
@@ -89,7 +101,13 @@
         "url": "https://www.npatlas.org/download"
       }
     ],
-    "Protein folds: cumulative": [
+    "Protein folds (ECOD X-groups): cumulative": [
+      {
+        "name": "ECOD v296 (Dec 2026) and wwPDB entries.idx accession dates",
+        "url": "http://prodata.swmed.edu/ecod/"
+      }
+    ],
+    "Protein folds (CATH): cumulative": [
       {
         "name": "CATH v4.4.0 and Protein Data Bank release dates",
         "url": "https://www.cathdb.info/"
@@ -108,21 +126,23 @@
       }
     ]
   },
-  "citation": "NASA Exoplanet Archive (2026), Planetary Systems Composite Parameters, DOI 10.26133/NEA13; NASA/JPL-Caltech Small-Body Database (2026); Manchester, R. N. et al. (2005), ATNF Pulsar Catalogue v2.9.0 (CSIRO), AJ 129:1993; McGuire, B. A., astromol, revision 9e6e046; IMA/RRUFF via DemoninCG, 4ba08b2; Mammal Diversity Database (2026); AmphibiaWeb (2026); Fricke, Eschmeyer & Van der Laan, Catalog of Fishes (Nov 2026) via ECoFarchive; World Spider Catalog (2026), Natural History Museum Bern, doi:10.24436/2; Paleobiology Database (2026), PBDB API v1.2; Uetz, P. et al. (2026), The Reptile Database; Govaerts (ed.), Kew WCVP v16 (4 June 2026), doi:10.34885/nswv-8994; Natural Products Atlas (Sept 2024); CATH v4.4.0; RCSB Protein Data Bank (2026), Berman et al., Nucleic Acids Res 28:235; IUBMB Enzyme Nomenclature via ExplorEnz (21 Dec 2026).",
-  "license": "Counts of public catalogue records. NASA and RCSB PDB (CC0 1.0) are public data; ATNF Pulsar Catalogue, World Spider Catalog (CC BY 4.0), Paleobiology Database (CC BY 4.0), AmphibiaWeb and Reptile Database reproduced with credit. Mammal Diversity Database, astromol and ECoFarchive are MIT-licensed. Natural Products Atlas 2024_09 is CC BY-NC 4.0; ExplorEnz data © IUBMB, freely available with acknowledgement.",
-  "method": "The build sums annual tables for planets and amphibians, and groups verbatim JPL SBDB JSON records by first_obs year for near-Earth asteroids. Radio pulsars come from a reduced ledger extracted from ATNF psrcat_pkg.tar.gz replicating ATNF's discovery-year rule (4,502 pulsars). It groups mammal records by original name publication year and counts each accepted molecule once by its first secure ISM/CSM detection. Fish use distinct valid species names by authority year; spiders parse the verbatim World Spider Catalog annual valid-species chart (1757–2025); fossil dinosaurs filter verbatim PBDB CSV to valid extinct non-avian body-fossil Dinosauria species (excluding Aves, extant taxa, ichnotaxa and ootaxa). Minerals use the first year recorded for approved species since 2000. Reptile totals are parsed from verbatim SpeciesStat.html release snapshots. Plants use original-name links and parse nominal-vs-actual publication dates. Microbial structures use the earliest citation per full InChIKey. Protein folds use the earliest PDB release matched to each CATH topology. Experimental PDB structures parse the verbatim RCSB Search API v2 release-year histogram (1976–2026, excluding computed structure models). Enzymes count each currently active IUBMB EC number once by its original creation year from ExplorEnz.",
+  "citation": "NASA Exoplanet Archive (2026), DOI 10.26133/NEA13; NASA/JPL SBDB (2026); Manchester et al. (2005), ATNF Pulsar Catalogue v2.9.0; McGuire, B. A., astromol (9e6e046); IMA/RRUFF via DemoninCG; Mammal Diversity Database (2026); AmphibiaWeb (2026); Catalog of Fishes via ECoFarchive; World Spider Catalog (2026), doi:10.24436/2; Paleobiology Database (2026); The Reptile Database (2026); U.S. FDA Drugs@FDA via openFDA (21 Dec 2026); Kew WCVP v16 (doi:10.34885/nswv-8994); Natural Products Atlas (Sept 2024); Cheng et al. (2014), ECOD v296 (10 Dec 2026) with wwPDB entries.idx; CATH v4.4.0; RCSB PDB & Chemical Component Dictionary (2026), Berman et al., NAR 28:235; IUBMB ExplorEnz (21 Dec 2026).",
+  "license": "Counts of public catalogue records. NASA, U.S. FDA openFDA (CC0 1.0), and RCSB/wwPDB (CC0 1.0) are public data; ATNF, ECOD, World Spider Catalog (CC BY 4.0), Paleobiology Database (CC BY 4.0), AmphibiaWeb and Reptile Database reproduced with credit. Mammal Diversity Database, astromol and ECoFarchive are MIT-licensed. Natural Products Atlas 2024_09 is CC BY-NC 4.0; ExplorEnz data © IUBMB, freely available with acknowledgement.",
+  "method": "The build sums annual tables for planets and amphibians, and groups verbatim JPL SBDB JSON records by first_obs year for near-Earth asteroids. Radio pulsars come from a reduced ledger extracted from ATNF psrcat_pkg.tar.gz replicating ATNF's discovery-year rule (4,502 pulsars). It groups mammal records by original name publication year and counts each accepted molecule once by its first secure ISM/CSM detection. Fish use distinct valid species names by authority year; spiders parse the verbatim World Spider Catalog annual valid-species chart (1757–2025); fossil dinosaurs filter verbatim PBDB CSV to accepted extinct non-avian body-fossil Dinosauria species. FDA novel drugs count distinct CDER Type 1 and Type 1/4 original approved applications (NDAs/BLAs) from the openFDA Drugs@FDA bulk archive by earliest approval date. Small-molecule PDB ligands parse the verbatim RCSB Search API v2 release-year histogram of unique Chemical Component Dictionary entries (1973–2026). Plants use original-name links and parse nominal-vs-actual publication dates. Microbial structures use the earliest citation per full InChIKey. ECOD protein folds match each ECOD v296 X-group to its earliest experimental wwPDB accession date (2,454 dated); CATH protein folds match CATH v4.4.0 topologies to earliest PDB release dates. Experimental PDB structures parse the verbatim RCSB Search API v2 release-year histogram (1976–2026). Enzymes count each currently active IUBMB EC number once by original creation year from ExplorEnz.",
   "limitations": [
     "Recent years may be incomplete or revised. Each catalogue covers a different fraction of 2026.",
     "Exoplanet counts are dominated by batch validations of Kepler candidates in 2014 and 2016; radio pulsar counts exhibit survey-driven surges from FAST, MeerKAT and CHIME.",
     "Near-Earth asteroids are dated by first observation in the orbit fit, not by announced discovery date, and follow survey telescope capacity. Two undated entries are excluded from the dated total.",
     "The reptile series counts recognised species, which taxonomic splits and merges move without a new find.",
-    "The amphibian table is a manual transcription without an archived raw response (exoplanets, near-Earth asteroids, reptiles, spiders, fossil dinosaurs and PDB structures are archived verbatim).",
-    "Mammals, fishes, spiders and fossil dinosaurs reflect currently valid taxonomy, so later synonymies or elevations can revise earlier years; WSC's annual statistics table ends at completed year 2025, and PBDB omits 2 undated dinosaur records and 1 early-online 2027 paper.",
+    "The amphibian table is a manual transcription without an archived raw response (exoplanets, near-Earth asteroids, reptiles, spiders, fossil dinosaurs, PDB structures and PDB ligands are archived verbatim).",
+    "Mammals, fishes, spiders and fossil dinosaurs reflect currently valid taxonomy, so later synonymies or elevations can revise earlier years; WSC's annual statistics table ends at completed year 2025, and PBDB omits 250 synonyms, 2 undated dinosaur records, and 1 early-online 2027 paper.",
+    "FDA Drugs@FDA Type 1 / Type 1/4 counts track CDER-regulated novel drugs (excluding CBER vaccines/gene therapies and generics) and can differ by 0–2 per year from CDER summary reports when dual applications are combined or reclassified.",
+    "Small-molecule PDB ligands reflect crystallographic fragment-screening and medicinal-chemistry deposition volume alongside overall PDB growth.",
     "The pre-release astromol census excludes tentative detections and isotopic variants. Telescope surveys and laboratory measurements affect the rate.",
     "The RRUFF year can precede a full mineral description. The August 2026 archive date only bounds coverage.",
     "The June plant snapshot has sparse coverage of 2026. Revisions can change original-name links.",
     "Atlas references can describe previously known molecules isolated from microbes for the first time.",
-    "Missing PDB dates and delayed CATH classification affect first fold matches (no new matched topologies after 2014). Experimental PDB structures reflect experimental breakthroughs (especially cryo-EM) and exclude computed models.",
+    "Both CATH v4.4.0 (no new matched topologies after 2014) and live ECOD v296 (plateau after 2019) reflect natural fold saturation alongside manual curation cycles for novel fold groups. Experimental PDB structures reflect experimental breakthroughs (especially cryo-EM) and exclude computed models.",
     "EC numbers date IUBMB committee recognition of an enzymatic activity, which can lag experiments; transferred EC numbers retain their original creation year."
   ],
   "dashboards": [
@@ -174,7 +194,7 @@
   "description": [
     "A steeper cumulative curve means more records per year. Use the yearly view to see whether a change lasts beyond a single batch of discoveries.",
     "The physical sciences group covers exoplanets, near-Earth asteroids, radio pulsars, interstellar molecules and mineral species. The animal group tracks mammal, amphibian, fish, spider and fossil non-avian dinosaur descriptions, with reptile releases for taxonomic-revision context.",
-    "The plants and biochemistry group covers vascular plants, experimental PDB structures, enzyme classifications, and two historical comparisons (microbial natural products and CATH protein folds). Blank years beyond a cutoff have no observations.",
+    "The chemistry, pharmacology and plants group covers FDA novel drug approvals, unique small-molecule PDB ligands, microbial natural products and vascular plants. The structural biology and biochemistry group tracks experimental PDB structures, live ECOD protein folds, historical CATH protein folds and IUBMB enzyme classifications.",
     "The catalogues do not identify AI contributions. Survey coverage, instrumentation, publication delays and changes in classification can all move these curves."
   ],
   "source_quotes": [
@@ -209,6 +229,13 @@
       "location": "Search API v2 experimental entry release-year histogram, retrieved 2026-12-21",
       "url": "https://www.rcsb.org/stats/growth/growth-released-structures",
       "archived_file": "sources/sci-pdb-structures/rcsb-pdb-growth.json"
+    },
+    {
+      "quote": "\"total_count\": 50824",
+      "source": "RCSB Protein Data Bank (Chemical Component Dictionary)",
+      "location": "Search API v2 mol_definition release-year histogram, retrieved 2026-12-22",
+      "url": "https://www.rcsb.org/",
+      "archived_file": "sources/sci-pdb-ligands/rcsb-ccd-growth.json"
     }
   ]
 }

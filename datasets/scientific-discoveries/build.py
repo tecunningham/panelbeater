@@ -265,6 +265,33 @@ def pdb_structures() -> dict[int, int]:
     return counts
 
 
+def pdb_ligands() -> dict[int, int]:
+    payload = json.loads((SRC / "sci-pdb-ligands/rcsb-ccd-growth.json").read_text(encoding="utf-8"))
+    buckets = payload["facets"][0]["buckets"]
+    counts = {int(b["label"]): int(b["population"]) for b in buckets}
+    diff = int(payload["total_count"]) - sum(counts.values())
+    if not (0 <= diff <= 50):
+        raise ValueError(f"Unexpected RCSB CCD histogram vs total_count diff: {diff}")
+    return counts
+
+
+def ecod_folds() -> dict[int, int]:
+    counts = Counter()
+    for r in ledger("sci-ecod-folds", "x_id"):
+        if bool(r["accession_date"]) != (int(r["unmatched"]) < int(r["pdb_count"])):
+            raise ValueError(f"Inconsistent wwPDB coverage for ECOD X-group {r['x_id']}")
+        if r["accession_date"]:
+            counts[dt.date.fromisoformat(r["accession_date"]).year] += 1
+    return dict(counts)
+
+
+def fda_drugs() -> dict[int, int]:
+    counts = Counter()
+    for r in ledger("sci-fda-drugs", "application_number"):
+        counts[dt.date.fromisoformat(r["approval_date"]).year] += 1
+    return dict(counts)
+
+
 def reptiles() -> list[tuple[str, int]]:
     html = (SRC / "sci-reptiles/SpeciesStat.html").read_text(encoding="utf-8", errors="ignore")
     headers, totals = None, None
@@ -380,6 +407,24 @@ SERIES = [
         through="2026-12-21", start=START_YEAR,
     ),
     dict(
+        slug="sci-fda-drugs", title="FDA novel drugs approved: cumulative",
+        subtitle="Distinct FDA CDER Type 1 and Type 1/4 original approved NDAs and BLAs (New Molecular Entities & New Biologics) in Drugs@FDA",
+        flag="Tracks CDER-regulated novel drug applications (excludes CBER vaccines/gene therapies and generics); closely matches CDER annual reports.",
+        kind="counts", ylabel="Novel drugs approved to date",
+        source_label="FDA Drugs@FDA via openFDA bulk archive, Type 1 & 1/4 ORIG approvals",
+        source_url="https://open.fda.gov/apis/drug/drugsfda/download/",
+        through="2026-12-21", start=START_YEAR,
+    ),
+    dict(
+        slug="sci-pdb-ligands", title="Small-molecule PDB ligands: cumulative",
+        subtitle="Unique small-molecule chemical components (drugs, inhibitors, cofactors, metabolites) released in the wwPDB Chemical Component Dictionary",
+        flag="Counts each distinct CCD ligand once at initial release; reflects medicinal-chemistry crystallography and fragment screening.",
+        kind="counts", ylabel="Unique ligands to date",
+        source_label="RCSB Protein Data Bank, Chemical Component Dictionary release-year histogram",
+        source_url="https://www.rcsb.org/",
+        through="2026-12-22", start=START_YEAR,
+    ),
+    dict(
         slug="sci-plants", title="Vascular plant species described: cumulative",
         subtitle="Accepted non-hybrid species in Kew’s checklist, by publication year of the original name",
         flag="A later change of genus does not reset the date. The June snapshot has very few 2026 records.",
@@ -398,7 +443,16 @@ SERIES = [
         through="2022-12-31", start=START_YEAR,
     ),
     dict(
-        slug="sci-protein-folds", title="Protein folds: cumulative",
+        slug="sci-ecod-folds", title="Protein folds (ECOD X-groups): cumulative",
+        subtitle="Distinct ECOD v296 homologous fold groups (X-groups) by earliest matched experimental wwPDB accession date",
+        flag="Plateau after 2019 reflects both natural fold saturation and periodic manual curation of new X-groups in ECOD's weekly pipeline.",
+        kind="counts", ylabel="ECOD X-groups to date",
+        source_label="ECOD v296 (Dec 2026) and wwPDB entries.idx accession dates",
+        source_url="http://prodata.swmed.edu/ecod/",
+        through="2026-12-10", start=START_YEAR,
+    ),
+    dict(
+        slug="sci-protein-folds", title="Protein folds (CATH): cumulative",
         subtitle="Distinct CATH topologies by earliest matched experimental Protein Data Bank release",
         flag="No first matches after 2014 in this classification. Curation delays and missing release dates limit interpretation.",
         kind="counts", ylabel="Protein topologies to date",
@@ -488,10 +542,16 @@ def build(out_dir: Path) -> None:
             counts = spiders()
         elif slug == "sci-dinosaurs":
             counts = dinosaurs(last)
+        elif slug == "sci-fda-drugs":
+            counts = fda_drugs()
+        elif slug == "sci-pdb-ligands":
+            counts = pdb_ligands()
         elif slug == "sci-plants":
             counts = plants()
         elif slug == "sci-natural-products":
             counts = products(last)
+        elif slug == "sci-ecod-folds":
+            counts = ecod_folds()
         elif slug == "sci-protein-folds":
             counts = folds()
         elif slug == "sci-pdb-structures":
