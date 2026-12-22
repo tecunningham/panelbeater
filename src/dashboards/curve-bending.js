@@ -3731,19 +3731,22 @@ async function renderDiscoveriesTab(container, params) {
         },
         {
           title: "Measurement caveat",
-          text: "Instrumentation, survey coverage and taxonomy affect these counts. Recent years can change. The planet, asteroid, amphibian and reptile tables were transcribed by hand.",
+          text: "Instrumentation, survey coverage and taxonomy affect these counts. Recent years can change. Only the amphibian table remains a manual transcription; the other catalogues are archived verbatim or extracted deterministically.",
         },
       ],
       links: [
         { label: "NASA Exoplanet Archive", url: "https://exoplanetarchive.ipac.caltech.edu/" },
         { label: "JPL Small-Body Database", url: "https://ssd.jpl.nasa.gov/tools/sbdb_query.html" },
+        { label: "ATNF Pulsar Catalogue (CSIRO)", url: sci.metaBySlug.get("sci-pulsars").source_url },
         { label: "McGuire’s molecule census", url: sci.metaBySlug.get("sci-molecules").source_url },
         { label: "IMA mineral list via RRUFF", url: sci.metaBySlug.get("sci-minerals").source_url },
-        { label: "Eschmeyer’s Catalog of Fishes", url: sci.metaBySlug.get("sci-fishes").source_url },
         { label: "Mammal Diversity Database", url: "https://www.mammaldiversity.org/" },
         { label: "AmphibiaWeb", url: "https://amphibiaweb.org/amphibian/newspecies.html" },
+        { label: "Eschmeyer’s Catalog of Fishes", url: sci.metaBySlug.get("sci-fishes").source_url },
+        { label: "World Spider Catalog", url: sci.metaBySlug.get("sci-spiders").source_url },
+        { label: "Paleobiology Database (PBDB)", url: sci.metaBySlug.get("sci-dinosaurs").source_url },
         { label: "The Reptile Database", url: "https://www.reptile-database.com/db-info/SpeciesStat.html" },
-        ...["sci-plants", "sci-natural-products", "sci-protein-folds", "sci-enzymes"].map(slug => {
+        ...["sci-plants", "sci-natural-products", "sci-protein-folds", "sci-pdb-structures", "sci-enzymes"].map(slug => {
           const item = sci.metaBySlug.get(slug);
           return { label: item.source_label, url: item.source_url };
         }),
