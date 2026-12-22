@@ -13,8 +13,10 @@ Follow the chain of basionym IDs back to the original name. Leave unresolved
 cycles and names with a parenthetical author but no original link undated.
 The ledger keeps the current name's publication date for comparison.
 
-Use a plain parenthesised year or the actual publication year in a string
-such as “(1988 publ. 1989)”. Exclude 492 unresolved or ambiguously dated
-records in total. That leaves 357,621 observations, including 2,358 dated
+Use a plain parenthesised year, day-month-year string (e.g. “(15 Sept. 1896)”),
+or the actual publication year in a nominal-vs-actual string such as
+“(1988 publ. 1989)” or “(2008-2009 publ. 2013)”, while rejecting ambiguous bare
+year ranges such as “(1988–1989)”. Exclude 55 unresolved or ambiguously dated
+records in total. That leaves 358,058 observations, including 2,358 dated
 2018. The original names help remove spurious peaks from genus changes.
 The 29 observations for 2026 reflect a partial catalogue with indexing lag.

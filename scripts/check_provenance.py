@@ -27,6 +27,7 @@ def routes():
         "persuasion/time-series", "persuasion/models", "persuasion/aggregations", "persuasion/persistence",
         "r-and-d/investment?view=overlay", "r-and-d/experience?view=overlay",
         CB + "historical-discoveries?series=treasure", CB + "historical-discoveries?series=papyri",
+        CB + "historical-discoveries?series=ancient_dna",
         CB + "cyber?series=curl", CB + "optimization?series=nanogpt", CB + "math-problems?series=erdos",
     )
     for name in ("rnd-goldmine/summary", "ai-rd-scaling/ai_summary"):

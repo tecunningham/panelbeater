@@ -1,16 +1,19 @@
 # Enzyme activities classified
 
-The [IUBMB Enzyme Nomenclature archive](https://github.com/VictorHiroshi/enzymes-in-crisis/tree/a2401b87557f05dffffa1d9fea697b02ace6b5ac/data)
-includes archived committee pages and an event table parsed by the
-enzymes-in-crisis project. We archive the unmodified event table.
+The reduced ledger (`ledger.csv.gz`, 8,343 history rows) is extracted from the
+official daily IUBMB [ExplorEnz XML dump](https://www.enzyme-database.org/downloads.php)
+(`enzyme-data.xml.gz`, retrieved 2026-12-21; SHA-256 pinned in `extract.py` and
+`sources/sources.json`).
 
-Count a full four-part EC number once, at its creation. Ten repeated
-creation rows agree on the year. Reject conflicting years. Ignore
-modifications, deletions, transfers and reinstatements as new events.
-Retain past creations even when a number was later deleted.
-
-The archive contains 6,896 distinct creations from 1961 into 2017.
-Exclude the last 62 in the incomplete final year, leaving 6,834 through
-2016. The measure dates official recognition of an activity. Committee
-batches and changes to classification can shift the curve independently
-of the date of first experimental characterisation.
+* `build.py` counts each currently active four-part EC number (`action == "created"`)
+  once in its original `created_year`. Deleted (`349`) and transferred (`1,022`)
+  aliases are excluded so reassigned enzymes (such as Class 7 translocases
+  transferred from older classes in 2018) are not double-counted; the active
+  target EC number retains its original creation year.
+* Through `2026-12-21`, ExplorEnz records **6,972** active EC numbers from 1961
+  through 2026 (`2025: 67`, `2026: 33`; 2011–2025 median `174/yr`).
+* EC numbers date official IUBMB committee recognition of an enzymatic activity,
+  which can lag experimental characterisation by years.
+* Run `python3 datasets/scientific-discoveries/extract.py --check --only enzymes`
+  to verify that the pinned ExplorEnz XML dump reproduces `ledger.csv.gz`
+  byte-for-byte.
