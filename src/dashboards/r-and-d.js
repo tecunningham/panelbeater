@@ -606,6 +606,13 @@ async function renderLawTab(panelKey, container, params = {}) {
             stroke: color,
             strokeWidth: 2.1,
           }),
+          // One dot per outcome data row. Inputs get none: many are interpolated onto the outcome dates.
+          Plot.dot(idxSeq, {
+            x: "year",
+            y: "yIdx",
+            fill: color,
+            r: idxSeq.length > 30 ? 1.6 : 2.4,
+          }),
           Plot.dot(idxSeq, Plot.pointerX({ x: "year", y: "yIdx", r: 4, fill: theme.panel, stroke: color, strokeWidth: 1.8 })),
           Plot.tip(
             idxSeq,
@@ -792,7 +799,7 @@ async function renderLawTab(panelKey, container, params = {}) {
             ? "shared 1:1 square (1×–85× non-outlier box; 45° = β=1)"
             : "shared 1:1 square (1×–90K× box; 45° = β=1)"
           : "1:1 equal-magnitude square (1 decade X = 1 decade Y; 45° = β=1)"
-        : "time series indexed to start year = 1 (Outcome solid · Input dashed)";
+        : "time series indexed to start year = 1 (Outcome solid, one dot per data point · Input dashed)";
 
     if (modernNames.length) {
       host.append(
@@ -2492,6 +2499,13 @@ async function renderAiRndTab(container, params) {
             stroke: color,
             strokeWidth: 2.1,
           }),
+          // One dot per outcome data row. Inputs get none: many are interpolated onto the outcome dates.
+          Plot.dot(idxSeq, {
+            x: "year",
+            y: "yIdx",
+            fill: color,
+            r: idxSeq.length > 30 ? 1.6 : 2.4,
+          }),
           Plot.dot(idxSeq, Plot.pointerX({ x: "year", y: "yIdx", r: 4, fill: theme.panel, stroke: color, strokeWidth: 1.8 })),
           Plot.tip(
             idxSeq,
@@ -2666,7 +2680,7 @@ async function renderAiRndTab(container, params) {
         ? isSharedZoom
           ? "shared 1:1 square (1×–10K× box; 45° = β=1)"
           : "1:1 equal-magnitude square (1 decade X = 1 decade Y; 45° = β=1)"
-        : "time series indexed to start = 1 (Outcome solid · Input dashed)";
+        : "time series indexed to start = 1 (Outcome solid, one dot per data point · Input dashed)";
 
     host.append(
       renderFacetGroup({
