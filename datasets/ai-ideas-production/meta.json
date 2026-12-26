@@ -1,0 +1,131 @@
+{
+  "id": "ai-ideas-production",
+  "title": "AI ideas production at Anthropic: capability and cumulative R&D (Garicano & Imas 2026)",
+  "short_title": "AI ideas production",
+  "metric": "Anthropic's capability index (AECI) against cumulative R&D spending, with implied returns to the stock of ideas (phi)",
+  "unit": "AECI points; R&D in $B",
+  "cadence": "event (model checkpoint)",
+  "coverage": "2024-02-29 to 2026-09-25 (16 frontier checkpoints, 5 other public models)",
+  "as_of": "2026-12-02",
+  "source_name": "Garicano & Imas; METR",
+  "source_url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence",
+  "sources": [
+    {
+      "name": "Garicano & Imas (2026)",
+      "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
+    },
+    {
+      "name": "METR (2026)",
+      "url": "https://metr.org/assets/images/ai-rd-acceleration-assessment/aeci-main.png"
+    }
+  ],
+  "citation": "Garicano & Imas (Nov 13 / Dec 2, 2026), Are we approaching an intelligence explosion?, with online appendix; METR (Nov 5, 2026), Anthropic AI R&D acceleration assessment.",
+  "license": "Research publications, quoted and digitized with attribution",
+  "method": "AECI scores and dates are read from METR's chart by locating each marker and calibrating on the axis ticks. R&D by filing period comes from the appendix and is spread evenly by day within each period. All slopes, phi values, spending shares and jumps are then refitted by least squares; published values are kept alongside.",
+  "limitations": [
+    "AECI scores and dates are digitized from a chart, not taken from a table. The three scores stated in text (124.7, 162.3, 178.6) match within 0.15 points.",
+    "Sixteen checkpoints from one company, six of them before October 2025. Seven of the ten later ones are internal models.",
+    "R&D before 2024 is not disclosed in full. The starting stock is an assumption, and the split between spending and a one-time jump depends on it.",
+    "AECI has no natural scale. METR's estimate of the acceleration ranges from 1.1x to 2.9x depending on the link function; phi assumes 5 AECI points per doubling of ideas.",
+    "R&D includes compute, whose price per unit fell over the period. Workforce averages, lambda below 1 for compute and labor, and the 95% intervals are the authors' figures and are not recomputed here."
+  ],
+  "files": [
+    {
+      "path": "capability_points.csv",
+      "role": "primary",
+      "description": "21 AECI scores digitized from METR's chart (16 frontier, 5 public models below the frontier), with cumulative R&D since January 2024 at each date.",
+      "columns": [
+        "model",
+        "date",
+        "aeci",
+        "is_internal",
+        "is_frontier",
+        "period",
+        "cum_rd_usd_b"
+      ]
+    },
+    {
+      "path": "rd_periods.csv",
+      "role": "secondary",
+      "description": "Anthropic R&D expense by filing period.",
+      "columns": [
+        "period",
+        "start",
+        "end",
+        "rd_usd_b",
+        "cum_rd_usd_b_end"
+      ]
+    },
+    {
+      "path": "accounting.csv",
+      "role": "secondary",
+      "description": "Growth accounting before and after the October 2025 break, recomputed and published.",
+      "columns": [
+        "measure",
+        "before",
+        "after",
+        "ratio",
+        "published_before",
+        "published_after",
+        "published_ratio",
+        "status"
+      ]
+    },
+    {
+      "path": "starting_stock.csv",
+      "role": "secondary",
+      "description": "Fits on log2(starting stock + cumulative R&D) for four assumed pre-2024 stocks, recomputed and published.",
+      "columns": [
+        "starting_stock_usd_b",
+        "basis",
+        "cum_rd_at_break_usd_b",
+        "aeci_at_break",
+        "points_per_doubling_before",
+        "points_per_doubling_after",
+        "phi_before",
+        "phi_after",
+        "spending_share_pct",
+        "jump",
+        "published_phi_before",
+        "published_phi_after",
+        "published_spending_share_pct",
+        "published_jump"
+      ]
+    },
+    {
+      "path": "phi_lambda.csv",
+      "role": "secondary",
+      "description": "Implied phi by assumed lambda: recomputed for R&D, and Table F1 with 95% intervals.",
+      "columns": [
+        "input",
+        "lambda",
+        "phi",
+        "phi_lo",
+        "phi_hi",
+        "status"
+      ]
+    }
+  ],
+  "dashboards": [
+    "r-and-d"
+  ],
+  "pipeline": {
+    "build_script": "build.py",
+    "sources_manifest": "sources/sources.json",
+    "audit_artifacts": [
+      "sources/audit_aeci.png"
+    ]
+  },
+  "description": [
+    "Garicano and Imas ask whether Anthropic's faster capability growth after October 2025 shows rising returns to ideas or only more R&D. They relate AECI to cumulative R&D spending and estimate phi, the effect of the existing stock of ideas on new ideas. Phi below 1 means progress slows if inputs are held fixed.",
+    "This dataset rebuilds their main estimates from METR's capability chart and the R&D figures in Anthropic's filings as tabulated in the authors' appendix, and keeps the published numbers next to the recomputed ones."
+  ],
+  "source_quotes": [
+    {
+      "quote": "In short, we find the evidence points to ϕ below one. Holding inputs fixed, progress would slow. Progress sped up because inputs grew.",
+      "source": "Garicano & Imas (2026)",
+      "location": "Section 2",
+      "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence"
+    }
+  ]
+}

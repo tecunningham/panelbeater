@@ -1608,3 +1608,8 @@ button:focus-visible, select:focus-visible, a:focus-visible {
 }
 .prov-picker { display: flex; align-items: center; gap: 10px; font-size: 12px; margin-top: 12px; }
 .prov-picker select { min-width: 0; max-width: 72%; }
+
+/* AI ideas tab: six cards in two even rows; fall back to two columns, then one */
+.facet-grid-3.ideas-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .facet-grid-3.ideas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .facet-grid-3.ideas-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -25,6 +25,7 @@ def routes():
         "financials/valuations", "financials/inference-costs",
         "econ-forecasts/timeline", "econ-forecasts/breakdowns", "persuasion/meta-analysis",
         "persuasion/time-series", "persuasion/models", "persuasion/aggregations", "persuasion/persistence",
+        "r-and-d/ideas", *("r-and-d/ideas?fig=" + f for f in ("time", "spend", "accounting", "dollars", "stock", "lambda")),
         "r-and-d/investment?view=overlay", "r-and-d/experience?view=overlay",
         CB + "historical-discoveries?series=treasure", CB + "historical-discoveries?series=papyri",
         CB + "cyber?series=curl", CB + "optimization?series=nanogpt", CB + "math-problems?series=erdos",

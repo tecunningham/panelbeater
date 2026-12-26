@@ -1,0 +1,5 @@
+starting_stock_usd_b,basis,cum_rd_at_break_usd_b,aeci_at_break,points_per_doubling_before,points_per_doubling_after,phi_before,phi_after,spending_share_pct,jump,published_phi_before,published_phi_after,published_spending_share_pct,published_jump
+0.6,Own spending,6.0480,149.246,9.174,13.984,0.455,0.642,29.1,2.215,0.46,0.64,30,2.2
+1.0,Fitted on data before Oct 2025,6.0480,149.604,10.706,14.243,0.533,0.649,49.2,1.730,0.54,0.65,51,1.7
+1.4,Fitted with a break,6.0480,149.868,12.143,14.546,0.588,0.656,66.8,1.431,0.59,0.66,69,1.4
+2.1,Fitted with no break,6.0480,150.208,14.541,15.123,0.656,0.669,93.9,1.109,0.66,0.67,93,1.1

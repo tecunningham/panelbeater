@@ -1,0 +1,22 @@
+model,date,aeci,is_internal,is_frontier,period,cum_rd_usd_b
+Claude 3 Opus,2024-02-29,124.72,false,true,before,0.3667
+Claude 3.5 Sonnet,2024-06-16,129.97,false,true,before,1.0380
+Claude 3.5 Sonnet New,2024-10-10,133.19,false,true,before,1.7591
+Claude 3.7 Sonnet,2025-02-19,141.73,false,true,before,2.7758
+Opus 4,2025-05-19,144.79,false,true,before,3.6855
+Sonnet 4.5,2025-09-22,147.76,false,true,before,5.6984
+Opus 4.5,2025-11-19,152.31,false,true,after,7.3305
+Opus 4.6,2026-01-24,157.25,false,true,after,9.8508
+Mythos Preview Early,2026-02-24,162.34,true,true,after,11.5192
+Mythos Preview,2026-04-01,165.64,true,true,after,13.4566
+Opus 4.7,2026-04-11,160.27,false,false,after,13.9948
+Opus 4.8,2026-05-19,163.40,false,false,after,16.0398
+Mythos 5,2026-06-01,168.61,false,true,after,16.7395
+Model 2 Early,2026-07-10,171.75,true,true,after,19.2832
+Opus 5,2026-07-17,169.32,false,false,after,20.0060
+Mythos 5.1,2026-08-07,172.49,false,false,after,22.1743
+Model 2,2026-08-07,174.02,true,true,after,22.1743
+Opus 5.5,2026-09-09,174.65,false,false,after,25.5815
+Model 3 Early,2026-09-09,176.37,true,true,after,25.5815
+Model 3,2026-09-22,176.96,true,true,after,26.9237
+Model 4,2026-09-25,178.65,true,true,after,27.2335

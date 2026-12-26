@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "filename": "metr_aeci_main.png",
+      "url": "https://metr.org/assets/images/ai-rd-acceleration-assessment/aeci-main.png",
+      "retrieved_at": "2026-12-26T12:00:00Z",
+      "bytes": 170083,
+      "sha256": "3ebd60290a782ac8be636f9d80b90e4891568933a639670ebcb8daab6c984283",
+      "content_type": "image/png",
+      "notes": "METR (Nov 5, 2026), Anthropic AI R&D acceleration assessment: AECI by date available to most employees"
+    },
+    {
+      "filename": "garicano_imas_appendix.pdf",
+      "url": "https://www.dropbox.com/scl/fi/jz1zaj2fk741g2len97q9/Online-Appendix-to-Garicano-and-Imas-AI-ideas-getting-harder-to-find.pdf?rlkey=narofum32aiq105vrcwcx92vy&dl=1",
+      "retrieved_at": "2026-12-26T12:00:00Z",
+      "bytes": 511108,
+      "sha256": "da44790574e4b646d14eb9888e29e6ab7a42ddc27147872104dd4e369dcabbd8",
+      "content_type": "application/pdf",
+      "notes": "Garicano & Imas online appendix: R&D by filing period (p. 2), model (E-F), Table F1"
+    },
+    {
+      "filename": "garicano_imas_table_accounting.png",
+      "url": "https://substack-post-media.s3.amazonaws.com/public/images/2849a422-2c51-4cfb-96d1-5ebe3d72c583_1006x306.png",
+      "retrieved_at": "2026-12-26T12:00:00Z",
+      "bytes": 55887,
+      "sha256": "9898dc906299f5b9f6bf46ceee442de43f9875231e0ef6d28dbf2902afbc5830",
+      "content_type": "image/png",
+      "notes": "Garicano & Imas article: growth accounting table"
+    },
+    {
+      "filename": "garicano_imas_table_starting_stock.png",
+      "url": "https://substack-post-media.s3.amazonaws.com/public/images/892cdd5e-98c9-4864-90dc-b09ff9b8d28b_930x325.png",
+      "retrieved_at": "2026-12-26T12:00:00Z",
+      "bytes": 45189,
+      "sha256": "2bb91a5542b18b5a4dc7a40360617a549e38aa526bce97c996acb43ba0e1c1f5",
+      "content_type": "image/png",
+      "notes": "Garicano & Imas article: returns by starting stock"
+    },
+    {
+      "filename": "../../ai-rd-scaling/sources/garicano_imas_2026_intelligence_explosion.html",
+      "url": "https://aleximas.substack.com/p/are-we-approaching-an-intelligence",
+      "retrieved_at": "2026-12-14T16:15:00Z",
+      "bytes": 340616,
+      "sha256": "3f9ac56d4a8892958c1d5d1d4f8b0091967b83ae2ee64f497057aaa3d361d78d",
+      "content_type": "text/html",
+      "notes": "Garicano & Imas (Nov 13 / Dec 2, 2026), archived article text"
+    }
+  ]
+}

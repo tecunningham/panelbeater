@@ -30,6 +30,7 @@ import {
 import { getMeta, loadCsv } from "../data.js";
 import { navigate, replaceParams } from "../router.js";
 import { getPlotTheme, plotStyle } from "../theme.js";
+import { renderIdeasTab } from "./ai-ideas.js";
 
 const DATASET_ID = "rnd-goldmine";
 const AI_DATASET_ID = "ai-rd-scaling";
@@ -2895,5 +2896,6 @@ export const rndDashboard = {
     { id: "investment", label: "Investment (Jones)", kind: "facet", render: (c, p) => renderLawTab("bloom", c, p) },
     { id: "experience", label: "Experience (Wright)", kind: "facet", render: (c, p) => renderLawTab("wright", c, p) },
     { id: "ai", label: "AI", kind: "facet", render: (c, p) => renderAiRndTab(c, p) },
+    { id: "ideas", label: "AI ideas (Garicano & Imas)", kind: "facet", render: (c, p) => renderIdeasTab(c, p) },
   ],
 };
