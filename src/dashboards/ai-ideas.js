@@ -303,7 +303,7 @@ export async function renderIdeasTab(container, params = {}) {
       title: fig.title, subtitle: fig.caption, datasetId: ID, primaryFile: fig.file, meta,
       provenance: { files: fig.files },
       renderPlot: (w) => fig.render(data, w, true),
-      backAction: { label: "AI ideas", onClick: () => navigate("r-and-d", "ideas") },
+      backAction: { label: "G&I", onClick: () => navigate("r-and-d", "ideas") },
     });
     container.append(view.element);
     return;

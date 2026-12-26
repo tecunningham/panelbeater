@@ -2896,6 +2896,6 @@ export const rndDashboard = {
     { id: "investment", label: "Investment (Jones)", kind: "facet", render: (c, p) => renderLawTab("bloom", c, p) },
     { id: "experience", label: "Experience (Wright)", kind: "facet", render: (c, p) => renderLawTab("wright", c, p) },
     { id: "ai", label: "AI", kind: "facet", render: (c, p) => renderAiRndTab(c, p) },
-    { id: "ideas", label: "AI ideas (Garicano & Imas)", kind: "facet", render: (c, p) => renderIdeasTab(c, p) },
+    { id: "ideas", label: "G&I", kind: "facet", render: (c, p) => renderIdeasTab(c, p) },
   ],
 };
