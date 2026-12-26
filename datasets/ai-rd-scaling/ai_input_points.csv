@@ -1,0 +1,160 @@
+series,date,year,cum_input,init_stock,raw_input,status
+Anthropic R&D spend vs AECI,2023-07-01,2023.4959,0.32192,0.1800,$0.422B/yr R&D (2023),reported
+Anthropic R&D spend vs AECI,2024-07-01,2024.4973,1.42332,0.1800,$2.275B/yr R&D (2024),reported
+Anthropic R&D spend vs AECI,2025-04-01,2025.2466,3.61877,0.1800,"$3.7B/yr R&D (H1 2025, x2)",reported
+Anthropic R&D spend vs AECI,2025-08-15,2025.6192,5.54424,0.1800,"$6.98B/yr R&D (Q3 2025, x4)",reported
+Anthropic R&D spend vs AECI,2025-11-15,2025.8712,7.76975,0.1800,"$10.98B/yr R&D (Q4 2025, x4)",reported
+Anthropic R&D spend vs AECI,2026-04-01,2026.2466,13.33458,0.1800,"$19.48B/yr R&D (H1 2026, x2)",reported
+Anthropic R&D spend vs AECI,2026-08-15,2026.6192,23.66162,0.1800,"$38B/yr R&D (Q3 2026, x4)",reported
+Anthropic tech staff vs AECI,2023-06-30,2023.4932,189.48170,120.0000,180 technical staff,estimated
+Anthropic tech staff vs AECI,2024-02-29,2024.1612,362.96464,120.0000,360 technical staff,estimated
+Anthropic tech staff vs AECI,2024-12-31,2024.9973,746.83651,120.0000,575 technical staff,reported
+Anthropic tech staff vs AECI,2025-09-30,2025.7452,1367.28632,120.0000,"1,150 technical staff",reported
+Anthropic tech staff vs AECI,2026-03-31,2026.2438,2124.79016,120.0000,"1,960 technical staff",reported
+Anthropic tech staff vs AECI,2026-09-30,2026.7452,3343.17865,120.0000,"2,970 technical staff",reported
+Anthropic tech staff vs AECI,2026-11-30,2026.9123,3870.64842,120.0000,"3,350 technical staff",estimated
+OpenAI R&D compute vs METR horizon,2018-07-01,2018.5000,0.61374,0.2500,8.7e+24 FLOP in 2018 (estimated from spend),estimated
+OpenAI R&D compute vs METR horizon,2022-07-01,2022.5000,22.44847,0.2500,1.7e+26 FLOP in 2022 (estimated from spend),estimated
+OpenAI R&D compute vs METR horizon,2024-07-01,2024.5000,210.28925,0.2500,2.8e+27 FLOP in 2024 (estimated from spend),estimated
+OpenAI R&D compute vs METR horizon,2025-07-01,2025.5000,864.45668,0.2500,1.3e+28 FLOP in 2025 (estimated from spend),estimated
+OpenAI R&D compute vs METR horizon,2026-07-01,2026.5000,2779.12158,0.2500,2.7e+28 FLOP in 2026 (estimated from spend),estimated
+Language model algorithmic efficiency,2014-07-01,2014.5000,356.30000,260.3000,96 papers in 2014,reported
+Language model algorithmic efficiency,2015-07-01,2015.5000,510.30000,260.3000,154 papers in 2015,reported
+Language model algorithmic efficiency,2016-07-01,2016.5000,830.30000,260.3000,320 papers in 2016,reported
+Language model algorithmic efficiency,2017-07-01,2017.5000,1466.30000,260.3000,636 papers in 2017,reported
+Language model algorithmic efficiency,2018-07-01,2018.5000,2524.30000,260.3000,"1,058 papers in 2018",reported
+Language model algorithmic efficiency,2019-07-01,2019.5000,3905.30000,260.3000,"1,381 papers in 2019",reported
+Language model algorithmic efficiency,2020-07-01,2020.5000,5559.30000,260.3000,"1,654 papers in 2020",reported
+Language model algorithmic efficiency,2021-07-01,2021.5000,7541.30000,260.3000,"1,982 papers in 2021",reported
+Language model algorithmic efficiency,2022-07-01,2022.5000,10949.30000,260.3000,"3,408 papers in 2022",reported
+Language model algorithmic efficiency,2023-07-01,2023.5000,13603.30000,260.3000,"2,654 papers in 2023",reported
+Computer vision algorithmic efficiency,2013-07-01,2013.5000,165.10000,103.1000,62 papers in 2013,reported
+Computer vision algorithmic efficiency,2014-07-01,2014.5000,312.10000,103.1000,147 papers in 2014,reported
+Computer vision algorithmic efficiency,2015-07-01,2015.5000,702.10000,103.1000,390 papers in 2015,reported
+Computer vision algorithmic efficiency,2016-07-01,2016.5000,1626.10000,103.1000,924 papers in 2016,reported
+Computer vision algorithmic efficiency,2017-07-01,2017.5000,3878.10000,103.1000,"2,252 papers in 2017",reported
+Computer vision algorithmic efficiency,2018-07-01,2018.5000,7905.10000,103.1000,"4,027 papers in 2018",reported
+Computer vision algorithmic efficiency,2019-07-01,2019.5000,14330.10000,103.1000,"6,425 papers in 2019",reported
+Computer vision algorithmic efficiency,2020-07-01,2020.5000,21884.10000,103.1000,"7,554 papers in 2020",reported
+Computer vision algorithmic efficiency,2021-07-01,2021.5000,30975.10000,103.1000,"9,091 papers in 2021",reported
+Computer vision algorithmic efficiency,2022-07-01,2022.5000,44841.10000,103.1000,"13,866 papers in 2022",reported
+AI / GPU hardware efficiency,2008-07-01,2008.5000,1780710.00000,1681220.0000,"99,486 researcher-years in 2008",reported
+AI / GPU hardware efficiency,2009-07-01,2009.5000,1881350.00000,1681220.0000,"100,641 researcher-years in 2009",reported
+AI / GPU hardware efficiency,2010-07-01,2010.5000,1989490.00000,1681220.0000,"108,138 researcher-years in 2010",reported
+AI / GPU hardware efficiency,2011-07-01,2011.5000,2117950.00000,1681220.0000,"128,467 researcher-years in 2011",reported
+AI / GPU hardware efficiency,2012-07-01,2012.5000,2265720.00000,1681220.0000,"147,769 researcher-years in 2012",reported
+AI / GPU hardware efficiency,2013-07-01,2013.5000,2415670.00000,1681220.0000,"149,953 researcher-years in 2013",reported
+AI / GPU hardware efficiency,2014-07-01,2014.5000,2570410.00000,1681220.0000,"154,737 researcher-years in 2014",reported
+AI / GPU hardware efficiency,2015-07-01,2015.5000,2727340.00000,1681220.0000,"156,931 researcher-years in 2015",reported
+AI / GPU hardware efficiency,2016-07-01,2016.5000,2889710.00000,1681220.0000,"162,364 researcher-years in 2016",reported
+AI / GPU hardware efficiency,2017-07-01,2017.5000,3058560.00000,1681220.0000,"168,858 researcher-years in 2017",reported
+AI / GPU hardware efficiency,2018-07-01,2018.5000,3238350.00000,1681220.0000,"179,786 researcher-years in 2018",reported
+AI / GPU hardware efficiency,2019-07-01,2019.5000,3419080.00000,1681220.0000,"180,728 researcher-years in 2019",reported
+AI / GPU hardware efficiency,2020-07-01,2020.5000,3614090.00000,1681220.0000,"195,015 researcher-years in 2020",reported
+AI / GPU hardware efficiency,2021-07-01,2021.5000,3843710.00000,1681220.0000,"229,619 researcher-years in 2021",reported
+AI / GPU hardware efficiency,2022-07-01,2022.5000,4133180.00000,1681220.0000,"289,467 researcher-years in 2022",reported
+AI / GPU hardware efficiency,2023-07-01,2023.5000,4424720.00000,1681220.0000,"291,538 researcher-years in 2023",reported
+AI / GPU hardware efficiency,2024-07-01,2024.5000,4761310.00000,1681220.0000,"336,589 researcher-years in 2024",reported
+AI / GPU hardware efficiency,2025-07-01,2025.5000,5133290.00000,1681220.0000,"371,983 researcher-years in 2025",reported
+AI GPUs (H100e) vs GPT-4 price,2022-03-31,2022.2438,0.06689,0.0000,0.0669M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2022-06-30,2022.4932,0.13836,0.0000,0.0715M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2022-09-30,2022.7452,0.21250,0.0000,0.0741M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2022-12-31,2022.9973,0.28970,0.0000,0.0772M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2023-03-31,2023.2438,0.40658,0.0000,0.117M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2023-06-30,2023.4932,0.65177,0.0000,0.245M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2023-09-30,2023.7452,1.04588,0.0000,0.394M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2023-12-31,2023.9973,1.58088,0.0000,0.535M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2024-03-31,2024.2459,2.43188,0.0000,0.851M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2024-06-30,2024.4945,3.47454,0.0000,1.04M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2024-09-30,2024.7459,4.77029,0.0000,1.3M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2024-12-31,2024.9973,6.67869,0.0000,1.91M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2025-03-31,2025.2438,9.24114,0.0000,2.56M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2025-06-30,2025.4932,12.16771,0.0000,2.93M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2025-09-30,2025.7452,15.87168,0.0000,3.7M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2025-12-31,2025.9973,20.28405,0.0000,4.41M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2026-03-31,2026.2438,25.26549,0.0000,4.98M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2026-06-30,2026.4932,31.59419,0.0000,6.33M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-4 price,2026-09-30,2026.7452,36.90422,0.0000,5.31M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2022-03-31,2022.2438,0.06689,0.0000,0.0669M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2022-06-30,2022.4932,0.13836,0.0000,0.0715M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2022-09-30,2022.7452,0.21250,0.0000,0.0741M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2022-12-31,2022.9973,0.28970,0.0000,0.0772M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2023-03-31,2023.2438,0.40658,0.0000,0.117M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2023-06-30,2023.4932,0.65177,0.0000,0.245M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2023-09-30,2023.7452,1.04588,0.0000,0.394M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2023-12-31,2023.9973,1.58088,0.0000,0.535M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2024-03-31,2024.2459,2.43188,0.0000,0.851M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2024-06-30,2024.4945,3.47454,0.0000,1.04M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2024-09-30,2024.7459,4.77029,0.0000,1.3M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2024-12-31,2024.9973,6.67869,0.0000,1.91M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2025-03-31,2025.2438,9.24114,0.0000,2.56M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2025-06-30,2025.4932,12.16771,0.0000,2.93M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2025-09-30,2025.7452,15.87168,0.0000,3.7M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2025-12-31,2025.9973,20.28405,0.0000,4.41M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2026-03-31,2026.2438,25.26549,0.0000,4.98M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2026-06-30,2026.4932,31.59419,0.0000,6.33M H100e in quarter (Epoch median estimate),estimated
+AI GPUs (H100e) vs GPT-3 price,2026-09-30,2026.7452,36.90422,0.0000,5.31M H100e in quarter (Epoch median estimate),estimated
+NVIDIA DC revenue vs AECI,2014-06-30,2014.4932,0.05700,0.0000,$0.057B in quarter,reported
+NVIDIA DC revenue vs AECI,2014-09-30,2014.7452,0.14000,0.0000,$0.083B in quarter,reported
+NVIDIA DC revenue vs AECI,2014-12-31,2014.9973,0.22900,0.0000,$0.089B in quarter,reported
+NVIDIA DC revenue vs AECI,2015-03-31,2015.2438,0.31700,0.0000,$0.088B in quarter,reported
+NVIDIA DC revenue vs AECI,2015-06-30,2015.4932,0.40500,0.0000,$0.088B in quarter,reported
+NVIDIA DC revenue vs AECI,2015-09-30,2015.7452,0.47700,0.0000,$0.072B in quarter,reported
+NVIDIA DC revenue vs AECI,2015-12-31,2015.9973,0.55900,0.0000,$0.082B in quarter,reported
+NVIDIA DC revenue vs AECI,2016-03-31,2016.2459,0.65600,0.0000,$0.097B in quarter,reported
+NVIDIA DC revenue vs AECI,2016-06-30,2016.4945,0.79900,0.0000,$0.143B in quarter,reported
+NVIDIA DC revenue vs AECI,2016-09-30,2016.7459,0.95000,0.0000,$0.151B in quarter,reported
+NVIDIA DC revenue vs AECI,2016-12-31,2016.9973,1.19000,0.0000,$0.24B in quarter,reported
+NVIDIA DC revenue vs AECI,2017-03-31,2017.2438,1.48600,0.0000,$0.296B in quarter,reported
+NVIDIA DC revenue vs AECI,2017-06-30,2017.4932,1.89500,0.0000,$0.409B in quarter,reported
+NVIDIA DC revenue vs AECI,2017-09-30,2017.7452,2.31100,0.0000,$0.416B in quarter,reported
+NVIDIA DC revenue vs AECI,2017-12-31,2017.9973,2.81200,0.0000,$0.501B in quarter,reported
+NVIDIA DC revenue vs AECI,2018-03-31,2018.2438,3.41800,0.0000,$0.606B in quarter,reported
+NVIDIA DC revenue vs AECI,2018-06-30,2018.4932,4.11900,0.0000,$0.701B in quarter,reported
+NVIDIA DC revenue vs AECI,2018-09-30,2018.7452,4.87900,0.0000,$0.76B in quarter,reported
+NVIDIA DC revenue vs AECI,2018-12-31,2018.9973,5.67100,0.0000,$0.792B in quarter,reported
+NVIDIA DC revenue vs AECI,2019-03-31,2019.2438,6.35000,0.0000,$0.679B in quarter,reported
+NVIDIA DC revenue vs AECI,2019-06-30,2019.4932,6.98400,0.0000,$0.634B in quarter,reported
+NVIDIA DC revenue vs AECI,2019-09-30,2019.7452,7.63900,0.0000,$0.655B in quarter,reported
+NVIDIA DC revenue vs AECI,2019-12-31,2019.9973,8.36500,0.0000,$0.726B in quarter,reported
+NVIDIA DC revenue vs AECI,2020-03-31,2020.2459,9.33300,0.0000,$0.968B in quarter,reported
+NVIDIA DC revenue vs AECI,2020-06-30,2020.4945,10.47400,0.0000,$1.14B in quarter,reported
+NVIDIA DC revenue vs AECI,2020-09-30,2020.7459,12.22600,0.0000,$1.75B in quarter,reported
+NVIDIA DC revenue vs AECI,2020-12-31,2020.9973,14.12600,0.0000,$1.9B in quarter,reported
+NVIDIA DC revenue vs AECI,2021-03-31,2021.2438,16.02900,0.0000,$1.9B in quarter,reported
+NVIDIA DC revenue vs AECI,2021-06-30,2021.4932,18.07700,0.0000,$2.05B in quarter,reported
+NVIDIA DC revenue vs AECI,2021-09-30,2021.7452,20.44300,0.0000,$2.37B in quarter,reported
+NVIDIA DC revenue vs AECI,2021-12-31,2021.9973,23.37900,0.0000,$2.94B in quarter,reported
+NVIDIA DC revenue vs AECI,2022-03-31,2022.2438,26.64200,0.0000,$3.26B in quarter,reported
+NVIDIA DC revenue vs AECI,2022-06-30,2022.4932,30.39200,0.0000,$3.75B in quarter,reported
+NVIDIA DC revenue vs AECI,2022-09-30,2022.7452,34.19800,0.0000,$3.81B in quarter,reported
+NVIDIA DC revenue vs AECI,2022-12-31,2022.9973,38.03100,0.0000,$3.83B in quarter,reported
+NVIDIA DC revenue vs AECI,2023-03-31,2023.2438,41.64700,0.0000,$3.62B in quarter,reported
+NVIDIA DC revenue vs AECI,2023-06-30,2023.4932,45.93100,0.0000,$4.28B in quarter,reported
+NVIDIA DC revenue vs AECI,2023-09-30,2023.7452,56.25400,0.0000,$10.3B in quarter,reported
+NVIDIA DC revenue vs AECI,2023-12-31,2023.9973,70.76800,0.0000,$14.5B in quarter,reported
+NVIDIA DC revenue vs AECI,2024-03-31,2024.2459,89.17200,0.0000,$18.4B in quarter,reported
+NVIDIA DC revenue vs AECI,2024-06-30,2024.4945,111.73500,0.0000,$22.6B in quarter,reported
+NVIDIA DC revenue vs AECI,2024-09-30,2024.7459,138.00700,0.0000,$26.3B in quarter,reported
+NVIDIA DC revenue vs AECI,2024-12-31,2024.9973,168.77800,0.0000,$30.8B in quarter,reported
+NVIDIA DC revenue vs AECI,2025-03-31,2025.2438,204.35800,0.0000,$35.6B in quarter,reported
+NVIDIA DC revenue vs AECI,2025-06-30,2025.4932,243.47000,0.0000,$39.1B in quarter,reported
+NVIDIA DC revenue vs AECI,2025-09-30,2025.7452,284.56600,0.0000,$41.1B in quarter,reported
+NVIDIA DC revenue vs AECI,2025-12-31,2025.9973,335.78100,0.0000,$51.2B in quarter,reported
+NVIDIA DC revenue vs AECI,2026-03-31,2026.2438,398.09500,0.0000,$62.3B in quarter,reported
+NVIDIA DC revenue vs AECI,2026-06-30,2026.4932,473.34100,0.0000,$75.2B in quarter,reported
+NVIDIA DC revenue vs AECI,2026-09-30,2026.7452,562.36400,0.0000,$89B in quarter,reported
+NVIDIA DC revenue vs AECI,2026-12-31,2026.9973,669.97400,0.0000,$108B in quarter,reported
+Frontier lab revenue vs AECI,2024-01-01,2024.0000,1.20000,1.2000,$2.1B annualized revenue,reported
+Frontier lab revenue vs AECI,2025-01-01,2025.0000,5.09427,1.2000,$6.5B annualized revenue,reported
+Frontier lab revenue vs AECI,2025-08-01,2025.5808,11.65193,1.2000,$18B annualized revenue,reported
+Frontier lab revenue vs AECI,2026-01-01,2026.0000,21.49898,1.2000,$30B annualized revenue,reported
+Frontier lab revenue vs AECI,2026-03-31,2026.2438,31.55573,1.2000,$55B annualized revenue,reported
+Frontier lab revenue vs AECI,2026-08-15,2026.6192,60.57872,1.2000,$105B annualized revenue,reported
+Frontier lab revenue vs AECI,2026-09-30,2026.7452,74.79602,1.2000,$121B annualized revenue,reported
+Frontier lab revenue vs AECI,2026-10-31,2026.8301,85.73799,1.2000,$137B annualized revenue,estimated
+Google tokens processed vs AECI,2024-05-15,2024.3689,0.04414,0.0400,9.7T tokens/month,reported
+Google tokens processed vs AECI,2025-05-20,2025.3808,1.50791,0.0400,480T tokens/month,reported
+Google tokens processed vs AECI,2025-10-29,2025.8247,5.89131,0.0400,"1,300T tokens/month",reported
+Google tokens processed vs AECI,2026-05-19,2026.3781,19.89910,0.0400,"3,200T tokens/month",reported
+Google tokens processed vs AECI,2026-10-29,2026.8247,42.43065,0.0400,"5,400T tokens/month",estimated

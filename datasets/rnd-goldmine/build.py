@@ -197,7 +197,7 @@ def build_bloom_panel() -> list[dict[str, str]]:
         rd_raw = [r[offset + 2] for r in seed_mat]  # Seed efficiency R&D ($M)
         y_hp = hp_filter_annual(y_raw, lam=100.0)
         rd_interp = log_interp(yrs, rd_raw)
-        for yr, yv, rdv in zip(yrs, y_hp, rd_interp):
+        for yr, yv, rdv, rdv_raw in zip(yrs, y_hp, rd_interp, rd_raw):
             if rdv is None or yr not in wages:
                 continue
             eff_res = (rdv * 1e6) / wages[yr]
@@ -207,6 +207,7 @@ def build_bloom_panel() -> list[dict[str, str]]:
                     "category": "Agriculture",
                     "year": yr,
                     "input_flow": eff_res,
+                    "input_interpolated": rdv_raw is None,
                     "output": yv,
                     "invert_output": False,
                     "input_unit": "crop seed R&D researcher-years",
@@ -451,6 +452,7 @@ def build_bloom_panel() -> list[dict[str, str]]:
                     "invert_output": "true" if r["invert_output"] else "false",
                     "input_unit": r["input_unit"],
                     "output_unit": r["output_unit"],
+                    "input_interpolated": "true" if r.get("input_interpolated") else "false",
                 }
             )
     return out_rows
@@ -702,6 +704,7 @@ def build(out_dir: Path) -> None:
             "invert_output",
             "input_unit",
             "output_unit",
+            "input_interpolated",
         ],
         bloom_rows,
     )

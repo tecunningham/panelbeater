@@ -454,6 +454,22 @@
           "bytes": 32048
         },
         {
+          "path": "ai_input_points.csv",
+          "role": "auxiliary",
+          "description": "Dated source figures behind each cumulative input curve, with the curve's value on each figure's own date. status is reported, or estimated for estimates, projections, extrapolations and interpolations. Training compute is omitted because its input is an exact running sum over hundreds of models.",
+          "columns": [
+            "series",
+            "date",
+            "year",
+            "cum_input",
+            "init_stock",
+            "raw_input",
+            "status"
+          ],
+          "rows": 159,
+          "bytes": 17103
+        },
+        {
           "path": "ai_summary.csv",
           "role": "auxiliary",
           "description": "Fitted OLS diminishing-returns parameter β, elasticity 1/β, Wright learning rate (for inverse-cost curves), R², observation count, and date span for all 12 AI R&D and experience curves.",
@@ -10443,7 +10459,7 @@
         {
           "path": "bloom_panel.csv",
           "role": "primary",
-          "description": "Annual panel of research input flow, cumulative R&D stock, and technological progress across 12 Jones-law domains (9 Bloom et al. 2020 + 3 modern extensions: AI / GPU hardware, DNA sequencing, Stockfish chess engine).",
+          "description": "Annual panel of research input flow, cumulative R&D stock, and technological progress across 12 Jones-law domains (9 Bloom et al. 2020 + 3 modern extensions: AI / GPU hardware, DNA sequencing, Stockfish chess engine). input_interpolated marks years whose R&D input was log-interpolated between source figures (crop seed R&D before 1994).",
           "columns": [
             "domain",
             "category",
@@ -10456,10 +10472,11 @@
             "progress",
             "invert_output",
             "input_unit",
-            "output_unit"
+            "output_unit",
+            "input_interpolated"
           ],
           "rows": 466,
-          "bytes": 70916
+          "bytes": 73639
         },
         {
           "path": "wright_panel.csv",

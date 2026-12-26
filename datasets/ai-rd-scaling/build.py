@@ -4,9 +4,10 @@ Deterministic offline builder for datasets/ai-rd-scaling/.
 
 Reads ONLY from local archived primary files in datasets/ai-rd-scaling/sources/
 and audited sibling datasets in datasets/{lab-rd-metrics,capability-indices,
-metr-time-horizon,ai-financials,rnd-goldmine}/, and emits 4 clean CSVs:
+metr-time-horizon,ai-financials,rnd-goldmine}/, and emits 5 clean CSVs:
   - ai_jones_panel.csv       (6 Jones-law AI R&D effort vs progress curves)
   - ai_wright_panel.csv      (6 Wright's-law style AI experience curves)
+  - ai_input_points.csv      (dated source figures behind each cumulative input curve)
   - ai_summary.csv           (OLS beta, 1/beta, Wright learning rate, R2, span)
   - literature_estimates.csv (published returns-to-AI-R&D estimates table)
 
@@ -584,6 +585,141 @@ def build_wright_panel(disclosures: dict) -> list[dict[str, str]]:
     return rows
 
 
+def build_input_points(disclosures: dict, jones_rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Dated source figures behind each cumulative input curve.
+
+    The panels evaluate inputs on the outcome dates, so their rows do not show how many
+    input figures exist. Each row here is one source figure, with the cumulative curve's
+    value on that figure's own date. status is "reported", or "estimated" when the figure
+    is an estimate, projection, back-projection, extrapolation or interpolation.
+
+    Training compute has no rows: its input is an exact running sum over hundreds of models.
+    """
+    out: list[dict[str, str]] = []
+
+    def add(series: str, date: str, yr: float, cum: float, init: float, raw: str, estimated: bool) -> None:
+        out.append(
+            {
+                "series": series,
+                "date": date,
+                "year": f"{yr:.4f}",
+                "cum_input": f"{cum:.5f}",
+                "init_stock": f"{init:.4f}",
+                "raw_input": raw,
+                "status": "estimated" if estimated else "reported",
+            }
+        )
+
+    def add_flow(series: str, figs: list[tuple[str, float, str, bool]], start: str, init: float) -> None:
+        """figs: (date, annualized flow, label, estimated). Uses the same integral as the panel."""
+        figs = sorted(figs)
+        anchors = [(parse_date(d), v) for d, v, _, _ in figs]
+        t0 = parse_date(start)
+        for (d, _, raw, est), (yr, _) in zip(figs, anchors):
+            if yr >= t0:
+                add(series, d, yr, integrate_log_linear(anchors, t0, yr, init), init, raw, est)
+
+    with (DATASETS / "lab-rd-metrics" / "rd_spend.csv").open(encoding="utf-8") as fh:
+        figs = [
+            (r["date"], float(r["value_usd_b"]), f"${float(r['value_usd_b']):g}B/yr R&D ({r['period']})", False)
+            for r in csv.DictReader(fh)
+            if r["lab"] == "Anthropic" and r["table"] == "rd_run_rate" and r["metric"] == "R&D"
+        ]
+    add_flow("Anthropic R&D spend vs AECI", figs, "2023-01-01", 0.18)
+
+    # Back-projected, inferred from a period average, and trend-continued milestones (see their notes)
+    staff_estimated = {"2023-06-30", "2024-02-29", "2026-11-30"}
+    add_flow(
+        "Anthropic tech staff vs AECI",
+        [
+            (m["date"], float(m["tech_fte"]), f"{m['tech_fte']:,} technical staff", m["date"] in staff_estimated)
+            for m in disclosures["anthropic_technical_headcount"]["milestones"]
+        ],
+        "2023-01-01",
+        120.0,
+    )
+
+    # FLOPs are Epoch estimates from spend; the 2022, 2024 and 2025 spend are press reports of company projections
+    with (SRC / "epoch_rrd_openai_rd_spend_flops.csv").open(encoding="utf-8") as fh:
+        figs = [
+            (
+                f"{r['year']}-07-01",
+                float(r["estimated_total_flops"]) / 1e25,
+                f"{float(r['estimated_total_flops']):.2g} FLOP in {r['year']} (estimated from spend)",
+                True,
+            )
+            for r in csv.DictReader(fh)
+            if int(r["year"]) <= 2026
+        ]
+    oai_anchors = [(int(d[:4]) + 0.5, v) for d, v, _, _ in figs]
+    for (d, _, raw, est), (yr, _) in zip(figs, oai_anchors):
+        add("OpenAI R&D compute vs METR horizon", d, yr, integrate_log_linear(oai_anchors, 2018.0, yr, 0.25), 0.25, raw, est)
+
+    # Annual inputs already sit on their own dates in the Jones panel
+    annual = {
+        "Language model algorithmic efficiency": "papers",
+        "Computer vision algorithmic efficiency": "papers",
+        "AI / GPU hardware efficiency": "researcher-years",
+    }
+    for r in jones_rows:
+        if r["domain"] in annual:
+            add(
+                r["domain"], r["date"], float(r["year"]), float(r["cum_input"]), float(r["init_stock"]),
+                f"{float(r['input_flow']):,.0f} {annual[r['domain']]} in {r['date'][:4]}", False,
+            )
+
+    chip_by_q: dict[str, float] = {}
+    with (SRC / "epoch_ai_chip_sales_timelines.csv").open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("Incomplete") != "True":
+                q_end = r["End date"]
+                chip_by_q[q_end] = chip_by_q.get(q_end, 0.0) + float(r["Compute estimate in H100e (median)"] or 0.0)
+    for series in ("AI GPUs (H100e) vs GPT-4 price", "AI GPUs (H100e) vs GPT-3 price"):
+        running = 0.0
+        for q_end in sorted(chip_by_q):
+            running += chip_by_q[q_end]
+            raw = f"{chip_by_q[q_end] / 1e6:.3g}M H100e in quarter (Epoch median estimate)"
+            add(series, q_end, parse_date(q_end), running / 1e6, 0.0, raw, True)
+
+    q_end_map = {"Q1": "03-31", "Q2": "06-30", "Q3": "09-30", "Q4": "12-31"}
+    nvda: list[tuple[str, float]] = []
+    with (SRC / "owid_nvidia_quarterly_revenue_segment.csv").open(encoding="utf-8") as fh:
+        reader = csv.reader(fh)
+        next(reader)
+        for rec in reader:
+            if len(rec) >= 3 and rec[0] == "Data centers and AI":
+                y_s, q_s = rec[1].strip().split("-")
+                nvda.append((f"{y_s}-{q_end_map[q_s]}", float(rec[2]) / 1e9))
+    running = 0.0
+    for d, rev in sorted(nvda):
+        running += rev
+        add("NVIDIA DC revenue vs AECI", d, parse_date(d), running, 0.0, f"${rev:.3g}B in quarter", False)
+
+    with (DATASETS / "ai-financials" / "revenue.csv").open(encoding="utf-8") as fh:
+        figs = [
+            (r["date"], float(r["value_usd_b"]), f"${float(r['value_usd_b']):g}B annualized revenue", r["is_estimate"] == "true")
+            for r in csv.DictReader(fh)
+            if r["series"] == "OpenAI + Anthropic"
+        ]
+    add_flow("Frontier lab revenue vs AECI", figs, "2024-01-01", 1.2)
+
+    add_flow(
+        "Google tokens processed vs AECI",
+        [
+            (
+                m["date"],
+                float(m["trillions_per_month"]) * 12.0 / 1000.0,
+                f"{m['trillions_per_month']:,g}T tokens/month",
+                m["note"].startswith("Extrapolated"),
+            )
+            for m in disclosures["google_monthly_tokens_trillions"]["milestones"]
+        ],
+        "2024-05-01",
+        0.04,
+    )
+    return out
+
+
 def build_summary(jones_rows: list[dict[str, str]], wright_rows: list[dict[str, str]]) -> list[dict[str, str]]:
     summary: list[dict[str, str]] = []
 
@@ -692,6 +828,7 @@ def main() -> None:
     disclosures = json.loads((SRC / "ai_disclosures.json").read_text(encoding="utf-8"))
     jones_rows = build_jones_panel(disclosures)
     wright_rows = build_wright_panel(disclosures)
+    input_rows = build_input_points(disclosures, jones_rows)
     summary_rows = build_summary(jones_rows, wright_rows)
     lit_rows = build_literature(disclosures)
 
@@ -712,6 +849,11 @@ def main() -> None:
             "is_inverse_cost", "source_short", "note",
         ],
         wright_rows,
+    )
+    write_csv(
+        args.out_dir / "ai_input_points.csv",
+        ["series", "date", "year", "cum_input", "init_stock", "raw_input", "status"],
+        input_rows,
     )
     write_csv(
         args.out_dir / "ai_summary.csv",

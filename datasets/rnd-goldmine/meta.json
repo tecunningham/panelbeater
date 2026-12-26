@@ -234,7 +234,7 @@
     {
       "path": "bloom_panel.csv",
       "role": "primary",
-      "description": "Annual panel of research input flow, cumulative R&D stock, and technological progress across 12 Jones-law domains (9 Bloom et al. 2020 + 3 modern extensions: AI / GPU hardware, DNA sequencing, Stockfish chess engine)."
+      "description": "Annual panel of research input flow, cumulative R&D stock, and technological progress across 12 Jones-law domains (9 Bloom et al. 2020 + 3 modern extensions: AI / GPU hardware, DNA sequencing, Stockfish chess engine). input_interpolated marks years whose R&D input was log-interpolated between source figures (crop seed R&D before 1994)."
     },
     {
       "path": "wright_panel.csv",

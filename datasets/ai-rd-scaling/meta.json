@@ -214,6 +214,11 @@
       "description": "Six Wright's-law style AI experience curves pairing cumulative AI scale (Epoch AI H100-eq. chip shipments, notable-model training FLOPs, NVIDIA Data Center revenue, OpenAI+Anthropic integrated revenue, Google tokens proxy) against inverse fixed-quality inference price or frontier capability."
     },
     {
+      "path": "ai_input_points.csv",
+      "role": "auxiliary",
+      "description": "Dated source figures behind each cumulative input curve, with the curve's value on each figure's own date. status is reported, or estimated for estimates, projections, extrapolations and interpolations. Training compute is omitted because its input is an exact running sum over hundreds of models."
+    },
+    {
       "path": "ai_summary.csv",
       "role": "auxiliary",
       "description": "Fitted OLS diminishing-returns parameter β, elasticity 1/β, Wright learning rate (for inverse-cost curves), R², observation count, and date span for all 12 AI R&D and experience curves."

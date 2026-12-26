@@ -56,12 +56,13 @@ let cachedAiData = null;
 
 async function loadAiRndData() {
   if (cachedAiData) return cachedAiData;
-  const [meta, rawJones, rawWright, rawSummary, rawLit] = await Promise.all([
+  const [meta, rawJones, rawWright, rawSummary, rawLit, rawInputs] = await Promise.all([
     getMeta(AI_DATASET_ID),
     loadCsv(AI_DATASET_ID, "ai_jones_panel.csv"),
     loadCsv(AI_DATASET_ID, "ai_wright_panel.csv"),
     loadCsv(AI_DATASET_ID, "ai_summary.csv"),
     loadCsv(AI_DATASET_ID, "literature_estimates.csv"),
+    loadCsv(AI_DATASET_ID, "ai_input_points.csv"),
   ]);
 
   const jones = rawJones.map((r) => ({
@@ -118,7 +119,20 @@ async function loadAiRndData() {
     phi_hi: r.phi_hi ? Number(r.phi_hi) : null,
   }));
 
-  cachedAiData = { meta, jones, wright, summary, literature };
+  const inputPoints = new Map();
+  for (const r of rawInputs) {
+    if (!inputPoints.has(r.series)) inputPoints.set(r.series, []);
+    inputPoints.get(r.series).push({
+      date: r.date,
+      year: Number(r.year),
+      cum_input: Number(r.cum_input),
+      init_stock: Number(r.init_stock),
+      raw_input: r.raw_input,
+      estimated: r.status === "estimated",
+    });
+  }
+
+  cachedAiData = { meta, jones, wright, summary, literature, inputPoints };
   return cachedAiData;
 }
 
@@ -144,6 +158,7 @@ async function loadRndData() {
     invert_output: r.invert_output === "true",
     input_unit: r.input_unit,
     output_unit: r.output_unit,
+    input_interpolated: r.input_interpolated === "true",
   }));
 
   const wright = rawWright.map((r) => ({
@@ -325,6 +340,32 @@ function recomputeBloomStock(rows, stockMode) {
     running += r.input_flow;
     return { ...r, cum_input: running };
   });
+}
+
+/**
+ * Input dots for time-series views: one per source figure, at that figure's own date.
+ * Filled = reported; hollow = estimated or projected.
+ */
+function inputDots(points, { x = "year", y = "xIdx", r = 2.2, ...options } = {}) {
+  const theme = getPlotTheme();
+  return Plot.dot(points, {
+    x,
+    y,
+    r,
+    fill: (d) => (d.estimated ? theme.panel : theme.muted),
+    stroke: theme.muted,
+    strokeWidth: 1,
+    ...options,
+  });
+}
+
+/** AI input figures inside the plotted window, indexed to the input's value at the first outcome. */
+function indexInputPoints(points, seq, x0, dropInitStock = false) {
+  const first = seq[0].year;
+  const last = seq[seq.length - 1].year;
+  return (points || [])
+    .filter((p) => p.year >= first && p.year <= last)
+    .map((p) => ({ ...p, xIdx: Math.max(1e-6, p.cum_input - (dropInitStock ? p.init_stock : 0)) / x0 }));
 }
 
 function fmtShort(v) {
@@ -606,7 +647,8 @@ async function renderLawTab(panelKey, container, params = {}) {
             stroke: color,
             strokeWidth: 2.1,
           }),
-          // One dot per outcome data row. Inputs get none: many are interpolated onto the outcome dates.
+          inputDots(idxSeq.filter((r) => !r.input_interpolated), { r: idxSeq.length > 30 ? 1.1 : 1.9 }),
+          // One dot per outcome data row
           Plot.dot(idxSeq, {
             x: "year",
             y: "yIdx",
@@ -799,7 +841,7 @@ async function renderLawTab(panelKey, container, params = {}) {
             ? "shared 1:1 square (1×–85× non-outlier box; 45° = β=1)"
             : "shared 1:1 square (1×–90K× box; 45° = β=1)"
           : "1:1 equal-magnitude square (1 decade X = 1 decade Y; 45° = β=1)"
-        : "time series indexed to start year = 1 (Outcome solid, one dot per data point · Input dashed)";
+        : "time series indexed to start year = 1 (Outcome solid, Input dashed · one dot per data point, none where the input is interpolated)";
 
     if (modernNames.length) {
       host.append(
@@ -1403,7 +1445,7 @@ async function renderExplorer(container, params) {
     if (state.view === "time") {
       const tPts = [
         ...seq.map((r) => ({ year: r.year, val: yRaw(r) / y0, kind: "Outcome", label: labels.outputMeasure })),
-        ...seq.map((r) => ({ year: r.year, val: xRaw(r) / x0, kind: "Input", label: labels.inputMeasure })),
+        ...seq.map((r) => ({ year: r.year, val: xRaw(r) / x0, kind: "Input", label: labels.inputMeasure, interpolated: r.input_interpolated })),
       ];
       const lastOut = tPts.filter((p) => p.kind === "Outcome").slice(-1)[0];
       const lastIn = tPts.filter((p) => p.kind === "Input").slice(-1)[0];
@@ -1456,10 +1498,8 @@ async function renderExplorer(container, params) {
             stroke: color,
             strokeWidth: 2.6,
           }),
-          Plot.dot(tPts.filter((p) => p.kind === "Input"), {
-            x: "year",
+          inputDots(tPts.filter((p) => p.kind === "Input" && !p.interpolated), {
             y: "val",
-            fill: theme.muted,
             r: 3.1,
             tip: true,
             title: (d) => `${state.series} (${Math.round(d.year)})\n${d.label}: ${fmtMult(d.val)} (${startYear}=1)`,
@@ -2065,7 +2105,7 @@ function buildLiteratureForestPlot(litRows, width) {
 }
 
 async function renderAiExplorer(container, params) {
-  const { meta, jones, wright, summary } = await loadAiRndData();
+  const { meta, jones, wright, summary, inputPoints } = await loadAiRndData();
   const jonesNames = Array.from(new Set(jones.map((r) => r.domain)));
   const wrightNames = Array.from(new Set(wright.map((r) => r.technology)));
   const allNames = [...jonesNames, ...wrightNames];
@@ -2144,6 +2184,8 @@ async function renderAiExplorer(container, params) {
 
     if (state.view === "time") {
       const idxPts = seq.map((r) => ({ ...r, xIdx: r.xVal / x0, yIdx: r.yVal / y0 }));
+      const inputPts = indexInputPoints(inputPoints.get(state.series), seq, x0, isJones && state.stockMode === "none");
+      const inputLine = [...idxPts, ...inputPts].sort((a, b) => a.year - b.year);
       const allV = [...idxPts.map((r) => r.xIdx), ...idxPts.map((r) => r.yIdx)];
       const yDom = [Math.min(0.85, Math.min(...allV) * 0.9), Math.max(...allV) * 1.25];
       const startLabel = seq[0].date.endsWith("-07-01") ? seq[0].date.slice(0, 4) : seq[0].date.slice(0, 7);
@@ -2167,7 +2209,7 @@ async function renderAiExplorer(container, params) {
         },
         marks: [
           Plot.frame({ stroke: theme.lineSoft }),
-          Plot.line(idxPts, {
+          Plot.line(inputLine, {
             x: "year",
             y: "xIdx",
             stroke: theme.muted,
@@ -2175,13 +2217,11 @@ async function renderAiExplorer(container, params) {
             strokeWidth: 2,
           }),
           Plot.line(idxPts, { x: "year", y: "yIdx", stroke: color, strokeWidth: 2.5 }),
-          Plot.dot(idxPts, {
-            x: "year",
-            y: "xIdx",
-            fill: theme.muted,
+          inputDots(inputPts, {
             r: 3.1,
             tip: true,
-            title: (r) => `${state.series} · ${r.date}\nInput (${labels.xShort}): ${fmtMult(r.xIdx)} vs ${startLabel}`,
+            title: (r) =>
+              `${state.series} · ${r.date}\n${r.raw_input}${r.estimated ? " · estimate" : ""}\nInput (${labels.xShort}): ${fmtMult(r.xIdx)} vs ${startLabel}`,
           }),
           Plot.dot(idxPts, {
             x: "year",
@@ -2435,7 +2475,7 @@ async function renderAiRndTab(container, params) {
     return renderAiExplorer(container, params);
   }
 
-  const { meta, jones, wright, summary, literature } = await loadAiRndData();
+  const { meta, jones, wright, summary, literature, inputPoints } = await loadAiRndData();
 
   let mode = params.view === "time" ? "time" : "loglog";
   let scaleMode = params.scale === "shared" ? "shared" : "series";
@@ -2458,12 +2498,14 @@ async function renderAiRndTab(container, params) {
   const host = el("div");
   const scaleHost = el("span", { style: { display: mode === "loglog" ? "inline-flex" : "none" } });
 
-  const makeAiFacetPlot = ({ idxSeq, labels, color, startLabel, isSharedZoom, sharedHi, width }) => {
+  const makeAiFacetPlot = ({ idxSeq, inputPts, labels, color, startLabel, isSharedZoom, sharedHi, width }) => {
     const theme = getPlotTheme();
     if (mode === "time") {
       const pts = [
         ...idxSeq.map((r) => ({ year: r.year, val: r.yIdx, kind: "Outcome" })),
-        ...idxSeq.map((r) => ({ year: r.year, val: r.xIdx, kind: "Input" })),
+        ...[...idxSeq, ...inputPts]
+          .sort((a, b) => a.year - b.year)
+          .map((r) => ({ year: r.year, val: r.xIdx, kind: "Input" })),
       ];
       const allVals = pts.map((p) => p.val);
       const yDom = [Math.min(0.9, Math.min(...allVals) * 0.92), Math.max(...allVals) * 1.2];
@@ -2499,7 +2541,8 @@ async function renderAiRndTab(container, params) {
             stroke: color,
             strokeWidth: 2.1,
           }),
-          // One dot per outcome data row. Inputs get none: many are interpolated onto the outcome dates.
+          inputDots(inputPts),
+          // One dot per outcome data row
           Plot.dot(idxSeq, {
             x: "year",
             y: "yIdx",
@@ -2637,6 +2680,7 @@ async function renderAiRndTab(container, params) {
         xIdx: (isJones ? r.cum_input : r.cum_experience) / x0,
         yIdx: r.progress / y0,
       }));
+      const inputPts = indexInputPoints(inputPoints.get(name), seq, x0);
       const maxX = Math.max(...idxSeq.map((r) => r.xIdx));
       const maxY = Math.max(...idxSeq.map((r) => r.yIdx));
       const isInvCost = !isJones && seq[0]?.is_inverse_cost;
@@ -2665,6 +2709,7 @@ async function renderAiRndTab(container, params) {
         renderPlot: (width) =>
           makeAiFacetPlot({
             idxSeq,
+            inputPts,
             labels,
             color: isJones ? BLOOM_COLOR : WRIGHT_COLOR,
             startLabel,
@@ -2680,7 +2725,7 @@ async function renderAiRndTab(container, params) {
         ? isSharedZoom
           ? "shared 1:1 square (1×–10K× box; 45° = β=1)"
           : "1:1 equal-magnitude square (1 decade X = 1 decade Y; 45° = β=1)"
-        : "time series indexed to start = 1 (Outcome solid, one dot per data point · Input dashed)";
+        : "time series indexed to start = 1 (Outcome solid, Input dashed · one dot per source figure, hollow = estimate or projection)";
 
     host.append(
       renderFacetGroup({
@@ -2691,7 +2736,7 @@ async function renderAiRndTab(container, params) {
       }),
       renderFacetGroup({
         title: "Wright's-Law AI Experience Curves (Cumulative GPUs, Compute, Revenue & Tokens)",
-        subtitle: `Epoch AI H100e chip shipments vs fixed-quality $/MTok inference prices, notable-model training FLOPs, NVIDIA DC revenue, OpenAI+Anthropic ARR, and Google token proxy · ${scaleExplain}`,
+        subtitle: `Epoch AI H100e chip shipments vs fixed-quality $/MTok inference prices, notable-model training FLOPs, NVIDIA DC revenue, OpenAI+Anthropic ARR, and Google token proxy · ${scaleExplain}${mode === "time" ? " · training compute sums hundreds of models, so its input has no dots" : ""}`,
         gridClass: "facet-grid-3",
         items: wrightOrder.map((n) => buildCard(n, false)),
       })
