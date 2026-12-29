@@ -1,0 +1,5 @@
+fit,n,starting_stock_usd_b,stock_lo,stock_hi,jump,jump_lo,jump_hi,p_break
+"No break, all models",16,2.09,1.33,3.20,,,,
+"No break, models before October 2025",6,1.03,,,,,,
+Change in slope,16,0.90,0.17,3.00,,,,0.130
+One-time jump,16,,,,1.40,0.79,2.51,0.232

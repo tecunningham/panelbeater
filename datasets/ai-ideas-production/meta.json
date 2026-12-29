@@ -21,13 +21,14 @@
   ],
   "citation": "Garicano & Imas (Nov 13 / Dec 2, 2026), Are we approaching an intelligence explosion?, with online appendix; METR (Nov 5, 2026), Anthropic AI R&D acceleration assessment.",
   "license": "Research publications, quoted and digitized with attribution",
-  "method": "AECI scores and dates are read from METR's chart by locating each marker and calibrating on the axis ticks. R&D by filing period comes from the appendix and is spread evenly by day within each period. All slopes, phi values, spending shares and jumps are then refitted by least squares; published values are kept alongside.",
+  "method": "AECI scores and dates are read from METR's chart by locating each marker and calibrating on the axis ticks. R&D by filing period comes from the appendix and is spread evenly by day within each period. All slopes, phi values, spending shares and jumps are then refitted by least squares; published values are kept alongside. The starting stock is also estimated jointly with the line (not in the article), with profile intervals and a residual-bootstrap band.",
   "limitations": [
     "AECI scores and dates are digitized from a chart, not taken from a table. The three scores stated in text (124.7, 162.3, 178.6) match within 0.15 points.",
     "Sixteen checkpoints from one company, six of them before October 2025. Seven of the ten later ones are internal models.",
     "R&D before 2024 is not disclosed in full. The starting stock is an assumption, and the split between spending and a one-time jump depends on it.",
     "AECI has no natural scale. METR's estimate of the acceleration ranges from 1.1x to 2.9x depending on the link function; phi assumes 5 AECI points per doubling of ideas.",
-    "R&D includes compute, whose price per unit fell over the period. Workforce averages, lambda below 1 for compute and labor, and the 95% intervals are the authors' figures and are not recomputed here."
+    "R&D includes compute, whose price per unit fell over the period. Workforce averages, lambda below 1 for compute and labor, and the 95% intervals are the authors' figures and are not recomputed here.",
+    "The tests for a break treat errors as independent and the October 2025 date as given, although METR chose that date from the same scores."
   ],
   "files": [
     {
@@ -103,6 +104,59 @@
         "phi_lo",
         "phi_hi",
         "status"
+      ]
+    },
+    {
+      "path": "break_tests.csv",
+      "role": "secondary",
+      "description": "Starting stock estimated under each fit, with 95% profile intervals (blank = unbounded between $0.02B and $200B) and tests for a break.",
+      "columns": [
+        "fit",
+        "n",
+        "starting_stock_usd_b",
+        "stock_lo",
+        "stock_hi",
+        "jump",
+        "jump_lo",
+        "jump_hi",
+        "p_break"
+      ]
+    },
+    {
+      "path": "stock_fit_band.csv",
+      "role": "secondary",
+      "description": "Unbroken fit with an estimated starting stock, and its 95% residual-bootstrap band.",
+      "columns": [
+        "cum_rd_usd_b",
+        "aeci",
+        "aeci_lo",
+        "aeci_hi"
+      ]
+    },
+    {
+      "path": "gain_per_dollar.csv",
+      "role": "secondary",
+      "description": "AECI gained per $1B of R&D between successive frontier models, singly and over non-overlapping runs of three gaps.",
+      "columns": [
+        "kind",
+        "from_model",
+        "to_model",
+        "aeci_mid",
+        "aeci_gain",
+        "rd_usd_b",
+        "gain_per_usd_b",
+        "period"
+      ]
+    },
+    {
+      "path": "gain_fit_band.csv",
+      "role": "secondary",
+      "description": "The unbroken fit as gain per $1B at each AECI level, with 95% bootstrap band.",
+      "columns": [
+        "aeci",
+        "gain_per_usd_b",
+        "gain_lo",
+        "gain_hi"
       ]
     }
   ],

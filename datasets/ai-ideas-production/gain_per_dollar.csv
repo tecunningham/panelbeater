@@ -1,0 +1,21 @@
+kind,from_model,to_model,aeci_mid,aeci_gain,rd_usd_b,gain_per_usd_b,period
+single gap,Claude 3 Opus,Claude 3.5 Sonnet,127.34,5.25,0.6713,7.821,before
+single gap,Claude 3.5 Sonnet,Claude 3.5 Sonnet New,131.58,3.22,0.7210,4.466,before
+single gap,Claude 3.5 Sonnet New,Claude 3.7 Sonnet,137.46,8.54,1.0167,8.399,before
+single gap,Claude 3.7 Sonnet,Opus 4,143.26,3.06,0.9097,3.364,before
+single gap,Opus 4,Sonnet 4.5,146.27,2.97,2.0129,1.475,before
+single gap,Sonnet 4.5,Opus 4.5,150.03,4.55,1.6321,2.788,spans break
+single gap,Opus 4.5,Opus 4.6,154.78,4.94,2.5203,1.960,after
+single gap,Opus 4.6,Mythos Preview Early,159.80,5.09,1.6683,3.051,after
+single gap,Mythos Preview Early,Mythos Preview,163.99,3.30,1.9374,1.703,after
+single gap,Mythos Preview,Mythos 5,167.12,2.97,3.2829,0.905,after
+single gap,Mythos 5,Model 2 Early,170.18,3.14,2.5438,1.234,after
+single gap,Model 2 Early,Model 2,172.88,2.27,2.8910,0.785,after
+single gap,Model 2,Model 3 Early,175.19,2.35,3.4072,0.690,after
+single gap,Model 3 Early,Model 3,176.67,0.59,1.3422,0.440,after
+single gap,Model 3,Model 4,177.81,1.69,0.3098,5.456,after
+three-gap average,Claude 3 Opus,Claude 3.7 Sonnet,133.22,17.01,2.4091,7.061,before
+three-gap average,Claude 3.7 Sonnet,Opus 4.5,147.02,10.58,4.5546,2.323,spans break
+three-gap average,Opus 4.5,Mythos Preview,158.97,13.33,6.1261,2.176,after
+three-gap average,Mythos Preview,Model 2,169.83,8.38,8.7177,0.961,after
+three-gap average,Model 2,Model 4,176.34,4.63,5.0592,0.915,after

@@ -20,9 +20,9 @@ const SERIES_SOURCES = ["metr_aeci_main.png", "garicano_imas_appendix.pdf"];
 let cached = null;
 async function load() {
   if (cached) return cached;
-  const [meta, points, periods, accounting, stocks, lambdas] = await Promise.all([
+  const [meta, points, periods, accounting, stocks, lambdas, tests, stockBand, gains, gainBand] = await Promise.all([
     getMeta(ID),
-    ...["capability_points", "rd_periods", "accounting", "starting_stock", "phi_lambda"].map((f) => loadCsv(ID, f + ".csv")),
+    ...["capability_points", "rd_periods", "accounting", "starting_stock", "phi_lambda", "break_tests", "stock_fit_band", "gain_per_dollar", "gain_fit_band"].map((f) => loadCsv(ID, f + ".csv")),
   ]);
   const num = (rows, text) =>
     rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, text.includes(k) ? v : v === "" || v == null ? null : Number(v)])));
@@ -41,6 +41,10 @@ async function load() {
     accounting: num(accounting, ["measure", "status"]),
     stocks: num(stocks, ["basis"]),
     lambdas: num(lambdas, ["input", "status"]),
+    tests: num(tests, ["fit"]),
+    stockBand: num(stockBand, []),
+    gains: num(gains, ["kind", "from_model", "to_model", "period"]),
+    gainBand: num(gainBand, []),
   };
   return cached;
 }
@@ -94,10 +98,16 @@ function slopeLabel(t, big, rows, x) {
   });
 }
 
-/** AECI against starting stock + cumulative R&D, one slope each side of the break. */
-function stockScatter(data, stock, scale, width, big) {
+/**
+ * AECI against starting stock + cumulative R&D. A numeric stock gets one slope each side of the break;
+ * "est" gets the single unbroken line whose stock is fitted with it, and its bootstrap band.
+ */
+function stockScatter(data, choice, scale, width, big) {
   const t = getPlotTheme();
-  const s = data.stocks.find((d) => d.starting_stock_usd_b === stock);
+  const est = choice === "est";
+  const stock = est ? data.tests[0].starting_stock_usd_b : choice;
+  const s = data.stocks.find((d) => d.starting_stock_usd_b === stock) || data.stocks[0];
+  const band = data.stockBand.map((d) => ({ ...d, x: stock + d.cum_rd_usd_b }));
   const x = (d) => stock + d.cum_rd_usd_b;
   const knot = stock + s.cum_rd_at_break_usd_b;
   const front = data.points.filter((d) => d.frontier);
@@ -111,18 +121,50 @@ function stockScatter(data, stock, scale, width, big) {
     ...frame(width, big),
     x: {
       type: log ? "log" : "linear", ...(log ? { base: 2 } : {}), domain, ticks: log ? [1, 2, 4, 8, 16, 32].filter((v) => v >= domain[0]) : [0, 10, 20, 30], tickFormat: (v) => "$" + v + "B", grid: true,
-      label: `Cumulative R&D incl. ${money(stock)} starting stock${log && width > 640 ? " (each gridline doubles)" : ""}`, labelAnchor: "center", labelArrow: "none",
+      label: `Cumulative R&D incl. ${money(stock)} ${est ? "estimated " : ""}starting stock${log && width > 640 ? " (each gridline doubles)" : ""}`, labelAnchor: "center", labelArrow: "none",
     },
     y: yAxis,
     marks: drop([
       Plot.ruleX([knot], { stroke: t.muted, strokeOpacity: 0.6, strokeDasharray: "2,3" }),
       big && Plot.text([knot], { x: (d) => d, y: 181, text: () => "October 2025", dx: 6, textAnchor: "start", fill: t.muted, fontSize: 10.5 }),
-      ...lineMarks(t, fit(lo, knot, b0), fit(knot, hi, b1), fit(knot, hi, b0), "x", big),
-      log && slopeLabel(t, big, [
+      ...(est
+        ? [
+            Plot.areaY(band, { x: "x", y1: "aeci_lo", y2: "aeci_hi", fill: t.muted, fillOpacity: 0.2 }),
+            Plot.line(band, { x: "x", y: "aeci", stroke: t.ink, strokeWidth: 2 }),
+            slopeLabel(t, big, [{ x: hi, y: 124, text: "One line, 95% band", fill: t.ink }], "x"),
+          ]
+        : lineMarks(t, fit(lo, knot, b0), fit(knot, hi, b1), fit(knot, hi, b0), "x", big)),
+      log && !est && slopeLabel(t, big, [
         { x: hi, y: big ? 128 : 130, text: `Before: ${b0.toFixed(1)} points per doubling`, fill: BEFORE },
         { x: hi, y: 124, text: `After: ${b1.toFixed(1)} points per doubling`, fill: AFTER },
       ], "x"),
       ...dots(data.points, x, big, width > 640),
+    ]),
+  });
+}
+
+/** AECI gained per $1B against the AECI level: the unbroken model is a straight line here for any starting stock. */
+function gainChart(data, width, big) {
+  const t = getPlotTheme();
+  const color = (d) => ({ before: BEFORE, after: AFTER })[d.period] || t.muted;
+  const [single, avg] = ["single gap", "three-gap average"].map((k) => data.gains.filter((d) => d.kind === k));
+  const [x, y] = ["aeci_mid", "gain_per_usd_b"];
+  const wide = big && width > 640;
+  return Plot.plot({
+    ...frame(width, big),
+    x: { domain: [123, 181], ticks: wide ? 7 : 4, grid: true, label: "AECI score (midpoint between models)", labelAnchor: "center", labelArrow: "none" },
+    y: { type: "log", domain: [0.35, 12], ticks: [0.5, 1, 2, 5, 10], tickFormat: (v) => String(v), grid: true, label: "AECI points per $1B of R&D", labelAnchor: "center" },
+    marks: drop([
+      Plot.areaY(data.gainBand, { x: "aeci", y1: "gain_lo", y2: "gain_hi", fill: t.muted, fillOpacity: 0.2 }),
+      Plot.line(data.gainBand, { x: "aeci", y: "gain_per_usd_b", stroke: t.ink, strokeWidth: 2 }),
+      Plot.dot(single, { x, y, r: big ? 3 : 2, stroke: color, strokeOpacity: 0.6 }),
+      Plot.dot(avg, { x, y, r: big ? 7 : 5, fill: color, stroke: t.panel || "white" }),
+      ...[false, true].map((left) =>
+        wide && Plot.text(avg.filter((d) => (d.to_model === "Model 2") === left), {
+          x, y, text: (d) => `${d.from_model} → ${d.to_model}`, dx: left ? -6 : 12, dy: left ? 24 : -12, textAnchor: left ? "end" : "start",
+          fill: t.ink, stroke: t.panel || "white", strokeWidth: 3, fontSize: 10.5,
+        })),
+      Plot.tip(data.gains, Plot.pointer({ x, y, title: (d) => `${d.from_model} → ${d.to_model}\n+${d.aeci_gain.toFixed(1)} points for $${d.rd_usd_b.toFixed(2)}B\n${d.gain_per_usd_b.toFixed(2)} points per $1B` })),
     ]),
   });
 }
@@ -241,6 +283,13 @@ function lambdaChart(data, width, big) {
 }
 
 const FIGS = {
+  gain: {
+    title: "Gain per dollar against the level of capability",
+    sub: "Large dots = averages over three model-to-model gaps; small rings = single gaps · blue before October 2025, orange after, grey spans it",
+    caption:
+      "In the Garicano & Imas model the current AECI score already reflects all past R&D, so this chart needs no starting stock. With unchanged returns the points follow one straight line. A one-time productivity jump would shift the line up after October 2025; a change in returns would change its slope. The line and 95% band come from the unbroken fit to all 16 scores, not from these noisy gaps. Model 4 came three days after Model 3, so that single gap says little.",
+    file: "gain_per_dollar.csv", foot: "log scale · 16 frontier models", files: SERIES_SOURCES, render: gainChart, wide: true,
+  },
   time: {
     title: "Capability growth sped up",
     sub: "AECI by date · hollow = public models below the frontier",
@@ -310,7 +359,8 @@ export async function renderIdeasTab(container, params = {}) {
   }
 
   const options = data.stocks.map((d) => d.starting_stock_usd_b);
-  let stock = options.includes(Number(params.stock)) ? Number(params.stock) : 0.6;
+  let stock = params.stock === "est" ? "est" : options.includes(Number(params.stock)) ? Number(params.stock) : 0.6;
+  const [all, early, slope, jump] = data.tests;
   let scale = params.x === "dollars" ? "dollars" : "doubling";
   let main;
   const update = () => {
@@ -320,30 +370,42 @@ export async function renderIdeasTab(container, params = {}) {
   main = renderZoomFrame({
     title: "Anthropic capability vs cumulative R&D",
     subtitle:
-      "Each dot is a frontier model checkpoint; hollow dots are public models below the frontier and are not fitted. The dashed line continues the slope from before October 2025. R&D before 2024 is not fully disclosed, so the starting stock is an assumption: a small stock shows returns rising after the break, a $2.1B stock shows almost one straight line.",
+      "Each dot is a frontier model checkpoint; hollow dots are public models below the frontier and are not fitted. The dashed line continues the slope from before October 2025. R&D before 2024 is not fully disclosed, so the starting stock is an assumption: a small stock shows returns rising after the break, a $2.1B stock shows almost one straight line. “Estimated” fits the stock together with one unbroken line.",
     datasetId: ID, primaryFile: "capability_points.csv", meta,
     provenance: { files: SERIES_SOURCES },
     controls: [
-      selectControl("Starting stock", data.stocks.map((d) => ({ value: String(d.starting_stock_usd_b), label: `${money(d.starting_stock_usd_b)} · ${d.basis}` })), String(stock), (v) => { stock = Number(v); update(); }),
+      selectControl("Starting stock", [
+        ...data.stocks.map((d) => ({ value: String(d.starting_stock_usd_b), label: `${money(d.starting_stock_usd_b)} · ${d.basis}` })),
+        { value: "est", label: `Estimated · ${money(all.starting_stock_usd_b)} (95% ${money(all.stock_lo)}–${money(all.stock_hi)})` },
+      ], String(stock), (v) => { stock = v === "est" ? v : Number(v); update(); }),
       segmentedControl("R&D scale", [{ value: "doubling", label: "Doublings" }, { value: "dollars", label: "Dollars" }], scale, (v) => { scale = v; update(); }),
     ],
     renderPlot: (w) => stockScatter(data, stock, scale, w, true),
     showLineage: false,
   });
 
+  const card = ([key, f]) =>
+    renderFacetCard({
+      title: f.title, subtitle: f.sub, footerLeft: f.foot,
+      onClick: () => navigate("r-and-d", "ideas", { fig: key }),
+      renderPlot: (w) => f.render(data, w, Boolean(f.wide)),
+    });
+  const figs = Object.entries(FIGS);
   container.append(
     main.element,
+    renderFacetGroup({
+      title: "The same test without a starting stock",
+      subtitle: "One straight line means no change in the return to R&D",
+      gridClass: "ideas-stack",
+      items: figs.filter(([, f]) => f.wide).map(card),
+      footer: el("p", { class: "figure-caption" },
+        `With the starting stock estimated rather than assumed, neither kind of break is statistically clear: a change in slope has p = ${slope.p_break.toFixed(2)}, and a one-time jump is ${jump.jump.toFixed(1)}× (95% ${jump.jump_lo.toFixed(1)}–${jump.jump_hi.toFixed(1)}×, p = ${jump.p_break.toFixed(2)}). The test is weak: the ${early.n} models before October 2025 put ${early.stock_lo == null && early.stock_hi == null ? "no useful bounds" : "only loose bounds"} on the stock by themselves. It assumes independent errors and takes the break date as given.`),
+    }),
     renderFacetGroup({
       title: "The argument in six charts",
       subtitle: "Garicano & Imas (2026), refitted from METR's capability chart and Anthropic's filings",
       gridClass: "facet-grid-3 ideas-grid",
-      items: Object.entries(FIGS).map(([key, f]) =>
-        renderFacetCard({
-          title: f.title, subtitle: f.sub, footerLeft: f.foot,
-          onClick: () => navigate("r-and-d", "ideas", { fig: key }),
-          renderPlot: (w) => f.render(data, w, false),
-        })
-      ),
+      items: figs.filter(([, f]) => !f.wide).map(card),
     }),
     renderFacetGroup({
       title: "How much does the starting stock matter?",

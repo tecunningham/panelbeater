@@ -5,6 +5,10 @@
   rd_periods.csv         Anthropic R&D by filing period (appendix A table)
   accounting.csv         before/after October 2025 growth accounting
   starting_stock.csv     slopes, returns (phi), spending share and jump, by assumed pre-2024 R&D stock
+  stock_fit_band.csv     unbroken fit with the starting stock estimated, and its 95% bootstrap band
+  gain_per_dollar.csv    AECI gained per $1B between successive frontier models, and averages over three gaps
+  gain_fit_band.csv      the same unbroken fit written as gain per $1B against the AECI level
+  break_tests.csv        starting stock estimated under each specification, with tests for a break
   phi_lambda.csv         implied phi for each assumed congestion elasticity lambda
 
 Model (appendix E-F): dA/dt = delta X^lambda A^phi, A = 2^(AECI / 5), so with lambda = 1 the score is
@@ -18,6 +22,7 @@ import argparse
 import csv
 import datetime as dt
 import math
+import random
 import re
 from pathlib import Path
 
@@ -191,6 +196,34 @@ def minimize(f, lo: float, hi: float) -> float:
     return (a + b) / 2
 
 
+def t_two_sided(t: float, df: int) -> float:
+    """Two-sided p-value of Student's t (Simpson's rule)."""
+    k = math.exp(math.lgamma((df + 1) / 2) - math.lgamma(df / 2)) / math.sqrt(df * math.pi)
+    f = lambda x: k * (1 + x * x / df) ** (-(df + 1) / 2)  # noqa: E731
+    n, h = 2000, abs(t) / 2000
+    area = h / 3 * sum((1 if i in (0, n) else 4 if i % 2 else 2) * f(i * h) for i in range(n + 1))
+    return max(0.0, 1 - 2 * area)
+
+
+def t_crit(df: int) -> float:
+    lo, hi = 1.0, 20.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if t_two_sided(mid, df) > 0.05 else (lo, mid)
+    return (lo + hi) / 2
+
+
+def profile_interval(sse, df: int, lo: float, hi: float) -> tuple[float, float, float, float]:
+    """Best value of a log-scale parameter, its 95% profile interval and the minimum SSE.
+
+    An interval end that reaches lo or hi is unbounded in the range searched."""
+    best = minimize(sse, lo, hi)
+    floor = sse(best)
+    cut = floor * (1 + t_crit(df) ** 2 / df)
+    inside = [v for v in (lo + (hi - lo) * i / 2000 for i in range(2001)) if sse(v) <= cut]
+    return best, min(inside), max(inside), floor
+
+
 def phi(points_per_doubling: float) -> float:
     return 1 - POINTS_PER_DOUBLING / points_per_doubling
 
@@ -225,6 +258,76 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+
+
+def write_estimated_stock(out: Path, front: list[dict], ys: list[float], cum: list[float], cum_h: float, early: list[int]) -> None:
+    """Treat the starting stock as a parameter, and restate the fit as gain per dollar against the AECI level."""
+    lo, hi = math.log(0.02), math.log(200)
+    line = lambda z, c, y: sse_line([math.log2(math.exp(z) + v) for v in c], y)  # noqa: E731
+
+    def kink_sse(z: float) -> float:
+        xs, knot = [math.log2(math.exp(z) + v) for v in cum], math.log2(math.exp(z) + cum_h)
+        v, b0, b1 = kinked(xs, ys, knot)
+        return sum((y - v - b0 * min(x - knot, 0) - b1 * max(x - knot, 0)) ** 2 for x, y in zip(xs, ys))
+
+    def jump_sse(d: float) -> float:
+        c = [min(v, cum_h) + math.exp(d) * max(v - cum_h, 0.0) for v in cum]
+        return line(minimize(lambda z: line(z, c, ys)[0], lo, hi), c, ys)[0]
+
+    n = len(ys)
+    s0, s0_lo, s0_hi, sse0 = profile_interval(lambda z: line(z, cum, ys)[0], n - 3, lo, hi)
+    e, e_lo, e_hi, _ = profile_interval(lambda z: line(z, [cum[i] for i in early], [ys[i] for i in early])[0], len(early) - 3, lo, hi)
+    k, k_lo, k_hi, sse_k = profile_interval(kink_sse, n - 4, lo, hi)
+    d = minimize(jump_sse, -1.0, 2.0)
+    sse_j = jump_sse(d)
+    cut = sse_j * (1 + t_crit(n - 4) ** 2 / (n - 4))
+    inside = [v for v in (-1 + 3 * i / 300 for i in range(301)) if jump_sse(v) <= cut]
+    p = lambda full: t_two_sided(math.sqrt((sse0 - full) / (full / (n - 4))), n - 4)  # noqa: E731
+
+    def bound(z: float) -> str:
+        return "" if z in (lo, hi) or abs(z - hi) < 1e-9 else f"{math.exp(z):.2f}"
+
+    write_csv(out / "break_tests.csv", [
+        {"fit": "No break, all models", "n": n, "starting_stock_usd_b": f"{math.exp(s0):.2f}", "stock_lo": bound(s0_lo), "stock_hi": bound(s0_hi), "jump": "", "jump_lo": "", "jump_hi": "", "p_break": ""},
+        {"fit": "No break, models before October 2025", "n": len(early), "starting_stock_usd_b": f"{math.exp(e):.2f}", "stock_lo": bound(e_lo), "stock_hi": bound(e_hi), "jump": "", "jump_lo": "", "jump_hi": "", "p_break": ""},
+        {"fit": "Change in slope", "n": n, "starting_stock_usd_b": f"{math.exp(k):.2f}", "stock_lo": bound(k_lo), "stock_hi": bound(k_hi), "jump": "", "jump_lo": "", "jump_hi": "", "p_break": f"{p(sse_k):.3f}"},
+        {"fit": "One-time jump", "n": n, "starting_stock_usd_b": "", "stock_lo": "", "stock_hi": "", "jump": f"{math.exp(d):.2f}", "jump_lo": f"{math.exp(min(inside)):.2f}", "jump_hi": f"{math.exp(max(inside)):.2f}", "p_break": f"{p(sse_j):.3f}"},
+    ])
+
+    # Residual bootstrap of the unbroken fit, refitting the starting stock each time
+    _, a, b = line(s0, cum, ys)
+    fitted = [a + b * math.log2(math.exp(s0) + c) for c in cum]
+    resid = [(y - f) * math.sqrt(n / (n - 3)) for y, f in zip(ys, fitted)]
+    rng, draws = random.Random(2026), []
+    for _ in range(1000):
+        y = [f + resid[int(rng.random() * n)] for f in fitted]
+        z = minimize(lambda v: line(v, cum, y)[0], lo, hi)
+        draws.append((math.exp(z), *line(z, cum, y)[1:]))
+
+    def band(f) -> tuple[float, float, float]:
+        v = sorted(f(*q) for q in draws)
+        return f(math.exp(s0), a, b), v[24], v[974]
+
+    # With score = a + b log2(S + C), the gain per $1B is b / (ln2 (S + C)) = b / ln2 * 2^((a - score) / b)
+    level = lambda c: lambda s, a_, b_: a_ + b_ * math.log2(s + c)  # noqa: E731
+    gain = lambda y: lambda s, a_, b_: b_ / math.log(2) * 2 ** ((a_ - y) / b_)  # noqa: E731
+    grid = [cum[0] * (cum[-1] / cum[0]) ** (i / 60) for i in range(61)]
+    write_csv(out / "stock_fit_band.csv", [
+        dict(zip(("cum_rd_usd_b", "aeci", "aeci_lo", "aeci_hi"), (f"{c:.4f}", *(f"{v:.3f}" for v in band(level(c)))))) for c in grid
+    ])
+    write_csv(out / "gain_fit_band.csv", [
+        dict(zip(("aeci", "gain_per_usd_b", "gain_lo", "gain_hi"), (f"{y:.1f}", *(f"{v:.4f}" for v in band(gain(y)))))) for y in range(125, 180, 2)
+    ])
+    rows = []
+    for kind, step in (("single gap", 1), ("three-gap average", 3)):
+        for i in range(0, n - 1, step):
+            j = i + step
+            rows.append({
+                "kind": kind, "from_model": front[i]["model"], "to_model": front[j]["model"], "aeci_mid": f"{(ys[i] + ys[j]) / 2:.2f}",
+                "aeci_gain": f"{ys[j] - ys[i]:.2f}", "rd_usd_b": f"{cum[j] - cum[i]:.4f}", "gain_per_usd_b": f"{(ys[j] - ys[i]) / (cum[j] - cum[i]):.3f}",
+                "period": "before" if j in early else "after" if i not in early else "spans break",
+            })
+    write_csv(out / "gain_per_dollar.csv", rows)
 
 
 def main() -> None:
@@ -320,6 +423,8 @@ def main() -> None:
     write_csv(args.out_dir / "phi_lambda.csv", rows)
 
     s, a, b = fit_stock([cum[i] for i in early], [ys[i] for i in early])
+    write_estimated_stock(args.out_dir, front, ys, cum, cum_h, early)
+
     print(f"six early points only: predict {a + b * math.log2(s + cum[-1]):.1f} for Model 4 (published 171.6; observed {ys[-1]})")
     print(f"METR trend: {rate0:.2f} then {rate1:.2f} points/yr (published 15.37, 29.30)")
 
